@@ -1,11 +1,10 @@
-# Module
+# Apps
 
-Je Atrion-Modul eine Seite: wozu es da ist, wie es installiert wird, welche Funktionen es bringt, welche Einstellungen und Rechte es hat und was technisch drinsteckt. Die Seiten werden aus dem Quellcode in [core.atrion.ch](https://github.com/project-atrion/core.atrion.ch) nachgeführt; oben auf jeder Seite steht, welchen Stand sie beschreibt.
+Zu jeder Atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf.
 
-| Modul | Zweck |
+| App | Wozu |
 |---|---|
-| [Atrion Pre-check](atrion_precheck.md) | Prüft, ob eine Odoo-Instanz alles hat, was Atrion braucht. |
-| [Atrion Theme](atrion_theme.md) | Farben, Schrift, Logo und Favicon von Atrion in der Oberfläche. |
-| [Atrion Feedback](atrion_feedback.md) | Rückmeldungen mit Screenshot direkt aus der Oberfläche senden. |
+| [Atrion Pre-check](atrion_precheck.md) | Prüft, ob eine Odoo-Datenbank alles hat, was Atrion braucht. |
+| [Atrion Feedback](atrion_feedback.md) | Ein Problem oder einen Wunsch mit Bild direkt aus Atrion melden. |
 
-Die Bedienung der Odoo-Grundfunktionen steht unter [Benutzer](../benutzer/index.md), die Installation Schritt für Schritt unter [Einrichtung](../einrichtung/index.md).
+Wie du Atrion im Alltag bedienst, steht unter [Benutzer](../benutzer/index.md), wie du es einrichtest unter [Einrichtung](../einrichtung/index.md).

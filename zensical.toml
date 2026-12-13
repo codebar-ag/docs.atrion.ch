@@ -75,10 +75,9 @@ nav = [
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
     ] },
   ] },
-  { "Module" = [
+  { "Apps" = [
     "module/index.md",
     { "Atrion Pre-check" = "module/atrion_precheck.md" },
-    { "Atrion Theme" = "module/atrion_theme.md" },
     { "Atrion Feedback" = "module/atrion_feedback.md" },
   ] },
   { "Technik" = "technik/index.md" },
@@ -141,6 +140,8 @@ pymdownx.inlinehilite = {}
 pymdownx.keys = {}
 pymdownx.mark = {}
 pymdownx.smartsymbols = {}
+pymdownx.snippets.base_path = ["docs/assets/illustration"]
+pymdownx.snippets.check_paths = true
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

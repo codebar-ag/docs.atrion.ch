@@ -16,6 +16,9 @@ Prüft:
       dasselbe modul.
   R10 Nennt ein Registereintrag ein modul, für das es eine Modulseite gibt, verlinkt die
       Modulseite diese Seite (Abschnitt «Funktionen»).
+  R11 Illustrationen in docs/assets/illustration/ sind SVG mit class="atrion-illustration",
+      role="img", viewBox, <title> und <desc>, ohne eigene Farben, Schriften oder <style>
+      (Farben nur über die ai-Klassen in atrion.css), und jede wird auf einer Seite eingebettet.
 """
 import hashlib
 import json
@@ -30,7 +33,7 @@ DOCS = ROOT / "docs"
 PFLICHT = {
     "benutzer": ["## Wer darf das", "## Schritte", "## Hinweise"],
     "einrichtung": ["## Voraussetzungen", "## Schritte", "## Ergebnis", "## Hinweise"],
-    "module": ["## Zweck", "## Installation", "## Funktionen", "## Einstellungen", "## Rechte", "## Technik"],
+    "module": ["## Zweck", "## Installation", "## Funktionen", "## Einstellungen", "## Rechte"],
 }
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
@@ -103,6 +106,29 @@ for eintrag in register:
             links = {(modulseite.parent / z).resolve() for z in LINK.findall(modulseite.read_text(encoding="utf-8"))}
             if ziel not in links:
                 fehler.append(f"R10 Modulseite docs/module/{m}.md verlinkt docs/{seite}.md nicht")
+
+# R11: Illustrationen
+ILLU = DOCS / "assets" / "illustration"
+eingebettet = set()
+for datei in DOCS.rglob("*.md"):
+    eingebettet |= set(re.findall(r'^--8<-- "([^"]+\.svg)"', datei.read_text(encoding="utf-8"), re.M))
+for svg in sorted(ILLU.glob("*")) if ILLU.exists() else []:
+    name = f"assets/illustration/{svg.name}"
+    if svg.suffix != ".svg":
+        fehler.append(f"R11 Nur SVG im Ordner illustration: {name}")
+        continue
+    text = svg.read_text(encoding="utf-8")
+    kopf = text.split(">", 1)[0]
+    for muss in ('class="atrion-illustration"', 'role="img"', "viewBox="):
+        if muss not in kopf:
+            fehler.append(f"R11 {muss} fehlt im <svg>: {name}")
+    for muss in ("<title", "<desc"):
+        if muss not in text:
+            fehler.append(f"R11 {muss}> fehlt: {name}")
+    if re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|\b(fill|stroke)=\"(?!none)|<style|font-family", text):
+        fehler.append(f"R11 Eigene Farben oder Schriften, bitte ai-Klassen verwenden: {name}")
+    if svg.name not in eingebettet:
+        fehler.append(f"R11 Illustration wird nirgends eingebettet: {name}")
 
 # R7/R8: Medien
 lock_datei = DOCS / "media.lock.json"

@@ -18,6 +18,7 @@ zensical serve          # http://localhost:8000
 | `docs/benutzer/<gruppe>/` | Odoo-Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Gruppen: `anmeldung-und-sicherheit`, `persoenliche-einstellungen`, `arbeiten-mit-atrion`, `zusammenarbeit`, `administration` |
 | `docs/module/<modul>.md` | Je Atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
 | `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
+| `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
 | `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden Atrion-Instanz auf |
@@ -35,7 +36,7 @@ Dokumentiert wird nur, was in Atrion schon bedienbar ist. Neue Bereiche kommen m
 |---|---|---|---|
 | `benutzer/` | Wer darf das, Schritte, Hinweise | Pflicht | |
 | `einrichtung/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `einrichtung/index.md` |
-| `module/` | Zweck, Installation, Funktionen, Einstellungen, Rechte, Technik | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
+| `module/` | Zweck, Installation, Funktionen, Einstellungen, Rechte | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
 
 Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder Atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).
 
@@ -116,7 +117,9 @@ Das Capture-Skript nimmt jeden geänderten Ablauf mit mindestens drei Schritten 
 
 ## Schreibregeln
 
-Deutsch (de_CH) ist die Leitsprache, ohne ß. Kurze klare Sätze, Tabellen statt Prosa. Mermaid-Labels in `"…"`.
+Die Doku ist für Kundinnen und Kunden: Verwaltungen, die Atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören höchstens unter `technik/`.
+
+Deutsch (de_CH) ist die Leitsprache, ohne ß. Natürliche, ganze Sätze in der Du-Form, kurz und klar, Tabellen wo sie helfen. Für Abläufe, Status und Rollen eine Illustration statt Mermaid (Skill `atrion-illustration`).
 
 ## CI und Veröffentlichung
 

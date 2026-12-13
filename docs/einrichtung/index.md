@@ -1,28 +1,31 @@
-# Einrichtung
+# Atrion einrichten
 
-So kommt eine Verwaltung zu Atrion. Jeder Schritt ist ein Paket, das du in Odoo unter **Apps** installierst, und jeder Schritt prüft, ob der vorherige sauber war.
+In vier Schritten wird aus einer Odoo-Datenbank eine Atrion-Installation. Jeder Schritt ist eine App, die du in Odoo unter **Apps** installierst. Bevor es weitergeht, prüft Atrion, ob alles bereit ist.
 
-```mermaid
-flowchart LR
-  P["1 Pre-check"] -->|"Bericht grün"| D["2 Abhängigkeiten"]
-  D --> K["3 Atrion"]
-  K --> X["4 API und MCP"]
-```
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "einrichtung-ablauf.svg"
+</figure>
 
-## Die vier Schritte
+## Die Schritte
 
-| Schritt | Paket | Was du tust | Ergebnis | Stand |
-|---|---|---|---|---|
-| 1 | [`atrion_precheck`](../module/atrion_precheck.md) | Paket installieren und den Bericht unter **Einstellungen › Atrion Pre-check** öffnen | Bericht mit grün, gelb und rot je Punkt und dem, was zu tun ist | verfügbar |
-| 2 | Abhängigkeiten | Fehlende Module installieren, zuerst `audit_trail` | Bericht ganz grün | folgt |
-| 3 | `atrion` | Kernmodul installieren | Menü Atrion, Mandate anlegbar | folgt |
-| 4 | `atrion_api` | API- und MCP-Paket installieren | API-Clients, MCP unter `/mcp` | folgt |
+| Schritt | Was du tust | Danach |
+|---|---|---|
+| 1 Pre-check | Die App [Atrion Pre-check](../module/atrion_precheck.md) installieren und unter **Einstellungen › Atrion Pre-check** den Bericht öffnen. | Du siehst, was für Atrion noch fehlt. |
+| 2 Fehlende Module | Die Module installieren, die der Bericht nennt. | Der Bericht ist ganz grün. |
+| 3 Atrion | Die App Atrion installieren. | Im Hauptmenü erscheint Atrion, und du kannst die ersten Mandate erfassen. |
+| 4 API und MCP | Die App für die Anbindung installieren. | Andere Programme und KI-Assistenten können mit Atrion arbeiten. |
 
-Eine Anleitung mit Bildern kommt für jeden Schritt dazu, sobald das Paket in Atrion bedienbar ist.
+Schritt 1 steht heute bereit. Für die Schritte 2 bis 4 folgt hier je eine Anleitung mit Bildern, sobald die Apps verfügbar sind.
 
-## Regeln
+## So liest du den Bericht
 
-- **`audit_trail` kommt zuerst.** So ist schon die Installation aller weiteren Module protokolliert.
-- **Atrion installiert nicht auf rot.** Gelbe Punkte sind Warnungen und blockieren nicht.
-- **Was Odoo nicht selbst kann**, zum Beispiel die PostgreSQL-Version, die Datenbankrolle für das Audit oder die PDF-Engine, steht im Bericht als Aufgabe für den Betrieb.
-- **Wiederholbar.** Jeder Schritt lässt sich erneut ausführen, ohne etwas doppelt anzulegen.
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "precheck-ampel.svg"
+</figure>
+
+Einige Punkte kann nur dein Hosting-Partner erledigen, zum Beispiel die Version der Datenbank oder den Dienst, der PDF-Dokumente erstellt. Der Bericht sagt bei jedem Punkt, was zu tun ist.
+
+## Gut zu wissen
+
+- **Änderungen sind von Anfang an nachvollziehbar.** Als erstes zusätzliches Modul wird das Änderungsprotokoll installiert. Damit ist auch jede weitere Installation protokolliert.
+- **Du kannst jeden Schritt wiederholen.** Atrion legt dabei nichts doppelt an.
