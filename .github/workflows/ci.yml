@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, production]
   workflow_dispatch:
 
 permissions:
@@ -31,14 +31,14 @@ jobs:
       - name: Website bauen (strict)
         run: zensical build --strict --clean
       - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/production' && github.event_name != 'pull_request'
         with:
           path: site
 
   veroeffentlichen:
     name: Auf GitHub Pages veröffentlichen
     needs: pruefen
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/production' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

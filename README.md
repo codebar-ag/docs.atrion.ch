@@ -120,7 +120,13 @@ Deutsch (de_CH) ist die Leitsprache, ohne ß. Kurze klare Sätze, Tabellen statt
 
 ## CI und Veröffentlichung
 
-Jeder Pull Request prüft Register, Pflichtabschnitte, Screenshots, Links und Navigation und baut die Website im Strict-Modus. Ein Merge auf `main` veröffentlicht automatisch auf GitHub Pages (Einstellung *Pages → Source: GitHub Actions*).
+Jeder Pull Request prüft Register, Pflichtabschnitte, Screenshots, Links und Navigation und baut die Website im Strict-Modus. `main` ist der Arbeitsstand: Pull Requests gehen nach `main`, die CI prüft und baut, veröffentlicht aber nicht. Veröffentlicht wird nur der Branch `production`:
+
+```bash
+git fetch origin && git push origin origin/main:production   # main live schalten
+```
+
+Jeder Push auf `production` baut und veröffentlicht auf GitHub Pages. Einstellungen dazu: *Pages → Source: GitHub Actions*, Custom domain `docs.atrion.ch`, und unter *Environments → github-pages → Deployment branches* muss `production` erlaubt sein.
 
 Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, oder ein Link oder Bild ins Leere zeigt.
 
