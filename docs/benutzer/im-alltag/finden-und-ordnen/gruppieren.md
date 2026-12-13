@@ -1,5 +1,5 @@
 ---
-description: "Eine Liste nach einem Feld in Gruppen gliedern. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Eine Liste nach einem Feld in Gruppen gliedern. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Gruppieren

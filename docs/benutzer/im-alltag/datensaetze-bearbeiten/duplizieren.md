@@ -1,5 +1,5 @@
 ---
-description: "Eine Kopie eines Eintrags als Vorlage für einen neuen anlegen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Eine Kopie eines Eintrags als Vorlage für einen neuen anlegen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Datensatz duplizieren
@@ -12,10 +12,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
 ## Schritte
 
-1. Öffne den Eintrag, klicke neben dem Titel auf **⋮** und wähle **Duplizieren**. Atrion öffnet die Kopie, die du anpassen und speichern kannst.
+1. Öffne den Eintrag, klicke neben dem Titel auf **⋮** und wähle **Duplizieren**. atrion öffnet die Kopie, die du anpassen und speichern kannst.
 
     ![Öffne den Eintrag, klicke neben dem Titel auf ⋮ und wähle Duplizieren](../../../assets/screenshots/duplizieren/01-aktion.png)
 
 ## Hinweise
 
-- Felder, die eindeutig sein müssen (zum Beispiel ein Login), übernimmt Atrion nicht unverändert.
+- Felder, die eindeutig sein müssen (zum Beispiel ein Login), übernimmt atrion nicht unverändert.

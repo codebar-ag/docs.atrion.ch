@@ -1,6 +1,6 @@
 <svg class="atrion-illustration" viewBox="0 0 708 156" role="img" aria-labelledby="ia-ampel-titel ia-ampel-text" xmlns="http://www.w3.org/2000/svg">
   <title id="ia-ampel-titel">So liest du den Bericht des Pre-checks</title>
-  <desc id="ia-ampel-text">Grün: in Ordnung, nichts zu tun. Gelb: Hinweis, Atrion lässt sich trotzdem installieren. Rot: muss behoben werden, erst danach lässt sich Atrion installieren.</desc>
+  <desc id="ia-ampel-text">Grün: in Ordnung, nichts zu tun. Gelb: Hinweis, atrion lässt sich trotzdem installieren. Rot: muss behoben werden, erst danach lässt sich atrion installieren.</desc>
   <g transform="translate(2 4)">
     <rect class="ai-karte" width="224" height="148" rx="14"/>
     <circle class="ai-ok-flaeche" cx="38" cy="38" r="22"/>
@@ -17,7 +17,7 @@
     <path class="ai-symbol" transform="translate(38 38)" d="M0 -6 V1.5 M0 6 V6.3"/>
     <text class="ai-leise" x="72" y="43" font-size="12" font-weight="600" letter-spacing="0.08em">GELB</text>
     <text class="ai-titel" x="18" y="88" font-size="16">Hinweis</text>
-    <text class="ai-leise" x="18" y="112" font-size="13">Atrion lässt sich trotzdem</text>
+    <text class="ai-leise" x="18" y="112" font-size="13">atrion lässt sich trotzdem</text>
     <text class="ai-leise" x="18" y="130" font-size="13">installieren.</text>
   </g>
   <g transform="translate(486 4)">
@@ -28,6 +28,6 @@
     <text class="ai-leise" x="72" y="43" font-size="12" font-weight="600" letter-spacing="0.08em">ROT</text>
     <text class="ai-titel" x="18" y="88" font-size="16">Muss behoben werden</text>
     <text class="ai-leise" x="18" y="112" font-size="13">Erst danach lässt sich</text>
-    <text class="ai-leise" x="18" y="130" font-size="13">Atrion installieren.</text>
+    <text class="ai-leise" x="18" y="130" font-size="13">atrion installieren.</text>
   </g>
 </svg>

@@ -1,5 +1,5 @@
 ---
-description: "Menüs, Befehle und Unterhaltungen über die Tastatur finden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Menüs, Befehle und Unterhaltungen über die Tastatur finden. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Befehlspalette

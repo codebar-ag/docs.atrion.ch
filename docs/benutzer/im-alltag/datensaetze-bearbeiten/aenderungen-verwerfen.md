@@ -1,5 +1,5 @@
 ---
-description: "Noch nicht gespeicherte Änderungen zurücknehmen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Noch nicht gespeicherte Änderungen zurücknehmen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Änderungen verwerfen

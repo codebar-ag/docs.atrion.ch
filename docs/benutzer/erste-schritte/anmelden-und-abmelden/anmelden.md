@@ -1,10 +1,10 @@
 ---
-description: "Mit E-Mail und Passwort bei Atrion anmelden. Schritt für Schritt mit Bildern."
+description: "Mit E-Mail und Passwort bei atrion anmelden. Schritt für Schritt mit Bildern."
 ---
 
 # Anmelden
 
-Mit E-Mail und Passwort bei Atrion anmelden.
+Mit E-Mail und Passwort bei atrion anmelden.
 
 ## Wer darf das
 
@@ -12,9 +12,9 @@ Alle Personen mit einem Benutzerkonto.
 
 ## Schritte
 
-1. Öffne die Adresse, unter der deine Verwaltung Atrion betreibt. Es erscheint die Anmeldeseite.
+1. Öffne die Adresse, unter der deine Verwaltung atrion betreibt. Es erscheint die Anmeldeseite.
 
-    ![Öffne die Adresse deiner Atrion-Instanz](../../../assets/screenshots/anmelden/01-anmeldeseite.png)
+    ![Öffne die Adresse deiner atrion-Instanz](../../../assets/screenshots/anmelden/01-anmeldeseite.png)
 
 2. Gib deine **E-Mail** und dein **Passwort** ein und klicke auf **Login**.
 
@@ -31,5 +31,5 @@ Alle Personen mit einem Benutzerkonto.
 ## Hinweise
 
 - Mit dem Auge neben dem Passwortfeld blendest du das Passwort ein und aus.
-- Ist die Zwei-Faktor-Anmeldung eingeschaltet, fragt Atrion nach dem Passwort zusätzlich nach dem Code aus deiner Authenticator-App.
+- Ist die Zwei-Faktor-Anmeldung eingeschaltet, fragt atrion nach dem Passwort zusätzlich nach dem Code aus deiner Authenticator-App.
 - Passwort vergessen? Siehe [Passwort zurücksetzen](../passwort/passwort-zuruecksetzen.md).

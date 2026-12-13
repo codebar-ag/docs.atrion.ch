@@ -1,6 +1,6 @@
 ---
 name: atrion-illustration
-description: Draw and place illustrations for docs.atrion.ch (customer-facing Atrion documentation). Use whenever a page explains a sequence, a choice, a status, roles or how parts fit together, whenever a page is only tables and text where a picture would help a customer, when replacing a Mermaid diagram, and when asked for "visuals", "Illustration", "Grafik" or "Schaubild". Produces theme-aware SVGs in docs/assets/illustration/ and embeds them in the page.
+description: Draw and place illustrations for docs.atrion.ch (customer-facing atrion documentation). Use whenever a page explains a sequence, a choice, a status, roles or how parts fit together, whenever a page is only tables and text where a picture would help a customer, when replacing a Mermaid diagram, and when asked for "visuals", "Illustration", "Grafik" or "Schaubild". Produces theme-aware SVGs in docs/assets/illustration/ and embeds them in the page.
 ---
 
 # atrion-illustration: pictures customers understand at a glance
@@ -17,7 +17,7 @@ Look for these on the page you are writing or changing, and on its section index
 | Status values or a traffic light | Cards with coloured dot and symbol (`precheck-ampel.svg`) |
 | «Wer darf das» with more than one role | Roles side by side, what each may do |
 | A choice («entweder … oder») | Two cards with the condition above |
-| A Mermaid diagram | Replace it; Mermaid does not match the Atrion look |
+| A Mermaid diagram | Replace it; Mermaid does not match the atrion look |
 | A section index that is only a table of links | Leave the table; the page cards on the start page are enough |
 
 Screenshots stay the proof of each UI step (user and setup pages). An illustration explains the idea; it never replaces the screenshot of a step.
@@ -50,6 +50,7 @@ Screenshots stay the proof of each UI step (user and setup pages). An illustrati
 
   Need a new colour role? Add the class with both theme values to `atrion.css`, and to the table above.
 - Shapes: cards `rx="14"`, pills fully rounded, gaps 16 to 24. Group each card in `<g transform="translate(x y)">` so it can be moved as one.
+- The product name is always **atrion**, lowercase, also at the start of a label or title (CI rule R13).
 - Text in the SVG is German (de_CH, no ß), as short as a road sign. Wrap by hand into `<text>` lines of at most about 26 characters at size 13. If it needs a sentence, the sentence belongs in the page text.
 
 ## Check it

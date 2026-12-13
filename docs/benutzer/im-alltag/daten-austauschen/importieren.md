@@ -1,5 +1,5 @@
 ---
-description: "Daten aus einer Excel- oder CSV-Datei in eine Liste übernehmen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Daten aus einer Excel- oder CSV-Datei in eine Liste übernehmen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Importieren
@@ -16,7 +16,7 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Klicke neben dem Listentitel auf ⋮ und wähle Importieren](../../../assets/screenshots/importieren/01-menue.png)
 
-2. Klicke auf **Hochladen** oder ziehe die Datei in das Fenster. Atrion ordnet die Spalten zu; prüfe die Zuordnung und starte den Import.
+2. Klicke auf **Hochladen** oder ziehe die Datei in das Fenster. atrion ordnet die Spalten zu; prüfe die Zuordnung und starte den Import.
 
     ![Klicke auf Hochladen oder ziehe die Datei in das Fenster](../../../assets/screenshots/importieren/02-importseite.png)
 

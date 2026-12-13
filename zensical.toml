@@ -1,6 +1,6 @@
 [project]
-site_name = "Atrion Dokumentation"
-site_description = "Öffentliche Benutzer- und Technikdokumentation von Atrion, der offenen Liegenschaftsverwaltung."
+site_name = "atrion Dokumentation"
+site_description = "Öffentliche Benutzer- und Technikdokumentation von atrion, der offenen Liegenschaftsverwaltung."
 site_url = "https://docs.atrion.ch/"
 site_author = "Project Atrion"
 repo_url = "https://github.com/project-atrion/docs.atrion.ch"
@@ -44,7 +44,7 @@ nav = [
         { "Sprache wechseln" = "benutzer/erste-schritte/persoenliche-einstellungen/sprache-wechseln.md" },
         { "Zeitzone einstellen" = "benutzer/erste-schritte/persoenliche-einstellungen/zeitzone-einstellen.md" },
         { "Profil und E-Mail-Signatur" = "benutzer/erste-schritte/persoenliche-einstellungen/profil-und-signatur.md" },
-        { "Benachrichtigungen per E-Mail oder in Atrion" = "benutzer/erste-schritte/persoenliche-einstellungen/benachrichtigungen.md" },
+        { "Benachrichtigungen per E-Mail oder in atrion" = "benutzer/erste-schritte/persoenliche-einstellungen/benachrichtigungen.md" },
         { "Darstellung hell oder dunkel" = "benutzer/erste-schritte/persoenliche-einstellungen/darstellung.md" },
       ] },
     ] },
@@ -98,8 +98,8 @@ nav = [
   ] },
   { "Apps" = [
     "module/index.md",
-    { "Atrion Pre-check" = "module/atrion_precheck.md" },
-    { "Atrion Feedback" = "module/atrion_feedback.md" },
+    { "atrion Pre-check" = "module/atrion_precheck.md" },
+    { "atrion Feedback" = "module/atrion_feedback.md" },
   ] },
   { "Technik" = "technik/index.md" },
 ]

@@ -1,5 +1,5 @@
 ---
-description: "Zusätzliche Spalten in einer Liste anzeigen oder ausblenden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Zusätzliche Spalten in einer Liste anzeigen oder ausblenden. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Spalten ein- und ausblenden
@@ -18,4 +18,4 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
 ## Hinweise
 
-- Atrion merkt sich die Auswahl in deinem Browser.
+- atrion merkt sich die Auswahl in deinem Browser.

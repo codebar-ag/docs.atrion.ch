@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt die Screenshots der Benutzerdokumentation aus einer laufenden Atrion-Instanz.
+"""Erzeugt die Screenshots der Benutzerdokumentation aus einer laufenden atrion-Instanz.
 
 Aufruf:
     ATRION_URL=http://localhost:8070 ATRION_LOGIN=admin ATRION_PASSWORD=… \\

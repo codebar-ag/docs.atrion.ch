@@ -1,5 +1,5 @@
 ---
-description: "Mit Kolleginnen und Kollegen chatten, einzeln oder im Kanal. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Mit Kolleginnen und Kollegen chatten, einzeln oder im Kanal. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Direktnachrichten und Kanäle

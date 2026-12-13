@@ -18,7 +18,7 @@ FIRMA = "Project Atrion AG"
 for code in ("de_CH", "en_GB", "fr_CH", "it_IT"):
     env["res.lang"]._activate_and_install_lang(code)
 
-# Firma mit Atrion-Branding
+# Firma mit atrion-Branding
 chf = env.ref("base.CHF")
 chf.active = True
 firma = env.ref("base.main_company")

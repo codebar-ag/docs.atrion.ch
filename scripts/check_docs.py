@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Abdeckungsprüfung der Atrion-Dokumentation (CI-Gate).
+"""Abdeckungsprüfung der atrion-Dokumentation (CI-Gate).
 
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
@@ -21,6 +21,9 @@ Prüft:
       (Farben nur über die ai-Klassen in atrion.css), und jede wird auf einer Seite eingebettet.
   R12 Jede Seite hat im Frontmatter eine description mit 50 bis 160 Zeichen (Suchmaschinen und
       Link-Vorschauen), und docs/robots.txt verweist auf die Sitemap.
+  R13 Der Produktname heisst immer «atrion», klein geschrieben, auch am Satzanfang und in Titeln.
+      Geprüft werden Seiten, Illustrationen, zensical.toml und overrides/. Ausnahme ist der
+      Firmenname «Project Atrion».
 """
 import hashlib
 import json
@@ -144,6 +147,13 @@ for datei in sorted(DOCS.rglob("*.md")):
 robots = DOCS / "robots.txt"
 if not robots.is_file() or "Sitemap: https://docs.atrion.ch/sitemap.xml" not in robots.read_text(encoding="utf-8"):
     fehler.append("R12 docs/robots.txt fehlt oder verweist nicht auf die Sitemap")
+
+# R13: «atrion» immer klein
+GROSS = re.compile(r"(?<!Project )\bAtrion\b")
+for datei in [*DOCS.rglob("*.md"), *DOCS.rglob("*.svg"), ROOT / "zensical.toml", *(ROOT / "overrides").rglob("*.html")]:
+    for nr, zeile in enumerate(datei.read_text(encoding="utf-8").splitlines(), 1):
+        if GROSS.search(zeile):
+            fehler.append(f"R13 «atrion» klein schreiben: {datei.relative_to(ROOT)}:{nr}")
 
 # R7/R8: Medien
 lock_datei = DOCS / "media.lock.json"

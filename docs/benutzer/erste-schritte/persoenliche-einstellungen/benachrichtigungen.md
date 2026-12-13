@@ -1,10 +1,10 @@
 ---
-description: "Festlegen, ob du Nachrichten per E-Mail oder nur in Atrion erhältst. Schritt für Schritt mit Bildern."
+description: "Festlegen, ob du Nachrichten per E-Mail oder nur in atrion erhältst. Schritt für Schritt mit Bildern."
 ---
 
-# Benachrichtigungen per E-Mail oder in Atrion
+# Benachrichtigungen per E-Mail oder in atrion
 
-Festlegen, ob du Nachrichten per E-Mail oder nur in Atrion erhältst.
+Festlegen, ob du Nachrichten per E-Mail oder nur in atrion erhältst.
 
 ## Wer darf das
 
@@ -18,4 +18,4 @@ Alle angemeldeten Personen.
 
 ## Hinweise
 
-- **In Odoo** bedeutet: Du erhältst keine E-Mail, die Nachrichten erscheinen nur im Posteingang in Atrion. Siehe [Posteingang und Erwähnungen](../../im-alltag/zusammenarbeiten/posteingang.md).
+- **In Odoo** bedeutet: Du erhältst keine E-Mail, die Nachrichten erscheinen nur im Posteingang in atrion. Siehe [Posteingang und Erwähnungen](../../im-alltag/zusammenarbeiten/posteingang.md).

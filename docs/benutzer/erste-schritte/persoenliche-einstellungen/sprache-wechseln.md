@@ -1,5 +1,5 @@
 ---
-description: "Die Sprache der Oberfläche für dich persönlich einstellen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Die Sprache der Oberfläche für dich persönlich einstellen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Sprache wechseln

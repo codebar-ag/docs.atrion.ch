@@ -1,5 +1,5 @@
 ---
-description: "Nicht mehr benötigte Einträge ausblenden oder endgültig entfernen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Nicht mehr benötigte Einträge ausblenden oder endgültig entfernen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Archivieren, wiederherstellen und löschen

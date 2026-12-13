@@ -2,7 +2,7 @@
 """Lädt geänderte Doku-Videos über die Vimeo REST-API hoch und bettet sie auf den Seiten ein.
 
 Aufruf:
-    VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos [--ordner "Atrion Dokumentation"] [--all]
+    VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos [--ordner "atrion Dokumentation"] [--all]
 
 Liest videos.csv (aus capture_screenshots.py --videos) und vergleicht jede Datei mit
 docs/media.lock.json. Hochgeladen wird nur, was neu ist oder sich geändert hat (--all erzwingt
