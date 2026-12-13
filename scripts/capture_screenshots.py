@@ -703,7 +703,9 @@ def ffmpeg():
 
 
 def benutzerseite(slug):
-    return next((ROOT / "docs" / "benutzer").glob(f"*/{slug}.md"))
+    """Seite mit Schritten und Screenshots: unter benutzer/<gruppe>/ oder einrichtung/."""
+    kandidaten = [*(ROOT / "docs" / "benutzer").glob(f"*/{slug}.md"), ROOT / "docs" / "einrichtung" / f"{slug}.md"]
+    return next(d for d in kandidaten if d.is_file())
 
 
 def titel(slug):

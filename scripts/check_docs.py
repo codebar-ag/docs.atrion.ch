@@ -3,14 +3,19 @@
 
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
-  R2  Jede Seite unter benutzer/ und technik/ (ausser index.md) steht im Register.
+  R2  Jede Seite unter benutzer/, einrichtung/, module/ und technik/ (ausser index.md) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
-  R4  Benutzerseiten haben die Pflichtabschnitte.
+  R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
   R5  Jeder relative Link und jedes Bild zeigt auf eine vorhandene Datei.
-  R6  Jede Benutzerseite hat mindestens einen Screenshot und keinen Abschnitt «Video».
+  R6  Jede Benutzer- und Einrichtungsseite hat mindestens einen Screenshot und keinen Abschnitt «Video».
   R7  docs/media.lock.json passt zu den Dateien: jeder Screenshot steht mit seinem Hash drin,
       und die Vimeo-ID stimmt mit dem Register überein.
   R8  Ist im Register eine Vimeo-ID gesetzt, bettet die Seite genau dieses Video ein.
+  R9  Modulseiten module/<modul>.md haben Frontmatter mit modul (= Dateiname), version und
+      quelle (Commit in core.atrion.ch, den die Seite beschreibt); ihr Registereintrag nennt
+      dasselbe modul.
+  R10 Nennt ein Registereintrag ein modul, für das es eine Modulseite gibt, verlinkt die
+      Modulseite diese Seite (Abschnitt «Funktionen»).
 """
 import hashlib
 import json
@@ -22,7 +27,15 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-PFLICHT_BENUTZER = ["## Wer darf das", "## Schritte", "## Hinweise"]
+PFLICHT = {
+    "benutzer": ["## Wer darf das", "## Schritte", "## Hinweise"],
+    "einrichtung": ["## Voraussetzungen", "## Schritte", "## Ergebnis", "## Hinweise"],
+    "module": ["## Zweck", "## Installation", "## Funktionen", "## Einstellungen", "## Rechte", "## Technik"],
+}
+BEREICHE = ("benutzer", "einrichtung", "module", "technik")
+MIT_SCREENSHOT = ("benutzer", "einrichtung")
+FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 BILD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
 LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
 
@@ -48,13 +61,26 @@ for nr, eintrag in enumerate(register, 1):
 for datei in sorted(DOCS.rglob("*.md")):
     rel = datei.relative_to(DOCS).with_suffix("").as_posix()
     text = datei.read_text(encoding="utf-8")
-    if rel.split("/")[0] in ("benutzer", "technik") and datei.name != "index.md":
+    bereich = rel.split("/")[0]
+    if bereich in BEREICHE and datei.name != "index.md":
         if rel not in seiten_im_register:
             fehler.append(f"R2 Seite nicht im Register: docs/{rel}.md")
-        if rel.startswith("benutzer/"):
-            for kopf in PFLICHT_BENUTZER:
-                if kopf not in text:
-                    fehler.append(f"R4 Abschnitt «{kopf[3:]}» fehlt: docs/{rel}.md")
+        for kopf in PFLICHT.get(bereich, []):
+            if not re.search(rf"^{re.escape(kopf)}\s*$", text, re.M):
+                fehler.append(f"R4 Abschnitt «{kopf[3:]}» fehlt: docs/{rel}.md")
+        if bereich == "module":
+            fm = FRONTMATTER.match(text)
+            meta = (yaml.safe_load(fm.group(1)) or {}) if fm else {}
+            if meta.get("modul") != datei.stem:
+                fehler.append(f"R9 Frontmatter modul fehlt oder passt nicht zum Dateinamen: docs/{rel}.md")
+            if not meta.get("version"):
+                fehler.append(f"R9 Frontmatter version fehlt: docs/{rel}.md")
+            if not COMMIT.match(str(meta.get("quelle") or "")):
+                fehler.append(f"R9 Frontmatter quelle (Commit in core.atrion.ch) fehlt: docs/{rel}.md")
+            eintrag = next((e for e in register if e.get("seite") == rel), {})
+            if eintrag and eintrag.get("modul") != datei.stem:
+                fehler.append(f"R9 Registereintrag nennt nicht modul: {datei.stem}: docs/{rel}.md")
+        if bereich in MIT_SCREENSHOT:
             if not BILD.search(text):
                 fehler.append(f"R6 Kein Screenshot: docs/{rel}.md")
             if "## Video" in text:
@@ -64,6 +90,19 @@ for datei in sorted(DOCS.rglob("*.md")):
             continue
         if not (datei.parent / ziel).resolve().exists():
             fehler.append(f"R5 Link ins Leere: docs/{rel}.md → {ziel}")
+
+# R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
+for eintrag in register:
+    seite, modul = eintrag.get("seite", ""), eintrag.get("modul")
+    if not modul or seite.startswith("module/"):
+        continue
+    for m in [modul] if isinstance(modul, str) else modul:
+        modulseite = DOCS / "module" / f"{m}.md"
+        if modulseite.is_file():
+            ziel = (DOCS / f"{seite}.md").resolve()
+            links = {(modulseite.parent / z).resolve() for z in LINK.findall(modulseite.read_text(encoding="utf-8"))}
+            if ziel not in links:
+                fehler.append(f"R10 Modulseite docs/module/{m}.md verlinkt docs/{seite}.md nicht")
 
 # R7/R8: Medien
 lock_datei = DOCS / "media.lock.json"

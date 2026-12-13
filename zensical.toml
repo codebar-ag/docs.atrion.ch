@@ -13,6 +13,9 @@ extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 # NAV-START
 nav = [
   { "Start" = "index.md" },
+  { "Einrichtung" = [
+    "einrichtung/index.md",
+  ] },
   { "Benutzer" = [
     "benutzer/index.md",
     { "Anmeldung und Sicherheit" = [
@@ -71,6 +74,12 @@ nav = [
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
     ] },
+  ] },
+  { "Module" = [
+    "module/index.md",
+    { "Atrion Pre-check" = "module/atrion_precheck.md" },
+    { "Atrion Theme" = "module/atrion_theme.md" },
+    { "Atrion Feedback" = "module/atrion_feedback.md" },
   ] },
   { "Technik" = "technik/index.md" },
 ]

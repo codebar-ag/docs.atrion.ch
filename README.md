@@ -14,10 +14,12 @@ zensical serve          # http://localhost:8000
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/benutzer/<gruppe>/` | Funktionen, die es in Atrion heute gibt, je eine Seite mit Screenshot pro Schritt. Gruppen: `anmeldung-und-sicherheit`, `persoenliche-einstellungen`, `arbeiten-mit-atrion`, `zusammenarbeit`, `administration` |
-| `docs/technik/` | Technische Dokumentation (folgt mit den ersten Atrion-Modulen) |
+| `docs/einrichtung/` | Weg der Kundin zu Atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
+| `docs/benutzer/<gruppe>/` | Odoo-Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Gruppen: `anmeldung-und-sicherheit`, `persoenliche-einstellungen`, `arbeiten-mit-atrion`, `zusammenarbeit`, `administration` |
+| `docs/module/<modul>.md` | Je Atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
+| `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
-| `docs/register.yaml` | Register: Funktion → Seite, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
+| `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
 | `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden Atrion-Instanz auf |
 | `scripts/upload_vimeo.py` | Lädt geänderte Videos auf Vimeo und bettet sie ein |
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
@@ -27,11 +29,30 @@ zensical serve          # http://localhost:8000
 
 Dokumentiert wird nur, was in Atrion schon bedienbar ist. Neue Bereiche kommen mit den Atrion-Apps dazu.
 
+## Seitenarten
+
+| Bereich | Pflichtabschnitte | Screenshot | Besonderes |
+|---|---|---|---|
+| `benutzer/` | Wer darf das, Schritte, Hinweise | Pflicht | |
+| `einrichtung/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `einrichtung/index.md` |
+| `module/` | Zweck, Installation, Funktionen, Einstellungen, Rechte, Technik | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
+
+Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder Atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).
+
+## Abgleich mit core.atrion.ch
+
+Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-docs` (`.claude/skills/atrion-docs/`). Er läuft, wenn dort eine Funktion dazukommt oder sich ändert, und
+
+1. vergleicht je Modul in `addons/` das Frontmatter `quelle` der Modulseite mit dem Stand des Codes (`doc_status.py`),
+2. ordnet die Änderungen den drei Bereichen zu: Modulseite, Einrichtung, Benutzerseiten,
+3. schreibt die Seiten nach den Regeln hier, nimmt Screenshots auf und setzt `quelle` neu,
+4. lässt `check_docs.py`, `gen_nav.py --check` und `zensical build --strict` laufen und öffnet einen Pull Request in diesem Repo.
+
 ## Neue Seite anlegen
 
 1. In `scripts/capture_screenshots.py` eine Funktion mit `@seite` ergänzen, die die Schritte ausführt und je Schritt `a.bild(...)` aufruft.
 2. Markdown-Datei unter `docs/benutzer/<gruppe>/<slug>.md` anlegen: Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
-3. Eintrag in `docs/register.yaml` ergänzen und die Seite auf `index.md` des Bereichs verlinken (bestimmt die Reihenfolge im Menü).
+3. Eintrag in `docs/register.yaml` ergänzen (mit `modul:`, wenn die Funktion aus einem bestimmten Modul kommt) und die Seite auf `index.md` des Bereichs verlinken (bestimmt die Reihenfolge im Menü).
 4. `python scripts/gen_nav.py` ausführen.
 5. `python scripts/check_docs.py && zensical build --strict` muss grün sein.
 
@@ -101,7 +122,7 @@ Deutsch (de_CH) ist die Leitsprache, ohne ß. Kurze klare Sätze, Tabellen statt
 
 Jeder Pull Request prüft Register, Pflichtabschnitte, Screenshots, Links und Navigation und baut die Website im Strict-Modus. Ein Merge auf `main` veröffentlicht automatisch auf GitHub Pages (Einstellung *Pages → Source: GitHub Actions*).
 
-Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzerseite keinen Screenshot hat oder ein Link oder Bild ins Leere zeigt.
+Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, oder ein Link oder Bild ins Leere zeigt.
 
 ## Lizenz
 
