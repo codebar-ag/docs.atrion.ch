@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt die Navigation in zensical.toml aus der Ordnerstruktur unter docs/.
 
-Reihenfolge der Gruppen steht in REIHENFOLGE, innerhalb eines Ordners gilt die Reihenfolge
-der Links auf dessen index.md. Bereiche ohne Gruppen (einrichtung, module) sind flache Ordner. Seitentitel kommen aus der ersten Überschrift.
+Jeder Ordner ist eine Ebene mit einer index.md. Die Reihenfolge der Unterordner und Seiten ist
+die Reihenfolge ihrer Links auf dieser index.md; was dort nicht verlinkt ist, fehlt im Menü und
+lässt die Prüfung scheitern. Seitentitel kommen aus der ersten Überschrift.
 Aufruf ohne Argument schreibt zensical.toml, mit --check prüft die CI, ob sie aktuell ist.
 """
 import pathlib
@@ -12,15 +13,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TOML = ROOT / "zensical.toml"
-REIHENFOLGE = {
-    "benutzer": ["anmeldung-und-sicherheit", "persoenliche-einstellungen", "arbeiten-mit-atrion", "zusammenarbeit", "administration"],
-    "einrichtung": [],
-    "module": [],
-    "technik": [],
-}
-FLACH = {"einrichtung", "module"}
 OBEN = [("Start", "index.md"), ("Einrichtung", "einrichtung"), ("Benutzer", "benutzer"), ("Apps", "module"),
         ("Technik", "technik/index.md")]
+LINK = re.compile(r"\]\(([a-z0-9_-]+(?:/index)?\.md)\)")
+fehler = []
 
 
 def titel(datei):
@@ -35,15 +31,24 @@ def q(s):
 
 
 def ordner(pfad, tiefe):
+    """Einträge eines Ordners: index.md, dann Unterordner und Seiten in Link-Reihenfolge."""
     ein = "  " * tiefe
     zeilen = [f"{ein}{q(pfad + '/index.md')},"]
-    # Reihenfolge wie die Links auf der Übersichtsseite, übrige Seiten alphabetisch dahinter
-    verlinkt = re.findall(r"\]\(([a-z0-9_-]+\.md)\)", (DOCS / pfad / "index.md").read_text(encoding="utf-8"))
-    rang = {n: i for i, n in reversed(list(enumerate(verlinkt)))}
-    dateien = sorted((DOCS / pfad).glob("*.md"), key=lambda d: (rang.get(d.name, len(rang)), d.name))
-    for datei in dateien:
-        if datei.name != "index.md":
-            zeilen.append(f"{ein}{{ {q(titel(datei))} = {q(pfad + '/' + datei.name)} }},")
+    verlinkt = list(dict.fromkeys(LINK.findall((DOCS / pfad / "index.md").read_text(encoding="utf-8"))))
+    vorhanden = {d.name for d in (DOCS / pfad).glob("*.md") if d.name != "index.md"}
+    vorhanden |= {f"{d.name}/index.md" for d in (DOCS / pfad).iterdir() if d.is_dir() and (d / "index.md").is_file()}
+    for rest in sorted(vorhanden - set(verlinkt)):
+        fehler.append(f"docs/{pfad}/{rest} ist auf docs/{pfad}/index.md nicht verlinkt und fehlt im Menü")
+    for ziel in verlinkt:
+        if ziel not in vorhanden:
+            continue
+        if ziel.endswith("/index.md"):
+            unter = f"{pfad}/{ziel[:-len('/index.md')]}"
+            zeilen.append(f"{ein}{{ {q(titel(DOCS / unter / 'index.md'))} = [")
+            zeilen += ordner(unter, tiefe + 1)
+            zeilen.append(f"{ein}] }},")
+        else:
+            zeilen.append(f"{ein}{{ {q(titel(DOCS / pfad / ziel))} = {q(pfad + '/' + ziel)} }},")
     return zeilen
 
 
@@ -54,15 +59,7 @@ def nav():
             zeilen.append(f"  {{ {q(name)} = {q(ziel)} }},")
             continue
         zeilen.append(f"  {{ {q(name)} = [")
-        if ziel in FLACH:
-            zeilen += ordner(ziel, 2)
-            zeilen.append("  ] },")
-            continue
-        zeilen.append(f"    {q(ziel + '/index.md')},")
-        for teil in REIHENFOLGE[ziel]:
-            zeilen.append(f"    {{ {q(titel(DOCS / ziel / teil / 'index.md'))} = [")
-            zeilen += ordner(f"{ziel}/{teil}", 3)
-            zeilen.append("    ] },")
+        zeilen += ordner(ziel, 2)
         zeilen.append("  ] },")
     zeilen.append("]")
     return "\n".join(zeilen)
@@ -71,10 +68,8 @@ def nav():
 def main():
     text = TOML.read_text(encoding="utf-8")
     neu = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", lambda m: m.group(1) + nav() + m.group(2), text, flags=re.S)
-    fehlend = [d for d in REIHENFOLGE if d not in FLACH for t in (DOCS / d).iterdir()
-               if t.is_dir() and t.name not in REIHENFOLGE[d]]
-    if fehlend:
-        sys.exit(f"Ordner ohne Platz in REIHENFOLGE: {fehlend}")
+    if fehler:
+        sys.exit("\n".join(fehler))
     if "--check" in sys.argv:
         if neu != text:
             sys.exit("Navigation in zensical.toml ist veraltet. Bitte python scripts/gen_nav.py ausführen.")

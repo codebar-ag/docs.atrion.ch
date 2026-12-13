@@ -4,7 +4,7 @@ Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen
 
 ## Wer darf das
 
-Nur die Administration (Rolle **Administrator** im Benutzerformular).
+Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 ## Schritte
 

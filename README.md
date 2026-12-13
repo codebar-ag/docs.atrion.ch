@@ -15,7 +15,7 @@ zensical serve          # http://localhost:8000
 | Pfad | Inhalt |
 |---|---|
 | `docs/einrichtung/` | Weg der Kundin zu Atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
-| `docs/benutzer/<gruppe>/` | Odoo-Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Gruppen: `anmeldung-und-sicherheit`, `persoenliche-einstellungen`, `arbeiten-mit-atrion`, `zusammenarbeit`, `administration` |
+| `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
 | `docs/module/<modul>.md` | Je Atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
 | `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
@@ -52,7 +52,7 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 ## Neue Seite anlegen
 
 1. In `scripts/capture_screenshots.py` eine Funktion mit `@seite` ergänzen, die die Schritte ausführt und je Schritt `a.bild(...)` aufruft.
-2. Markdown-Datei unter `docs/benutzer/<gruppe>/<slug>.md` anlegen: Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
+2. Markdown-Datei im passenden Thema anlegen, zum Beispiel `docs/benutzer/im-alltag/finden-und-ordnen/<slug>.md`, und auf der `index.md` des Themas als Karte verlinken. Die Datei enthält Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
 3. Eintrag in `docs/register.yaml` ergänzen (mit `modul:`, wenn die Funktion aus einem bestimmten Modul kommt) und die Seite auf `index.md` des Bereichs verlinken (bestimmt die Reihenfolge im Menü).
 4. `python scripts/gen_nav.py` ausführen.
 5. `python scripts/check_docs.py && zensical build --strict` muss grün sein.

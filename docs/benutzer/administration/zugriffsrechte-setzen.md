@@ -4,7 +4,7 @@ Festlegen, was eine Person in Atrion sehen und tun darf.
 
 ## Wer darf das
 
-Nur die Administration (Rolle **Administrator** im Benutzerformular).
+Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 ## Schritte
 
