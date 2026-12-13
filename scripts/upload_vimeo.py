@@ -56,7 +56,7 @@ def anfrage(methode, url, daten=None, kopf=None, roh=None, fehler_ok=False):
 def id_eintragen(slug, vid):
     text, neu, aktuell = REGISTER.read_text(encoding="utf-8").splitlines(), [], None
     for zeile in text:
-        m = re.match(r"  seite: benutzer/[^/]+/(\S+)", zeile)
+        m = re.match(r"  seite: (?:benutzer/[^/]+|einrichtung)/(\S+)", zeile)
         if m:
             aktuell = m.group(1)
         if aktuell == slug and zeile.startswith("  vimeo:"):
@@ -90,7 +90,7 @@ def ordner_uri(name):
 
 def einbetten(slug, vid, titel):
     """Video nach den Schritten auf der Seite einbetten (ersetzt eine frühere Einbettung)."""
-    seite = next((ROOT / "docs" / "benutzer").glob(f"*/{slug}.md"))
+    seite = next(d for d in [*(ROOT / "docs" / "benutzer").glob(f"*/{slug}.md"), ROOT / "docs" / "einrichtung" / f"{slug}.md"] if d.is_file())
     text = re.sub(r"<!-- video -->.*?<!-- /video -->\n*", "", seite.read_text(encoding="utf-8"), flags=re.S)
     block = (f'<!-- video -->\n<div class="atrion-video"><iframe src="https://player.vimeo.com/video/{vid}'
              f'?dnt=1&title=0&byline=0&portrait=0" title="Video: {titel}" allow="fullscreen; picture-in-picture" '
