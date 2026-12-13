@@ -1,5 +1,5 @@
 ---
-description: "Das Konto zusätzlich mit einem Code aus einer Authenticator-App schützen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Das Konto zusätzlich mit einem Code aus einer Authenticator-App schützen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Zwei-Faktor-Anmeldung einrichten
@@ -32,4 +32,4 @@ Alle angemeldeten Personen.
 
 - Geeignet sind zum Beispiel Microsoft Authenticator, Google Authenticator oder ein Passwortmanager mit Codes.
 - Klappt das Scannen nicht, zeigt **Scannen klappt nicht?** den Schlüssel zum Abtippen.
-- Ab der nächsten Anmeldung fragt Atrion nach dem Passwort auch nach dem Code, siehe [Mit zweitem Faktor anmelden](zwei-faktor-anmelden.md).
+- Ab der nächsten Anmeldung fragt atrion nach dem Passwort auch nach dem Code, siehe [Mit zweitem Faktor anmelden](zwei-faktor-anmelden.md).

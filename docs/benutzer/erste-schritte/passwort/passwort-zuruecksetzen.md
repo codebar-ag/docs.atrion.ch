@@ -1,5 +1,5 @@
 ---
-description: "Ein neues Passwort setzen, wenn du dein Passwort vergessen hast. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Ein neues Passwort setzen, wenn du dein Passwort vergessen hast. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Passwort zurücksetzen

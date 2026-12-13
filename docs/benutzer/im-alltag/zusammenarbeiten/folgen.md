@@ -1,5 +1,5 @@
 ---
-description: "Bei Änderungen und Nachrichten zu einem Eintrag benachrichtigt werden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Bei Änderungen und Nachrichten zu einem Eintrag benachrichtigt werden. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Datensätzen folgen

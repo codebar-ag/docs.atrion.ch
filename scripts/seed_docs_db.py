@@ -13,12 +13,12 @@ from odoo.tools.misc import file_path
 
 E = os.environ
 LANG, TZ = "de_CH", "Europe/Zurich"
-FIRMA = "Project Atrion AG"
+FIRMA = "Project atrion GmbH"
 
 for code in ("de_CH", "en_GB", "fr_CH", "it_IT"):
     env["res.lang"]._activate_and_install_lang(code)
 
-# Firma mit Atrion-Branding
+# Firma mit atrion-Branding
 chf = env.ref("base.CHF")
 chf.active = True
 firma = env.ref("base.main_company")

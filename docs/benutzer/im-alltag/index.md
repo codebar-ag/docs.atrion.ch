@@ -1,10 +1,10 @@
 ---
-description: "Sich in Atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten."
+description: "Sich in atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten."
 ---
 
 # Im Alltag
 
-Sich in Atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten.
+Sich in atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten.
 
 <div class="atrion-karten" markdown>
 [**Navigieren** Apps, Menüs, Befehlspalette, Tastaturkürzel und Ansichten.](navigieren/index.md)

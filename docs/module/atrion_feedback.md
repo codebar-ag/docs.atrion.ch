@@ -2,12 +2,12 @@
 modul: atrion_feedback
 version: 20.0.1.0.0
 quelle: 686f89550f82205ea5e2122d05660f47bec2951f
-description: "Atrion-App Feedback: Damit meldest du ein Problem oder einen Wunsch direkt aus Atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist."
+description: "atrion-App Feedback: Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist."
 ---
 
-# Atrion Feedback
+# atrion Feedback
 
-Damit meldest du ein Problem oder einen Wunsch direkt aus Atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist.
+Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist.
 
 ## Zweck
 
@@ -15,7 +15,7 @@ Eine Rückmeldung kommt mit allem an, was man zum Nachvollziehen braucht: wer si
 
 ## Installation
 
-Unter **Apps** nach *Atrion Feedback* suchen und installieren.
+Unter **Apps** nach *atrion Feedback* suchen und installieren.
 
 ## Funktionen
 

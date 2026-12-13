@@ -1,5 +1,5 @@
 ---
-description: "Mehrere Einträge auf einmal markieren und gemeinsam bearbeiten. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Mehrere Einträge auf einmal markieren und gemeinsam bearbeiten. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Mehrere Datensätze auswählen und bearbeiten
@@ -23,4 +23,4 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 ## Hinweise
 
 - Mit dem Kästchen in der Kopfzeile markierst du alle Einträge der Seite.
-- Wenn du in einer markierten Zeile ein Feld änderst, fragt Atrion, ob die Änderung für alle markierten Einträge gelten soll.
+- Wenn du in einer markierten Zeile ein Feld änderst, fragt atrion, ob die Änderung für alle markierten Einträge gelten soll.

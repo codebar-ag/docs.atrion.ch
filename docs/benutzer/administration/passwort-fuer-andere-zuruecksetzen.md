@@ -1,5 +1,5 @@
 ---
-description: "Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen senden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen senden. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Passwort einer Person zurücksetzen

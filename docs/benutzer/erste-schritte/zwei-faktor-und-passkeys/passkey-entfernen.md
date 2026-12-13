@@ -1,5 +1,5 @@
 ---
-description: "Einen Passkey löschen, zum Beispiel wenn du ein Gerät nicht mehr verwendest. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Einen Passkey löschen, zum Beispiel wenn du ein Gerät nicht mehr verwendest. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Passkey entfernen
@@ -16,9 +16,9 @@ Alle angemeldeten Personen.
 
     ![Öffne über dein Profilbild Meine Präferenzen, Reiter Sicherheit](../../../assets/screenshots/passkey-entfernen/01-menue.png)
 
-2. Atrion fragt zur Sicherheit nach deiner Identität. Klicke auf **Passkey verwenden** und bestätige auf deinem Gerät, oder wähle **Passwort verwenden**.
+2. atrion fragt zur Sicherheit nach deiner Identität. Klicke auf **Passkey verwenden** und bestätige auf deinem Gerät, oder wähle **Passwort verwenden**.
 
-    ![Atrion fragt zur Sicherheit nach deiner Identität](../../../assets/screenshots/passkey-entfernen/02-bestaetigen.png)
+    ![atrion fragt zur Sicherheit nach deiner Identität](../../../assets/screenshots/passkey-entfernen/02-bestaetigen.png)
 
 3. Der Passkey steht nicht mehr unter **Passkeys**; mit diesem Gerät meldest du dich wieder mit Passwort an.
 

@@ -1,5 +1,5 @@
 ---
-description: "Neue Nachrichten und Erwähnungen an einem Ort sehen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Neue Nachrichten und Erwähnungen an einem Ort sehen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Posteingang und Erwähnungen

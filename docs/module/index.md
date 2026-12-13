@@ -1,14 +1,14 @@
 ---
-description: "Zu jeder Atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf."
+description: "Zu jeder atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf."
 ---
 
 # Apps
 
-Zu jeder Atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf.
+Zu jeder atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf.
 
 | App | Wozu |
 |---|---|
-| [Atrion Pre-check](atrion_precheck.md) | Prüft, ob eine Odoo-Datenbank alles hat, was Atrion braucht. |
-| [Atrion Feedback](atrion_feedback.md) | Ein Problem oder einen Wunsch mit Bild direkt aus Atrion melden. |
+| [atrion Pre-check](atrion_precheck.md) | Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht. |
+| [atrion Feedback](atrion_feedback.md) | Ein Problem oder einen Wunsch mit Bild direkt aus atrion melden. |
 
-Wie du Atrion im Alltag bedienst, steht unter [Benutzer](../benutzer/index.md), wie du es einrichtest unter [Einrichtung](../einrichtung/index.md).
+Wie du atrion im Alltag bedienst, steht unter [Benutzer](../benutzer/index.md), wie du es einrichtest unter [Einrichtung](../einrichtung/index.md).

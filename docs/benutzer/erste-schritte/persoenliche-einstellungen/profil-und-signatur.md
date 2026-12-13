@@ -1,5 +1,5 @@
 ---
-description: "Foto, Kontaktangaben und E-Mail-Signatur pflegen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Foto, Kontaktangaben und E-Mail-Signatur pflegen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Profil und E-Mail-Signatur
@@ -18,4 +18,4 @@ Alle angemeldeten Personen.
 
 ## Hinweise
 
-- Die Signatur wird an Nachrichten angehängt, die du aus Atrion versendest.
+- Die Signatur wird an Nachrichten angehängt, die du aus atrion versendest.

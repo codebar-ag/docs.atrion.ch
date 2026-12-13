@@ -1,5 +1,5 @@
 ---
-description: "Knöpfe und Menüs ohne Maus bedienen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Knöpfe und Menüs ohne Maus bedienen. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Tastaturkürzel
@@ -12,7 +12,7 @@ Alle angemeldeten Personen.
 
 ## Schritte
 
-1. Halte auf einer beliebigen Seite **Alt** gedrückt (Mac: **Ctrl**). Atrion blendet zu jedem Knopf und Menü den Buchstaben ein. Drücke zusätzlich den Buchstaben, um ihn auszulösen.
+1. Halte auf einer beliebigen Seite **Alt** gedrückt (Mac: **Ctrl**). atrion blendet zu jedem Knopf und Menü den Buchstaben ein. Drücke zusätzlich den Buchstaben, um ihn auszulösen.
 
     ![Halte auf einer beliebigen Seite Alt gedrückt (Mac: Ctrl)](../../../assets/screenshots/tastaturkuerzel/01-ueberlagerung.png)
 

@@ -1,5 +1,5 @@
 ---
-description: "Ohne Passwort anmelden, mit dem Passkey deines Geräts. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Ohne Passwort anmelden, mit dem Passkey deines Geräts. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Mit Passkey anmelden

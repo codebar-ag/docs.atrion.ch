@@ -1,5 +1,5 @@
 ---
-description: "Das eigene Passwort ändern, wenn du angemeldet bist. So geht es in Atrion, Schritt für Schritt mit Bildern."
+description: "Das eigene Passwort ändern, wenn du angemeldet bist. So geht es in atrion, Schritt für Schritt mit Bildern."
 ---
 
 # Passwort ändern

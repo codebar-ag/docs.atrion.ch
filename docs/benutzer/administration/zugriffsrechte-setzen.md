@@ -1,10 +1,10 @@
 ---
-description: "Festlegen, was eine Person in Atrion sehen und tun darf. Schritt für Schritt mit Bildern."
+description: "Festlegen, was eine Person in atrion sehen und tun darf. Schritt für Schritt mit Bildern."
 ---
 
 # Zugriffsrechte setzen
 
-Festlegen, was eine Person in Atrion sehen und tun darf.
+Festlegen, was eine Person in atrion sehen und tun darf.
 
 ## Wer darf das
 

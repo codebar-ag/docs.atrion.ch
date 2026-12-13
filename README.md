@@ -1,6 +1,6 @@
 # docs.atrion.ch
 
-Öffentliche Dokumentation von Atrion, der offenen Liegenschaftsverwaltung auf Odoo 20. Gebaut mit [Zensical](https://zensical.org), Inhalte in Markdown, veröffentlicht über GitHub Pages.
+Öffentliche Dokumentation von atrion, der offenen Liegenschaftsverwaltung auf Odoo 20. Gebaut mit [Zensical](https://zensical.org), Inhalte in Markdown, veröffentlicht über GitHub Pages.
 
 ## Lokal starten
 
@@ -14,21 +14,21 @@ zensical serve          # http://localhost:8000
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/einrichtung/` | Weg der Kundin zu Atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
-| `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
-| `docs/module/<modul>.md` | Je Atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
+| `docs/einrichtung/` | Weg der Kundin zu atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
+| `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
+| `docs/module/<modul>.md` | Je atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
 | `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
-| `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden Atrion-Instanz auf |
+| `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden atrion-Instanz auf |
 | `scripts/upload_vimeo.py` | Lädt geänderte Videos auf Vimeo und bettet sie ein |
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` |
 
-Dokumentiert wird nur, was in Atrion schon bedienbar ist. Neue Bereiche kommen mit den Atrion-Apps dazu.
+Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
 
 ## Seitenarten
 
@@ -38,7 +38,7 @@ Dokumentiert wird nur, was in Atrion schon bedienbar ist. Neue Bereiche kommen m
 | `einrichtung/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `einrichtung/index.md` |
 | `module/` | Zweck, Installation, Funktionen, Einstellungen, Rechte | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
 
-Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder Atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).
+Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).
 
 ## Abgleich mit core.atrion.ch
 
@@ -68,7 +68,7 @@ odoo-bin -c docs-odoo.conf -d odoo_atrion_docs -i <Module der Instanz> --stop-af
 ATRION_PASSWORD=… odoo-bin shell -c docs-odoo.conf -d odoo_atrion_docs --no-http < ../docs.atrion/scripts/seed_docs_db.py
 ```
 
-`scripts/seed_docs_db.py` legt die Firma **Project Atrion AG** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Das Passwort kommt nur aus `ATRION_PASSWORD`.
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Das Passwort kommt nur aus `ATRION_PASSWORD`.
 
 ```bash
 pip install playwright pyyaml pillow   # Chromium: playwright install chromium
@@ -100,7 +100,7 @@ Videos liegen nicht im Repo. Nach den Screenshots:
 ```bash
 pip install imageio-ffmpeg             # falls kein ffmpeg installiert ist
 python scripts/capture_screenshots.py --videos ../docs-videos           # nur geänderte Abläufe
-VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos --ordner "Atrion Dokumentation"
+VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos --ordner "atrion Dokumentation"
 ```
 
 Das Capture-Skript nimmt jeden geänderten Ablauf mit mindestens drei Schritten auf (1440 × 900, ruhiges Tempo; QR-Codes, Schlüssel und Codes sind ausgeblendet), wandelt ihn in MP4 (H.264, yuv420p, faststart) um und führt `videos.csv` (slug, Titel, Seite, Dauer, Datei).
@@ -117,7 +117,9 @@ Das Capture-Skript nimmt jeden geänderten Ablauf mit mindestens drei Schritten 
 
 ## Schreibregeln
 
-Die Doku ist für Kundinnen und Kunden: Verwaltungen, die Atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören höchstens unter `technik/`.
+Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören höchstens unter `technik/`.
+
+Der Produktname heisst immer **atrion**, klein geschrieben, auch am Satzanfang, in Titeln und in Illustrationen (CI-Regel R13). Das gilt auch im Firmennamen: «Project atrion GmbH».
 
 Deutsch (de_CH) ist die Leitsprache, ohne ß. Natürliche, ganze Sätze in der Du-Form, kurz und klar, Tabellen wo sie helfen. Für Abläufe, Status und Rollen eine Illustration statt Mermaid (Skill `atrion-illustration`).
 
@@ -133,7 +135,7 @@ git fetch origin && git push origin origin/main:production   # main live schalte
 
 Jeder Push auf `production` baut und veröffentlicht auf GitHub Pages. Einstellungen dazu: *Pages → Source: GitHub Actions*, Custom domain `docs.atrion.ch`, und unter *Environments → github-pages → Deployment branches* muss `production` erlaubt sein.
 
-Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt oder eine Seite keine passende `description` hat.
+Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt, eine Seite keine passende `description` hat oder der Produktname nicht klein geschrieben ist.
 
 ## Lizenz
 

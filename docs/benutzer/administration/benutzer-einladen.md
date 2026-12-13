@@ -1,10 +1,10 @@
 ---
-description: "Eine neue Person per E-Mail zu Atrion einladen. Schritt für Schritt mit Bildern."
+description: "Eine neue Person per E-Mail zu atrion einladen. Schritt für Schritt mit Bildern."
 ---
 
 # Person einladen
 
-Eine neue Person per E-Mail zu Atrion einladen.
+Eine neue Person per E-Mail zu atrion einladen.
 
 ## Wer darf das
 
