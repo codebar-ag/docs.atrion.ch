@@ -33,7 +33,7 @@
   <meta name="twitter:description" content="{{ text | e }}">
   <meta name="twitter:image" content="{{ bild }}">
   {%- if startseite %}
-  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Project Atrion"}} | tojson }}</script>
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Project atrion GmbH"}} | tojson }}</script>
   {%- elif page.canonical_url %}
   {%- set ns = namespace(items=[{"@type": "ListItem", "position": 1, "name": "Start", "item": config.site_url}]) %}
   {%- for a in page.ancestors | reverse %}

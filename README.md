@@ -68,7 +68,7 @@ odoo-bin -c docs-odoo.conf -d odoo_atrion_docs -i <Module der Instanz> --stop-af
 ATRION_PASSWORD=… odoo-bin shell -c docs-odoo.conf -d odoo_atrion_docs --no-http < ../docs.atrion/scripts/seed_docs_db.py
 ```
 
-`scripts/seed_docs_db.py` legt die Firma **Project Atrion AG** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Das Passwort kommt nur aus `ATRION_PASSWORD`.
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Das Passwort kommt nur aus `ATRION_PASSWORD`.
 
 ```bash
 pip install playwright pyyaml pillow   # Chromium: playwright install chromium
@@ -119,7 +119,7 @@ Das Capture-Skript nimmt jeden geänderten Ablauf mit mindestens drei Schritten 
 
 Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören höchstens unter `technik/`.
 
-Der Produktname heisst immer **atrion**, klein geschrieben, auch am Satzanfang, in Titeln und in Illustrationen (CI-Regel R13). Nur der Firmenname «Project Atrion» bleibt gross.
+Der Produktname heisst immer **atrion**, klein geschrieben, auch am Satzanfang, in Titeln und in Illustrationen (CI-Regel R13). Das gilt auch im Firmennamen: «Project atrion GmbH».
 
 Deutsch (de_CH) ist die Leitsprache, ohne ß. Natürliche, ganze Sätze in der Du-Form, kurz und klar, Tabellen wo sie helfen. Für Abläufe, Status und Rollen eine Illustration statt Mermaid (Skill `atrion-illustration`).
 
@@ -135,7 +135,7 @@ git fetch origin && git push origin origin/main:production   # main live schalte
 
 Jeder Push auf `production` baut und veröffentlicht auf GitHub Pages. Einstellungen dazu: *Pages → Source: GitHub Actions*, Custom domain `docs.atrion.ch`, und unter *Environments → github-pages → Deployment branches* muss `production` erlaubt sein.
 
-Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt, eine Seite keine passende `description` hat oder «Atrion» gross geschrieben ist.
+Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt, eine Seite keine passende `description` hat oder der Produktname nicht klein geschrieben ist.
 
 ## Lizenz
 
