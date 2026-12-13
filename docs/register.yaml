@@ -241,9 +241,6 @@
 - funktion: modul.atrion_precheck
   seite: module/atrion_precheck
   modul: atrion_precheck
-- funktion: modul.atrion_theme
-  seite: module/atrion_theme
-  modul: atrion_theme
 - funktion: modul.atrion_feedback
   seite: module/atrion_feedback
   modul: atrion_feedback

@@ -19,7 +19,7 @@ REIHENFOLGE = {
     "technik": [],
 }
 FLACH = {"einrichtung", "module"}
-OBEN = [("Start", "index.md"), ("Einrichtung", "einrichtung"), ("Benutzer", "benutzer"), ("Module", "module"),
+OBEN = [("Start", "index.md"), ("Einrichtung", "einrichtung"), ("Benutzer", "benutzer"), ("Apps", "module"),
         ("Technik", "technik/index.md")]
 
 

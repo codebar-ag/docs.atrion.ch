@@ -6,43 +6,26 @@ quelle: 686f89550f82205ea5e2122d05660f47bec2951f
 
 # Atrion Feedback
 
-Lädt das Feedback-Widget von codebar in die Oberfläche, damit angemeldete Personen ein Problem mit Nachricht und markiertem Screenshot melden können.
+Damit meldest du ein Problem oder einen Wunsch direkt aus Atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist.
 
 ## Zweck
 
-Rückmeldungen kommen mit Bild und Kontext an: Wer meldet, auf welcher Instanz und Datenbank, dazu Fehler aus der Browser-Konsole und fehlgeschlagene Anfragen.
+Eine Rückmeldung kommt mit allem an, was man zum Nachvollziehen braucht: wer sie geschickt hat, auf welcher Seite und mit welchen Fehlermeldungen. Du musst nichts erklären, was man auf dem Bild sieht.
 
 ## Installation
 
-Unter **Apps** nach *Atrion Feedback* suchen und installieren. Hängt an `web` und `base_setup` und funktioniert auf jeder Odoo-20-Datenbank, auch ohne Atrion.
+Unter **Apps** nach *Atrion Feedback* suchen und installieren.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| Rückmeldung senden | Knopf in der Ecke der Oberfläche, nur für angemeldete Personen |
+| Rückmeldung senden | Knopf in der Ecke der Oberfläche, sobald du angemeldet bist |
 
 ## Einstellungen
 
-**Einstellungen › Allgemeine Einstellungen › Feedback**:
-
-| Feld | Systemparameter | Bedeutung |
-|---|---|---|
-| Feedback Project Key | `atrion_feedback.project_key` | Schlüssel von codebar; leer schaltet das Widget aus |
-| Feedback Endpoint | `atrion_feedback.endpoint` | Standard `https://feedback.codebar.ch` |
-| Feedback Instance | `atrion_feedback.instance` | Name der Instanz, wird mit jeder Rückmeldung gesendet |
-
-Das Widget erscheint nur auf Adressen, die codebar für das Projekt freigegeben hat.
+Unter **Einstellungen › Allgemeine Einstellungen › Feedback** trägt die Administration den Schlüssel ein, den sie von codebar erhalten hat. Ohne Schlüssel ist der Knopf ausgeblendet.
 
 ## Rechte
 
-Alle angemeldeten Personen sehen das Widget. Die Einstellungen ändert die Administration.
-
-## Technik
-
-| Teil | Inhalt |
-|---|---|
-| Übergeben werden | Name und E-Mail der Person, Sprache, Instanz und Datenbank |
-| Vorlagen | `views/feedback_templates.xml`, `views/res_config_settings_views.xml` |
-| Abhängigkeiten | `web`, `base_setup` |
-| Übersetzungen | Deutsch, Französisch, Italienisch |
+Alle angemeldeten Personen können Rückmeldungen senden. Die Einstellungen ändert die Administration.
