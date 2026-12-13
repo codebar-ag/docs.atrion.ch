@@ -15,7 +15,7 @@ zensical serve          # http://localhost:8000
 | Pfad | Inhalt |
 |---|---|
 | `docs/einrichtung/` | Weg der Kundin zu Atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
-| `docs/benutzer/<gruppe>/` | Odoo-Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Gruppen: `anmeldung-und-sicherheit`, `persoenliche-einstellungen`, `arbeiten-mit-atrion`, `zusammenarbeit`, `administration` |
+| `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in Atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
 | `docs/module/<modul>.md` | Je Atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
 | `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
@@ -52,7 +52,7 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 ## Neue Seite anlegen
 
 1. In `scripts/capture_screenshots.py` eine Funktion mit `@seite` ergänzen, die die Schritte ausführt und je Schritt `a.bild(...)` aufruft.
-2. Markdown-Datei unter `docs/benutzer/<gruppe>/<slug>.md` anlegen: Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
+2. Markdown-Datei im passenden Thema anlegen, zum Beispiel `docs/benutzer/im-alltag/finden-und-ordnen/<slug>.md`, und auf der `index.md` des Themas als Karte verlinken. Die Datei enthält Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
 3. Eintrag in `docs/register.yaml` ergänzen (mit `modul:`, wenn die Funktion aus einem bestimmten Modul kommt) und die Seite auf `index.md` des Bereichs verlinken (bestimmt die Reihenfolge im Menü).
 4. `python scripts/gen_nav.py` ausführen.
 5. `python scripts/check_docs.py && zensical build --strict` muss grün sein.
@@ -121,6 +121,8 @@ Die Doku ist für Kundinnen und Kunden: Verwaltungen, die Atrion einrichten und 
 
 Deutsch (de_CH) ist die Leitsprache, ohne ß. Natürliche, ganze Sätze in der Du-Form, kurz und klar, Tabellen wo sie helfen. Für Abläufe, Status und Rollen eine Illustration statt Mermaid (Skill `atrion-illustration`).
 
+Jede Seite hat im Frontmatter eine `description` mit 50 bis 160 Zeichen: Sie erscheint in Google und in Link-Vorschauen (Teams, LinkedIn, Slack). Ein bis zwei Sätze, was die Seite zeigt, mit dem Wort, nach dem man sucht. Titel, Vorschaubild (`assets/images/social.png`), Brotkrumen für Google und `robots.txt` kommen aus `overrides/main.html` und `docs/robots.txt`.
+
 ## CI und Veröffentlichung
 
 Jeder Pull Request prüft Register, Pflichtabschnitte, Screenshots, Links und Navigation und baut die Website im Strict-Modus. `main` ist der Arbeitsstand: Pull Requests gehen nach `main`, die CI prüft und baut, veröffentlicht aber nicht. Veröffentlicht wird nur der Branch `production`:
@@ -131,7 +133,7 @@ git fetch origin && git push origin origin/main:production   # main live schalte
 
 Jeder Push auf `production` baut und veröffentlicht auf GitHub Pages. Einstellungen dazu: *Pages → Source: GitHub Actions*, Custom domain `docs.atrion.ch`, und unter *Environments → github-pages → Deployment branches* muss `production` erlaubt sein.
 
-Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, oder ein Link oder Bild ins Leere zeigt.
+Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt oder eine Seite keine passende `description` hat.
 
 ## Lizenz
 

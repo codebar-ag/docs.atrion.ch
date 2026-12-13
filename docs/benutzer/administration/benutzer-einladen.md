@@ -1,10 +1,14 @@
-# Benutzer:in einladen
+---
+description: "Eine neue Person per E-Mail zu Atrion einladen. Schritt für Schritt mit Bildern."
+---
+
+# Person einladen
 
 Eine neue Person per E-Mail zu Atrion einladen.
 
 ## Wer darf das
 
-Nur die Administration (Rolle **Administrator** im Benutzerformular).
+Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 ## Schritte
 
@@ -14,5 +18,5 @@ Nur die Administration (Rolle **Administrator** im Benutzerformular).
 
 ## Hinweise
 
-- Ausstehende Einladungen erscheinen darunter, bis die Person sich zum ersten Mal anmeldet.
-- Rechte vergibst du danach im Benutzerformular, siehe [Zugriffsrechte setzen](zugriffsrechte-setzen.md).
+- Offene Einladungen stehen darunter, bis sich die Person zum ersten Mal anmeldet.
+- Was die Person darf, legst du danach fest, siehe [Zugriffsrechte setzen](zugriffsrechte-setzen.md).

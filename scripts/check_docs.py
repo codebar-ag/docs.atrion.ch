@@ -19,6 +19,8 @@ Prüft:
   R11 Illustrationen in docs/assets/illustration/ sind SVG mit class="atrion-illustration",
       role="img", viewBox, <title> und <desc>, ohne eigene Farben, Schriften oder <style>
       (Farben nur über die ai-Klassen in atrion.css), und jede wird auf einer Seite eingebettet.
+  R12 Jede Seite hat im Frontmatter eine description mit 50 bis 160 Zeichen (Suchmaschinen und
+      Link-Vorschauen), und docs/robots.txt verweist auf die Sitemap.
 """
 import hashlib
 import json
@@ -129,6 +131,19 @@ for svg in sorted(ILLU.glob("*")) if ILLU.exists() else []:
         fehler.append(f"R11 Eigene Farben oder Schriften, bitte ai-Klassen verwenden: {name}")
     if svg.name not in eingebettet:
         fehler.append(f"R11 Illustration wird nirgends eingebettet: {name}")
+
+# R12: Beschreibung für Suchmaschinen
+for datei in sorted(DOCS.rglob("*.md")):
+    rel = datei.relative_to(DOCS).as_posix()
+    fm = FRONTMATTER.match(datei.read_text(encoding="utf-8"))
+    beschreibung = str(((yaml.safe_load(fm.group(1)) or {}) if fm else {}).get("description") or "").strip()
+    if not beschreibung:
+        fehler.append(f"R12 description im Frontmatter fehlt: docs/{rel}")
+    elif not 50 <= len(beschreibung) <= 160:
+        fehler.append(f"R12 description hat {len(beschreibung)} Zeichen, erlaubt sind 50 bis 160: docs/{rel}")
+robots = DOCS / "robots.txt"
+if not robots.is_file() or "Sitemap: https://docs.atrion.ch/sitemap.xml" not in robots.read_text(encoding="utf-8"):
+    fehler.append("R12 docs/robots.txt fehlt oder verweist nicht auf die Sitemap")
 
 # R7/R8: Medien
 lock_datei = DOCS / "media.lock.json"

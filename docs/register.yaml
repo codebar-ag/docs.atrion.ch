@@ -1,221 +1,221 @@
 # Register: Funktion -> Seite, Kontexthilfe-Sichten, Screenshot-Ordner und Vimeo-ID (leer, bis das Video hochgeladen ist).
 # Screenshots erzeugt scripts/capture_screenshots.py.
 - funktion: anmeldung-und-sicherheit.anmelden
-  seite: benutzer/anmeldung-und-sicherheit/anmelden
+  seite: benutzer/erste-schritte/anmelden-und-abmelden/anmelden
   sichten:
   - vorlage:web.login
   screenshots: assets/screenshots/anmelden
   vimeo: "1234424919"
 - funktion: anmeldung-und-sicherheit.abmelden
-  seite: benutzer/anmeldung-und-sicherheit/abmelden
+  seite: benutzer/erste-schritte/anmelden-und-abmelden/abmelden
   sichten:
   - Benutzermenü
   screenshots: assets/screenshots/abmelden
   vimeo: ''
 - funktion: anmeldung-und-sicherheit.alle-geraete-abmelden
-  seite: benutzer/anmeldung-und-sicherheit/alle-geraete-abmelden
+  seite: benutzer/erste-schritte/anmelden-und-abmelden/alle-geraete-abmelden
   sichten:
   - base.view_users_form_simple_modif
   screenshots: assets/screenshots/alle-geraete-abmelden
   vimeo: ''
 - funktion: anmeldung-und-sicherheit.passwort-zuruecksetzen
-  seite: benutzer/anmeldung-und-sicherheit/passwort-zuruecksetzen
+  seite: benutzer/erste-schritte/passwort/passwort-zuruecksetzen
   sichten:
   - vorlage:auth_signup.reset_password
   screenshots: assets/screenshots/passwort-zuruecksetzen
   vimeo: ''
 - funktion: anmeldung-und-sicherheit.passwort-aendern
-  seite: benutzer/anmeldung-und-sicherheit/passwort-aendern
+  seite: benutzer/erste-schritte/passwort/passwort-aendern
   sichten:
   - base.change_password_own_form
   screenshots: assets/screenshots/passwort-aendern
   vimeo: "1234425112"
 - funktion: anmeldung-und-sicherheit.zwei-faktor-einrichten
-  seite: benutzer/anmeldung-und-sicherheit/zwei-faktor-einrichten
+  seite: benutzer/erste-schritte/zwei-faktor-und-passkeys/zwei-faktor-einrichten
   sichten:
   - auth_totp.view_totp_wizard
   screenshots: assets/screenshots/zwei-faktor-einrichten
   vimeo: "1234425132"
 - funktion: anmeldung-und-sicherheit.zwei-faktor-anmelden
-  seite: benutzer/anmeldung-und-sicherheit/zwei-faktor-anmelden
+  seite: benutzer/erste-schritte/zwei-faktor-und-passkeys/zwei-faktor-anmelden
   screenshots: assets/screenshots/zwei-faktor-anmelden
   vimeo: ''
 - funktion: anmeldung-und-sicherheit.passkey-einrichten
-  seite: benutzer/anmeldung-und-sicherheit/passkey-einrichten
+  seite: benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-einrichten
   screenshots: assets/screenshots/passkey-einrichten
   vimeo: "1234425160"
 - funktion: anmeldung-und-sicherheit.passkey-anmelden
-  seite: benutzer/anmeldung-und-sicherheit/passkey-anmelden
+  seite: benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-anmelden
   screenshots: assets/screenshots/passkey-anmelden
   vimeo: ''
 - funktion: anmeldung-und-sicherheit.passkey-entfernen
-  seite: benutzer/anmeldung-und-sicherheit/passkey-entfernen
+  seite: benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-entfernen
   screenshots: assets/screenshots/passkey-entfernen
   vimeo: ''
 - funktion: persoenliche-einstellungen.sprache-wechseln
-  seite: benutzer/persoenliche-einstellungen/sprache-wechseln
+  seite: benutzer/erste-schritte/persoenliche-einstellungen/sprache-wechseln
   sichten:
   - base.view_users_form_simple_modif
   screenshots: assets/screenshots/sprache-wechseln
   vimeo: ''
 - funktion: persoenliche-einstellungen.zeitzone-einstellen
-  seite: benutzer/persoenliche-einstellungen/zeitzone-einstellen
+  seite: benutzer/erste-schritte/persoenliche-einstellungen/zeitzone-einstellen
   sichten:
   - base.view_users_form_simple_modif
   screenshots: assets/screenshots/zeitzone-einstellen
   vimeo: ''
 - funktion: persoenliche-einstellungen.profil-und-signatur
-  seite: benutzer/persoenliche-einstellungen/profil-und-signatur
+  seite: benutzer/erste-schritte/persoenliche-einstellungen/profil-und-signatur
   sichten:
   - base.view_users_form_simple_modif
   screenshots: assets/screenshots/profil-und-signatur
   vimeo: ''
 - funktion: persoenliche-einstellungen.benachrichtigungen
-  seite: benutzer/persoenliche-einstellungen/benachrichtigungen
+  seite: benutzer/erste-schritte/persoenliche-einstellungen/benachrichtigungen
   sichten:
   - base.view_users_form_simple_modif
   screenshots: assets/screenshots/benachrichtigungen
   vimeo: ''
 - funktion: persoenliche-einstellungen.darstellung
-  seite: benutzer/persoenliche-einstellungen/darstellung
+  seite: benutzer/erste-schritte/persoenliche-einstellungen/darstellung
   sichten:
   - Benutzermenü
   screenshots: assets/screenshots/darstellung
   vimeo: ''
 - funktion: arbeiten-mit-atrion.apps-und-menues
-  seite: benutzer/arbeiten-mit-atrion/apps-und-menues
+  seite: benutzer/im-alltag/navigieren/apps-und-menues
   sichten:
   - Startseite
   screenshots: assets/screenshots/apps-und-menues
   vimeo: "1234425189"
 - funktion: arbeiten-mit-atrion.befehlspalette
-  seite: benutzer/arbeiten-mit-atrion/befehlspalette
+  seite: benutzer/im-alltag/navigieren/befehlspalette
   sichten:
   - komponente:web.CommandPalette
   screenshots: assets/screenshots/befehlspalette
   vimeo: ''
 - funktion: arbeiten-mit-atrion.tastaturkuerzel
-  seite: benutzer/arbeiten-mit-atrion/tastaturkuerzel
+  seite: benutzer/im-alltag/navigieren/tastaturkuerzel
   sichten:
   - komponente:web.CommandPalette
   screenshots: assets/screenshots/tastaturkuerzel
   vimeo: ''
 - funktion: arbeiten-mit-atrion.ansichten-wechseln
-  seite: benutzer/arbeiten-mit-atrion/ansichten-wechseln
+  seite: benutzer/im-alltag/navigieren/ansichten-wechseln
   sichten:
   - Kontrollleiste jeder Liste
   screenshots: assets/screenshots/ansichten-wechseln
   vimeo: ''
 - funktion: arbeiten-mit-atrion.suchen
-  seite: benutzer/arbeiten-mit-atrion/suchen
+  seite: benutzer/im-alltag/finden-und-ordnen/suchen
   sichten:
   - komponente:web.SearchBar
   screenshots: assets/screenshots/suchen
   vimeo: ''
 - funktion: arbeiten-mit-atrion.filtern
-  seite: benutzer/arbeiten-mit-atrion/filtern
+  seite: benutzer/im-alltag/finden-und-ordnen/filtern
   sichten:
   - komponente:web.SearchBarMenu
   screenshots: assets/screenshots/filtern
   vimeo: ''
 - funktion: arbeiten-mit-atrion.gruppieren
-  seite: benutzer/arbeiten-mit-atrion/gruppieren
+  seite: benutzer/im-alltag/finden-und-ordnen/gruppieren
   sichten:
   - komponente:web.SearchBarMenu
   screenshots: assets/screenshots/gruppieren
   vimeo: ''
 - funktion: arbeiten-mit-atrion.favoriten
-  seite: benutzer/arbeiten-mit-atrion/favoriten
+  seite: benutzer/im-alltag/finden-und-ordnen/favoriten
   sichten:
   - komponente:web.SearchBarMenu
   screenshots: assets/screenshots/favoriten
   vimeo: ''
 - funktion: arbeiten-mit-atrion.sortieren-und-blaettern
-  seite: benutzer/arbeiten-mit-atrion/sortieren-und-blaettern
+  seite: benutzer/im-alltag/finden-und-ordnen/sortieren-und-blaettern
   sichten:
   - Kontrollleiste jeder Liste
   screenshots: assets/screenshots/sortieren-und-blaettern
   vimeo: ''
 - funktion: arbeiten-mit-atrion.spalten-anpassen
-  seite: benutzer/arbeiten-mit-atrion/spalten-anpassen
+  seite: benutzer/im-alltag/finden-und-ordnen/spalten-anpassen
   sichten:
   - Kontrollleiste jeder Liste
   screenshots: assets/screenshots/spalten-anpassen
   vimeo: ''
 - funktion: arbeiten-mit-atrion.auswaehlen-und-massenbearbeitung
-  seite: benutzer/arbeiten-mit-atrion/auswaehlen-und-massenbearbeitung
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/auswaehlen-und-massenbearbeitung
   sichten:
   - Kontrollleiste jeder Liste
   screenshots: assets/screenshots/auswaehlen-und-massenbearbeitung
   vimeo: ''
 - funktion: arbeiten-mit-atrion.datensatz-bearbeiten
-  seite: benutzer/arbeiten-mit-atrion/datensatz-bearbeiten
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/datensatz-bearbeiten
   sichten:
   - Kontrollleiste jedes Formulars
   screenshots: assets/screenshots/datensatz-bearbeiten
   vimeo: ''
 - funktion: arbeiten-mit-atrion.aenderungen-verwerfen
-  seite: benutzer/arbeiten-mit-atrion/aenderungen-verwerfen
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/aenderungen-verwerfen
   sichten:
   - Kontrollleiste jedes Formulars
   screenshots: assets/screenshots/aenderungen-verwerfen
   vimeo: ''
 - funktion: arbeiten-mit-atrion.duplizieren
-  seite: benutzer/arbeiten-mit-atrion/duplizieren
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/duplizieren
   sichten:
   - komponente:web.CogMenu
   screenshots: assets/screenshots/duplizieren
   vimeo: ''
 - funktion: arbeiten-mit-atrion.archivieren-und-loeschen
-  seite: benutzer/arbeiten-mit-atrion/archivieren-und-loeschen
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/archivieren-und-loeschen
   sichten:
   - komponente:web.CogMenu
   screenshots: assets/screenshots/archivieren-und-loeschen
   vimeo: ''
 - funktion: arbeiten-mit-atrion.exportieren
-  seite: benutzer/arbeiten-mit-atrion/exportieren
+  seite: benutzer/im-alltag/daten-austauschen/exportieren
   sichten:
   - komponente:web.ExportDataDialog
   screenshots: assets/screenshots/exportieren
   vimeo: ''
 - funktion: arbeiten-mit-atrion.importieren
-  seite: benutzer/arbeiten-mit-atrion/importieren
+  seite: benutzer/im-alltag/daten-austauschen/importieren
   sichten:
   - komponente:base_import.ImportAction
   screenshots: assets/screenshots/importieren
   vimeo: ''
 - funktion: zusammenarbeit.chatter
-  seite: benutzer/zusammenarbeit/chatter
+  seite: benutzer/im-alltag/zusammenarbeiten/chatter
   sichten:
   - komponente:mail.Chatter
   screenshots: assets/screenshots/chatter
   vimeo: ''
 - funktion: zusammenarbeit.aktivitaeten
-  seite: benutzer/zusammenarbeit/aktivitaeten
+  seite: benutzer/im-alltag/zusammenarbeiten/aktivitaeten
   sichten:
   - komponente:mail.Chatter
   screenshots: assets/screenshots/aktivitaeten
   vimeo: ''
 - funktion: zusammenarbeit.folgen
-  seite: benutzer/zusammenarbeit/folgen
+  seite: benutzer/im-alltag/zusammenarbeiten/folgen
   sichten:
   - komponente:mail.Chatter
   screenshots: assets/screenshots/folgen
   vimeo: ''
 - funktion: zusammenarbeit.anhaenge
-  seite: benutzer/zusammenarbeit/anhaenge
+  seite: benutzer/im-alltag/zusammenarbeiten/anhaenge
   sichten:
   - komponente:mail.Chatter
   screenshots: assets/screenshots/anhaenge
   vimeo: ''
 - funktion: zusammenarbeit.posteingang
-  seite: benutzer/zusammenarbeit/posteingang
+  seite: benutzer/im-alltag/zusammenarbeiten/posteingang
   sichten:
   - komponente:mail.MessagingMenu
   screenshots: assets/screenshots/posteingang
   vimeo: ''
 - funktion: zusammenarbeit.discuss
-  seite: benutzer/zusammenarbeit/discuss
+  seite: benutzer/im-alltag/zusammenarbeiten/discuss
   sichten:
   - komponente:mail.MessagingMenu
   screenshots: assets/screenshots/discuss

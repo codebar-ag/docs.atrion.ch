@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{%- set startseite = page and page.canonical_url == config.site_url %}
+{#- Suchmaschinen und Vorschauen in Chat und sozialen Netzen. Beschreibung pro Seite aus dem Frontmatter (description). -#}
+
+{% block htmltitle %}
+  {%- if startseite %}
+  <title>{{ config.site_name }}: Atrion einrichten und bedienen</title>
+  {%- elif page.title %}
+  <title>{{ page.title | striptags }} · {{ config.site_name }}</title>
+  {%- else %}
+  <title>{{ config.site_name }}</title>
+  {%- endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {%- set titel = config.site_name if startseite else (page.title | striptags) ~ " · " ~ config.site_name %}
+  {%- set text = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {%- set bild = config.site_url ~ "assets/images/social.png" %}
+  <meta property="og:type" content="{{ 'website' if startseite else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="{{ titel | e }}">
+  <meta property="og:description" content="{{ text | e }}">
+  {%- if page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ bild }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Atrion Dokumentation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ titel | e }}">
+  <meta name="twitter:description" content="{{ text | e }}">
+  <meta name="twitter:image" content="{{ bild }}">
+  {%- if startseite %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Project Atrion"}} | tojson }}</script>
+  {%- elif page.canonical_url %}
+  {%- set ns = namespace(items=[{"@type": "ListItem", "position": 1, "name": "Start", "item": config.site_url}]) %}
+  {%- for a in page.ancestors | reverse %}
+    {%- if a.url or (a.children and a.children[0].url) %}
+    {%- set ziel = a.canonical_url if a.canonical_url else config.site_url ~ (a.url or a.children[0].url) %}
+    {%- set ns.items = ns.items + [{"@type": "ListItem", "position": ns.items | length + 1, "name": a.title | striptags, "item": ziel}] %}
+    {%- endif %}
+  {%- endfor %}
+  {%- set ns.items = ns.items + [{"@type": "ListItem", "position": ns.items | length + 1, "name": page.title | striptags, "item": page.canonical_url}] %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": ns.items} | tojson }}</script>
+  {%- endif %}
+  {%- if not page or not page.title %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+{% endblock %}

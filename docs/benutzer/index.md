@@ -1,13 +1,15 @@
+---
+description: "Anleitungen für Atrion: anmelden, Daten finden und bearbeiten, zusammenarbeiten und verwalten, jede mit Bildern aus der aktuellen Oberfläche."
+---
+
 # Benutzerdokumentation
 
-Hier steht, wie du Atrion bedienst. Jede Seite zeigt die Schritte mit Bildern aus der aktuellen Oberfläche.
+So bedienst du Atrion. Jede Anleitung zeigt die Schritte mit Bildern aus der aktuellen Oberfläche.
 
-| Bereich | Inhalt |
-|---|---|
-| [Anmeldung und Sicherheit](anmeldung-und-sicherheit/index.md) | Anmelden, Passwort, Zwei-Faktor und Passkeys. |
-| [Persönliche Einstellungen](persoenliche-einstellungen/index.md) | Sprache, Zeitzone, Profil, Benachrichtigungen und Darstellung. |
-| [Arbeiten mit Atrion](arbeiten-mit-atrion/index.md) | Navigation, Listen, Datensätze sowie Export und Import. |
-| [Zusammenarbeit](zusammenarbeit/index.md) | Nachrichten, Aktivitäten, Anhänge und der Dialog. |
-| [Administration](administration/index.md) | Personen einladen, Rechte setzen und Passwörter zurücksetzen. |
+<div class="atrion-karten" markdown>
+[**Erste Schritte** Anmelden, das Konto schützen und Atrion so einstellen, wie du arbeitest.](erste-schritte/index.md)
+[**Im Alltag** Sich in Atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten.](im-alltag/index.md)
+[**Administration** Personen einladen, Rechte setzen und Passwörter zurücksetzen.](administration/index.md)
+</div>
 
-Weitere Bereiche kommen dazu, sobald die Atrion-Apps für die Liegenschaftsverwaltung verfügbar sind.
+Weitere Themen kommen dazu, sobald die Atrion-Apps für die Liegenschaftsverwaltung verfügbar sind.

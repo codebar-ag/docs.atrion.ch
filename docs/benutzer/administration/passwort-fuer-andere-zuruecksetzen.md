@@ -1,10 +1,14 @@
+---
+description: "Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen senden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Passwort einer Person zurücksetzen
 
 Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen senden.
 
 ## Wer darf das
 
-Nur die Administration (Rolle **Administrator** im Benutzerformular).
+Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 ## Schritte
 
