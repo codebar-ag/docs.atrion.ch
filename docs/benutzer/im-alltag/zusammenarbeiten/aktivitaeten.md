@@ -1,3 +1,7 @@
+---
+description: "Eine Aufgabe mit Fälligkeit zu einem Eintrag planen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Aktivitäten planen
 
 Eine Aufgabe mit Fälligkeit zu einem Eintrag planen.

@@ -1,3 +1,7 @@
+---
+description: "Anlegen, ändern, duplizieren, archivieren und mehrere auf einmal bearbeiten."
+---
+
 # Datensätze bearbeiten
 
 Anlegen, ändern, duplizieren, archivieren und mehrere auf einmal bearbeiten.

@@ -1,3 +1,7 @@
+---
+description: "Einen Passkey anlegen, um dich ohne Passwort mit Fingerabdruck, Gesichtserkennung oder Geräte-PIN anzumelden. Schritt für Schritt erklärt."
+---
+
 # Passkey einrichten
 
 Einen Passkey anlegen, um dich ohne Passwort mit Fingerabdruck, Gesichtserkennung oder Geräte-PIN anzumelden.

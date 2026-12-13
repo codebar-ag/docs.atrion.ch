@@ -1,3 +1,7 @@
+---
+description: "Personen einladen, Rechte setzen und Passwörter zurücksetzen."
+---
+
 # Administration
 
 Personen einladen, Rechte setzen und Passwörter zurücksetzen.

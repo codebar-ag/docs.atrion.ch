@@ -1,3 +1,7 @@
+---
+description: "Das Konto zusätzlich mit einem Code aus einer Authenticator-App schützen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Zwei-Faktor-Anmeldung einrichten
 
 Das Konto zusätzlich mit einem Code aus einer Authenticator-App schützen.

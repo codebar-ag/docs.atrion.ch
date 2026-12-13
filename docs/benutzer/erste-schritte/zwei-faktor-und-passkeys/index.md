@@ -1,3 +1,7 @@
+---
+description: "Das Konto zusätzlich schützen oder ganz ohne Passwort anmelden."
+---
+
 # Zwei-Faktor und Passkeys
 
 Das Konto zusätzlich schützen oder ganz ohne Passwort anmelden.

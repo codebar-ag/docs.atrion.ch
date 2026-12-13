@@ -1,3 +1,7 @@
+---
+description: "Anmelden, wenn die Zwei-Faktor-Anmeldung eingeschaltet ist. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Mit zweitem Faktor anmelden
 
 Anmelden, wenn die Zwei-Faktor-Anmeldung eingeschaltet ist.

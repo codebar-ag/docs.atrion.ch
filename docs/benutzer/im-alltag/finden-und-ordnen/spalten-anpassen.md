@@ -1,3 +1,7 @@
+---
+description: "Zusätzliche Spalten in einer Liste anzeigen oder ausblenden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Spalten ein- und ausblenden
 
 Zusätzliche Spalten in einer Liste anzeigen oder ausblenden.

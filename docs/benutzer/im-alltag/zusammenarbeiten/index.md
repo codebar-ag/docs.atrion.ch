@@ -1,3 +1,7 @@
+---
+description: "Nachrichten, Aktivitäten, Anhänge und Direktnachrichten."
+---
+
 # Zusammenarbeiten
 
 Nachrichten, Aktivitäten, Anhänge und Direktnachrichten.

@@ -1,3 +1,7 @@
+---
+description: "Mehrere Einträge auf einmal markieren und gemeinsam bearbeiten. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Mehrere Datensätze auswählen und bearbeiten
 
 Mehrere Einträge auf einmal markieren und gemeinsam bearbeiten.

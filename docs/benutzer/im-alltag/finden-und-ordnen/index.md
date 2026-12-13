@@ -1,3 +1,7 @@
+---
+description: "Suchen, filtern, gruppieren und Listen so einrichten, wie du sie brauchst."
+---
+
 # Finden und ordnen
 
 Suchen, filtern, gruppieren und Listen so einrichten, wie du sie brauchst.

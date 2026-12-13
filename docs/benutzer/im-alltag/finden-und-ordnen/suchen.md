@@ -1,3 +1,7 @@
+---
+description: "Einträge in einer Liste schnell finden. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Suchen
 
 Einträge in einer Liste schnell finden.

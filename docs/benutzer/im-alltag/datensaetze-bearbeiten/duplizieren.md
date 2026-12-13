@@ -1,3 +1,7 @@
+---
+description: "Eine Kopie eines Eintrags als Vorlage für einen neuen anlegen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Datensatz duplizieren
 
 Eine Kopie eines Eintrags als Vorlage für einen neuen anlegen.

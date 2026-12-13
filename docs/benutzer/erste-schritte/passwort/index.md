@@ -1,3 +1,7 @@
+---
+description: "Das eigene Passwort ändern oder zurücksetzen, wenn du es vergessen hast."
+---
+
 # Passwort
 
 Das eigene Passwort ändern oder zurücksetzen, wenn du es vergessen hast.

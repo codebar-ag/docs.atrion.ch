@@ -1,3 +1,7 @@
+---
+description: "Sprache, Zeitzone, Profil, Benachrichtigungen und Darstellung."
+---
+
 # Persönliche Einstellungen
 
 Sprache, Zeitzone, Profil, Benachrichtigungen und Darstellung.

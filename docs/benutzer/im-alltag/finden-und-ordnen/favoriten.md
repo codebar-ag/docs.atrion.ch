@@ -1,3 +1,7 @@
+---
+description: "Eine Suche mit Filtern speichern, um sie später mit einem Klick wieder zu öffnen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Favoriten speichern
 
 Eine Suche mit Filtern speichern, um sie später mit einem Klick wieder zu öffnen.

@@ -1,3 +1,7 @@
+---
+description: "Zu jeder Atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf."
+---
+
 # Apps
 
 Zu jeder Atrion-App eine Seite: wozu sie da ist, wie du sie installierst, was sie kann, was du einstellen kannst und wer sie nutzen darf.

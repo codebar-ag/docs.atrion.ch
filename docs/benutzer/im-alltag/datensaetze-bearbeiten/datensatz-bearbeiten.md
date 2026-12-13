@@ -1,3 +1,7 @@
+---
+description: "Einen neuen Eintrag erfassen oder einen bestehenden ändern. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Datensatz anlegen und bearbeiten
 
 Einen neuen Eintrag erfassen oder einen bestehenden ändern.

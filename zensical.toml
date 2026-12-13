@@ -107,6 +107,7 @@ nav = [
 
 [project.theme]
 language = "de"
+custom_dir = "overrides"
 logo = "assets/images/logo-weiss.svg"
 favicon = "assets/images/favicon.svg"
 # Schriften lokal ausgeliefert (keine Google Fonts), siehe assets/stylesheets/fonts.css

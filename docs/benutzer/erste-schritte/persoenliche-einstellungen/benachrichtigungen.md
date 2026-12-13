@@ -1,3 +1,7 @@
+---
+description: "Festlegen, ob du Nachrichten per E-Mail oder nur in Atrion erhältst. Schritt für Schritt mit Bildern."
+---
+
 # Benachrichtigungen per E-Mail oder in Atrion
 
 Festlegen, ob du Nachrichten per E-Mail oder nur in Atrion erhältst.

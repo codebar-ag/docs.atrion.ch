@@ -1,3 +1,7 @@
+---
+description: "Dateien an einen Eintrag anhängen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Anhänge hinzufügen
 
 Dateien an einen Eintrag anhängen.

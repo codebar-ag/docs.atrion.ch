@@ -1,3 +1,7 @@
+---
+description: "Die Oberfläche hell, dunkel oder passend zum Betriebssystem anzeigen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Darstellung hell oder dunkel
 
 Die Oberfläche hell, dunkel oder passend zum Betriebssystem anzeigen.

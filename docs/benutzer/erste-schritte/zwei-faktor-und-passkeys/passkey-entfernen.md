@@ -1,3 +1,7 @@
+---
+description: "Einen Passkey löschen, zum Beispiel wenn du ein Gerät nicht mehr verwendest. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Passkey entfernen
 
 Einen Passkey löschen, zum Beispiel wenn du ein Gerät nicht mehr verwendest.

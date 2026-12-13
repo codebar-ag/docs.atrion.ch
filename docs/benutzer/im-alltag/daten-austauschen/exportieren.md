@@ -1,3 +1,7 @@
+---
+description: "Daten aus einer Liste als Excel- oder CSV-Datei herunterladen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Exportieren
 
 Daten aus einer Liste als Excel- oder CSV-Datei herunterladen.

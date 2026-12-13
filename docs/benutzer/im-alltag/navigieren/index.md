@@ -1,3 +1,7 @@
+---
+description: "Apps, Menüs, Befehlspalette, Tastaturkürzel und Ansichten."
+---
+
 # Navigieren
 
 Apps, Menüs, Befehlspalette, Tastaturkürzel und Ansichten.

@@ -1,3 +1,7 @@
+---
+description: "Sich in Atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten."
+---
+
 # Im Alltag
 
 Sich in Atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten.

@@ -1,3 +1,7 @@
+---
+description: "Alle offenen Sitzungen beenden, zum Beispiel wenn ein Gerät verloren ging. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Von allen Geräten abmelden
 
 Alle offenen Sitzungen beenden, zum Beispiel wenn ein Gerät verloren ging.

@@ -1,3 +1,7 @@
+---
+description: "Daten als Datei exportieren oder aus einer Datei importieren."
+---
+
 # Daten austauschen
 
 Daten als Datei exportieren oder aus einer Datei importieren.

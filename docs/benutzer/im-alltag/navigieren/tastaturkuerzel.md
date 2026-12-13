@@ -1,3 +1,7 @@
+---
+description: "Knöpfe und Menüs ohne Maus bedienen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Tastaturkürzel
 
 Knöpfe und Menüs ohne Maus bedienen.

@@ -1,3 +1,7 @@
+---
+description: "Eine Liste auf die Einträge einschränken, die du gerade brauchst. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Filtern
 
 Eine Liste auf die Einträge einschränken, die du gerade brauchst.

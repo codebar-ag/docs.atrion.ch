@@ -1,3 +1,7 @@
+---
+description: "Die Zeitzone festlegen, in der Atrion Datum und Uhrzeit anzeigt. Schritt für Schritt mit Bildern."
+---
+
 # Zeitzone einstellen
 
 Die Zeitzone festlegen, in der Atrion Datum und Uhrzeit anzeigt.

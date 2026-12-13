@@ -1,3 +1,7 @@
+---
+description: "Eine neue Person per E-Mail zu Atrion einladen. Schritt für Schritt mit Bildern."
+---
+
 # Person einladen
 
 Eine neue Person per E-Mail zu Atrion einladen.

@@ -1,3 +1,7 @@
+---
+description: "Daten aus einer Excel- oder CSV-Datei in eine Liste übernehmen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Importieren
 
 Daten aus einer Excel- oder CSV-Datei in eine Liste übernehmen.

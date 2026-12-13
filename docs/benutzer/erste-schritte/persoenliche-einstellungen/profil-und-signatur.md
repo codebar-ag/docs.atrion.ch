@@ -1,3 +1,7 @@
+---
+description: "Foto, Kontaktangaben und E-Mail-Signatur pflegen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Profil und E-Mail-Signatur
 
 Foto, Kontaktangaben und E-Mail-Signatur pflegen.

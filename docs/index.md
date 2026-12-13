@@ -2,6 +2,7 @@
 hide:
   - navigation
   - toc
+description: "Dokumentation zu Atrion, der offenen Software für die Liegenschaftsverwaltung: Einrichtung, Anleitungen mit Bildern und alle Apps."
 ---
 
 # Dokumentation

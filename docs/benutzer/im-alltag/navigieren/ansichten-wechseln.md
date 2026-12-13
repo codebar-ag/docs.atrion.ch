@@ -1,3 +1,7 @@
+---
+description: "Dieselben Einträge als Tabelle oder als Karten anzeigen. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Ansichten wechseln
 
 Dieselben Einträge als Tabelle oder als Karten anzeigen.

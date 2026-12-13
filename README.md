@@ -121,11 +121,13 @@ Die Doku ist für Kundinnen und Kunden: Verwaltungen, die Atrion einrichten und 
 
 Deutsch (de_CH) ist die Leitsprache, ohne ß. Natürliche, ganze Sätze in der Du-Form, kurz und klar, Tabellen wo sie helfen. Für Abläufe, Status und Rollen eine Illustration statt Mermaid (Skill `atrion-illustration`).
 
+Jede Seite hat im Frontmatter eine `description` mit 50 bis 160 Zeichen: Sie erscheint in Google und in Link-Vorschauen (Teams, LinkedIn, Slack). Ein bis zwei Sätze, was die Seite zeigt, mit dem Wort, nach dem man sucht. Titel, Vorschaubild (`assets/images/social.png`), Brotkrumen für Google und `robots.txt` kommen aus `overrides/main.html` und `docs/robots.txt`.
+
 ## CI und Veröffentlichung
 
 Jeder Pull Request prüft Register, Pflichtabschnitte, Screenshots, Links und Navigation und baut die Website im Strict-Modus. Ein Merge auf `main` veröffentlicht automatisch auf GitHub Pages (Einstellung *Pages → Source: GitHub Actions*).
 
-Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, oder ein Link oder Bild ins Leere zeigt.
+Die CI schlägt fehl, wenn eine Seite im Register fehlt, eine Seite nicht im Register steht, ein Pflichtabschnitt fehlt, eine Benutzer- oder Einrichtungsseite keinen Screenshot hat, eine Modulseite kein gültiges Frontmatter hat oder eine Seite ihres Moduls nicht verlinkt, ein Link oder Bild ins Leere zeigt, eine Illustration die Regeln verletzt oder eine Seite keine passende `description` hat.
 
 ## Lizenz
 

@@ -1,3 +1,7 @@
+---
+description: "Zu einem Eintrag Nachrichten schreiben oder interne Notizen festhalten. So geht es in Atrion, Schritt für Schritt mit Bildern."
+---
+
 # Nachrichten und Notizen
 
 Zu einem Eintrag Nachrichten schreiben oder interne Notizen festhalten.
