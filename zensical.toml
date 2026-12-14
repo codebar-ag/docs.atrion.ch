@@ -272,7 +272,14 @@ nav = [
       { "MCP-Aufrufe nachvollziehen" = "mcp/einrichten/mcp-protokolle.md" },
     ] },
     { "MCP-Server" = "mcp/mcp-server.md" },
-    { "MCP-Werkzeuge" = "mcp/werkzeuge.md" },
+    { "MCP-Werkzeuge" = [
+      "mcp/werkzeuge/index.md",
+      { "Mandate" = "mcp/werkzeuge/mandate.md" },
+      { "Parteien und Mitgliedschaften" = "mcp/werkzeuge/parteien.md" },
+      { "Kontakte und Adressen" = "mcp/werkzeuge/kontakte.md" },
+      { "Import" = "mcp/werkzeuge/import.md" },
+      { "Stammdaten" = "mcp/werkzeuge/stammdaten.md" },
+    ] },
   ] },
   { "Entwickler" = [
     "entwickler/index.md",

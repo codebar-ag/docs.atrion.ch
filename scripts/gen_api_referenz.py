@@ -21,7 +21,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUELLE = ROOT / "docs" / "api" / "openapi.json"
 REFERENZ = ROOT / "docs" / "api" / "referenz"
-WERKZEUGE = ROOT / "docs" / "mcp" / "werkzeuge.md"
+WERKZEUGE = ROOT / "docs" / "mcp" / "werkzeuge"
 
 # Bereiche der Referenz: Ordner, Titel, Einleitung, Tags in dieser Reihenfolge. Jede Operation hat
 # ihre eigene Seite referenz/<ordner>/<operationId>.md, der Ordner eine Übersicht.
@@ -160,22 +160,33 @@ def seiten(spec):
         + KOPF + "\n# API-Referenz\n\nAlle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als "
         "MCP-Werkzeug, ausser den gesperrten Stammdatenlisten und dem Sammelaufruf.\n\n"
         f'<div class="atrion-karten" markdown>\n{karten}\n</div>\n')
-    # MCP-Werkzeuge
-    zeilen = []
-    for datei, titel, _, tags in SEITEN:
+    # MCP-Werkzeuge: eine Übersicht und eine Seite je Bereich
+    alle, karten = 0, []
+    for datei, titel, intro, tags in SEITEN:
         tags = tags if tags is not None else sorted(t for t in nach_tag if t not in vergeben)
+        zeilen = []
         for tag in tags:
             for pfad, methode, op in sorted(nach_tag.get(tag, []), key=lambda x: x[2]["operationId"]):
                 if not nur_rest(op):
-                    zeilen.append((op["operationId"], titel, "lesend" if op.get("x-atrion-read-only") else "schreibend",
-                                   ROLLE.get(op.get("x-atrion-group")), zelle(op.get("summary")) + f" ([REST](../api/referenz/{datei}/{op['operationId']}.md))"))
-    ausgabe[WERKZEUGE] = (
-        '---\ndescription: "Alle MCP-Werkzeuge von atrion mit Bereich, Art und Recht, erzeugt aus der OpenAPI-Beschreibung."\n---\n'
+                    oid = op["operationId"]
+                    zeilen.append((oid, "lesend" if op.get("x-atrion-read-only") else "schreibend",
+                                   ROLLE.get(op.get("x-atrion-group")),
+                                   zelle(op.get("summary")) + f" ([REST](../../api/referenz/{datei}/{oid}.md))"))
+        if not zeilen:
+            continue
+        alle += len(zeilen)
+        karten.append(f"[**{titel}** {len(zeilen)} Werkzeuge. {intro}]({datei}.md)")
+        ausgabe[WERKZEUGE / f"{datei}.md"] = (
+            f'---\ndescription: "MCP-Werkzeuge von atrion für {titel}: jedes Werkzeug mit Art, Recht und Verweis auf die REST-Operation."\n---\n'
+            + KOPF + f"\n# {titel}\n\n{intro} Die Eingabefelder stehen auf der verlinkten REST-Seite.\n\n"
+            + tabelle(["Werkzeug", "Art", "Recht", "Was es tut"], zeilen))
+    ausgabe[WERKZEUGE / "index.md"] = (
+        '---\ndescription: "Alle MCP-Werkzeuge von atrion nach Bereich, erzeugt aus der OpenAPI-Beschreibung."\n---\n'
         + KOPF + "\n# MCP-Werkzeuge\n\n"
-        f"atrion bietet {len(zeilen)} Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; "
-        "die Felder stehen in der [API-Referenz](../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. "
+        f"atrion bietet {alle} Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; "
+        "die Felder stehen in der [API-Referenz](../../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. "
         "Mit einem Schlüssel «nur lesen» erscheinen nur die lesenden Werkzeuge.\n\n"
-        + tabelle(["Werkzeug", "Bereich", "Art", "Recht", "Was es tut"], zeilen))
+        '<div class="atrion-karten" markdown>\n' + "\n".join(karten) + "\n</div>\n")
     return ausgabe
 
 
@@ -192,13 +203,13 @@ def main():
     ausgabe = seiten(spec)
     if "--check" in args:
         alt = [p for p, t in ausgabe.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
-        alt += [p for p in REFERENZ.rglob("*.md") if p not in ausgabe]
+        alt += [p for d in (REFERENZ, WERKZEUGE) for p in d.rglob("*.md") if p not in ausgabe]
         if alt:
             sys.exit("API-Referenz veraltet: " + ", ".join(str(p.relative_to(ROOT)) for p in alt)
                      + ". Bitte python scripts/gen_api_referenz.py ausführen.")
         print(f"OK: API-Referenz aktuell ({sum(1 for _ in operationen(spec))} Operationen).")
         return
-    for alt in REFERENZ.rglob("*.md"):
+    for alt in [*REFERENZ.rglob("*.md"), *WERKZEUGE.rglob("*.md")]:
         if alt not in ausgabe:
             alt.unlink()
     for p, t in ausgabe.items():

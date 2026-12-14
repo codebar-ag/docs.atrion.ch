@@ -24,4 +24,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Die Werkzeuge entsprechen den Funktionen von atrion. Ein Assistent kann nur, was auch die verbundene Person darf.
 - Werkzeuge, die nur lesen, sind markiert. Für einen Assistenten, der nichts ändern soll, gibst du einen Client mit **Nur lesen** frei.
-- Die Adresse, die du in Claude, ChatGPT oder Copilot Studio einträgst, steht unter [MCP-Einstellungen](mcp-einstellungen.md). Alle Werkzeuge mit ihren Eingabefeldern stehen in der [technischen Liste](../werkzeuge.md).
+- Die Adresse, die du in Claude, ChatGPT oder Copilot Studio einträgst, steht unter [MCP-Einstellungen](mcp-einstellungen.md). Alle Werkzeuge mit ihren Eingabefeldern stehen in der [technischen Liste](../werkzeuge/index.md).

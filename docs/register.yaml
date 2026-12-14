@@ -497,7 +497,6 @@
   - komponente:atrion_theme.AtrionDocsSystray
   screenshots: assets/screenshots/doku-oeffnen
   vimeo: "1255160199"
-- seite: mcp/werkzeuge
 - seite: api/grundlagen
 - seite: mcp/mcp-server
 - seite: entwickler/aufbau

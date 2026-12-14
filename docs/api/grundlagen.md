@@ -4,7 +4,7 @@ description: "Die REST-API von atrion: Basis-URL, Anmeldung mit API-Schlüssel o
 
 # Grundlagen
 
-Über die REST-API lesen und schreiben andere Programme in atrion, zum Beispiel eine Buchhaltung oder der Import aus einem Vorsystem. Jede Funktion von atrion ist eine **Operation**, die es gleich auch als [MCP-Werkzeug](../mcp/werkzeuge.md) gibt.
+Über die REST-API lesen und schreiben andere Programme in atrion, zum Beispiel eine Buchhaltung oder der Import aus einem Vorsystem. Jede Funktion von atrion ist eine **Operation**, die es gleich auch als [MCP-Werkzeug](../mcp/werkzeuge/index.md) gibt.
 
 <div class="atrion-karten" markdown>
 [**API-Referenz** Alle Operationen mit Pfad, Recht und Eingabefeldern.](referenz/index.md)

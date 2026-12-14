@@ -7,7 +7,7 @@ description: "Der MCP-Server von atrion: KI-Assistenten wie Claude mit atrion ve
 Über das Model Context Protocol (MCP) arbeitet ein KI-Assistent wie Claude direkt mit atrion: Mandate suchen, Kontakte anlegen, Parteimitglieder zuordnen. Er sieht und darf dabei genau das, was die angemeldete Person darf.
 
 <div class="atrion-karten" markdown>
-[**MCP-Werkzeuge** Alle Werkzeuge mit Bereich, Art und Recht.](werkzeuge.md)
+[**MCP-Werkzeuge** Alle Werkzeuge mit Bereich, Art und Recht.](werkzeuge/index.md)
 [**Mit Claude verbinden** atrion als Connector in Claude hinzufügen.](einrichten/claude-verbinden.md)
 </div>
 

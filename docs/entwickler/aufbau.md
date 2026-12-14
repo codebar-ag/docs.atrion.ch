@@ -60,7 +60,7 @@ atrion hat zwei Rollen als Odoo-Gruppen: **atrion User** (`atrion.group_user`) u
 
 Jede fachliche Handlung, etwa ein Mandat anlegen oder kündigen, ist eine **Operation** mit Name und Version, zum Beispiel `mandate.create` Version 1. Die Oberfläche, die REST-API und der MCP-Server rufen dieselbe Operation auf. Sie prüft Rolle und Eingabe, läuft in einem Savepoint, schreibt ins Audit und übersetzt Fehler einheitlich.
 
-Daraus entstehen automatisch die [REST-Referenz](../api/referenz/index.md) und die [MCP-Werkzeuge](../mcp/werkzeuge.md): eine neue Operation erscheint ohne weiteren Code in beiden.
+Daraus entstehen automatisch die [REST-Referenz](../api/referenz/index.md) und die [MCP-Werkzeuge](../mcp/werkzeuge/index.md): eine neue Operation erscheint ohne weiteren Code in beiden.
 
 ## Audit
 

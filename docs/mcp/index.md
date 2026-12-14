@@ -9,5 +9,5 @@ KI-Agenten wie Claude, ChatGPT oder Copilot Studio arbeiten über MCP (Model Con
 <div class="atrion-karten" markdown>
 [**MCP einrichten** Claude verbinden, MCP-Adresse, Schlüssel, verbundene Apps und Protokoll.](einrichten/index.md)
 [**MCP-Server** Adresse, Anmeldung über OAuth oder Schlüssel und Sicherheit.](mcp-server.md)
-[**Werkzeuge** Alle Werkzeuge, die ein Agent in atrion nutzen kann.](werkzeuge.md)
+[**Werkzeuge** Alle Werkzeuge, die ein Agent in atrion nutzen kann.](werkzeuge/index.md)
 </div>
