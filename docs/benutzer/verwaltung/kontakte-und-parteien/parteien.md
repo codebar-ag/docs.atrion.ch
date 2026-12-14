@@ -28,4 +28,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.
 - Den Namen und die Anrede einer Gemeinschaft setzt atrion aus ihren Mitgliedern zusammen, zum Beispiel «Sehr geehrte Frau und Sehr geehrter Herr Beispiel».
-- Mitglieder fügst du heute über die Schnittstelle hinzu, zum Beispiel beim Import. Eine Mitgliedschaft korrigieren darf nur **atrion Administrator**.
+- Mitglieder fügst du mit **Mitglied hinzufügen** hinzu. Eine Mitgliedschaft korrigieren darf nur **atrion Administrator**.
+- Das letzte Mitglied einer Partei kann nicht entfernt werden. Wenn ein Mitglied wechselt, fügst du zuerst das neue hinzu und beendest dann die alte Mitgliedschaft. Eine Partei, die es nicht mehr gibt, archivierst du mit ihren Mitgliedern.

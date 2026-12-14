@@ -28,4 +28,5 @@ People with the **atrion User** or **atrion Administrator** role.
 
 - Former members stay in the list in grey, with the date and the reason they left.
 - atrion puts together the name and salutation of a community from its members.
-- Today you add members through the interface for programs, for example during an import. Only **atrion Administrator** may correct a membership.
+- You add members with **Add member**. Only **atrion Administrator** may correct a membership.
+- The last member of a party cannot be removed. When a member changes, first add the new one, then end the old membership. A party that no longer exists is archived together with its members.
