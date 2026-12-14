@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Cliquez sur Kanban pour voir les mêmes enregistrements sous forme de cartes](../../../assets/screenshots/ansichten-wechseln/02-kanban.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247767?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Changer de vue" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les vues disponibles dépendent de la liste.

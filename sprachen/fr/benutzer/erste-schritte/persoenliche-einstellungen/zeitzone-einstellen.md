@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Ouvrez Mes préférences, passez à l'onglet Calendrier et choisissez votre fuseau horaire](../../../assets/screenshots/zeitzone-einstellen/01-reiter-kalender.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247622?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Définir son fuseau horaire" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - La valeur par défaut est Europe/Zurich.

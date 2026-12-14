@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Componi i campi, scegli il formato e fai clic su Esporta](../../../assets/screenshots/exportieren/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249953?dnt=1&title=0&byline=0&portrait=0" title="Video: Esportare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Salvi una selezione di campi come modello con **Seleziona un modello...**.

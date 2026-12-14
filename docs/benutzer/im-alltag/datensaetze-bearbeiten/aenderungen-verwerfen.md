@@ -20,6 +20,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
     ![Klicke auf ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243325?dnt=1&title=0&byline=0&portrait=0" title="Video: Änderungen verwerfen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Bereits gespeicherte Änderungen lassen sich so nicht zurücknehmen.

@@ -24,6 +24,10 @@ Everyone who is signed in.
 
     ![The passkey appears under Passkeys with the date it was last used](../../../assets/screenshots/passkey-einrichten/03-eingerichtet.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243995?dnt=1&title=0&byline=0&portrait=0" title="Video: Set up a passkey" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - A passkey belongs to the device or password manager you created it with. For other devices, set up a passkey on each.

@@ -24,6 +24,10 @@ L'app **Contrôle préalable atrion** est installée (cherchez *Contrôle préal
 
 Si en haut figure « Cette instance est prête pour atrion. », tous les points sont verts et vous pouvez installer les modules manquants, puis atrion.
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249221?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Contrôle préalable" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Un domaine jaune ou rouge montre, une fois ouvert, ce qui manque et qui s'en occupe. Certains points ne peuvent être réglés que par votre partenaire d'hébergement.

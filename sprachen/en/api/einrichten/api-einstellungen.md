@@ -16,6 +16,10 @@ People with the **atrion Administrator** role and access to the settings.
 
     ![Open API › Settings](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245956?dnt=1&title=0&byline=0&portrait=0" title="Video: API settings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Everything technical about the interface is under [Basics](../grundlagen.md).

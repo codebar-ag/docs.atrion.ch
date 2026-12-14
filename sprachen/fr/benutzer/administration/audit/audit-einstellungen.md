@@ -16,6 +16,10 @@ Les personnes ayant le droit **Audit : Administration**.
 
     ![Ouvrez Audit › Configuration › Paramètres](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249124?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Configurer l'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Chaque modification de ces paramètres est elle-même journalisée comme événement critique.

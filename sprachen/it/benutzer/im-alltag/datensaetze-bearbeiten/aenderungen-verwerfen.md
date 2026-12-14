@@ -20,6 +20,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Fai clic su ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249890?dnt=1&title=0&byline=0&portrait=0" title="Video: Scartare le modifiche" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Le modifiche già salvate non si possono annullare in questo modo.

@@ -20,6 +20,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Canali elenca i canali di cui sei membro, ad esempio Generale](../../../assets/screenshots/discuss/02-kanal.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250119?dnt=1&title=0&byline=0&portrait=0" title="Video: Messaggi diretti e canali" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **+ Chat** o **+ Canale** avvia una nuova conversazione.

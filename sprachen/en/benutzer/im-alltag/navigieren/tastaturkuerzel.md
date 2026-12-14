@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![On any page, hold down Alt (Mac: Ctrl)](../../../assets/screenshots/tastaturkuerzel/01-ueberlagerung.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244290?dnt=1&title=0&byline=0&portrait=0" title="Video: Keyboard shortcuts" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Common shortcuts: **Ctrl + K** (Mac: **Cmd + K**) command palette, **Alt + C** New, **Alt + S** Save, **Alt + J** Discard. On a Mac, use **Ctrl** instead of **Alt**.

@@ -24,6 +24,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Registra altri indirizzi nella scheda Indirizzi](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250418?dnt=1&title=0&byline=0&portrait=0" title="Video: Aggiornare un contatto" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Il primo numero e il primo indirizzo e-mail di ogni tipo compaiono in alto nel modulo come **Telefono** ed **E-mail**. **Predefinito** decide quale vale.

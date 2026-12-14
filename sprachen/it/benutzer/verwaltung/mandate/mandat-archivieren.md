@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Il mandato è Archiviato e porta la fascia rossa](../../../assets/screenshots/mandat-archivieren/02-archiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250325?dnt=1&title=0&byline=0&portrait=0" title="Video: Archiviare un mandato" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Puoi archiviare solo quando la fine dell'amministrazione è nel passato.

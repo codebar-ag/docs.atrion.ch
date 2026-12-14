@@ -20,6 +20,10 @@ People with the **Audit: Read** right. The administration account has it from th
 
     ![Open a change](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251273?dnt=1&title=0&byline=0&portrait=0" title="Video: Tracing changes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Under **Logs** you also find **Requests** (every call), **Events** (sign-ins, security and business events), **Sensitive read access** and the **Job log** of the scheduled actions.

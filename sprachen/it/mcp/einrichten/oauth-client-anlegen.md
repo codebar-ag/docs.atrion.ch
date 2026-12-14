@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Inserisci il nome dell'app, scegli un modello o inserisci gli URI di reindirizzamento](../../assets/screenshots/oauth-client-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250628?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un client OAuth" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Molti assistenti di IA si registrano da sé al primo collegamento. Compaiono allora qui con l'origine **Automatico**.

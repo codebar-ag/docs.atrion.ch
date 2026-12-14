@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Cliquez sur le point d'interrogation en haut à droite de l'en-tête](../../../assets/screenshots/doku-oeffnen/01-symbol.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249247?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Ouvrir la documentation" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Lorsque vous passez la souris sur l'icône, l'indication « Documentation atrion » apparaît.

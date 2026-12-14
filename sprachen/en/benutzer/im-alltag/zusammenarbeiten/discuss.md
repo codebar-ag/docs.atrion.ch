@@ -20,6 +20,10 @@ Everyone who is signed in.
 
     ![Channels lists the channels you are a member of, for example General](../../../assets/screenshots/discuss/02-kanal.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245045?dnt=1&title=0&byline=0&portrait=0" title="Video: Direct messages and channels" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **+ Chat** or **+ Channel** starts a new conversation.

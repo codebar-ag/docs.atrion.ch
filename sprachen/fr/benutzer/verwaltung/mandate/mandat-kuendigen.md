@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Le mandat est Résilié](../../../assets/screenshots/mandat-kuendigen/02-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248383?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Résilier un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **Révoquer la résiliation** remet un mandat résilié au statut **Actif**. La fin et le motif sont supprimés.

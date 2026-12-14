@@ -16,6 +16,10 @@ Only the administration, that is people with the **Administrator** role.
 
     ![Open Settings](../../assets/screenshots/benutzer-einladen/01-einladen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245071?dnt=1&title=0&byline=0&portrait=0" title="Video: Inviting a person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Pending invitations are listed below until the person signs in for the first time.

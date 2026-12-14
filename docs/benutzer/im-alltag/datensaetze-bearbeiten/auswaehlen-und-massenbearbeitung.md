@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Unter Aktionen stehen die Befehle für alle markierten Einträge, zum Beispiel Exportieren, Archivieren oder Löschen](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/02-aktionen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243288?dnt=1&title=0&byline=0&portrait=0" title="Video: Mehrere Datensätze auswählen und bearbeiten" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit dem Kästchen in der Kopfzeile markierst du alle Einträge der Seite.

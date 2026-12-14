@@ -24,6 +24,10 @@ The **atrion Pre-check** app is installed (search for *atrion Pre-check* under *
 
 If the top says "This instance is ready for atrion.", all items are green and you can install the missing modules and then atrion.
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251400?dnt=1&title=0&byline=0&portrait=0" title="Video: Pre-check" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - A yellow or red area, when opened, shows what is missing and who takes care of it. Some items can only be fixed by your hosting partner.

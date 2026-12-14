@@ -20,6 +20,10 @@ Toute personne ayant un compte utilisateur, sans être connectée.
 
     ![Saisissez votre adresse e-mail et cliquez sur Réinitialiser le mot de passe](../../../assets/screenshots/passwort-zuruecksetzen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247499?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Réinitialiser son mot de passe" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Si aucun e-mail n'arrive, vérifiez le dossier des indésirables ou adressez-vous à votre administration. Elle peut aussi définir votre mot de passe directement, voir [Réinitialiser le mot de passe d'une autre personne](../../administration/passwort-fuer-andere-zuruecksetzen.md).

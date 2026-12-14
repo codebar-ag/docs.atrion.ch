@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Azioni contiene i comandi per tutti i record selezionati](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/02-aktionen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249851?dnt=1&title=0&byline=0&portrait=0" title="Video: Selezionare e modificare più record" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - La casella nell'intestazione seleziona tutti i record della pagina.

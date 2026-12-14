@@ -16,6 +16,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Set up search, filters and grouping](../../../assets/screenshots/favoriten/01-suche-speichern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244598?dnt=1&title=0&byline=0&portrait=0" title="Video: Saving favourites" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - With **Default filter**, the list opens with this favourite from now on.

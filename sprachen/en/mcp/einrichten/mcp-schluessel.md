@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![Click Generate MCP key](../../assets/screenshots/mcp-schluessel/02-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245996?dnt=1&title=0&byline=0&portrait=0" title="Video: Generating an MCP key" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The program sends the key with every call as `Authorization: Bearer <key>` to the [MCP address](mcp-einstellungen.md).

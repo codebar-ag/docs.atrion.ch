@@ -24,6 +24,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Record further addresses in the Addresses tab](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245470?dnt=1&title=0&byline=0&portrait=0" title="Video: Maintaining a contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The first number and the first email address of each type appear at the top of the form as **Phone** and **Email**. **Default** decides which one applies.

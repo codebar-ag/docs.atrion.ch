@@ -20,6 +20,10 @@ Tutte le persone che hanno effettuato l'accesso. Claude può poi fare esattament
 
     ![atrion chiede se Claude può accedere](../../assets/screenshots/claude-verbinden/01-zustimmung.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250838?dnt=1&title=0&byline=0&portrait=0" title="Video: Collegare Claude ad atrion" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Claude si registra da sé al primo collegamento. Un amministratore non deve preparare nulla.

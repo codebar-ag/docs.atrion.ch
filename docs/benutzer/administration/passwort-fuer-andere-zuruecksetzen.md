@@ -20,6 +20,10 @@ Nur die Administration, also Personen mit der Rolle **Administrator**.
 
     ![Bei Passwort ändern bestätigst du zuerst mit deinem eigenen Passwort](../../assets/screenshots/passwort-fuer-andere-zuruecksetzen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243634?dnt=1&title=0&byline=0&portrait=0" title="Video: Passwort einer Person zurücksetzen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Sicherer ist der Link per E-Mail: So kennt nur die Person selbst ihr Passwort.

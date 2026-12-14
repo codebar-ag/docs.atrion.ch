@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![Open My Preferences from your profile picture, tab Security](../../../assets/screenshots/alle-geraete-abmelden/01-knopf.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244027?dnt=1&title=0&byline=0&portrait=0" title="Video: Sign out of all devices" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - After signing out of all devices you also have to sign in again in the current browser.

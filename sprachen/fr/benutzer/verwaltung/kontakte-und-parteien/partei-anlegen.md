@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Choisissez le type et saisissez nom et adresse](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248499?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Saisir une partie" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Pour une personne ou une entreprise, vous choisissez un contact existant comme **Contact d'adresse** au lieu d'une adresse.

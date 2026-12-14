@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The mandate is now Active](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245242?dnt=1&title=0&byline=0&portrait=0" title="Video: Activating a mandate" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - If something is missing, for example a complete address (street, postcode, town) of the legal owner, atrion shows a numbered list of everything still missing. Add it and click **Activate** again.

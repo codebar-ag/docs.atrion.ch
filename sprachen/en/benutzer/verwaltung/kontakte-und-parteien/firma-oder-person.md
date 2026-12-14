@@ -16,6 +16,10 @@ Everyone who may edit contacts.
 
     ![In the Contacts app, open a contact or click New](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245625?dnt=1&title=0&byline=0&portrait=0" title="Video: Company or person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - If you enter a VAT number, the contact automatically becomes a company.

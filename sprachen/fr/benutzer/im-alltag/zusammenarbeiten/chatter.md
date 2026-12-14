@@ -20,6 +20,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Pour une note interne, cliquez sur Note](../../../assets/screenshots/chatter/02-notiz.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248088?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Messages et notes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **@Nom** mentionne une personne ; elle reçoit une notification.

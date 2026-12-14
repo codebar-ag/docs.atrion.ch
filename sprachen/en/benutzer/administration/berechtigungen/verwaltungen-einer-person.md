@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The management units of the person in the Management units tab](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251380?dnt=1&title=0&byline=0&portrait=0" title="Video: Management units and teams of a person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Here you only change management units and teams. Role, password and everything else about the person are under **Settings › Users & Companies › Users**, see [Setting access rights](../zugriffsrechte-setzen.md).

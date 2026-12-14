@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The people of the management unit in the Users tab](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251355?dnt=1&title=0&byline=0&portrait=0" title="Video: People of a management unit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - A person with the **atrion User** role then sees exactly the mandates of these management units, from their next page load. They see new mandates of a management unit straight away.

@@ -16,6 +16,10 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
     ![Ouvrez Paramètres](../../assets/screenshots/benutzer-einladen/01-einladen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248231?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Inviter une personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les invitations en attente sont listées en dessous jusqu'à la première connexion de la personne.

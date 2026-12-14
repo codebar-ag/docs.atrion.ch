@@ -16,6 +16,10 @@ Toute personne qui peut modifier des contacts.
 
     ![Dans l'app Contacts, ouvrez un contact ou cliquez sur Nouveau](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248565?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Entreprise ou personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Si vous saisissez un numéro de TVA, le contact devient automatiquement une entreprise.

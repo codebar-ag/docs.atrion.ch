@@ -20,6 +20,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Sei uscito e vedi di nuovo la pagina di accesso](../../../assets/screenshots/abmelden/02-abgemeldet.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249351?dnt=1&title=0&byline=0&portrait=0" title="Video: Uscire" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Per uscire da tutti i dispositivi in una volta, vedi [Uscire da tutti i dispositivi](alle-geraete-abmelden.md).

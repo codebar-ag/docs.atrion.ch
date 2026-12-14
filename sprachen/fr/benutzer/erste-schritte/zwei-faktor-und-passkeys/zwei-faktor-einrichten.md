@@ -24,6 +24,10 @@ Toute personne connectée.
 
     ![L'onglet Sécurité indique que l'authentification à deux facteurs est activée](../../../assets/screenshots/zwei-faktor-einrichten/03-aktiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247539?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Configurer l'authentification à deux facteurs" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Conviennent par exemple Microsoft Authenticator, Google Authenticator ou un gestionnaire de mots de passe avec codes.

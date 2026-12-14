@@ -20,6 +20,10 @@ Alle angemeldeten Personen.
 
     ![Unter Kanäle stehen die Kanäle, in denen du Mitglied bist, zum Beispiel Allgemein für das ganze Team](../../../assets/screenshots/discuss/02-kanal.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243773?dnt=1&title=0&byline=0&portrait=0" title="Video: Direktnachrichten und Kanäle" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **+ Chat** oder **+ Kanal** startest du eine neue Unterhaltung.

@@ -20,6 +20,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
     ![Alle deine Aktivitäten siehst du oben rechts beim Uhr-Symbol](../../../assets/screenshots/aktivitaeten/02-uebersicht.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243489?dnt=1&title=0&byline=0&portrait=0" title="Video: Aktivitäten planen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - **Als erledigt markieren** schliesst die Aktivität sofort ab.

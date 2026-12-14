@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Le amministrazioni della persona nella scheda Amministrazioni](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250986?dnt=1&title=0&byline=0&portrait=0" title="Video: Amministrazioni e team di una persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Qui modifichi solo amministrazioni e team. Ruolo, password e tutto il resto della persona si trovano sotto **Impostazioni › Utenti e aziende › Utenti**, vedi [Impostare i diritti di accesso](../zugriffsrechte-setzen.md).

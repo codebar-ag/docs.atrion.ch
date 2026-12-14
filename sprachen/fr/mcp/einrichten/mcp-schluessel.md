@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Cliquez sur Générer une clé MCP](../../assets/screenshots/mcp-schluessel/02-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248958?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Générer une clé MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le programme envoie la clé à chaque appel comme `Authorization: Bearer <clé>` à l'[adresse MCP](mcp-einstellungen.md).

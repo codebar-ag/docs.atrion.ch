@@ -20,6 +20,10 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
     ![Ouvrez une modification](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249050?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Retracer les modifications" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Sous **Journaux**, vous trouvez aussi les **Requêtes** (chaque appel), les **Événements** (connexions, événements de sécurité et métier), les **Accès en lecture sensibles** et le **Journal des tâches** des actions planifiées.

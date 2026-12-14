@@ -20,6 +20,10 @@ Alle angemeldeten Personen.
 
     ![Tippe / und einen Begriff, um Menüs zu suchen, zum Beispiel /Benutzer](../../../assets/screenshots/befehlspalette/02-suche.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255242999?dnt=1&title=0&byline=0&portrait=0" title="Video: Befehlspalette" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **@** suchst du Personen und Unterhaltungen.

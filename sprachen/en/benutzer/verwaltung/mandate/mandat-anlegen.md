@@ -24,6 +24,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Under Legal owner, choose a contact or a party](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245206?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a mandate" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - If you leave the **Number** empty, atrion assigns it when saving. After activation it can no longer be changed, nor can the mandate type.

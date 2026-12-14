@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Scegli Chiamate MCP](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250813?dnt=1&title=0&byline=0&portrait=0" title="Video: Ricostruire le chiamate MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Rimuovi il filtro **Ultimi 7 giorni** per vedere chiamate più vecchie.

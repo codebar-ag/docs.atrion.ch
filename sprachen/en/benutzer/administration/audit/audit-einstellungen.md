@@ -16,6 +16,10 @@ People with the **Audit: Administrator** right.
 
     ![Open Audit › Configuration › Settings](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251340?dnt=1&title=0&byline=0&portrait=0" title="Video: Configuring the audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Every change to these settings is itself logged as a critical event.

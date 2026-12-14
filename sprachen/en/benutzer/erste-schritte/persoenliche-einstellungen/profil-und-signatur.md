@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![Open My Preferences from your profile picture](../../../assets/screenshots/profil-und-signatur/01-praeferenzen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244111?dnt=1&title=0&byline=0&portrait=0" title="Video: Profile and email signature" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The signature is added to messages you send from atrion.

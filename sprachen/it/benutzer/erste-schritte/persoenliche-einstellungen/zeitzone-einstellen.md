@@ -16,6 +16,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Apri Le mie preferenze, passa alla scheda Calendario e scegli il tuo fuso orario](../../../assets/screenshots/zeitzone-einstellen/01-reiter-kalender.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249544?dnt=1&title=0&byline=0&portrait=0" title="Video: Impostare il fuso orario" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Il valore predefinito è Europe/Zurich.

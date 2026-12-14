@@ -16,6 +16,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez MCP › Outils MCP](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248826?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Outils MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les outils correspondent aux fonctions d'atrion. Un assistant ne peut faire que ce que peut la personne connectée.

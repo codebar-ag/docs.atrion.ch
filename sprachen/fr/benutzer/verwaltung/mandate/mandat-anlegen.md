@@ -24,6 +24,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Sous Titulaire, choisissez un contact ou une partie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248337?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.

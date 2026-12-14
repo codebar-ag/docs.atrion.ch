@@ -24,6 +24,10 @@ Tutte le persone con un account utente.
 
     ![Dopo l'accesso vedi la pagina iniziale con le tue app](../../../assets/screenshots/anmelden/03-startseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249312?dnt=1&title=0&byline=0&portrait=0" title="Video: Accedere" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - L'occhio accanto al campo della password mostra e nasconde la password.

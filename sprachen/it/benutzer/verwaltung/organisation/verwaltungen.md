@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrio
 
     ![Apri un'amministrazione](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250487?dnt=1&title=0&byline=0&portrait=0" title="Video: Amministrazioni" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Ogni mandato appartiene esattamente a un'amministrazione. Se ce n'è una sola, atrion la compila per i nuovi mandati.

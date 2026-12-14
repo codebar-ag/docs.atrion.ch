@@ -20,6 +20,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open a party](../../../assets/screenshots/parteien/02-mitglieder.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245367?dnt=1&title=0&byline=0&portrait=0" title="Video: Viewing parties" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Former members stay in the list in grey, with the date and the reason they left.

@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Fai clic su Genera chiave MCP](../../assets/screenshots/mcp-schluessel/02-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250788?dnt=1&title=0&byline=0&portrait=0" title="Video: Generare una chiave MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Il programma invia la chiave a ogni chiamata come `Authorization: Bearer <chiave>` all'[indirizzo MCP](mcp-einstellungen.md).

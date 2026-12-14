@@ -20,6 +20,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Vedi tutte le tue attività in alto a destra accanto all'icona dell'orologio](../../../assets/screenshots/aktivitaeten/02-uebersicht.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250028?dnt=1&title=0&byline=0&portrait=0" title="Video: Pianificare attività" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **Segna completata** chiude subito l'attività.

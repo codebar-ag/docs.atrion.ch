@@ -20,6 +20,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Choose a list, for example Mandate types](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245765?dnt=1&title=0&byline=0&portrait=0" title="Video: Viewing master data" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The lists at a glance: **Contacts** with address types, bank account usages, communication types, genders, industries and occupations, legal forms, marital statuses, notification channels and residence permits; **Mandates** with kinds of management, mandate statuses, mandate types and termination reasons; **Parties** with kinds of community, membership end reasons, membership roles and party types.

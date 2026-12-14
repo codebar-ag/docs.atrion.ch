@@ -24,6 +24,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Choose Terminated, for example](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245165?dnt=1&title=0&byline=0&portrait=0" title="Video: Finding mandates" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - In the search field you find a mandate by its number or name, by its legal owner, or by the management unit.

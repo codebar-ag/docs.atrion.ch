@@ -20,6 +20,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![Confirm Archive in the Confirmation window](../../../assets/screenshots/archivieren-und-loeschen/02-bestaetigen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244783?dnt=1&title=0&byline=0&portrait=0" title="Video: Archiving, restoring and deleting" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - You find archived records with the **Inactive …** filter and bring them back with **Unarchive**.

@@ -16,6 +16,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Cliquez sur le trombone en haut à droite du formulaire](../../../assets/screenshots/anhaenge/01-bueroklammer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248168?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Ajouter des pièces jointes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les pièces jointes apparaissent au-dessus de l'historique ; un clic ouvre l'aperçu.

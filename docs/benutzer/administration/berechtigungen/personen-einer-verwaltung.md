@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Im Reiter Benutzer die Personen der Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243711?dnt=1&title=0&byline=0&portrait=0" title="Video: Personen einer Verwaltung" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Eine Person mit der Rolle **atrion User** sieht danach genau die Mandate dieser Verwaltungen, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.

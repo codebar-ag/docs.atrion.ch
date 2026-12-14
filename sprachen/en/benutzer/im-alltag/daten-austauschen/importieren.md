@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Click Upload or drag the file into the window](../../../assets/screenshots/importieren/02-importseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244847?dnt=1&title=0&byline=0&portrait=0" title="Video: Importing" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The easiest way is to export a few records first and use that file as a template.

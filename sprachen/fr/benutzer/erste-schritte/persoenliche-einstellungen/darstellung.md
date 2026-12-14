@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Ouvrez Mes préférences et choisissez Système, Clair ou Sombre sous Thème](../../../assets/screenshots/darstellung/01-design-waehlen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247695?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Affichage clair ou sombre" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **Système** suit le réglage de votre ordinateur ou de votre smartphone.

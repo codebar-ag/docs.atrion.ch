@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Appuyez sur Entrée](../../../assets/screenshots/suchen/02-ergebnis.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247787?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Rechercher" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le **×** dans l'étiquette supprime la recherche.

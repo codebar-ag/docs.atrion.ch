@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Klicke auf Kanban, um dieselben Datensätze als Karten zu sehen](../../../assets/screenshots/ansichten-wechseln/02-kanban.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243086?dnt=1&title=0&byline=0&portrait=0" title="Video: Ansichten wechseln" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Welche Ansichten es gibt, hängt von der Liste ab.

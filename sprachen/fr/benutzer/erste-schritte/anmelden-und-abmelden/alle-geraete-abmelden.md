@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Ouvrez Mes préférences depuis votre photo de profil, onglet Sécurité](../../../assets/screenshots/alle-geraete-abmelden/01-knopf.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247581?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Se déconnecter de tous les appareils" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Après la déconnexion de tous les appareils, vous devez aussi vous reconnecter dans le navigateur actuel.

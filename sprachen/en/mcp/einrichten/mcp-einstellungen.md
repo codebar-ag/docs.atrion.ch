@@ -16,6 +16,10 @@ People with the **atrion Administrator** role and access to the settings.
 
     ![Open MCP › Settings](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245976?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP settings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The address is always the address of your instance with `/atrion/mcp` at the end, for example `https://kunde.atrion.ch/atrion/mcp`.

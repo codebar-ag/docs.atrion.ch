@@ -24,6 +24,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Sotto Titolare scegli un contatto o una parte](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250245?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un mandato" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Se lasci vuoto il **Numero**, atrion lo assegna al salvataggio. Dopo l'attivazione non si può più modificare, come il tipo di mandato.

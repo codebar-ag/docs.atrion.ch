@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Le mandat est Archivé et porte le bandeau rouge](../../../assets/screenshots/mandat-archivieren/02-archiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248409?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Archiver un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - L'archivage n'est possible qu'une fois la fin de la gérance passée.

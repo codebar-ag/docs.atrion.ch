@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Les personnes de la gérance dans l'onglet Utilisateurs](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249146?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Personnes d'une gérance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Une personne ayant le rôle **atrion User** voit alors exactement les mandats de ces gérances, dès son prochain chargement de page. Elle voit immédiatement les nouveaux mandats d'une gérance.

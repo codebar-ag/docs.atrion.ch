@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The mandate is Archived and carries the red ribbon](../../../assets/screenshots/mandat-archivieren/02-archiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245291?dnt=1&title=0&byline=0&portrait=0" title="Video: Archiving a mandate" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - You can only archive once the end of management lies in the past.

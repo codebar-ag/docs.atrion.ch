@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Pour une personne, laissez l'interrupteur Entreprise désactivé et saisissez prénom et nom](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248459?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - atrion compose la formule d'appel, par exemple « Chère Nina », à partir du genre, du titre et du nom.

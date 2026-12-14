@@ -16,6 +16,10 @@ People with the **atrion Administrator** role.
 
     ![Open MCP › Connected apps](../../assets/screenshots/verbundene-apps/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245864?dnt=1&title=0&byline=0&portrait=0" title="Video: Connected apps" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Open a connection and revoke it. This ends the connection and all its tokens immediately.

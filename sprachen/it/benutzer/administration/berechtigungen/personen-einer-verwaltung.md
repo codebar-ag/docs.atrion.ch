@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Le persone dell'amministrazione nella scheda Utenti](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250961?dnt=1&title=0&byline=0&portrait=0" title="Video: Persone di un'amministrazione" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Una persona con il ruolo **atrion User** vede poi esattamente i mandati di queste amministrazioni, dal suo prossimo caricamento della pagina. Vede subito i nuovi mandati di un'amministrazione.

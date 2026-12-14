@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Premi Invio](../../../assets/screenshots/suchen/02-ergebnis.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249708?dnt=1&title=0&byline=0&portrait=0" title="Video: Cercare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - La **×** nell'etichetta rimuove la ricerca.

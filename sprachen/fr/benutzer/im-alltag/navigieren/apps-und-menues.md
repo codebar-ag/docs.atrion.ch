@@ -24,6 +24,10 @@ Toute personne connectée.
 
     ![L'icône en haut à gauche vous ramène à tout moment à la page d'accueil](../../../assets/screenshots/apps-und-menues/03-zurueck-zur-startseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247713?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Apps et menus" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les apps que vous voyez dépendent de vos droits d'accès.

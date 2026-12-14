@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The list shows the last 7 days with timestamp, client, person, call, status, result and duration](../../assets/screenshots/api-protokolle/02-rest.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245941?dnt=1&title=0&byline=0&portrait=0" title="Video: Tracing REST requests" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Remove the **Last 7 days** filter to see older requests.

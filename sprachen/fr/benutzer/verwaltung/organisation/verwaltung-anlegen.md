@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Saisissez nom et code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248610?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer une gérance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les imports et l'interface pour programmes ont besoin du **Code**, par exemple pour créer un mandat. Gardez-le court et ne le modifiez plus ensuite.

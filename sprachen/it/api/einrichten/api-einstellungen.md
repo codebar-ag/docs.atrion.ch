@@ -16,6 +16,10 @@ Le persone con il ruolo **atrion Administrator** e accesso alle impostazioni.
 
     ![Apri API › Impostazioni](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250739?dnt=1&title=0&byline=0&portrait=0" title="Video: Impostazioni dell'API" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Tutto ciò che è tecnico sull'interfaccia si trova in [Principi](../grundlagen.md).

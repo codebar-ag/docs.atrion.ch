@@ -16,6 +16,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Imposta ricerca, filtri e raggruppamento](../../../assets/screenshots/favoriten/01-suche-speichern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249785?dnt=1&title=0&byline=0&portrait=0" title="Video: Salvare preferiti" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Con **Filtro predefinito** l'elenco da ora si apre con questo preferito.

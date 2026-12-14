@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Les gérances de la personne dans l'onglet Gérances](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249195?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Gérances et équipes d'une personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Ici, vous ne modifiez que les gérances et les équipes. Le rôle, le mot de passe et tout le reste de la personne se trouvent sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**, voir [Définir les droits d'accès](../zugriffsrechte-setzen.md).

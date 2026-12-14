@@ -24,6 +24,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![La scheda Sicurezza indica che l'autenticazione a due fattori è attiva](../../../assets/screenshots/zwei-faktor-einrichten/03-aktiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249411?dnt=1&title=0&byline=0&portrait=0" title="Video: Configurare l'autenticazione a due fattori" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Sono adatte ad esempio Microsoft Authenticator, Google Authenticator o un gestore di password con codici.

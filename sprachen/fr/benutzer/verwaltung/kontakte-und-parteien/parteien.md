@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez une partie](../../../assets/screenshots/parteien/02-mitglieder.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248435?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Consulter les parties" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les anciens membres restent dans la liste en gris, avec la date et le motif de leur départ.

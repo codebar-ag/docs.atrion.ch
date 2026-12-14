@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![Click New and enter name and code](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245792?dnt=1&title=0&byline=0&portrait=0" title="Video: Maintaining master data" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Some lists are locked because atrion calculates with their values, for example **Mandate statuses** or **Party types**. There you can only view.

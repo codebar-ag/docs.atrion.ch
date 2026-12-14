@@ -24,6 +24,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![L'icona in alto a sinistra ti riporta in qualsiasi momento alla pagina iniziale](../../../assets/screenshots/apps-und-menues/03-zurueck-zur-startseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249620?dnt=1&title=0&byline=0&portrait=0" title="Video: App e menu" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Le app che vedi dipendono dai tuoi diritti di accesso.

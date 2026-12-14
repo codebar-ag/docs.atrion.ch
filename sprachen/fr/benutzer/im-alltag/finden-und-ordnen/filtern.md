@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Cliquez sur un filtre, par exemple Utilisateurs inactifs](../../../assets/screenshots/filtern/02-gefiltert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247814?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Filtrer" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **Ajouter un filtre personnalisé** permet de définir ses propres conditions.

@@ -24,6 +24,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Scegli ad esempio Disdetto](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250216?dnt=1&title=0&byline=0&portrait=0" title="Video: Trovare mandati" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Nel campo di ricerca trovi un mandato per numero o nome, per titolare o per amministrazione.

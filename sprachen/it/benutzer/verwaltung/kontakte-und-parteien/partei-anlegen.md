@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Scegli il tipo e inserisci nome e indirizzo](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250400?dnt=1&title=0&byline=0&portrait=0" title="Video: Registrare una parte" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Per una persona o un'azienda scegli un contatto esistente come **Contatto indirizzo** invece di un indirizzo.

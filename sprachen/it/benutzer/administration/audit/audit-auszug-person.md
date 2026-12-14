@@ -16,6 +16,10 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
     ![Apri Audit › Rapporti › Estratto di audit persona](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250900?dnt=1&title=0&byline=0&portrait=0" title="Video: Estratto di audit per una persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Ogni estratto creato viene a sua volta registrato nell'audit, con il suo motivo.

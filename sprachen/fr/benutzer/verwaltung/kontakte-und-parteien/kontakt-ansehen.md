@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![L'onglet Parties montre de quelles parties le contact est membre](../../../assets/screenshots/kontakt-ansehen/02-parteien.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248533?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Consulter un contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - L'historique à droite montre chaque modification du contact, par exemple quand il a rejoint une partie.

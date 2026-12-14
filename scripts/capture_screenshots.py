@@ -1431,7 +1431,7 @@ def ffmpeg():
 def benutzerseite(slug):
     """Seite mit Schritten und Screenshots: benutzer/, api/einrichten/ oder mcp/einrichten/."""
     kandidaten = [*DOCS.glob(f"*/**/{slug}.md")] or [*QUELLE["docs"].glob(f"*/**/{slug}.md")]  # noch nicht übersetzt
-    return next(d for d in kandidaten if d.is_file())
+    return next(d for d in kandidaten if d.is_file() and not {"referenz", "werkzeuge"} & set(d.parts))
 
 
 def titel(slug):

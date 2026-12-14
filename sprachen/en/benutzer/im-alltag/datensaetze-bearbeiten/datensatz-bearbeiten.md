@@ -20,6 +20,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![Fill in the fields](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244716?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating and editing a record" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - If a required field is missing, atrion marks it red and does not save.

@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Scegli un elenco, ad esempio Tipi di mandato](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250550?dnt=1&title=0&byline=0&portrait=0" title="Video: Consultare i dati di base" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Gli elenchi in sintesi: **Contatti** con tipi di indirizzo, utilizzi dei conti bancari, tipi di comunicazione, sessi, settori e professioni, forme giuridiche, stati civili, canali di notifica e permessi per stranieri; **Mandati** con tipi di amministrazione, stati del mandato, tipi di mandato e motivi della disdetta; **Parti** con tipi di comunione, motivi della fine, ruoli nelle parti e tipi di parte.

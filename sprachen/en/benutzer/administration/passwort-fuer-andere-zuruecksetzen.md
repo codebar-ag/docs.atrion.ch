@@ -20,6 +20,10 @@ Only the administration, that is people with the **Administrator** role.
 
     ![With Change Password you first confirm with your own password](../../assets/screenshots/passwort-fuer-andere-zuruecksetzen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245140?dnt=1&title=0&byline=0&portrait=0" title="Video: Resetting someone's password" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The link by email is safer: that way only the person knows their password.

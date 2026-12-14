@@ -20,6 +20,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![You see all your activities at the top right next to the clock icon](../../../assets/screenshots/aktivitaeten/02-uebersicht.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244905?dnt=1&title=0&byline=0&portrait=0" title="Video: Scheduling activities" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **Mark Done** completes the activity straight away.

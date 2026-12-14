@@ -16,6 +16,10 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
     ![Ouvrez Audit › Rapports › Extrait d'audit personne](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249081?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Extrait d'audit pour une personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Chaque extrait créé est lui-même journalisé dans l'audit, avec son motif.

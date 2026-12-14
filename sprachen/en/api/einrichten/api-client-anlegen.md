@@ -24,6 +24,10 @@ People with the **atrion Administrator** role.
 
     ![Click Generate key (for REST) or Generate MCP key (for AI assistants)](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245808?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating an API client" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - A client is valid for at most one year. 30 days before, atrion reminds the person responsible; afterwards it deactivates the client and deletes its keys.

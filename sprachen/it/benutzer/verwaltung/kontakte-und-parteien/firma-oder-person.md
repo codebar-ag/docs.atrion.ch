@@ -16,6 +16,10 @@ Tutte le persone che possono modificare i contatti.
 
     ![Nell'app Contatti apri un contatto o fai clic su Nuovo](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250465?dnt=1&title=0&byline=0&portrait=0" title="Video: Azienda o persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Se inserisci un numero IVA, il contatto diventa automaticamente un'azienda.

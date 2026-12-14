@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![The mandate is Terminated](../../../assets/screenshots/mandat-kuendigen/02-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245262?dnt=1&title=0&byline=0&portrait=0" title="Video: Terminating a mandate" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **Take back termination** sets a terminated mandate back to **Active**. End and reason are removed.

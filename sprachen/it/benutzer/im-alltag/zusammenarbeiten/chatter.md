@@ -20,6 +20,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Per una nota interna fai clic su Registra nota](../../../assets/screenshots/chatter/02-notiz.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250004?dnt=1&title=0&byline=0&portrait=0" title="Video: Messaggi e note" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **@Nome** menziona una persona; riceve una notifica.

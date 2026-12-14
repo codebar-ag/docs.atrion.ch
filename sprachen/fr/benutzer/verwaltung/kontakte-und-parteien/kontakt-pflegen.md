@@ -24,6 +24,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Saisissez d'autres adresses dans l'onglet Adresses](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248514?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Tenir un contact à jour" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le premier numéro et la première adresse e-mail de chaque type apparaissent en haut du formulaire comme **Téléphone** et **E-mail**. **Par défaut** décide lequel s'applique.

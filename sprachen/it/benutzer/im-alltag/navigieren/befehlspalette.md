@@ -20,6 +20,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Digita / e un termine per cercare menu, ad esempio /Utenti](../../../assets/screenshots/befehlspalette/02-suche.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249650?dnt=1&title=0&byline=0&portrait=0" title="Video: Tavolozza dei comandi" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **@** cerca persone e conversazioni.

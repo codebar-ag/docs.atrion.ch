@@ -46,6 +46,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator** possono consu
 | Parti | Ruoli nelle parti | Ruolo di un membro, ad esempio erede o rappresentante | no |
 | Parti | Tipi di parte | Persona, azienda o comunione | no |
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250518?dnt=1&title=0&byline=0&portrait=0" title="Video: Dati di base in sintesi" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - atrion porta gli elenchi bloccati perché calcola con i loro valori. Se ti manca un valore, segnalacelo tramite il feedback.

@@ -16,6 +16,10 @@ Les personnes ayant le rôle **atrion Administrator** et un accès aux paramètr
 
     ![Ouvrez API › Paramètres](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248890?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Paramètres de l'API" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Tout ce qui est technique sur l'interface se trouve sous [Principes](../grundlagen.md).

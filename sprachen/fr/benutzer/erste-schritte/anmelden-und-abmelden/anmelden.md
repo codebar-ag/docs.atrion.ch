@@ -24,6 +24,10 @@ Toute personne ayant un compte utilisateur.
 
     ![Une fois connecté, vous voyez la page d'accueil avec vos apps](../../../assets/screenshots/anmelden/03-startseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247449?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Se connecter" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - L'œil à côté du champ du mot de passe affiche ou masque le mot de passe.

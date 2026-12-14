@@ -16,6 +16,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Apri Le mie preferenze dalla tua immagine del profilo, scheda Sicurezza](../../../assets/screenshots/alle-geraete-abmelden/01-knopf.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249485?dnt=1&title=0&byline=0&portrait=0" title="Video: Uscire da tutti i dispositivi" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Dopo essere uscito da tutti i dispositivi devi accedere di nuovo anche nel browser attuale.

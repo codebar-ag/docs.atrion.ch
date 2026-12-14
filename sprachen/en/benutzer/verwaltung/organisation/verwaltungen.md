@@ -20,6 +20,10 @@ People with the **atrion User** or **atrion Administrator** role. Only **atrion 
 
     ![Open a management unit](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245687?dnt=1&title=0&byline=0&portrait=0" title="Video: Management units" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Every mandate belongs to exactly one management unit. If there is only one, atrion fills it in for new mandates.

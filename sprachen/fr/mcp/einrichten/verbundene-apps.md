@@ -16,6 +16,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez MCP › Applications connectées](../../assets/screenshots/verbundene-apps/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248806?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Applications connectées" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Ouvrez une connexion et révoquez-la. Cela met fin immédiatement à la connexion et à tous ses jetons.

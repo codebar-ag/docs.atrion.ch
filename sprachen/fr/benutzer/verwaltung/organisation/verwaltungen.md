@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul *
 
     ![Ouvrez une gérance](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248582?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Gérances" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Chaque mandat appartient à exactement une gérance. S'il n'y en a qu'une, atrion la remplit pour les nouveaux mandats.

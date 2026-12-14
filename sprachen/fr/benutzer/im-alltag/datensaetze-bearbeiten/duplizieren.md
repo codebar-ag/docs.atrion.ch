@@ -16,6 +16,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Ouvrez l'enregistrement, cliquez sur ⋮ à côté du titre et choisissez Dupliquer](../../../assets/screenshots/duplizieren/01-aktion.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247969?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Dupliquer un enregistrement" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les champs qui doivent être uniques (par exemple un identifiant) ne sont pas copiés tels quels.

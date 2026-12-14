@@ -20,6 +20,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Conferma Archiviare nella finestra Conferma](../../../assets/screenshots/archivieren-und-loeschen/02-bestaetigen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249933?dnt=1&title=0&byline=0&portrait=0" title="Video: Archiviare, ripristinare ed eliminare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Ritrovi i record archiviati con il filtro **Non attivo** e li ripristini con **Annulla archiviazione**.

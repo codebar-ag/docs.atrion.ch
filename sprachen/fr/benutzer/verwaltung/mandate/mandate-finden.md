@@ -24,6 +24,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Choisissez par exemple Résilié](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248308?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Trouver des mandats" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Dans le champ de recherche, vous trouvez un mandat par son numéro ou son nom, par son titulaire ou par la gérance.

@@ -16,6 +16,10 @@ Le persone con il diritto **Audit: Amministrazione**.
 
     ![Apri Audit › Configurazione › Impostazioni](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250934?dnt=1&title=0&byline=0&portrait=0" title="Video: Configurare l'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Ogni modifica di queste impostazioni viene a sua volta registrata come evento critico.

@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Il mandato è ora Attivo](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250266?dnt=1&title=0&byline=0&portrait=0" title="Video: Attivare un mandato" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Se manca qualcosa, ad esempio un indirizzo completo (via, NPA, località) del titolare, atrion mostra un elenco numerato di tutto ciò che manca. Completa e fai di nuovo clic su **Attivare**.

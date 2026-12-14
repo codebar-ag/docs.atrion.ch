@@ -16,6 +16,10 @@ Only the administration, that is people with the **Administrator** role.
 
     ![Open Settings › Users & Companies › Users and the person](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245117?dnt=1&title=0&byline=0&portrait=0" title="Video: Setting access rights" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The changes apply from the person's next page load.

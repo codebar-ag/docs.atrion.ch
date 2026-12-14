@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Put together the fields on the left, choose the Format and click Export](../../../assets/screenshots/exportieren/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244800?dnt=1&title=0&byline=0&portrait=0" title="Video: Exporting" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - You save a selection of fields as a template with **Select a template**.

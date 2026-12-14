@@ -20,6 +20,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Remplissez les champs](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247937?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer et modifier un enregistrement" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - S'il manque un champ obligatoire, atrion le marque en rouge et n'enregistre pas.

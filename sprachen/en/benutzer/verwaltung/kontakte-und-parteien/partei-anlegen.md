@@ -20,6 +20,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Choose the type and enter name and address](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245447?dnt=1&title=0&byline=0&portrait=0" title="Video: Recording a party" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - For a person or company, you choose an existing contact as the **Address contact** instead of an address.

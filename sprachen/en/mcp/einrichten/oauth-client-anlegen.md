@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![Enter the name of the app, choose a template or enter the redirect URIs](../../assets/screenshots/oauth-client-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245843?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating an OAuth client" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Many AI assistants register themselves the first time they connect. They then appear here with the origin **Automatic**.

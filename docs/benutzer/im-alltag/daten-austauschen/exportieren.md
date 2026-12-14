@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Stelle links die Felder zusammen, wähle das Format und klicke auf Exportieren](../../../assets/screenshots/exportieren/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243390?dnt=1&title=0&byline=0&portrait=0" title="Video: Exportieren" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Eine Feldauswahl speicherst du als Vorlage über **Select a template**.

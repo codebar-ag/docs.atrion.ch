@@ -16,6 +16,10 @@ Nur die Administration, also Personen mit der Rolle **Administrator**.
 
     ![Öffne Einstellungen › Benutzer & Unternehmen › Benutzer und die Person](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243610?dnt=1&title=0&byline=0&portrait=0" title="Video: Zugriffsrechte setzen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Die Änderungen gelten ab dem nächsten Seitenaufruf der Person.

@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Saisissez nom, code et les personnes de l'équipe](../../../assets/screenshots/team-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249267?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer une équipe" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le **Code** est un nom court fixe, par exemple le numéro de l'équipe dans l'ancien système. Les imports et l'interface pour programmes trouvent l'équipe par ce code.

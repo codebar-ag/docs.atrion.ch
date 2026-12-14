@@ -73,7 +73,9 @@ def id_eintragen(slug, vid):
         return
     text, neu, aktuell = REGISTER.read_text(encoding="utf-8").splitlines(), [], None
     for zeile in text:
-        m = re.match(r"  seite: (?:benutzer|api|mcp|entwickler|installation)/.+/([^/\s]+)$", zeile)
+        if zeile.startswith("- "):
+            aktuell = None  # neuer Eintrag
+        m = re.match(r"  seite: (?:benutzer|api|mcp|entwickler|installation)/(?:.+/)?([^/\s]+)$", zeile)
         if m:
             aktuell = m.group(1)
         if aktuell == slug and zeile.startswith("  vimeo:"):
@@ -106,7 +108,10 @@ def ordner_uri(name):
 
 
 def seite_von(slug):
-    return next(d for d in [*DOCS.glob(f"*/**/{slug}.md")] if d.is_file())
+    return next(d for d in [*DOCS.glob(f"*/**/{slug}.md")] if d.is_file() and not ERZEUGT & set(d.parts))
+
+
+ERZEUGT = {"referenz", "werkzeuge"}  # erzeugte Referenzseiten tragen keine Videos
 
 
 def bereich(slug):

@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Il mandato è Disdetto](../../../assets/screenshots/mandat-kuendigen/02-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250296?dnt=1&title=0&byline=0&portrait=0" title="Video: Disdire un mandato" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi.

@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![At the top right, the pager shows which records you see](../../../assets/screenshots/sortieren-und-blaettern/02-blaettern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244634?dnt=1&title=0&byline=0&portrait=0" title="Video: Sorting and paging" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Clicking the numbers in the pager lets you type the range directly, for example **1-200**.

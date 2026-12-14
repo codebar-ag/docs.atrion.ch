@@ -16,6 +16,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Apri Le mie preferenze e scegli Per e-mail o In Odoo sotto Notifica](../../../assets/screenshots/benachrichtigungen/01-einstellung.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249587?dnt=1&title=0&byline=0&portrait=0" title="Video: Notifiche via e-mail o in atrion" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **In Odoo** significa che non ricevi e-mail; i messaggi compaiono solo nella tua posta in arrivo in atrion. Vedi [Posta in arrivo e menzioni](../../im-alltag/zusammenarbeiten/posteingang.md).

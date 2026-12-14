@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Cliquez sur Nouveau et saisissez nom et code](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248699?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Tenir les données de base à jour" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Certaines listes sont verrouillées parce qu'atrion calcule avec leurs valeurs, par exemple **Statuts de mandat** ou **Types de partie**. Vous ne pouvez que les consulter.

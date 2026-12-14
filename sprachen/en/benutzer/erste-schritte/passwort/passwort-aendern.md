@@ -24,6 +24,10 @@ Everyone who is signed in.
 
     ![Enter the new password twice and click Change Password](../../../assets/screenshots/passwort-aendern/03-neues-passwort.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243913?dnt=1&title=0&byline=0&portrait=0" title="Video: Change your password" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - After the change you stay signed in in this browser. On other devices you have to sign in again.

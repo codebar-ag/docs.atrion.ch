@@ -16,6 +16,10 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
     ![Ouvrez l'app Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249025?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Tableau de bord de l'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Un avertissement d'intégrité signale qu'aucun contrôle d'intégrité n'a encore été effectué. Voir [Contrôler l'intégrité](integritaet-pruefen.md).

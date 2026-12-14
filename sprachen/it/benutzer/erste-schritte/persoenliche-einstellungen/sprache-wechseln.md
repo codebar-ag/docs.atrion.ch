@@ -20,6 +20,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Sotto Lingua scegli la lingua desiderata e fai clic su Aggiorna preferenze](../../../assets/screenshots/sprache-wechseln/02-sprache-waehlen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249513?dnt=1&title=0&byline=0&portrait=0" title="Video: Cambiare lingua" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Puoi scegliere tedesco (CH), francese (CH), italiano e inglese (UK).

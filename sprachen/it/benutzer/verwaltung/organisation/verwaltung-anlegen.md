@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Inserisci nome e codice](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250506?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un'amministrazione" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Le importazioni e l'interfaccia per programmi hanno bisogno del **Codice**, ad esempio per creare un mandato. Tienilo breve e non modificarlo in seguito.

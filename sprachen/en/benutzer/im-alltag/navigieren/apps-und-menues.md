@@ -24,6 +24,10 @@ Everyone who is signed in.
 
     ![The icon at the top left takes you back to the home page at any time](../../../assets/screenshots/apps-und-menues/03-zurueck-zur-startseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244212?dnt=1&title=0&byline=0&portrait=0" title="Video: Apps and menus" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Which apps you see depends on your access rights.

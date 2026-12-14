@@ -16,6 +16,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![Open the record, click ⋮ next to the title and choose Duplicate](../../../assets/screenshots/duplizieren/01-aktion.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244758?dnt=1&title=0&byline=0&portrait=0" title="Video: Duplicating a record" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Fields that must be unique (a login, for example) are not copied unchanged.

@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Fai clic su Nuovo e inserisci nome e codice](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250574?dnt=1&title=0&byline=0&portrait=0" title="Video: Aggiornare i dati di base" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Alcuni elenchi sono bloccati perché atrion calcola con i loro valori, ad esempio **Stati del mandato** o **Tipi di parte**. Puoi solo consultarli.

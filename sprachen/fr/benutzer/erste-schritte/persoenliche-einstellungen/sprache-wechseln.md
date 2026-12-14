@@ -20,6 +20,10 @@ Toute personne connectée.
 
     ![Sous Langue, choisissez la langue souhaitée et cliquez sur Mettre à jour les préférences](../../../assets/screenshots/sprache-wechseln/02-sprache-waehlen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247602?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Changer de langue" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Vous pouvez choisir l'allemand (CH), le français (CH), l'italien et l'anglais (UK).

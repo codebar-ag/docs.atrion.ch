@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![En haut à droite, la pagination indique quels enregistrements vous voyez](../../../assets/screenshots/sortieren-und-blaettern/02-blaettern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247877?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Trier et parcourir" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Un clic sur les chiffres de la pagination permet de saisir directement la plage, par exemple **1-200**.

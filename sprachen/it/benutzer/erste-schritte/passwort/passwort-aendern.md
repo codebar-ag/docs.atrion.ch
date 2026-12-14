@@ -24,6 +24,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![Inserisci due volte la nuova password e fai clic su Modifica password](../../../assets/screenshots/passwort-aendern/03-neues-passwort.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249385?dnt=1&title=0&byline=0&portrait=0" title="Video: Modificare la password" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Dopo la modifica resti collegato in questo browser. Sugli altri dispositivi devi accedere di nuovo.

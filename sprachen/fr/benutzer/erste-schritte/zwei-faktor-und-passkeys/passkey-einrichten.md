@@ -24,6 +24,10 @@ Toute personne connectée.
 
     ![La clé d'accès apparaît sous Clés d'accès](../../../assets/screenshots/passkey-einrichten/03-eingerichtet.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247568?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Configurer une clé d'accès" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Une clé d'accès appartient à l'appareil ou au gestionnaire de mots de passe avec lequel vous l'avez créée. Pour d'autres appareils, configurez une clé d'accès sur chacun.

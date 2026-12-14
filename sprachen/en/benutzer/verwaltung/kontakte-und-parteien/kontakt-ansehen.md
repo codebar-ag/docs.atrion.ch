@@ -20,6 +20,10 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![The Parties tab shows which parties the contact is a member of, with role, share and dates](../../../assets/screenshots/kontakt-ansehen/02-parteien.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245494?dnt=1&title=0&byline=0&portrait=0" title="Video: Viewing a contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The history on the right shows every change to the contact, for example when it joined a party.

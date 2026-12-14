@@ -16,6 +16,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Cliquez sur l'icône des personnes en haut à droite du formulaire](../../../assets/screenshots/folgen/01-follower.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248139?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Suivre des enregistrements" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le nombre à côté de l'icône indique combien de personnes suivent l'enregistrement.

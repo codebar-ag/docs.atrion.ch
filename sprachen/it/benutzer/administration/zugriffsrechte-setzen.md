@@ -16,6 +16,10 @@ Solo l'amministrazione, cioè le persone con il ruolo **Amministratore**.
 
     ![Apri Impostazioni › Utenti e aziende › Utenti e la persona](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250178?dnt=1&title=0&byline=0&portrait=0" title="Video: Impostare i diritti di accesso" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Le modifiche valgono dal prossimo caricamento della pagina della persona.

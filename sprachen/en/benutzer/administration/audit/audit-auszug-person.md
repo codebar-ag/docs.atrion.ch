@@ -16,6 +16,10 @@ People with the **Audit: Read** right. The administration account has it from th
 
     ![Open Audit › Reports › Audit extract person](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251299?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit extract for a person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Every extract created is itself logged in the audit, with its reason.

@@ -20,6 +20,10 @@ Everyone who is signed in. Claude may then do exactly what you may do in atrion.
 
     ![atrion asks whether Claude may access it](../../assets/screenshots/claude-verbinden/01-zustimmung.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251225?dnt=1&title=0&byline=0&portrait=0" title="Video: Connecting Claude to atrion" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Claude registers itself the first time it connects. An administrator does not need to prepare anything.

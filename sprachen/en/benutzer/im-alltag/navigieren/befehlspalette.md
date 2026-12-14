@@ -20,6 +20,10 @@ Everyone who is signed in.
 
     ![Type / and a term to search menus, for example /Users](../../../assets/screenshots/befehlspalette/02-suche.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244250?dnt=1&title=0&byline=0&portrait=0" title="Video: Command palette" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **@** searches people and conversations.

@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Actions holds the commands for all selected records, for example Export, Archive or Delete](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/02-aktionen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244682?dnt=1&title=0&byline=0&portrait=0" title="Video: Selecting and editing several records" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The box in the header selects all records on the page.

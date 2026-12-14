@@ -16,6 +16,10 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
     ![Ouvrez Paramètres › Utilisateurs & Sociétés › Utilisateurs et la personne](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248263?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Définir les droits d'accès" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les modifications s'appliquent dès le prochain chargement de page de la personne.

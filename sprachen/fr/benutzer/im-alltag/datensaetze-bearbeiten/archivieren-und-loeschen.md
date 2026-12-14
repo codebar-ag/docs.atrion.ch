@@ -20,6 +20,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Confirmez Archiver dans la fenêtre Confirmation](../../../assets/screenshots/archivieren-und-loeschen/02-bestaetigen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247996?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Archiver, restaurer et supprimer" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Vous retrouvez les enregistrements archivés avec le filtre **Inactif** et les rétablissez avec **Désarchiver**.

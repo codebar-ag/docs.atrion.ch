@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Composez les champs, choisissez le format et cliquez sur Exporter](../../../assets/screenshots/exportieren/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248019?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Exporter" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Vous enregistrez une sélection de champs comme modèle avec **Sélectionner un modèle...**.

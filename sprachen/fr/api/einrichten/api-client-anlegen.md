@@ -24,6 +24,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Cliquez sur Générer une clé ou Générer une clé MCP](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248720?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un client API" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Un client est valable au maximum un an. 30 jours avant, atrion le rappelle à la personne responsable ; ensuite, il désactive le client et supprime ses clés.

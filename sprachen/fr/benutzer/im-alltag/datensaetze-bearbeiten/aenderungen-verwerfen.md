@@ -20,6 +20,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Cliquez sur ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247951?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Annuler des modifications" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Les modifications déjà enregistrées ne peuvent pas être annulées de cette façon.

@@ -20,6 +20,10 @@ People with the **atrion Administrator** role.
 
     ![Enter name and code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245717?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a management unit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Imports and the interface for programs need the **Code**, for example when creating a mandate. Keep it short and do not change it later.

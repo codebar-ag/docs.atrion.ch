@@ -24,6 +24,10 @@ Toute personne connectée.
 
     ![Saisissez deux fois le nouveau mot de passe et cliquez sur Modifier le mot de passe](../../../assets/screenshots/passwort-aendern/03-neues-passwort.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247517?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Modifier son mot de passe" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Après la modification, vous restez connecté dans ce navigateur. Sur les autres appareils, vous devez vous reconnecter.

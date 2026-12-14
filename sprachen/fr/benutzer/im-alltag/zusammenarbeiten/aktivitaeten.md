@@ -20,6 +20,10 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Vous voyez toutes vos activités en haut à droite à côté de l'icône d'horloge](../../../assets/screenshots/aktivitaeten/02-uebersicht.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248117?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Planifier des activités" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **Marquer comme terminé** clôt l'activité immédiatement.

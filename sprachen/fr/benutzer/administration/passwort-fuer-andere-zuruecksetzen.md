@@ -20,6 +20,10 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
     ![Avec Modifier le mot de passe, vous confirmez d'abord avec votre propre mot de passe](../../assets/screenshots/passwort-fuer-andere-zuruecksetzen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248286?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Réinitialiser le mot de passe d'une autre personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le lien par e-mail est plus sûr : ainsi, seule la personne connaît son mot de passe.

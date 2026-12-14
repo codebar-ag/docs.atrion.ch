@@ -20,6 +20,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Compila i campi](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249871?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare e modificare un record" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Se manca un campo obbligatorio, atrion lo segna in rosso e non salva.

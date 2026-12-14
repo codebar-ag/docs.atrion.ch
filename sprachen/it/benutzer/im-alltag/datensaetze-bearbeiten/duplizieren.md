@@ -16,6 +16,10 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Apri il record, fai clic su ⋮ accanto al titolo e scegli Duplica](../../../assets/screenshots/duplizieren/01-aktion.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249912?dnt=1&title=0&byline=0&portrait=0" title="Video: Duplicare un record" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - I campi che devono essere univoci (ad esempio un login) non vengono copiati così come sono.

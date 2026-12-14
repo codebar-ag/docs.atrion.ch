@@ -24,6 +24,10 @@ Everyone who is signed in.
 
     ![The Security tab now says that two-factor authentication is switched on](../../../assets/screenshots/zwei-faktor-einrichten/03-aktiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243956?dnt=1&title=0&byline=0&portrait=0" title="Video: Set up two-factor authentication" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Suitable apps are for example Microsoft Authenticator, Google Authenticator or a password manager with codes.

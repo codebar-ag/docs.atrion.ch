@@ -16,6 +16,10 @@ People with the **atrion Administrator** role.
 
     ![Open MCP › MCP tools](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245899?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP tools" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The tools correspond to the functions of atrion. An assistant can only do what the connected person may.

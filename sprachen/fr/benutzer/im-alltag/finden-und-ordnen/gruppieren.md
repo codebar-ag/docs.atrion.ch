@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Choisissez un champ, par exemple Entreprise](../../../assets/screenshots/gruppieren/02-gruppiert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247834?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Regrouper" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **Groupe personnalisé** regroupe selon n'importe quel autre champ.

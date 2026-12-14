@@ -16,6 +16,10 @@ Alle angemeldeten Personen.
 
     ![Öffne über dein Profilbild Meine Präferenzen, wechsle zum Reiter Kalender, wähle unter Zeitzone deine Zeitzone und klicke auf Präferenzen aktualisieren](../../../assets/screenshots/zeitzone-einstellen/01-reiter-kalender.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255242620?dnt=1&title=0&byline=0&portrait=0" title="Video: Zeitzone einstellen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Standard ist Europa/Zürich.

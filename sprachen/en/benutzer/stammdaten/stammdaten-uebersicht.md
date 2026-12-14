@@ -46,6 +46,10 @@ People with the **atrion User** or **atrion Administrator** role may view. Only 
 | Parties | Membership roles | Role of a member, for example heir or representative | no |
 | Parties | Party types | Person, company or community | no |
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245731?dnt=1&title=0&byline=0&portrait=0" title="Video: Master data at a glance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - atrion brings the locked lists along because it calculates with their values. If you are missing a value, let us know through the feedback.

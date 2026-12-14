@@ -24,6 +24,10 @@ L'app **Verifica preliminare atrion** è installata (cerca *Verifica preliminare
 
 Se in alto compare «Questa istanza è pronta per atrion.», tutti i punti sono verdi e puoi installare i moduli mancanti e poi atrion.
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251012?dnt=1&title=0&byline=0&portrait=0" title="Video: Verifica preliminare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Un ambito giallo o rosso, una volta aperto, mostra cosa manca e chi se ne occupa. Alcuni punti possono essere risolti solo dal tuo partner di hosting.

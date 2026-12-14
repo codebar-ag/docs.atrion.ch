@@ -20,6 +20,10 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
     ![Ouvrez Intégrité › Contrôler l'intégrité et cliquez sur Lancer le contrôle](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249094?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Contrôler l'intégrité" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - atrion contrôle aussi l'intégrité automatiquement, chaque semaine et chaque mois.

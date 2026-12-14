@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Klicke auf einen Filter, zum Beispiel Inaktive Benutzer](../../../assets/screenshots/filtern/02-gefiltert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243165?dnt=1&title=0&byline=0&portrait=0" title="Video: Filtern" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **Benutzerdefinierter Filter …** baust du eigene Bedingungen.

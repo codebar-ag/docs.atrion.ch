@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Trage Name, Code und die Personen des Teams ein](../../../assets/screenshots/team-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243661?dnt=1&title=0&byline=0&portrait=0" title="Video: Team anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Der **Code** ist ein fester Kurzname, zum Beispiel die Nummer des Teams im Vorsystem. Importe und die Schnittstelle finden das Team darüber.

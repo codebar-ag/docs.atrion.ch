@@ -20,6 +20,10 @@ Everyone who is signed in.
 
     ![You are signed out and see the login page again](../../../assets/screenshots/abmelden/02-abgemeldet.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243852?dnt=1&title=0&byline=0&portrait=0" title="Video: Sign out" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - To sign out of all devices at once, see [Sign out of all devices](alle-geraete-abmelden.md).

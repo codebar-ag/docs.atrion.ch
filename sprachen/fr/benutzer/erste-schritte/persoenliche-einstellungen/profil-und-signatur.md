@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Ouvrez Mes préférences depuis votre photo de profil](../../../assets/screenshots/profil-und-signatur/01-praeferenzen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247636?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Profil et signature e-mail" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - La signature est ajoutée aux messages que vous envoyez depuis atrion.

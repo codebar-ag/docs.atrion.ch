@@ -16,6 +16,10 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
     ![Apri l'app Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250859?dnt=1&title=0&byline=0&portrait=0" title="Video: Bacheca dell'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Un avviso di integrità indica che non è ancora stata eseguita alcuna verifica dell'integrità. Vedi [Verificare l'integrità](integritaet-pruefen.md).

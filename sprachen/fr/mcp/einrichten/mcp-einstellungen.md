@@ -16,6 +16,10 @@ Les personnes ayant le rôle **atrion Administrator** et un accès aux paramètr
 
     ![Ouvrez MCP › Paramètres](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248922?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Paramètres MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - L'adresse est toujours celle de votre instance avec `/atrion/mcp` à la fin, par exemple `https://kunde.atrion.ch/atrion/mcp`.

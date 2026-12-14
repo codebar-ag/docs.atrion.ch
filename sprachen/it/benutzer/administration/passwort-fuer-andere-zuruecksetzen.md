@@ -20,6 +20,10 @@ Solo l'amministrazione, cioè le persone con il ruolo **Amministratore**.
 
     ![Con Modifica password confermi prima con la tua password](../../assets/screenshots/passwort-fuer-andere-zuruecksetzen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250197?dnt=1&title=0&byline=0&portrait=0" title="Video: Reimpostare la password di un'altra persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Il link per e-mail è più sicuro: così solo la persona conosce la sua password.

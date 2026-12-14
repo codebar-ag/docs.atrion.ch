@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Fai clic su Carica o trascina il file nella finestra](../../../assets/screenshots/importieren/02-importseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249992?dnt=1&title=0&byline=0&portrait=0" title="Video: Importare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Il modo più semplice è esportare prima alcuni record e usare quel file come modello.

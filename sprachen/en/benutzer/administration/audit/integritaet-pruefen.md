@@ -20,6 +20,10 @@ People with the **Audit: Read** right. The administration account has it from th
 
     ![Open Integrity › Check integrity, choose the period and the tables and click Start check](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251323?dnt=1&title=0&byline=0&portrait=0" title="Video: Checking integrity" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - atrion also checks the integrity automatically, weekly and monthly.

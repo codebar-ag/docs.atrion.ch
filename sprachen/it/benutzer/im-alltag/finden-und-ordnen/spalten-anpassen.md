@@ -16,6 +16,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Fai clic sull'icona di regolazione a destra dell'intestazione dell'elenco](../../../assets/screenshots/spalten-anpassen/01-spalten-waehlen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249828?dnt=1&title=0&byline=0&portrait=0" title="Video: Mostrare e nascondere colonne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - atrion ricorda la tua scelta nel browser.

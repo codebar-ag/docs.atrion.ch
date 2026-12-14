@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Choose a field, for example Company](../../../assets/screenshots/gruppieren/02-gruppiert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244539?dnt=1&title=0&byline=0&portrait=0" title="Video: Grouping" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **Custom Group** groups by any other field.

@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Fai clic su un filtro, ad esempio Utenti inattivi](../../../assets/screenshots/filtern/02-gefiltert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249730?dnt=1&title=0&byline=0&portrait=0" title="Video: Filtrare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **Aggiungi filtro personalizzato** permette di definire condizioni proprie.

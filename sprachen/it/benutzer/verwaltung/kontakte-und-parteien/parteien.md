@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri una parte](../../../assets/screenshots/parteien/02-mitglieder.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250343?dnt=1&title=0&byline=0&portrait=0" title="Video: Consultare le parti" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Gli ex membri restano nell'elenco in grigio, con la data e il motivo dell'uscita.

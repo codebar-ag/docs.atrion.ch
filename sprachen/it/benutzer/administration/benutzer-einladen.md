@@ -16,6 +16,10 @@ Solo l'amministrazione, cioè le persone con il ruolo **Amministratore**.
 
     ![Apri Impostazioni](../../assets/screenshots/benutzer-einladen/01-einladen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250147?dnt=1&title=0&byline=0&portrait=0" title="Video: Invitare una persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Gli inviti in sospeso sono elencati sotto finché la persona non accede per la prima volta.

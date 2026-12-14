@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![Click the speech bubble icon at the top right](../../../assets/screenshots/posteingang/01-nachrichtenmenue.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245018?dnt=1&title=0&byline=0&portrait=0" title="Video: Inbox and mentions" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - At the bottom of the menu you switch between chats, channels and meetings.

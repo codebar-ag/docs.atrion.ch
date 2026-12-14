@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Click a filter, for example Inactive Users](../../../assets/screenshots/filtern/02-gefiltert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244498?dnt=1&title=0&byline=0&portrait=0" title="Video: Filtering" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **Add Custom Filter** lets you build your own conditions.

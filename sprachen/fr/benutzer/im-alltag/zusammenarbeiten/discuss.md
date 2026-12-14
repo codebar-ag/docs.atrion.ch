@@ -20,6 +20,10 @@ Toute personne connectée.
 
     ![Canaux liste les canaux dont vous êtes membre, par exemple Général](../../../assets/screenshots/discuss/02-kanal.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248211?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Messages directs et canaux" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **+ Chat** ou **+ Canal** lance une nouvelle conversation.

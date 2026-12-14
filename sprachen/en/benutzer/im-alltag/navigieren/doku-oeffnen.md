@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![Click the question mark at the top right of the header, next to messages and activities](../../../assets/screenshots/doku-oeffnen/01-symbol.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251443?dnt=1&title=0&byline=0&portrait=0" title="Video: Opening the documentation" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - When you hover over the icon, the hint "atrion documentation" appears.

@@ -20,6 +20,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![Click ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244735?dnt=1&title=0&byline=0&portrait=0" title="Video: Discarding changes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Changes that have already been saved cannot be undone this way.

@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Actions contient les commandes pour tous les enregistrements sélectionnés](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/02-aktionen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247916?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Sélectionner et modifier plusieurs enregistrements" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - La case de l'en-tête sélectionne tous les enregistrements de la page.

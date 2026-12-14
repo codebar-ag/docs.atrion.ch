@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Im Reiter Verwaltungen die Verwaltungen der Person](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243748?dnt=1&title=0&byline=0&portrait=0" title="Video: Verwaltungen und Teams einer Person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Hier änderst du nur Verwaltungen und Teams. Rolle, Passwort und alles Weitere der Person stehen unter **Einstellungen › Benutzer & Unternehmen › Benutzer**, siehe [Zugriffsrechte setzen](../zugriffsrechte-setzen.md).

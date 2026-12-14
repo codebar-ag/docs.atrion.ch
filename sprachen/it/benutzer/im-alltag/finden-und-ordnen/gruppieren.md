@@ -20,6 +20,10 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Scegli un campo, ad esempio Ditta](../../../assets/screenshots/gruppieren/02-gruppiert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249756?dnt=1&title=0&byline=0&portrait=0" title="Video: Raggruppare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - **Personalizza gruppo** raggruppa secondo qualsiasi altro campo.

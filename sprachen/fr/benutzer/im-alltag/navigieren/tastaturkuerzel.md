@@ -16,6 +16,10 @@ Toute personne connectée.
 
     ![Sur n'importe quelle page, maintenez la touche Alt (Mac : Ctrl) enfoncée](../../../assets/screenshots/tastaturkuerzel/01-ueberlagerung.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247752?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Raccourcis clavier" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Raccourcis courants : **Ctrl + K** (Mac : **Cmd + K**) palette de commandes, **Alt + C** Nouveau, **Alt + S** Enregistrer, **Alt + J** Annuler. Sur Mac, utilisez **Ctrl** au lieu de **Alt**.

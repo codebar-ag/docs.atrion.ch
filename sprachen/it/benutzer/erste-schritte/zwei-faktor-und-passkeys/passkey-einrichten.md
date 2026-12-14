@@ -24,6 +24,10 @@ Tutte le persone che hanno effettuato l'accesso.
 
     ![La passkey compare sotto Passkey](../../../assets/screenshots/passkey-einrichten/03-eingerichtet.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249450?dnt=1&title=0&byline=0&portrait=0" title="Video: Configurare una passkey" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Una passkey appartiene al dispositivo o al gestore di password con cui l'hai creata. Per altri dispositivi configura una passkey su ciascuno.

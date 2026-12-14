@@ -16,6 +16,10 @@ Everyone who is signed in.
 
     ![Open My Preferences, switch to the Calendar tab, choose your timezone under Timezone and click Update Preferences](../../../assets/screenshots/zeitzone-einstellen/01-reiter-kalender.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244085?dnt=1&title=0&byline=0&portrait=0" title="Video: Set your timezone" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - The default is Europe/Zurich.

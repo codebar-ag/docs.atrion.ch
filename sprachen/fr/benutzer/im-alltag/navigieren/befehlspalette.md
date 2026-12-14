@@ -20,6 +20,10 @@ Toute personne connectée.
 
     ![Tapez / et un terme pour chercher des menus, par exemple /Utilisateurs](../../../assets/screenshots/befehlspalette/02-suche.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247735?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Palette de commandes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - **@** cherche des personnes et des conversations.

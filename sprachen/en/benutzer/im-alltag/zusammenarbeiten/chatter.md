@@ -20,6 +20,10 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![For an internal note, click Log note](../../../assets/screenshots/chatter/02-notiz.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244879?dnt=1&title=0&byline=0&portrait=0" title="Video: Messages and notes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - **@Name** mentions a person; they receive a notification.

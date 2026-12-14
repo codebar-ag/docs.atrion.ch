@@ -16,6 +16,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Apri API › Limiti di richieste](../../assets/screenshots/rate-limits/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250698?dnt=1&title=0&byline=0&portrait=0" title="Video: Limiti di richieste" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Se un limite viene superato, atrion rifiuta brevemente altre richieste e indica al programma quando può continuare.

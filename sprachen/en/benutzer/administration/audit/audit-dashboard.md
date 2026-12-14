@@ -16,6 +16,10 @@ People with the **Audit: Read** right. The administration account has it from th
 
     ![Open the Audit app](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251244?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit dashboard" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - An integrity warning with "No check yet" means that no integrity check has run yet. See [Checking integrity](integritaet-pruefen.md).

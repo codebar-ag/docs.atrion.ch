@@ -20,6 +20,10 @@ Alle angemeldeten Personen.
 
     ![Wähle unter Sprache die gewünschte Sprache und klicke auf Präferenzen aktualisieren](../../../assets/screenshots/sprache-wechseln/02-sprache-waehlen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255242578?dnt=1&title=0&byline=0&portrait=0" title="Video: Sprache wechseln" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Zur Auswahl stehen Deutsch (CH), Französisch (CH), Italienisch und Englisch (UK).

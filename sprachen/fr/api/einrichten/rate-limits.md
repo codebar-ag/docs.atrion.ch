@@ -16,6 +16,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez API › Limites de requêtes](../../assets/screenshots/rate-limits/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248852?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Limites de requêtes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Si une limite est dépassée, atrion refuse brièvement d'autres requêtes et indique au programme quand il peut continuer.

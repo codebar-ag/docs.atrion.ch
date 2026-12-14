@@ -20,6 +20,10 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![L'elenco mostra gli ultimi 7 giorni con marca temporale, client, persona, chiamata, stato, risultato e durata](../../assets/screenshots/api-protokolle/02-rest.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250719?dnt=1&title=0&byline=0&portrait=0" title="Video: Ricostruire le richieste REST" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Rimuovi il filtro **Ultimi 7 giorni** per vedere richieste più vecchie.

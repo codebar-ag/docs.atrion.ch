@@ -46,6 +46,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator** peuvent
 | Parties | Rôles dans les parties | Rôle d'un membre, par exemple héritier ou représentant | non |
 | Parties | Types de partie | Personne, entreprise ou communauté | non |
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248631?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Données de base en un coup d'œil" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - atrion apporte les listes verrouillées parce qu'il calcule avec leurs valeurs. S'il vous manque une valeur, signalez-le-nous via le feedback.

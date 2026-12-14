@@ -20,6 +20,10 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 
     ![Cliquez sur Charger ou glissez le fichier dans la fenêtre](../../../assets/screenshots/importieren/02-importseite.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248058?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Importer" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Le plus simple est d'exporter d'abord quelques enregistrements et d'utiliser ce fichier comme modèle.

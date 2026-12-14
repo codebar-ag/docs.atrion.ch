@@ -20,6 +20,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Choisissez Appels MCP](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248973?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Retracer les appels MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - Retirez le filtre **7 derniers jours** pour voir des appels plus anciens.

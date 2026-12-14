@@ -20,6 +20,10 @@ Everyone who may see the list. It works the same in every list; the pictures use
 
     ![Click Kanban to see the same records as cards](../../../assets/screenshots/ansichten-wechseln/02-kanban.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255244329?dnt=1&title=0&byline=0&portrait=0" title="Video: Switching views" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Notes
 
 - Which views exist depends on the list.
