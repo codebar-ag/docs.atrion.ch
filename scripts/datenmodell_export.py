@@ -1,0 +1,45 @@
+"""Abzug des atrion-Datenmodells als JSON, für scripts/gen_datenmodell.py.
+
+Läuft in der odoo shell einer Instanz mit allen atrion-Modulen und schreibt JSON auf stdout:
+    docker exec -i core-docs-odoo-1 odoo shell -d odoo_atrion_docs --no-http --log-level=warn \
+        < scripts/datenmodell_export.py > docs/entwickler/datenmodell.json
+Enthalten sind alle Modelle atrion.* und von Odoo-Modellen nur die Felder, die ein atrion-Modul hinzufügt.
+"""
+import json
+
+EIGENE = ('atrion', 'atrion_api', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
+ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.company', 'res.users', 'res.country')
+
+
+def eigen(module):
+    return any(m.strip() in EIGENE for m in (module or '').split(','))
+
+
+aus = {}
+for model in env['ir.model'].search([], order='model'):
+    name = model.model
+    if not (name.startswith('atrion.') or name in ODOO_MIT_FELDERN):
+        continue
+    Model = env.get(name)
+    if Model is None or Model._transient:
+        continue
+    felder = []
+    for f in model.field_id.sorted('name'):
+        if f.name in ('id', 'display_name', 'create_uid', 'create_date', 'write_uid', 'write_date', '__last_update'):
+            continue
+        feld = Model._fields.get(f.name)
+        if feld is None or getattr(feld, '_module', None) not in EIGENE:
+            continue  # Felder aus Odoo (auch geerbte wie mail.thread) weglassen
+        felder.append({
+            'name': f.name, 'typ': f.ttype, 'ziel': f.relation or '', 'pflicht': bool(f.required),
+            'label': f.with_context(lang='en_US').field_description, 'hilfe': (f.with_context(lang='en_US').help or '').strip(),
+            'gespeichert': bool(f.store),
+        })
+    aus[name] = {
+        'beschreibung': model.with_context(lang='en_US').name,
+        'modul': ', '.join(sorted({m.strip() for m in (model.modules or '').split(',') if m.strip()})),
+        'abstrakt': bool(Model._abstract), 'transient': bool(Model._transient),
+        'erbt': sorted({p._name for p in type(Model).__bases__ if getattr(p, '_name', None) and p._name != name}),
+        'felder': felder,
+    }
+print('@@JSON@@' + json.dumps(aus, ensure_ascii=False, sort_keys=True))

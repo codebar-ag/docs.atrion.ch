@@ -1,0 +1,28 @@
+---
+description: "Die Logs der atrion-Schnittstelle: MCP-Aufrufe, REST-Anfragen und OAuth-Verbindungen mit Zeit, Client, Person und Ergebnis."
+---
+
+# REST-Anfragen nachvollziehen
+
+Sehen, welche Programme welche Anfragen über die REST-API an atrion geschickt haben.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion Administrator**.
+
+## Schritte
+
+1. Öffne **API › Logs**. Wähle **REST-Anfragen**.
+
+    ![Öffne API › Logs](../../assets/screenshots/api-protokolle/01-menue.png)
+
+2. Die Liste zeigt die letzten 7 Tage mit Zeitstempel, Client, Person, Aufruf, Status, Ergebnis und Dauer. Mit dem Suchfeld grenzt du weiter ein.
+
+    ![Die Liste zeigt die letzten 7 Tage mit Zeitstempel, Client, Person, Aufruf, Status, Ergebnis und Dauer](../../assets/screenshots/api-protokolle/02-rest.png)
+
+## Hinweise
+
+- Entferne den Filter **Letzte 7 Tage**, um ältere Anfragen zu sehen.
+- Die Logs enthalten keine Schlüssel und keine Inhalte der Anfragen.
+- Aufrufe von KI-Assistenten stehen unter [MCP-Aufrufe nachvollziehen](../../agenten/einrichten/mcp-protokolle.md).
+- Was Personen in der Oberfläche getan haben, siehst du im [Audit](../../benutzer/administration/audit/audit-dashboard.md).

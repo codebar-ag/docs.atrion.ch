@@ -12,10 +12,6 @@ extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 # NAV-START
 nav = [
   { "Start" = "index.md" },
-  { "Einrichtung" = [
-    "einrichtung/index.md",
-    { "Vorprüfung" = "einrichtung/vorpruefung.md" },
-  ] },
   { "Benutzer" = [
     "benutzer/index.md",
     { "Erste Schritte" = [
@@ -126,23 +122,6 @@ nav = [
       { "Person einladen" = "benutzer/administration/benutzer-einladen.md" },
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
-      { "API" = [
-        "benutzer/administration/api/index.md",
-        { "API-Client anlegen" = "benutzer/administration/api/api-client-anlegen.md" },
-        { "OAuth-Client anlegen" = "benutzer/administration/api/oauth-client-anlegen.md" },
-        { "Rate-Limits" = "benutzer/administration/api/rate-limits.md" },
-        { "REST-Anfragen nachvollziehen" = "benutzer/administration/api/api-protokolle.md" },
-        { "API-Einstellungen" = "benutzer/administration/api/api-einstellungen.md" },
-      ] },
-      { "MCP" = [
-        "benutzer/administration/mcp/index.md",
-        { "Claude mit atrion verbinden" = "benutzer/administration/mcp/claude-verbinden.md" },
-        { "MCP-Adresse finden" = "benutzer/administration/mcp/mcp-adresse.md" },
-        { "MCP-Schlüssel erzeugen" = "benutzer/administration/mcp/mcp-schluessel.md" },
-        { "Verbundene Apps" = "benutzer/administration/mcp/verbundene-apps.md" },
-        { "MCP-Werkzeuge" = "benutzer/administration/mcp/mcp-werkzeuge.md" },
-        { "MCP-Aufrufe nachvollziehen" = "benutzer/administration/mcp/mcp-protokolle.md" },
-      ] },
       { "Audit" = [
         "benutzer/administration/audit/index.md",
         { "Audit-Dashboard" = "benutzer/administration/audit/audit-dashboard.md" },
@@ -152,32 +131,57 @@ nav = [
         { "Audit einstellen" = "benutzer/administration/audit/audit-einstellungen.md" },
       ] },
     ] },
-  ] },
-  { "Apps" = [
-    "module/index.md",
-    { "atrion Pre-check" = "module/atrion_precheck.md" },
-    { "Audit" = "module/audit_trail.md" },
-    { "atrion" = "module/atrion.md" },
-    { "Firma oder Person" = "module/partner_company_manual.md" },
-    { "atrion API" = "module/atrion_api.md" },
-    { "atrion Feedback" = "module/atrion_feedback.md" },
-  ] },
-  { "Technik" = [
-    "technik/index.md",
-    { "API" = [
-      "technik/api/index.md",
-      { "API-Referenz" = [
-        "technik/api/referenz/index.md",
-        { "Mandate" = "technik/api/referenz/referenz-mandate.md" },
-        { "Parteien und Mitgliedschaften" = "technik/api/referenz/referenz-parteien.md" },
-        { "Kontakte und Adressen" = "technik/api/referenz/referenz-kontakte.md" },
-        { "Import" = "technik/api/referenz/referenz-import.md" },
-        { "Stammdaten" = "technik/api/referenz/referenz-stammdaten.md" },
-      ] },
+    { "atrion einrichten" = [
+      "benutzer/einrichtung/index.md",
+      { "Vorprüfung" = "benutzer/einrichtung/vorpruefung.md" },
     ] },
-    { "MCP" = [
-      "technik/mcp/index.md",
-      { "MCP-Werkzeuge" = "technik/mcp/werkzeuge.md" },
+  ] },
+  { "API" = [
+    "api/index.md",
+    { "API einrichten" = [
+      "api/einrichten/index.md",
+      { "API-Client anlegen" = "api/einrichten/api-client-anlegen.md" },
+      { "OAuth-Client anlegen" = "api/einrichten/oauth-client-anlegen.md" },
+      { "Rate-Limits" = "api/einrichten/rate-limits.md" },
+      { "REST-Anfragen nachvollziehen" = "api/einrichten/api-protokolle.md" },
+      { "API-Einstellungen" = "api/einrichten/api-einstellungen.md" },
+    ] },
+    { "Grundlagen" = "api/grundlagen.md" },
+    { "API-Referenz" = [
+      "api/referenz/index.md",
+      { "Mandate" = "api/referenz/referenz-mandate.md" },
+      { "Parteien und Mitgliedschaften" = "api/referenz/referenz-parteien.md" },
+      { "Kontakte und Adressen" = "api/referenz/referenz-kontakte.md" },
+      { "Import" = "api/referenz/referenz-import.md" },
+      { "Stammdaten" = "api/referenz/referenz-stammdaten.md" },
+    ] },
+  ] },
+  { "Agenten" = [
+    "agenten/index.md",
+    { "Agenten einrichten" = [
+      "agenten/einrichten/index.md",
+      { "Claude mit atrion verbinden" = "agenten/einrichten/claude-verbinden.md" },
+      { "MCP-Adresse finden" = "agenten/einrichten/mcp-adresse.md" },
+      { "MCP-Schlüssel erzeugen" = "agenten/einrichten/mcp-schluessel.md" },
+      { "Verbundene Apps" = "agenten/einrichten/verbundene-apps.md" },
+      { "MCP-Werkzeuge" = "agenten/einrichten/mcp-werkzeuge.md" },
+      { "MCP-Aufrufe nachvollziehen" = "agenten/einrichten/mcp-protokolle.md" },
+    ] },
+    { "MCP-Server" = "agenten/mcp-server.md" },
+    { "MCP-Werkzeuge" = "agenten/werkzeuge.md" },
+  ] },
+  { "Entwickler" = [
+    "entwickler/index.md",
+    { "atrion und Odoo" = "entwickler/aufbau.md" },
+    { "Datenmodell" = "entwickler/datenmodell.md" },
+    { "Apps" = [
+      "entwickler/apps/index.md",
+      { "atrion Pre-check" = "entwickler/apps/atrion_precheck.md" },
+      { "Audit" = "entwickler/apps/audit_trail.md" },
+      { "atrion" = "entwickler/apps/atrion.md" },
+      { "Firma oder Person" = "entwickler/apps/partner_company_manual.md" },
+      { "atrion API" = "entwickler/apps/atrion_api.md" },
+      { "atrion Feedback" = "entwickler/apps/atrion_feedback.md" },
     ] },
   ] },
 ]

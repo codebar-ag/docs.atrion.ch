@@ -239,22 +239,22 @@
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: ''
 - funktion: modul.atrion_precheck
-  seite: module/atrion_precheck
+  seite: entwickler/apps/atrion_precheck
   modul: atrion_precheck
 - funktion: modul.atrion_feedback
-  seite: module/atrion_feedback
+  seite: entwickler/apps/atrion_feedback
   modul: atrion_feedback
 - funktion: modul.audit_trail
-  seite: module/audit_trail
+  seite: entwickler/apps/audit_trail
   modul: audit_trail
 - funktion: modul.atrion
-  seite: module/atrion
+  seite: entwickler/apps/atrion
   modul: atrion
 - funktion: modul.partner_company_manual
-  seite: module/partner_company_manual
+  seite: entwickler/apps/partner_company_manual
   modul: partner_company_manual
 - funktion: modul.atrion_api
-  seite: module/atrion_api
+  seite: entwickler/apps/atrion_api
   modul: atrion_api
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
@@ -374,77 +374,77 @@
   screenshots: assets/screenshots/stammdaten-pflegen
   vimeo: "1255160046"
 - funktion: api.api-client-anlegen
-  seite: benutzer/administration/api/api-client-anlegen
+  seite: api/einrichten/api-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/api-client-anlegen
   vimeo: ''
 - funktion: api.oauth-client-anlegen
-  seite: benutzer/administration/api/oauth-client-anlegen
+  seite: api/einrichten/oauth-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_client_form
   screenshots: assets/screenshots/oauth-client-anlegen
   vimeo: ''
 - funktion: mcp.verbundene-apps
-  seite: benutzer/administration/mcp/verbundene-apps
+  seite: agenten/einrichten/verbundene-apps
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_grant_list
   screenshots: assets/screenshots/verbundene-apps
   vimeo: ''
 - funktion: mcp.mcp-werkzeuge
-  seite: benutzer/administration/mcp/mcp-werkzeuge
+  seite: agenten/einrichten/mcp-werkzeuge
   modul: atrion_api
   sichten:
   - atrion_api.view_mcp_tool_list
   screenshots: assets/screenshots/mcp-werkzeuge
   vimeo: ''
 - funktion: api.rate-limits
-  seite: benutzer/administration/api/rate-limits
+  seite: api/einrichten/rate-limits
   modul: atrion_api
   sichten:
   - atrion_api.view_rate_limit_list
   screenshots: assets/screenshots/rate-limits
   vimeo: ''
 - funktion: api.api-protokolle
-  seite: benutzer/administration/api/api-protokolle
+  seite: api/einrichten/api-protokolle
   modul: atrion_api
   sichten:
   - atrion_api.api_request_view_list
   screenshots: assets/screenshots/api-protokolle
   vimeo: ''
 - funktion: api.api-einstellungen
-  seite: benutzer/administration/api/api-einstellungen
+  seite: api/einrichten/api-einstellungen
   modul: atrion_api
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/api-einstellungen
   vimeo: ''
 - funktion: mcp.claude-verbinden
-  seite: benutzer/administration/mcp/claude-verbinden
+  seite: agenten/einrichten/claude-verbinden
   modul: atrion_api
   sichten:
   - atrion_api.oauth_consent
   screenshots: assets/screenshots/claude-verbinden
   vimeo: ''
 - funktion: mcp.mcp-adresse
-  seite: benutzer/administration/mcp/mcp-adresse
+  seite: agenten/einrichten/mcp-adresse
   modul: atrion_api
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/mcp-adresse
   vimeo: ''
 - funktion: mcp.mcp-schluessel
-  seite: benutzer/administration/mcp/mcp-schluessel
+  seite: agenten/einrichten/mcp-schluessel
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/mcp-schluessel
   vimeo: ''
 - funktion: mcp.mcp-protokolle
-  seite: benutzer/administration/mcp/mcp-protokolle
+  seite: agenten/einrichten/mcp-protokolle
   modul: atrion_api
   sichten:
   - atrion_api.api_request_view_list
@@ -486,7 +486,7 @@
   screenshots: assets/screenshots/audit-einstellungen
   vimeo: "1255160152"
 - funktion: einrichtung.vorpruefung
-  seite: einrichtung/vorpruefung
+  seite: benutzer/einrichtung/vorpruefung
   modul: atrion_precheck
   screenshots: assets/screenshots/vorpruefung
   vimeo: "1255160182"
@@ -497,9 +497,13 @@
   - komponente:atrion_theme.AtrionDocsSystray
   screenshots: assets/screenshots/doku-oeffnen
   vimeo: "1255160199"
-- seite: technik/api/referenz/referenz-mandate
-- seite: technik/api/referenz/referenz-parteien
-- seite: technik/api/referenz/referenz-kontakte
-- seite: technik/api/referenz/referenz-import
-- seite: technik/api/referenz/referenz-stammdaten
-- seite: technik/mcp/werkzeuge
+- seite: api/referenz/referenz-mandate
+- seite: api/referenz/referenz-parteien
+- seite: api/referenz/referenz-kontakte
+- seite: api/referenz/referenz-import
+- seite: api/referenz/referenz-stammdaten
+- seite: agenten/werkzeuge
+- seite: api/grundlagen
+- seite: agenten/mcp-server
+- seite: entwickler/aufbau
+- seite: entwickler/datenmodell

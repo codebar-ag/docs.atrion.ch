@@ -1,0 +1,15 @@
+---
+description: "Die REST-API von atrion: andere Programme wie eine Buchhaltung anbinden. Einrichten in atrion, Grundlagen und Referenz aller Operationen."
+---
+
+# API
+
+Über die REST-API lesen und schreiben andere Programme in atrion, zum Beispiel eine Buchhaltung oder der Import aus einem Vorsystem.
+
+<div class="atrion-karten" markdown>
+[**API einrichten** In atrion Clients anlegen, Schlüssel erzeugen und Grenzen setzen.](einrichten/index.md)
+[**Grundlagen** Anmeldung, Versionen, Suche, Probelauf, Fehler und Rate-Limits.](grundlagen.md)
+[**Referenz** Alle Operationen mit Pfad, Recht und Eingabefeldern.](referenz/index.md)
+</div>
+
+KI-Assistenten wie Claude verbinden sich nicht über die REST-API, sondern über [MCP](../agenten/index.md).

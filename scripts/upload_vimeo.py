@@ -93,7 +93,7 @@ def ordner_uri(name):
 
 
 def seite_von(slug):
-    return next(d for d in [*(ROOT / "docs" / "benutzer").rglob(f"{slug}.md"), ROOT / "docs" / "einrichtung" / f"{slug}.md"] if d.is_file())
+    return next(d for d in [*(ROOT / "docs").glob(f"*/**/{slug}.md")] if d.is_file())
 
 
 def bereich(slug):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt die API-Referenz und die Liste der MCP-Werkzeuge aus der OpenAPI-Beschreibung von atrion.
 
-Quelle ist docs/technik/api/openapi.json, ein Abzug von /api/atrion/v1/openapi.json einer Instanz
+Quelle ist docs/api/openapi.json, ein Abzug von /api/atrion/v1/openapi.json einer Instanz
 mit allen atrion-Modulen. Er liegt mit im Repo, damit die CI prüfen kann und Entwickler ihn
 herunterladen können.
 
@@ -19,9 +19,9 @@ import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-QUELLE = ROOT / "docs" / "technik" / "api" / "openapi.json"
-REFERENZ = ROOT / "docs" / "technik" / "api" / "referenz"
-WERKZEUGE = ROOT / "docs" / "technik" / "mcp" / "werkzeuge.md"
+QUELLE = ROOT / "docs" / "api" / "openapi.json"
+REFERENZ = ROOT / "docs" / "api" / "referenz"
+WERKZEUGE = ROOT / "docs" / "agenten" / "werkzeuge.md"
 
 # Seiten der Referenz: Datei, Titel, Einleitung, Tags in dieser Reihenfolge
 SEITEN = [
@@ -34,7 +34,7 @@ SEITEN = [
 ]
 MCP_GESPERRT_AUSSER = {"master_industry", "master_management_unit", "master_region"}
 ROLLE = {"atrion.group_user": "atrion User", "atrion.group_admin": "atrion Administrator", None: "je nach Operation"}
-KOPF = "<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/technik/api/openapi.json, bitte nicht von Hand ändern. -->\n"
+KOPF = "<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->\n"
 HTTP = {"get": "GET", "post": "POST", "patch": "PATCH", "put": "PUT", "delete": "DELETE"}
 
 

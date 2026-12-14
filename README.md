@@ -14,10 +14,12 @@ zensical serve          # http://localhost:8000
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/einrichtung/` | Weg der Kundin zu atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
+| `docs/benutzer/einrichtung/` | Weg der Kundin zu atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
 | `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
-| `docs/module/<modul>.md` | Je atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
-| `docs/technik/` | Technische Dokumentation (REST-API, MCP, Betrieb; folgt mit `atrion_api`) |
+| `docs/entwickler/apps/<modul>.md` | Je atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
+| `docs/api/` | REST-API: `einrichten/` (Anleitungen mit Screenshots), `grundlagen.md`, `referenz/` (erzeugt) |
+| `docs/agenten/` | MCP für KI-Agenten: `einrichten/` (Anleitungen), `mcp-server.md`, `werkzeuge.md` (erzeugt) |
+| `docs/entwickler/` | `aufbau.md` (atrion und Odoo), `datenmodell.md` (erzeugt), `apps/` |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
@@ -27,7 +29,8 @@ zensical serve          # http://localhost:8000
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` |
-| `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/technik/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
+| `scripts/gen_datenmodell.py` | Erzeugt `docs/entwickler/datenmodell.md` aus `datenmodell.json`; den Abzug macht `scripts/datenmodell_export.py` in der odoo shell |
+| `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
 
 Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
 
@@ -36,8 +39,8 @@ Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen m
 | Bereich | Pflichtabschnitte | Screenshot | Besonderes |
 |---|---|---|---|
 | `benutzer/` | Wer darf das, Schritte, Hinweise | Pflicht | |
-| `einrichtung/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `einrichtung/index.md` |
-| `module/` | Zweck, Installation, Funktionen, Einstellungen, Rechte | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
+| `benutzer/einrichtung/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `benutzer/einrichtung/index.md` |
+| `entwickler/apps/` | Zweck, Installation, Funktionen, Einstellungen, Rechte | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
 
 Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).
 
@@ -48,7 +51,7 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 1. vergleicht je Modul in `addons/` das Frontmatter `quelle` der Modulseite mit dem Stand des Codes (`doc_status.py`),
 2. ordnet die Änderungen den drei Bereichen zu: Modulseite, Einrichtung, Benutzerseiten,
 3. schreibt die Seiten nach den Regeln hier, nimmt Screenshots auf und setzt `quelle` neu,
-4. lässt `check_docs.py`, `gen_nav.py --check` und `zensical build --strict` laufen und öffnet einen Pull Request in diesem Repo.
+4. lässt `check_docs.py`, `gen_nav.py --check`, `gen_api_referenz.py --check`, `gen_datenmodell.py --check` und `zensical build --strict` laufen und öffnet einen Pull Request in diesem Repo.
 
 ## Neue Seite anlegen
 
@@ -121,7 +124,7 @@ Das Capture-Skript nimmt jeden geänderten Ablauf als eigenes Video auf, Anlege-
 
 ## Schreibregeln
 
-Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören höchstens unter `technik/`.
+Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören unter `api/`, `agenten/` oder `entwickler/`.
 
 Der Produktname heisst immer **atrion**, klein geschrieben, auch am Satzanfang, in Titeln und in Illustrationen (CI-Regel R13). Das gilt auch im Firmennamen: «Project atrion GmbH».
 
