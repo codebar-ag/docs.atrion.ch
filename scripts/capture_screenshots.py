@@ -281,7 +281,8 @@ class Aufnahme:
             try:
                 self.page.wait_for_url(re.compile(r"/\d+(\?.*)?$"), timeout=30000)
             except Exception:
-                self.page.screenshot(path=os.environ.get("DEBUG_PNG", "/dev/null"))
+                if os.environ.get("DEBUG_PNG"):
+                    self.page.screenshot(path=os.environ["DEBUG_PNG"])
                 raise  # gespeichert: der Datensatz hat eine Id
             self.page.wait_for_selector(".o_form_view .o_form_sheet .o_field_widget", timeout=30000)
             self.ruhe(2500)
@@ -320,7 +321,7 @@ class Aufnahme:
 
     def formular(self, name="Jutta Musterfrau"):
         self.liste()
-        self.page.click(f".o_data_row:has-text({json.dumps(name)}) td.o_data_cell >> nth=0")
+        self.page.click(f".o_data_row:has-text({json.dumps(name, ensure_ascii=False)}) td.o_data_cell >> nth=0")
         self.page.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000)
         self.ruhe(1200)
 
@@ -634,7 +635,7 @@ def filtern(a):
     a.liste()
     a.suchpanel()
     a.bild("filtern", 1, "filter-oeffnen")
-    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'))})"); a.ruhe(1200)
+    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'), ensure_ascii=False)})"); a.ruhe(1200)
     a.bild("filtern", 2, "gefiltert")
 
 
@@ -656,7 +657,7 @@ def favoriten(a):
     p = a.neu()
     a.liste()
     a.suchpanel()
-    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'))})"); a.ruhe(1000)
+    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'), ensure_ascii=False)})"); a.ruhe(1000)
     p.click(".o_favorite_menu .o_add_favorite"); a.ruhe(800)
     inp = p.locator(".o_favorite_menu input[type=text]").first
     inp.fill(L("Inaktive Personen")); a.ruhe(400)
@@ -808,11 +809,19 @@ def posteingang(a):
 @seite
 def discuss(a):
     p = a.neu()
+    # Technische Benutzer der API-Clients aus früheren Läufen gehören nicht in die Mitgliederliste der Kanäle
+    clients = a.rpc("atrion.api.client", "search_read", [[]], {"fields": ["user_id"], "context": {"active_test": False}})
+    nutzer = [c["user_id"][0] for c in clients if c.get("user_id")]
+    if nutzer:
+        partner = [u["partner_id"][0] for u in a.rpc("res.users", "read", [nutzer, ["partner_id"]], {"context": {"active_test": False}})]
+        mitglieder = a.rpc("discuss.channel.member", "search", [[["partner_id", "in", partner]]])
+        if mitglieder:
+            a.rpc("discuss.channel.member", "unlink", [mitglieder])
     a.gehe("/odoo/discuss", ".o-mail-Discuss")
     p.click(".o-mail-Discuss :text('Eva Schneider')"); a.ruhe(1200)
     a.bild("discuss", 1, "direktnachricht")
-    p.click(f".o-mail-MessagingMenu-tab:has-text({json.dumps(T('Channels', 'mail'))})"); a.ruhe(800)
-    p.locator(".o-mail-NotificationItem").first.click(); a.ruhe(1500)
+    p.click(f".o-mail-MessagingMenu-tab:has-text({json.dumps(T('Channels', 'mail'), ensure_ascii=False)})"); a.ruhe(800)
+    p.locator(".o-mail-NotificationItem:visible").first.click(); a.ruhe(1500)
     a.bild("discuss", 2, "kanal")
 
 
@@ -846,7 +855,7 @@ def passwort_fuer_andere_zuruecksetzen(a):
 # atrion: Mandate, Parteien, Kontakte, Organisation (Daten aus scripts/seed_docs_db.py)
 
 def mandat_zeile(a, text):
-    a.page.locator(f".o_data_row:has-text({json.dumps(text)}) td.o_data_cell").nth(1).click()
+    a.page.locator(f".o_data_row:has-text({json.dumps(text, ensure_ascii=False)}) td.o_data_cell").nth(1).click()
     a.page.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000)
     a.ruhe(1200)
 
@@ -1352,7 +1361,9 @@ def audit_einstellungen(a):
 def team_anlegen(a):
     p = a.neu()
     if a.video_dir:
-        a.aufraeumen("atrion.team", [["code", "=like", "BS%"]])
+        alt = a.rpc("atrion.team", "search", [[["code", "=like", "BS%"]]], {"context": {"active_test": False}})
+        for i, nr in enumerate(alt):  # der Code ist eindeutig, auch archiviert
+            a.rpc("atrion.team", "write", [[nr], {"active": False, "code": f"alt-{int(time.time())}-{i}"}])
     a.gehe("/odoo/atrion-teams", ".o_list_view")
     a.bild("team-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
