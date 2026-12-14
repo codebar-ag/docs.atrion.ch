@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri atrion › Parti e fai clic su Nuovo](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci il nome e l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci almeno un membro, con ruolo, quota e data d'inizio. Salva poi con l'icona della nuvola.
+2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci il nome e l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci almeno due membri, con ruolo, quota e data d'inizio. Salva poi con l'icona della nuvola.
 
     ![Scegli il tipo e inserisci nome e indirizzo](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -29,6 +29,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Per una persona o un'azienda scegli un contatto esistente come **Contatto indirizzo** invece di un indirizzo.
 - atrion assegna il numero della parte al salvataggio.
 - Il tipo di una parte non si può più modificare quando ha membri o è titolare di un mandato.
-- Una parte ha sempre almeno un membro. Una comunione senza membri non si può salvare, né tramite l'interfaccia per programmi né con uno strumento MCP.
+- Una comunione ha sempre almeno due membri. Con meno non si può salvare, né tramite l'interfaccia per programmi né con uno strumento MCP.
 - Una persona o un'azienda è automaticamente il proprio membro.
 - Altri membri li aggiungi più tardi nella parte con **Aggiungi membro**. Chi ne fa già parte è indicato in [Consultare le parti](parteien.md).

@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez atrion › Parties et cliquez sur Nouveau](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez le nom et l'adresse à laquelle vont les lettres. Dans l'onglet **Membres**, saisissez au moins un membre, avec rôle, part et date de début. Enregistrez ensuite avec l'icône de nuage.
+2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez le nom et l'adresse à laquelle vont les lettres. Dans l'onglet **Membres**, saisissez au moins deux membres, avec rôle, part et date de début. Enregistrez ensuite avec l'icône de nuage.
 
     ![Choisissez le type et saisissez nom et adresse](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -29,6 +29,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Pour une personne ou une entreprise, vous choisissez un contact existant comme **Contact d'adresse** au lieu d'une adresse.
 - atrion attribue le numéro de partie à l'enregistrement.
 - Le type d'une partie ne peut plus être modifié dès qu'elle a des membres ou qu'elle est titulaire d'un mandat.
-- Une partie a toujours au moins un membre. Une communauté sans membre ne peut pas être enregistrée, ni via l'interface pour programmes ni avec un outil MCP.
+- Une communauté a toujours au moins deux membres. Avec moins, elle ne peut pas être enregistrée, ni via l'interface pour programmes ni avec un outil MCP.
 - Une personne ou une entreprise est automatiquement son propre membre.
 - Vous ajoutez d'autres membres plus tard dans la partie avec **Ajouter un membre**. Qui en fait déjà partie est indiqué sous [Consulter les parties](parteien.md).
