@@ -29,4 +29,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Les anciens membres restent dans la liste en gris, avec la date et le motif de leur départ.
 - atrion compose le nom et la formule d'appel d'une communauté à partir de ses membres.
 - Vous ajoutez des membres avec **Ajouter un membre**. Seul **atrion Administrator** peut corriger une affiliation.
-- Le dernier membre d'une partie ne peut pas être retiré. Lorsqu'un membre change, ajoutez d'abord le nouveau, puis mettez fin à l'ancienne affiliation. Une partie qui n'existe plus est archivée avec ses membres.
+- Une communauté garde toujours au moins deux membres, une personne ou une entreprise son membre unique. Lorsqu'un membre change, choisissez le nouveau membre sous **Successeur** en mettant fin à l'affiliation : il reprend rôle et part dès le lendemain. Une partie qui n'existe plus est archivée avec ses membres.

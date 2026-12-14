@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open atrion › Parties and click New](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Choose the **Type**. For a community, choose **Community** and the **Kind of community**, for example **Community of heirs**. Enter the name and the address letters go to. In the **Members** tab, enter at least one member, with role, share and **Member from**. Then save with the cloud icon.
+2. Choose the **Type**. For a community, choose **Community** and the **Kind of community**, for example **Community of heirs**. Enter the name and the address letters go to. In the **Members** tab, enter at least two members, with role, share and **Member from**. Then save with the cloud icon.
 
     ![Choose the type and enter name and address](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -29,6 +29,6 @@ People with the **atrion User** or **atrion Administrator** role.
 - For a person or company, you choose an existing contact as the **Address contact** instead of an address.
 - atrion assigns the party number when saving.
 - The type of a party can no longer be changed once it has members or is the legal owner of a mandate.
-- A party always has at least one member. A community without a member cannot be saved, neither through the interface for programs nor with an MCP tool.
+- A community always has at least two members. With fewer it cannot be saved, neither through the interface for programs nor with an MCP tool.
 - A person or company is automatically its own member.
 - You add further members later in the party with **Add member**. Who already belongs to it is shown under [Viewing parties](parteien.md).
