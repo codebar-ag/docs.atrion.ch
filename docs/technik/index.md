@@ -6,4 +6,4 @@ description: "Technische Dokumentation zu atrion: REST-API, MCP und Betrieb. Die
 
 Die technische Dokumentation zu REST-API, MCP und Betrieb folgt mit den ersten atrion-Modulen.
 
-Bis dahin findest du den Quellcode der Dokumentation auf [GitHub](https://github.com/project-atrion/docs.atrion.ch).
+Bis dahin findest du den Quellcode der Dokumentation auf [GitHub](https://github.com/codebar-ag/docs.atrion.ch).
