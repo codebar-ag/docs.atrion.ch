@@ -35,20 +35,11 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sprachen import GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt  # noqa: E402
+from sprachen import PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt  # noqa: E402
 
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
 
-
-
-def _gemeinsam(pfad, docs):
-    """Gemeinsame Dateien (GEMEINSAM_WEITERE) liegen nur unter docs/ und werden beim Bauen in jede Sprache kopiert."""
-    try:
-        rel = pfad.relative_to(docs.resolve()).as_posix()
-    except ValueError:
-        return False
-    return rel in GEMEINSAM_WEITERE and (QUELLE["docs"] / rel).is_file()
 
 def art(rel, MODUL_RELS):
     """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
@@ -124,8 +115,7 @@ def pruefen(sprache):
         for ziel in LINK.findall(text):
             if re.match(r"^[a-z]+:", ziel):
                 continue
-            pfad = (datei.parent / ziel).resolve()
-            if not pfad.exists() and not _gemeinsam(pfad, DOCS):
+            if not (datei.parent / ziel).resolve().exists():
                 fehler.append(f"R5 Link ins Leere: {QUELLE_TEXT}/{rel}.md → {ziel}")
 
     # R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
