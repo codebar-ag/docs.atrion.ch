@@ -31,6 +31,7 @@ zensical serve          # http://localhost:8000
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` |
 | `scripts/gen_datenmodell.py` | Erzeugt `docs/entwickler/datenmodell.md` aus `datenmodell.json`; den Abzug macht `scripts/datenmodell_export.py` in der odoo shell |
 | `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
+| `scripts/gen_agenten.py` | Nach dem Bau: jede Seite als Markdown (`site/<pfad>.md`), `llms.txt` und `llms-full.txt` für KI-Agenten |
 
 Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
 

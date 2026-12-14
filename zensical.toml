@@ -2,9 +2,10 @@
 site_name = "atrion Dokumentation"
 site_description = "Öffentliche Benutzer- und Technikdokumentation von atrion, der offenen Liegenschaftsverwaltung."
 site_url = "https://docs.atrion.ch/"
-site_author = "Project atrion GmbH"
+site_author = "codebar Solutions AG"
 repo_url = "https://github.com/codebar-ag/docs.atrion.ch"
 repo_name = "codebar-ag/docs.atrion.ch"
+edit_uri = "edit/main/docs/"
 copyright = "Project atrion · © codebar Solutions AG · Inhalte unter CC BY 4.0"
 extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 

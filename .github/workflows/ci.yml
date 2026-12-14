@@ -32,8 +32,12 @@ jobs:
         run: python scripts/gen_api_referenz.py --check
       - name: Datenmodell aktuell
         run: python scripts/gen_datenmodell.py --check
+      - name: Seiten für Agenten prüfen
+        run: python scripts/gen_agenten.py --check
       - name: Website bauen (strict)
         run: zensical build --strict --clean
+      - name: Markdown, llms.txt und llms-full.txt für Agenten
+        run: python scripts/gen_agenten.py
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/production' && github.event_name != 'pull_request'
         with:
