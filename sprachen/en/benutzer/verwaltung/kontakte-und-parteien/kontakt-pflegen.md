@@ -1,0 +1,31 @@
+---
+description: "Maintain a contact in atrion: add phone and email in the Communication tab, record addresses with a validity period."
+---
+
+# Maintaining a contact
+
+Add to the details of an existing contact, for example a new mobile number or a correspondence address.
+
+## Who can do this
+
+People with the **atrion User** or **atrion Administrator** role.
+
+## Steps
+
+1. Open the contact under **atrion › Contacts**. You change name, address, language and notification channel directly in the form.
+
+    ![Open the contact under atrion › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
+
+2. In the **Communication** tab, click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
+
+    ![Add a line in the Communication tab](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+
+3. In the **Addresses** tab you record further addresses, for example for correspondence or invoices, each with **Valid from** and **Valid until**.
+
+    ![Record further addresses in the Addresses tab](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
+
+## Notes
+
+- The first number and the first email address of each type appear at the top of the form as **Phone** and **Email**. **Default** decides which one applies.
+- Switch a number that is no longer valid to inactive instead of deleting it. It stays grey in the list.
+- Every change is shown in the chatter on the right and in the audit.

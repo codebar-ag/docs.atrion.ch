@@ -1,0 +1,23 @@
+---
+description: "Keep a contact in atrion as a company or a person, including an association or a company without a VAT number."
+---
+
+# Company or person
+
+Keep a contact as a company or as a person, including a company without a VAT number.
+
+## Who can do this
+
+Everyone who may edit contacts.
+
+## Steps
+
+1. In the **Contacts** app, open a contact or click **New**. At the top, choose **Person** or **Company**, for example **Company** for an association without a VAT number.
+
+    ![In the Contacts app, open a contact or click New](../../../assets/screenshots/firma-oder-person/01-schalter.png)
+
+## Notes
+
+- If you enter a VAT number, the contact automatically becomes a company.
+- In **atrion › Contacts** the same switch is called **Company**.
+- During an import you can also state whether a contact is a company.

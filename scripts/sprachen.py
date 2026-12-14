@@ -30,6 +30,8 @@ UEBERSETZT = SPRACHEN[1:]
 
 # Gemeinsame Ordner unter docs/assets/, die in jede Sprache kopiert werden
 GEMEINSAM = ("fonts", "images", "stylesheets", "javascripts")
+# Weitere gemeinsame Dateien und Ordner, Pfad unter docs/: die OpenAPI-Beschreibung und der API-Explorer
+GEMEINSAM_WEITERE = ("api/openapi.json", "api/explorer")
 
 # Texte der Konfiguration je Sprache
 TEXTE = {
@@ -64,3 +66,28 @@ REITER = [
     ("entwickler", {"de": "Entwickler", "en": "Developers", "fr": "Développeurs", "it": "Sviluppatori"}),
     ("installation", {"de": "Installation", "en": "Installation", "fr": "Installation", "it": "Installazione"}),
 ]
+
+# Pflichtabschnitte der Anleitungen und Modulseiten (deutsch) und ihre Überschrift je Sprache
+PFLICHT = {
+    "benutzer": ["## Wer darf das", "## Schritte", "## Hinweise"],
+    "einrichtung": ["## Voraussetzungen", "## Schritte", "## Ergebnis", "## Hinweise"],
+    "module": ["## Zweck", "## Installation", "## Funktionen", "## Einstellungen", "## Rechte"],
+}
+ABSCHNITTE = {
+    "## Wer darf das": {"en": "## Who can do this", "fr": "## Qui peut le faire", "it": "## Chi può farlo"},
+    "## Schritte": {"en": "## Steps", "fr": "## Étapes", "it": "## Passaggi"},
+    "## Hinweise": {"en": "## Notes", "fr": "## Remarques", "it": "## Note"},
+    "## Voraussetzungen": {"en": "## Prerequisites", "fr": "## Prérequis", "it": "## Prerequisiti"},
+    "## Ergebnis": {"en": "## Result", "fr": "## Résultat", "it": "## Risultato"},
+    "## Zweck": {"en": "## Purpose", "fr": "## Objectif", "it": "## Scopo"},
+    "## Installation": {"en": "## Installation", "fr": "## Installation", "it": "## Installazione"},
+    "## Funktionen": {"en": "## Features", "fr": "## Fonctions", "it": "## Funzioni"},
+    "## Einstellungen": {"en": "## Settings", "fr": "## Paramètres", "it": "## Impostazioni"},
+    "## Rechte": {"en": "## Access rights", "fr": "## Droits", "it": "## Diritti"},
+    "## Video": {"en": "## Video", "fr": "## Vidéo", "it": "## Video"},
+}
+
+
+def abschnitt(deutsch, sprache):
+    """Überschrift eines Pflichtabschnitts in der Sprache."""
+    return deutsch if sprache["code"] == "de" else ABSCHNITTE[deutsch][sprache["code"]]

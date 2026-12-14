@@ -1,0 +1,27 @@
+---
+description: "The Master data app in atrion: view all selection lists for contacts, mandates and parties, in alphabetical order."
+---
+
+# Viewing master data
+
+View the selection lists of atrion, for example mandate types, legal forms or roles in a party.
+
+## Who can do this
+
+People with the **atrion User** or **atrion Administrator** role.
+
+## Steps
+
+1. Open the **Master data** app. The areas **Contacts**, **Mandates** and **Parties** are at the top. A click shows their lists in alphabetical order.
+
+    ![Open the Master data app](../../assets/screenshots/stammdaten-ansehen/01-menue.png)
+
+2. Choose a list, for example **Mandate types**. You see every value with code and name.
+
+    ![Choose a list, for example Mandate types](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
+
+## Notes
+
+- The lists at a glance: **Contacts** with address types, bank account usages, communication types, genders, industries and occupations, legal forms, marital statuses, notification channels and residence permits; **Mandates** with kinds of management, mandate statuses, mandate types and termination reasons; **Parties** with kinds of community, membership end reasons, membership roles and party types.
+- Every value has a name in German, French, Italian and English. atrion shows it in the language of the person who is working.
+- You find the management units in the **atrion** app under **Management**.

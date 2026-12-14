@@ -489,6 +489,10 @@ def zwei_faktor(a):
 @seite(slugs=("passkey-einrichten", "passkey-anmelden", "passkey-entfernen"))
 def passkeys(a):
     p = a.neu()
+    # Passkeys früherer Läufe weg, sonst fragt die Zugriffskontrolle nach dem Passkey statt nach dem Passwort
+    alte = a.rpc("auth.passkey.key", "search", [[["create_uid.login", "=", LOGIN]]])
+    if alte:
+        a.rpc("auth.passkey.key", "unlink", [alte])
     a.passkey_geraet()
     a.praeferenzen("Security")
     p.hover(f".modal-content button:has-text('{T('Add Passkey', 'auth_passkey')}')")
@@ -510,7 +514,7 @@ def passkeys(a):
     a.bild("passkey-anmelden", 2, "angemeldet")
     a.sitzung = p.context.storage_state()
     a.praeferenzen("Security")
-    karte = p.locator(".modal-content .o_kanban_record:has-text('{L('MacBook von Max')}')")
+    karte = p.locator(f".modal-content .o_kanban_record:has-text(\"{L('MacBook von Max')}\")")
     karte.hover(); a.ruhe(400)
     karte.locator(".dropdown-toggle").click(force=True); a.ruhe(700)
     a.bild("passkey-entfernen", 1, "menue")
@@ -1038,7 +1042,7 @@ def kontakt_pflegen(a):
     a.gehe(f"/odoo/atrion-contacts/{kontakt}", ".o_form_view .o_form_sheet")
     a.bild("kontakt-pflegen", 1, "formular")
     p.locator(".o_notebook .nav-link[name=communication]").click(); a.ruhe(600)
-    p.locator("div[name=atrion_communication_ids]").locator(".o_field_x2many_list_row_add a").first.click(); a.ruhe(800)
+    p.locator("div[name=atrion_communication_ids]").locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
     zeile = p.locator("div[name=atrion_communication_ids] .o_selected_row")
     zeile.locator("div[name=communication_type_id] input").fill(a.datenname("atrion.master_communication_type_mobile")[:4])
     p.locator(".o-autocomplete--dropdown-menu li").first.click(); a.ruhe(400)
@@ -1110,7 +1114,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
 @seite
 def verwaltung_anlegen(a):
     a.neu()
-    organisation_neu(a, "atrion.management.unit", "Verwaltung", "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
+    organisation_neu(a, "atrion.management.unit", "atrion.menu_atrion_management", "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
 @seite
@@ -1537,6 +1541,8 @@ def screenshots(gewuenscht, alle):
                 fn(a)
             except Exception as e:  # weiter mit der nächsten Seite, Fehler am Ende melden
                 fehler.append(f"{slug}: {str(e).splitlines()[0]}")
+                if os.environ.get("FEHLERBILDER") and a.page:  # Bild der Seite beim Fehler, zum Nachsehen
+                    a.page.screenshot(path=str(pathlib.Path(os.environ["FEHLERBILDER"]) / f"{slug}.png"))
                 continue
             for s in seiten:
                 neu = a.bilder.get(s, {})

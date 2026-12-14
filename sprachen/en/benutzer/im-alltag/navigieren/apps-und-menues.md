@@ -1,0 +1,29 @@
+---
+description: "Switch between apps and use their menus. How to do it in atrion, step by step with pictures."
+---
+
+# Apps and menus
+
+Switch between apps and use their menus.
+
+## Who can do this
+
+Everyone who is signed in.
+
+## Steps
+
+1. After signing in, the home page shows all apps you may use. Click an app to open it.
+
+    ![After signing in, the home page shows all apps you may use](../../../assets/screenshots/apps-und-menues/01-startseite.png)
+
+2. Inside the app, the menus are in the bar at the top. A menu with submenus opens when you click it.
+
+    ![Inside the app, the menus are in the bar at the top](../../../assets/screenshots/apps-und-menues/02-app-menue.png)
+
+3. The icon at the top left takes you back to the home page at any time.
+
+    ![The icon at the top left takes you back to the home page at any time](../../../assets/screenshots/apps-und-menues/03-zurueck-zur-startseite.png)
+
+## Notes
+
+- Which apps you see depends on your access rights.

@@ -12,7 +12,7 @@ Returns every master data list of atrion at once: per list its values with id, c
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | nur REST |
+| MCP-Werkzeug | `master_data_lists` |
 | Recht | atrion User |
 | Art | lesend |
 | Operation | `master_data.lists` Version 1 |

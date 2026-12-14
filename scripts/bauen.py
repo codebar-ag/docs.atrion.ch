@@ -15,20 +15,24 @@ import shutil
 import subprocess
 import sys
 
-from sprachen import GEMEINSAM, QUELLE, UEBERSETZT
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, QUELLE, UEBERSETZT
 
 
 def kopieren():
     for sprache in UEBERSETZT:
         if not (sprache["docs"] / "index.md").is_file():
             continue
-        for ordner in GEMEINSAM:
-            quelle = QUELLE["docs"] / "assets" / ordner
-            ziel = sprache["docs"] / "assets" / ordner
-            if ziel.exists():
+        for pfad in [f"assets/{ordner}" for ordner in GEMEINSAM] + list(GEMEINSAM_WEITERE):
+            quelle, ziel = QUELLE["docs"] / pfad, sprache["docs"] / pfad
+            if ziel.is_dir():
                 shutil.rmtree(ziel)
+            elif ziel.exists():
+                ziel.unlink()
             if quelle.is_dir():
                 shutil.copytree(quelle, ziel)
+            elif quelle.is_file():
+                ziel.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(quelle, ziel)
 
 
 def main():

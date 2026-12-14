@@ -8,14 +8,6 @@ description: "atrion API-Referenz: Stammdaten. Jede Operation auf einer eigenen 
 Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 
 <div class="atrion-karten" markdown>
-[**atrion_user_search** `GET /atrion_users` Searches atrion users by filter, free text and sort.](atrion_user_search.md)
-[**atrion_user_read** `GET /atrion_users/{id}` Reads one user by its id with all fields the API shows.](atrion_user_read.md)
-[**atrion_user_update** `PATCH /atrion_users/{id}` Changes fields of a user.](atrion_user_update.md)
-[**management_unit_search** `GET /management_units` Searches management units by filter, free text and sort.](management_unit_search.md)
-[**management_unit_create** `POST /management_units` Creates a management unit.](management_unit_create.md)
-[**management_unit_read** `GET /management_units/{id}` Reads one management unit by its id with all fields the API shows.](management_unit_read.md)
-[**management_unit_update** `PATCH /management_units/{id}` Changes fields of a management unit.](management_unit_update.md)
-[**management_unit_archive** `POST /management_units/{id}/archive` Archives a management unit.](management_unit_archive.md)
 [**master_address_type_search** `GET /master_address_types` Searches master address types by filter, free text and sort.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Reads one address type by its id with all fields the API shows.](master_address_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Searches master bank usages by filter, free text and sort.](master_bank_usage_search.md)
@@ -54,9 +46,4 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**master_residence_permit_read** `GET /master_residence_permits/{id}` Reads one residence permit by its id with all fields the API shows.](master_residence_permit_read.md)
 [**master_termination_reason_search** `GET /master_termination_reasons` Searches master termination reasons by filter, free text and sort.](master_termination_reason_search.md)
 [**master_termination_reason_read** `GET /master_termination_reasons/{id}` Reads one termination reason by its id with all fields the API shows.](master_termination_reason_read.md)
-[**team_search** `GET /teams` Searches teams by filter, free text and sort.](team_search.md)
-[**team_create** `POST /teams` Creates a team.](team_create.md)
-[**team_read** `GET /teams/{id}` Reads one team by its id with all fields the API shows.](team_read.md)
-[**team_update** `PATCH /teams/{id}` Changes fields of a team.](team_update.md)
-[**team_archive** `POST /teams/{id}/archive` Archives a team.](team_archive.md)
 </div>

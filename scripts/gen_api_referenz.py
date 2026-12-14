@@ -30,10 +30,13 @@ SEITEN = [
     ("parteien", "Parteien und Mitgliedschaften",
      "Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.", ["party", "membership"]),
     ("kontakte", "Kontakte und Adressen", "Personen und Firmen mit ihren weiteren Adressen.", ["contact", "address"]),
+    ("berechtigungen", "Verwaltungen, Teams und Benutzer",
+     "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).",
+     ["management_unit", "team", "atrion_user"]),
     ("import", "Import", "Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.", ["import_run", "batch", "foundation"]),
     ("stammdaten", "Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.", None),
 ]
-MCP_GESPERRT_AUSSER = {"master_industry", "master_management_unit", "master_region"}
+MCP_GESPERRT_AUSSER = {"master_industry", "master_data"}
 ROLLE = {"atrion.group_user": "atrion User", "atrion.group_admin": "atrion Administrator", None: "je nach Operation"}
 KOPF = "<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->\n"
 HTTP = {"get": "GET", "post": "POST", "patch": "PATCH", "put": "PUT", "delete": "DELETE"}

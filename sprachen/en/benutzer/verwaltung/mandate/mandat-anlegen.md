@@ -1,0 +1,32 @@
+---
+description: "Create a new mandate in atrion: record mandate type, management unit and legal owner. Step by step with pictures."
+---
+
+# Creating a mandate
+
+Record a new mandate: which property you manage for whom.
+
+## Who can do this
+
+People with the **atrion User** or **atrion Administrator** role.
+
+## Steps
+
+1. Open **atrion › Mandates** and click **New**. The mandate starts in the **Draft** state.
+
+    ![Open atrion › Mandates and click New](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+
+2. Under **Basic data**, choose the **Mandate type** (for example Rental property or Condominium), the **Management unit** and, with the [Permissions](../../administration/berechtigungen/index.md) app, the **Team** that looks after the mandate. **Start of management** is today; you can change it.
+
+    ![Under Basic data, choose mandate type, management unit and team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
+
+3. Under **Legal owner**, choose whether the mandate belongs to a **Contact** (a person or company) or a **Party** (a community of heirs, for example), and select it. The address appears below. The cloud icon at the top saves the mandate.
+
+    ![Under Legal owner, choose a contact or a party](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
+
+## Notes
+
+- If you leave the **Number** empty, atrion assigns it when saving. After activation it can no longer be changed, nor can the mandate type.
+- A contact or party can be the legal owner of only one mandate.
+- If the end of the mandate is already fixed, enter **End of management** and the **Termination reason** when creating it. The mandate then starts as terminated (**atrion Administrator** only).
+- How to activate the mandate afterwards: [Activating a mandate](mandat-aktivieren.md).

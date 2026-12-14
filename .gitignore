@@ -12,3 +12,5 @@ docs-videos/
 /sprachen/*/assets/images/
 /sprachen/*/assets/stylesheets/
 /sprachen/*/assets/javascripts/
+/sprachen/*/api/openapi.json
+/sprachen/*/api/explorer/

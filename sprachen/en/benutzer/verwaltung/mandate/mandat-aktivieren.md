@@ -1,0 +1,26 @@
+---
+description: "Activate a mandate in atrion: from draft to the Active state. atrion first checks that everything needed is recorded."
+---
+
+# Activating a mandate
+
+Set a draft mandate to the Active state as soon as management begins.
+
+## Who can do this
+
+People with the **atrion Administrator** role.
+
+## Steps
+
+1. Open the mandate in the **Draft** state and click **Activate** at the top left.
+
+    ![Open the mandate in the Draft state and click Activate at the top left](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
+
+2. The mandate is now **Active**. The change is shown in the history on the right, and under **Opening** you see when and by whom it was opened.
+
+    ![The mandate is now Active](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
+
+## Notes
+
+- If something is missing, for example a complete address (street, postcode, town) of the legal owner, atrion shows a numbered list of everything still missing. Add it and click **Activate** again.
+- After activation, **Number** and **Mandate type** are fixed.
