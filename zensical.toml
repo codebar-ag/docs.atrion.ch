@@ -5,7 +5,6 @@ site_url = "https://docs.atrion.ch/"
 site_author = "Project atrion GmbH"
 repo_url = "https://github.com/codebar-ag/docs.atrion.ch"
 repo_name = "codebar-ag/docs.atrion.ch"
-edit_uri = "edit/main/docs/"
 copyright = "© Project atrion GmbH · Inhalte unter CC BY 4.0"
 extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 
@@ -168,7 +167,6 @@ favicon = "assets/images/favicon.svg"
 # Schriften lokal ausgeliefert (keine Google Fonts), siehe assets/stylesheets/fonts.css
 font = false
 features = [
-  "content.action.edit",
   "content.code.copy",
   "content.tabs.link",
   "content.tooltips",
