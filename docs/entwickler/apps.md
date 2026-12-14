@@ -8,7 +8,7 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 
 | Modul | App | Hängt ab von | Beschrieben unter |
 |---|---|---|---|
-| `atrion_precheck` | atrion Pre-check | `base`, `web` | [atrion einrichten](einrichtung/atrion_precheck.md) |
+| `atrion_precheck` | atrion Pre-check | `base`, `web` | [Installation](installation/atrion_precheck.md) |
 | `audit_trail` | Audit | `base`, `web`, `mail` | [Administration › Audit](../benutzer/administration/audit/audit_trail.md) |
 | `partner_company_manual` | Firma oder Person | `base` | [Kontakte und Parteien](../benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md) |
 | `atrion` | atrion | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual` | [Mandate, Parteien und Kontakte](../benutzer/verwaltung/atrion.md) |

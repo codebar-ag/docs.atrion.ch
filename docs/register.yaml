@@ -239,7 +239,7 @@
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: ''
 - funktion: modul.atrion_precheck
-  seite: entwickler/einrichtung/atrion_precheck
+  seite: entwickler/installation/atrion_precheck
   modul: atrion_precheck
 - funktion: modul.atrion_feedback
   seite: benutzer/im-alltag/zusammenarbeiten/atrion_feedback
@@ -486,7 +486,7 @@
   screenshots: assets/screenshots/audit-einstellungen
   vimeo: "1255160152"
 - funktion: einrichtung.vorpruefung
-  seite: entwickler/einrichtung/vorpruefung
+  seite: entwickler/installation/vorpruefung
   modul: atrion_precheck
   screenshots: assets/screenshots/vorpruefung
   vimeo: "1255160182"

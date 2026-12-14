@@ -1,8 +1,8 @@
 ---
-description: "atrion einrichten: In vier Schritten wird aus einer Odoo-Datenbank eine atrion-Installation, jeder Schritt ist eine App."
+description: "Installation von atrion: In vier Schritten wird aus einer Odoo-Datenbank eine atrion-Installation, jeder Schritt ist eine App."
 ---
 
-# atrion einrichten
+# Installation
 
 In vier Schritten wird aus einer Odoo-Datenbank eine atrion-Installation. Jeder Schritt ist eine App, die du in Odoo unter **Apps** installierst. Bevor es weitergeht, prüft atrion, ob alles bereit ist.
 

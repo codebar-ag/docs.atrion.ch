@@ -278,10 +278,10 @@ nav = [
   ] },
   { "Entwickler" = [
     "entwickler/index.md",
-    { "atrion einrichten" = [
-      "entwickler/einrichtung/index.md",
-      { "atrion Pre-check" = "entwickler/einrichtung/atrion_precheck.md" },
-      { "Vorprüfung" = "entwickler/einrichtung/vorpruefung.md" },
+    { "Installation" = [
+      "entwickler/installation/index.md",
+      { "atrion Pre-check" = "entwickler/installation/atrion_precheck.md" },
+      { "Vorprüfung" = "entwickler/installation/vorpruefung.md" },
     ] },
     { "atrion und Odoo" = "entwickler/aufbau.md" },
     { "Datenmodell" = "entwickler/datenmodell.md" },
