@@ -3,6 +3,11 @@
 
 Aufruf:
     VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos [--ordner "atrion Dokumentation" | --ordner-id 30840462] [--all]
+    VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos/en --sprache en --ordner-id 30840462
+
+Mit --sprache gilt alles für diese Sprache: ihre media.lock.json, ihre Seiten, die Einbettung vor ihrem
+Abschnitt «Hinweise». Unter --ordner-id liegen die Videos einer weiteren Sprache in einem eigenen
+Unterordner (English, Français, Italiano) und darin je Bereich; die deutschen bleiben direkt je Bereich.
 
 Mit --ordner-id legt das Skript unter diesem Vimeo-Ordner je Bereich einen Unterordner an (Titel der
 index.md über der Seite, zum Beispiel «Mandate» oder «API und MCP») und legt jedes Video, auch ein
@@ -31,9 +36,15 @@ import time
 import urllib.error
 import urllib.request
 
+from sprachen import NACH_CODE, abschnitt
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTER = ROOT / "docs" / "register.yaml"
-LOCK = ROOT / "docs" / "media.lock.json"
+_args = sys.argv[1:]
+SPRACHE = NACH_CODE[_args[_args.index("--sprache") + 1] if "--sprache" in _args else "de"]
+DOCS = SPRACHE["docs"]
+LOCK = DOCS / "media.lock.json"
+VIDEO = {"de": "Video", "en": "Video", "fr": "Vidéo", "it": "Video"}[SPRACHE["code"]]
 API = "https://api.vimeo.com"
 DOMAIN = "docs.atrion.ch"
 TOKEN = os.environ["VIMEO_TOKEN"]
@@ -58,6 +69,8 @@ def anfrage(methode, url, daten=None, kopf=None, roh=None, fehler_ok=False):
 
 
 def id_eintragen(slug, vid):
+    if SPRACHE["code"] != "de":  # register.yaml führt nur die deutschen Videos
+        return
     text, neu, aktuell = REGISTER.read_text(encoding="utf-8").splitlines(), [], None
     for zeile in text:
         m = re.match(r"  seite: (?:benutzer|api|mcp|entwickler|installation)/.+/([^/\s]+)$", zeile)
@@ -93,7 +106,7 @@ def ordner_uri(name):
 
 
 def seite_von(slug):
-    return next(d for d in [*(ROOT / "docs").glob(f"*/**/{slug}.md")] if d.is_file())
+    return next(d for d in [*DOCS.glob(f"*/**/{slug}.md")] if d.is_file())
 
 
 def bereich(slug):
@@ -133,9 +146,10 @@ def einbetten(slug, vid, titel):
     seite = seite_von(slug)
     text = re.sub(r"<!-- video -->.*?<!-- /video -->\n*", "", seite.read_text(encoding="utf-8"), flags=re.S)
     block = (f'<!-- video -->\n<div class="atrion-video"><iframe src="https://player.vimeo.com/video/{vid}'
-             f'?dnt=1&title=0&byline=0&portrait=0" title="Video: {titel}" allow="fullscreen; picture-in-picture" '
+             f'?dnt=1&title=0&byline=0&portrait=0" title="{VIDEO}: {titel}" allow="fullscreen; picture-in-picture" '
              f'loading="lazy"></iframe></div>\n<!-- /video -->\n\n')
-    text = text.replace("## Hinweise", block + "## Hinweise", 1)
+    hinweise = abschnitt("## Hinweise", SPRACHE)
+    text = text.replace(hinweise, block + hinweise, 1)
     seite.write_text(text, encoding="utf-8")
 
 
@@ -152,6 +166,9 @@ def main():
     ordner = ordner_uri(args[args.index("--ordner") + 1]) if "--ordner" in args else None
     eltern = args[args.index("--ordner-id") + 1] if "--ordner-id" in args else None
     ordner_cache = {}
+    if eltern and SPRACHE["code"] != "de":  # weitere Sprachen in einem eigenen Unterordner
+        sprachordner = unterordner(eltern, SPRACHE["name"], {})
+        eltern, ordner_cache = sprachordner.rsplit("/", 1)[-1], {}
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     status = {}
     zeilen = list(csv.DictReader(open(quelle / "videos.csv", encoding="utf-8")))
@@ -176,14 +193,14 @@ def main():
             _, _, v = anfrage("POST", "/me/videos", {
                 "upload": upload,
                 "name": zeile["titel"],
-                "description": f"Anleitung auf {zeile['seite']}",
+                "description": zeile["seite"],
                 "privacy": {"view": "disable", "embed": "whitelist", "download": False, "comments": "nobody"},
                 "embed": {"title": {"name": "hide", "owner": "hide", "portrait": "hide"}},
             }, fehler_ok=True)
             if v is None:  # Plan ohne «verborgen»: nicht gelistet
                 _, _, v = anfrage("POST", "/me/videos", {
                     "upload": upload, "name": zeile["titel"],
-                    "description": f"Anleitung auf {zeile['seite']}",
+                    "description": zeile["seite"],
                     "privacy": {"view": "unlisted", "embed": "whitelist", "download": False, "comments": "nobody"}})
             link, vid = v["upload"]["upload_link"], v["uri"].rsplit("/", 1)[-1]
             status[slug] = "neu"

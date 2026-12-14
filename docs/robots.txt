@@ -4,3 +4,6 @@ Allow: /
 # Für KI-Agenten: Übersicht https://docs.atrion.ch/llms.txt, alles in einer Datei https://docs.atrion.ch/llms-full.txt,
 # jede Seite als Markdown unter ihrer Adresse mit .md
 Sitemap: https://docs.atrion.ch/sitemap.xml
+Sitemap: https://docs.atrion.ch/en/sitemap.xml
+Sitemap: https://docs.atrion.ch/fr/sitemap.xml
+Sitemap: https://docs.atrion.ch/it/sitemap.xml

@@ -2,6 +2,16 @@
 {%- set startseite = page and page.canonical_url == config.site_url %}
 {#- Suchmaschinen und Vorschauen in Chat und sozialen Netzen. Beschreibung pro Seite aus dem Frontmatter (description). -#}
 
+{#- Die Umschalter-Links des Themes (auf die Startseite jeder Sprache) als hreflang widersprechen den
+    hreflang je Seite weiter unten; Suchmaschinen sollen nur diese sehen. -#}
+{% block site_meta %}
+  {%- set ns_meta = namespace(text=super()) %}
+  {%- for alt in config.extra.alternate %}
+  {%- set ns_meta.text = ns_meta.text | replace('<link rel="alternate" href="' ~ alt.link ~ '" hreflang="' ~ alt.lang ~ '">', '') %}
+  {%- endfor %}
+  {{- ns_meta.text }}
+{% endblock %}
+
 {% block htmltitle %}
   {%- if startseite %}
   <title>{{ config.site_name }}: {{ config.extra.slogan }}</title>
