@@ -28,4 +28,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 - Gli ex membri restano nell'elenco in grigio, con la data e il motivo dell'uscita.
 - atrion compone nome e formula di saluto di una comunione a partire dai suoi membri.
-- Oggi aggiungi i membri tramite l'interfaccia per programmi, ad esempio durante un'importazione. Solo **atrion Administrator** può correggere un'appartenenza.
+- Aggiungi i membri con **Aggiungi membro**. Solo **atrion Administrator** può correggere un'appartenenza.
+- L'ultimo membro di una parte non si può rimuovere. Quando cambia un membro, aggiungi prima quello nuovo e poi termina la vecchia appartenenza. Una parte che non esiste più si archivia con i suoi membri.
