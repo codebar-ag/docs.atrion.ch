@@ -12,4 +12,4 @@ description: "Die REST-API von atrion: andere Programme wie eine Buchhaltung anb
 [**Referenz** Alle Operationen mit Pfad, Recht und Eingabefeldern.](referenz/index.md)
 </div>
 
-KI-Assistenten wie Claude verbinden sich nicht über die REST-API, sondern über [MCP](../agenten/index.md).
+KI-Assistenten wie Claude verbinden sich nicht über die REST-API, sondern über [MCP](../mcp/index.md).

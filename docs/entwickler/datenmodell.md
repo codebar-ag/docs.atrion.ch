@@ -273,7 +273,7 @@ Gemeinsame Felder:
 
 ## Schnittstelle
 
-Die Modelle der App atrion API für Clients, Schlüssel, OAuth und Grenzen. Zur Nutzung siehe [API](../api/index.md) und [Agenten](../agenten/index.md).
+Die Modelle der App atrion API für Clients, Schlüssel, OAuth und Grenzen. Zur Nutzung siehe [API](../api/index.md) und [MCP](../mcp/index.md).
 
 ### atrion.api.client
 

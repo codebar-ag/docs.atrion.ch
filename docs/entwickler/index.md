@@ -12,4 +12,4 @@ Wie atrion aufgebaut ist, für alle, die atrion erweitern, Daten übernehmen ode
 [**Apps** Jede atrion-App mit Zweck, Installation, Funktionen und Rechten.](apps/index.md)
 </div>
 
-Programme binden atrion über die [API](../api/index.md) an, KI-Assistenten über [MCP](../agenten/index.md). Der Quellcode von atrion liegt im Repository core.atrion.ch.
+Programme binden atrion über die [API](../api/index.md) an, KI-Assistenten über [MCP](../mcp/index.md). Der Quellcode von atrion liegt im Repository core.atrion.ch.

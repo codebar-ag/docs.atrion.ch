@@ -18,7 +18,7 @@ zensical serve          # http://localhost:8000
 | `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
 | `docs/entwickler/apps/<modul>.md` | Je atrion-Modul aus core.atrion.ch eine Referenzseite, Dateiname = technischer Modulname |
 | `docs/api/` | REST-API: `einrichten/` (Anleitungen mit Screenshots), `grundlagen.md`, `referenz/` (erzeugt) |
-| `docs/agenten/` | MCP für KI-Agenten: `einrichten/` (Anleitungen), `mcp-server.md`, `werkzeuge.md` (erzeugt) |
+| `docs/mcp/` | MCP für KI-Agenten: `einrichten/` (Anleitungen), `mcp-server.md`, `werkzeuge.md` (erzeugt) |
 | `docs/entwickler/` | `aufbau.md` (atrion und Odoo), `datenmodell.md` (erzeugt), `apps/` |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
@@ -124,7 +124,7 @@ Das Capture-Skript nimmt jeden geänderten Ablauf als eigenes Video auf, Anlege-
 
 ## Schreibregeln
 
-Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören unter `api/`, `agenten/` oder `entwickler/`.
+Die Doku ist für Kundinnen und Kunden: Verwaltungen, die atrion einrichten und bedienen. Was sie nicht brauchen, kommt nicht hinein (Dateipfade, Modellnamen, interne Regeln, Entwicklerdetails); technische Inhalte gehören unter `api/`, `mcp/` oder `entwickler/`.
 
 Der Produktname heisst immer **atrion**, klein geschrieben, auch am Satzanfang, in Titeln und in Illustrationen (CI-Regel R13). Das gilt auch im Firmennamen: «Project atrion GmbH».
 

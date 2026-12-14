@@ -30,15 +30,15 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](atr
 | [Rate-Limits](../../api/einrichten/rate-limits.md) | **API › Rate-Limits** |
 | [REST-Anfragen nachvollziehen](../../api/einrichten/api-protokolle.md) | **API › Logs › REST-Anfragen** |
 | [API-Einstellungen](../../api/einrichten/api-einstellungen.md) | **API › Einstellungen** |
-| [Claude mit atrion verbinden](../../agenten/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
-| [MCP-Einstellungen](../../agenten/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
-| [OAuth-Client anlegen](../../agenten/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
-| [MCP-Schlüssel erzeugen](../../agenten/einrichten/mcp-schluessel.md) | **API › API-Clients** |
-| [Verbundene Apps](../../agenten/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
-| [MCP-Werkzeuge](../../agenten/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../../agenten/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
+| [Claude mit atrion verbinden](../../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
+| [MCP-Einstellungen](../../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
+| [OAuth-Client anlegen](../../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
+| [MCP-Schlüssel erzeugen](../../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
+| [Verbundene Apps](../../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
+| [MCP-Werkzeuge](../../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
+| [MCP-Aufrufe nachvollziehen](../../mcp/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
 
-Technische Details stehen in der [API-Dokumentation](../../api/grundlagen.md) und der [MCP-Dokumentation](../../agenten/mcp-server.md).
+Technische Details stehen in der [API-Dokumentation](../../api/grundlagen.md) und der [MCP-Dokumentation](../../mcp/mcp-server.md).
 
 **Import aus einem Altsystem.** Ein API-Client mit dem Häkchen **Import** übernimmt Daten aus einem Altsystem. Er darf Mandate in ihrem bisherigen Zustand übernehmen: ein bereits beendetes Mandat direkt als gekündigt anlegen und Mandate aktivieren, kündigen und archivieren. Das geht nur über den Import-Weg und nur für einen aktiven Import-Client, nie über die normale Schnittstelle oder die Oberfläche.
 

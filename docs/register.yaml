@@ -381,21 +381,21 @@
   screenshots: assets/screenshots/api-client-anlegen
   vimeo: "1255167524"
 - funktion: mcp.oauth-client-anlegen
-  seite: agenten/einrichten/oauth-client-anlegen
+  seite: mcp/einrichten/oauth-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_client_form
   screenshots: assets/screenshots/oauth-client-anlegen
   vimeo: "1255167559"
 - funktion: mcp.verbundene-apps
-  seite: agenten/einrichten/verbundene-apps
+  seite: mcp/einrichten/verbundene-apps
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_grant_list
   screenshots: assets/screenshots/verbundene-apps
   vimeo: "1255167599"
 - funktion: mcp.mcp-werkzeuge
-  seite: agenten/einrichten/mcp-werkzeuge
+  seite: mcp/einrichten/mcp-werkzeuge
   modul: atrion_api
   sichten:
   - atrion_api.view_mcp_tool_list
@@ -423,28 +423,28 @@
   screenshots: assets/screenshots/api-einstellungen
   vimeo: "1255167706"
 - funktion: mcp.claude-verbinden
-  seite: agenten/einrichten/claude-verbinden
+  seite: mcp/einrichten/claude-verbinden
   modul: atrion_api
   sichten:
   - atrion_api.oauth_consent
   screenshots: assets/screenshots/claude-verbinden
   vimeo: "1255167805"
 - funktion: mcp.mcp-einstellungen
-  seite: agenten/einrichten/mcp-einstellungen
+  seite: mcp/einrichten/mcp-einstellungen
   modul: atrion_api
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/mcp-einstellungen
   vimeo: "1255167781"
 - funktion: mcp.mcp-schluessel
-  seite: agenten/einrichten/mcp-schluessel
+  seite: mcp/einrichten/mcp-schluessel
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/mcp-schluessel
   vimeo: "1255167758"
 - funktion: mcp.mcp-protokolle
-  seite: agenten/einrichten/mcp-protokolle
+  seite: mcp/einrichten/mcp-protokolle
   modul: atrion_api
   sichten:
   - atrion_api.api_request_view_list
@@ -502,8 +502,8 @@
 - seite: api/referenz/referenz-kontakte
 - seite: api/referenz/referenz-import
 - seite: api/referenz/referenz-stammdaten
-- seite: agenten/werkzeuge
+- seite: mcp/werkzeuge
 - seite: api/grundlagen
-- seite: agenten/mcp-server
+- seite: mcp/mcp-server
 - seite: entwickler/aufbau
 - seite: entwickler/datenmodell

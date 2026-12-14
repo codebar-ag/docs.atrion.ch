@@ -155,20 +155,20 @@ nav = [
       { "Stammdaten" = "api/referenz/referenz-stammdaten.md" },
     ] },
   ] },
-  { "Agenten" = [
-    "agenten/index.md",
-    { "Agenten einrichten" = [
-      "agenten/einrichten/index.md",
-      { "Claude mit atrion verbinden" = "agenten/einrichten/claude-verbinden.md" },
-      { "MCP-Einstellungen" = "agenten/einrichten/mcp-einstellungen.md" },
-      { "OAuth-Client anlegen" = "agenten/einrichten/oauth-client-anlegen.md" },
-      { "MCP-Schlüssel erzeugen" = "agenten/einrichten/mcp-schluessel.md" },
-      { "Verbundene Apps" = "agenten/einrichten/verbundene-apps.md" },
-      { "MCP-Werkzeuge" = "agenten/einrichten/mcp-werkzeuge.md" },
-      { "MCP-Aufrufe nachvollziehen" = "agenten/einrichten/mcp-protokolle.md" },
+  { "MCP" = [
+    "mcp/index.md",
+    { "MCP einrichten" = [
+      "mcp/einrichten/index.md",
+      { "Claude mit atrion verbinden" = "mcp/einrichten/claude-verbinden.md" },
+      { "MCP-Einstellungen" = "mcp/einrichten/mcp-einstellungen.md" },
+      { "OAuth-Client anlegen" = "mcp/einrichten/oauth-client-anlegen.md" },
+      { "MCP-Schlüssel erzeugen" = "mcp/einrichten/mcp-schluessel.md" },
+      { "Verbundene Apps" = "mcp/einrichten/verbundene-apps.md" },
+      { "MCP-Werkzeuge" = "mcp/einrichten/mcp-werkzeuge.md" },
+      { "MCP-Aufrufe nachvollziehen" = "mcp/einrichten/mcp-protokolle.md" },
     ] },
-    { "MCP-Server" = "agenten/mcp-server.md" },
-    { "MCP-Werkzeuge" = "agenten/werkzeuge.md" },
+    { "MCP-Server" = "mcp/mcp-server.md" },
+    { "MCP-Werkzeuge" = "mcp/werkzeuge.md" },
   ] },
   { "Entwickler" = [
     "entwickler/index.md",

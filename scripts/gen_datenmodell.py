@@ -136,7 +136,7 @@ def seite(dm):
         for n in listen) + "\n")
     teile.append("Gemeinsame Felder:\n\n" + tabelle("", beispiel))
     teile.append("## Schnittstelle\n\nDie Modelle der App atrion API für Clients, Schlüssel, OAuth und Grenzen. "
-                 "Zur Nutzung siehe [API](../api/index.md) und [Agenten](../agenten/index.md).\n")
+                 "Zur Nutzung siehe [API](../api/index.md) und [MCP](../mcp/index.md).\n")
     teile += [modell_md(m, dm[m]) for m in SCHNITTSTELLE if m in dm]
     return "\n".join(teile).rstrip() + "\n"
 

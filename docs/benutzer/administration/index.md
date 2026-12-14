@@ -13,4 +13,4 @@ Personen einladen, Rechte setzen, Passwörter zurücksetzen und das Audit nutzen
 [**Audit** Nachvollziehen, wer was angesehen und geändert hat.](audit/index.md)
 </div>
 
-Programme und KI-Agenten bindest du unter [API](../../api/einrichten/index.md) und [Agenten](../../agenten/einrichten/index.md) an.
+Programme und KI-Agenten bindest du unter [API](../../api/einrichten/index.md) und [MCP](../../mcp/einrichten/index.md) an.

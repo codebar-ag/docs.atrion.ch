@@ -15,4 +15,4 @@ So bedienst du atrion. Jede Anleitung zeigt die Schritte mit Bildern aus der akt
 [**atrion einrichten** In vier Schritten von der Odoo-Datenbank zu atrion.](einrichtung/index.md)
 </div>
 
-Programme bindest du über die [API](../api/index.md) an, KI-Assistenten unter [Agenten](../agenten/index.md).
+Programme bindest du über die [API](../api/index.md) an, KI-Assistenten unter [MCP](../mcp/index.md).

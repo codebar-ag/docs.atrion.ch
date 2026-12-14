@@ -23,5 +23,5 @@ Personen mit der Rolle **atrion Administrator** und Zugriff auf die Einstellunge
 ## Hinweise
 
 - Alles Technische zur Schnittstelle steht unter [Grundlagen](../grundlagen.md).
-- Die Einstellungen für KI-Assistenten, etwa die MCP-Adresse, stehen unter [MCP-Einstellungen](../../agenten/einrichten/mcp-einstellungen.md).
+- Die Einstellungen für KI-Assistenten, etwa die MCP-Adresse, stehen unter [MCP-Einstellungen](../../mcp/einrichten/mcp-einstellungen.md).
 - Jede Änderung an diesen Einstellungen protokolliert das Audit.

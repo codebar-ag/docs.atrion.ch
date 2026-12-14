@@ -1,8 +1,8 @@
 ---
-description: "Agenten in atrion einrichten: KI-Assistenten wie Claude oder ChatGPT verbinden, MCP-Schlüssel, Werkzeuge, verbundene Apps und Protokoll."
+description: "MCP in atrion einrichten: KI-Assistenten wie Claude oder ChatGPT verbinden, MCP-Schlüssel, Werkzeuge, verbundene Apps und Protokoll."
 ---
 
-# Agenten einrichten
+# MCP einrichten
 
 Über MCP arbeiten KI-Assistenten wie Claude oder ChatGPT direkt mit atrion. Sie sehen und dürfen genau das, was die angemeldete Person darf.
 

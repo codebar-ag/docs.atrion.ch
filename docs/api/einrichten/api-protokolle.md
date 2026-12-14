@@ -28,5 +28,5 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Entferne den Filter **Letzte 7 Tage**, um ältere Anfragen zu sehen.
 - Die Logs enthalten keine Schlüssel und keine Inhalte der Anfragen.
-- Aufrufe von KI-Assistenten stehen unter [MCP-Aufrufe nachvollziehen](../../agenten/einrichten/mcp-protokolle.md).
+- Aufrufe von KI-Assistenten stehen unter [MCP-Aufrufe nachvollziehen](../../mcp/einrichten/mcp-protokolle.md).
 - Was Personen in der Oberfläche getan haben, siehst du im [Audit](../../benutzer/administration/audit/audit-dashboard.md).

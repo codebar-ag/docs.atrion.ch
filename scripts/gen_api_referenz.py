@@ -21,7 +21,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUELLE = ROOT / "docs" / "api" / "openapi.json"
 REFERENZ = ROOT / "docs" / "api" / "referenz"
-WERKZEUGE = ROOT / "docs" / "agenten" / "werkzeuge.md"
+WERKZEUGE = ROOT / "docs" / "mcp" / "werkzeuge.md"
 
 # Seiten der Referenz: Datei, Titel, Einleitung, Tags in dieser Reihenfolge
 SEITEN = [

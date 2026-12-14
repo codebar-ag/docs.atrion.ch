@@ -3,7 +3,7 @@
 
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
-  R2  Jede Seite unter benutzer/, api/, agenten/ und entwickler/ (ausser index.md) steht im Register.
+  R2  Jede Seite unter benutzer/, api/, mcp/ und entwickler/ (ausser index.md) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
   R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
   R5  Jeder relative Link und jedes Bild zeigt auf eine vorhandene Datei.
@@ -51,9 +51,9 @@ def art(rel):
         return "einrichtung"
     if rel.startswith("entwickler/apps/"):
         return "module"
-    if rel.startswith(("benutzer/", "api/einrichten/", "agenten/einrichten/")):
+    if rel.startswith(("benutzer/", "api/einrichten/", "mcp/einrichten/")):
         return "benutzer"
-    if rel.startswith(("api/", "agenten/", "entwickler/")):
+    if rel.startswith(("api/", "mcp/", "entwickler/")):
         return "technik"
     return None
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
