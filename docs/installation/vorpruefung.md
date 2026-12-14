@@ -14,11 +14,11 @@ Die App **atrion Pre-check** ist installiert (unter **Apps** nach *atrion Pre-ch
 
 1. Öffne auf der Startseite die App **Vorprüfung** (dunkles Symbol).
 
-    ![Öffne auf der Startseite die App Vorprüfung (dunkles Symbol)](../../assets/screenshots/vorpruefung/01-startseite.png)
+    ![Öffne auf der Startseite die App Vorprüfung (dunkles Symbol)](../assets/screenshots/vorpruefung/01-startseite.png)
 
 2. Der Bericht zeigt je Bereich (Odoo, Module, Python, Datenbank, PDF, Sprachen und Firma), wie viele Prüfungen in Ordnung sind. Nach einer Änderung klickst du **Erneut prüfen**.
 
-    ![Der Bericht zeigt je Bereich (Odoo, Module, Python, Datenbank, PDF, Sprachen und Firma), wie viele Prüfungen i](../../assets/screenshots/vorpruefung/02-bericht.png)
+    ![Der Bericht zeigt je Bereich (Odoo, Module, Python, Datenbank, PDF, Sprachen und Firma), wie viele Prüfungen i](../assets/screenshots/vorpruefung/02-bericht.png)
 
 ## Ergebnis
 

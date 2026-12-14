@@ -3,7 +3,7 @@
 
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
-  R2  Jede Seite unter benutzer/, api/, mcp/ und entwickler/ (ausser index.md und den erzeugten
+  R2  Jede Seite unter installation/, benutzer/, api/, mcp/ und entwickler/ (ausser index.md und den erzeugten
       Seiten unter api/referenz/ und mcp/werkzeuge/) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
   R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
@@ -53,7 +53,7 @@ def art(rel):
     """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
     if rel in MODUL_RELS:
         return "module"
-    if rel.startswith("entwickler/installation/"):
+    if rel.startswith("installation/"):
         return "einrichtung"
     if rel.startswith(("benutzer/", "api/einrichten/", "mcp/einrichten/")):
         return "benutzer"

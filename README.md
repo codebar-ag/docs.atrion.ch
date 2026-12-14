@@ -14,7 +14,7 @@ zensical serve          # http://localhost:8000
 
 | Pfad | Inhalt |
 |---|---|
-| `docs/entwickler/installation/` | Weg der Kundin zu atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
+| `docs/installation/` | Weg der Kundin zu atrion: Pre-check, Abhängigkeiten (`audit_trail` zuerst), `atrion`, `atrion_api`. Je Schritt eine Seite mit Screenshot pro Schritt |
 | `docs/benutzer/<bereich>/<thema>/` | Grundfunktionen, wie man sie in atrion bedient, je eine Seite mit Screenshot pro Schritt. Bereiche: `erste-schritte`, `im-alltag`, `administration`; darunter Themen wie `passwort` oder `finden-und-ordnen`. Jeder Ordner hat eine `index.md` mit Karten zu seinen Seiten; ihre Reihenfolge ist die Reihenfolge im Menü |
 | `docs/<bereich>/…/<modul>.md` | Je atrion-Modul eine App-Seite bei ihrem Bereich (Frontmatter `modul`), Dateiname = technischer Modulname; Übersicht in `docs/entwickler/apps.md` |
 | `docs/api/` | REST-API: `einrichten/` (Anleitungen mit Screenshots), `grundlagen.md`, `referenz/` (erzeugt) |
@@ -39,7 +39,7 @@ Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen m
 | Bereich | Pflichtabschnitte | Screenshot | Besonderes |
 |---|---|---|---|
 | `benutzer/` | Wer darf das, Schritte, Hinweise | Pflicht | |
-| `entwickler/installation/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `entwickler/installation/index.md` |
+| `installation/` | Voraussetzungen, Schritte, Ergebnis, Hinweise | Pflicht | Reihenfolge wie auf `installation/index.md` |
 | App-Seiten (`modul:` im Frontmatter) | Zweck, Installation, Funktionen, Einstellungen, Rechte | nein | Frontmatter `modul`, `version` (aus dem Manifest), `quelle` (Commit in core.atrion.ch, den die Seite beschreibt) |
 
 Registereinträge können `modul:` tragen (ein Name oder eine Liste): das Odoo- oder atrion-Modul, das die Funktion bringt. Gibt es dafür eine Modulseite, muss sie die Seite unter **Funktionen** verlinken (CI-Regel R10).

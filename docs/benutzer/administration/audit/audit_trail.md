@@ -15,7 +15,7 @@ Das Audit beantwortet Fragen von Revision, Eigentümerschaft und Datenschutz: We
 
 ## Installation
 
-Unter **Apps** nach *Audit* suchen und installieren. Die [Vorprüfung](../../../entwickler/installation/vorpruefung.md) installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 14 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
+Unter **Apps** nach *Audit* suchen und installieren. Die [Vorprüfung](../../../installation/vorpruefung.md) installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 14 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
 
 ## Funktionen
 

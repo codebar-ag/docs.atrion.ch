@@ -7,7 +7,6 @@ description: "Für Entwicklerinnen und Entwickler: wie atrion auf Odoo aufbaut, 
 Wie atrion aufgebaut ist, für alle, die atrion erweitern, Daten übernehmen oder Programme anbinden.
 
 <div class="atrion-karten" markdown>
-[**Installation** In vier Schritten von der Odoo-Datenbank zu atrion.](installation/index.md)
 [**atrion und Odoo** Wie atrion auf Odoo aufbaut: Module, Firmen, Kontakte, Rechte und Operationen.](aufbau.md)
 [**Datenmodell** Alle Modelle von atrion mit ihren Feldern und Beziehungen.](datenmodell.md)
 [**Apps** Alle Module mit technischem Namen, Abhängigkeiten und wo sie beschrieben sind.](apps.md)

@@ -20,7 +20,7 @@ Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhalt
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der [Einrichtung](../entwickler/installation/index.md). Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der [Einrichtung](../installation/index.md). Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
 
 ## Funktionen
 
