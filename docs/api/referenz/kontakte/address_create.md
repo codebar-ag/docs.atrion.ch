@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_create (POST /addresses): Creates a address."
+description: "atrion API address_create (POST /addresses): Legt eine Adresse an."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_create (POST /addresses): Creates a address."
 
 `POST /api/atrion/v1/addresses`
 
-Creates a address. With dry_run it only checks and returns all errors.
+Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurück.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,32 +21,32 @@ Creates a address. With dry_run it only checks and returns all errors.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | Abfrage |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
+| `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `contact` | Wert: Id oder Code | ja | Contact or address contact of the party the address belongs to. |
-| `type` | Wert: Id oder Code (`invoice`, `delivery`, `other`, `correspondence`, `payout`) | ja | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
-| `name` | string |  | Recipient name if different. |
-| `street` | string |  | Street Name |
-| `house_number` | string |  | House |
-| `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Wert: Id oder Code |  | State |
-| `country` | Wert: Id oder Code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `contact` | Wert: Id oder Code | ja | Kontakt oder Adresskontakt der Partei, zu der die Adresse gehört. |
+| `type` | Wert: Id oder Code (`invoice`, `delivery`, `other`, `correspondence`, `payout`) | ja | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
+| `name` | string |  | Name des Empfängers, falls abweichend. |
+| `street` | string |  | Strassenname |
+| `house_number` | string |  | Haus |
+| `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
+| `street2` | string |  | Strasse2 |
+| `zip` | string |  | PLZ |
+| `city` | string |  | Ort |
+| `canton` | Wert: Id oder Code |  | Status |
+| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
-| `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
-| `date_start` | date |  | Valid from |
-| `date_end` | date |  | Valid until |
-| `reported_date` | date |  | When the change of address was reported. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Import source |
-| `import_internal_key` | string |  | Internal import key |
-| `import_reference` | string |  | Import reference |
-| `import_date` | date-time |  | Imported on |
+| `po_box` | string |  | Postfach |
+| `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
+| `date_start` | date |  | Gültig ab |
+| `date_end` | date |  | Gültig bis |
+| `reported_date` | date |  | Wann die Adressänderung gemeldet wurde. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
+| `import_internal_key` | string |  | Interne Importkennung |
+| `import_reference` | string |  | Alte Nummer |
+| `import_date` | date-time |  | Importiert am |

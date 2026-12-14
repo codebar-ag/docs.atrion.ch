@@ -1,0 +1,64 @@
+---
+description: "atrion API mandate_update (PATCH /mandates/{id}): Modifie des champs du mandat."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# mandate_update
+
+`PATCH /api/atrion/v1/mandates/{id}`
+
+Modifie des champs du mandat. Les champs omis restent inchangés.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `mandate_update` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `mandate.update` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `legal_owner` | object |  | À qui appartient l'immeuble : exactement l'un de contact (une personne ou une entreprise) et party (p. ex. une communauté de propriétaires). Une modification ultérieure est consignée dans l'historique. |
+| `legal_owner.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
+| `legal_owner.contact.id` | integer |  | Id d'un contact existant ; à omettre pour en créer un. |
+| `legal_owner.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
+| `legal_owner.contact.first_name` | string |  | Prénom d'une personne. |
+| `legal_owner.contact.last_name` | string |  | Nom de famille d'une personne. |
+| `legal_owner.contact.is_company` | boolean |  | True pour une entreprise. |
+| `legal_owner.contact.gender` | Valeur : id ou code (`female`, `male`, `other`) |  | Sexe d'une personne : id ou code. |
+| `legal_owner.contact.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
+| `legal_owner.contact.street` | string |  | Rue. |
+| `legal_owner.contact.house_number` | string |  | Numéro de maison. |
+| `legal_owner.contact.zip` | string |  | NPA. |
+| `legal_owner.contact.city` | string |  | Localité. |
+| `legal_owner.contact.allow_duplicate` | boolean |  | Créer même si un contact portant le même nom existe. |
+| `legal_owner.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
+| `legal_owner.party.id` | integer |  | Id d'une partie existante ; à omettre pour en créer une. |
+| `legal_owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
+| `legal_owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
+| `legal_owner.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
+| `legal_owner.party.contact_id` | integer |  | Pour le type personne ou entreprise : le contact existant. |
+| `legal_owner.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
+| `legal_owner.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
+| `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Modifiable uniquement en brouillon. |
+| `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) |  | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
+| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
+| `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
+| `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
+| `vat_option` | boolean |  | Option TVA |
+| `vat_number` | string |  | Numéro TVA de la société du mandat. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `team` | Valeur : id ou code |  | L'équipe qui s'occupe de ce mandat. |

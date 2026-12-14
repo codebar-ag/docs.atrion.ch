@@ -4,11 +4,19 @@ Läuft in der odoo shell einer Instanz mit allen atrion-Modulen und schreibt JSO
     docker exec -i core-docs-odoo-1 odoo shell -d odoo_atrion_docs --no-http --log-level=warn \
         < scripts/datenmodell_export.py > docs/entwickler/datenmodell.json
 Enthalten sind alle Modelle atrion.* und von Odoo-Modellen nur die Felder, die ein atrion-Modul hinzufügt.
+Bezeichnung, Hilfe und Modellname stehen in jeder Sprache der Doku (de, en, fr, it), aus den Übersetzungen der Module.
 """
 import json
 
-EIGENE = ('atrion', 'atrion_api', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
+EIGENE = ('atrion', 'atrion_api', 'atrion_permissions', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
 ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.company', 'res.users', 'res.country')
+
+
+SPRACHEN = {'de': 'de_CH', 'en': 'en_US', 'fr': 'fr_CH', 'it': 'it_IT'}
+
+
+def je_sprache(datensatz, feld):
+    return {code: (datensatz.with_context(lang=lang)[feld] or '').strip() for code, lang in SPRACHEN.items()}
 
 
 def eigen(module):
@@ -32,11 +40,11 @@ for model in env['ir.model'].search([], order='model'):
             continue  # Felder aus Odoo (auch geerbte wie mail.thread) weglassen
         felder.append({
             'name': f.name, 'typ': f.ttype, 'ziel': f.relation or '', 'pflicht': bool(f.required),
-            'label': f.with_context(lang='en_US').field_description, 'hilfe': (f.with_context(lang='en_US').help or '').strip(),
+            'label': je_sprache(f, 'field_description'), 'hilfe': je_sprache(f, 'help'),
             'gespeichert': bool(f.store),
         })
     aus[name] = {
-        'beschreibung': model.with_context(lang='en_US').name,
+        'beschreibung': je_sprache(model, 'name'),
         'modul': ', '.join(sorted({m.strip() for m in (model.modules or '').split(',') if m.strip()})),
         'abstrakt': bool(Model._abstract), 'transient': bool(Model._transient),
         'erbt': sorted({p._name for p in type(Model).__bases__ if getattr(p, '_name', None) and p._name != name}),

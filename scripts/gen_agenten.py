@@ -16,11 +16,19 @@ import re
 import sys
 import tomllib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
-SITE = ROOT / "site"
-CONFIG = tomllib.loads((ROOT / "zensical.toml").read_text(encoding="utf-8"))["project"]
-URL = CONFIG["site_url"].rstrip("/") + "/"
+from sprachen import SITE_URL, SPRACHEN
+
+HINWEIS = {
+    "de": "Jede Seite gibt es auch als Markdown: an die Adresse der Seite .md statt / anhängen, zum Beispiel {beispiel}. "
+          "Die ganze Doku in einer Datei: {voll}. Die REST-API als OpenAPI: {openapi}.",
+    "en": "Every page is also available as Markdown: append .md instead of / to the page address, for example {beispiel}. "
+          "The whole documentation in one file: {voll}. The REST API as OpenAPI: {openapi}.",
+    "fr": "Chaque page existe aussi en Markdown : ajouter .md au lieu de / à l'adresse de la page, par exemple {beispiel}. "
+          "Toute la documentation dans un seul fichier : {voll}. L'API REST au format OpenAPI : {openapi}.",
+    "it": "Ogni pagina è disponibile anche in Markdown: aggiungere .md al posto di / all'indirizzo della pagina, ad esempio {beispiel}. "
+          "Tutta la documentazione in un unico file: {voll}. L'API REST in formato OpenAPI: {openapi}.",
+}
+SPRACHEN_TITEL = {"de": "Andere Sprachen", "en": "Other languages", "fr": "Autres langues", "it": "Altre lingue"}
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 VIDEO = re.compile(r'<!-- video -->.*?player\.vimeo\.com/video/(\d+).*?title="([^"]*)".*?<!-- /video -->', re.S)
@@ -30,7 +38,7 @@ KARTEN = re.compile(r'<div class="atrion-karten[^"]*" markdown>\n(.*?)\n</div>',
 KARTE = re.compile(r"^\[\*\*(.+?)\*\* ?(.*)\]\(([^)]+)\)$")
 
 
-def seiten():
+def seiten(config):
     """Alle Seiten in Menü-Reihenfolge: (Pfad unter docs/, Reiter)."""
     def gehen(eintrag, reiter):
         if isinstance(eintrag, str):
@@ -41,7 +49,7 @@ def seiten():
         elif isinstance(eintrag, list):
             for e in eintrag:
                 yield from gehen(e, reiter)
-    for oben in CONFIG["nav"]:
+    for oben in config["nav"]:
         for name, wert in oben.items():
             yield from gehen(wert, name)
 
@@ -77,37 +85,49 @@ def sauber(text):
     return text.strip() + "\n"
 
 
-def main():
-    liste = list(seiten())
-    if "--check" in sys.argv:
-        fehlt = [p for p, _ in liste if not (DOCS / p).is_file()]
+def sprache_schreiben(sprache, pruefen):
+    config = tomllib.loads(sprache["konfig"].read_text(encoding="utf-8"))["project"]
+    docs, site, url = sprache["docs"], sprache["site"], SITE_URL + sprache["pfad"]
+    liste = list(seiten(config))
+    if pruefen:
+        fehlt = [p for p, _ in liste if not (docs / p).is_file()]
         if fehlt:
-            sys.exit("Seiten im Menü ohne Quelle: " + ", ".join(fehlt))
-        print(f"OK: {len(liste)} Seiten für Agenten.")
-        return
-    if not SITE.is_dir():
-        sys.exit("site/ fehlt. Zuerst zensical build ausführen.")
-    uebersicht = [f"# {CONFIG['site_name']}", "", f"> {CONFIG['site_description']}", "",
-                  "Jede Seite gibt es auch als Markdown: an die Adresse der Seite .md statt / anhängen, "
-                  f"zum Beispiel {URL}benutzer/index.md. Die ganze Doku in einer Datei: {URL}llms-full.txt. "
-                  f"Die REST-API als OpenAPI: {URL}api/openapi.json.", ""]
+            sys.exit(f"{sprache['name']}: Seiten im Menü ohne Quelle: " + ", ".join(fehlt))
+        return len(liste)
+    if not site.is_dir():
+        sys.exit(f"{site} fehlt. Zuerst scripts/bauen.py ausführen.")
+    hinweis = HINWEIS[sprache["code"]].format(beispiel=f"{url}benutzer/index.md", voll=f"{url}llms-full.txt",
+                                              openapi=f"{SITE_URL}api/openapi.json")
+    uebersicht = [f"# {config['site_name']}", "", f"> {config['site_description']}", "", hinweis, ""]
+    andere = [s for s in SPRACHEN if s is not sprache]
+    uebersicht += [f"{SPRACHEN_TITEL[sprache['code']]}: " + ", ".join(
+        f"[{s['name']}]({SITE_URL}{s['pfad']}llms.txt)" for s in andere), ""]
     voll, reiter_vorher = [], None
     for pfad, reiter in liste:
-        quelle = (DOCS / pfad).read_text(encoding="utf-8")
+        quelle = (docs / pfad).read_text(encoding="utf-8")
         md = sauber(quelle)
-        ziel = SITE / pfad
+        ziel = site / pfad
         ziel.parent.mkdir(parents=True, exist_ok=True)
         ziel.write_text(md, encoding="utf-8")
         if reiter != reiter_vorher:
             uebersicht += ["", f"## {reiter}", ""]
             reiter_vorher = reiter
         text = beschreibung(quelle)
-        uebersicht.append(f"- [{titel(quelle) or pfad}]({URL}{pfad})" + (f": {text}" if text else ""))
-        voll.append(f"<!-- Quelle: {URL}{pfad} -->\n\n{md}")
-    (SITE / "llms.txt").write_text("\n".join(uebersicht).strip() + "\n", encoding="utf-8")
-    (SITE / "llms-full.txt").write_text(
-        f"# {CONFIG['site_name']}\n\n> {CONFIG['site_description']}\n\n" + "\n\n---\n\n".join(voll), encoding="utf-8")
-    print(f"Für Agenten geschrieben: {len(liste)} Seiten als Markdown, llms.txt und llms-full.txt.")
+        uebersicht.append(f"- [{titel(quelle) or pfad}]({url}{pfad})" + (f": {text}" if text else ""))
+        voll.append(f"<!-- {url}{pfad} -->\n\n{md}")
+    (site / "llms.txt").write_text("\n".join(uebersicht).strip() + "\n", encoding="utf-8")
+    (site / "llms-full.txt").write_text(
+        f"# {config['site_name']}\n\n> {config['site_description']}\n\n" + "\n\n---\n\n".join(voll), encoding="utf-8")
+    return len(liste)
+
+
+def main():
+    pruefen = "--check" in sys.argv
+    for sprache in SPRACHEN:
+        if not sprache["konfig"].exists():
+            continue
+        n = sprache_schreiben(sprache, pruefen)
+        print(f"{'OK' if pruefen else 'Geschrieben'}: {sprache['name']}, {n} Seiten für Agenten.")
 
 
 if __name__ == "__main__":

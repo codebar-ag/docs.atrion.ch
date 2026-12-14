@@ -103,7 +103,7 @@ if not chat.message_ids:
         body="Hallo Max, die Nebenkostenabrechnung ist bereit zur Durchsicht.",
         message_type="comment", subtype_xmlid="mail.mt_comment")
 
-# atrion-Daten (nur wenn das Modul atrion installiert ist): Verwaltungseinheiten, Verwaltungsgebiete,
+# atrion-Daten (nur wenn das Modul atrion installiert ist): Verwaltungen, Teams (mit atrion_permissions),
 # Kontakte, Parteien und Mandate in allen Status. Alles fiktiv; ein zweiter Lauf legt nichts doppelt an.
 if "atrion.mandate" in env:
     from datetime import date, timedelta
@@ -114,14 +114,26 @@ if "atrion.mandate" in env:
         rec = env[modell].with_context(active_test=False).search([("code", "=", code)], limit=1)
         return rec or env[modell].create({"code": code, "name": name})
 
-    einheiten = {c: wert("atrion.master.management.unit", c, n) for c, n in
+    einheiten = {c: wert("atrion.management.unit", c, n) for c, n in
                  [("ZH", "Bewirtschaftung Zürich"), ("BE", "Bewirtschaftung Bern"), ("STW", "Stockwerkeigentum")]}
-    gebiete = {c: wert("atrion.master.region", c, n) for c, n in
-               [("ZH-S", "Zürich Stadt"), ("ZH-L", "Zürichsee"), ("BE-M", "Bern Mittelland")]}
-    # Jutta und Max bewirtschaften die Einheiten
+    # Jutta und Max bewirtschaften die Verwaltungen (mit atrion_permissions)
     for user, einheit in [(admin, "ZH"), (leute["Jutta Musterfrau"], "ZH"), (leute["Eva Schneider"], "BE")]:
-        if "atrion.master.management.unit" in env and "user_ids" in einheiten[einheit]._fields:
+        if "user_ids" in einheiten[einheit]._fields:
             einheiten[einheit].user_ids = [(4, user.id)]
+    # Teams (mit atrion_permissions): wer ein Mandat betreut
+    teams = {}
+    if "atrion.team" in env:
+        Team = env["atrion.team"].with_context(active_test=False)
+        for code, name, einheit, verantwortlich, sachbearbeitung, telefon in [
+                ("ZH-S", "Team Zürich Stadt", "ZH", admin, leute["Jutta Musterfrau"], "+41 44 000 10 10"),
+                ("ZH-L", "Team Zürichsee", "STW", leute["Jutta Musterfrau"], admin, "+41 44 000 10 20"),
+                ("BE-M", "Team Bern", "BE", leute["Eva Schneider"], leute["Eva Schneider"], "+41 31 000 10 30")]:
+            team = Team.search([("code", "=", code)], limit=1) or Team.create({
+                "code": code, "name": name, "responsible_user_id": verantwortlich.id,
+                "clerk_user_id": sachbearbeitung.id, "member_ids": [(6, 0, (verantwortlich | sachbearbeitung).ids)],
+                "phone": telefon, "email": f"{code.lower()}@project-atrion.example.ch",
+                "management_unit_ids": [(6, 0, einheiten[einheit].ids)]})
+            teams[code] = team
     # Rechte: Max ist atrion Administrator, Jutta atrion User
     leute["Jutta Musterfrau"].group_ids = [(4, env.ref("atrion.group_user").id)]
     # Max sieht im Audit auch Konfiguration, Integritätsprüfung und Export
@@ -174,14 +186,16 @@ if "atrion.mandate" in env:
 
     Mandat = env["atrion.mandate"].with_context(active_test=False)
 
-    def mandat(nummer, typ, eigentum, einheit, gebiet, start, status="active", ende=None, grund=None):
+    def mandat(nummer, typ, eigentum, einheit, team, start, status="active", ende=None, grund=None):
         rec = Mandat.search([("number", "=", nummer)], limit=1)
         if rec:
             return rec
         owner = {"party": {"id": eigentum.id}} if eigentum._name == "atrion.party" else {"contact": {"id": eigentum.id}}
         rec = Mandat.browse(op("mandate.create", {"number": nummer, "type": typ, "date_start": start,
-                                                 "management_unit": einheiten[einheit].id, "region": gebiete[gebiet].id,
+                                                 "management_unit": einheiten[einheit].id,
                                                  "legal_owner": owner})["id"])
+        if team in teams and "team_id" in rec._fields:
+            rec.team_id = teams[team]
         if status in ("active", "terminated", "archived"):
             op("mandate.activate", {"id": rec.id})
         if status in ("terminated", "archived"):
@@ -192,7 +206,7 @@ if "atrion.mandate" in env:
     mandat("1001", "rental", firma_ag, "ZH", "ZH-S", "2015-01-01")
     mandat("1002", "rental", pk, "BE", "BE-M", "2018-07-01")
     mandat("2001", "condominium", stweg, "STW", "ZH-L", "2020-01-01")
-    mandat("1003", "rental", ehepaar, "ZH", "ZH-L", "2021-10-01")
+    mandat("1003", "rental", ehepaar, "ZH", "ZH-S", "2021-10-01")
     mandat("1004", "rental", anlagen, "ZH", "ZH-S", "2016-04-01", status="terminated",
            ende=heute + timedelta(days=60), grund="sale")
     mandat("1005", "rental", lea, "BE", "BE-M", str(heute), status="draft")

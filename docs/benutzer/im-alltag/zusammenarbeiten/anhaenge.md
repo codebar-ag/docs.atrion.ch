@@ -16,6 +16,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
     ![Klicke rechts oben im Formular auf die Büroklammer und wähle die Datei aus](../../../assets/screenshots/anhaenge/01-bueroklammer.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243537?dnt=1&title=0&byline=0&portrait=0" title="Video: Anhänge hinzufügen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Anhänge erscheinen über dem Verlauf; ein Klick öffnet die Vorschau.

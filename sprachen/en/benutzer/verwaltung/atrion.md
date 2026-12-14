@@ -1,0 +1,58 @@
+---
+modul: atrion
+version: 20.0.1.0.0
+quelle: 2181594
+description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
+---
+
+# atrion
+
+The heart of property management: mandates, the contacts and parties that own them, and the organisation of your management company.
+
+## Purpose
+
+With atrion you take the mandates of your management company from draft to archive, with the legal owner, the management unit and every change of status in the history. Contacts are people and companies with a Swiss address, salutation, communication and bank accounts. Parties bring contacts together, for example a married couple or a community of heirs, with the role and share of every member.
+
+| App on the home page | What it contains |
+|---|---|
+| **atrion** | Mandates, parties, contacts and management units |
+| **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order |
+
+## Installation
+
+Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md) and [Company or person](kontakte-und-parteien/partner_company_manual.md).
+
+## Features
+
+| Feature | Where |
+|---|---|
+| [Finding mandates](mandate/mandate-finden.md) | **atrion › Mandates** |
+| [Creating a mandate](mandate/mandat-anlegen.md) | **atrion › Mandates › New** |
+| [Activating a mandate](mandate/mandat-aktivieren.md) | **Activate** button in the mandate |
+| [Terminating a mandate](mandate/mandat-kuendigen.md) | **Terminate** and **Take back termination** buttons in the mandate |
+| [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
+| [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Contacts › New** |
+| [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Contacts** |
+| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Contacts**, tabs **Communication** and **Addresses** |
+| [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **atrion › Parties › New** |
+| [Viewing parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
+| [Management units](organisation/verwaltungen.md) | **atrion › Management** |
+| [Creating a management unit](organisation/verwaltung-anlegen.md) | **atrion › Management › New** |
+| [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists |
+| [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** |
+| [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
+
+Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
+
+## Settings
+
+None of its own. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
+
+## Access rights
+
+| Role | May |
+|---|---|
+| **atrion User** | View, create and edit mandates, parties and contacts, view master data; with [Permissions](../administration/berechtigungen/atrion_permissions.md) only the mandates of their own management units |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships, maintain management units and master data and use the **Permissions**, **API** and **MCP** apps; sees all mandates |
+
+You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

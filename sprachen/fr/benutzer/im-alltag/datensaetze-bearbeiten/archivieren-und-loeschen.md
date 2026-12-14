@@ -1,0 +1,30 @@
+---
+description: "Masquer les enregistrements dont on n'a plus besoin ou les supprimer définitivement. Comment faire dans atrion, pas à pas avec images."
+---
+
+# Archiver, restaurer et supprimer
+
+Masquer les enregistrements dont on n'a plus besoin ou les supprimer définitivement.
+
+## Qui peut le faire
+
+Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même façon dans tous les formulaires ; les images montrent comme exemple une personne sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**.
+
+## Étapes
+
+1. Cliquez sur **⋮** à côté du titre. Vous y trouvez **Archiver** et **Supprimer**.
+
+    ![Cliquez sur ⋮ à côté du titre](../../../assets/screenshots/archivieren-und-loeschen/01-aktionen.png)
+
+2. Confirmez **Archiver** dans la fenêtre **Confirmation**. L'enregistrement disparaît de la liste mais est conservé.
+
+    ![Confirmez Archiver dans la fenêtre Confirmation](../../../assets/screenshots/archivieren-und-loeschen/02-bestaetigen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247996?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Archiver, restaurer et supprimer" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Remarques
+
+- Vous retrouvez les enregistrements archivés avec le filtre **Inactif** et les rétablissez avec **Désarchiver**.
+- **Supprimer** retire l'enregistrement définitivement. Dans la mesure du possible, archivez plutôt que de supprimer.

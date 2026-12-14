@@ -1,0 +1,36 @@
+---
+description: "Créer un nouveau mandat dans atrion : saisir le type de mandat, la gérance et le titulaire. Pas à pas avec images."
+---
+
+# Créer un mandat
+
+Saisir un nouveau mandat : quel immeuble vous gérez pour qui.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+
+## Étapes
+
+1. Ouvrez **atrion › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
+
+    ![Ouvrez atrion › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+
+    ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
+
+3. Sous **Titulaire**, choisissez si le mandat appartient à un **Contact** (une personne ou une entreprise) ou à une **Partie** (par exemple une hoirie), et sélectionnez-le. L'adresse apparaît en dessous. L'icône de nuage en haut enregistre le mandat.
+
+    ![Sous Titulaire, choisissez un contact ou une partie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248337?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Remarques
+
+- Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.
+- Un contact ou une partie ne peut être titulaire que d'un seul mandat.
+- Si la fin du mandat est déjà fixée, saisissez la **Fin de la gérance** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
+- Comment activer ensuite le mandat : [Activer un mandat](mandat-aktivieren.md).

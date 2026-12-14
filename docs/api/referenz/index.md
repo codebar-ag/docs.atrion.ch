@@ -11,6 +11,7 @@ Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselbe
 [**Mandate** Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate/index.md)
 [**Parteien und Mitgliedschaften** Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](parteien/index.md)
 [**Kontakte und Adressen** Personen und Firmen mit ihren weiteren Adressen.](kontakte/index.md)
+[**Verwaltungen, Teams und Benutzer** Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).](berechtigungen/index.md)
 [**Import** Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.](import/index.md)
 [**Stammdaten** Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](stammdaten/index.md)
 </div>

@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_notification_channel_read (GET /master_notification_channels/{id}): Reads one notification channel by its id with all fields the API shows."
+description: "atrion API master_notification_channel_read (GET /master_notification_channels/{id}): Liest einen Zustellweg über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_notification_channel_read (GET /master_notificat
 
 `GET /api/atrion/v1/master_notification_channels/{id}`
 
-Reads one notification channel by its id with all fields the API shows.
+Liest einen Zustellweg über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one notification channel by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

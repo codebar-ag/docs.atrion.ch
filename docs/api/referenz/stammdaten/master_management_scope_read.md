@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_management_scope_read (GET /master_management_scopes/{id}): Reads one kind of management by its id with all fields the API shows."
+description: "atrion API master_management_scope_read (GET /master_management_scopes/{id}): Liest eine Verwaltungsart über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_management_scope_read (GET /master_management_sc
 
 `GET /api/atrion/v1/master_management_scopes/{id}`
 
-Reads one kind of management by its id with all fields the API shows.
+Liest eine Verwaltungsart über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one kind of management by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

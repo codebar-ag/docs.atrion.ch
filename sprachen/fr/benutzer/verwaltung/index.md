@@ -1,0 +1,14 @@
+---
+description: "L'app atrion : créer des mandats et les conduire tout au long de leur cycle de vie, saisir contacts et parties, gérer sa propre organisation."
+---
+
+# Mandats, parties et contacts
+
+Dans l'app **atrion**, vous travaillez avec les mandats de votre gérance, avec les contacts et les parties qui les détiennent et avec l'organisation de votre gérance.
+
+<div class="atrion-karten" markdown>
+[**App atrion** Ce que fait l'app, installation, paramètres et droits d'accès.](atrion.md)
+[**Mandats** Trouver, créer, activer, résilier et archiver des mandats.](mandate/index.md)
+[**Contacts et parties** Saisir des personnes et des entreprises et voir qui fait partie d'une partie.](kontakte-und-parteien/index.md)
+[**Organisation** Les gérances de votre entreprise.](organisation/index.md)
+</div>

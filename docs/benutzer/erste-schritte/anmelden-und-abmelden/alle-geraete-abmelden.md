@@ -16,6 +16,10 @@ Alle angemeldeten Personen.
 
     ![Öffne über dein Profilbild Meine Präferenzen, Reiter Sicherheit](../../../assets/screenshots/alle-geraete-abmelden/01-knopf.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255242537?dnt=1&title=0&byline=0&portrait=0" title="Video: Von allen Geräten abmelden" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Nach dem Abmelden von allen Geräten musst du dich auch im aktuellen Browser neu anmelden.

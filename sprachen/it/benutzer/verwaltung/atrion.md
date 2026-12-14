@@ -1,0 +1,58 @@
+---
+modul: atrion
+version: 20.0.1.0.0
+quelle: 2181594
+description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
+---
+
+# atrion
+
+Il cuore dell'amministrazione immobiliare: i mandati, i contatti e le parti che li detengono e l'organizzazione della tua amministrazione.
+
+## Scopo
+
+Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archivio, con il titolare, l'amministrazione e ogni cambiamento di stato nella cronologia. I contatti sono persone e aziende con indirizzo svizzero, formula di saluto, comunicazione e conti bancari. Le parti riuniscono contatti, ad esempio una coppia sposata o una comunione ereditaria, con il ruolo e la quota di ogni membro.
+
+| App sulla pagina iniziale | Cosa contiene |
+|---|---|
+| **atrion** | Mandati, parti, contatti e amministrazioni |
+| **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico |
+
+## Installazione
+
+Cerca *atrion* sotto **Applicazioni** e installala. La [verifica preliminare](../../installation/vorpruefung.md) deve prima essere tutta verde: atrion la controlla da sé durante l'installazione e non si installa finché un punto è rosso. È il passaggio 3 dell'[installazione](../../installation/index.md) e richiede tra l'altro l'[audit](../administration/audit/audit_trail.md) e [Azienda o persona](kontakte-und-parteien/partner_company_manual.md).
+
+## Funzioni
+
+| Funzione | Dove |
+|---|---|
+| [Trovare mandati](mandate/mandate-finden.md) | **atrion › Mandati** |
+| [Creare un mandato](mandate/mandat-anlegen.md) | **atrion › Mandati › Nuovo** |
+| [Attivare un mandato](mandate/mandat-aktivieren.md) | Pulsante **Attivare** nel mandato |
+| [Disdire un mandato](mandate/mandat-kuendigen.md) | Pulsanti **Disdire** e **Revocare la disdetta** nel mandato |
+| [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
+| [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Contatti › Nuovo** |
+| [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Contatti** |
+| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Contatti**, schede **Comunicazione** e **Indirizzi** |
+| [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **atrion › Parti › Nuovo** |
+| [Consultare le parti](kontakte-und-parteien/parteien.md) | **atrion › Parti** |
+| [Amministrazioni](organisation/verwaltungen.md) | **atrion › Amministrazione** |
+| [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **atrion › Amministrazione › Nuovo** |
+| [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi |
+| [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti** |
+| [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Dati di base ›** elenco **› Nuovo** |
+
+Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di IA possono farlo allo stesso modo tramite l'[API atrion](../../api/atrion_api.md), con le stesse regole e gli stessi diritti.
+
+## Impostazioni
+
+Nessuna impostazione propria. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
+
+## Diritti
+
+| Ruolo | Può |
+|---|---|
+| **atrion User** | Consultare, creare e modificare mandati, parti e contatti, consultare i dati di base; con [Autorizzazioni](../administration/berechtigungen/atrion_permissions.md) solo i mandati delle proprie amministrazioni |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base e usare le app **Autorizzazioni**, **API** e **MCP**; vede tutti i mandati |
+
+Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

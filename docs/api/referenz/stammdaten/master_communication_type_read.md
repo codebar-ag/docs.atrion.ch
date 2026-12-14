@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_communication_type_read (GET /master_communication_types/{id}): Reads one communication type by its id with all fields the API shows."
+description: "atrion API master_communication_type_read (GET /master_communication_types/{id}): Liest eine Kommunikationsart über die Id, mit allen Feldern, die die API …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_communication_type_read (GET /master_communicati
 
 `GET /api/atrion/v1/master_communication_types/{id}`
 
-Reads one communication type by its id with all fields the API shows.
+Liest eine Kommunikationsart über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one communication type by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

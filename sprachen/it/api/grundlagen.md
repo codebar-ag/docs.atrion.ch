@@ -1,0 +1,73 @@
+---
+description: "L'API REST di atrion: URL di base, autenticazione con chiave API o OAuth, versioni, ricerca, prova a vuoto, idempotenza, errori e limiti di richieste."
+---
+
+# Principi
+
+Tramite l'API REST altri programmi leggono e scrivono in atrion, ad esempio una contabilità o l'importazione da un sistema precedente. Ogni funzione di atrion è un'**operazione**, che esiste anche come [strumento MCP](../mcp/werkzeuge/index.md).
+
+<div class="atrion-karten" markdown>
+[**Riferimento dell'API** Tutte le operazioni con percorso, diritto e campi di input.](referenz/index.md)
+</div>
+
+## URL di base e descrizione
+
+Tutti i percorsi iniziano con `/api/atrion/v1` all'indirizzo della tua istanza atrion, ad esempio `https://kunde.atrion.ch/api/atrion/v1/mandates`.
+
+Ogni istanza fornisce la descrizione leggibile dalle macchine (OpenAPI 3.1) sotto `/api/atrion/v1/openapi.json`, senza autenticazione. Puoi scaricare qui la versione descritta da questa documentazione: [openapi.json](openapi.json).
+
+## Autenticazione
+
+Ogni chiamata porta una chiave nell'intestazione:
+
+```http
+Authorization: Bearer <chiave>
+```
+
+Esistono due tipi di chiavi:
+
+- **Chiave API di un client API** per programmi senza una persona, ad esempio un'interfaccia verso la contabilità. Un amministratore crea il client e genera la chiave, vedi [Creare un client API](einrichten/api-client-anlegen.md). Il client decide quali mandati e quali operazioni vede la chiave.
+- **Token OAuth** per programmi che lavorano per conto di una persona. atrion stesso è il server OAuth 2.1 con PKCE: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, metadati sotto `/.well-known/oauth-authorization-server`. Crei il client in [Creare un client OAuth](../mcp/einrichten/oauth-client-anlegen.md). Un token per l'API REST ha l'ambito `atrion`.
+
+Una chiave non vede mai più di quanto possa vedere la persona o il client. Un'operazione per **atrion Administrator** funziona solo con una chiave il cui utente ha questo ruolo.
+
+## Versioni
+
+Ogni operazione ha una versione. Senza indicazione vale la più recente. Con l'intestazione `atrion-Version: 1` fissi il tuo programma su una versione; la risposta indica la versione usata.
+
+## Cercare e sfogliare
+
+Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
+
+- `filter[campo]=valore` filtra, con operatori come `filter[campo][ilike]=zürich`, `filter[date_start][>=]=2025-01-01` o `filter[state][in]=active,terminated`.
+- `text` cerca liberamente nel nome, `sort=-date_start` ordina in modo decrescente.
+- `limit` (al massimo 200) e `cursor` sfogliano: la risposta contiene `next_cursor` finché ci sono altre voci.
+
+## Scrivere
+
+- **Prova a vuoto:** con `?dry_run=true` atrion verifica tutto e non salva nulla. La risposta `{valid, errors}` indica tutti gli errori in una volta.
+- **Idempotenza:** con l'intestazione `Idempotency-Key`, la stessa chiamata entro 24 ore restituisce la risposta salvata (`Idempotent-Replayed: true`). La stessa chiave con altri input dà `409`.
+- **Gruppo:** `POST /batch` esegue fino a 500 operazioni in una sola chiamata.
+- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Solo un client API con il diritto **Importazione** può, tramite il canale di importazione, creare mandati conclusi e attivare, disdire e archiviare mandati.
+
+## Errori
+
+Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `title`, `detail` e `instance` (il riferimento alla voce nell'audit). Con `422`, `errors[]` elenca ogni campo non valido con `field` e `text`.
+
+| Stato | Significato |
+|---|---|
+| 400 | La richiesta è malformata, ad esempio non è JSON. |
+| 401 | Nessuna chiave, chiave non valida o scaduta. |
+| 403 | L'utente o il client non può eseguire l'operazione. |
+| 404 | L'operazione o il record non esiste o non è visibile. |
+| 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata. |
+| 422 | Input o regola aziendale violati. |
+| 429 | Troppe richieste, vedi `Retry-After`. |
+
+## Limiti di richieste
+
+Ogni risposta porta le intestazioni `RateLimit-Policy` e `RateLimit` con le richieste rimanenti e i secondi fino all'azzeramento. Se un limite viene superato, atrion risponde con `429` e `Retry-After`. Imposti i limiti in [Limiti di richieste](einrichten/rate-limits.md).
+
+## Registro
+
+Ogni chiamata compare nel log REST e nell'audit, con client, operazione, durata e risultato, vedi [Ricostruire le richieste REST](einrichten/api-protokolle.md).

@@ -20,6 +20,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
     ![Fülle die Felder aus](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243309?dnt=1&title=0&byline=0&portrait=0" title="Video: Datensatz anlegen und bearbeiten" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Fehlt ein Pflichtfeld, markiert atrion es rot und speichert nicht.

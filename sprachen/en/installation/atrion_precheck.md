@@ -1,0 +1,48 @@
+---
+modul: atrion_precheck
+version: 20.0.1.1.0
+quelle: 2181594
+description: "atrion Pre-check app: checks whether an Odoo database has everything atrion needs and shows what is still missing."
+---
+
+# atrion Pre-check
+
+Checks whether an Odoo database has everything atrion needs and shows what is still missing. The pre-check is the first step when you [set up atrion](index.md).
+
+## Purpose
+
+Before you install atrion, you see at a glance whether the database is ready. Every item is green, yellow or red, and each one says what needs to be done.
+
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "precheck-ampel.svg"
+</figure>
+
+Among other things, it checks:
+
+| Area | What is checked |
+|---|---|
+| Odoo | Version and edition |
+| Modules | All Odoo modules atrion needs |
+| Database | Version and rights for the change log |
+| PDF documents | Whether letters and QR bills can be created |
+| Languages and company | German, French, Italian and English; company in Switzerland with Swiss francs |
+
+## Installation
+
+Search for *atrion Pre-check* under **Apps** and install it. The app works on every Odoo database of version 20. Afterwards the **Pre-check** app with the dark atrion icon is on the home page.
+
+## Features
+
+| Feature | Where |
+|---|---|
+| [Viewing the report](vorpruefung.md) | **Pre-check** app on the home page |
+| Checking again after a change | **Run again** button in the report |
+| Installing missing modules | **Install missing modules** button in the report; the audit always comes first |
+
+## Settings
+
+None.
+
+## Access rights
+
+Only the administration sees the **Pre-check** app. It is hidden for everyone else.

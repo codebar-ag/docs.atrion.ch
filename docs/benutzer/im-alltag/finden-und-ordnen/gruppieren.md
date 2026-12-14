@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Wähle ein Feld, zum Beispiel Unternehmen](../../../assets/screenshots/gruppieren/02-gruppiert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243180?dnt=1&title=0&byline=0&portrait=0" title="Video: Gruppieren" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **Benutzerdefinierte Gruppe** gruppierst du nach jedem anderen Feld.

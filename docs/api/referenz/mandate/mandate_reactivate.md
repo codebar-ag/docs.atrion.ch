@@ -1,5 +1,5 @@
 ---
-description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Takes back a termination, or brings an archived mandate back to active."
+description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Ta
 
 `POST /api/atrion/v1/mandates/{id}/reactivate`
 
-Takes back a termination, or brings an archived mandate back to active. Only atrion Administrator.
+Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,6 +21,6 @@ Takes back a termination, or brings an archived mandate back to active. Only atr
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |

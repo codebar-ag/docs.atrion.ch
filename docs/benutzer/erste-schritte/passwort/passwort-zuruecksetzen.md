@@ -20,6 +20,10 @@ Alle Personen mit einem Benutzerkonto, ohne Anmeldung.
 
     ![Gib deine E-Mail-Adresse ein und klicke auf Passwort zurücksetzen](../../../assets/screenshots/passwort-zuruecksetzen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255242122?dnt=1&title=0&byline=0&portrait=0" title="Video: Passwort zurücksetzen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Kommt keine E-Mail an, prüfe den Spam-Ordner oder wende dich an die Administration. Sie kann dein Passwort auch direkt setzen, siehe [Passwort einer Person zurücksetzen](../../administration/passwort-fuer-andere-zuruecksetzen.md).

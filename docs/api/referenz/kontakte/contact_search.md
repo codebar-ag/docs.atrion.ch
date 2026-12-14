@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_search (GET /contacts): Searches contacts by filter, free text and sort."
+description: "atrion API contact_search (GET /contacts): Sucht Kontakte nach Filter, Freitext und Sortierung."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_search (GET /contacts): Searches contacts by fi
 
 `GET /api/atrion/v1/contacts`
 
-Searches contacts by filter, free text and sort. Returns one page and a cursor for the next.
+Sucht Kontakte nach Filter, Freitext und Sortierung. Gibt eine Seite und einen Cursor für die nächste zurück.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,9 +21,9 @@ Searches contacts by filter, free text and sort. Returns one page and a cursor f
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Free text, searched in the name of the contact. |
-| `sort` | Abfrage |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | Abfrage |  | Entries per page, at most 200. |
-| `cursor` | Abfrage |  | next_cursor of the previous page, to get the next one. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen des Kontakts. |
+| `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
+| `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
+| `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
 **Filter:** `filter[number]`, `filter[name]`, `filter[is_company]`, `filter[company]`, `filter[search_key]`, `filter[first_name]`, `filter[last_name]`, `filter[industry]`, `filter[gender]`, `filter[date_of_birth]`, `filter[date_of_death]`, `filter[nationality]`, `filter[legal_form]`, `filter[business_uid]`, `filter[vat_number]`, `filter[lang]`, `filter[notification_channel]`, `filter[tags]`, `filter[email]`, `filter[active]`, `filter[street]`, `filter[zip]`, `filter[city]`, `filter[canton]`, `filter[country]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

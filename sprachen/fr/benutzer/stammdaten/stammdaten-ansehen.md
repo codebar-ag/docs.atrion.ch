@@ -1,0 +1,31 @@
+---
+description: "L'app Données de base dans atrion : consulter toutes les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique."
+---
+
+# Consulter les données de base
+
+Consulter les listes de sélection d'atrion, par exemple les types de mandat, les formes juridiques ou les rôles dans une partie.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+
+## Étapes
+
+1. Ouvrez l'app **Données de base**. Les domaines **Contacts**, **Mandats** et **Parties** se trouvent en haut. Un clic montre leurs listes par ordre alphabétique.
+
+    ![Ouvrez l'app Données de base](../../assets/screenshots/stammdaten-ansehen/01-menue.png)
+
+2. Choisissez une liste, par exemple **Types de mandat**. Vous voyez chaque valeur avec code et nom.
+
+    ![Choisissez une liste, par exemple Types de mandat](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248664?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Consulter les données de base" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Remarques
+
+- Les listes en un coup d'œil : **Contacts** avec types d'adresse, utilisations des comptes bancaires, types de communication, sexes, branches et professions, formes juridiques, états civils, canaux de notification et autorisations de séjour ; **Mandats** avec types de gérance, statuts de mandat, types de mandat et motifs de résiliation ; **Parties** avec types de communauté, motifs de fin, rôles dans les parties et types de partie.
+- Chaque valeur a un nom en allemand, français, italien et anglais. atrion l'affiche dans la langue de la personne qui travaille.
+- Vous trouvez les gérances dans l'app **atrion** sous **Gérance**.

@@ -16,6 +16,10 @@ Alle angemeldeten Personen.
 
     ![Klicke oben rechts auf das Sprechblasen-Symbol](../../../assets/screenshots/posteingang/01-nachrichtenmenue.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243556?dnt=1&title=0&byline=0&portrait=0" title="Video: Posteingang und Erwähnungen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Unten im Menü wechselst du zwischen Chats, Kanälen und Meetings.

@@ -6,3 +6,10 @@ __pycache__/
 docs-videos/
 *.webm
 *.mp4
+
+# Gemeinsame Dateien, die scripts/bauen.py in jede Sprache kopiert
+/sprachen/*/assets/fonts/
+/sprachen/*/assets/images/
+/sprachen/*/assets/stylesheets/
+/sprachen/*/assets/javascripts/
+/sprachen/*/api/openapi.json

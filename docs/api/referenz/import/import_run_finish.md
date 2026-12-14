@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Finishes a running import run and stores its report: counts per kind of data, no personal data."
+description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Schliesst einen laufenden Importlauf ab und speichert seinen Bericht: Zahlen je Art von Daten, …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Fini
 
 `POST /api/atrion/v1/import_runs/{id}/finish`
 
-Finishes a running import run and stores its report: counts per kind of data, no personal data. Only the user who started the run or atrion Administrator.
+Schliesst einen laufenden Importlauf ab und speichert seinen Bericht: Zahlen je Art von Daten, keine Personendaten. Nur der Benutzer, der den Lauf gestartet hat, oder atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,12 +21,12 @@ Finishes a running import run and stores its report: counts per kind of data, no
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `report` | Objekt | ja | Counts only, per kind of data: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Names in snake_case, numbers at least 0; never values of records. |
+| `report` | Objekt | ja | Nur Zahlen, je Art von Daten: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Namen in snake_case, Zahlen mindestens 0; nie Werte von Datensätzen. |

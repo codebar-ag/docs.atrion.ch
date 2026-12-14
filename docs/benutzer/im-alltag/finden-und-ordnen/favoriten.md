@@ -16,6 +16,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Stelle Suche, Filter und Gruppierung ein](../../../assets/screenshots/favoriten/01-suche-speichern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243214?dnt=1&title=0&byline=0&portrait=0" title="Video: Favoriten speichern" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **Standardfilter** öffnet sich die Liste künftig direkt mit diesem Favoriten.

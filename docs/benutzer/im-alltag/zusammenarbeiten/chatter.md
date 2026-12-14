@@ -20,6 +20,10 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
     ![Für eine interne Notiz klicke auf Notiz hinterlassen](../../../assets/screenshots/chatter/02-notiz.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243458?dnt=1&title=0&byline=0&portrait=0" title="Video: Nachrichten und Notizen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **@Name** erwähnst du eine Person; sie erhält eine Benachrichtigung.

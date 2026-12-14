@@ -1,7 +1,7 @@
 ---
 modul: atrion_feedback
 version: 20.0.1.0.0
-quelle: 2032733fd1c444e779f094130a62ba5442ca8133
+quelle: 2181594
 description: "atrion-App Feedback: Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist."
 ---
 
@@ -21,7 +21,7 @@ Unter **Apps** nach *atrion Feedback* suchen und installieren.
 
 | Funktion | Wo |
 |---|---|
-| Rückmeldung senden | Knopf in der Ecke der Oberfläche, sobald du angemeldet bist |
+| Rückmeldung senden | Knopf in der Ecke der Oberfläche, sobald du angemeldet bist und eine gültige E-Mail-Adresse hast |
 
 ## Einstellungen
 
@@ -29,4 +29,4 @@ Unter **Einstellungen › Allgemeine Einstellungen › Feedback** trägt die Adm
 
 ## Rechte
 
-Alle angemeldeten Personen können Rückmeldungen senden. Die Einstellungen ändert die Administration.
+Alle angemeldeten Personen mit einer gültigen E-Mail-Adresse können Rückmeldungen senden; die Adresse geht mit der Rückmeldung mit, damit codebar antworten kann. Ohne E-Mail-Adresse, auf der Anmeldeseite und auf der Website erscheint der Knopf nicht. Die Einstellungen ändert die Administration.

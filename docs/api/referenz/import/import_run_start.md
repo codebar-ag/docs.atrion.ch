@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_start (POST /op/import_run.start): Starts a run of the atrion importer and returns its id."
+description: "atrion API import_run_start (POST /op/import_run.start): Startet einen Lauf des atrion Importers und gibt seine Id zurück."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_start (POST /op/import_run.start): Starts a 
 
 `POST /api/atrion/v1/op/import_run.start`
 
-Starts a run of the atrion importer and returns its id. Send it with every batch of the run: the audit notes it on every write and import_run.revert finds the records it created. Only an API client with the import right or atrion Administrator.
+Startet einen Lauf des atrion Importers und gibt seine Id zurück. Bei jedem Stapel des Laufs mitsenden: Das Audit vermerkt sie bei jedem Schreiben, und import_run.revert findet die angelegten Datensätze. Nur ein API-Client mit dem Importrecht oder atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,12 +21,12 @@ Starts a run of the atrion importer and returns its id. Send it with every batch
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `source` | string: `rimo_r5`, `immotop2`, `other` | ja | Legacy system the data comes from. |
-| `kind` | string: `dry_run`, `import` | ja | dry_run when the batches are sent with dry_run, import when they are saved. |
+| `source` | string: `rimo_r5`, `immotop2`, `other` | ja | Altsystem, aus dem die Daten kommen. |
+| `kind` | string: `dry_run`, `import` | ja | dry_run, wenn die Stapel mit dry_run gesendet werden, import, wenn sie gespeichert werden. |

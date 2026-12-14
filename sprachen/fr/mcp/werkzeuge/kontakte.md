@@ -1,0 +1,22 @@
+---
+description: "Outils MCP d'atrion pour Contacts et adresses : chaque outil avec type, droit et lien vers l'opération REST."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Contacts et adresses
+
+Personnes et entreprises avec leurs autres adresses. Les champs d'entrée figurent sur la page REST liée.
+
+| Outil | Type | Droit | Ce qu'il fait |
+|---|---|---|---|
+| `contact_archive` | écriture | atrion Administrator | Archive un contact. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
+| `contact_create` | écriture | atrion User | Crée un contact. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_move` | écriture | atrion User | Déménage un contact vers une nouvelle adresse principale à partir d'une date. ([REST](../../api/referenz/kontakte/contact_move.md)) |
+| `contact_read` | lecture | atrion User | Lit un contact par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/contact_read.md)) |
+| `contact_search` | lecture | atrion User | Recherche les contacts par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/contact_search.md)) |
+| `contact_update` | écriture | atrion User | Modifie des champs du contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `address_archive` | écriture | atrion User | Archive une adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |
+| `address_create` | écriture | atrion User | Crée une adresse. ([REST](../../api/referenz/kontakte/address_create.md)) |
+| `address_read` | lecture | atrion User | Lit une adresse par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/address_read.md)) |
+| `address_search` | lecture | atrion User | Recherche les adresses par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/address_search.md)) |
+| `address_update` | écriture | atrion User | Modifie des champs de l'adresse. ([REST](../../api/referenz/kontakte/address_update.md)) |

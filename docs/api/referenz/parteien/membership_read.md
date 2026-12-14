@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_read (GET /memberships/{id}): Reads one membership by its id with all fields the API shows."
+description: "atrion API membership_read (GET /memberships/{id}): Liest eine Mitgliedschaft über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_read (GET /memberships/{id}): Reads one memb
 
 `GET /api/atrion/v1/memberships/{id}`
 
-Reads one membership by its id with all fields the API shows.
+Liest eine Mitgliedschaft über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one membership by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

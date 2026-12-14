@@ -1,0 +1,19 @@
+---
+description: "Riferimento dell'API di atrion: Mandati. Ogni operazione su una pagina propria."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Mandati
+
+Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.
+
+<div class="atrion-karten" markdown>
+[**mandate_search** `GET /mandates` Cerca i mandati per filtro, testo libero e ordinamento.](mandate_search.md)
+[**mandate_create** `POST /mandates` Crea un mandato.](mandate_create.md)
+[**mandate_read** `GET /mandates/{id}` Legge un mandato tramite il suo id, con tutti i campi che l'API mostra.](mandate_read.md)
+[**mandate_update** `PATCH /mandates/{id}` Modifica campi del mandato.](mandate_update.md)
+[**mandate_activate** `POST /mandates/{id}/activate` Attiva un mandato in bozza dopo aver verificato i suoi dati di base (nome, indirizzo, inizio).](mandate_activate.md)
+[**mandate_archive** `POST /mandates/{id}/archive` Archivia un mandato.](mandate_archive.md)
+[**mandate_reactivate** `POST /mandates/{id}/reactivate` Ritira una disdetta, o riporta attivo un mandato archiviato.](mandate_reactivate.md)
+[**mandate_terminate** `POST /mandates/{id}/terminate` Disdice un mandato attivo: resta attivo fino a date_end.](mandate_terminate.md)
+</div>

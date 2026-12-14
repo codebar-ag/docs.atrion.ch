@@ -9,14 +9,14 @@ Personen und Firmen mit ihren weiteren Adressen. Die Eingabefelder stehen auf de
 
 | Werkzeug | Art | Recht | Was es tut |
 |---|---|---|---|
-| `contact_archive` | schreibend | atrion Administrator | Archives a contact. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
-| `contact_create` | schreibend | atrion User | Creates a contact. ([REST](../../api/referenz/kontakte/contact_create.md)) |
-| `contact_move` | schreibend | atrion User | Moves a contact to a new main address from a date on. ([REST](../../api/referenz/kontakte/contact_move.md)) |
-| `contact_read` | lesend | atrion User | Reads one contact by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/contact_read.md)) |
-| `contact_search` | lesend | atrion User | Searches contacts by filter, free text and sort. ([REST](../../api/referenz/kontakte/contact_search.md)) |
-| `contact_update` | schreibend | atrion User | Changes fields of a contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
-| `address_archive` | schreibend | atrion User | Archives a address. ([REST](../../api/referenz/kontakte/address_archive.md)) |
-| `address_create` | schreibend | atrion User | Creates a address. ([REST](../../api/referenz/kontakte/address_create.md)) |
-| `address_read` | lesend | atrion User | Reads one address by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/address_read.md)) |
-| `address_search` | lesend | atrion User | Searches addresses by filter, free text and sort. ([REST](../../api/referenz/kontakte/address_search.md)) |
-| `address_update` | schreibend | atrion User | Changes fields of a address. ([REST](../../api/referenz/kontakte/address_update.md)) |
+| `contact_archive` | schreibend | atrion Administrator | Archiviert einen Kontakt. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
+| `contact_create` | schreibend | atrion User | Legt einen Kontakt an. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_move` | schreibend | atrion User | Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse. ([REST](../../api/referenz/kontakte/contact_move.md)) |
+| `contact_read` | lesend | atrion User | Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/contact_read.md)) |
+| `contact_search` | lesend | atrion User | Sucht Kontakte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/kontakte/contact_search.md)) |
+| `contact_update` | schreibend | atrion User | Ändert Felder des Kontakts. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `address_archive` | schreibend | atrion User | Archiviert eine Adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |
+| `address_create` | schreibend | atrion User | Legt eine Adresse an. ([REST](../../api/referenz/kontakte/address_create.md)) |
+| `address_read` | lesend | atrion User | Liest eine Adresse über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/address_read.md)) |
+| `address_search` | lesend | atrion User | Sucht Adressen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/kontakte/address_search.md)) |
+| `address_update` | schreibend | atrion User | Ändert Felder der Adresse. ([REST](../../api/referenz/kontakte/address_update.md)) |

@@ -12,8 +12,8 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `audit_trail` | Audit | `base`, `web`, `mail` | [Administration › Audit](../benutzer/administration/audit/audit_trail.md) |
 | `partner_company_manual` | Firma oder Person | `base` | [Kontakte und Parteien](../benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md) |
 | `atrion` | atrion | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual` | [Mandate, Parteien und Kontakte](../benutzer/verwaltung/atrion.md) |
-| `atrion_permissions` | Berechtigungen | `atrion` | folgt |
-| `atrion_api` | API und MCP | `atrion` | [API](../api/atrion_api.md) |
+| `atrion_permissions` | Berechtigungen | `atrion` | [Administration › Berechtigungen](../benutzer/administration/berechtigungen/atrion_permissions.md) |
+| `atrion_api` | API und MCP (zwei Apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Zusammenarbeiten](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |
 | `atrion_theme` | atrion Theme | `web`, `web_enterprise` | Farben, Schrift und Favicon der Oberfläche; keine eigenen Funktionen |
 

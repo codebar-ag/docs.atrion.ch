@@ -1,0 +1,33 @@
+<svg class="atrion-illustration" viewBox="0 0 708 156" role="img" aria-labelledby="ia-ampel-titel ia-ampel-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-ampel-titel">Come leggere il rapporto della verifica preliminare</title>
+  <desc id="ia-ampel-text">Verde: tutto in ordine, nulla da fare. Giallo: avviso, atrion si può comunque installare. Rosso: da correggere, solo dopo si può installare atrion.</desc>
+  <g transform="translate(2 4)">
+    <rect class="ai-karte" width="224" height="148" rx="14"/>
+    <circle class="ai-ok-flaeche" cx="38" cy="38" r="22"/>
+    <circle class="ai-ok" cx="38" cy="38" r="14"/>
+    <path class="ai-symbol" transform="translate(38 38)" d="M-6 0 L-1.5 4.5 L6.5 -4.5"/>
+    <text class="ai-leise" x="72" y="43" font-size="12" font-weight="600" letter-spacing="0.08em">VERDE</text>
+    <text class="ai-titel" x="18" y="88" font-size="16">In ordine</text>
+    <text class="ai-leise" x="18" y="112" font-size="13">Qui non c'è nulla da fare.</text>
+  </g>
+  <g transform="translate(244 4)">
+    <rect class="ai-karte" width="224" height="148" rx="14"/>
+    <circle class="ai-warn-flaeche" cx="38" cy="38" r="22"/>
+    <circle class="ai-warn-punkt" cx="38" cy="38" r="14"/>
+    <path class="ai-symbol" transform="translate(38 38)" d="M0 -6 V1.5 M0 6 V6.3"/>
+    <text class="ai-leise" x="72" y="43" font-size="12" font-weight="600" letter-spacing="0.08em">GIALLO</text>
+    <text class="ai-titel" x="18" y="88" font-size="16">Avviso</text>
+    <text class="ai-leise" x="18" y="112" font-size="13">atrion si può comunque</text>
+    <text class="ai-leise" x="18" y="130" font-size="13">installare.</text>
+  </g>
+  <g transform="translate(486 4)">
+    <rect class="ai-karte" width="224" height="148" rx="14"/>
+    <circle class="ai-fehler-flaeche" cx="38" cy="38" r="22"/>
+    <circle class="ai-fehler" cx="38" cy="38" r="14"/>
+    <path class="ai-symbol" transform="translate(38 38)" d="M-4.5 -4.5 L4.5 4.5 M4.5 -4.5 L-4.5 4.5"/>
+    <text class="ai-leise" x="72" y="43" font-size="12" font-weight="600" letter-spacing="0.08em">ROSSO</text>
+    <text class="ai-titel" x="18" y="88" font-size="16">Da correggere</text>
+    <text class="ai-leise" x="18" y="112" font-size="13">Solo dopo si può</text>
+    <text class="ai-leise" x="18" y="130" font-size="13">installare atrion.</text>
+  </g>
+</svg>

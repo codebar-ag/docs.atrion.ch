@@ -16,13 +16,13 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne atrion › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), und die **Verwaltung**. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
+2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und, mit der App [Berechtigungen](../../administration/berechtigungen/index.md), das **Team**, das das Mandat betreut. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
 
-    ![Wähle unter Grunddaten die Mandatsart (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die Verwaltungse](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
+    ![Wähle unter Grunddaten Mandatsart, Verwaltung und Team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
 3. Wähle unter **Rechtsträger**, ob das Mandat einem **Kontakt** (einer Person oder Firma) oder einer **Partei** (zum Beispiel einer Erbengemeinschaft) gehört, und wähle ihn aus. Die Adresse erscheint darunter. Mit dem Wolkensymbol oben speicherst du das Mandat.
 
-    ![Wähle unter Rechtsträger, ob das Mandat einem Kontakt (einer Person oder Firma) oder einer Partei (zum Beispie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
+    ![Wähle unter Rechtsträger einen Kontakt oder eine Partei](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159820?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

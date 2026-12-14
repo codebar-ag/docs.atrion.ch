@@ -20,6 +20,10 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
     ![Oben rechts zeigt der Seitenwechsler, welche Einträge du siehst (zum Beispiel 1-8 / 8)](../../../assets/screenshots/sortieren-und-blaettern/02-blaettern.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243244?dnt=1&title=0&byline=0&portrait=0" title="Video: Sortieren und blättern" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Ein Klick auf die Zahlen im Seitenwechsler lässt dich den angezeigten Bereich direkt eingeben, zum Beispiel **1-200**.

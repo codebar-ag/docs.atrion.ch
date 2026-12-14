@@ -8,6 +8,7 @@ repo_name = "codebar-ag/docs.atrion.ch"
 edit_uri = "edit/main/docs/"
 copyright = "Project atrion · © codebar Solutions AG · Inhalte unter CC BY 4.0"
 extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
+extra_javascript = ["assets/javascripts/sprache.js"]
 
 # Navigation wird von scripts/gen_nav.py erzeugt, bitte nicht von Hand ändern.
 # NAV-START
@@ -125,6 +126,13 @@ nav = [
       "benutzer/administration/index.md",
       { "Person einladen" = "benutzer/administration/benutzer-einladen.md" },
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
+      { "Berechtigungen" = [
+        "benutzer/administration/berechtigungen/index.md",
+        { "Berechtigungen" = "benutzer/administration/berechtigungen/atrion_permissions.md" },
+        { "Team anlegen" = "benutzer/administration/berechtigungen/team-anlegen.md" },
+        { "Personen einer Verwaltung" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
+        { "Verwaltungen und Teams einer Person" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },
+      ] },
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
       { "Audit" = [
         "benutzer/administration/audit/index.md",
@@ -190,6 +198,22 @@ nav = [
         { "address_update" = "api/referenz/kontakte/address_update.md" },
         { "address_archive" = "api/referenz/kontakte/address_archive.md" },
       ] },
+      { "Verwaltungen, Teams und Benutzer" = [
+        "api/referenz/berechtigungen/index.md",
+        { "management_unit_search" = "api/referenz/berechtigungen/management_unit_search.md" },
+        { "management_unit_create" = "api/referenz/berechtigungen/management_unit_create.md" },
+        { "management_unit_read" = "api/referenz/berechtigungen/management_unit_read.md" },
+        { "management_unit_update" = "api/referenz/berechtigungen/management_unit_update.md" },
+        { "management_unit_archive" = "api/referenz/berechtigungen/management_unit_archive.md" },
+        { "team_search" = "api/referenz/berechtigungen/team_search.md" },
+        { "team_create" = "api/referenz/berechtigungen/team_create.md" },
+        { "team_read" = "api/referenz/berechtigungen/team_read.md" },
+        { "team_update" = "api/referenz/berechtigungen/team_update.md" },
+        { "team_archive" = "api/referenz/berechtigungen/team_archive.md" },
+        { "atrion_user_search" = "api/referenz/berechtigungen/atrion_user_search.md" },
+        { "atrion_user_read" = "api/referenz/berechtigungen/atrion_user_read.md" },
+        { "atrion_user_update" = "api/referenz/berechtigungen/atrion_user_update.md" },
+      ] },
       { "Import" = [
         "api/referenz/import/index.md",
         { "import_run_search" = "api/referenz/import/import_run_search.md" },
@@ -224,11 +248,6 @@ nav = [
         { "master_legal_form_read" = "api/referenz/stammdaten/master_legal_form_read.md" },
         { "master_management_scope_search" = "api/referenz/stammdaten/master_management_scope_search.md" },
         { "master_management_scope_read" = "api/referenz/stammdaten/master_management_scope_read.md" },
-        { "master_management_unit_search" = "api/referenz/stammdaten/master_management_unit_search.md" },
-        { "master_management_unit_create" = "api/referenz/stammdaten/master_management_unit_create.md" },
-        { "master_management_unit_read" = "api/referenz/stammdaten/master_management_unit_read.md" },
-        { "master_management_unit_update" = "api/referenz/stammdaten/master_management_unit_update.md" },
-        { "master_management_unit_archive" = "api/referenz/stammdaten/master_management_unit_archive.md" },
         { "master_mandate_state_search" = "api/referenz/stammdaten/master_mandate_state_search.md" },
         { "master_mandate_state_read" = "api/referenz/stammdaten/master_mandate_state_read.md" },
         { "master_mandate_type_search" = "api/referenz/stammdaten/master_mandate_type_search.md" },
@@ -243,11 +262,6 @@ nav = [
         { "master_notification_channel_read" = "api/referenz/stammdaten/master_notification_channel_read.md" },
         { "master_party_type_search" = "api/referenz/stammdaten/master_party_type_search.md" },
         { "master_party_type_read" = "api/referenz/stammdaten/master_party_type_read.md" },
-        { "master_region_search" = "api/referenz/stammdaten/master_region_search.md" },
-        { "master_region_create" = "api/referenz/stammdaten/master_region_create.md" },
-        { "master_region_read" = "api/referenz/stammdaten/master_region_read.md" },
-        { "master_region_update" = "api/referenz/stammdaten/master_region_update.md" },
-        { "master_region_archive" = "api/referenz/stammdaten/master_region_archive.md" },
         { "master_residence_permit_search" = "api/referenz/stammdaten/master_residence_permit_search.md" },
         { "master_residence_permit_read" = "api/referenz/stammdaten/master_residence_permit_read.md" },
         { "master_termination_reason_search" = "api/referenz/stammdaten/master_termination_reason_search.md" },
@@ -273,6 +287,7 @@ nav = [
       { "Mandate" = "mcp/werkzeuge/mandate.md" },
       { "Parteien und Mitgliedschaften" = "mcp/werkzeuge/parteien.md" },
       { "Kontakte und Adressen" = "mcp/werkzeuge/kontakte.md" },
+      { "Verwaltungen, Teams und Benutzer" = "mcp/werkzeuge/berechtigungen.md" },
       { "Import" = "mcp/werkzeuge/import.md" },
       { "Stammdaten" = "mcp/werkzeuge/stammdaten.md" },
     ] },
@@ -353,3 +368,33 @@ pymdownx.superfences.custom_fences = [
 ]
 pymdownx.tabbed.alternate_style = true
 pymdownx.tasklist.custom_checkbox = true
+
+# SPRACHEN-START (von scripts/gen_nav.py erzeugt)
+[project.extra]
+quelle = "https://github.com/codebar-ag/docs.atrion.ch/edit/main/docs/"
+slogan = "atrion einrichten und bedienen"
+locale = "de_CH"
+inlanguage = "de-CH"
+start = "Start"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/"
+lang = "de"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/fr/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"
+
+# SPRACHEN-ENDE
