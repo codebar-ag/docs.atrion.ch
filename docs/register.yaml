@@ -497,11 +497,6 @@
   - komponente:atrion_theme.AtrionDocsSystray
   screenshots: assets/screenshots/doku-oeffnen
   vimeo: "1255160199"
-- seite: api/referenz/referenz-mandate
-- seite: api/referenz/referenz-parteien
-- seite: api/referenz/referenz-kontakte
-- seite: api/referenz/referenz-import
-- seite: api/referenz/referenz-stammdaten
 - seite: mcp/werkzeuge
 - seite: api/grundlagen
 - seite: mcp/mcp-server

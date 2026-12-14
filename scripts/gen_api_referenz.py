@@ -23,14 +23,15 @@ QUELLE = ROOT / "docs" / "api" / "openapi.json"
 REFERENZ = ROOT / "docs" / "api" / "referenz"
 WERKZEUGE = ROOT / "docs" / "mcp" / "werkzeuge.md"
 
-# Seiten der Referenz: Datei, Titel, Einleitung, Tags in dieser Reihenfolge
+# Bereiche der Referenz: Ordner, Titel, Einleitung, Tags in dieser Reihenfolge. Jede Operation hat
+# ihre eigene Seite referenz/<ordner>/<operationId>.md, der Ordner eine Übersicht.
 SEITEN = [
-    ("referenz-mandate", "Mandate", "Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.", ["mandate"]),
-    ("referenz-parteien", "Parteien und Mitgliedschaften",
+    ("mandate", "Mandate", "Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.", ["mandate"]),
+    ("parteien", "Parteien und Mitgliedschaften",
      "Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.", ["party", "membership"]),
-    ("referenz-kontakte", "Kontakte und Adressen", "Personen und Firmen mit ihren weiteren Adressen.", ["contact", "address"]),
-    ("referenz-import", "Import", "Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.", ["import_run", "batch", "foundation"]),
-    ("referenz-stammdaten", "Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.", None),
+    ("kontakte", "Kontakte und Adressen", "Personen und Firmen mit ihren weiteren Adressen.", ["contact", "address"]),
+    ("import", "Import", "Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.", ["import_run", "batch", "foundation"]),
+    ("stammdaten", "Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.", None),
 ]
 MCP_GESPERRT_AUSSER = {"master_industry", "master_management_unit", "master_region"}
 ROLLE = {"atrion.group_user": "atrion User", "atrion.group_admin": "atrion Administrator", None: "je nach Operation"}
@@ -97,8 +98,7 @@ def tabelle(kopf, zeilen):
 
 
 def operation_md(pfad, methode, op):
-    teile = [f"### {op['operationId']}\n",
-             f"`{HTTP[methode]} /api/atrion/v1{pfad}`\n",
+    teile = [f"`{HTTP[methode]} /api/atrion/v1{pfad}`\n",
              zelle(op.get("description") or op.get("summary")) + "\n",
              "| Eigenschaft | Wert |\n|---|---|",
              f"| MCP-Werkzeug | {'nur REST' if nur_rest(op) else '`' + op['operationId'] + '`'} |",
@@ -111,7 +111,7 @@ def operation_md(pfad, methode, op):
     filter_ = [p for p in params if p["name"].startswith("filter[")]
     andere = [p for p in params if not p["name"].startswith("filter[")]
     if andere:
-        teile.append("**Parameter**\n")
+        teile.append("## Parameter\n")
         teile.append(tabelle(["Name", "Ort", "Pflicht", "Beschreibung"],
                              [(p["name"], {"query": "Abfrage", "path": "Pfad", "header": "Kopfzeile"}.get(p["in"], p["in"]),
                                "ja" if p.get("required") else "", zelle(p.get("description"))) for p in andere]))
@@ -122,9 +122,15 @@ def operation_md(pfad, methode, op):
     if body and body.get("properties"):
         zeilen = [z for z in felder(body, "", body.get("required", ())) if z[0] != "dry_run"]
         if zeilen:
-            teile.append("**Eingabe**\n")
+            teile.append("## Eingabe\n")
             teile.append(tabelle(["Feld", "Typ", "Pflicht", "Beschreibung"], zeilen))
     return "\n".join(teile) + "\n"
+
+
+def beschreibung(oid, methode, pfad, kurz):
+    """description für die Seite einer Operation, 50 bis 160 Zeichen."""
+    text = f"atrion API {oid} ({HTTP[methode]} {pfad}): {kurz}".replace('"', "'")
+    return text if len(text) <= 160 else text[:157].rsplit(" ", 1)[0] + " …"
 
 
 def seiten(spec):
@@ -136,13 +142,19 @@ def seiten(spec):
     for datei, titel, intro, tags in SEITEN:
         if tags is None:
             tags = sorted(t for t in nach_tag if t not in vergeben)
-        text = [f'---\ndescription: "atrion API-Referenz: {titel}. Jede Operation mit Pfad, MCP-Werkzeug, Recht und Eingabefeldern."\n---\n',
-                KOPF, f"# {titel}\n", intro + "\n"]
+        karten = []
         for tag in tags:
             for pfad, methode, op in sorted(nach_tag.get(tag, []), key=lambda x: (x[0], x[1])):
-                text.append(operation_md(pfad, methode, op))
-        ausgabe[REFERENZ / f"{datei}.md"] = "\n".join(text).rstrip() + "\n"
-    karten = "\n".join(f"[**{titel}** {intro}]({datei}.md)" for datei, titel, intro, _ in SEITEN)
+                oid = op["operationId"]
+                kurz = zelle(op.get("summary") or op.get("description"))
+                ausgabe[REFERENZ / datei / f"{oid}.md"] = "\n".join([
+                    f'---\ndescription: "{beschreibung(oid, methode, pfad, kurz)}"\n---\n', KOPF, f"# {oid}\n",
+                    operation_md(pfad, methode, op)]).rstrip() + "\n"
+                karten.append(f"[**{oid}** `{HTTP[methode]} {pfad}` {kurz}]({oid}.md)")
+        ausgabe[REFERENZ / datei / "index.md"] = (
+            f'---\ndescription: "atrion API-Referenz: {titel}. Jede Operation auf einer eigenen Seite."\n---\n'
+            + KOPF + f"\n# {titel}\n\n{intro}\n\n" + '<div class="atrion-karten" markdown>\n' + "\n".join(karten) + "\n</div>\n")
+    karten = "\n".join(f"[**{titel}** {intro}]({datei}/index.md)" for datei, titel, intro, _ in SEITEN)
     ausgabe[REFERENZ / "index.md"] = (
         '---\ndescription: "Vollständige Referenz der atrion REST-API: alle Operationen nach Bereich, erzeugt aus der OpenAPI-Beschreibung."\n---\n'
         + KOPF + "\n# API-Referenz\n\nAlle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als "
@@ -156,7 +168,7 @@ def seiten(spec):
             for pfad, methode, op in sorted(nach_tag.get(tag, []), key=lambda x: x[2]["operationId"]):
                 if not nur_rest(op):
                     zeilen.append((op["operationId"], titel, "lesend" if op.get("x-atrion-read-only") else "schreibend",
-                                   ROLLE.get(op.get("x-atrion-group")), zelle(op.get("summary")) + f" ([REST](../api/referenz/{datei}.md#{op['operationId']}))"))
+                                   ROLLE.get(op.get("x-atrion-group")), zelle(op.get("summary")) + f" ([REST](../api/referenz/{datei}/{op['operationId']}.md))"))
     ausgabe[WERKZEUGE] = (
         '---\ndescription: "Alle MCP-Werkzeuge von atrion mit Bereich, Art und Recht, erzeugt aus der OpenAPI-Beschreibung."\n---\n'
         + KOPF + "\n# MCP-Werkzeuge\n\n"
@@ -180,14 +192,17 @@ def main():
     ausgabe = seiten(spec)
     if "--check" in args:
         alt = [p for p, t in ausgabe.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
+        alt += [p for p in REFERENZ.rglob("*.md") if p not in ausgabe]
         if alt:
             sys.exit("API-Referenz veraltet: " + ", ".join(str(p.relative_to(ROOT)) for p in alt)
                      + ". Bitte python scripts/gen_api_referenz.py ausführen.")
         print(f"OK: API-Referenz aktuell ({sum(1 for _ in operationen(spec))} Operationen).")
         return
-    REFERENZ.mkdir(parents=True, exist_ok=True)
-    WERKZEUGE.parent.mkdir(parents=True, exist_ok=True)
+    for alt in REFERENZ.rglob("*.md"):
+        if alt not in ausgabe:
+            alt.unlink()
     for p, t in ausgabe.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(t, encoding="utf-8")
     print(f"API-Referenz geschrieben: {len(ausgabe)} Seiten, {sum(1 for _ in operationen(spec))} Operationen.")
 

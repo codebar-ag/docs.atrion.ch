@@ -8,9 +8,9 @@ description: "Vollständige Referenz der atrion REST-API: alle Operationen nach 
 Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als MCP-Werkzeug, ausser den gesperrten Stammdatenlisten und dem Sammelaufruf.
 
 <div class="atrion-karten" markdown>
-[**Mandate** Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](referenz-mandate.md)
-[**Parteien und Mitgliedschaften** Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](referenz-parteien.md)
-[**Kontakte und Adressen** Personen und Firmen mit ihren weiteren Adressen.](referenz-kontakte.md)
-[**Import** Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.](referenz-import.md)
-[**Stammdaten** Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](referenz-stammdaten.md)
+[**Mandate** Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate/index.md)
+[**Parteien und Mitgliedschaften** Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](parteien/index.md)
+[**Kontakte und Adressen** Personen und Firmen mit ihren weiteren Adressen.](kontakte/index.md)
+[**Import** Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.](import/index.md)
+[**Stammdaten** Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](stammdaten/index.md)
 </div>
