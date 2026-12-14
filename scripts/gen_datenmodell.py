@@ -29,13 +29,14 @@ KERN = [
     ("Kontakte", "Kontakte sind Odoos `res.partner`. atrion fügt Felder mit dem Präfix `atrion_` hinzu und führt "
                  "Kommunikationswege in einem eigenen Modell.", ["res.partner", "atrion.communication", "res.partner.bank"]),
     ("Organisation", "Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. "
-                     "Verwaltungen teilen sie in Einheiten.", ["res.company", "atrion.master.management.unit"]),
+                     "Verwaltungen teilen sie in Einheiten. Teams (App Berechtigungen) betreuen Mandate.",
+     ["res.company", "atrion.management.unit", "atrion.team", "res.users"]),
     ("Import", "Ein Importlauf fasst alle Schreibvorgänge einer Übernahme aus einem Vorsystem zusammen und lässt sich "
                "rückgängig machen.", ["atrion.import.run"]),
 ]
 SCHNITTSTELLE = ["atrion.api.client", "atrion.api.client.key", "atrion.oauth.client", "atrion.oauth.client.template",
                  "atrion.oauth.grant", "atrion.oauth.code", "atrion.rate.limit", "atrion.idempotency"]
-ODOO = {"res.partner", "res.partner.bank", "res.company"}
+ODOO = {"res.partner", "res.partner.bank", "res.company", "res.users"}
 IMPORT_FELDER = ("import_", "atrion_import_")
 TYP = {"many2one": "→", "one2many": "⇇", "many2many": "⇄"}
 
@@ -87,11 +88,12 @@ KANTEN = [
     ("atrion.party.membership", "party_id", "Partei"),
     ("atrion.party.membership", "contact_id", "Mitglied"),
     ("atrion.communication", "partner_id", "Kontakt"),
-    ("atrion.master.management.unit", "management_company_id", "Verwaltungsfirma"),
+    ("atrion.management.unit", "management_company_id", "Verwaltungsfirma"),
+    ("atrion.mandate", "team_id", "Team"),
 ]
 NAMEN = {"atrion.mandate": "Mandat", "atrion.party": "Partei", "atrion.party.membership": "Mitgliedschaft",
          "res.partner": "Kontakt", "atrion.communication": "Kommunikation", "res.company": "Firma",
-         "atrion.master.management.unit": "Verwaltung"}
+         "atrion.management.unit": "Verwaltung", "atrion.team": "Team"}
 
 
 def diagramm(dm):
@@ -108,7 +110,7 @@ def diagramm(dm):
 
 def seite(dm):
     listen = sorted(n for n in dm if n.startswith("atrion.master.") and not n.endswith("mixin")
-                    and n != "atrion.master.management.unit")
+                    and n != "atrion.management.unit")
     gesperrt = [n for n in listen if "atrion.master.locked.mixin" in dm[n]["erbt"]]
     offen = [n for n in listen if n not in gesperrt]
     teile = ['---\ndescription: "Das Datenmodell von atrion: Mandate, Parteien, Kontakte, Stammdaten und Schnittstelle mit allen Feldern, erzeugt aus dem Code."\n---\n',

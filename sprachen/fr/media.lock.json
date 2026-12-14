@@ -1,0 +1,36 @@
+{
+  "abmelden": {
+    "eingabe": "b930deb7415ecde61f4bd843ff71f3921e99c7d5c5f43171e09a27e52f1ea9ca",
+    "screenshots": {
+      "01-benutzermenue.png": "c16ccaf1f1e78770d3bdca993b72dfd09696b0cb585957ab26593b20f0a512a2",
+      "02-abgemeldet.png": "c7a4605ce4db701ce3cac8707d947538ef8be67032dce6a03299a14686b458a0"
+    }
+  },
+  "api-protokolle": {
+    "eingabe": "21b19e4f9c2296be105570963a33b0fcc93df4ce30cbfad59ad2041b89c6e9f6",
+    "screenshots": {
+      "01-menue.png": "81df6ce52b0c2f0b1eeb9ca113807d60aa922ebee59edf0bb6ec4ac555a01702",
+      "02-rest.png": "8c9c50293fca7ddc87c8db11bb38d33ccdc3bd2f3671a104c4251abf3e8595fb"
+    }
+  },
+  "duplizieren": {
+    "eingabe": "0e9c6d3ac85a2d92c5e4d2c72779330a1f36e09e0dd82680a5a0d35914471d96",
+    "screenshots": {
+      "01-aktion.png": "4269aae65e803cc50e4b3058b84810e2ca4b4103962519880a3af622bf5a2f60"
+    }
+  },
+  "mandat-kuendigen": {
+    "eingabe": "b7707a5d69d907e897055e8966d6e7c2693454fb6db2f0928a91e8e2bbfee182",
+    "screenshots": {
+      "01-dialog.png": "457788103c13c99250d5188476c62ba4159329807114a93be01dcfa686c8eaa2",
+      "02-gekuendigt.png": "29c090cb1ca51fa2319641e2e1306f1f4799f446c69de0513130e5c4231ed915"
+    }
+  },
+  "team-anlegen": {
+    "eingabe": "817640b3fc5e3d6eff6d80a88ca6b35e7967d52e0ec865fb0833926a66cfdf0c",
+    "screenshots": {
+      "01-liste.png": "79f0295ff71b23509a5e6c7428d5977ad8e76713f3495b01bbe4458c9c1293c2",
+      "02-formular.png": "f91a403f3aaba318ddf1aeae2fccf44e9c4a05633ac064b986a7c01863852bfc"
+    }
+  }
+}

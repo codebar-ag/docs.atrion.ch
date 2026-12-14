@@ -8,7 +8,7 @@ description: "atrion API data_reset (POST /op/data.reset): Deletes all business 
 
 `POST /api/atrion/v1/op/data.reset`
 
-Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units, regions and industries the import brought. Numbering starts again. Users, settings, API clients, Odoo contacts and the audit stay. Only atrion Administrator.
+Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units and industries the import brought. Numbering starts again. Users, settings, API clients, Odoo contacts and the audit stay. Only atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

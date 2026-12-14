@@ -1,21 +1,21 @@
 ---
-description: "atrion API master_region_update (PATCH /master_regions/{id}): Changes fields of a region."
+description: "atrion API team_update (PATCH /teams/{id}): Changes fields of a team."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# master_region_update
+# team_update
 
-`PATCH /api/atrion/v1/master_regions/{id}`
+`PATCH /api/atrion/v1/teams/{id}`
 
-Changes fields of a region. Fields left out stay as they are.
+Changes fields of a team. Fields left out stay as they are.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `master_region_update` |
+| MCP-Werkzeug | `team_update` |
 | Recht | atrion Administrator |
 | Art | schreibend |
-| Operation | `master_region.update` Version 1 |
+| Operation | `team.update` Version 1 |
 
 ## Parameter
 
@@ -30,6 +30,12 @@ Changes fields of a region. Fields left out stay as they are.
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
+| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Sequence |
+| `responsible_user` | Wert: Id oder Code |  | Responsible |
+| `clerk_user` | Wert: Id oder Code |  | Clerk |
+| `members` | Liste von Wert: Id oder Code |  | Members |
+| `management_units` | Liste von Wert: Id oder Code |  | The management units the team works for. |
+| `phone` | string |  | Phone |
+| `email` | string |  | E-mail |

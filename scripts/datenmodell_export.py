@@ -7,7 +7,7 @@ Enthalten sind alle Modelle atrion.* und von Odoo-Modellen nur die Felder, die e
 """
 import json
 
-EIGENE = ('atrion', 'atrion_api', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
+EIGENE = ('atrion', 'atrion_api', 'atrion_permissions', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
 ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.company', 'res.users', 'res.country')
 
 

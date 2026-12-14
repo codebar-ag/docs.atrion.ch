@@ -1,21 +1,21 @@
 ---
-description: "atrion API master_management_unit_update (PATCH /master_management_units/{id}): Changes fields of a management unit."
+description: "atrion API atrion_user_update (PATCH /atrion_users/{id}): Changes fields of a user."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# master_management_unit_update
+# atrion_user_update
 
-`PATCH /api/atrion/v1/master_management_units/{id}`
+`PATCH /api/atrion/v1/atrion_users/{id}`
 
-Changes fields of a management unit. Fields left out stay as they are.
+Changes fields of a user. Fields left out stay as they are.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `master_management_unit_update` |
+| MCP-Werkzeug | `atrion_user_update` |
 | Recht | atrion Administrator |
 | Art | schreibend |
-| Operation | `master_management_unit.update` Version 1 |
+| Operation | `atrion_user.update` Version 1 |
 
 ## Parameter
 
@@ -30,7 +30,5 @@ Changes fields of a management unit. Fields left out stay as they are.
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
-| `address_contact` | Wert: Id oder Code |  | Address and sender of letters from this unit. |
+| `management_units` | Liste von Wert: Id oder Code |  | An atrion User sees the mandates of these management units only. |
+| `teams` | Liste von Wert: Id oder Code |  | The teams the user is a member of. |

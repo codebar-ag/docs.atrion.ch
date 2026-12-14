@@ -111,7 +111,7 @@ def konfig(vorlage, sprache):
 
 def main():
     vorlage = QUELLE["konfig"].read_text(encoding="utf-8")
-    ausgabe = {s["konfig"]: konfig(vorlage, s) for s in SPRACHEN if s["docs"].is_dir()}
+    ausgabe = {s["konfig"]: konfig(vorlage, s) for s in SPRACHEN if (s["docs"] / "index.md").is_file()}
     if fehler:
         sys.exit("\n".join(fehler))
     if "--check" in sys.argv:

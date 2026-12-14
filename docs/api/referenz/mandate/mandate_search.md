@@ -26,4 +26,4 @@ Searches mandates by filter, free text and sort. Returns one page and a cursor f
 | `limit` | Abfrage |  | Entries per page, at most 200. |
 | `cursor` | Abfrage |  | next_cursor of the previous page, to get the next one. |
 
-**Filter:** `filter[number]`, `filter[name]`, `filter[type]`, `filter[state]`, `filter[active]`, `filter[date_start]`, `filter[date_end]`, `filter[termination_date]`, `filter[termination_reason]`, `filter[management_unit]`, `filter[region]`, `filter[management_scope]`, `filter[vat_option]`, `filter[zip]`, `filter[city]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[number]`, `filter[name]`, `filter[type]`, `filter[state]`, `filter[active]`, `filter[date_start]`, `filter[date_end]`, `filter[termination_date]`, `filter[termination_reason]`, `filter[management_unit]`, `filter[management_scope]`, `filter[vat_option]`, `filter[zip]`, `filter[city]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[team]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

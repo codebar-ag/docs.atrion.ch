@@ -20,7 +20,7 @@ from sprachen import GEMEINSAM, QUELLE, UEBERSETZT
 
 def kopieren():
     for sprache in UEBERSETZT:
-        if not sprache["docs"].is_dir():
+        if not (sprache["docs"] / "index.md").is_file():
             continue
         for ordner in GEMEINSAM:
             quelle = QUELLE["docs"] / "assets" / ordner
@@ -39,7 +39,7 @@ def main():
     zensical = [sys.executable, "-m", "zensical"] if shutil.which("zensical") is None else ["zensical"]
     strikt = ["--strict"] if "--strict" in sys.argv else []
     for sprache in [QUELLE, *UEBERSETZT]:
-        if not sprache["docs"].is_dir():
+        if not (sprache["docs"] / "index.md").is_file():
             continue
         print(f"Baue {sprache['name']} …", flush=True)
         subprocess.run([*zensical, "build", "--clean", *strikt, "-f", str(sprache["konfig"])], check=True)

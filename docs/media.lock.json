@@ -1,9 +1,9 @@
 {
   "abmelden": {
-    "eingabe": "7a57cdc9fdfc59f17f4d7cd3b264edbec0fdbbca202d197852aaec5e460daa77",
+    "eingabe": "97e4fc87f0606b6c849d090398c8b55550afbcdb2d44ca45be049a9763ceac63",
     "screenshots": {
-      "01-benutzermenue.png": "92c9495ba4681b94ab8d50db9962ab6483d148fe62627d1add9c7734a506bc4c",
-      "02-abgemeldet.png": "523602cf1a193197852d99bee576c41ba2bf2ac4515240241f679584b4435989"
+      "01-benutzermenue.png": "e2dfa1fe6c380b8347a21297e57e0908512b50c3ef8ecc42c031f3275a90dec0",
+      "02-abgemeldet.png": "14ea54c1ab6ed36f8e0b48b0f91e59cdccfcb07e0761fd7fe6615b82c6ee9775"
     }
   },
   "aenderungen-nachvollziehen": {
@@ -90,7 +90,7 @@
     }
   },
   "api-einstellungen": {
-    "eingabe": "2f669a884b8e066645c3c6edc0074a17c583d913688499eeef6fe87a598ba2c2",
+    "eingabe": "e37a5ca81ff5f858e3894f3e1f2d7d7c839d8a367af75a3c911861bf0b3e2c88",
     "screenshots": {
       "01-einstellungen.png": "4318292f97073be0d9198cb800c32be16e122e3c71852cb4b676b51e7a50aa54"
     },
@@ -175,7 +175,7 @@
     }
   },
   "audit-einstellungen": {
-    "eingabe": "314d377971f21fb7f3b3665905ad6e50ad1cd2a1ee20305b16844c89269df31d",
+    "eingabe": "e4ac53b681c2f095d689f40a9c8281a1996400d5f8ce92a615fc8fb5845f40c6",
     "screenshots": {
       "01-einstellungen.png": "1cd2e4644d6b77be3f11465925bd3e5cfd30826962dd7a59cfaa0ffecac4a2a8"
     },
@@ -415,7 +415,7 @@
     }
   },
   "mandat-anlegen": {
-    "eingabe": "9992ed9fb401a6bf6b86e25e5a5c3da5c2437359ba4f0948f58ef10d80ed55a3",
+    "eingabe": "9476ea8ddc4ea23566492ea3dd6af6649cffc5ac362fd2802b0fa251f8dea1d3",
     "screenshots": {
       "01-neu.png": "675382807051ee5f549ac1d030438d6fcbb660c46f941847c077511911134d6a",
       "02-grunddaten.png": "6793bf45685503081c0ae0e4ce7e62f8ab8607699f625eb03ab26f21ac58ea17",
@@ -653,6 +653,13 @@
       "02-formular.png": "d1569c4a48fe9afd0348de51e51d03043aeec8efbfad2c3ccbfa2ec5051430b7"
     }
   },
+  "personen-einer-verwaltung": {
+    "eingabe": "41f9c23eaeb791cb4caafbf51dd871d5c8b5766cd4344532776e64429cfe3717",
+    "screenshots": {
+      "01-liste.png": "db8b437ef04e3dda692a9fa7546beaeedaf0b6c2a6e518a0be5c00590150904d",
+      "02-benutzer.png": "4096eb226b9eb53cb9af644bc3563be4fd93c2055eeb66435f79d21eef1ef17f"
+    }
+  },
   "posteingang": {
     "eingabe": "08a81fc5a2fee11d87dde8f25e53555f1c94bc107092be7232aafdbdac14dab1",
     "screenshots": {
@@ -733,7 +740,7 @@
     }
   },
   "stammdaten-uebersicht": {
-    "eingabe": "721a3809c06ef6077a57360b4f6dc2a46d0020ec4a269f11a07b961e3861e023",
+    "eingabe": "6c5e2b722f116f575b2b4d47747d6551b1ad117d1a1fe0b3fc27cc55b7a7e599",
     "screenshots": {
       "01-kontakte.png": "5842171958603e806dc270cf3e0942e5467d38ed4dbd8f3e331308d82cfabd33",
       "02-mandate.png": "158f9b1e25b7f495fc88a1930ce4b36513f30ca78de23fd23e2393a2e1a46cd3",
@@ -760,6 +767,13 @@
     "eingabe": "678ddf1396c109151d81687a8abd093d722b4730223adeca2067ac15bf869518",
     "screenshots": {
       "01-ueberlagerung.png": "946e10345ddb44714152a05eca8f6f51f71922a555785203da2e7d8fea04ca9f"
+    }
+  },
+  "team-anlegen": {
+    "eingabe": "ca64fc3d8abcd053d7518e2875dcb51def28cca899691a19a5cc2d0bc237f0c6",
+    "screenshots": {
+      "01-liste.png": "1006f75cc2994268adae4633f7365ce0a3fe42898b30086eee5e75c65577bb9f",
+      "02-formular.png": "f67cecfead787a3765676178bd48ea333d5799a0edeff63fdc5388124c06f301"
     }
   },
   "verbundene-apps": {
@@ -807,6 +821,13 @@
     "vimeo": {
       "id": "1255160243",
       "sha256": "82a2e5ec995644ef56fba91f39b1d63214cc8f718806a528aeecc4ce7117e66e"
+    }
+  },
+  "verwaltungen-einer-person": {
+    "eingabe": "a50032f6378caf63f957da82bca63d866823d528cc5991de5ea9b903e3bc2b61",
+    "screenshots": {
+      "01-liste.png": "86ca4fc0307605e47fd68c50c7a6817d1e12f6067d53406636ade9232cbefa92",
+      "02-verwaltungen.png": "23e0850446787b5d5eb14842eec20bce2cdccbbf3aee5be127e7473008204b21"
     }
   },
   "vorpruefung": {

@@ -23,6 +23,7 @@ erDiagram
     Mitgliedschaft }o--|| Kontakt : "Mitglied"
     Kommunikation }o--|| Kontakt : "Kontakt"
     Verwaltung }o--|| Firma : "Verwaltungsfirma"
+    Mandat }o--o| Team : "Team"
 ```
 
 **Importschlüssel.** Jedes fachliche Modell erbt `atrion.import.mixin` mit `import_source`, `import_internal_key`, `import_reference`, `import_date` und `import_run_id`. Bei `res.partner` und `res.partner.bank` heissen sie `atrion_import_…`. Die Tabellen unten lassen sie weg.
@@ -33,7 +34,7 @@ Ein Mandat ist eine verwaltete Liegenschaft. Jedes Mandat hat seine eigene Odoo-
 
 ### atrion.mandate
 
-atrion: mandate. Modul `atrion, atrion_api`, erbt `atrion.api.mixin`, `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandate. Modul `atrion, atrion_api, atrion_permissions`, erbt `atrion.api.mixin`, `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -49,16 +50,16 @@ atrion: mandate. Modul `atrion, atrion_api`, erbt `atrion.api.mixin`, `atrion.im
 | `legal_owner_type` | selection | ja | Legal owner is a |
 | `management_company_id` | → `res.company` | ja | Managed by |
 | `management_scope_id` | → `atrion.master.management.scope` | ja | Kind of management |
-| `management_unit_id` | → `atrion.master.management.unit` | ja | Management unit |
+| `management_unit_id` | → `atrion.management.unit` | ja | Management unit |
 | `mandate_type_id` | → `atrion.master.mandate.type` | ja | Mandate type |
 | `number` | char | ja | Number |
 | `opened_at` | datetime |  | Opened at |
 | `opened_by_id` | → `res.users` |  | Opened by |
 | `opened_channel` | selection |  | Opened through |
-| `region_id` | → `atrion.master.region` |  | Region |
 | `retention_years` | integer | ja | Retention (years): At least 10 years (Swiss Code of Obligations, art. 958f). |
 | `state_code` | char |  | Status code: Fixed technical key; REST, MCP and the importer refer to the value by it. *(berechnet)* |
 | `state_id` | → `atrion.master.mandate.state` | ja | Status |
+| `team_id` | → `atrion.team` |  | Team: The team that looks after this mandate. |
 | `termination_date` | date |  | Terminated on |
 | `termination_reason_id` | → `atrion.master.termination.reason` |  | Termination reason |
 | `vat_option` | boolean |  | Opted for VAT |
@@ -188,7 +189,7 @@ Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
 
 ## Organisation
 
-Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. Verwaltungen teilen sie in Einheiten.
+Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. Verwaltungen teilen sie in Einheiten. Teams (App Berechtigungen) betreuen Mandate.
 
 ### res.company
 
@@ -200,9 +201,9 @@ Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
 | `atrion_mandate_id` | → `atrion.mandate` |  | Mandate: Set for the company of a mandate. |
 
 
-### atrion.master.management.unit
+### atrion.management.unit
 
-atrion: management unit. Modul `atrion`, erbt `atrion.master.mixin`.
+atrion: management unit. Modul `atrion, atrion_permissions`, erbt `atrion.master.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -214,6 +215,38 @@ atrion: management unit. Modul `atrion`, erbt `atrion.master.mixin`.
 | `name_translations` | html |  | Translations: The name in every active language. *(berechnet)* |
 | `partner_id` | → `res.partner` |  | Address: Address and sender of letters from this unit. |
 | `sequence` | integer |  | Sequence |
+| `team_ids` | ⇄ `atrion.team` |  | Teams: The teams that work for this management unit. |
+| `user_ids` | ⇄ `res.users` |  | Users: atrion Users who see the mandates of this management unit. |
+
+
+### atrion.team
+
+atrion: team. Modul `atrion_permissions`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `active` | boolean |  | Active |
+| `clerk_user_id` | → `res.users` |  | Clerk |
+| `code` | char |  | Code: Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
+| `email` | char |  | E-mail |
+| `management_unit_ids` | ⇄ `atrion.management.unit` |  | Management units: The management units the team works for. |
+| `mandate_count` | integer |  | Number of mandates *(berechnet)* |
+| `mandate_ids` | ⇇ `atrion.mandate` |  | Mandates |
+| `member_ids` | ⇄ `res.users` |  | Members |
+| `name` | char | ja | Name |
+| `phone` | char |  | Phone |
+| `responsible_user_id` | → `res.users` |  | Responsible |
+| `sequence` | integer |  | Sequence |
+
+
+### res.users
+
+Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `atrion_management_unit_ids` | ⇄ `atrion.management.unit` |  | Management units: An atrion User sees the mandates of these management units only. |
+| `atrion_team_ids` | ⇄ `atrion.team` |  | Teams: The teams the user is a member of. |
 
 
 ## Import
@@ -256,7 +289,6 @@ Alle Auswahllisten haben dieselben Felder aus `atrion.master.mixin`. Gesperrte L
 | `atrion.master.membership.role` | membership role | nein, gesperrt |
 | `atrion.master.notification.channel` | notification channel | nein, gesperrt |
 | `atrion.master.party.type` | party type | nein, gesperrt |
-| `atrion.master.region` | region | ja |
 | `atrion.master.residence.permit` | residence permit | nein, gesperrt |
 | `atrion.master.termination.reason` | termination reason | nein, gesperrt |
 

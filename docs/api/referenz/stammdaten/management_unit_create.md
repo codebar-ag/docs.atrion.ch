@@ -1,21 +1,21 @@
 ---
-description: "atrion API master_management_unit_create (POST /master_management_units): Creates a management unit."
+description: "atrion API management_unit_create (POST /management_units): Creates a management unit."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# master_management_unit_create
+# management_unit_create
 
-`POST /api/atrion/v1/master_management_units`
+`POST /api/atrion/v1/management_units`
 
 Creates a management unit. With dry_run it only checks and returns all errors.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `master_management_unit_create` |
+| MCP-Werkzeug | `management_unit_create` |
 | Recht | atrion Administrator |
 | Art | schreibend |
-| Operation | `master_management_unit.create` Version 1 |
+| Operation | `management_unit.create` Version 1 |
 
 ## Parameter
 
@@ -37,3 +37,5 @@ Creates a management unit. With dry_run it only checks and returns all errors.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_date` | date-time |  | Imported on |
+| `users` | Liste von Wert: Id oder Code |  | atrion Users who see the mandates of this management unit. |
+| `teams` | Liste von Wert: Id oder Code |  | The teams that work for this management unit. |

@@ -1,21 +1,21 @@
 ---
-description: "atrion API master_management_unit_archive (POST /master_management_units/{id}/archive): Archives a management unit."
+description: "atrion API team_archive (POST /teams/{id}/archive): Archives a team."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# master_management_unit_archive
+# team_archive
 
-`POST /api/atrion/v1/master_management_units/{id}/archive`
+`POST /api/atrion/v1/teams/{id}/archive`
 
-Archives a management unit. It stays stored and can be restored; nothing is deleted.
+Archives a team. It stays stored and can be restored; nothing is deleted.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `master_management_unit_archive` |
+| MCP-Werkzeug | `team_archive` |
 | Recht | atrion Administrator |
 | Art | schreibend |
-| Operation | `master_management_unit.archive` Version 1 |
+| Operation | `team.archive` Version 1 |
 
 ## Parameter
 

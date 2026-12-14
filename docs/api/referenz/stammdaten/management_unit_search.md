@@ -1,21 +1,21 @@
 ---
-description: "atrion API master_management_unit_search (GET /master_management_units): Searches master management units by filter, free text and sort."
+description: "atrion API management_unit_search (GET /management_units): Searches management units by filter, free text and sort."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# master_management_unit_search
+# management_unit_search
 
-`GET /api/atrion/v1/master_management_units`
+`GET /api/atrion/v1/management_units`
 
-Searches master management units by filter, free text and sort. Returns one page and a cursor for the next.
+Searches management units by filter, free text and sort. Returns one page and a cursor for the next.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `master_management_unit_search` |
+| MCP-Werkzeug | `management_unit_search` |
 | Recht | atrion User |
 | Art | lesend |
-| Operation | `master_management_unit.search` Version 1 |
+| Operation | `management_unit.search` Version 1 |
 
 ## Parameter
 

@@ -238,6 +238,33 @@
   - base.view_users_form
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: ''
+- funktion: modul.atrion_permissions
+  seite: benutzer/administration/berechtigungen/atrion_permissions
+  modul: atrion_permissions
+- funktion: berechtigungen.team-anlegen
+  seite: benutzer/administration/berechtigungen/team-anlegen
+  modul: atrion_permissions
+  sichten:
+  - atrion_permissions.view_team_list
+  - atrion_permissions.view_team_form
+  screenshots: assets/screenshots/team-anlegen
+  vimeo: ''
+- funktion: berechtigungen.personen-einer-verwaltung
+  seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
+  modul: atrion_permissions
+  sichten:
+  - atrion_permissions.view_management_unit_users_list
+  - atrion_permissions.view_management_unit_form
+  screenshots: assets/screenshots/personen-einer-verwaltung
+  vimeo: ''
+- funktion: berechtigungen.verwaltungen-einer-person
+  seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
+  modul: atrion_permissions
+  sichten:
+  - atrion_permissions.view_users_atrion_list
+  - atrion_permissions.view_users_atrion_form
+  screenshots: assets/screenshots/verwaltungen-einer-person
+  vimeo: ''
 - funktion: modul.atrion_precheck
   seite: installation/atrion_precheck
   modul: atrion_precheck
@@ -342,14 +369,14 @@
   seite: benutzer/verwaltung/organisation/verwaltungen
   modul: atrion
   sichten:
-  - atrion.view_master_management_unit_list
+  - atrion.view_management_unit_list
   screenshots: assets/screenshots/verwaltungen
   vimeo: "1255160243"
 - funktion: organisation.verwaltung-anlegen
   seite: benutzer/verwaltung/organisation/verwaltung-anlegen
   modul: atrion
   sichten:
-  - atrion.view_master_management_unit_list
+  - atrion.view_management_unit_list
   screenshots: assets/screenshots/verwaltung-anlegen
   vimeo: "1255160269"
 - funktion: stammdaten.stammdaten-uebersicht

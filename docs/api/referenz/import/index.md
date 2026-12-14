@@ -15,6 +15,6 @@ Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe.
 [**import_run_start** `POST /op/import_run.start` Starts a run of the atrion importer and returns its id.](import_run_start.md)
 [**batch** `POST /batch` Run up to 500 operations](batch.md)
 [**data_go_live** `POST /op/data.go_live` Ends the takeover of the legacy data: once and irreversibly.](data_go_live.md)
-[**data_reset** `POST /op/data.reset` Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units, regions and industries the import brought.](data_reset.md)
+[**data_reset** `POST /op/data.reset` Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units and industries the import brought.](data_reset.md)
 [**data_status** `POST /op/data.status` Tells whether atrion is live (data.go_live done), and since when; before it data can be reset.](data_status.md)
 </div>

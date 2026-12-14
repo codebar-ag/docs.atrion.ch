@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.1.0.0
-quelle: 2032733fd1c444e779f094130a62ba5442ca8133
+quelle: 2181594
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -52,7 +52,7 @@ Keine eigenen. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie l
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die Apps **API** und **MCP** nutzen |
+| **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen; mit [Berechtigungen](../administration/berechtigungen/atrion_permissions.md) nur die Mandate der eigenen Verwaltungen |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die Apps **Berechtigungen**, **API** und **MCP** nutzen; sieht alle Mandate |
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.
