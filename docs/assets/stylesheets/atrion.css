@@ -259,3 +259,11 @@ code, kbd, pre { font-family: var(--md-code-font-family); }
 .md-typeset table:not([class]) code { white-space: nowrap; word-break: normal; }
 .md-typeset__table { width: 100%; }
 .md-typeset__table table:not([class]) { display: table; width: 100%; }
+/* Startseite: eine Karte pro Zeile über die ganze Breite */
+.atrion-karten--zeilen { grid-template-columns: 1fr; gap: 0.8rem; }
+.md-typeset .atrion-karten--zeilen a { display: flex; align-items: baseline; gap: 2rem; padding-top: 1.2rem; padding-bottom: 1.2rem; }
+.atrion-karten--zeilen strong { flex: 0 0 9rem; margin-bottom: 0; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .atrion-karten--zeilen a { display: block; }
+  .atrion-karten--zeilen strong { margin-bottom: 0.5rem; }
+}
