@@ -4,7 +4,7 @@
 
 {% block htmltitle %}
   {%- if startseite %}
-  <title>{{ config.site_name }}: atrion einrichten und bedienen</title>
+  <title>{{ config.site_name }}: {{ config.extra.slogan }}</title>
   {%- elif page.title %}
   <title>{{ page.title | striptags }} · {{ config.site_name }}</title>
   {%- else %}
@@ -18,7 +18,7 @@
   {%- set bild = config.site_url ~ "assets/images/social.png" %}
   <meta property="og:type" content="{{ 'website' if startseite else 'article' }}">
   <meta property="og:site_name" content="{{ config.site_name }}">
-  <meta property="og:locale" content="de_CH">
+  <meta property="og:locale" content="{{ config.extra.locale }}">
   <meta property="og:title" content="{{ titel | e }}">
   <meta property="og:description" content="{{ text | e }}">
   {%- if page.canonical_url %}
@@ -27,15 +27,15 @@
   <meta property="og:image" content="{{ bild }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="atrion Dokumentation">
+  <meta property="og:image:alt" content="{{ config.site_name }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ titel | e }}">
   <meta name="twitter:description" content="{{ text | e }}">
   <meta name="twitter:image" content="{{ bild }}">
   {%- if startseite %}
-  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "codebar Solutions AG", "url": "https://www.codebar.ch"}} | tojson }}</script>
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": config.extra.inlanguage, "publisher": {"@type": "Organization", "name": "codebar Solutions AG", "url": "https://www.codebar.ch"}} | tojson }}</script>
   {%- elif page.canonical_url %}
-  {%- set ns = namespace(items=[{"@type": "ListItem", "position": 1, "name": "Start", "item": config.site_url}]) %}
+  {%- set ns = namespace(items=[{"@type": "ListItem", "position": 1, "name": config.extra.start, "item": config.site_url}]) %}
   {%- for a in page.ancestors | reverse %}
     {%- if a.url or (a.children and a.children[0].url) %}
     {%- set ziel = a.canonical_url if a.canonical_url else config.site_url ~ (a.url or a.children[0].url) %}
@@ -46,9 +46,16 @@
   <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": ns.items} | tojson }}</script>
   {%- endif %}
   {#- Dieselbe Seite als Markdown für KI-Agenten, erzeugt von scripts/gen_agenten.py -#}
-  {%- set quelle = config.repo_url ~ "/edit/main/docs/" %}
-  {%- if page and page.edit_url and quelle in page.edit_url %}
+  {%- set quelle = config.extra.quelle %}
+  {%- if page and page.edit_url and quelle and quelle in page.edit_url %}
   <link rel="alternate" type="text/markdown" title="Markdown" href="{{ page.edit_url | replace(quelle, config.site_url) }}">
+  {%- endif %}
+  {#- Dieselbe Seite in den anderen Sprachen (Pfade sind überall gleich) -#}
+  {%- if page and page.canonical_url %}
+  {%- for alt in config.extra.alternate %}
+  <link rel="alternate" hreflang="{{ alt.lang }}" href="https://docs.atrion.ch{{ alt.link }}{{ page.url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="https://docs.atrion.ch/{{ page.url }}">
   {%- endif %}
   <link rel="alternate" type="text/plain" title="llms.txt" href="{{ config.site_url }}llms.txt">
   {%- if not page or not page.title %}

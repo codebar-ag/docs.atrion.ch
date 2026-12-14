@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Erzeugt die Navigation in zensical.toml aus der Ordnerstruktur unter docs/.
+"""Erzeugt die Navigation und die Konfiguration jeder Sprache aus der Ordnerstruktur.
 
 Jeder Ordner ist eine Ebene mit einer index.md. Die Reihenfolge der Unterordner und Seiten ist
 die Reihenfolge ihrer Links auf dieser index.md; was dort nicht verlinkt ist, fehlt im Menü und
-lässt die Prüfung scheitern. Seitentitel kommen aus der ersten Überschrift.
-Aufruf ohne Argument schreibt zensical.toml, mit --check prüft die CI, ob sie aktuell ist.
+lässt die Prüfung scheitern. Seitentitel kommen aus der ersten Überschrift der jeweiligen Sprache.
+
+zensical.toml ist die Konfiguration für Deutsch und die Vorlage; zensical.<sprache>.toml wird
+daraus ganz erzeugt (Texte, Ordner, Sprache, Navigation). Alle bekommen den Sprachumschalter.
+Aufruf ohne Argument schreibt die Dateien, mit --check prüft die CI, ob sie aktuell sind.
 """
-import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
-TOML = ROOT / "zensical.toml"
-OBEN = [("Start", "index.md"), ("Benutzer", "benutzer"), ("API", "api"), ("MCP", "mcp"),
-        ("Entwickler", "entwickler"), ("Installation", "installation")]
+from sprachen import QUELLE, REITER, ROOT, SITE_URL, SPRACHEN, TEXTE
+
 LINK = re.compile(r"\]\(([a-z0-9_-]+(?:/index)?\.md)\)")
 fehler = []
 
@@ -30,53 +29,100 @@ def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def ordner(pfad, tiefe):
+def ordner(docs, pfad, tiefe):
     """Einträge eines Ordners: index.md, dann Unterordner und Seiten in Link-Reihenfolge."""
     ein = "  " * tiefe
     zeilen = [f"{ein}{q(pfad + '/index.md')},"]
-    verlinkt = list(dict.fromkeys(LINK.findall((DOCS / pfad / "index.md").read_text(encoding="utf-8"))))
-    vorhanden = {d.name for d in (DOCS / pfad).glob("*.md") if d.name != "index.md"}
-    vorhanden |= {f"{d.name}/index.md" for d in (DOCS / pfad).iterdir() if d.is_dir() and (d / "index.md").is_file()}
+    verlinkt = list(dict.fromkeys(LINK.findall((docs / pfad / "index.md").read_text(encoding="utf-8"))))
+    vorhanden = {d.name for d in (docs / pfad).glob("*.md") if d.name != "index.md"}
+    vorhanden |= {f"{d.name}/index.md" for d in (docs / pfad).iterdir() if d.is_dir() and (d / "index.md").is_file()}
     for rest in sorted(vorhanden - set(verlinkt)):
-        fehler.append(f"docs/{pfad}/{rest} ist auf docs/{pfad}/index.md nicht verlinkt und fehlt im Menü")
+        fehler.append(f"{docs.relative_to(ROOT)}/{pfad}/{rest} ist auf {pfad}/index.md nicht verlinkt und fehlt im Menü")
     for ziel in verlinkt:
         if ziel not in vorhanden:
             continue
         if ziel.endswith("/index.md"):
             unter = f"{pfad}/{ziel[:-len('/index.md')]}"
-            zeilen.append(f"{ein}{{ {q(titel(DOCS / unter / 'index.md'))} = [")
-            zeilen += ordner(unter, tiefe + 1)
+            zeilen.append(f"{ein}{{ {q(titel(docs / unter / 'index.md'))} = [")
+            zeilen += ordner(docs, unter, tiefe + 1)
             zeilen.append(f"{ein}] }},")
         else:
-            zeilen.append(f"{ein}{{ {q(titel(DOCS / pfad / ziel))} = {q(pfad + '/' + ziel)} }},")
+            zeilen.append(f"{ein}{{ {q(titel(docs / pfad / ziel))} = {q(pfad + '/' + ziel)} }},")
     return zeilen
 
 
-def nav():
+def nav(sprache):
+    docs = sprache["docs"]
     zeilen = ["nav = ["]
-    for name, ziel in OBEN:
+    for ziel, namen in REITER:
+        name = namen[sprache["code"]]
         if ziel.endswith(".md"):
             zeilen.append(f"  {{ {q(name)} = {q(ziel)} }},")
             continue
         zeilen.append(f"  {{ {q(name)} = [")
-        zeilen += ordner(ziel, 2)
+        zeilen += ordner(docs, ziel, 2)
         zeilen.append("  ] },")
     zeilen.append("]")
     return "\n".join(zeilen)
 
 
+def sprachblock(sprache):
+    """Sprachumschalter und Basis für den Markdown-Link der Seiten (overrides/main.html)."""
+    quelle = sprache["docs"].relative_to(ROOT).as_posix()
+    teile = ["# SPRACHEN-START (von scripts/gen_nav.py erzeugt)", "[project.extra]",
+             f'quelle = "https://github.com/codebar-ag/docs.atrion.ch/edit/main/{quelle}/"']
+    for schluessel in ("slogan", "locale", "inlanguage", "start"):
+        teile.append(f"{schluessel} = {q(TEXTE[sprache['code']][schluessel])}")
+    teile.append("")
+    for s in SPRACHEN:
+        teile += ["[[project.extra.alternate]]", f"name = {q(s['name'])}", f'link = "/{s["pfad"]}"',
+                  f'lang = "{s["code"]}"', ""]
+    teile.append("# SPRACHEN-ENDE")
+    return "\n".join(teile)
+
+
+def konfig(vorlage, sprache):
+    code, t = sprache["code"], TEXTE[sprache["code"]]
+    text = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", lambda m: m.group(1) + nav(sprache) + m.group(2),
+                  vorlage, flags=re.S)
+    text = re.sub(r"\n*# SPRACHEN-START.*?# SPRACHEN-ENDE\n?", "\n", text, flags=re.S).rstrip() + "\n\n" + sprachblock(sprache) + "\n"
+    if sprache is QUELLE:
+        return text
+    quelle = sprache["docs"].relative_to(ROOT).as_posix()
+
+    def setze(schluessel, wert, txt):
+        neu, n = re.subn(rf"^{re.escape(schluessel)} = .*$", lambda _: f"{schluessel} = {wert}", txt, count=1, flags=re.M)
+        if not n:
+            sys.exit(f"{schluessel} fehlt in zensical.toml")
+        return neu
+
+    text = setze("site_name", q(t["site_name"]), text)
+    text = setze("site_description", q(t["site_description"]), text)
+    text = setze("site_url", q(f"{SITE_URL}{sprache['pfad']}") + f'\ndocs_dir = "{quelle}"\nsite_dir = "site/{code}"', text)
+    text = setze("edit_uri", q(f"edit/main/{quelle}/"), text)
+    text = setze("copyright", q(t["copyright"]), text)
+    text = setze("language", q(code), text)
+    text = setze("pymdownx.snippets.base_path", f'["{quelle}/assets/illustration"]', text)
+    text = text.replace(f'toggle.name = {q(TEXTE["de"]["dunkel"])}', f'toggle.name = {q(t["dunkel"])}')
+    text = text.replace(f'toggle.name = {q(TEXTE["de"]["hell"])}', f'toggle.name = {q(t["hell"])}')
+    kopf = f"# Erzeugt von scripts/gen_nav.py aus zensical.toml für {sprache['name']}, bitte nicht von Hand ändern.\n"
+    return kopf + text
+
+
 def main():
-    text = TOML.read_text(encoding="utf-8")
-    neu = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", lambda m: m.group(1) + nav() + m.group(2), text, flags=re.S)
+    vorlage = QUELLE["konfig"].read_text(encoding="utf-8")
+    ausgabe = {s["konfig"]: konfig(vorlage, s) for s in SPRACHEN if s["docs"].is_dir()}
     if fehler:
         sys.exit("\n".join(fehler))
     if "--check" in sys.argv:
-        if neu != text:
-            sys.exit("Navigation in zensical.toml ist veraltet. Bitte python scripts/gen_nav.py ausführen.")
-        print("OK: Navigation aktuell.")
-    else:
-        TOML.write_text(neu, encoding="utf-8")
-        print("Navigation geschrieben.")
+        alt = [p.name for p, t in ausgabe.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
+        if alt:
+            sys.exit("Navigation veraltet: " + ", ".join(alt) + ". Bitte python scripts/gen_nav.py ausführen.")
+        print(f"OK: Navigation aktuell ({len(ausgabe)} Sprachen).")
+        return
+    for p, t in ausgabe.items():
+        p.write_text(t, encoding="utf-8")
+    print(f"Navigation geschrieben: {', '.join(p.name for p in ausgabe)}.")
 
 
 if __name__ == "__main__":
