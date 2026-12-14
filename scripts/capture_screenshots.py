@@ -320,7 +320,7 @@ class Aufnahme:
 
     def formular(self, name="Jutta Musterfrau"):
         self.liste()
-        self.page.click(f".o_data_row:has-text('{name}') td.o_data_cell >> nth=0")
+        self.page.click(f".o_data_row:has-text({json.dumps(name)}) td.o_data_cell >> nth=0")
         self.page.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000)
         self.ruhe(1200)
 
@@ -497,9 +497,9 @@ def passkeys(a):
         a.rpc("auth.passkey.key", "unlink", [alte])
     a.passkey_geraet()
     a.praeferenzen("Security")
-    p.hover(f".modal-content button:has-text('{T('Add Passkey', 'auth_passkey')}')")
+    p.hover(f".modal-content button:has-text({json.dumps(T('Add Passkey', 'auth_passkey'))})")
     a.bild("passkey-einrichten", 1, "reiter-sicherheit")
-    p.click(f".modal-content button:has-text('{T('Add Passkey', 'auth_passkey')}')"); a.ruhe(1500)
+    p.click(f".modal-content button:has-text({json.dumps(T('Add Passkey', 'auth_passkey'))})"); a.ruhe(1500)
     a.identitaet()
     p.locator(".modal-content input[type=text]").last.fill(L("MacBook von Max")); a.ruhe(400)
     a.bild("passkey-einrichten", 2, "name")
@@ -634,7 +634,7 @@ def filtern(a):
     a.liste()
     a.suchpanel()
     a.bild("filtern", 1, "filter-oeffnen")
-    p.click(f".o_filter_menu .o_menu_item:has-text('{T('Inactive Users', 'base')}')"); a.ruhe(1200)
+    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'))})"); a.ruhe(1200)
     a.bild("filtern", 2, "gefiltert")
 
 
@@ -656,7 +656,7 @@ def favoriten(a):
     p = a.neu()
     a.liste()
     a.suchpanel()
-    p.click(f".o_filter_menu .o_menu_item:has-text('{T('Inactive Users', 'base')}')"); a.ruhe(1000)
+    p.click(f".o_filter_menu .o_menu_item:has-text({json.dumps(T('Inactive Users', 'base'))})"); a.ruhe(1000)
     p.click(".o_favorite_menu .o_add_favorite"); a.ruhe(800)
     inp = p.locator(".o_favorite_menu input[type=text]").first
     inp.fill(L("Inaktive Personen")); a.ruhe(400)
@@ -811,7 +811,7 @@ def discuss(a):
     a.gehe("/odoo/discuss", ".o-mail-Discuss")
     p.click(".o-mail-Discuss :text('Eva Schneider')"); a.ruhe(1200)
     a.bild("discuss", 1, "direktnachricht")
-    p.click(f".o-mail-MessagingMenu-tab:has-text('{T('Channels', 'mail')}')"); a.ruhe(800)
+    p.click(f".o-mail-MessagingMenu-tab:has-text({json.dumps(T('Channels', 'mail'))})"); a.ruhe(800)
     p.locator(".o-mail-NotificationItem").first.click(); a.ruhe(1500)
     a.bild("discuss", 2, "kanal")
 
@@ -846,7 +846,7 @@ def passwort_fuer_andere_zuruecksetzen(a):
 # atrion: Mandate, Parteien, Kontakte, Organisation (Daten aus scripts/seed_docs_db.py)
 
 def mandat_zeile(a, text):
-    a.page.locator(f".o_data_row:has-text('{text}') td.o_data_cell").nth(1).click()
+    a.page.locator(f".o_data_row:has-text({json.dumps(text)}) td.o_data_cell").nth(1).click()
     a.page.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000)
     a.ruhe(1200)
 

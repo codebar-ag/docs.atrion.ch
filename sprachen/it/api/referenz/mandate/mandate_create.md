@@ -1,5 +1,5 @@
 ---
-description: "atrion API mandate_create (POST /mandates): Creates a mandate."
+description: "atrion API mandate_create (POST /mandates): Crea un mandato."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API mandate_create (POST /mandates): Creates a mandate."
 
 `POST /api/atrion/v1/mandates`
 
-Creates a mandate. With dry_run it only checks and returns all errors.
+Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,49 +21,49 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `legal_owner` | object |  | Who owns the property: exactly one of contact (a person or company) and party (e.g. a community of owners). Changing it later is recorded in the history. |
-| `legal_owner.contact` | object |  | An existing contact (id) or the data of a new one. |
-| `legal_owner.contact.id` | integer |  | Id of an existing contact; leave out to create one. |
-| `legal_owner.contact.name` | string |  | Name of a company, or the full name of a person. |
-| `legal_owner.contact.first_name` | string |  | First name of a person. |
-| `legal_owner.contact.last_name` | string |  | Last name of a person. |
-| `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.gender` | Valore: id o codice (`female`, `male`, `other`) |  | Gender of a person: id or code. |
-| `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
-| `legal_owner.contact.street` | string |  | Street. |
-| `legal_owner.contact.house_number` | string |  | House number. |
-| `legal_owner.contact.zip` | string |  | Postcode. |
-| `legal_owner.contact.city` | string |  | Place. |
-| `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
-| `legal_owner.party` | object |  | An existing party (id) or the data of a new one. |
-| `legal_owner.party.id` | integer |  | Id of an existing party; leave out to create one. |
-| `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
-| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of a new community: id or code. |
-| `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `legal_owner.party.contact_id` | integer |  | For type individual or company: the existing contact. |
-| `legal_owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
-| `legal_owner.party.members` | Elenco di object |  | Members of a new community. |
-| `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
-| `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) | sì | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
-| `date_start` | date |  | Start of management; default today. |
-| `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate. |
-| `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
-| `management_unit` | Valore: id o codice |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
-| `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
-| `vat_option` | boolean |  | Opted for VAT |
-| `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
-| `team` | Valore: id o codice |  | The team that looks after this mandate. |
+| `legal_owner` | object |  | A chi appartiene l'immobile: esattamente uno tra contact (una persona o un'azienda) e party (p. es. una comunione di proprietari). Una modifica successiva viene registrata nella cronologia. |
+| `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
+| `legal_owner.contact.id` | integer |  | Id di un contatto esistente; da omettere per crearne uno. |
+| `legal_owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
+| `legal_owner.contact.first_name` | string |  | Nome di una persona. |
+| `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
+| `legal_owner.contact.is_company` | boolean |  | True per un'azienda. |
+| `legal_owner.contact.gender` | Valore: id o codice (`female`, `male`, `other`) |  | Sesso di una persona: id o codice. |
+| `legal_owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
+| `legal_owner.contact.street` | string |  | Via. |
+| `legal_owner.contact.house_number` | string |  | Numero civico. |
+| `legal_owner.contact.zip` | string |  | NPA. |
+| `legal_owner.contact.city` | string |  | Località. |
+| `legal_owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
+| `legal_owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
+| `legal_owner.party.id` | integer |  | Id di una parte esistente; da omettere per crearne una. |
+| `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
+| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `legal_owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `legal_owner.party.contact_id` | integer |  | Per il tipo persona o azienda: il contatto esistente. |
+| `legal_owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
+| `legal_owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
+| `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Modificabile solo in bozza. |
+| `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) | sì | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
+| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
+| `date_end` | date |  | Fine dell'amministrazione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator e l'importazione. In seguito solo tramite mandate.terminate. |
+| `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Perché il mandato termina: id o codice di atrion.master.termination.reason; alla creazione solo insieme a date_end. |
+| `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
+| `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
+| `vat_option` | boolean |  | Opzione IVA |
+| `vat_number` | string |  | Numero IVA della società del mandato. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_date` | date-time |  | Importato il |
+| `team` | Valore: id o codice |  | Il team che segue questo mandato. |

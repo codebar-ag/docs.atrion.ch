@@ -8,15 +8,15 @@ description: "atrion API-Referenz: Kontakte und Adressen. Jede Operation auf ein
 Personen und Firmen mit ihren weiteren Adressen.
 
 <div class="atrion-karten" markdown>
-[**contact_search** `GET /contacts` Searches contacts by filter, free text and sort.](contact_search.md)
-[**contact_create** `POST /contacts` Creates a contact.](contact_create.md)
-[**contact_read** `GET /contacts/{id}` Reads one contact by its id with all fields the API shows.](contact_read.md)
-[**contact_update** `PATCH /contacts/{id}` Changes fields of a contact.](contact_update.md)
-[**contact_archive** `POST /contacts/{id}/archive` Archives a contact.](contact_archive.md)
-[**contact_move** `POST /contacts/{id}/move` Moves a contact to a new main address from a date on.](contact_move.md)
-[**address_search** `GET /addresses` Searches addresses by filter, free text and sort.](address_search.md)
-[**address_create** `POST /addresses` Creates a address.](address_create.md)
-[**address_read** `GET /addresses/{id}` Reads one address by its id with all fields the API shows.](address_read.md)
-[**address_update** `PATCH /addresses/{id}` Changes fields of a address.](address_update.md)
-[**address_archive** `POST /addresses/{id}/archive` Archives a address.](address_archive.md)
+[**contact_search** `GET /contacts` Sucht Kontakte nach Filter, Freitext und Sortierung.](contact_search.md)
+[**contact_create** `POST /contacts` Legt einen Kontakt an.](contact_create.md)
+[**contact_read** `GET /contacts/{id}` Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt.](contact_read.md)
+[**contact_update** `PATCH /contacts/{id}` Ändert Felder des Kontakts.](contact_update.md)
+[**contact_archive** `POST /contacts/{id}/archive` Archiviert einen Kontakt.](contact_archive.md)
+[**contact_move** `POST /contacts/{id}/move` Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse.](contact_move.md)
+[**address_search** `GET /addresses` Sucht Adressen nach Filter, Freitext und Sortierung.](address_search.md)
+[**address_create** `POST /addresses` Legt eine Adresse an.](address_create.md)
+[**address_read** `GET /addresses/{id}` Liest eine Adresse über die Id, mit allen Feldern, die die API zeigt.](address_read.md)
+[**address_update** `PATCH /addresses/{id}` Ändert Felder der Adresse.](address_update.md)
+[**address_archive** `POST /addresses/{id}/archive` Archiviert eine Adresse.](address_archive.md)
 </div>

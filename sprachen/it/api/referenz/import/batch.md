@@ -1,5 +1,5 @@
 ---
-description: "atrion API batch (POST /batch): Run up to 500 operations"
+description: "atrion API batch (POST /batch): Eseguire fino a 500 operazioni"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API batch (POST /batch): Run up to 500 operations"
 
 `POST /api/atrion/v1/batch`
 
-The entries run in order, each in its own savepoint: a failed entry does not stop the others. One result per entry. A rate limit counts the batch once.
+Le voci vengono eseguite in ordine, ognuna nel proprio savepoint: una voce non riuscita non ferma le altre. Un risultato per voce. Un limite di richieste conta il lotto una sola volta.
 
 | Proprietà | Valore |
 |---|---|
@@ -20,13 +20,13 @@ The entries run in order, each in its own savepoint: a failed entry does not sto
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `entries` | Elenco di object | sì |  |
-| `import_run` | integer |  | Id of a running import run: every entry belongs to it. Same as header atrion-Import-Run. |
+| `import_run` | integer |  | Id di un'esecuzione di importazione in corso: ogni voce vi appartiene. Come l'header atrion-Import-Run. |

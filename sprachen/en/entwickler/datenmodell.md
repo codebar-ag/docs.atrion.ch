@@ -221,7 +221,7 @@ atrion: management unit. Module `atrion, atrion_permissions`, inherits `atrion.m
 
 ### atrion.team
 
-atrion: team. Module `atrion_permissions`.
+atrion: team. Module `atrion_permissions`, inherits `atrion.import.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Deletes the records one import run created (memberships, mandates with their company, parties, …"
+description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Elimina i record creati da un'esecuzione di importazione (appartenenze, mandati con la loro …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Dele
 
 `POST /api/atrion/v1/import_runs/{id}/revert`
 
-Deletes the records one import run created (memberships, mandates with their company, parties, settings, communications, bank accounts, addresses, contacts), in reverse load order. Records the run only changed stay. Only before go-live; only atrion Administrator.
+Elimina i record creati da un'esecuzione di importazione (appartenenze, mandati con la loro società, parti, impostazioni, comunicazioni, conti bancari, indirizzi, contatti), in ordine di caricamento inverso. I record che l'esecuzione ha solo modificato restano. Solo prima della messa in produzione; solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,6 +21,6 @@ Deletes the records one import run created (memberships, mandates with their com
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |

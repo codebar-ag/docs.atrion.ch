@@ -1,5 +1,5 @@
 ---
-description: "atrion API management_unit_update (PATCH /management_units/{id}): Changes fields of a management unit."
+description: "atrion API management_unit_update (PATCH /management_units/{id}): Ändert Felder der Verwaltung."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 
 `PATCH /api/atrion/v1/management_units/{id}`
 
-Changes fields of a management unit. Fields left out stay as they are.
+Ändert Felder der Verwaltung. Weggelassene Felder bleiben, wie sie sind.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,18 +21,18 @@ Changes fields of a management unit. Fields left out stay as they are.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | Abfrage |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
+| `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
+| `code` | string |  | Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. |
 | `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
-| `address_contact` | Wert: Id oder Code |  | Address and sender of letters from this unit. |
-| `users` | Liste von Wert: Id oder Code |  | atrion Users who see the mandates of this management unit. |
-| `teams` | Liste von Wert: Id oder Code |  | The teams that work for this management unit. |
+| `sequence` | integer |  | Reihenfolge |
+| `address_contact` | Wert: Id oder Code |  | Adresse und Absender der Briefe dieser Verwaltung. |
+| `users` | Liste von Wert: Id oder Code |  | atrion User, die die Mandate dieser Verwaltung sehen. |
+| `teams` | Liste von Wert: Id oder Code |  | Die Teams, die für diese Verwaltung arbeiten. |

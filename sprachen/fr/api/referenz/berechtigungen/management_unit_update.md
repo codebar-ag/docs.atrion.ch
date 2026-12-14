@@ -1,5 +1,5 @@
 ---
-description: "atrion API management_unit_update (PATCH /management_units/{id}): Changes fields of a management unit."
+description: "atrion API management_unit_update (PATCH /management_units/{id}): Modifie des champs de la gérance."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 
 `PATCH /api/atrion/v1/management_units/{id}`
 
-Changes fields of a management unit. Fields left out stay as they are.
+Modifie des champs de la gérance. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,18 +21,18 @@ Changes fields of a management unit. Fields left out stay as they are.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
-| `address_contact` | Valeur : id ou code |  | Address and sender of letters from this unit. |
-| `users` | Liste de Valeur : id ou code |  | atrion Users who see the mandates of this management unit. |
-| `teams` | Liste de Valeur : id ou code |  | The teams that work for this management unit. |
+| `code` | string |  | Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `name` | string |  | Nom |
+| `sequence` | integer |  | Séquence |
+| `address_contact` | Valeur : id ou code |  | Adresse et expéditeur des lettres de cette gérance. |
+| `users` | Liste de Valeur : id ou code |  | Les atrion User qui voient les mandats de cette gérance. |
+| `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance. |

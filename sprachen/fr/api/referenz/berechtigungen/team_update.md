@@ -1,5 +1,5 @@
 ---
-description: "atrion API team_update (PATCH /teams/{id}): Changes fields of a team."
+description: "atrion API team_update (PATCH /teams/{id}): Modifie des champs de l'équipe."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API team_update (PATCH /teams/{id}): Changes fields of a te
 
 `PATCH /api/atrion/v1/teams/{id}`
 
-Changes fields of a team. Fields left out stay as they are.
+Modifie des champs de l'équipe. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,21 +21,21 @@ Changes fields of a team. Fields left out stay as they are.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
-| `responsible_user` | Valeur : id ou code |  | Responsible |
-| `clerk_user` | Valeur : id ou code |  | Clerk |
-| `members` | Liste de Valeur : id ou code |  | Members |
-| `management_units` | Liste de Valeur : id ou code |  | The management units the team works for. |
-| `phone` | string |  | Phone |
+| `code` | string |  | Clé courte fixe de l'équipe, p. ex. son numéro dans Rimo (``verwgebiet``). |
+| `name` | string |  | Nom |
+| `sequence` | integer |  | Séquence |
+| `responsible_user` | Valeur : id ou code |  | Responsable |
+| `clerk_user` | Valeur : id ou code |  | Gestionnaire |
+| `members` | Liste de Valeur : id ou code |  | Membres |
+| `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
+| `phone` | string |  | Téléphone |
 | `email` | string |  | E-mail |

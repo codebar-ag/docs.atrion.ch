@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_update (PATCH /addresses/{id}): Changes fields of a address."
+description: "atrion API address_update (PATCH /addresses/{id}): Modifica campi dell'indirizzo."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_update (PATCH /addresses/{id}): Changes fields 
 
 `PATCH /api/atrion/v1/addresses/{id}`
 
-Changes fields of a address. Fields left out stay as they are.
+Modifica campi dell'indirizzo. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,28 +21,28 @@ Changes fields of a address. Fields left out stay as they are.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `type` | Valore: id o codice (`invoice`, `delivery`, `other`, `correspondence`, `payout`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
-| `name` | string |  | Recipient name if different. |
-| `street` | string |  | Street Name |
-| `house_number` | string |  | House |
-| `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Valore: id o codice |  | State |
-| `country` | Valore: id o codice |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `type` | Valore: id o codice (`invoice`, `delivery`, `other`, `correspondence`, `payout`) |  | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
+| `name` | string |  | Nome del destinatario se diverso. |
+| `street` | string |  | Nome via |
+| `house_number` | string |  | Civico |
+| `house_number_suffix` | string |  | Per esempio a in 12a. |
+| `street2` | string |  | Indirizzo 2 |
+| `zip` | string |  | NPA |
+| `city` | string |  | Località |
+| `canton` | Valore: id o codice |  | Stato |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
-| `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
-| `date_start` | date |  | Valid from |
-| `date_end` | date |  | Valid until |
-| `reported_date` | date |  | When the change of address was reported. |
+| `po_box` | string |  | Casella postale |
+| `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
+| `date_start` | date |  | Valido dal |
+| `date_end` | date |  | Valido fino al |
+| `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |

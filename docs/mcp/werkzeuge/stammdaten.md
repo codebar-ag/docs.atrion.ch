@@ -9,9 +9,9 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 
 | Werkzeug | Art | Recht | Was es tut |
 |---|---|---|---|
-| `master_data_lists` | lesend | atrion User | Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
-| `master_industry_archive` | schreibend | atrion Administrator | Archives a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
-| `master_industry_create` | schreibend | atrion Administrator | Creates a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
-| `master_industry_read` | lesend | atrion User | Reads one industry or occupation by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
-| `master_industry_search` | lesend | atrion User | Searches master industries by filter, free text and sort. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
-| `master_industry_update` | schreibend | atrion Administrator | Changes fields of a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_data_lists` | lesend | atrion User | Gibt alle Stammdatenlisten von atrion auf einmal zurück: je Liste ihre Werte mit Id, Code, Bezeichnungen auf Deutsch, Französisch, Italienisch und Englisch, Position und Aktiv-Kennzeichen. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
+| `master_industry_archive` | schreibend | atrion Administrator | Archiviert eine Branche oder einen Beruf. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
+| `master_industry_create` | schreibend | atrion Administrator | Legt eine Branche oder einen Beruf an. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
+| `master_industry_read` | lesend | atrion User | Liest eine Branche oder einen Beruf über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
+| `master_industry_search` | lesend | atrion User | Sucht Branchen und Berufe nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
+| `master_industry_update` | schreibend | atrion Administrator | Ändert Felder der Branche oder des Berufs. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |

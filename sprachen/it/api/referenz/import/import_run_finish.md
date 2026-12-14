@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Finishes a running import run and stores its report: counts per kind of data, no personal data."
+description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Conclude un'esecuzione di importazione in corso e salva il suo rapporto: conteggi per tipo di …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_finish (POST /import_runs/{id}/finish): Fini
 
 `POST /api/atrion/v1/import_runs/{id}/finish`
 
-Finishes a running import run and stores its report: counts per kind of data, no personal data. Only the user who started the run or atrion Administrator.
+Conclude un'esecuzione di importazione in corso e salva il suo rapporto: conteggi per tipo di dati, nessun dato personale. Solo l'utente che ha avviato l'esecuzione o atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,12 +21,12 @@ Finishes a running import run and stores its report: counts per kind of data, no
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `report` | oggetto | sì | Counts only, per kind of data: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Names in snake_case, numbers at least 0; never values of records. |
+| `report` | oggetto | sì | Solo conteggi, per tipo di dati: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Nomi in snake_case, numeri almeno 0; mai valori di record. |

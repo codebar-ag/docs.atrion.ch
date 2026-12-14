@@ -9,16 +9,16 @@ Amministrazioni, team e quali persone lavorano per quale amministrazione (app Au
 
 | Strumento | Tipo | Diritto | Cosa fa |
 |---|---|---|---|
-| `management_unit_archive` | scrittura | atrion Administrator | Archives a management unit. ([REST](../../api/referenz/berechtigungen/management_unit_archive.md)) |
-| `management_unit_create` | scrittura | atrion Administrator | Creates a management unit. ([REST](../../api/referenz/berechtigungen/management_unit_create.md)) |
-| `management_unit_read` | lettura | atrion User | Reads one management unit by its id with all fields the API shows. ([REST](../../api/referenz/berechtigungen/management_unit_read.md)) |
-| `management_unit_search` | lettura | atrion User | Searches management units by filter, free text and sort. ([REST](../../api/referenz/berechtigungen/management_unit_search.md)) |
-| `management_unit_update` | scrittura | atrion Administrator | Changes fields of a management unit. ([REST](../../api/referenz/berechtigungen/management_unit_update.md)) |
-| `team_archive` | scrittura | atrion Administrator | Archives a team. ([REST](../../api/referenz/berechtigungen/team_archive.md)) |
-| `team_create` | scrittura | atrion Administrator | Creates a team. ([REST](../../api/referenz/berechtigungen/team_create.md)) |
-| `team_read` | lettura | atrion User | Reads one team by its id with all fields the API shows. ([REST](../../api/referenz/berechtigungen/team_read.md)) |
-| `team_search` | lettura | atrion User | Searches teams by filter, free text and sort. ([REST](../../api/referenz/berechtigungen/team_search.md)) |
-| `team_update` | scrittura | atrion Administrator | Changes fields of a team. ([REST](../../api/referenz/berechtigungen/team_update.md)) |
-| `atrion_user_read` | lettura | atrion Administrator | Reads one user by its id with all fields the API shows. ([REST](../../api/referenz/berechtigungen/atrion_user_read.md)) |
-| `atrion_user_search` | lettura | atrion Administrator | Searches atrion users by filter, free text and sort. ([REST](../../api/referenz/berechtigungen/atrion_user_search.md)) |
-| `atrion_user_update` | scrittura | atrion Administrator | Changes fields of a user. ([REST](../../api/referenz/berechtigungen/atrion_user_update.md)) |
+| `management_unit_archive` | scrittura | atrion Administrator | Archivia un'amministrazione. ([REST](../../api/referenz/berechtigungen/management_unit_archive.md)) |
+| `management_unit_create` | scrittura | atrion Administrator | Crea un'amministrazione. ([REST](../../api/referenz/berechtigungen/management_unit_create.md)) |
+| `management_unit_read` | lettura | atrion User | Legge un'amministrazione tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/berechtigungen/management_unit_read.md)) |
+| `management_unit_search` | lettura | atrion User | Cerca le amministrazioni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/berechtigungen/management_unit_search.md)) |
+| `management_unit_update` | scrittura | atrion Administrator | Modifica campi dell'amministrazione. ([REST](../../api/referenz/berechtigungen/management_unit_update.md)) |
+| `team_archive` | scrittura | atrion Administrator | Archivia un team. ([REST](../../api/referenz/berechtigungen/team_archive.md)) |
+| `team_create` | scrittura | atrion Administrator | Crea un team. ([REST](../../api/referenz/berechtigungen/team_create.md)) |
+| `team_read` | lettura | atrion User | Legge un team tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/berechtigungen/team_read.md)) |
+| `team_search` | lettura | atrion User | Cerca i team per filtro, testo libero e ordinamento. ([REST](../../api/referenz/berechtigungen/team_search.md)) |
+| `team_update` | scrittura | atrion Administrator | Modifica campi del team. ([REST](../../api/referenz/berechtigungen/team_update.md)) |
+| `atrion_user_read` | lettura | atrion Administrator | Legge un utente tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/berechtigungen/atrion_user_read.md)) |
+| `atrion_user_search` | lettura | atrion Administrator | Cerca gli utenti atrion per filtro, testo libero e ordinamento. ([REST](../../api/referenz/berechtigungen/atrion_user_search.md)) |
+| `atrion_user_update` | scrittura | atrion Administrator | Modifica campi dell'utente. ([REST](../../api/referenz/berechtigungen/atrion_user_update.md)) |

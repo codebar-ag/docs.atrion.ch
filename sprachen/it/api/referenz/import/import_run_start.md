@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_start (POST /op/import_run.start): Starts a run of the atrion importer and returns its id."
+description: "atrion API import_run_start (POST /op/import_run.start): Avvia un'esecuzione dell'importatore atrion e restituisce il suo id."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_start (POST /op/import_run.start): Starts a 
 
 `POST /api/atrion/v1/op/import_run.start`
 
-Starts a run of the atrion importer and returns its id. Send it with every batch of the run: the audit notes it on every write and import_run.revert finds the records it created. Only an API client with the import right or atrion Administrator.
+Avvia un'esecuzione dell'importatore atrion e restituisce il suo id. Inviarlo con ogni lotto dell'esecuzione: l'audit lo annota a ogni scrittura e import_run.revert trova i record creati. Solo un client API con il diritto di importazione o atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,12 +21,12 @@ Starts a run of the atrion importer and returns its id. Send it with every batch
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `source` | string: `rimo_r5`, `immotop2`, `other` | sì | Legacy system the data comes from. |
-| `kind` | string: `dry_run`, `import` | sì | dry_run when the batches are sent with dry_run, import when they are saved. |
+| `source` | string: `rimo_r5`, `immotop2`, `other` | sì | Sistema precedente da cui provengono i dati. |
+| `kind` | string: `dry_run`, `import` | sì | dry_run quando i lotti sono inviati con dry_run, import quando vengono salvati. |

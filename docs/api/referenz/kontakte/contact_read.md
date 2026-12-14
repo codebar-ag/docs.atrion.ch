@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_read (GET /contacts/{id}): Reads one contact by its id with all fields the API shows."
+description: "atrion API contact_read (GET /contacts/{id}): Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_read (GET /contacts/{id}): Reads one contact by
 
 `GET /api/atrion/v1/contacts/{id}`
 
-Reads one contact by its id with all fields the API shows.
+Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one contact by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

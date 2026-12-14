@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_data_lists (POST /op/master_data.lists): Returns every master data list of atrion at once: per list its values with id, code, labels in …"
+description: "atrion API master_data_lists (POST /op/master_data.lists): Restituisce tutti gli elenchi di dati di base di atrion in una volta: per elenco i suoi valori …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_data_lists (POST /op/master_data.lists): Returns
 
 `POST /api/atrion/v1/op/master_data.lists`
 
-Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag. The importer checks its code mappings against it.
+Restituisce tutti gli elenchi di dati di base di atrion in una volta: per elenco i suoi valori con id, codice, etichette in tedesco, francese, italiano e inglese, posizione e indicatore attivo. L'importatore vi verifica le sue corrispondenze di codici.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,5 +21,5 @@ Returns every master data list of atrion at once: per list its values with id, c
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |

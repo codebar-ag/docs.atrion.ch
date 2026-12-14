@@ -1,5 +1,5 @@
 ---
-description: "atrion API mandate_activate (POST /mandates/{id}/activate): Activates a mandate in draft after checking its basic data (name, address, start)."
+description: "atrion API mandate_activate (POST /mandates/{id}/activate): Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API mandate_activate (POST /mandates/{id}/activate): Activa
 
 `POST /api/atrion/v1/mandates/{id}/activate`
 
-Activates a mandate in draft after checking its basic data (name, address, start). Returns all missing data at once. Only atrion Administrator and the import.
+Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind. Gibt alle fehlenden Angaben auf einmal zurück. Nur atrion Administrator und der Import.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,6 +21,6 @@ Activates a mandate in draft after checking its basic data (name, address, start
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |

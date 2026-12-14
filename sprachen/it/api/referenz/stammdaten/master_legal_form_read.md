@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_legal_form_read (GET /master_legal_forms/{id}): Reads one legal form by its id with all fields the API shows."
+description: "atrion API master_legal_form_read (GET /master_legal_forms/{id}): Legge una forma giuridica tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_legal_form_read (GET /master_legal_forms/{id}): 
 
 `GET /api/atrion/v1/master_legal_forms/{id}`
 
-Reads one legal form by its id with all fields the API shows.
+Legge una forma giuridica tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,4 +21,4 @@ Reads one legal form by its id with all fields the API shows.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
+| `id` | percorso | sì | Id del record. |

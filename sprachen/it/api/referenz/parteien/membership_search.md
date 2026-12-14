@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_search (GET /memberships): Searches memberships by filter, free text and sort."
+description: "atrion API membership_search (GET /memberships): Cerca le appartenenze per filtro, testo libero e ordinamento."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_search (GET /memberships): Searches membersh
 
 `GET /api/atrion/v1/memberships`
 
-Searches memberships by filter, free text and sort. Returns one page and a cursor for the next.
+Cerca le appartenenze per filtro, testo libero e ordinamento. Restituisce una pagina e un cursore per la successiva.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,10 +21,10 @@ Searches memberships by filter, free text and sort. Returns one page and a curso
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the membership. |
-| `sort` | query |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | query |  | Entries per page, at most 200. |
-| `cursor` | query |  | next_cursor of the previous page, to get the next one. |
-| `at` | query |  | Key date: only memberships active on that day, e.g. who was a member on 1 March 2027. |
+| `text` | query |  | Testo libero, cercato nel nome dell'appartenenza. |
+| `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
+| `limit` | query |  | Voci per pagina, al massimo 200. |
+| `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
+| `at` | query |  | Data di riferimento: solo le appartenenze attive quel giorno, p. es. chi era membro il 1° marzo 2027. |
 
 **Filtri:** `filter[party]`, `filter[contact]`, `filter[role]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

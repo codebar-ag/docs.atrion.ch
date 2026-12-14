@@ -1,5 +1,5 @@
 ---
-description: "atrion API data_status (POST /op/data.status): Tells whether atrion is live (data.go_live done), and since when; before it data can be reset."
+description: "atrion API data_status (POST /op/data.status): Indique si atrion est en service (data.go_live effectué) et depuis quand ; avant, les données peuvent être …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API data_status (POST /op/data.status): Tells whether atrio
 
 `POST /api/atrion/v1/op/data.status`
 
-Tells whether atrion is live (data.go_live done), and since when; before it data can be reset.
+Indique si atrion est en service (data.go_live effectué) et depuis quand ; avant, les données peuvent être réinitialisées.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,5 +21,5 @@ Tells whether atrion is live (data.go_live done), and since when; before it data
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |

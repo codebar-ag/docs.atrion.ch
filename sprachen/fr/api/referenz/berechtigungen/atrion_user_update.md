@@ -1,5 +1,5 @@
 ---
-description: "atrion API atrion_user_update (PATCH /atrion_users/{id}): Changes fields of a user."
+description: "atrion API atrion_user_update (PATCH /atrion_users/{id}): Modifie des champs de l'utilisateur."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API atrion_user_update (PATCH /atrion_users/{id}): Changes 
 
 `PATCH /api/atrion/v1/atrion_users/{id}`
 
-Changes fields of a user. Fields left out stay as they are.
+Modifie des champs de l'utilisateur. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,14 +21,14 @@ Changes fields of a user. Fields left out stay as they are.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `management_units` | Liste de Valeur : id ou code |  | An atrion User sees the mandates of these management units only. |
-| `teams` | Liste de Valeur : id ou code |  | The teams the user is a member of. |
+| `management_units` | Liste de Valeur : id ou code |  | Un atrion User ne voit que les mandats de ces gérances. |
+| `teams` | Liste de Valeur : id ou code |  | Les équipes dont l'utilisateur est membre. |

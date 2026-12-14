@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_search (GET /import_runs): Searches import runs by filter, free text and sort."
+description: "atrion API import_run_search (GET /import_runs): Cerca le esecuzioni di importazione per filtro, testo libero e ordinamento."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_search (GET /import_runs): Searches import r
 
 `GET /api/atrion/v1/import_runs`
 
-Searches import runs by filter, free text and sort. Returns one page and a cursor for the next.
+Cerca le esecuzioni di importazione per filtro, testo libero e ordinamento. Restituisce una pagina e un cursore per la successiva.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,9 +21,9 @@ Searches import runs by filter, free text and sort. Returns one page and a curso
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the import run. |
-| `sort` | query |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | query |  | Entries per page, at most 200. |
-| `cursor` | query |  | next_cursor of the previous page, to get the next one. |
+| `text` | query |  | Testo libero, cercato nel nome dell'esecuzione di importazione. |
+| `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
+| `limit` | query |  | Voci per pagina, al massimo 200. |
+| `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
 **Filtri:** `filter[source]`, `filter[kind]`, `filter[state]`, `filter[date_start]`, `filter[date_end]`, `filter[user]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

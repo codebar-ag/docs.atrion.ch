@@ -1,5 +1,5 @@
 ---
-description: "atrion API data_go_live (POST /op/data.go_live): Ends the takeover of the legacy data: once and irreversibly."
+description: "atrion API data_go_live (POST /op/data.go_live): Termine la reprise des anciennes données : une seule fois et de manière irréversible."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API data_go_live (POST /op/data.go_live): Ends the takeover
 
 `POST /api/atrion/v1/op/data.go_live`
 
-Ends the takeover of the legacy data: once and irreversibly. Afterwards data.reset and import_run.revert refuse. Only atrion Administrator.
+Termine la reprise des anciennes données : une seule fois et de manière irréversible. Ensuite, data.reset et import_run.revert refusent. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,11 +21,11 @@ Ends the takeover of the legacy data: once and irreversibly. Afterwards data.res
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `database` | string | oui | Name of the database, as a confirmation that the right atrion is meant. |
+| `database` | string | oui | Nom de la base de données, pour confirmer qu'il s'agit du bon atrion. |

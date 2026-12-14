@@ -9,11 +9,11 @@ Importazioni per la migrazione da un sistema precedente e chiamate cumulative. I
 
 | Strumento | Tipo | Diritto | Cosa fa |
 |---|---|---|---|
-| `import_run_finish` | scrittura | atrion User | Finishes a running import run and stores its report: counts per kind of data, no personal data. ([REST](../../api/referenz/import/import_run_finish.md)) |
-| `import_run_read` | lettura | atrion User | Reads one import run by its id with all fields the API shows. ([REST](../../api/referenz/import/import_run_read.md)) |
-| `import_run_revert` | scrittura | atrion Administrator | Deletes the records one import run created (memberships, mandates with their company, parties, settings, communications, bank accounts, addresses, contacts), in reverse load order. ([REST](../../api/referenz/import/import_run_revert.md)) |
-| `import_run_search` | lettura | atrion User | Searches import runs by filter, free text and sort. ([REST](../../api/referenz/import/import_run_search.md)) |
-| `import_run_start` | scrittura | atrion User | Starts a run of the atrion importer and returns its id. ([REST](../../api/referenz/import/import_run_start.md)) |
-| `data_go_live` | scrittura | atrion Administrator | Ends the takeover of the legacy data: once and irreversibly. ([REST](../../api/referenz/import/data_go_live.md)) |
-| `data_reset` | scrittura | atrion Administrator | Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units and industries the import brought. ([REST](../../api/referenz/import/data_reset.md)) |
-| `data_status` | lettura | atrion User | Tells whether atrion is live (data.go_live done), and since when; before it data can be reset. ([REST](../../api/referenz/import/data_status.md)) |
+| `import_run_finish` | scrittura | atrion User | Conclude un'esecuzione di importazione in corso e salva il suo rapporto: conteggi per tipo di dati, nessun dato personale. ([REST](../../api/referenz/import/import_run_finish.md)) |
+| `import_run_read` | lettura | atrion User | Legge un'esecuzione di importazione tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/import/import_run_read.md)) |
+| `import_run_revert` | scrittura | atrion Administrator | Elimina i record creati da un'esecuzione di importazione (appartenenze, mandati con la loro società, parti, impostazioni, comunicazioni, conti bancari, indirizzi, contatti), in ordine di caricamento inverso. ([REST](../../api/referenz/import/import_run_revert.md)) |
+| `import_run_search` | lettura | atrion User | Cerca le esecuzioni di importazione per filtro, testo libero e ordinamento. ([REST](../../api/referenz/import/import_run_search.md)) |
+| `import_run_start` | scrittura | atrion User | Avvia un'esecuzione dell'importatore atrion e restituisce il suo id. ([REST](../../api/referenz/import/import_run_start.md)) |
+| `data_go_live` | scrittura | atrion Administrator | Conclude la ripresa dei dati precedenti: una sola volta e in modo irreversibile. ([REST](../../api/referenz/import/data_go_live.md)) |
+| `data_reset` | scrittura | atrion Administrator | Elimina tutti i dati aziendali di atrion prima della messa in produzione: appartenenze, mandati con la loro società, parti, contatti con indirizzi, comunicazioni e conti bancari, nonché le amministrazioni e i rami portati dall'importazione. ([REST](../../api/referenz/import/data_reset.md)) |
+| `data_status` | lettura | atrion User | Indica se atrion è in produzione (data.go_live eseguito) e da quando; prima i dati possono essere reimpostati. ([REST](../../api/referenz/import/data_status.md)) |

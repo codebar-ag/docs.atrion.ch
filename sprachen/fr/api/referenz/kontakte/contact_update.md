@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_update (PATCH /contacts/{id}): Changes fields of a contact."
+description: "atrion API contact_update (PATCH /contacts/{id}): Modifie des champs du contact."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_update (PATCH /contacts/{id}): Changes fields o
 
 `PATCH /api/atrion/v1/contacts/{id}`
 
-Changes fields of a contact. Fields left out stay as they are.
+Modifie des champs du contact. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,53 +21,53 @@ Changes fields of a contact. Fields left out stay as they are.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `communications` | Liste de object |  | The complete list: entries with id change, without id are added, missing ones archived. |
-| `bank_accounts` | Liste de object |  | The complete list: entries with id change, without id are added, missing ones archived. |
-| `name` | string |  | Full name; for people composed from first and last name when left out. |
-| `company` | Valeur : id ou code |  | Company this person is a contact person of. |
-| `search_key` | string |  | Short name to find the contact quickly. |
-| `first_name` | string |  | First name |
-| `last_name` | string |  | Last name |
-| `name_addition` | string |  | Extra line in the address block. |
-| `nickname` | string |  | Nickname |
-| `academic_title` | string |  | For example Dr. or Prof. |
-| `industry` | Valeur : id ou code |  | Industry or occupation: id or code of atrion.master.industry (Stammdaten). |
-| `gender` | Valeur : id ou code (`female`, `male`, `other`) |  | Gender |
-| `date_of_birth` | date |  | Date of birth |
-| `date_of_death` | date |  | Date of death |
-| `nationality` | Valeur : id ou code |  | Nationality: id or ISO 3166 code of the country, e.g. CH. |
-| `place_of_origin` | string |  | Place of origin |
-| `canton_of_origin` | Valeur : id ou code |  | Canton of origin |
-| `marital_status` | Valeur : id ou code (`single`, `married`, `registered_partnership`, `divorced`, `widowed`) |  | Marital status |
-| `occupation` | string |  | Job Position |
-| `employer` | string |  | Employer |
-| `residence_permit` | Valeur : id ou code (`l`, `b`, `c`, `ci`, `g`) |  | Residence permit |
-| `residence_permit_until` | date |  | Residence permit until |
-| `legal_form` | Valeur : id ou code (`ag`, `gmbh`, `cooperative`, `association`, `foundation`, `sole_proprietorship`, `partnership`, `public_body`, `other`) |  | Legal form |
-| `business_uid` | string |  | Swiss business identification number, CHE-123.456.789. |
-| `vat_number` | string |  | You can use '/' to indicate that the customer has no Tax ID. |
-| `commercial_register` | string |  | Commercial register number |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
-| `tags` | Liste de Valeur : id ou code |  | Tags |
+| `communications` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `bank_accounts` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `name` | string |  | Nom complet ; pour les personnes, composé du prénom et du nom s'il est omis. |
+| `company` | Valeur : id ou code |  | Entreprise dont cette personne est l'interlocuteur. |
+| `search_key` | string |  | Nom court pour trouver rapidement le contact. |
+| `first_name` | string |  | Prénom |
+| `last_name` | string |  | Nom |
+| `name_addition` | string |  | Ligne supplémentaire dans le bloc d'adresse. |
+| `nickname` | string |  | Nom usuel |
+| `academic_title` | string |  | Par exemple Dr ou Prof. |
+| `industry` | Valeur : id ou code |  | Branche ou profession : id ou code de atrion.master.industry (données de base). |
+| `gender` | Valeur : id ou code (`female`, `male`, `other`) |  | Sexe |
+| `date_of_birth` | date |  | Date de naissance |
+| `date_of_death` | date |  | Date de décès |
+| `nationality` | Valeur : id ou code |  | Nationalité : id ou code ISO 3166 du pays, p. ex. CH. |
+| `place_of_origin` | string |  | Lieu d'origine |
+| `canton_of_origin` | Valeur : id ou code |  | Canton d'origine |
+| `marital_status` | Valeur : id ou code (`single`, `married`, `registered_partnership`, `divorced`, `widowed`) |  | État civil |
+| `occupation` | string |  | Poste |
+| `employer` | string |  | Employeur |
+| `residence_permit` | Valeur : id ou code (`l`, `b`, `c`, `ci`, `g`) |  | Autorisation de séjour |
+| `residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
+| `legal_form` | Valeur : id ou code (`ag`, `gmbh`, `cooperative`, `association`, `foundation`, `sole_proprietorship`, `partnership`, `public_body`, `other`) |  | Forme juridique |
+| `business_uid` | string |  | Numéro d'identification des entreprises (IDE), CHE-123.456.789. |
+| `vat_number` | string |  | Vous pouvez utiliser '/' pour indiquer que le client ne possède pas de numéro d'identification fiscale. |
+| `commercial_register` | string |  | Numéro du registre du commerce |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
+| `tags` | Liste de Valeur : id ou code |  | Étiquettes |
 | `note` | string |  | Notes |
-| `street` | string |  | Street Name |
-| `house_number` | string |  | House |
-| `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Valeur : id ou code |  | State |
-| `country` | Valeur : id ou code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `street` | string |  | Nom de rue |
+| `house_number` | string |  | Maison |
+| `house_number_suffix` | string |  | Par exemple a dans 12a. |
+| `street2` | string |  | Rue 2 |
+| `zip` | string |  | NPA |
+| `city` | string |  | Localité |
+| `canton` | Valeur : id ou code |  | Statut |
+| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
-| `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
+| `po_box` | string |  | Case postale |
+| `address_block_manual` | boolean |  | Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |

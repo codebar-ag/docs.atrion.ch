@@ -1,5 +1,5 @@
 ---
-description: "atrion API data_go_live (POST /op/data.go_live): Ends the takeover of the legacy data: once and irreversibly."
+description: "atrion API data_go_live (POST /op/data.go_live): Conclude la ripresa dei dati precedenti: una sola volta e in modo irreversibile."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API data_go_live (POST /op/data.go_live): Ends the takeover
 
 `POST /api/atrion/v1/op/data.go_live`
 
-Ends the takeover of the legacy data: once and irreversibly. Afterwards data.reset and import_run.revert refuse. Only atrion Administrator.
+Conclude la ripresa dei dati precedenti: una sola volta e in modo irreversibile. In seguito data.reset e import_run.revert rifiutano. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,11 +21,11 @@ Ends the takeover of the legacy data: once and irreversibly. Afterwards data.res
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `database` | string | sì | Name of the database, as a confirmation that the right atrion is meant. |
+| `database` | string | sì | Nome del database, come conferma che si intende l'atrion giusto. |

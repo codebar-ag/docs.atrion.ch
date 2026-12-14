@@ -9,11 +9,11 @@ Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen. Die Eingabe
 
 | Werkzeug | Art | Recht | Was es tut |
 |---|---|---|---|
-| `mandate_activate` | schreibend | atrion Administrator | Activates a mandate in draft after checking its basic data (name, address, start). ([REST](../../api/referenz/mandate/mandate_activate.md)) |
-| `mandate_archive` | schreibend | atrion Administrator | Archives a mandate. ([REST](../../api/referenz/mandate/mandate_archive.md)) |
-| `mandate_create` | schreibend | atrion User | Creates a mandate. ([REST](../../api/referenz/mandate/mandate_create.md)) |
-| `mandate_reactivate` | schreibend | atrion Administrator | Takes back a termination, or brings an archived mandate back to active. ([REST](../../api/referenz/mandate/mandate_reactivate.md)) |
-| `mandate_read` | lesend | atrion User | Reads one mandate by its id with all fields the API shows. ([REST](../../api/referenz/mandate/mandate_read.md)) |
-| `mandate_search` | lesend | atrion User | Searches mandates by filter, free text and sort. ([REST](../../api/referenz/mandate/mandate_search.md)) |
-| `mandate_terminate` | schreibend | atrion Administrator | Terminates an active mandate: it stays active until date_end. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
-| `mandate_update` | schreibend | atrion User | Changes fields of a mandate. ([REST](../../api/referenz/mandate/mandate_update.md)) |
+| `mandate_activate` | schreibend | atrion Administrator | Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind. ([REST](../../api/referenz/mandate/mandate_activate.md)) |
+| `mandate_archive` | schreibend | atrion Administrator | Archiviert ein Mandat. ([REST](../../api/referenz/mandate/mandate_archive.md)) |
+| `mandate_create` | schreibend | atrion User | Legt ein Mandat an. ([REST](../../api/referenz/mandate/mandate_create.md)) |
+| `mandate_reactivate` | schreibend | atrion Administrator | Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. ([REST](../../api/referenz/mandate/mandate_reactivate.md)) |
+| `mandate_read` | lesend | atrion User | Liest ein Mandat über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mandate/mandate_read.md)) |
+| `mandate_search` | lesend | atrion User | Sucht Mandate nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mandate/mandate_search.md)) |
+| `mandate_terminate` | schreibend | atrion Administrator | Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
+| `mandate_update` | schreibend | atrion User | Ändert Felder des Mandats. ([REST](../../api/referenz/mandate/mandate_update.md)) |

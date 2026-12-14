@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_search (GET /memberships): Searches memberships by filter, free text and sort."
+description: "atrion API membership_search (GET /memberships): Recherche les affiliations par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_search (GET /memberships): Searches membersh
 
 `GET /api/atrion/v1/memberships`
 
-Searches memberships by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les affiliations par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,10 +21,10 @@ Searches memberships by filter, free text and sort. Returns one page and a curso
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the membership. |
-| `sort` | requête |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | requête |  | Entries per page, at most 200. |
-| `cursor` | requête |  | next_cursor of the previous page, to get the next one. |
-| `at` | requête |  | Key date: only memberships active on that day, e.g. who was a member on 1 March 2027. |
+| `text` | requête |  | Texte libre, recherché dans le nom de l'affiliation. |
+| `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
+| `limit` | requête |  | Entrées par page, 200 au maximum. |
+| `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
+| `at` | requête |  | Date de référence : uniquement les affiliations actives ce jour-là, p. ex. qui était membre le 1er mars 2027. |
 
 **Filtres :** `filter[party]`, `filter[contact]`, `filter[role]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

@@ -30,8 +30,8 @@ UEBERSETZT = SPRACHEN[1:]
 
 # Gemeinsame Ordner unter docs/assets/, die in jede Sprache kopiert werden
 GEMEINSAM = ("fonts", "images", "stylesheets", "javascripts")
-# Weitere gemeinsame Dateien und Ordner, Pfad unter docs/: die OpenAPI-Beschreibung und der API-Explorer
-GEMEINSAM_WEITERE = ("api/openapi.json", "api/explorer")
+# Weitere gemeinsame Dateien, Pfad unter docs/: die OpenAPI-Beschreibung (eine Datei, keine Seite). Den API-Explorer gibt es je Sprache.
+GEMEINSAM_WEITERE = ("api/openapi.json",)
 
 # Texte der Konfiguration je Sprache
 TEXTE = {

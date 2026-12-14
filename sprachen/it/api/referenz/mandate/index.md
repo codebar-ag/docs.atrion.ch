@@ -8,12 +8,12 @@ description: "Riferimento dell'API di atrion: Mandati. Ogni operazione su una pa
 Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.
 
 <div class="atrion-karten" markdown>
-[**mandate_search** `GET /mandates` Searches mandates by filter, free text and sort.](mandate_search.md)
-[**mandate_create** `POST /mandates` Creates a mandate.](mandate_create.md)
-[**mandate_read** `GET /mandates/{id}` Reads one mandate by its id with all fields the API shows.](mandate_read.md)
-[**mandate_update** `PATCH /mandates/{id}` Changes fields of a mandate.](mandate_update.md)
-[**mandate_activate** `POST /mandates/{id}/activate` Activates a mandate in draft after checking its basic data (name, address, start).](mandate_activate.md)
-[**mandate_archive** `POST /mandates/{id}/archive` Archives a mandate.](mandate_archive.md)
-[**mandate_reactivate** `POST /mandates/{id}/reactivate` Takes back a termination, or brings an archived mandate back to active.](mandate_reactivate.md)
-[**mandate_terminate** `POST /mandates/{id}/terminate` Terminates an active mandate: it stays active until date_end.](mandate_terminate.md)
+[**mandate_search** `GET /mandates` Cerca i mandati per filtro, testo libero e ordinamento.](mandate_search.md)
+[**mandate_create** `POST /mandates` Crea un mandato.](mandate_create.md)
+[**mandate_read** `GET /mandates/{id}` Legge un mandato tramite il suo id, con tutti i campi che l'API mostra.](mandate_read.md)
+[**mandate_update** `PATCH /mandates/{id}` Modifica campi del mandato.](mandate_update.md)
+[**mandate_activate** `POST /mandates/{id}/activate` Attiva un mandato in bozza dopo aver verificato i suoi dati di base (nome, indirizzo, inizio).](mandate_activate.md)
+[**mandate_archive** `POST /mandates/{id}/archive` Archivia un mandato.](mandate_archive.md)
+[**mandate_reactivate** `POST /mandates/{id}/reactivate` Ritira una disdetta, o riporta attivo un mandato archiviato.](mandate_reactivate.md)
+[**mandate_terminate** `POST /mandates/{id}/terminate` Disdice un mandato attivo: resta attivo fino a date_end.](mandate_terminate.md)
 </div>

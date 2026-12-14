@@ -1,5 +1,5 @@
 ---
-description: "atrion API management_unit_create (POST /management_units): Creates a management unit."
+description: "atrion API management_unit_create (POST /management_units): Crea un'amministrazione."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API management_unit_create (POST /management_units): Create
 
 `POST /api/atrion/v1/management_units`
 
-Creates a management unit. With dry_run it only checks and returns all errors.
+Crea un'amministrazione. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,21 +21,21 @@ Creates a management unit. With dry_run it only checks and returns all errors.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `code` | string | sì | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string | sì | Name |
-| `sequence` | integer |  | Sequence |
-| `address_contact` | Valore: id o codice |  | Address and sender of letters from this unit. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
-| `users` | Elenco di Valore: id o codice |  | atrion Users who see the mandates of this management unit. |
-| `teams` | Elenco di Valore: id o codice |  | The teams that work for this management unit. |
+| `code` | string | sì | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `name` | string | sì | Nome |
+| `sequence` | integer |  | Sequenza |
+| `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_date` | date-time |  | Importato il |
+| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |
+| `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |

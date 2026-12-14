@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_end (POST /memberships/{id}/end): Ends a membership on a date with a reason."
+description: "atrion API membership_end (POST /memberships/{id}/end): Termina un'appartenenza a una data con un motivo."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_end (POST /memberships/{id}/end): Ends a mem
 
 `POST /api/atrion/v1/memberships/{id}/end`
 
-Ends a membership on a date with a reason. The membership stays in the history.
+Termina un'appartenenza a una data con un motivo. L'appartenenza resta nella cronologia.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,13 +21,13 @@ Ends a membership on a date with a reason. The membership stays in the history.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `date_end` | date | sì | Last day of the membership. |
-| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) | sì | Why it ends: id or code of atrion.master.membership.end.reason. |
+| `date_end` | date | sì | Ultimo giorno dell'appartenenza. |
+| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) | sì | Perché termina: id o codice di atrion.master.membership.end.reason. |

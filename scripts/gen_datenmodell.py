@@ -8,7 +8,7 @@ Aufruf:
     python scripts/gen_datenmodell.py           # Seite schreiben
     python scripts/gen_datenmodell.py --check   # CI: ist die Seite aktuell?
 
-Feldnamen, Bezeichnungen und Hilfetexte kommen unverändert aus dem Code (Englisch). Die Rahmentexte
+Feldnamen kommen unverändert aus dem Code; Bezeichnungen, Hilfetexte und Modellnamen stehen im Abzug in jeder Sprache (aus den Übersetzungen der Module). Die Rahmentexte
 gibt es je Sprache (TEXT).
 """
 import json
@@ -42,11 +42,19 @@ def typ(f):
     return f["typ"]
 
 
+def sprachlich(text):
+    """Text in der Sprache der Seite; Englisch, wenn es keine Übersetzung gibt."""
+    if isinstance(text, str):
+        return text
+    return text.get(CODE) or text.get("en", "")
+
+
 def tabelle(modell, daten):
     felder = [f for f in daten["felder"] if not f["name"].startswith(IMPORT_FELDER)]
     zeilen = ["| " + " | ".join(t["kopf"]) + " |", "|---|---|---|---|"]
     for f in felder:
-        text = zelle(f["label"]) + (f": {zelle(f['hilfe'])}" if f["hilfe"] else "")
+        label, hilfe = sprachlich(f["label"]), sprachlich(f["hilfe"])
+        text = zelle(label) + (f": {zelle(hilfe)}" if hilfe else "")
         if not f["gespeichert"]:
             text += f" *({t['berechnet']})*"
         zeilen.append(f"| `{f['name']}` | {typ(f)} | {t['ja'] if f['pflicht'] else ''} | {text} |")
@@ -59,7 +67,7 @@ def modell_md(name, daten):
         teile.append(t["odoo"] + "\n")
     else:
         erbt = [e for e in daten["erbt"] if e != "base"]
-        teile.append(f"{zelle(daten['beschreibung'])}. {t['modul']} `{daten['modul']}`"
+        teile.append(f"{zelle(sprachlich(daten['beschreibung']))}. {t['modul']} `{daten['modul']}`"
                      + (f", {t['erbt']} {', '.join(f'`{e}`' for e in erbt)}" if erbt else "") + ".\n")
     teile.append(tabelle(name, daten))
     return "\n".join(teile) + "\n"
@@ -256,8 +264,8 @@ def diagramm(dm):
 
 
 def seite(dm, code):
-    global t
-    t = TEXT[code]
+    global t, CODE
+    t, CODE = TEXT[code], code
     listen = sorted(n for n in dm if n.startswith("atrion.master.") and not n.endswith("mixin")
                     and n != "atrion.management.unit")
     gesperrt = [n for n in listen if "atrion.master.locked.mixin" in dm[n]["erbt"]]
@@ -270,7 +278,7 @@ def seite(dm, code):
     beispiel = dm[gesperrt[0]] if gesperrt else dm[offen[0]]
     teile.append(t["stamm"] + "\n")
     teile.append(t["stamm_kopf"] + "\n|---|---|---|\n" + "\n".join(
-        f"| `{n}` | {zelle(dm[n]['beschreibung']).removeprefix('atrion: ')} | {t['ja'] if n in offen else t['nein_gesperrt']} |"
+        f"| `{n}` | {zelle(sprachlich(dm[n]['beschreibung'])).removeprefix('atrion: ')} | {t['ja'] if n in offen else t['nein_gesperrt']} |"
         for n in listen) + "\n")
     teile.append(t["gemeinsam"] + "\n\n" + tabelle("", beispiel))
     teile.append(t["schnitt"] + "\n")

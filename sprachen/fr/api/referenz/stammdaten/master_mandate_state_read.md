@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_mandate_state_read (GET /master_mandate_states/{id}): Reads one mandate status by its id with all fields the API shows."
+description: "atrion API master_mandate_state_read (GET /master_mandate_states/{id}): Lit un statut de mandat par son id, avec tous les champs que l'API affiche."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_mandate_state_read (GET /master_mandate_states/{
 
 `GET /api/atrion/v1/master_mandate_states/{id}`
 
-Reads one mandate status by its id with all fields the API shows.
+Lit un statut de mandat par son id, avec tous les champs que l'API affiche.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,4 +21,4 @@ Reads one mandate status by its id with all fields the API shows.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
+| `id` | chemin | oui | Id de l'enregistrement. |

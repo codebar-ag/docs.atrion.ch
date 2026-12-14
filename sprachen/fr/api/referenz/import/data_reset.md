@@ -1,5 +1,5 @@
 ---
-description: "atrion API data_reset (POST /op/data.reset): Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts …"
+description: "atrion API data_reset (POST /op/data.reset): Supprime toutes les données métier d'atrion avant la mise en service : affiliations, mandats avec leur société, …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API data_reset (POST /op/data.reset): Deletes all business 
 
 `POST /api/atrion/v1/op/data.reset`
 
-Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units and industries the import brought. Numbering starts again. Users, settings, API clients, Odoo contacts and the audit stay. Only atrion Administrator.
+Supprime toutes les données métier d'atrion avant la mise en service : affiliations, mandats avec leur société, parties, contacts avec adresses, communications et comptes bancaires, ainsi que les gérances et branches apportées par l'import. La numérotation recommence. Les utilisateurs, les paramètres, les clients API, les contacts Odoo et l'audit restent. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,11 +21,11 @@ Deletes all business data of atrion before go-live: memberships, mandates with t
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `database` | string | oui | Name of the database, as a confirmation that the right atrion is meant. |
+| `database` | string | oui | Nom de la base de données, pour confirmer qu'il s'agit du bon atrion. |

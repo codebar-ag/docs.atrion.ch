@@ -1,5 +1,5 @@
 ---
-description: "atrion API management_unit_archive (POST /management_units/{id}/archive): Archives a management unit."
+description: "atrion API management_unit_archive (POST /management_units/{id}/archive): Archivia un'amministrazione."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API management_unit_archive (POST /management_units/{id}/ar
 
 `POST /api/atrion/v1/management_units/{id}/archive`
 
-Archives a management unit. It stays stored and can be restored; nothing is deleted.
+Archivia un'amministrazione. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,6 +21,6 @@ Archives a management unit. It stays stored and can be restored; nothing is dele
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |

@@ -8,12 +8,12 @@ description: "atrion API-Referenz: Mandate. Jede Operation auf einer eigenen Sei
 Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.
 
 <div class="atrion-karten" markdown>
-[**mandate_search** `GET /mandates` Searches mandates by filter, free text and sort.](mandate_search.md)
-[**mandate_create** `POST /mandates` Creates a mandate.](mandate_create.md)
-[**mandate_read** `GET /mandates/{id}` Reads one mandate by its id with all fields the API shows.](mandate_read.md)
-[**mandate_update** `PATCH /mandates/{id}` Changes fields of a mandate.](mandate_update.md)
-[**mandate_activate** `POST /mandates/{id}/activate` Activates a mandate in draft after checking its basic data (name, address, start).](mandate_activate.md)
-[**mandate_archive** `POST /mandates/{id}/archive` Archives a mandate.](mandate_archive.md)
-[**mandate_reactivate** `POST /mandates/{id}/reactivate` Takes back a termination, or brings an archived mandate back to active.](mandate_reactivate.md)
-[**mandate_terminate** `POST /mandates/{id}/terminate` Terminates an active mandate: it stays active until date_end.](mandate_terminate.md)
+[**mandate_search** `GET /mandates` Sucht Mandate nach Filter, Freitext und Sortierung.](mandate_search.md)
+[**mandate_create** `POST /mandates` Legt ein Mandat an.](mandate_create.md)
+[**mandate_read** `GET /mandates/{id}` Liest ein Mandat über die Id, mit allen Feldern, die die API zeigt.](mandate_read.md)
+[**mandate_update** `PATCH /mandates/{id}` Ändert Felder des Mandats.](mandate_update.md)
+[**mandate_activate** `POST /mandates/{id}/activate` Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind.](mandate_activate.md)
+[**mandate_archive** `POST /mandates/{id}/archive` Archiviert ein Mandat.](mandate_archive.md)
+[**mandate_reactivate** `POST /mandates/{id}/reactivate` Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv.](mandate_reactivate.md)
+[**mandate_terminate** `POST /mandates/{id}/terminate` Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv.](mandate_terminate.md)
 </div>

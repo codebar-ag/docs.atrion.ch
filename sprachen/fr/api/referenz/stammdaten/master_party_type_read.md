@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_party_type_read (GET /master_party_types/{id}): Reads one party type by its id with all fields the API shows."
+description: "atrion API master_party_type_read (GET /master_party_types/{id}): Lit un type de partie par son id, avec tous les champs que l'API affiche."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_party_type_read (GET /master_party_types/{id}): 
 
 `GET /api/atrion/v1/master_party_types/{id}`
 
-Reads one party type by its id with all fields the API shows.
+Lit un type de partie par son id, avec tous les champs que l'API affiche.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,4 +21,4 @@ Reads one party type by its id with all fields the API shows.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
+| `id` | chemin | oui | Id de l'enregistrement. |

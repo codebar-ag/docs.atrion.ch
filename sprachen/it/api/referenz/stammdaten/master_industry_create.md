@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_create (POST /master_industries): Creates a industry or occupation."
+description: "atrion API master_industry_create (POST /master_industries): Crea un ramo o una professione."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_create (POST /master_industries): Creat
 
 `POST /api/atrion/v1/master_industries`
 
-Creates a industry or occupation. With dry_run it only checks and returns all errors.
+Crea un ramo o una professione. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,18 +21,18 @@ Creates a industry or occupation. With dry_run it only checks and returns all er
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `code` | string | sì | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string | sì | Name |
-| `sequence` | integer |  | Sequence |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
+| `code` | string | sì | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `name` | string | sì | Nome |
+| `sequence` | integer |  | Sequenza |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_date` | date-time |  | Importato il |

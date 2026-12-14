@@ -1,5 +1,5 @@
 ---
-description: "atrion API party_find_duplicates (POST /op/party.find_duplicates): Finds possible duplicates before creating: contacts by normalised name with postcode, …"
+description: "atrion API party_find_duplicates (POST /op/party.find_duplicates): Trova i possibili duplicati prima della creazione: contatti per nome normalizzato con …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API party_find_duplicates (POST /op/party.find_duplicates):
 
 `POST /api/atrion/v1/op/party.find_duplicates`
 
-Finds possible duplicates before creating: contacts by normalised name with postcode, date of birth or UID, and communities with the same members.
+Trova i possibili duplicati prima della creazione: contatti per nome normalizzato con NPA, data di nascita o IDI, e comunioni con gli stessi membri.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,15 +21,15 @@ Finds possible duplicates before creating: contacts by normalised name with post
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `name` | string |  | Name of a person or company. |
-| `zip` | string |  | Postcode, narrows the name match. |
-| `date_of_birth` | date |  | Date of birth, narrows the name match. |
-| `business_uid` | string |  | UID, narrows the name match. |
-| `member_ids` | Elenco di integer |  | Contact ids: finds communities with exactly these current members. |
+| `name` | string |  | Nome di una persona o di un'azienda. |
+| `zip` | string |  | NPA, restringe il confronto dei nomi. |
+| `date_of_birth` | date |  | Data di nascita, restringe il confronto dei nomi. |
+| `business_uid` | string |  | IDI, restringe il confronto dei nomi. |
+| `member_ids` | Elenco di integer |  | Id di contatti: trova le comunioni con esattamente questi membri attuali. |

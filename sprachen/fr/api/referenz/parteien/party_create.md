@@ -1,5 +1,5 @@
 ---
-description: "atrion API party_create (POST /parties): Creates a party."
+description: "atrion API party_create (POST /parties): Crée une partie."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API party_create (POST /parties): Creates a party."
 
 `POST /api/atrion/v1/parties`
 
-Creates a party. With dry_run it only checks and returns all errors.
+Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,36 +21,36 @@ Creates a party. With dry_run it only checks and returns all errors.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `communications` | Liste de object |  | The complete list: entries with id change, without id are added, missing ones archived. |
-| `bank_accounts` | Liste de object |  | The complete list: entries with id change, without id are added, missing ones archived. |
-| `allow_duplicate` | boolean |  | Create even if a possible duplicate exists (otherwise 409 possible-duplicate with the candidates). |
-| `members` | Liste de object |  | Members of a new community. |
-| `contact_id` | integer |  | For type individual or company: the existing contact. Without it a new contact is created from name. |
-| `date_start` | date |  | For individual or company: member from; default today. |
-| `name` | string |  | Name; for a community composed from the members when left out. |
-| `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Kind of party: id or code of atrion.master.party.type. |
-| `subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
-| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `street` | string |  | Street Name |
-| `house_number` | string |  | House |
-| `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Valeur : id ou code |  | State |
-| `country` | Valeur : id ou code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `communications` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `bank_accounts` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `allow_duplicate` | boolean |  | Créer même si un doublon possible existe (sinon 409 possible-duplicate avec les candidats). |
+| `members` | Liste de object |  | Membres d'une nouvelle communauté. |
+| `contact_id` | integer |  | Pour le type personne ou entreprise : le contact existant. Sans lui, un nouveau contact est créé à partir de name. |
+| `date_start` | date |  | Pour une personne ou une entreprise : membre depuis ; par défaut aujourd'hui. |
+| `name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
+| `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |
+| `subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Type de communauté : id ou code de atrion.master.community.type ; uniquement pour le type communauté. |
+| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `street` | string |  | Nom de rue |
+| `house_number` | string |  | Maison |
+| `house_number_suffix` | string |  | Par exemple a dans 12a. |
+| `street2` | string |  | Rue 2 |
+| `zip` | string |  | NPA |
+| `city` | string |  | Localité |
+| `canton` | Valeur : id ou code |  | Statut |
+| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Party imported on |
+| `po_box` | string |  | Case postale |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_date` | date-time |  | Partie importée le |

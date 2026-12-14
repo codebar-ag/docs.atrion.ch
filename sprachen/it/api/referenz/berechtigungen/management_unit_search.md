@@ -1,5 +1,5 @@
 ---
-description: "atrion API management_unit_search (GET /management_units): Searches management units by filter, free text and sort."
+description: "atrion API management_unit_search (GET /management_units): Cerca le amministrazioni per filtro, testo libero e ordinamento."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API management_unit_search (GET /management_units): Searche
 
 `GET /api/atrion/v1/management_units`
 
-Searches management units by filter, free text and sort. Returns one page and a cursor for the next.
+Cerca le amministrazioni per filtro, testo libero e ordinamento. Restituisce una pagina e un cursore per la successiva.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,9 +21,9 @@ Searches management units by filter, free text and sort. Returns one page and a 
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the management unit. |
-| `sort` | query |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | query |  | Entries per page, at most 200. |
-| `cursor` | query |  | next_cursor of the previous page, to get the next one. |
+| `text` | query |  | Testo libero, cercato nel nome dell'amministrazione. |
+| `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
+| `limit` | query |  | Voci per pagina, al massimo 200. |
+| `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
 **Filtri:** `filter[code]`, `filter[name]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

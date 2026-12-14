@@ -1,5 +1,5 @@
 ---
-description: "atrion API atrion_user_read (GET /atrion_users/{id}): Reads one user by its id with all fields the API shows."
+description: "atrion API atrion_user_read (GET /atrion_users/{id}): Liest einen Benutzer über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API atrion_user_read (GET /atrion_users/{id}): Reads one us
 
 `GET /api/atrion/v1/atrion_users/{id}`
 
-Reads one user by its id with all fields the API shows.
+Liest einen Benutzer über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,4 +21,4 @@ Reads one user by its id with all fields the API shows.
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
+| `id` | Pfad | ja | Id des Datensatzes. |

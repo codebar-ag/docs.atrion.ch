@@ -10,8 +10,8 @@ Aufruf:
     python scripts/gen_api_referenz.py --holen http://localhost:8070   # Abzug erneuern, dann schreiben
     python scripts/gen_api_referenz.py --check               # CI: sind die Seiten aktuell?
 
-Die Beschreibungen der Operationen und Felder kommen unverändert aus der Schnittstelle (Englisch),
-damit sie nie vom Code abweichen. Die Rahmentexte gibt es je Sprache (TEXT, SEITEN); jede Sprache
+Die Beschreibungen der Operationen und Felder kommen aus der Schnittstelle (Englisch) und werden
+für de, fr und it mit scripts/api_texte.py übersetzt; fehlt eine Übersetzung, meldet das Skript den Text. Die Rahmentexte gibt es je Sprache (TEXT, SEITEN); jede Sprache
 mit einer index.md erhält ihre eigene Referenz unter <sprache>/api/referenz und <sprache>/mcp/werkzeuge.
 """
 import json
@@ -19,6 +19,7 @@ import pathlib
 import sys
 import urllib.request
 
+from api_texte import uebersetzen
 from sprachen import SPRACHEN
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -199,6 +200,15 @@ def typ(schema):
     return art or t["objekt"]
 
 
+FEHLEND = set()
+CODE = "de"
+
+
+def tx(text):
+    """Text der Schnittstelle in der Sprache der Seite."""
+    return uebersetzen(text, CODE, FEHLEND)
+
+
 def zelle(text):
     return " ".join(str(text or "").split()).replace("|", "\\|")
 
@@ -208,7 +218,7 @@ def felder(schema, praefix="", pflicht=()):
     zeilen = []
     for name, s in (schema.get("properties") or {}).items():
         voll = praefix + name
-        zeilen.append((voll, typ(s), t["ja"] if name in pflicht else "", zelle(s.get("description") or s.get("title"))))
+        zeilen.append((voll, typ(s), t["ja"] if name in pflicht else "", zelle(tx(s.get("description") or s.get("title")))))
         if s.get("type") == "object" and s.get("properties") and len(zeilen) < 400:
             zeilen += felder(s, voll + ".", s.get("required", ()))
     return zeilen
@@ -224,7 +234,7 @@ def tabelle(kopf, zeilen):
 
 def operation_md(pfad, methode, op):
     teile = [f"`{HTTP[methode]} /api/atrion/v1{pfad}`\n",
-             zelle(op.get("description") or op.get("summary")) + "\n",
+             zelle(tx(op.get("description") or op.get("summary"))) + "\n",
              f"| {t['eigenschaft']} | {t['wert']} |\n|---|---|",
              f"| {t['werkzeug']} | {t['nur_rest'] if nur_rest(op) else '`' + op['operationId'] + '`'} |",
              f"| {t['recht']} | {rolle(op.get('x-atrion-group'))} |",
@@ -239,7 +249,7 @@ def operation_md(pfad, methode, op):
         teile.append(f"## {t['parameter']}\n")
         teile.append(tabelle([t["name"], t["ort"], t["pflicht"], t["beschreibung"]],
                              [(p["name"], t["orte"].get(p["in"], p["in"]),
-                               t["ja"] if p.get("required") else "", zelle(p.get("description"))) for p in andere]))
+                               t["ja"] if p.get("required") else "", zelle(tx(p.get("description")))) for p in andere]))
     if filter_:
         teile.append(t["filter"].format(", ".join(f"`{p['name']}`" for p in filter_)) + "\n")
     body = ((op.get("requestBody") or {}).get("content") or {}).get("application/json", {}).get("schema")
@@ -259,8 +269,8 @@ def beschreibung(oid, methode, pfad, kurz):
 
 def seiten(spec, sprache):
     """Alle Seiten der Referenz und der Werkzeuge in einer Sprache: Pfad -> Text."""
-    global t
-    code = sprache["code"]
+    global t, CODE
+    code = CODE = sprache["code"]
     t = TEXT[code]
     referenz, werkzeuge = sprache["docs"] / "api" / "referenz", sprache["docs"] / "mcp" / "werkzeuge"
     bereiche = [(datei, tags, *texte[code]) for datei, tags, texte in SEITEN]
@@ -276,7 +286,7 @@ def seiten(spec, sprache):
         for tag in tags:
             for pfad, methode, op in sorted(nach_tag.get(tag, []), key=lambda x: (x[0], x[1])):
                 oid = op["operationId"]
-                kurz = zelle(op.get("summary") or op.get("description"))
+                kurz = zelle(tx(op.get("summary") or op.get("description")))
                 ausgabe[referenz / datei / f"{oid}.md"] = "\n".join([
                     f'---\ndescription: "{beschreibung(oid, methode, pfad, kurz)}"\n---\n', KOPF, f"# {oid}\n",
                     operation_md(pfad, methode, op)]).rstrip() + "\n"
@@ -299,7 +309,7 @@ def seiten(spec, sprache):
                     oid = op["operationId"]
                     zeilen.append((oid, t["lesend"] if op.get("x-atrion-read-only") else t["schreibend"],
                                    rolle(op.get("x-atrion-group")),
-                                   zelle(op.get("summary")) + f" ([REST](../../api/referenz/{datei}/{oid}.md))"))
+                                   zelle(tx(op.get("summary"))) + f" ([REST](../../api/referenz/{datei}/{oid}.md))"))
         if not zeilen:
             continue
         alle += len(zeilen)
@@ -330,6 +340,12 @@ def main():
     for sprache in sprachen:
         ausgabe.update(seiten(spec, sprache))
         ordner += [sprache["docs"] / "api" / "referenz", sprache["docs"] / "mcp" / "werkzeuge"]
+    if FEHLEND:
+        print(f"Ohne Übersetzung ({len(FEHLEND)}), bitte in scripts/api_texte_einzel.py ergänzen:")
+        for text in sorted(FEHLEND):
+            print("  " + text)
+        if "--check" in args:
+            sys.exit(1)
     if "--check" in args:
         alt = [p for p, text in ausgabe.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
         alt += [p for d in ordner for p in d.rglob("*.md") if p not in ausgabe]

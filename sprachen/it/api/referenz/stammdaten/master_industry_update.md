@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_update (PATCH /master_industries/{id}): Changes fields of a industry or occupation."
+description: "atrion API master_industry_update (PATCH /master_industries/{id}): Modifica campi del ramo o della professione."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_update (PATCH /master_industries/{id}):
 
 `PATCH /api/atrion/v1/master_industries/{id}`
 
-Changes fields of a industry or occupation. Fields left out stay as they are.
+Modifica campi del ramo o della professione. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,15 +21,15 @@ Changes fields of a industry or occupation. Fields left out stay as they are.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
+| `code` | string |  | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `name` | string |  | Nome |
+| `sequence` | integer |  | Sequenza |

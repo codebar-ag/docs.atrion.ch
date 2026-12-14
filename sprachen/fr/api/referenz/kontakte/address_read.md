@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_read (GET /addresses/{id}): Reads one address by its id with all fields the API shows."
+description: "atrion API address_read (GET /addresses/{id}): Lit une adresse par son id, avec tous les champs que l'API affiche."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_read (GET /addresses/{id}): Reads one address b
 
 `GET /api/atrion/v1/addresses/{id}`
 
-Reads one address by its id with all fields the API shows.
+Lit une adresse par son id, avec tous les champs que l'API affiche.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,4 +21,4 @@ Reads one address by its id with all fields the API shows.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `id` | chemin | oui | Id of the record. |
+| `id` | chemin | oui | Id de l'enregistrement. |

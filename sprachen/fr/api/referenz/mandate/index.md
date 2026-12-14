@@ -8,12 +8,12 @@ description: "Référence de l'API atrion : Mandats. Chaque opération sur sa pr
 Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.
 
 <div class="atrion-karten" markdown>
-[**mandate_search** `GET /mandates` Searches mandates by filter, free text and sort.](mandate_search.md)
-[**mandate_create** `POST /mandates` Creates a mandate.](mandate_create.md)
-[**mandate_read** `GET /mandates/{id}` Reads one mandate by its id with all fields the API shows.](mandate_read.md)
-[**mandate_update** `PATCH /mandates/{id}` Changes fields of a mandate.](mandate_update.md)
-[**mandate_activate** `POST /mandates/{id}/activate` Activates a mandate in draft after checking its basic data (name, address, start).](mandate_activate.md)
-[**mandate_archive** `POST /mandates/{id}/archive` Archives a mandate.](mandate_archive.md)
-[**mandate_reactivate** `POST /mandates/{id}/reactivate` Takes back a termination, or brings an archived mandate back to active.](mandate_reactivate.md)
-[**mandate_terminate** `POST /mandates/{id}/terminate` Terminates an active mandate: it stays active until date_end.](mandate_terminate.md)
+[**mandate_search** `GET /mandates` Recherche les mandats par filtre, texte libre et tri.](mandate_search.md)
+[**mandate_create** `POST /mandates` Crée un mandat.](mandate_create.md)
+[**mandate_read** `GET /mandates/{id}` Lit un mandat par son id, avec tous les champs que l'API affiche.](mandate_read.md)
+[**mandate_update** `PATCH /mandates/{id}` Modifie des champs du mandat.](mandate_update.md)
+[**mandate_activate** `POST /mandates/{id}/activate` Active un mandat en brouillon après avoir vérifié ses données de base (nom, adresse, début).](mandate_activate.md)
+[**mandate_archive** `POST /mandates/{id}/archive` Archive un mandat.](mandate_archive.md)
+[**mandate_reactivate** `POST /mandates/{id}/reactivate` Annule une résiliation, ou rend de nouveau actif un mandat archivé.](mandate_reactivate.md)
+[**mandate_terminate** `POST /mandates/{id}/terminate` Résilie un mandat actif : il reste actif jusqu'à date_end.](mandate_terminate.md)
 </div>

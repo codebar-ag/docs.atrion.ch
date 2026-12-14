@@ -1,5 +1,5 @@
 ---
-description: "atrion API mandate_search (GET /mandates): Searches mandates by filter, free text and sort."
+description: "atrion API mandate_search (GET /mandates): Cerca i mandati per filtro, testo libero e ordinamento."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API mandate_search (GET /mandates): Searches mandates by fi
 
 `GET /api/atrion/v1/mandates`
 
-Searches mandates by filter, free text and sort. Returns one page and a cursor for the next.
+Cerca i mandati per filtro, testo libero e ordinamento. Restituisce una pagina e un cursore per la successiva.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,9 +21,9 @@ Searches mandates by filter, free text and sort. Returns one page and a cursor f
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the mandate. |
-| `sort` | query |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | query |  | Entries per page, at most 200. |
-| `cursor` | query |  | next_cursor of the previous page, to get the next one. |
+| `text` | query |  | Testo libero, cercato nel nome del mandato. |
+| `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
+| `limit` | query |  | Voci per pagina, al massimo 200. |
+| `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
 **Filtri:** `filter[number]`, `filter[name]`, `filter[type]`, `filter[state]`, `filter[active]`, `filter[date_start]`, `filter[date_end]`, `filter[termination_date]`, `filter[termination_reason]`, `filter[management_unit]`, `filter[management_scope]`, `filter[vat_option]`, `filter[zip]`, `filter[city]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[team]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_mandate_type_search (GET /master_mandate_types): Searches master mandate types by filter, free text and sort."
+description: "atrion API master_mandate_type_search (GET /master_mandate_types): Recherche les types de mandat par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_mandate_type_search (GET /master_mandate_types):
 
 `GET /api/atrion/v1/master_mandate_types`
 
-Searches master mandate types by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les types de mandat par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,9 +21,9 @@ Searches master mandate types by filter, free text and sort. Returns one page an
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the mandate type. |
-| `sort` | requête |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | requête |  | Entries per page, at most 200. |
-| `cursor` | requête |  | next_cursor of the previous page, to get the next one. |
+| `text` | requête |  | Texte libre, recherché dans le nom du type de mandat. |
+| `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
+| `limit` | requête |  | Entrées par page, 200 au maximum. |
+| `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
 **Filtres :** `filter[code]`, `filter[name]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

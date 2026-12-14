@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_search (GET /master_industries): Searches master industries by filter, free text and sort."
+description: "atrion API master_industry_search (GET /master_industries): Recherche les branches et professions par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_search (GET /master_industries): Search
 
 `GET /api/atrion/v1/master_industries`
 
-Searches master industries by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les branches et professions par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,9 +21,9 @@ Searches master industries by filter, free text and sort. Returns one page and a
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the industry or occupation. |
-| `sort` | requête |  | Field to sort by; a leading minus sorts descending. |
-| `limit` | requête |  | Entries per page, at most 200. |
-| `cursor` | requête |  | next_cursor of the previous page, to get the next one. |
+| `text` | requête |  | Texte libre, recherché dans le nom de la branche ou profession. |
+| `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
+| `limit` | requête |  | Entrées par page, 200 au maximum. |
+| `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
 **Filtres :** `filter[code]`, `filter[name]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

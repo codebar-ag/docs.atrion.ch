@@ -1,5 +1,5 @@
 ---
-description: "atrion API party_read (GET /parties/{id}): Reads one party by its id with all fields the API shows."
+description: "atrion API party_read (GET /parties/{id}): Legge una parte tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API party_read (GET /parties/{id}): Reads one party by its 
 
 `GET /api/atrion/v1/parties/{id}`
 
-Reads one party by its id with all fields the API shows.
+Legge una parte tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,4 +21,4 @@ Reads one party by its id with all fields the API shows.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
+| `id` | percorso | sì | Id del record. |

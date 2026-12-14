@@ -1,5 +1,5 @@
 ---
-description: "atrion API team_create (POST /teams): Creates a team."
+description: "atrion API team_create (POST /teams): Crea un team."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API team_create (POST /teams): Creates a team."
 
 `POST /api/atrion/v1/teams`
 
-Creates a team. With dry_run it only checks and returns all errors.
+Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,20 +21,20 @@ Creates a team. With dry_run it only checks and returns all errors.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | intestazione |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
-| `name` | string | sì | Name |
-| `sequence` | integer |  | Sequence |
-| `responsible_user` | Valore: id o codice |  | Responsible |
-| `clerk_user` | Valore: id o codice |  | Clerk |
-| `members` | Elenco di Valore: id o codice |  | Members |
-| `management_units` | Elenco di Valore: id o codice |  | The management units the team works for. |
-| `phone` | string |  | Phone |
+| `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
+| `name` | string | sì | Nome |
+| `sequence` | integer |  | Sequenza |
+| `responsible_user` | Valore: id o codice |  | Responsabile |
+| `clerk_user` | Valore: id o codice |  | Addetto |
+| `members` | Elenco di Valore: id o codice |  | Membri |
+| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
+| `phone` | string |  | Telefono |
 | `email` | string |  | E-mail |

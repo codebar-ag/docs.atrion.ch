@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_membership_end_reason_read (GET /master_membership_end_reasons/{id}): Reads one membership end reason by its id with all fields the API shows."
+description: "atrion API master_membership_end_reason_read (GET /master_membership_end_reasons/{id}): Legge un motivo della fine dell'appartenenza tramite il suo id, con …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_membership_end_reason_read (GET /master_membersh
 
 `GET /api/atrion/v1/master_membership_end_reasons/{id}`
 
-Reads one membership end reason by its id with all fields the API shows.
+Legge un motivo della fine dell'appartenenza tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,4 +21,4 @@ Reads one membership end reason by its id with all fields the API shows.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `id` | percorso | sì | Id of the record. |
+| `id` | percorso | sì | Id del record. |

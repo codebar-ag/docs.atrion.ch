@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_create (POST /memberships): Creates a membership."
+description: "atrion API membership_create (POST /memberships): Crée une affiliation."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_create (POST /memberships): Creates a member
 
 `POST /api/atrion/v1/memberships`
 
-Creates a membership. With dry_run it only checks and returns all errors.
+Crée une affiliation. Avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,20 +21,20 @@ Creates a membership. With dry_run it only checks and returns all errors.
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | en-tête |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
-| `dry_run` | requête |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `party` | Valeur : id ou code | oui | Party |
-| `contact` | Valeur : id ou code | oui | Member |
-| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Role: id or code of atrion.master.membership.role; default member. |
-| `share` | number |  | Fraction between 0 and 1, for example a co-ownership quota. |
-| `date_start` | date |  | Member from |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
+| `party` | Valeur : id ou code | oui | Partie |
+| `contact` | Valeur : id ou code | oui | Membre |
+| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
+| `share` | number |  | Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété. |
+| `date_start` | date |  | Membre depuis |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_date` | date-time |  | Importé le |

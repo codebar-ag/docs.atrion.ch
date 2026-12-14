@@ -1,5 +1,5 @@
 ---
-description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Deletes the records one import run created (memberships, mandates with their company, parties, …"
+description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Löscht die Datensätze, die ein Importlauf angelegt hat (Mitgliedschaften, Mandate mit ihrer …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API import_run_revert (POST /import_runs/{id}/revert): Dele
 
 `POST /api/atrion/v1/import_runs/{id}/revert`
 
-Deletes the records one import run created (memberships, mandates with their company, parties, settings, communications, bank accounts, addresses, contacts), in reverse load order. Records the run only changed stay. Only before go-live; only atrion Administrator.
+Löscht die Datensätze, die ein Importlauf angelegt hat (Mitgliedschaften, Mandate mit ihrer Firma, Parteien, Einstellungen, Kommunikationen, Bankkonten, Adressen, Kontakte), in umgekehrter Ladereihenfolge. Datensätze, die der Lauf nur geändert hat, bleiben. Nur vor dem Go-live; nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,6 +21,6 @@ Deletes the records one import run created (memberships, mandates with their com
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `id` | Pfad | ja | Id of the record. |
-| `Idempotency-Key` | Kopfzeile |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
