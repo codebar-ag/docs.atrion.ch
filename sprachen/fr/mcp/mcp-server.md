@@ -26,6 +26,17 @@ Sans clé ou avec une mauvaise clé, le serveur répond par `401` et une indicat
 
 Chaque [opération de l'API](../api/referenz/index.md) est un outil avec le même nom et les mêmes champs d'entrée, par exemple `mandate_search` ou `membership_create`. `tools/list` ne montre que ce que la personne peut faire ; une clé « lecture seule » ne montre que les outils de lecture. Les outils d'écriture connaissent `dry_run` pour d'abord seulement vérifier. Les recherches renvoient 50 entrées par page avec un curseur pour la suivante.
 
+## Connaissance d'atrion
+
+Le serveur MCP contient cette documentation, afin qu'un assistant comprenne atrion avant d'agir : ce que sont les mandats, les parties et les contacts, quelles règles s'appliquent (par exemple, une communauté a toujours au moins deux membres) et qui peut faire quoi.
+
+- Dès la connexion, l'assistant reçoit un aperçu des notions, des règles, des rôles et de la manière de travailler.
+- Avec les outils `docs_search` et `docs_read`, il recherche et lit chaque page de cette documentation, dans la langue de la personne connectée (allemand, anglais, français ou italien).
+- Chaque outil indique la page qui l'explique.
+- Les pages sont aussi disponibles comme ressources MCP `atrion://docs/<langue>/<chemin>`.
+
+La documentation fait partie d'atrion ; le serveur n'a pas besoin d'accès à Internet pour cela.
+
 ## Sécurité
 
 - Les requêtes depuis le navigateur doivent venir d'une adresse autorisée (en-tête `Origin`). L'exploitation saisit d'autres adresses, séparées par des virgules, dans le paramètre système `atrion_api.mcp_allowed_origins`.

@@ -26,6 +26,17 @@ Ohne oder mit falschem Schlüssel antwortet der Server mit `401` und einem Hinwe
 
 Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. `tools/list` zeigt nur, was die Person darf; ein Schlüssel «nur lesen» zeigt nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
 
+## Wissen über atrion
+
+Der MCP-Server bringt diese Dokumentation mit, damit ein Assistent atrion versteht, bevor er handelt: was Mandate, Parteien und Kontakte sind, welche Regeln gelten (zum Beispiel hat eine Gemeinschaft immer mindestens zwei Mitglieder) und wer was darf.
+
+- Schon beim Verbinden erhält der Assistent eine Übersicht über Begriffe, Regeln, Rollen und Arbeitsweise.
+- Mit den Werkzeugen `docs_search` und `docs_read` sucht und liest er jede Seite dieser Dokumentation, in der Sprache der angemeldeten Person (Deutsch, Englisch, Französisch oder Italienisch).
+- Jedes Werkzeug nennt die Seite, die es erklärt.
+- Die Seiten stehen auch als MCP-Ressourcen `atrion://docs/<sprache>/<pfad>` bereit.
+
+Die Doku ist in atrion selbst enthalten; der Server braucht dafür keinen Zugang zum Internet.
+
 ## Sicherheit
 
 - Anfragen aus dem Browser müssen von einer erlaubten Adresse kommen (Kopfzeile `Origin`). Weitere Adressen trägt der Betrieb kommagetrennt im Systemparameter `atrion_api.mcp_allowed_origins` ein.
