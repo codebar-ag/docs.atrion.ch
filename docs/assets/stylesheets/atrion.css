@@ -253,3 +253,9 @@ code, kbd, pre { font-family: var(--md-code-font-family); }
 .atrion-illustration .ai-fehler-flaeche { fill: var(--ai-fehler-flaeche); }
 .atrion-illustration .ai-neutral-flaeche { fill: var(--ai-neutral-flaeche); }
 .atrion-illustration .ai-symbol { stroke: #ffffff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Breiter Inhalt: weniger leerer Rand auf grossen Bildschirmen */
+.md-grid { max-width: 92rem; }
+.md-typeset table:not([class]) code { white-space: nowrap; word-break: normal; }
+.md-typeset__table { width: 100%; }
+.md-typeset__table table:not([class]) { display: table; width: 100%; }
