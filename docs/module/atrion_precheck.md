@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
-version: 20.0.1.0.0
-quelle: 686f89550f82205ea5e2122d05660f47bec2951f
+version: 20.0.1.1.0
+quelle: 2032733fd1c444e779f094130a62ba5442ca8133
 description: "atrion-App Pre-check: Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht, und zeigt, was noch fehlt."
 ---
 
@@ -29,14 +29,15 @@ Geprüft werden unter anderem:
 
 ## Installation
 
-Unter **Apps** nach *atrion Pre-check* suchen und installieren. Die App funktioniert auf jeder Odoo-Datenbank der Version 20.
+Unter **Apps** nach *atrion Pre-check* suchen und installieren. Die App funktioniert auf jeder Odoo-Datenbank der Version 20. Danach steht auf der Startseite die App **Vorprüfung** mit dem dunklen atrion-Symbol.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| Bericht ansehen | **Einstellungen › atrion Pre-check** |
-| Nach einer Änderung erneut prüfen | Knopf **Run again** im Bericht |
+| [Bericht ansehen](../einrichtung/vorpruefung.md) | App **Vorprüfung** auf der Startseite |
+| Nach einer Änderung erneut prüfen | Knopf **Erneut prüfen** im Bericht |
+| Fehlende Module installieren | Knopf **Fehlende Module installieren** im Bericht; das Audit kommt immer zuerst |
 
 ## Einstellungen
 
@@ -44,4 +45,4 @@ Keine.
 
 ## Rechte
 
-Nur die Administration sieht den Bericht. Für alle anderen ist der Menüpunkt ausgeblendet.
+Nur die Administration sieht die App **Vorprüfung**. Für alle anderen ist sie ausgeblendet.

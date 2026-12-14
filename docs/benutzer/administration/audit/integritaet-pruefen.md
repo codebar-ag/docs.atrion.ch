@@ -1,0 +1,26 @@
+---
+description: "Die Integrität des atrion-Audits prüfen: Tagesanker ansehen und eine Prüfung von Hash-Kette, Zeitstempeln und Ablage starten."
+---
+
+# Integrität prüfen
+
+Nachweisen, dass das Audit-Protokoll seit seiner Aufzeichnung nicht verändert wurde.
+
+## Wer darf das
+
+Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an. Eine Prüfung starten dürfen Personen mit **Audit: Administrieren**.
+
+## Schritte
+
+1. Öffne **Audit › Integrität › Tagesanker**. Für jeden Tag steht ein Anker mit der Zahl der Einträge, dem Zeitstempeldienst und dem Status. Der erste Anker entsteht in der Nacht nach der Installation.
+
+    ![Öffne Audit › Integrität › Tagesanker](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
+
+2. Öffne **Integrität › Integrität prüfen**, wähle den Zeitraum und die Tabellen und klicke **Prüfung starten**. Das Ergebnis findest du unter **Integrität › Prüfungen**, mit einem Prüfbericht als PDF.
+
+    ![Öffne Integrität › Integrität prüfen, wähle den Zeitraum und die Tabellen und klicke Prüfung starten](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
+
+## Hinweise
+
+- atrion prüft die Integrität zusätzlich automatisch, wöchentlich und monatlich.
+- Jeder Eintrag ist mit dem vorherigen verkettet, und jeder Tag wird mit einem unabhängigen Zeitstempel verankert. Eine nachträgliche Änderung würde die Prüfung rot machen.

@@ -1,0 +1,21 @@
+---
+description: "Die atrion-Dokumentation direkt aus atrion öffnen: über das Buch-Symbol oben rechts in der Kopfleiste, in einem neuen Tab."
+---
+
+# Dokumentation öffnen
+
+Diese Dokumentation direkt aus atrion öffnen.
+
+## Wer darf das
+
+Alle angemeldeten Personen.
+
+## Schritte
+
+1. Klicke oben rechts in der Kopfleiste auf das Buch-Symbol neben den Nachrichten und Aktivitäten. docs.atrion.ch öffnet sich in einem neuen Tab, atrion bleibt offen.
+
+    ![Klicke oben rechts in der Kopfleiste auf das Buch-Symbol neben den Nachrichten und Aktivitäten](../../../assets/screenshots/doku-oeffnen/01-symbol.png)
+
+## Hinweise
+
+- Jede Anleitung hier zeigt Bilder aus der aktuellen Oberfläche von atrion.

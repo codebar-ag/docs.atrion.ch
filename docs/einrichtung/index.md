@@ -14,12 +14,12 @@ In vier Schritten wird aus einer Odoo-Datenbank eine atrion-Installation. Jeder 
 
 | Schritt | Was du tust | Danach |
 |---|---|---|
-| 1 Pre-check | Die App [atrion Pre-check](../module/atrion_precheck.md) installieren und unter **Einstellungen › atrion Pre-check** den Bericht öffnen. | Du siehst, was für atrion noch fehlt. |
-| 2 Fehlende Module | Die Module installieren, die der Bericht nennt. | Der Bericht ist ganz grün. |
-| 3 atrion | Die App atrion installieren. | Im Hauptmenü erscheint atrion, und du kannst die ersten Mandate erfassen. |
-| 4 API und MCP | Die App für die Anbindung installieren. | Andere Programme und KI-Assistenten können mit atrion arbeiten. |
+| 1 Vorprüfung | Die App [atrion Pre-check](../module/atrion_precheck.md) installieren und auf der Startseite die [Vorprüfung](vorpruefung.md) öffnen. | Du siehst, was für atrion noch fehlt. |
+| 2 Fehlende Module | Die Module installieren, die der Bericht nennt, zuerst das [Audit](../module/audit_trail.md). | Der Bericht ist ganz grün. |
+| 3 atrion | Die App [atrion](../module/atrion.md) installieren. | Auf der Startseite erscheinen atrion und Stammdaten, und du kannst die ersten Mandate erfassen. |
+| 4 API und MCP | Die App [atrion API](../module/atrion_api.md) installieren. | Auf der Startseite erscheint API & MCP. Andere Programme und KI-Assistenten können mit atrion arbeiten. |
 
-Schritt 1 steht heute bereit. Für die Schritte 2 bis 4 folgt hier je eine Anleitung mit Bildern, sobald die Apps verfügbar sind.
+Alle vier Apps stehen bereit. Die [Vorprüfung](vorpruefung.md) führt dich Schritt für Schritt; für die Installation der übrigen Apps folgt hier je eine Anleitung mit Bildern.
 
 ## So liest du den Bericht
 

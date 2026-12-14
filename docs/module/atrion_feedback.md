@@ -1,7 +1,7 @@
 ---
 modul: atrion_feedback
 version: 20.0.1.0.0
-quelle: 686f89550f82205ea5e2122d05660f47bec2951f
+quelle: 2032733fd1c444e779f094130a62ba5442ca8133
 description: "atrion-App Feedback: Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist."
 ---
 
@@ -25,7 +25,7 @@ Unter **Apps** nach *atrion Feedback* suchen und installieren.
 
 ## Einstellungen
 
-Unter **Einstellungen › Allgemeine Einstellungen › Feedback** trägt die Administration den Schlüssel ein, den sie von codebar erhalten hat. Ohne Schlüssel ist der Knopf ausgeblendet.
+Unter **Einstellungen › Allgemeine Einstellungen › Feedback** trägt die Administration den Schlüssel ein, den sie von codebar erhalten hat. Ohne Schlüssel ist der Knopf ausgeblendet. Dort wählst du auch die **Farbe** des Knopfs (black, white oder ein Farbcode wie #FF7A1A; leer heisst die Farbe des Projekts bei codebar) und die **Position**, unten links oder unten rechts.
 
 ## Rechte
 

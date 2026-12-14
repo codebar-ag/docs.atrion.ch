@@ -1,0 +1,28 @@
+---
+description: "Einen Kontakt in atrion anlegen: Person oder Firma, Name, Adresse, Sprache und Zustellweg erfassen. Schritt für Schritt mit Bildern."
+---
+
+# Kontakt anlegen
+
+Eine Person oder Firma als Kontakt in atrion erfassen, zum Beispiel eine Eigentümerin.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**.
+
+## Schritte
+
+1. Öffne **atrion › Kontakte**. Die Liste zeigt jeden Kontakt mit Nummer, Name, PLZ, Ort, E-Mail und Telefon. Klicke **Neu**.
+
+    ![Öffne atrion › Kontakte](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
+
+2. Lass den Schalter **Firma** für eine Person aus und trage im Reiter **Person** **Vorname** und **Nachname** ein, für eine Firma schalte ihn ein und trage den Namen oben ein. Darunter erfasst du **Adresse**, **Sprache**, **Zustellweg** und weitere Angaben, und speicherst mit dem Wolkensymbol.
+
+    ![Lass den Schalter Firma für eine Person aus und trage im Reiter Person Vorname und Nachname ein, für eine Firm](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
+
+## Hinweise
+
+- Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.
+- Telefon und E-Mail erfasst du im Reiter **Kommunikation**, weitere Adressen (Rechnung, Korrespondenz) im Reiter **Adressen**, Bankverbindungen im Reiter **Bank**.
+- Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
+- atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.

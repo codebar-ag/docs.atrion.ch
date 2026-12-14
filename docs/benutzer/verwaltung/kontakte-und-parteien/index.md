@@ -1,0 +1,14 @@
+---
+description: "Kontakte und Parteien in atrion: Personen und Firmen erfassen, Gemeinschaften wie Ehepaare oder Erbengemeinschaften ansehen."
+---
+
+# Kontakte und Parteien
+
+Ein **Kontakt** ist eine Person oder Firma. Eine **Partei** fasst Kontakte zusammen, zum Beispiel ein Ehepaar, eine Erbengemeinschaft oder eine Stockwerkeigentümergemeinschaft.
+
+<div class="atrion-karten" markdown>
+[**Kontakt anlegen** Eine Person oder Firma mit Adresse erfassen.](kontakt-anlegen.md)
+[**Kontakt ansehen** Adresse, Kommunikation, Bank und Parteien eines Kontakts.](kontakt-ansehen.md)
+[**Parteien ansehen** Mitglieder einer Partei mit Rolle und Anteil.](parteien.md)
+[**Firma oder Person wählen** Einen Kontakt als Firma führen, auch ohne Mehrwertsteuernummer.](firma-oder-person.md)
+</div>

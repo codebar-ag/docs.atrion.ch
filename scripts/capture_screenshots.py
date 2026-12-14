@@ -46,7 +46,7 @@ URL = os.environ["ATRION_URL"].rstrip("/")
 LOGIN = os.environ["ATRION_LOGIN"]
 PASSWORT = os.environ["ATRION_PASSWORD"]
 BENUTZER = "/odoo/action-base.action_res_users"
-GEHEIM = ["input[type=password]", "[name=secret]", "[name=qrcode]", "[name=code] input", "input[name=totp_token]"]
+GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
 # Zweite Demoperson für Zwei-Faktor (gleiches Passwort, siehe scripts/seed_docs_db.py)
 JUTTA = os.environ.get("ATRION_LOGIN_2", "jutta.musterfrau@example.ch")
 
@@ -70,8 +70,8 @@ class Aufnahme:
             # Im Video gibt es keine Maske wie beim Screenshot: QR-Code, Schlüssel und Codes ausblenden
             ctx.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
                 const s = document.createElement('style');
-                s.textContent = '[name=qrcode] img, [name=secret] { visibility: hidden !important; } '
-                    + '[name=code] input, input[name=totp_token] { color: transparent !important; text-shadow: 0 0 0 #0b1f3a; filter: blur(6px); }';
+                s.textContent = '[name=qrcode] img, [name=secret], [name=key] { visibility: hidden !important; } '
+                    + '.modal-content [name=code] input, input[name=totp_token] { color: transparent !important; text-shadow: 0 0 0 #0b1f3a; filter: blur(6px); }';
                 document.head.appendChild(s);
             });""")
         return ctx
@@ -146,6 +146,31 @@ class Aufnahme:
                          args: [[['state', '=', 'installed']], ['name', 'latest_version']], kwargs: {order: 'name'}}})});
             return (await r.json()).result.map(m => m.name + '=' + m.latest_version).join(',');
         }""")
+
+    def rpc(self, modell, methode, args, kwargs=None):
+        """JSON-RPC als angemeldete Person, zum Vorbereiten von Daten für eine Aufnahme."""
+        return self.page.evaluate("""async ([m, f, a, k]) => {
+            const r = await fetch(`/web/dataset/call_kw/${m}/${f}`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {model: m, method: f, args: a, kwargs: k}})});
+            const j = await r.json(); if (j.error) throw new Error(JSON.stringify(j.error.data.message)); return j.result;
+        }""", [modell, methode, args, kwargs or {}])
+
+    def menue(self, *pfad):
+        """Klickt sich durch das App-Menü oben, zum Beispiel menue("Logs", "MCP-Aufrufe")."""
+        for i, name in enumerate(pfad):
+            sel = ".o_menu_sections" if i == 0 else ".o-dropdown--menu"
+            self.page.locator(f"{sel} >> text='{name}'").first.click()
+            self.ruhe(500 if i < len(pfad) - 1 else 1500)
+
+    def auswahl(self, feld, text):
+        """Many2one-Feld im Formular füllen und den ersten Vorschlag wählen."""
+        self.page.locator(f"div[name={feld}] input").fill(text)
+        self.page.locator(".o-autocomplete--dropdown-menu li", has_text=text).first.click()
+        self.ruhe(500)
+
+    def verwerfen(self):
+        self.page.locator(".o_form_button_cancel").click()
+        self.ruhe(800)
 
     # Bausteine
     def benutzermenue(self):
@@ -691,6 +716,306 @@ def passwort_fuer_andere_zuruecksetzen(a):
     a.bild("passwort-fuer-andere-zuruecksetzen", 2, "dialog")
 
 
+# atrion: Mandate, Parteien, Kontakte, Organisation (Daten aus scripts/seed_docs_db.py)
+
+def mandat_zeile(a, text):
+    a.page.locator(f".o_data_row:has-text('{text}') td.o_data_cell").nth(1).click()
+    a.page.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000)
+    a.ruhe(1200)
+
+
+@seite
+def mandate_finden(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    a.bild("mandate-finden", 1, "liste")
+    p.locator(".o_searchview_facet .o_facet_remove").first.click(); a.ruhe(800)
+    a.suchpanel()
+    a.bild("mandate-finden", 2, "filter")
+    p.locator(".o_search_bar_menu >> text=Gekündigt").first.click(); a.ruhe(1200)
+    p.keyboard.press("Escape"); a.ruhe(500)
+    a.bild("mandate-finden", 3, "gekuendigt")
+
+
+@seite
+def mandat_anlegen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("mandat-anlegen", 1, "neu")
+    a.auswahl("mandate_type_id", "Mietliegenschaft")
+    a.auswahl("management_unit_id", "Bewirtschaftung Bern")
+    a.auswahl("region_id", "Bern Mittelland")
+    a.bild("mandat-anlegen", 2, "grunddaten")
+    p.locator("div[name=legal_owner_type] label:has-text('Partei')").click(); a.ruhe(600)
+    a.auswahl("legal_owner_party_id", "Lea Muster")
+    a.bild("mandat-anlegen", 3, "rechtstraeger")
+    a.verwerfen()
+
+
+@seite(slugs=("mandat-aktivieren", "mandat-kuendigen", "mandat-archivieren"))
+def mandat_lebenslauf(a):
+    p = a.neu()
+    # ein frisches Mandat im Entwurf, damit jeder Lauf gleich beginnt
+    einheit = a.rpc("atrion.master.management.unit", "search", [[["code", "=", "ZH"]]])[0]
+    orte = ["Zürich", "Winterthur", "Uster", "Baden", "Zug", "Olten", "Aarau", "Thun", "Biel", "Chur"]
+    n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}})
+    kontakt = a.rpc("res.partner", "create", [{"name": f"Wohnbau {orte[n % len(orte)]}{'' if n < len(orte) else ' ' + str(n)} AG", "is_company": True, "atrion_managed": True,
+                                               "street_name": "Hardstrasse", "street_number": "9", "zip": "8005", "city": "Zürich"}])
+    m = a.rpc("atrion.operation", "execute", ["mandate.create", {
+        "number": str(3001 + n), "type": "rental", "management_unit": einheit, "date_start": time.strftime("%Y-01-01"),
+        "legal_owner": {"contact": {"id": kontakt}}}])
+    a.gehe(f"/odoo/atrion-mandates/{m['id']}", ".o_form_view .o_form_sheet")
+    a.bild("mandat-aktivieren", 1, "entwurf")
+    p.get_by_role("button", name="Aktivieren").click(); a.ruhe(1500)
+    a.bild("mandat-aktivieren", 2, "aktiv")
+    p.get_by_role("button", name="Kündigen").click(); p.wait_for_selector(".modal-content .o_form_view"); a.ruhe(1000)
+    gestern = time.strftime("%d.%m.%Y", time.localtime(time.time() - 86400))
+    feld = p.locator(".modal-content div[name=date_end] input")
+    feld.fill(gestern); feld.press("Enter"); a.ruhe(400)
+    p.locator(".modal-content div[name=termination_reason_id] input").fill("Verkauf")
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Verkauf").first.click(); a.ruhe(600)
+    a.bild("mandat-kuendigen", 1, "dialog")
+    p.locator(".modal-footer button.btn-primary").click(); a.ruhe(1500)
+    a.bild("mandat-kuendigen", 2, "gekuendigt")
+    a.bild("mandat-archivieren", 1, "gekuendigt")
+    p.get_by_role("button", name="Archivieren").click(); a.ruhe(1500)
+    a.bild("mandat-archivieren", 2, "archiviert")
+
+
+@seite
+def parteien(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-parties", ".o_list_view")
+    a.bild("parteien", 1, "liste")
+    p.locator(".o_data_row:has-text('Ruth und Peter') td.o_data_cell").nth(1).click()
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("parteien", 2, "mitglieder")
+
+
+@seite
+def kontakt_anlegen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    a.bild("kontakt-anlegen", 1, "liste")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    p.locator("div[name=atrion_first_name] input").fill("Nina")
+    p.locator("div[name=atrion_last_name] input").fill("Beispiel"); a.ruhe(800)
+    a.bild("kontakt-anlegen", 2, "formular")
+    a.verwerfen()
+
+
+@seite
+def kontakt_ansehen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    p.locator(".o_data_row:has-text('Ruth Beispiel') td.o_data_cell").nth(1).click()
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("kontakt-ansehen", 1, "formular")
+    reiter = p.locator(".o_notebook .nav-link:has-text('Parteien')")
+    if reiter.count():
+        reiter.first.click(); a.ruhe(800)
+        a.bild("kontakt-ansehen", 2, "parteien")
+
+
+@seite
+def firma_oder_person(a):
+    p = a.neu()
+    a.gehe("/odoo/contacts", ".o_kanban_view, .o_list_view")
+    p.get_by_role("button", name="Neu", exact=True).first.click()
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    p.locator("div[name=name] input, .oe_title input").first.fill("Verein Beispiel")
+    p.keyboard.press("Escape"); p.mouse.click(700, 650); a.ruhe(800)
+    a.bild("firma-oder-person", 1, "schalter")
+    a.verwerfen()
+
+
+@seite
+def verwaltungseinheiten(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    a.menue("Verwaltungseinheiten")
+    a.bild("verwaltungseinheiten", 1, "liste")
+    p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
+    a.bild("verwaltungseinheiten", 2, "eintrag")
+
+
+@seite
+def verwaltungsgebiete(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    a.menue("Verwaltungsgebiete")
+    a.bild("verwaltungsgebiete", 1, "liste")
+
+
+# Stammdaten
+
+@seite
+def stammdaten_ansehen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
+    p.locator(".o_menu_sections >> text='Mandate'").first.click(); a.ruhe(600)
+    a.bild("stammdaten-ansehen", 1, "menue")
+    p.locator(".o-dropdown--menu >> text='Mandatsarten'").first.click(); a.ruhe(1500)
+    a.bild("stammdaten-ansehen", 2, "liste")
+
+
+@seite
+def stammdaten_pflegen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-master-industry", ".o_list_view")
+    a.bild("stammdaten-pflegen", 1, "liste")
+    p.locator(".o_list_button_add").click(); a.ruhe(1200)
+    a.bild("stammdaten-pflegen", 2, "neu")
+    a.verwerfen() if p.locator(".o_form_button_cancel").count() else p.locator(".o_list_button_discard").click()
+
+
+# API & MCP
+
+@seite
+def api_client_anlegen(a):
+    p = a.neu()
+    alt = a.rpc("atrion.api.client", "search", [[["name", "=", "Buchhaltung Export"]]], {"context": {"active_test": False}})
+    if alt:
+        a.rpc("atrion.api.client", "write", [alt, {"name": "Buchhaltung Export (alt)", "code": f"alt-{int(time.time())}"}])
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("API-Clients")
+    a.bild("api-client-anlegen", 1, "liste")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
+    p.locator("div[name=name] input").fill("Buchhaltung Export")
+    p.locator("div[name=code] input").fill("buchhaltung-export")
+    p.locator("div[name=all_mandates] input").check()
+    p.locator("div[name=purpose] textarea, div[name=purpose] input").first.fill("Exportiert Mandate und Kontakte in die Buchhaltung."); a.ruhe(600)
+    a.bild("api-client-anlegen", 2, "formular")
+    p.locator(".o_form_button_save").click(); a.ruhe(1500)
+    p.get_by_role("button", name="Schlüssel erzeugen", exact=True).click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
+    a.bild("api-client-anlegen", 3, "schluessel")
+    p.locator(".modal-footer button").first.click(); a.ruhe(800)
+
+
+@seite
+def oauth_client_anlegen(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("OAuth-Clients")
+    a.bild("oauth-client-anlegen", 1, "liste")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("oauth-client-anlegen", 2, "formular")
+    a.verwerfen()
+
+
+@seite
+def verbundene_apps(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("Verbundene Apps")
+    a.bild("verbundene-apps", 1, "liste")
+
+
+@seite
+def mcp_werkzeuge(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("MCP-Werkzeuge")
+    a.bild("mcp-werkzeuge", 1, "liste")
+
+
+@seite
+def rate_limits(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("Rate-Limits")
+    a.bild("rate-limits", 1, "liste")
+
+
+@seite
+def api_protokolle(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    a.menue("Logs")
+    a.bild("api-protokolle", 1, "menue")
+    p.locator(".o-dropdown--menu >> text='REST-Anfragen'").first.click(); a.ruhe(1500)
+    a.bild("api-protokolle", 2, "rest")
+
+
+@seite
+def api_einstellungen(a):
+    p = a.neu()
+    a.gehe("/odoo/settings", ".o_setting_container, .o_settings_container, .settings")
+    p.locator(".o_searchview input, input.o_searchview_input").first.fill("MCP"); a.ruhe(1500)
+    a.bild("api-einstellungen", 1, "einstellungen")
+
+
+# Audit
+
+def audit_app(a):
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    a.page.locator(".o_app:has-text('Audit')").click(); a.ruhe(2000)
+
+
+@seite
+def audit_dashboard(a):
+    a.neu(); audit_app(a)
+    a.bild("audit-dashboard", 1, "dashboard")
+
+
+@seite
+def aenderungen_nachvollziehen(a):
+    p = a.neu(); audit_app(a)
+    a.menue("Protokolle", "Änderungen")
+    a.bild("aenderungen-nachvollziehen", 1, "liste")
+    p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
+    a.bild("aenderungen-nachvollziehen", 2, "eintrag")
+
+
+@seite
+def audit_auszug_person(a):
+    p = a.neu(); audit_app(a)
+    a.menue("Berichte", "Audit-Auszug Person")
+    a.bild("audit-auszug-person", 1, "dialog")
+
+
+@seite
+def integritaet_pruefen(a):
+    p = a.neu(); audit_app(a)
+    a.menue("Integrität", "Tagesanker")
+    a.bild("integritaet-pruefen", 1, "tagesanker")
+    a.menue("Integrität", "Integrität prüfen")
+    a.bild("integritaet-pruefen", 2, "dialog")
+
+
+@seite
+def audit_einstellungen(a):
+    p = a.neu(); audit_app(a)
+    a.menue("Konfiguration", "Einstellungen")
+    a.bild("audit-einstellungen", 1, "einstellungen")
+
+
+# Einrichtung und Navigation
+
+@seite
+def vorpruefung(a):
+    p = a.neu()
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    a.bild("vorpruefung", 1, "startseite")
+    p.locator(".o_app:has-text('Vorprüfung')").click(); a.ruhe(2500)
+    a.bild("vorpruefung", 2, "bericht")
+
+
+@seite
+def doku_oeffnen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    p.hover(".o_atrion_docs_systray a"); a.ruhe(1200)
+    a.bild("doku-oeffnen", 1, "symbol")
+
+
 def ffmpeg():
     pfad = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
     if pfad:
@@ -709,7 +1034,8 @@ def benutzerseite(slug):
 
 
 def titel(slug):
-    return benutzerseite(slug).read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+    zeilen = benutzerseite(slug).read_text(encoding="utf-8").splitlines()
+    return next((z[2:].strip() for z in zeilen if z.startswith("# ")), slug)  # erste Überschrift, nach dem Frontmatter
 
 
 def videos(ziel, gewuenscht, alle):

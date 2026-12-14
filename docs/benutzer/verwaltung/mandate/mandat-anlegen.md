@@ -1,0 +1,32 @@
+---
+description: "Ein neues Mandat in atrion anlegen: Mandatsart, Verwaltungseinheit und Rechtsträger erfassen. Schritt für Schritt mit Bildern."
+---
+
+# Mandat anlegen
+
+Ein neues Mandat erfassen: welche Liegenschaft du für wen verwaltest.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**.
+
+## Schritte
+
+1. Öffne **atrion › Mandate** und klicke **Neu**. Das Mandat beginnt im Status **Entwurf**.
+
+    ![Öffne atrion › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+
+2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltungseinheit** und, falls ihr mit Gebieten arbeitet, das **Gebiet**. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
+
+    ![Wähle unter Grunddaten die Mandatsart (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die Verwaltungse](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
+
+3. Wähle unter **Rechtsträger**, ob das Mandat einem **Kontakt** (einer Person oder Firma) oder einer **Partei** (zum Beispiel einer Erbengemeinschaft) gehört, und wähle ihn aus. Die Adresse erscheint darunter. Mit dem Wolkensymbol oben speicherst du das Mandat.
+
+    ![Wähle unter Rechtsträger, ob das Mandat einem Kontakt (einer Person oder Firma) oder einer Partei (zum Beispie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
+
+## Hinweise
+
+- Leer gelassen, vergibt atrion die **Nummer** beim Speichern selbst. Nach der Aktivierung lässt sie sich nicht mehr ändern, ebenso die Mandatsart.
+- Ein Kontakt oder eine Partei kann Rechtsträger von nur einem Mandat sein.
+- Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Verwaltung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
+- Wie du das Mandat danach aktivierst: [Mandat aktivieren](mandat-aktivieren.md).

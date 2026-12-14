@@ -68,7 +68,9 @@ odoo-bin -c docs-odoo.conf -d odoo_atrion_docs -i <Module der Instanz> --stop-af
 ATRION_PASSWORD=… odoo-bin shell -c docs-odoo.conf -d odoo_atrion_docs --no-http < ../docs.atrion/scripts/seed_docs_db.py
 ```
 
-`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Das Passwort kommt nur aus `ATRION_PASSWORD`.
+Mit dem lokalen Docker-Setup von core.atrion.ch geht es auch ohne eigenen Odoo-Checkout: ein eigener Compose-Stack (`COMPOSE_PROJECT_NAME=core-docs`, Port 8070, Datenbank `odoo_atrion_docs`) neben der Instanz, ohne Rimo-Stammdaten (`RIMO_DUMP=` auf einen Pfad ohne Dump setzen), danach `seed_docs_db.py` per `docker exec -i … odoo shell` einspielen. Die Instanz selbst bleibt dabei unberührt.
+
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungseinheiten, Verwaltungsgebiete, Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
 
 ```bash
 pip install playwright pyyaml pillow   # Chromium: playwright install chromium
