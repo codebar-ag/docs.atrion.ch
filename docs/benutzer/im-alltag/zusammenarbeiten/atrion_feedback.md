@@ -1,0 +1,32 @@
+---
+modul: atrion_feedback
+version: 20.0.1.0.0
+quelle: 2032733fd1c444e779f094130a62ba5442ca8133
+description: "atrion-App Feedback: Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist."
+---
+
+# atrion Feedback
+
+Damit meldest du ein Problem oder einen Wunsch direkt aus atrion, mit Nachricht und einem Bild der Seite, auf der du gerade bist.
+
+## Zweck
+
+Eine Rückmeldung kommt mit allem an, was man zum Nachvollziehen braucht: wer sie geschickt hat, auf welcher Seite und mit welchen Fehlermeldungen. Du musst nichts erklären, was man auf dem Bild sieht.
+
+## Installation
+
+Unter **Apps** nach *atrion Feedback* suchen und installieren.
+
+## Funktionen
+
+| Funktion | Wo |
+|---|---|
+| Rückmeldung senden | Knopf in der Ecke der Oberfläche, sobald du angemeldet bist |
+
+## Einstellungen
+
+Unter **Einstellungen › Allgemeine Einstellungen › Feedback** trägt die Administration den Schlüssel ein, den sie von codebar erhalten hat. Ohne Schlüssel ist der Knopf ausgeblendet. Dort wählst du auch die **Farbe** des Knopfs (black, white oder ein Farbcode wie #FF7A1A; leer heisst die Farbe des Projekts bei codebar) und die **Position**, unten links oder unten rechts.
+
+## Rechte
+
+Alle angemeldeten Personen können Rückmeldungen senden. Die Einstellungen ändert die Administration.

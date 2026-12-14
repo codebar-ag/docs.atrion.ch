@@ -1,0 +1,56 @@
+---
+description: "Alle Stammdaten-Listen von atrion im Überblick: wofür jede Liste dient und welche du selbst pflegen kannst."
+---
+
+# Stammdaten im Überblick
+
+Beim Einrichten prüfen, welche Auswahllisten atrion mitbringt und welche du für deine Verwaltung ergänzt.
+
+## Wer darf das
+
+Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrator**. Pflegen darf nur **atrion Administrator**.
+
+## Schritte
+
+1. Öffne die App **Stammdaten** und wähle **Kontakte › Kommunikationsarten**. Die Listen für Kontakte bestimmen, was du bei Personen und Firmen auswählst.
+
+    ![Stammdaten › Kontakte › Kommunikationsarten](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+
+2. Unter **Mandate**, zum Beispiel **Kündigungsgründe**, stehen die Listen für Mandate.
+
+    ![Stammdaten › Mandate › Kündigungsgründe](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+
+3. Unter **Parteien**, zum Beispiel **Rollen in der Partei**, stehen die Listen für Gemeinschaften und ihre Mitglieder.
+
+    ![Stammdaten › Parteien › Rollen in der Partei](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+
+## Alle Listen
+
+| Bereich | Liste | Wofür | Selbst pflegen |
+|---|---|---|---|
+| Kontakte | Adressarten | Art einer weiteren Adresse, zum Beispiel Korrespondenz oder Rechnung | nein |
+| Kontakte | Ausländerausweise | Ausweis einer Person ohne Schweizer Bürgerrecht | nein |
+| Kontakte | Branchen und Berufe | Branche einer Firma oder Beruf einer Person | ja |
+| Kontakte | Geschlechter | Grundlage für Anrede und Briefanrede | nein |
+| Kontakte | Kommunikationsarten | Telefon, Mobile, E-Mail und weitere | nein |
+| Kontakte | Rechtsformen | Rechtsform einer Firma, zum Beispiel AG oder GmbH | nein |
+| Kontakte | Verwendungen von Bankkonten | Wofür ein Bankkonto gilt | nein |
+| Kontakte | Zivilstände | Zivilstand einer Person | nein |
+| Kontakte | Zustellwege | Wie Briefe und Rechnungen ankommen, zum Beispiel Post | nein |
+| Mandate | Kündigungsgründe | Warum ein Mandat endet | nein |
+| Mandate | Mandatsarten | Mietliegenschaft, Stockwerkeigentum und weitere | nein |
+| Mandate | Mandatsstatus | Entwurf, Aktiv, Gekündigt, Archiviert | nein |
+| Mandate | Verwaltungsarten | Gesamt- oder Teilverwaltung | nein |
+| Parteien | Arten der Gemeinschaft | Ehepaar, Erbengemeinschaft und weitere | nein |
+| Parteien | Gründe für das Ende | Warum eine Mitgliedschaft endet | nein |
+| Parteien | Parteiarten | Person, Firma oder Gemeinschaft | nein |
+| Parteien | Rollen in der Partei | Rolle eines Mitglieds, zum Beispiel Erbe oder Vertreter | nein |
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Hinweise
+
+- Die gesperrten Listen bringt atrion mit, weil atrion mit ihren Werten rechnet. Fehlt dir ein Wert, melde dich über das Feedback.
+- Was du für deine Verwaltung selbst einrichtest: [Verwaltungen](../verwaltung/organisation/verwaltung-anlegen.md) und [Branchen und Berufe](stammdaten-pflegen.md).

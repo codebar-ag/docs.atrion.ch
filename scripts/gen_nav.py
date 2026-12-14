@@ -13,8 +13,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TOML = ROOT / "zensical.toml"
-OBEN = [("Start", "index.md"), ("Einrichtung", "einrichtung"), ("Benutzer", "benutzer"), ("Apps", "module"),
-        ("Technik", "technik/index.md")]
+OBEN = [("Start", "index.md"), ("Benutzer", "benutzer"), ("API", "api"), ("MCP", "mcp"),
+        ("Entwickler", "entwickler"), ("Installation", "installation")]
 LINK = re.compile(r"\]\(([a-z0-9_-]+(?:/index)?\.md)\)")
 fehler = []
 

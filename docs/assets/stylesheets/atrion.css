@@ -253,3 +253,22 @@ code, kbd, pre { font-family: var(--md-code-font-family); }
 .atrion-illustration .ai-fehler-flaeche { fill: var(--ai-fehler-flaeche); }
 .atrion-illustration .ai-neutral-flaeche { fill: var(--ai-neutral-flaeche); }
 .atrion-illustration .ai-symbol { stroke: #ffffff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Breiter Inhalt: weniger leerer Rand auf grossen Bildschirmen */
+.md-grid { max-width: 92rem; }
+.md-typeset table:not([class]) code { white-space: nowrap; word-break: normal; }
+@media screen and (min-width: 60em) {
+  .md-typeset__table { width: 100%; }
+  .md-typeset__table table:not([class]) { display: table; width: 100%; }
+}
+/* Karten: eine pro Zeile über die ganze Breite, Titel über dem Text */
+.atrion-karten { grid-template-columns: 1fr; gap: 0.8rem; }
+.md-typeset .atrion-karten a { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+.atrion-karten strong { font-size: 1.15rem; margin-bottom: 0.3rem; }
+/* Breitere Seitenleiste links, damit Titel nicht umbrechen */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { width: 16rem; }
+  .md-sidebar--primary .md-nav--primary { width: 100%; }
+  .md-sidebar--primary .md-sidebar__inner { padding-right: 0.8rem; }
+  .md-sidebar--secondary { width: 14rem; }
+}

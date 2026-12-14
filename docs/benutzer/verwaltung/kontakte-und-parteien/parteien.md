@@ -1,0 +1,31 @@
+---
+description: "Parteien in atrion: Ehepaare, Erbengemeinschaften und andere Gemeinschaften mit ihren Mitgliedern, Rollen und Anteilen ansehen."
+---
+
+# Parteien ansehen
+
+Sehen, wer zu einer Partei gehört, zum Beispiel einem Ehepaar oder einer Erbengemeinschaft, mit Rolle und Anteil.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**.
+
+## Schritte
+
+1. Öffne **atrion › Parteien**. Die Liste zeigt jede Partei mit Nummer, Art, Name, Adresse und den aktuellen Mitgliedern.
+
+    ![Öffne atrion › Parteien](../../../assets/screenshots/parteien/01-liste.png)
+
+2. Öffne eine Partei. Oben stehen Art der Gemeinschaft, Zustellweg, Sprache und Adresse, im Reiter **Mitglieder** alle Mitglieder mit **Rolle**, **Anteil**, **Mitglied ab** und **Mitglied bis**.
+
+    ![Öffne eine Partei](../../../assets/screenshots/parteien/02-mitglieder.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159993?dnt=1&title=0&byline=0&portrait=0" title="Video: Parteien ansehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Hinweise
+
+- Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.
+- Den Namen und die Anrede einer Gemeinschaft setzt atrion aus ihren Mitgliedern zusammen, zum Beispiel «Sehr geehrte Frau und Sehr geehrter Herr Beispiel».
+- Mitglieder fügst du heute über die Schnittstelle hinzu, zum Beispiel beim Import. Eine Mitgliedschaft korrigieren darf nur **atrion Administrator**.

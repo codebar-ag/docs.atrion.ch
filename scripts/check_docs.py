@@ -3,7 +3,8 @@
 
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
-  R2  Jede Seite unter benutzer/, einrichtung/, module/ und technik/ (ausser index.md) steht im Register.
+  R2  Jede Seite unter installation/, benutzer/, api/, mcp/ und entwickler/ (ausser index.md und den erzeugten
+      Seiten unter api/referenz/ und mcp/werkzeuge/) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
   R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
   R5  Jeder relative Link und jedes Bild zeigt auf eine vorhandene Datei.
@@ -11,7 +12,7 @@ Prüft:
   R7  docs/media.lock.json passt zu den Dateien: jeder Screenshot steht mit seinem Hash drin,
       und die Vimeo-ID stimmt mit dem Register überein.
   R8  Ist im Register eine Vimeo-ID gesetzt, bettet die Seite genau dieses Video ein.
-  R9  Modulseiten module/<modul>.md haben Frontmatter mit modul (= Dateiname), version und
+  R9  Modulseiten <bereich>/<modul>.md haben Frontmatter mit modul (= Dateiname), version und
       quelle (Commit in core.atrion.ch, den die Seite beschreibt); ihr Registereintrag nennt
       dasselbe modul.
   R10 Nennt ein Registereintrag ein modul, für das es eine Modulseite gibt, verlinkt die
@@ -42,6 +43,23 @@ PFLICHT = {
 }
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
+# Modulseiten stehen bei ihrem Bereich; erkannt an «modul:» im Frontmatter, Dateiname = Modulname
+MODULSEITEN = {f.stem: f for f in DOCS.rglob("*.md")
+               if f.read_text(encoding="utf-8").startswith("---\nmodul:")}
+MODUL_RELS = {str(f.relative_to(DOCS).with_suffix("")) for f in MODULSEITEN.values()}
+
+
+def art(rel):
+    """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
+    if rel in MODUL_RELS:
+        return "module"
+    if rel.startswith("installation/"):
+        return "einrichtung"
+    if rel.startswith(("benutzer/", "api/einrichten/", "mcp/einrichten/")):
+        return "benutzer"
+    if rel.startswith(("api/", "mcp/", "entwickler/")):
+        return "technik"
+    return None
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 BILD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
@@ -69,9 +87,10 @@ for nr, eintrag in enumerate(register, 1):
 for datei in sorted(DOCS.rglob("*.md")):
     rel = datei.relative_to(DOCS).with_suffix("").as_posix()
     text = datei.read_text(encoding="utf-8")
-    bereich = rel.split("/")[0]
+    bereich = art(rel)
     if bereich in BEREICHE and datei.name != "index.md":
-        if rel not in seiten_im_register:
+        # Die Seiten je API-Operation erzeugt gen_api_referenz.py; sie stehen nicht einzeln im Register
+        if rel not in seiten_im_register and not rel.startswith(("api/referenz/", "mcp/werkzeuge/")):
             fehler.append(f"R2 Seite nicht im Register: docs/{rel}.md")
         for kopf in PFLICHT.get(bereich, []):
             if not re.search(rf"^{re.escape(kopf)}\s*$", text, re.M):
@@ -102,15 +121,15 @@ for datei in sorted(DOCS.rglob("*.md")):
 # R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
 for eintrag in register:
     seite, modul = eintrag.get("seite", ""), eintrag.get("modul")
-    if not modul or seite.startswith("module/"):
+    if not modul or seite in MODUL_RELS:
         continue
     for m in [modul] if isinstance(modul, str) else modul:
-        modulseite = DOCS / "module" / f"{m}.md"
-        if modulseite.is_file():
+        modulseite = MODULSEITEN.get(m)
+        if modulseite:
             ziel = (DOCS / f"{seite}.md").resolve()
             links = {(modulseite.parent / z).resolve() for z in LINK.findall(modulseite.read_text(encoding="utf-8"))}
             if ziel not in links:
-                fehler.append(f"R10 Modulseite docs/module/{m}.md verlinkt docs/{seite}.md nicht")
+                fehler.append(f"R10 Modulseite {modulseite.relative_to(DOCS.parent)} verlinkt docs/{seite}.md nicht")
 
 # R11: Illustrationen
 ILLU = DOCS / "assets" / "illustration"

@@ -1,5 +1,5 @@
 ---
-description: "Anleitungen für atrion: anmelden, Daten finden und bearbeiten, zusammenarbeiten und verwalten, jede mit Bildern aus der aktuellen Oberfläche."
+description: "Anleitungen für atrion: anmelden, Mandate, Kontakte und Stammdaten bearbeiten, zusammenarbeiten und verwalten, jede mit Bildern."
 ---
 
 # Benutzerdokumentation
@@ -9,7 +9,9 @@ So bedienst du atrion. Jede Anleitung zeigt die Schritte mit Bildern aus der akt
 <div class="atrion-karten" markdown>
 [**Erste Schritte** Anmelden, das Konto schützen und atrion so einstellen, wie du arbeitest.](erste-schritte/index.md)
 [**Im Alltag** Sich in atrion bewegen, Daten finden und bearbeiten und mit anderen zusammenarbeiten.](im-alltag/index.md)
-[**Administration** Personen einladen, Rechte setzen und Passwörter zurücksetzen.](administration/index.md)
+[**Mandate, Parteien und Kontakte** Die App atrion: Mandate, Kontakte, Parteien und die Organisation deiner Verwaltung.](verwaltung/index.md)
+[**Stammdaten** Die Auswahllisten für Kontakte, Mandate und Parteien.](stammdaten/index.md)
+[**Administration** Personen einladen, Rechte setzen und das Audit nutzen.](administration/index.md)
 </div>
 
-Weitere Themen kommen dazu, sobald die atrion-Apps für die Liegenschaftsverwaltung verfügbar sind.
+Programme bindest du über die [API](../api/index.md) an, KI-Assistenten unter [MCP](../mcp/index.md).

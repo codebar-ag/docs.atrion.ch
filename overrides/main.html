@@ -33,7 +33,7 @@
   <meta name="twitter:description" content="{{ text | e }}">
   <meta name="twitter:image" content="{{ bild }}">
   {%- if startseite %}
-  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "Project atrion GmbH"}} | tojson }}</script>
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": config.site_name, "url": config.site_url, "inLanguage": "de-CH", "publisher": {"@type": "Organization", "name": "codebar Solutions AG", "url": "https://www.codebar.ch"}} | tojson }}</script>
   {%- elif page.canonical_url %}
   {%- set ns = namespace(items=[{"@type": "ListItem", "position": 1, "name": "Start", "item": config.site_url}]) %}
   {%- for a in page.ancestors | reverse %}
@@ -45,6 +45,12 @@
   {%- set ns.items = ns.items + [{"@type": "ListItem", "position": ns.items | length + 1, "name": page.title | striptags, "item": page.canonical_url}] %}
   <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": ns.items} | tojson }}</script>
   {%- endif %}
+  {#- Dieselbe Seite als Markdown für KI-Agenten, erzeugt von scripts/gen_agenten.py -#}
+  {%- set quelle = config.repo_url ~ "/edit/main/docs/" %}
+  {%- if page and page.edit_url and quelle in page.edit_url %}
+  <link rel="alternate" type="text/markdown" title="Markdown" href="{{ page.edit_url | replace(quelle, config.site_url) }}">
+  {%- endif %}
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ config.site_url }}llms.txt">
   {%- if not page or not page.title %}
   <meta name="robots" content="noindex">
   {%- endif %}

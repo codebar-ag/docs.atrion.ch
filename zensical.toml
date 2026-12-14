@@ -2,20 +2,17 @@
 site_name = "atrion Dokumentation"
 site_description = "Öffentliche Benutzer- und Technikdokumentation von atrion, der offenen Liegenschaftsverwaltung."
 site_url = "https://docs.atrion.ch/"
-site_author = "Project atrion GmbH"
+site_author = "codebar Solutions AG"
 repo_url = "https://github.com/codebar-ag/docs.atrion.ch"
 repo_name = "codebar-ag/docs.atrion.ch"
 edit_uri = "edit/main/docs/"
-copyright = "© Project atrion GmbH · Inhalte unter CC BY 4.0"
+copyright = "Project atrion · © codebar Solutions AG · Inhalte unter CC BY 4.0"
 extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 
 # Navigation wird von scripts/gen_nav.py erzeugt, bitte nicht von Hand ändern.
 # NAV-START
 nav = [
   { "Start" = "index.md" },
-  { "Einrichtung" = [
-    "einrichtung/index.md",
-  ] },
   { "Benutzer" = [
     "benutzer/index.md",
     { "Erste Schritte" = [
@@ -56,6 +53,7 @@ nav = [
         { "Ansichten wechseln" = "benutzer/im-alltag/navigieren/ansichten-wechseln.md" },
         { "Befehlspalette" = "benutzer/im-alltag/navigieren/befehlspalette.md" },
         { "Tastaturkürzel" = "benutzer/im-alltag/navigieren/tastaturkuerzel.md" },
+        { "Dokumentation öffnen" = "benutzer/im-alltag/navigieren/doku-oeffnen.md" },
       ] },
       { "Finden und ordnen" = [
         "benutzer/im-alltag/finden-und-ordnen/index.md",
@@ -81,6 +79,7 @@ nav = [
       ] },
       { "Zusammenarbeiten" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
+        { "atrion Feedback" = "benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md" },
         { "Nachrichten und Notizen" = "benutzer/im-alltag/zusammenarbeiten/chatter.md" },
         { "Aktivitäten planen" = "benutzer/im-alltag/zusammenarbeiten/aktivitaeten.md" },
         { "Datensätzen folgen" = "benutzer/im-alltag/zusammenarbeiten/folgen.md" },
@@ -89,19 +88,206 @@ nav = [
         { "Direktnachrichten und Kanäle" = "benutzer/im-alltag/zusammenarbeiten/discuss.md" },
       ] },
     ] },
+    { "Mandate, Parteien und Kontakte" = [
+      "benutzer/verwaltung/index.md",
+      { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Mandate" = [
+        "benutzer/verwaltung/mandate/index.md",
+        { "Mandate finden" = "benutzer/verwaltung/mandate/mandate-finden.md" },
+        { "Mandat anlegen" = "benutzer/verwaltung/mandate/mandat-anlegen.md" },
+        { "Mandat aktivieren" = "benutzer/verwaltung/mandate/mandat-aktivieren.md" },
+        { "Mandat kündigen" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
+        { "Mandat archivieren" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
+      ] },
+      { "Kontakte und Parteien" = [
+        "benutzer/verwaltung/kontakte-und-parteien/index.md",
+        { "Kontakt anlegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
+        { "Kontakt pflegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
+        { "Kontakt ansehen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Partei erfassen" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
+        { "Parteien ansehen" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
+        { "Firma oder Person wählen" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
+        { "Firma oder Person" = "benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md" },
+      ] },
+      { "Organisation" = [
+        "benutzer/verwaltung/organisation/index.md",
+        { "Verwaltungen" = "benutzer/verwaltung/organisation/verwaltungen.md" },
+        { "Verwaltung anlegen" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
+      ] },
+    ] },
+    { "Stammdaten" = [
+      "benutzer/stammdaten/index.md",
+      { "Stammdaten im Überblick" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
+      { "Stammdaten ansehen" = "benutzer/stammdaten/stammdaten-ansehen.md" },
+      { "Stammdaten pflegen" = "benutzer/stammdaten/stammdaten-pflegen.md" },
+    ] },
     { "Administration" = [
       "benutzer/administration/index.md",
       { "Person einladen" = "benutzer/administration/benutzer-einladen.md" },
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
+      { "Audit" = [
+        "benutzer/administration/audit/index.md",
+        { "Audit" = "benutzer/administration/audit/audit_trail.md" },
+        { "Audit-Dashboard" = "benutzer/administration/audit/audit-dashboard.md" },
+        { "Änderungen nachvollziehen" = "benutzer/administration/audit/aenderungen-nachvollziehen.md" },
+        { "Audit-Auszug für eine Person" = "benutzer/administration/audit/audit-auszug-person.md" },
+        { "Integrität prüfen" = "benutzer/administration/audit/integritaet-pruefen.md" },
+        { "Audit einstellen" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
     ] },
   ] },
-  { "Apps" = [
-    "module/index.md",
-    { "atrion Pre-check" = "module/atrion_precheck.md" },
-    { "atrion Feedback" = "module/atrion_feedback.md" },
+  { "API" = [
+    "api/index.md",
+    { "atrion API" = "api/atrion_api.md" },
+    { "API einrichten" = [
+      "api/einrichten/index.md",
+      { "API-Client anlegen" = "api/einrichten/api-client-anlegen.md" },
+      { "Rate-Limits" = "api/einrichten/rate-limits.md" },
+      { "REST-Anfragen nachvollziehen" = "api/einrichten/api-protokolle.md" },
+      { "API-Einstellungen" = "api/einrichten/api-einstellungen.md" },
+    ] },
+    { "Grundlagen" = "api/grundlagen.md" },
+    { "API-Referenz" = [
+      "api/referenz/index.md",
+      { "Mandate" = [
+        "api/referenz/mandate/index.md",
+        { "mandate_search" = "api/referenz/mandate/mandate_search.md" },
+        { "mandate_create" = "api/referenz/mandate/mandate_create.md" },
+        { "mandate_read" = "api/referenz/mandate/mandate_read.md" },
+        { "mandate_update" = "api/referenz/mandate/mandate_update.md" },
+        { "mandate_activate" = "api/referenz/mandate/mandate_activate.md" },
+        { "mandate_archive" = "api/referenz/mandate/mandate_archive.md" },
+        { "mandate_reactivate" = "api/referenz/mandate/mandate_reactivate.md" },
+        { "mandate_terminate" = "api/referenz/mandate/mandate_terminate.md" },
+      ] },
+      { "Parteien und Mitgliedschaften" = [
+        "api/referenz/parteien/index.md",
+        { "party_find_duplicates" = "api/referenz/parteien/party_find_duplicates.md" },
+        { "party_search" = "api/referenz/parteien/party_search.md" },
+        { "party_create" = "api/referenz/parteien/party_create.md" },
+        { "party_read" = "api/referenz/parteien/party_read.md" },
+        { "party_update" = "api/referenz/parteien/party_update.md" },
+        { "party_archive" = "api/referenz/parteien/party_archive.md" },
+        { "party_move" = "api/referenz/parteien/party_move.md" },
+        { "membership_search" = "api/referenz/parteien/membership_search.md" },
+        { "membership_create" = "api/referenz/parteien/membership_create.md" },
+        { "membership_read" = "api/referenz/parteien/membership_read.md" },
+        { "membership_correct" = "api/referenz/parteien/membership_correct.md" },
+        { "membership_end" = "api/referenz/parteien/membership_end.md" },
+      ] },
+      { "Kontakte und Adressen" = [
+        "api/referenz/kontakte/index.md",
+        { "contact_search" = "api/referenz/kontakte/contact_search.md" },
+        { "contact_create" = "api/referenz/kontakte/contact_create.md" },
+        { "contact_read" = "api/referenz/kontakte/contact_read.md" },
+        { "contact_update" = "api/referenz/kontakte/contact_update.md" },
+        { "contact_archive" = "api/referenz/kontakte/contact_archive.md" },
+        { "contact_move" = "api/referenz/kontakte/contact_move.md" },
+        { "address_search" = "api/referenz/kontakte/address_search.md" },
+        { "address_create" = "api/referenz/kontakte/address_create.md" },
+        { "address_read" = "api/referenz/kontakte/address_read.md" },
+        { "address_update" = "api/referenz/kontakte/address_update.md" },
+        { "address_archive" = "api/referenz/kontakte/address_archive.md" },
+      ] },
+      { "Import" = [
+        "api/referenz/import/index.md",
+        { "import_run_search" = "api/referenz/import/import_run_search.md" },
+        { "import_run_read" = "api/referenz/import/import_run_read.md" },
+        { "import_run_finish" = "api/referenz/import/import_run_finish.md" },
+        { "import_run_revert" = "api/referenz/import/import_run_revert.md" },
+        { "import_run_start" = "api/referenz/import/import_run_start.md" },
+        { "batch" = "api/referenz/import/batch.md" },
+        { "data_go_live" = "api/referenz/import/data_go_live.md" },
+        { "data_reset" = "api/referenz/import/data_reset.md" },
+        { "data_status" = "api/referenz/import/data_status.md" },
+      ] },
+      { "Stammdaten" = [
+        "api/referenz/stammdaten/index.md",
+        { "master_address_type_search" = "api/referenz/stammdaten/master_address_type_search.md" },
+        { "master_address_type_read" = "api/referenz/stammdaten/master_address_type_read.md" },
+        { "master_bank_usage_search" = "api/referenz/stammdaten/master_bank_usage_search.md" },
+        { "master_bank_usage_read" = "api/referenz/stammdaten/master_bank_usage_read.md" },
+        { "master_communication_type_search" = "api/referenz/stammdaten/master_communication_type_search.md" },
+        { "master_communication_type_read" = "api/referenz/stammdaten/master_communication_type_read.md" },
+        { "master_community_type_search" = "api/referenz/stammdaten/master_community_type_search.md" },
+        { "master_community_type_read" = "api/referenz/stammdaten/master_community_type_read.md" },
+        { "master_data_lists" = "api/referenz/stammdaten/master_data_lists.md" },
+        { "master_gender_search" = "api/referenz/stammdaten/master_gender_search.md" },
+        { "master_gender_read" = "api/referenz/stammdaten/master_gender_read.md" },
+        { "master_industry_search" = "api/referenz/stammdaten/master_industry_search.md" },
+        { "master_industry_create" = "api/referenz/stammdaten/master_industry_create.md" },
+        { "master_industry_read" = "api/referenz/stammdaten/master_industry_read.md" },
+        { "master_industry_update" = "api/referenz/stammdaten/master_industry_update.md" },
+        { "master_industry_archive" = "api/referenz/stammdaten/master_industry_archive.md" },
+        { "master_legal_form_search" = "api/referenz/stammdaten/master_legal_form_search.md" },
+        { "master_legal_form_read" = "api/referenz/stammdaten/master_legal_form_read.md" },
+        { "master_management_scope_search" = "api/referenz/stammdaten/master_management_scope_search.md" },
+        { "master_management_scope_read" = "api/referenz/stammdaten/master_management_scope_read.md" },
+        { "master_management_unit_search" = "api/referenz/stammdaten/master_management_unit_search.md" },
+        { "master_management_unit_create" = "api/referenz/stammdaten/master_management_unit_create.md" },
+        { "master_management_unit_read" = "api/referenz/stammdaten/master_management_unit_read.md" },
+        { "master_management_unit_update" = "api/referenz/stammdaten/master_management_unit_update.md" },
+        { "master_management_unit_archive" = "api/referenz/stammdaten/master_management_unit_archive.md" },
+        { "master_mandate_state_search" = "api/referenz/stammdaten/master_mandate_state_search.md" },
+        { "master_mandate_state_read" = "api/referenz/stammdaten/master_mandate_state_read.md" },
+        { "master_mandate_type_search" = "api/referenz/stammdaten/master_mandate_type_search.md" },
+        { "master_mandate_type_read" = "api/referenz/stammdaten/master_mandate_type_read.md" },
+        { "master_marital_status_search" = "api/referenz/stammdaten/master_marital_status_search.md" },
+        { "master_marital_status_read" = "api/referenz/stammdaten/master_marital_status_read.md" },
+        { "master_membership_end_reason_search" = "api/referenz/stammdaten/master_membership_end_reason_search.md" },
+        { "master_membership_end_reason_read" = "api/referenz/stammdaten/master_membership_end_reason_read.md" },
+        { "master_membership_role_search" = "api/referenz/stammdaten/master_membership_role_search.md" },
+        { "master_membership_role_read" = "api/referenz/stammdaten/master_membership_role_read.md" },
+        { "master_notification_channel_search" = "api/referenz/stammdaten/master_notification_channel_search.md" },
+        { "master_notification_channel_read" = "api/referenz/stammdaten/master_notification_channel_read.md" },
+        { "master_party_type_search" = "api/referenz/stammdaten/master_party_type_search.md" },
+        { "master_party_type_read" = "api/referenz/stammdaten/master_party_type_read.md" },
+        { "master_region_search" = "api/referenz/stammdaten/master_region_search.md" },
+        { "master_region_create" = "api/referenz/stammdaten/master_region_create.md" },
+        { "master_region_read" = "api/referenz/stammdaten/master_region_read.md" },
+        { "master_region_update" = "api/referenz/stammdaten/master_region_update.md" },
+        { "master_region_archive" = "api/referenz/stammdaten/master_region_archive.md" },
+        { "master_residence_permit_search" = "api/referenz/stammdaten/master_residence_permit_search.md" },
+        { "master_residence_permit_read" = "api/referenz/stammdaten/master_residence_permit_read.md" },
+        { "master_termination_reason_search" = "api/referenz/stammdaten/master_termination_reason_search.md" },
+        { "master_termination_reason_read" = "api/referenz/stammdaten/master_termination_reason_read.md" },
+      ] },
+    ] },
   ] },
-  { "Technik" = "technik/index.md" },
+  { "MCP" = [
+    "mcp/index.md",
+    { "MCP einrichten" = [
+      "mcp/einrichten/index.md",
+      { "Claude mit atrion verbinden" = "mcp/einrichten/claude-verbinden.md" },
+      { "MCP-Einstellungen" = "mcp/einrichten/mcp-einstellungen.md" },
+      { "OAuth-Client anlegen" = "mcp/einrichten/oauth-client-anlegen.md" },
+      { "MCP-Schlüssel erzeugen" = "mcp/einrichten/mcp-schluessel.md" },
+      { "Verbundene Apps" = "mcp/einrichten/verbundene-apps.md" },
+      { "MCP-Werkzeuge" = "mcp/einrichten/mcp-werkzeuge.md" },
+      { "MCP-Aufrufe nachvollziehen" = "mcp/einrichten/mcp-protokolle.md" },
+    ] },
+    { "MCP-Server" = "mcp/mcp-server.md" },
+    { "MCP-Werkzeuge" = [
+      "mcp/werkzeuge/index.md",
+      { "Mandate" = "mcp/werkzeuge/mandate.md" },
+      { "Parteien und Mitgliedschaften" = "mcp/werkzeuge/parteien.md" },
+      { "Kontakte und Adressen" = "mcp/werkzeuge/kontakte.md" },
+      { "Import" = "mcp/werkzeuge/import.md" },
+      { "Stammdaten" = "mcp/werkzeuge/stammdaten.md" },
+    ] },
+  ] },
+  { "Entwickler" = [
+    "entwickler/index.md",
+    { "atrion und Odoo" = "entwickler/aufbau.md" },
+    { "Datenmodell" = "entwickler/datenmodell.md" },
+    { "Apps" = "entwickler/apps.md" },
+  ] },
+  { "Installation" = [
+    "installation/index.md",
+    { "atrion Pre-check" = "installation/atrion_precheck.md" },
+    { "Vorprüfung" = "installation/vorpruefung.md" },
+  ] },
 ]
 # NAV-ENDE
 
@@ -113,7 +299,6 @@ favicon = "assets/images/favicon.svg"
 # Schriften lokal ausgeliefert (keine Google Fonts), siehe assets/stylesheets/fonts.css
 font = false
 features = [
-  "content.action.edit",
   "content.code.copy",
   "content.tabs.link",
   "content.tooltips",
