@@ -29,6 +29,7 @@ import json
 import os
 import pathlib
 import re
+import urllib.parse
 import shutil
 import struct
 import subprocess
@@ -1047,6 +1048,17 @@ def stammdaten_pflegen(a):
 
 # API & MCP
 
+def schnittstelle(a, teil):
+    """Öffnet die App «API» oder «MCP»; vor der Aufteilung in core die gemeinsame App «API & MCP»."""
+    a.page.goto(URL + "/odoo"); a.ruhe(800)
+    for name in (teil, "API & MCP"):
+        app = a.page.locator(".o_app .o_caption", has_text=re.compile(rf"^{re.escape(name)}$"))
+        if app.count():
+            app.first.click(); a.ruhe(1500)
+            return
+    raise RuntimeError(f"App {teil} nicht gefunden")
+
+
 @seite
 def api_client_anlegen(a):
     p = a.neu()
@@ -1054,7 +1066,7 @@ def api_client_anlegen(a):
     if alt:
         a.rpc("atrion.api.client", "write", [alt, {"name": "Buchhaltung Export (alt)", "code": f"alt-{int(time.time())}"}])
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "API")
     a.menue("API-Clients")
     a.bild("api-client-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
@@ -1073,7 +1085,7 @@ def api_client_anlegen(a):
 def oauth_client_anlegen(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "API")
     a.menue("OAuth-Clients")
     a.bild("oauth-client-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
@@ -1085,7 +1097,7 @@ def oauth_client_anlegen(a):
 def verbundene_apps(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "MCP")
     a.menue("Verbundene Apps")
     a.bild("verbundene-apps", 1, "liste")
 
@@ -1094,7 +1106,7 @@ def verbundene_apps(a):
 def mcp_werkzeuge(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "MCP")
     a.menue("MCP-Werkzeuge")
     a.bild("mcp-werkzeuge", 1, "liste")
 
@@ -1103,7 +1115,7 @@ def mcp_werkzeuge(a):
 def rate_limits(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "API")
     a.menue("Rate-Limits")
     a.bild("rate-limits", 1, "liste")
 
@@ -1112,7 +1124,7 @@ def rate_limits(a):
 def api_protokolle(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    p.locator(".o_app:has-text('API & MCP')").click(); a.ruhe(1500)
+    schnittstelle(a, "API")
     a.menue("Logs")
     a.bild("api-protokolle", 1, "menue")
     p.locator(".o-dropdown--menu >> text='REST-Anfragen'").first.click(); a.ruhe(1500)
@@ -1123,8 +1135,62 @@ def api_protokolle(a):
 def api_einstellungen(a):
     p = a.neu()
     a.gehe("/odoo/settings", ".o_setting_container, .o_settings_container, .settings")
-    p.locator(".o_searchview input, input.o_searchview_input").first.fill("MCP"); a.ruhe(1500)
+    p.locator(".o_searchview input, input.o_searchview_input").first.fill("Zustimmung"); a.ruhe(1500)
     a.bild("api-einstellungen", 1, "einstellungen")
+
+
+@seite
+def mcp_adresse(a):
+    p = a.neu()
+    a.gehe("/odoo/settings", ".o_setting_container, .o_settings_container, .settings")
+    p.locator(".o_searchview input, input.o_searchview_input").first.fill("MCP"); a.ruhe(1500)
+    a.bild("mcp-adresse", 1, "einstellungen")
+
+
+@seite
+def mcp_schluessel(a):
+    p = a.neu()
+    ids = a.rpc("atrion.api.client", "search", [[["code", "=", "ki-assistent"]]], {"context": {"active_test": False}})
+    if not ids:
+        ids = [a.rpc("atrion.api.client", "create", [{"name": "KI-Assistent", "code": "ki-assistent", "all_mandates": True,
+                                                      "purpose": "Eigener KI-Assistent für Auswertungen."}])]
+    a.rpc("atrion.api.client", "write", [ids, {"active": True}])
+    schnittstelle(a, "MCP")
+    a.menue("API-Clients")
+    a.bild("mcp-schluessel", 1, "liste")
+    a.gehe(f"/odoo/action-atrion_api.action_api_client/{ids[0]}", ".o_form_view .o_form_sheet"); a.ruhe(1000)
+    p.get_by_role("button", name="MCP-Schlüssel erzeugen", exact=True).click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
+    a.bild("mcp-schluessel", 2, "schluessel")
+    p.locator(".modal-footer button").first.click(); a.ruhe(800)
+
+
+@seite
+def mcp_protokolle(a):
+    p = a.neu()
+    schnittstelle(a, "MCP")
+    a.menue("Logs")
+    a.bild("mcp-protokolle", 1, "menue")
+    p.locator(".o-dropdown--menu >> text='MCP-Aufrufe'").first.click(); a.ruhe(1500)
+    a.bild("mcp-protokolle", 2, "aufrufe")
+
+
+@seite
+def claude_verbinden(a):
+    """Die Zustimmungsseite, die Claude beim Verbinden öffnet (nur ansehen, nicht zustimmen)."""
+    p = a.neu()
+    ids = a.rpc("atrion.oauth.client", "search_read", [[["name", "=", "Claude"]]], {"fields": ["client_id"]})
+    if not ids:
+        vorlage = a.rpc("atrion.oauth.client.template", "search_read", [[["name", "ilike", "Claude"]]],
+                        {"fields": ["redirect_uris", "scopes", "confidential"], "limit": 1})[0]
+        neu = a.rpc("atrion.oauth.client", "create", [{"name": "Claude", "redirect_uris": vorlage["redirect_uris"],
+                                                       "scopes": vorlage["scopes"], "confidential": False}])
+        ids = a.rpc("atrion.oauth.client", "read", [[neu], ["client_id"]])
+    query = urllib.parse.urlencode({
+        "response_type": "code", "client_id": ids[0]["client_id"], "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
+        "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoe2OwvFrEMTJguCQaoeKPfXzJ6PZGNwh3nKl4",
+        "code_challenge_method": "S256", "resource": URL + "/atrion/mcp"})
+    p.goto(URL + "/atrion/oauth/authorize?" + query); p.wait_for_load_state("networkidle"); a.ruhe(1200)
+    a.bild("claude-verbinden", 1, "zustimmung")
 
 
 # Audit

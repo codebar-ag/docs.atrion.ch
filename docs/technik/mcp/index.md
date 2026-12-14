@@ -1,0 +1,33 @@
+---
+description: "Der MCP-Server von atrion: KI-Assistenten wie Claude mit atrion verbinden, Anmeldung über OAuth oder MCP-Schlüssel, Werkzeuge und Sicherheit."
+---
+
+# MCP
+
+Über das Model Context Protocol (MCP) arbeitet ein KI-Assistent wie Claude direkt mit atrion: Mandate suchen, Kontakte anlegen, Parteimitglieder zuordnen. Er sieht und darf dabei genau das, was die angemeldete Person darf.
+
+<div class="atrion-karten" markdown>
+[**MCP-Werkzeuge** Alle Werkzeuge mit Bereich, Art und Recht.](werkzeuge.md)
+[**Mit Claude verbinden** atrion als Connector in Claude hinzufügen.](../../benutzer/administration/mcp/claude-verbinden.md)
+</div>
+
+## Adresse
+
+Der MCP-Server läuft unter `/atrion/mcp` auf der Adresse deiner Instanz, zum Beispiel `https://kunde.atrion.ch/atrion/mcp`. Er spricht Streamable HTTP ohne Sitzungen: jede Nachricht ist ein JSON-RPC-`POST`.
+
+## Anmelden
+
+- **OAuth (empfohlen):** Ein Assistent wie Claude meldet sich selbst an. Er findet den Server über `/.well-known/oauth-protected-resource/atrion/mcp`, registriert sich bei Bedarf selbst und schickt die Person zur Anmeldung in atrion. Dort bestätigt sie, wie lange der Zugriff gelten soll. Erteilte Zugriffe stehen unter [Verbundene Apps](../../benutzer/administration/mcp/verbundene-apps.md) und lassen sich dort widerrufen.
+- **MCP-Schlüssel:** Für eigene Programme erzeugt ein Administrator am API-Client einen Schlüssel mit Scope `mcp` und schickt ihn als `Authorization: Bearer <schlüssel>`, siehe [MCP-Schlüssel erzeugen](../../benutzer/administration/mcp/mcp-schluessel.md).
+
+Ohne oder mit falschem Schlüssel antwortet der Server mit `401` und einem Hinweis `WWW-Authenticate` auf die Anmeldung.
+
+## Werkzeuge
+
+Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. `tools/list` zeigt nur, was die Person darf; ein Schlüssel «nur lesen» zeigt nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
+
+## Sicherheit
+
+- Anfragen aus dem Browser müssen von einer erlaubten Adresse kommen (Kopfzeile `Origin`). Weitere Adressen trägt der Betrieb kommagetrennt im Systemparameter `atrion_api.mcp_allowed_origins` ein.
+- Jeder Werkzeugaufruf steht im [MCP-Protokoll](../../benutzer/administration/mcp/mcp-protokolle.md) und im Audit, mit Person, Client, Werkzeug und Ergebnis.
+- Rate-Limits gelten wie bei der REST-API.

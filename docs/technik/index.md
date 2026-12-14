@@ -1,9 +1,14 @@
 ---
-description: "Technische Dokumentation zu atrion: REST-API, MCP und Betrieb. Die Inhalte folgen mit den ersten atrion-Apps."
+description: "Technische Dokumentation zu atrion: REST-API und MCP-Server, mit vollständiger Referenz aller Operationen und Werkzeuge."
 ---
 
 # Technische Dokumentation
 
-Die technische Dokumentation zu REST-API, MCP und Betrieb folgt mit den ersten atrion-Modulen.
+Für Entwicklerinnen und Entwickler, die atrion an andere Programme anbinden, und für alle, die atrion mit einem KI-Assistenten nutzen.
 
-Bis dahin findest du den Quellcode der Dokumentation auf [GitHub](https://github.com/codebar-ag/docs.atrion.ch).
+<div class="atrion-karten" markdown>
+[**API** Die REST-Schnittstelle: Anmeldung, Aufrufe, Fehler, Grenzen und die vollständige Referenz.](api/index.md)
+[**MCP** Der MCP-Server für KI-Assistenten wie Claude: verbinden, Werkzeuge, Sicherheit.](mcp/index.md)
+</div>
+
+Wie du Clients, Schlüssel und Rechte in atrion selbst einrichtest, steht in der Benutzerdokumentation unter [Administration](../benutzer/administration/index.md).

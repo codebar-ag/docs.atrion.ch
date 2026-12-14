@@ -126,15 +126,22 @@ nav = [
       { "Person einladen" = "benutzer/administration/benutzer-einladen.md" },
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
-      { "API und MCP" = [
-        "benutzer/administration/api-und-mcp/index.md",
-        { "API-Client anlegen" = "benutzer/administration/api-und-mcp/api-client-anlegen.md" },
-        { "OAuth-Client anlegen" = "benutzer/administration/api-und-mcp/oauth-client-anlegen.md" },
-        { "Verbundene Apps" = "benutzer/administration/api-und-mcp/verbundene-apps.md" },
-        { "MCP-Werkzeuge" = "benutzer/administration/api-und-mcp/mcp-werkzeuge.md" },
-        { "Rate-Limits" = "benutzer/administration/api-und-mcp/rate-limits.md" },
-        { "Anfragen nachvollziehen" = "benutzer/administration/api-und-mcp/api-protokolle.md" },
-        { "Einstellungen der Schnittstelle" = "benutzer/administration/api-und-mcp/api-einstellungen.md" },
+      { "API" = [
+        "benutzer/administration/api/index.md",
+        { "API-Client anlegen" = "benutzer/administration/api/api-client-anlegen.md" },
+        { "OAuth-Client anlegen" = "benutzer/administration/api/oauth-client-anlegen.md" },
+        { "Rate-Limits" = "benutzer/administration/api/rate-limits.md" },
+        { "REST-Anfragen nachvollziehen" = "benutzer/administration/api/api-protokolle.md" },
+        { "API-Einstellungen" = "benutzer/administration/api/api-einstellungen.md" },
+      ] },
+      { "MCP" = [
+        "benutzer/administration/mcp/index.md",
+        { "Claude mit atrion verbinden" = "benutzer/administration/mcp/claude-verbinden.md" },
+        { "MCP-Adresse finden" = "benutzer/administration/mcp/mcp-adresse.md" },
+        { "MCP-Schlüssel erzeugen" = "benutzer/administration/mcp/mcp-schluessel.md" },
+        { "Verbundene Apps" = "benutzer/administration/mcp/verbundene-apps.md" },
+        { "MCP-Werkzeuge" = "benutzer/administration/mcp/mcp-werkzeuge.md" },
+        { "MCP-Aufrufe nachvollziehen" = "benutzer/administration/mcp/mcp-protokolle.md" },
       ] },
       { "Audit" = [
         "benutzer/administration/audit/index.md",
@@ -155,7 +162,24 @@ nav = [
     { "atrion API" = "module/atrion_api.md" },
     { "atrion Feedback" = "module/atrion_feedback.md" },
   ] },
-  { "Technik" = "technik/index.md" },
+  { "Technik" = [
+    "technik/index.md",
+    { "API" = [
+      "technik/api/index.md",
+      { "API-Referenz" = [
+        "technik/api/referenz/index.md",
+        { "Mandate" = "technik/api/referenz/referenz-mandate.md" },
+        { "Parteien und Mitgliedschaften" = "technik/api/referenz/referenz-parteien.md" },
+        { "Kontakte und Adressen" = "technik/api/referenz/referenz-kontakte.md" },
+        { "Import" = "technik/api/referenz/referenz-import.md" },
+        { "Stammdaten" = "technik/api/referenz/referenz-stammdaten.md" },
+      ] },
+    ] },
+    { "MCP" = [
+      "technik/mcp/index.md",
+      { "MCP-Werkzeuge" = "technik/mcp/werkzeuge.md" },
+    ] },
+  ] },
 ]
 # NAV-ENDE
 

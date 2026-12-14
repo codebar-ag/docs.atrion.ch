@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **API & MCP › Rate-Limits**. Jede Zeile ist eine Grenze: für welche Schnittstelle, gezählt je Person, API-Client, Import-Client oder IP-Adresse, für Lesen oder Schreiben, wie viele Anfragen erlaubt sind und in welchem Zeitfenster (in Sekunden). Mit dem Schalter **Aktiv** schaltest du sie ein oder aus.
+1. Öffne **API › Rate-Limits**. Jede Zeile ist eine Grenze: für welche Schnittstelle, gezählt je Person, API-Client, Import-Client oder IP-Adresse, für Lesen oder Schreiben, wie viele Anfragen erlaubt sind und in welchem Zeitfenster (in Sekunden). Mit dem Schalter **Aktiv** schaltest du sie ein oder aus.
 
-    ![Öffne API & MCP › Rate-Limits](../../../assets/screenshots/rate-limits/01-liste.png)
+    ![Öffne API › Rate-Limits](../../../assets/screenshots/rate-limits/01-liste.png)
 
 ## Hinweise
 

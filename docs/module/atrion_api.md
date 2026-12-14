@@ -20,19 +20,25 @@ Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhalt
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](atrion.md). Es ist Schritt 4 der [Einrichtung](../einrichtung/index.md). Danach erscheint auf der Startseite die App **API & MCP**.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](atrion.md). Es ist Schritt 4 der [Einrichtung](../einrichtung/index.md). Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [API-Client anlegen](../benutzer/administration/api-und-mcp/api-client-anlegen.md) | **API & MCP › API-Clients** |
-| [OAuth-Client anlegen](../benutzer/administration/api-und-mcp/oauth-client-anlegen.md) | **API & MCP › OAuth-Clients** |
-| [Verbundene Apps](../benutzer/administration/api-und-mcp/verbundene-apps.md) | **API & MCP › Verbundene Apps** |
-| [MCP-Werkzeuge](../benutzer/administration/api-und-mcp/mcp-werkzeuge.md) | **API & MCP › MCP-Werkzeuge** |
-| [Rate-Limits](../benutzer/administration/api-und-mcp/rate-limits.md) | **API & MCP › Rate-Limits** |
-| [Anfragen nachvollziehen](../benutzer/administration/api-und-mcp/api-protokolle.md) | **API & MCP › Logs** |
-| [Einstellungen der Schnittstelle](../benutzer/administration/api-und-mcp/api-einstellungen.md) | **Einstellungen › atrion API** |
+| [API-Client anlegen](../benutzer/administration/api/api-client-anlegen.md) | **API › API-Clients** |
+| [OAuth-Client anlegen](../benutzer/administration/api/oauth-client-anlegen.md) | **API › OAuth-Clients** |
+| [Rate-Limits](../benutzer/administration/api/rate-limits.md) | **API › Rate-Limits** |
+| [REST-Anfragen nachvollziehen](../benutzer/administration/api/api-protokolle.md) | **API › Logs** |
+| [API-Einstellungen](../benutzer/administration/api/api-einstellungen.md) | **Einstellungen › atrion API** |
+| [Claude mit atrion verbinden](../benutzer/administration/mcp/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
+| [MCP-Adresse finden](../benutzer/administration/mcp/mcp-adresse.md) | **Einstellungen › atrion API › Adressen** |
+| [MCP-Schlüssel erzeugen](../benutzer/administration/mcp/mcp-schluessel.md) | **MCP › API-Clients** |
+| [Verbundene Apps](../benutzer/administration/mcp/verbundene-apps.md) | **MCP › Verbundene Apps** |
+| [MCP-Werkzeuge](../benutzer/administration/mcp/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
+| [MCP-Aufrufe nachvollziehen](../benutzer/administration/mcp/mcp-protokolle.md) | **MCP › Logs** |
+
+Technische Details stehen in der [API-Dokumentation](../technik/api/index.md) und der [MCP-Dokumentation](../technik/mcp/index.md).
 
 **Import aus einem Altsystem.** Ein API-Client mit dem Häkchen **Import** übernimmt Daten aus einem Altsystem. Er darf Mandate in ihrem bisherigen Zustand übernehmen: ein bereits beendetes Mandat direkt als gekündigt anlegen und Mandate aktivieren, kündigen und archivieren. Das geht nur über den Import-Weg und nur für einen aktiven Import-Client, nie über die normale Schnittstelle oder die Oberfläche.
 
@@ -50,4 +56,4 @@ Unter **Einstellungen › atrion API**:
 
 ## Rechte
 
-Die App **API & MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Schlüssel und Geheimnisse zeigt atrion nur einmal an und speichert sie nur verschlüsselt.
+Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Schlüssel und Geheimnisse zeigt atrion nur einmal an und speichert sie nur verschlüsselt.

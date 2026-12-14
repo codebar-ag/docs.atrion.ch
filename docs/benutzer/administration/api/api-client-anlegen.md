@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne die App **API & MCP › API-Clients**. Die Liste zeigt alle Programme, die mit atrion verbunden sind. Klicke **Neu**.
+1. Öffne die App **API › API-Clients**. Die Liste zeigt alle Programme, die mit atrion verbunden sind. Klicke **Neu**.
 
-    ![Öffne die App API & MCP › API-Clients](../../../assets/screenshots/api-client-anlegen/01-liste.png)
+    ![Öffne die App API › API-Clients](../../../assets/screenshots/api-client-anlegen/01-liste.png)
 
 2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, und bis wann er **Gültig** ist. Speichere.
 

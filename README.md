@@ -27,6 +27,7 @@ zensical serve          # http://localhost:8000
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` |
+| `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/technik/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
 
 Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
 

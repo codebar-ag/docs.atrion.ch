@@ -73,9 +73,9 @@
     }
   },
   "api-client-anlegen": {
-    "eingabe": "bbf09a4d2ea2d0a5a2826b5121f7638c1011000e51d29a27006088472d333f33",
+    "eingabe": "a3c964250390cef4cce65638fd898cc6ceeddd9c1e6450d4291591d990ba440d",
     "screenshots": {
-      "01-liste.png": "821c85af14fdddf0cec4af854bf5082d14243470b6816793ac0351c407f709fa",
+      "01-liste.png": "d93e4ca3a3e252074faeda74af49095c3394a26abc91379a83583c46e3f2c2a2",
       "02-formular.png": "f9e300ef45041e9b19fbde7b696c43bde33cb2bd60f810e279c223834e0416c5",
       "03-schluessel.png": "24875844b2dc26c7fb77bc891587174b4ae097e724a52cc4caf905ea7eb53dec"
     },
@@ -86,9 +86,9 @@
     }
   },
   "api-einstellungen": {
-    "eingabe": "0c0ab9dc485bc0188c5b509dea74a4bae9566a81b664b770092e899863f5b7f1",
+    "eingabe": "88ab546bc5456d8c16de0e5a96f1188078cba2f31596d3cd63fa82c016b1869a",
     "screenshots": {
-      "01-einstellungen.png": "8523b94c722fccdc481ab6949d43467c81e96cee12e933f9322367634d80b1d9"
+      "01-einstellungen.png": "37958fcbab4aa05a8e42af888a486da7982ea4016c289ae7098cd41599fd4bdf"
     },
     "video": {
       "datei": "api-einstellungen.mp4",
@@ -97,10 +97,10 @@
     }
   },
   "api-protokolle": {
-    "eingabe": "9fed572f43d88812f44ba2d67a12b22e88e482d276c0d451c75f44c96cf75522",
+    "eingabe": "9f3221388f2cf89e76048151342b8e896e90ea01520c4f75ca8093225e3fd02c",
     "screenshots": {
       "01-menue.png": "78260634ac4807f920d75cf111b17533c07900f381b91c44173bba07540fa98f",
-      "02-rest.png": "26061cabaa3db4ef5665f5ba2d791e85e414e7ade1d29e78424130fcf955e416"
+      "02-rest.png": "dcca58b35fde9c806e522863bcc7d1f2d9b760935590fc1f8b61b2b56f3c04ad"
     },
     "video": {
       "datei": "api-protokolle.mp4",
@@ -208,6 +208,12 @@
     "screenshots": {
       "01-nachricht.png": "d9f667219daa9a2b6a6971be31b8be65d43c2e8e89cedc54cc3174b138c6545f",
       "02-notiz.png": "731cc04fa958a97ce6ee74c4bb3c886bad46f1c0c597f245c0d2e178c138b7be"
+    }
+  },
+  "claude-verbinden": {
+    "eingabe": "a45f19ab217caa06b012e7e7c9f9951c34447b5916324f1b49e722c1f65a7451",
+    "screenshots": {
+      "01-zustimmung.png": "fb39896ed14461234182988121624420b994d8a7ac4ce20802cc0663c60f208c"
     }
   },
   "darstellung": {
@@ -453,10 +459,30 @@
       "sha256": "b93cc8758ce3dd1306c28f09b73e1aa06745ea366ac97f9bd0df5645de906eb6"
     }
   },
-  "mcp-werkzeuge": {
-    "eingabe": "1db0bec3e39d8f770709f92b44e5e2c3fa3f8481fe8423d94225178f50f1566e",
+  "mcp-adresse": {
+    "eingabe": "776167d1825090b88dff59adeb24d9444e6c451e155579465f995de1264240a5",
     "screenshots": {
-      "01-liste.png": "491e5906c0cbd3706f8e4c10105a22932d6389ef5dd4cf9f42951ddf1e3e7011"
+      "01-einstellungen.png": "1e56dbd7694266114c3e5cd8ae14e45e6f7a8aea4a7d64c86f31d36f0d2c7dc7"
+    }
+  },
+  "mcp-protokolle": {
+    "eingabe": "1095c4b79bc5ffd6c88dd56702120d4824e670b94fbf9d890ae945dd3d32421b",
+    "screenshots": {
+      "01-menue.png": "9d2cc849c5106c2d6039eda5738c2a8114de58a17f85169678d5c1165e3d9a3b",
+      "02-aufrufe.png": "679fcb1a44c71e1065f65228fec88dc55d8ecdf97b9b43665f013a7771a774f5"
+    }
+  },
+  "mcp-schluessel": {
+    "eingabe": "6c1f33b3e2a8ca157f3c6d399b5327527f0d7f9a68793660783dfb12bd7ebcd0",
+    "screenshots": {
+      "01-liste.png": "c67d58dda29118065bb974d5c91532b18f349923b6751139a8852b398c3b6a51",
+      "02-schluessel.png": "b8027d4f557ca80152d3d6e820018457a761a0589022550f9761a2429a98142d"
+    }
+  },
+  "mcp-werkzeuge": {
+    "eingabe": "60657e0c5799605fe53dd5c105f172377538bcee1e4d77a505e0eebad17b03c9",
+    "screenshots": {
+      "01-liste.png": "5183e4e04e416121f33d1e1374d9a1860b0440b2bb1657da81a3a94974b2cc97"
     },
     "video": {
       "datei": "mcp-werkzeuge.mp4",
@@ -465,9 +491,9 @@
     }
   },
   "oauth-client-anlegen": {
-    "eingabe": "2b1c38fae0476eb23d38489079a9707edc7207f02cd0ef81114cd89de0de4ace",
+    "eingabe": "26a83207e5dbe64ce7049554b6849d16a4d2335c9f8cbc7a8ce14748fb0669b6",
     "screenshots": {
-      "01-liste.png": "7d443c63cc5da21b17f45629844e7e5d5163d16540fed4088950ccd7c26b6c45",
+      "01-liste.png": "480abfcbb0eed62523c7a04c1f189b7677c4d06513792c855d109da196742e94",
       "02-formular.png": "e1023876bbb61d4e48122182f3493c8da927253946490d9151594bf0adff204f"
     },
     "video": {
@@ -584,7 +610,7 @@
     }
   },
   "rate-limits": {
-    "eingabe": "d0e3bc5d29993a99f013390103c68c299bcc656d0176c6c58921030bab9f6b0f",
+    "eingabe": "2003a752951ad887497ffaaa344fd074b393b54147c7917387b1416e1391f73c",
     "screenshots": {
       "01-liste.png": "45579ce3da2a6778e6751c4dd8afec1a6c0de63fc88295a1805b98061fe9535b"
     },
@@ -677,7 +703,7 @@
     }
   },
   "verbundene-apps": {
-    "eingabe": "2149e3c59fb24fdc0d28742fbcf2f8969f8a19eeb80a535465e5a08704907eff",
+    "eingabe": "aa2149e4d8cec10a15e9a937aaa71747fed045a3db66850cfbac98aced428d0c",
     "screenshots": {
       "01-liste.png": "d50e425d5c42c127e348a7cc5ec8d5cee37cbddd346e5a6026a4cf184f39683d"
     },

@@ -53,6 +53,6 @@ Keine eigenen. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie l
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die App **API & MCP** nutzen |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die Apps **API** und **MCP** nutzen |
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../benutzer/administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.

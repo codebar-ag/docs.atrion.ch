@@ -12,12 +12,12 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **API & MCP › MCP-Werkzeuge**. Jede Zeile ist ein Werkzeug, zum Beispiel einen Kontakt suchen oder ein Mandat anlegen, mit Version, Recht und Beschreibung.
+1. Öffne **MCP › MCP-Werkzeuge**. Jede Zeile ist ein Werkzeug, zum Beispiel einen Kontakt suchen oder ein Mandat anlegen, mit Version, Recht und Beschreibung.
 
-    ![Öffne API & MCP › MCP-Werkzeuge](../../../assets/screenshots/mcp-werkzeuge/01-liste.png)
+    ![Öffne MCP › MCP-Werkzeuge](../../../assets/screenshots/mcp-werkzeuge/01-liste.png)
 
 ## Hinweise
 
 - Die Werkzeuge entsprechen den Funktionen von atrion. Ein Assistent kann nur, was auch die verbundene Person darf.
 - Werkzeuge, die nur lesen, sind markiert. Für einen Assistenten, der nichts ändern soll, gibst du einen Client mit **Nur lesen** frei.
-- Die Adresse, die du in Claude, ChatGPT oder Copilot Studio einträgst, steht unter [Einstellungen der Schnittstelle](api-einstellungen.md).
+- Die Adresse, die du in Claude, ChatGPT oder Copilot Studio einträgst, steht unter [MCP-Adresse finden](mcp-adresse.md). Alle Werkzeuge mit ihren Eingabefeldern stehen in der [technischen Liste](../../../technik/mcp/werkzeuge.md).

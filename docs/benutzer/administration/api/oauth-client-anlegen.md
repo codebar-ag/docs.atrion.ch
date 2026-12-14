@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **API & MCP › OAuth-Clients**. Die Liste zeigt alle Apps, die sich verbinden dürfen. Klicke **Neu**.
+1. Öffne **API › OAuth-Clients**. Die Liste zeigt alle Apps, die sich verbinden dürfen. Klicke **Neu**.
 
-    ![Öffne API & MCP › OAuth-Clients](../../../assets/screenshots/oauth-client-anlegen/01-liste.png)
+    ![Öffne API › OAuth-Clients](../../../assets/screenshots/oauth-client-anlegen/01-liste.png)
 
 2. Gib den **Namen** der App ein, zum Beispiel Claude, wähle eine **Vorlage** oder trage die **Rückleitungsadressen** der App ein, und wähle die **Scopes**. Mit **Mit Geheimnis** erhält die App zusätzlich ein Geheimnis, das atrion einmal anzeigt.
 
@@ -24,4 +24,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Viele KI-Assistenten registrieren sich beim ersten Verbinden selbst. Sie erscheinen dann hier mit der Herkunft **Automatisch**.
 - Wer sich verbindet, bestätigt die Verbindung mit dem eigenen Login und arbeitet danach mit den eigenen Rechten.
-- Welche Personen verbunden sind, siehst du unter [Verbundene Apps](verbundene-apps.md).
+- Welche Personen verbunden sind, siehst du unter [Verbundene Apps](../mcp/verbundene-apps.md).
