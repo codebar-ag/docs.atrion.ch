@@ -1,6 +1,6 @@
 <svg class="atrion-illustration" viewBox="0 0 708 140" role="img" aria-labelledby="ia-einrichtung-titel ia-einrichtung-text" xmlns="http://www.w3.org/2000/svg">
   <title id="ia-einrichtung-titel">atrion in vier Schritten einrichten</title>
-  <desc id="ia-einrichtung-text">1 Pre-check, verfügbar. 2 Fehlende Module, 3 atrion und 4 API und MCP sind in Vorbereitung. Jeder Schritt baut auf dem vorherigen auf.</desc>
+  <desc id="ia-einrichtung-text">1 Pre-check, 2 fehlende Module, 3 atrion, 4 API und MCP, alle verfügbar. Jeder Schritt baut auf dem vorherigen auf.</desc>
   <g transform="translate(2 4)">
     <rect class="ai-karte-stark" width="158" height="132" rx="14"/>
     <rect class="ai-akzent" x="14" y="0" width="130" height="3" rx="1.5"/>
@@ -16,8 +16,8 @@
     <circle class="ai-marke" cx="32" cy="34" r="16"/>
     <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">2</text>
     <text class="ai-titel" x="16" y="78" font-size="16">Fehlende Module</text>
-    <rect class="ai-neutral-flaeche" x="16" y="94" width="114" height="24" rx="12"/>
-    <text class="ai-leise" x="73" y="110" font-size="12.5" font-weight="600" text-anchor="middle">In Vorbereitung</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Verfügbar</text>
   </g>
   <path class="ai-pfeil" d="M347 70.0 H361 M356 65.0 L361 70.0 L356 75.0"/>
   <g transform="translate(366 4)">
@@ -25,8 +25,8 @@
     <circle class="ai-marke" cx="32" cy="34" r="16"/>
     <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">3</text>
     <text class="ai-titel" x="16" y="78" font-size="16">atrion</text>
-    <rect class="ai-neutral-flaeche" x="16" y="94" width="114" height="24" rx="12"/>
-    <text class="ai-leise" x="73" y="110" font-size="12.5" font-weight="600" text-anchor="middle">In Vorbereitung</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Verfügbar</text>
   </g>
   <path class="ai-pfeil" d="M529 70.0 H543 M538 65.0 L543 70.0 L538 75.0"/>
   <g transform="translate(548 4)">
@@ -34,7 +34,7 @@
     <circle class="ai-marke" cx="32" cy="34" r="16"/>
     <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">4</text>
     <text class="ai-titel" x="16" y="78" font-size="16">API und MCP</text>
-    <rect class="ai-neutral-flaeche" x="16" y="94" width="114" height="24" rx="12"/>
-    <text class="ai-leise" x="73" y="110" font-size="12.5" font-weight="600" text-anchor="middle">In Vorbereitung</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Verfügbar</text>
   </g>
 </svg>

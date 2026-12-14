@@ -1,0 +1,31 @@
+---
+description: "Step 1 of the atrion setup: open the pre-check and see whether Odoo, modules, database, PDF and languages are ready."
+---
+
+# Pre-check
+
+Check whether the Odoo database has everything atrion needs before you install atrion.
+
+## Prerequisites
+
+The **atrion Pre-check** app is installed (search for *atrion Pre-check* under **Apps**). You are signed in as the administration.
+
+## Steps
+
+1. Open the **Pre-check** app (dark icon) on the home page.
+
+    ![Open the Pre-check app (dark icon) on the home page](../assets/screenshots/vorpruefung/01-startseite.png)
+
+2. The report shows per area (Odoo, modules, Python, database, PDF, languages and company) how many checks are in order. After a change, click **Run again**.
+
+    ![The report shows per area how many checks are in order](../assets/screenshots/vorpruefung/02-bericht.png)
+
+## Result
+
+If the top says "This instance is ready for atrion.", all items are green and you can install the missing modules and then atrion.
+
+## Notes
+
+- A yellow or red area, when opened, shows what is missing and who takes care of it. Some items can only be fixed by your hosting partner.
+- The pre-check installs missing modules in the right order, the audit first, so that every further installation is logged.
+- atrion itself only installs once no item is red any more.

@@ -10,7 +10,7 @@ Die Modelle, die atrion zu Odoo hinzufügt, mit allen eigenen Feldern. Felder vo
 
 ## Überblick
 
-Die wichtigsten Verweise (`many2one`). Mandat ist `atrion.mandate`, Partei `atrion.party`, Mitgliedschaft `atrion.party.membership`, Kontakt `res.partner`, Firma `res.company`, Verwaltung `atrion.master.management.unit`. Ein Mandat hat als Rechtsträger entweder einen Kontakt oder eine Partei.
+Die wichtigsten Verweise (`many2one`). Mandat ist `atrion.mandate`, Partei `atrion.party`, Mitgliedschaft `atrion.party.membership`, Kontakt `res.partner`, Firma `res.company`, Verwaltung `atrion.management.unit`. Ein Mandat hat als Rechtsträger entweder einen Kontakt oder eine Partei.
 
 ```mermaid
 erDiagram

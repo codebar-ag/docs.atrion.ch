@@ -1,0 +1,40 @@
+<svg class="atrion-illustration" viewBox="0 0 708 140" role="img" aria-labelledby="ia-einrichtung-titel ia-einrichtung-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-einrichtung-titel">Setting up atrion in four steps</title>
+  <desc id="ia-einrichtung-text">1 Pre-check, 2 missing modules, 3 atrion, 4 API and MCP, all available. Every step builds on the previous one.</desc>
+  <g transform="translate(2 4)">
+    <rect class="ai-karte-stark" width="158" height="132" rx="14"/>
+    <rect class="ai-akzent" x="14" y="0" width="130" height="3" rx="1.5"/>
+    <circle class="ai-marke" cx="32" cy="34" r="16"/>
+    <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">1</text>
+    <text class="ai-titel" x="16" y="78" font-size="16">Pre-check</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Available</text>
+  </g>
+  <path class="ai-pfeil" d="M165 70.0 H179 M174 65.0 L179 70.0 L174 75.0"/>
+  <g transform="translate(184 4)">
+    <rect class="ai-karte" width="158" height="132" rx="14"/>
+    <circle class="ai-marke" cx="32" cy="34" r="16"/>
+    <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">2</text>
+    <text class="ai-titel" x="16" y="78" font-size="16">Missing modules</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Available</text>
+  </g>
+  <path class="ai-pfeil" d="M347 70.0 H361 M356 65.0 L361 70.0 L356 75.0"/>
+  <g transform="translate(366 4)">
+    <rect class="ai-karte" width="158" height="132" rx="14"/>
+    <circle class="ai-marke" cx="32" cy="34" r="16"/>
+    <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">3</text>
+    <text class="ai-titel" x="16" y="78" font-size="16">atrion</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Available</text>
+  </g>
+  <path class="ai-pfeil" d="M529 70.0 H543 M538 65.0 L543 70.0 L538 75.0"/>
+  <g transform="translate(548 4)">
+    <rect class="ai-karte" width="158" height="132" rx="14"/>
+    <circle class="ai-marke" cx="32" cy="34" r="16"/>
+    <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">4</text>
+    <text class="ai-titel" x="16" y="78" font-size="16">API and MCP</text>
+    <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
+    <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Available</text>
+  </g>
+</svg>
