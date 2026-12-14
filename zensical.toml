@@ -104,7 +104,9 @@ nav = [
       { "Kontakte und Parteien" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Kontakt anlegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
+        { "Kontakt pflegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
         { "Kontakt ansehen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Partei erfassen" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Parteien ansehen" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Firma oder Person wählen" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
       ] },

@@ -8,7 +8,9 @@ Ein **Kontakt** ist eine Person oder Firma. Eine **Partei** fasst Kontakte zusam
 
 <div class="atrion-karten" markdown>
 [**Kontakt anlegen** Eine Person oder Firma mit Adresse erfassen.](kontakt-anlegen.md)
+[**Kontakt pflegen** Telefon, E-Mail und weitere Adressen ergänzen.](kontakt-pflegen.md)
 [**Kontakt ansehen** Adresse, Kommunikation, Bank und Parteien eines Kontakts.](kontakt-ansehen.md)
+[**Partei erfassen** Eine Gemeinschaft wie eine Erbengemeinschaft anlegen.](partei-anlegen.md)
 [**Parteien ansehen** Mitglieder einer Partei mit Rolle und Anteil.](parteien.md)
 [**Firma oder Person wählen** Einen Kontakt als Firma führen, auch ohne Mehrwertsteuernummer.](firma-oder-person.md)
 </div>

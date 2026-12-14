@@ -309,6 +309,21 @@
   - atrion.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-anlegen
   vimeo: ''
+- funktion: kontakte-und-parteien.kontakt-pflegen
+  seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen
+  modul: atrion
+  sichten:
+  - atrion.view_atrion_contact_form
+  screenshots: assets/screenshots/kontakt-pflegen
+  vimeo: ''
+- funktion: kontakte-und-parteien.partei-anlegen
+  seite: benutzer/verwaltung/kontakte-und-parteien/partei-anlegen
+  modul: atrion
+  sichten:
+  - atrion.view_party_list
+  - atrion.view_party_form
+  screenshots: assets/screenshots/partei-anlegen
+  vimeo: ''
 - funktion: kontakte-und-parteien.kontakt-ansehen
   seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen
   modul: atrion

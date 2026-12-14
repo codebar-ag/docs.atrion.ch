@@ -33,6 +33,8 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfu
 | [Mandat archivieren](../benutzer/verwaltung/mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
 | [Kontakt anlegen](../benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Kontakte › Neu** |
 | [Kontakt ansehen](../benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Kontakte** |
+| [Kontakt pflegen](../benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Kontakte**, Reiter **Kommunikation** und **Adressen** |
+| [Partei erfassen](../benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md) | **atrion › Parteien › Neu** |
 | [Parteien ansehen](../benutzer/verwaltung/kontakte-und-parteien/parteien.md) | **atrion › Parteien** |
 | [Verwaltungseinheiten](../benutzer/verwaltung/organisation/verwaltungseinheiten.md) | **atrion › Verwaltungseinheiten** |
 | [Verwaltungsgebiete](../benutzer/verwaltung/organisation/verwaltungsgebiete.md) | **atrion › Verwaltungsgebiete** |

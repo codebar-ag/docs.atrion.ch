@@ -105,7 +105,7 @@ python scripts/capture_screenshots.py --videos ../docs-videos           # nur ge
 VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos --ordner "atrion Dokumentation"
 ```
 
-Das Capture-Skript nimmt jeden geänderten Ablauf mit mindestens drei Schritten auf (1440 × 900, ruhiges Tempo; QR-Codes, Schlüssel und Codes sind ausgeblendet), wandelt ihn in MP4 (H.264, yuv420p, faststart) um und führt `videos.csv` (slug, Titel, Seite, Dauer, Datei).
+Das Capture-Skript nimmt jeden geänderten Ablauf als eigenes Video auf, Anlege-Abläufe werden dabei wirklich gespeichert (nur Demodaten) (1440 × 900, ruhiges Tempo; QR-Codes, Schlüssel und Codes sind ausgeblendet), wandelt ihn in MP4 (H.264, yuv420p, faststart) um und führt `videos.csv` (slug, Titel, Seite, Dauer, Datei).
 
 `upload_vimeo.py` lädt nur Videos hoch, deren Datei sich gegenüber `media.lock.json` geändert hat. Bestehende ersetzt es als neue Version unter derselben Vimeo-ID, neue Funktionen bekommen ein neues Video, Videos zu entfernten Funktionen meldet es nur. Die Videos sind auf vimeo.com verborgen und nur auf docs.atrion.ch einbettbar (falls der Plan das nicht erlaubt: nicht gelistet). Danach trägt das Skript die ID in `register.yaml` und `media.lock.json` ein und bettet das Video auf der Seite nach den Schritten ein:
 
