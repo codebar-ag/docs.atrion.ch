@@ -15,17 +15,17 @@ Das Audit beantwortet Fragen von Revision, Eigentümerschaft und Datenschutz: We
 
 ## Installation
 
-Unter **Apps** nach *Audit* suchen und installieren. Die [Vorprüfung](../../benutzer/einrichtung/vorpruefung.md) installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 14 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
+Unter **Apps** nach *Audit* suchen und installieren. Die [Vorprüfung](../../einrichtung/vorpruefung.md) installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 14 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [Audit-Dashboard](../../benutzer/administration/audit/audit-dashboard.md) | **Audit › Dashboard** |
-| [Änderungen nachvollziehen](../../benutzer/administration/audit/aenderungen-nachvollziehen.md) | **Audit › Protokolle** |
-| [Audit-Auszug für eine Person](../../benutzer/administration/audit/audit-auszug-person.md) | **Audit › Berichte › Audit-Auszug Person** |
-| [Integrität prüfen](../../benutzer/administration/audit/integritaet-pruefen.md) | **Audit › Integrität** |
-| [Audit einstellen](../../benutzer/administration/audit/audit-einstellungen.md) | **Audit › Konfiguration** |
+| [Audit-Dashboard](audit-dashboard.md) | **Audit › Dashboard** |
+| [Änderungen nachvollziehen](aenderungen-nachvollziehen.md) | **Audit › Protokolle** |
+| [Audit-Auszug für eine Person](audit-auszug-person.md) | **Audit › Berichte › Audit-Auszug Person** |
+| [Integrität prüfen](integritaet-pruefen.md) | **Audit › Integrität** |
+| [Audit einstellen](audit-einstellungen.md) | **Audit › Konfiguration** |
 
 Unter **Berichte** gibt es ausserdem die **Ankerliste** und, für **Audit: Administrieren**, den **Export JSON Lines** für die Archivierung.
 

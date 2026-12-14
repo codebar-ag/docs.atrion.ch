@@ -11,7 +11,7 @@ Prüft:
   R7  docs/media.lock.json passt zu den Dateien: jeder Screenshot steht mit seinem Hash drin,
       und die Vimeo-ID stimmt mit dem Register überein.
   R8  Ist im Register eine Vimeo-ID gesetzt, bettet die Seite genau dieses Video ein.
-  R9  Modulseiten entwickler/apps/<modul>.md haben Frontmatter mit modul (= Dateiname), version und
+  R9  Modulseiten <bereich>/<modul>.md haben Frontmatter mit modul (= Dateiname), version und
       quelle (Commit in core.atrion.ch, den die Seite beschreibt); ihr Registereintrag nennt
       dasselbe modul.
   R10 Nennt ein Registereintrag ein modul, für das es eine Modulseite gibt, verlinkt die
@@ -42,17 +42,18 @@ PFLICHT = {
 }
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
-APPS = DOCS / "entwickler" / "apps"
-# Modulseiten, die bei ihrem Bereich stehen statt unter Apps
-MODUL_AUSSEN = {"atrion_api": DOCS / "api" / "atrion_api.md"}
+# Modulseiten stehen bei ihrem Bereich; erkannt an «modul:» im Frontmatter, Dateiname = Modulname
+MODULSEITEN = {f.stem: f for f in DOCS.rglob("*.md")
+               if f.read_text(encoding="utf-8").startswith("---\nmodul:")}
+MODUL_RELS = {str(f.relative_to(DOCS).with_suffix("")) for f in MODULSEITEN.values()}
 
 
 def art(rel):
     """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
+    if rel in MODUL_RELS:
+        return "module"
     if rel.startswith("benutzer/einrichtung/"):
         return "einrichtung"
-    if rel.startswith("entwickler/apps/") or rel == "api/atrion_api":
-        return "module"
     if rel.startswith(("benutzer/", "api/einrichten/", "mcp/einrichten/")):
         return "benutzer"
     if rel.startswith(("api/", "mcp/", "entwickler/")):
@@ -118,11 +119,11 @@ for datei in sorted(DOCS.rglob("*.md")):
 # R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
 for eintrag in register:
     seite, modul = eintrag.get("seite", ""), eintrag.get("modul")
-    if not modul or seite.startswith("entwickler/apps/") or seite == "api/atrion_api":
+    if not modul or seite in MODUL_RELS:
         continue
     for m in [modul] if isinstance(modul, str) else modul:
-        modulseite = MODUL_AUSSEN.get(m, APPS / f"{m}.md")
-        if modulseite.is_file():
+        modulseite = MODULSEITEN.get(m)
+        if modulseite:
             ziel = (DOCS / f"{seite}.md").resolve()
             links = {(modulseite.parent / z).resolve() for z in LINK.findall(modulseite.read_text(encoding="utf-8"))}
             if ziel not in links:

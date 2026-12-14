@@ -13,4 +13,5 @@ Ein **Kontakt** ist eine Person oder Firma. Eine **Partei** fasst Kontakte zusam
 [**Partei erfassen** Eine Gemeinschaft wie eine Erbengemeinschaft anlegen.](partei-anlegen.md)
 [**Parteien ansehen** Mitglieder einer Partei mit Rolle und Anteil.](parteien.md)
 [**Firma oder Person wählen** Einen Kontakt als Firma führen, auch ohne Mehrwertsteuernummer.](firma-oder-person.md)
+[**App Firma oder Person** Was die App kann, Installation und Rechte.](partner_company_manual.md)
 </div>

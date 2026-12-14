@@ -9,7 +9,7 @@ Wie atrion aufgebaut ist, für alle, die atrion erweitern, Daten übernehmen ode
 <div class="atrion-karten" markdown>
 [**atrion und Odoo** Wie atrion auf Odoo aufbaut: Module, Firmen, Kontakte, Rechte und Operationen.](aufbau.md)
 [**Datenmodell** Alle Modelle von atrion mit ihren Feldern und Beziehungen.](datenmodell.md)
-[**Apps** Jede atrion-App mit Zweck, Installation, Funktionen und Rechten.](apps/index.md)
+[**Apps** Alle Module mit technischem Namen, Abhängigkeiten und wo sie beschrieben sind.](apps.md)
 </div>
 
 Programme binden atrion über die [API](../api/index.md) an, KI-Assistenten über [MCP](../mcp/index.md). Der Quellcode von atrion liegt im Repository core.atrion.ch.

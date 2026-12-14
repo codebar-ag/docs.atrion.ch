@@ -7,7 +7,7 @@ description: "atrion-App Pre-check: Prüft, ob eine Odoo-Datenbank alles hat, wa
 
 # atrion Pre-check
 
-Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht, und zeigt, was noch fehlt. Der Pre-check ist der erste Schritt, wenn du [atrion einrichtest](../../benutzer/einrichtung/index.md).
+Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht, und zeigt, was noch fehlt. Der Pre-check ist der erste Schritt, wenn du [atrion einrichtest](index.md).
 
 ## Zweck
 
@@ -35,7 +35,7 @@ Unter **Apps** nach *atrion Pre-check* suchen und installieren. Die App funktion
 
 | Funktion | Wo |
 |---|---|
-| [Bericht ansehen](../../benutzer/einrichtung/vorpruefung.md) | App **Vorprüfung** auf der Startseite |
+| [Bericht ansehen](vorpruefung.md) | App **Vorprüfung** auf der Startseite |
 | Nach einer Änderung erneut prüfen | Knopf **Erneut prüfen** im Bericht |
 | Fehlende Module installieren | Knopf **Fehlende Module installieren** im Bericht; das Audit kommt immer zuerst |
 

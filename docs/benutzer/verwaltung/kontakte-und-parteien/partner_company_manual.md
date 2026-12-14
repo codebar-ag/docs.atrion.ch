@@ -15,13 +15,13 @@ Odoo macht einen Kontakt nur dann zur Firma, wenn er eine Mehrwertsteuernummer h
 
 ## Installation
 
-Wird mit [atrion](atrion.md) automatisch installiert. Bestehende Kontakte behalten bei der Installation ihre Einstellung.
+Wird mit [atrion](../atrion.md) automatisch installiert. Bestehende Kontakte behalten bei der Installation ihre Einstellung.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [Firma oder Person wählen](../../benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md) | Kontakt in **Kontakte** (Person/Firma) oder **atrion › Kontakte** (Schalter **Firma**) |
+| [Firma oder Person wählen](firma-oder-person.md) | Kontakt in **Kontakte** (Person/Firma) oder **atrion › Kontakte** (Schalter **Firma**) |
 
 Bekommt ein Kontakt eine Mehrwertsteuernummer, wird er wie bisher automatisch zur Firma. Auch beim Import und über die Schnittstelle lässt sich die Art setzen.
 

@@ -38,7 +38,7 @@ flowchart TB
 | `atrion_permissions` | Teams und welche Personen für welche Verwaltung arbeiten. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Erscheinungsbild und Rückmeldungen aus der Oberfläche. | Odoo |
 
-Jede App ist unter [Apps](apps/index.md) beschrieben.
+Alle Module mit Abhängigkeiten stehen unter [Apps](apps.md); die Seite jeder App steht bei ihrem Bereich.
 
 ## Eine Firma je Mandat
 

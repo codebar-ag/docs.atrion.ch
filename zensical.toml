@@ -78,6 +78,7 @@ nav = [
       ] },
       { "Zusammenarbeiten" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
+        { "atrion Feedback" = "benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md" },
         { "Nachrichten und Notizen" = "benutzer/im-alltag/zusammenarbeiten/chatter.md" },
         { "Aktivitäten planen" = "benutzer/im-alltag/zusammenarbeiten/aktivitaeten.md" },
         { "Datensätzen folgen" = "benutzer/im-alltag/zusammenarbeiten/folgen.md" },
@@ -88,6 +89,7 @@ nav = [
     ] },
     { "Mandate, Parteien und Kontakte" = [
       "benutzer/verwaltung/index.md",
+      { "atrion" = "benutzer/verwaltung/atrion.md" },
       { "Mandate" = [
         "benutzer/verwaltung/mandate/index.md",
         { "Mandate finden" = "benutzer/verwaltung/mandate/mandate-finden.md" },
@@ -104,6 +106,7 @@ nav = [
         { "Partei erfassen" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Parteien ansehen" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Firma oder Person wählen" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
+        { "Firma oder Person" = "benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md" },
       ] },
       { "Organisation" = [
         "benutzer/verwaltung/organisation/index.md",
@@ -124,6 +127,7 @@ nav = [
       { "Passwort einer Person zurücksetzen" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
       { "Audit" = [
         "benutzer/administration/audit/index.md",
+        { "Audit" = "benutzer/administration/audit/audit_trail.md" },
         { "Audit-Dashboard" = "benutzer/administration/audit/audit-dashboard.md" },
         { "Änderungen nachvollziehen" = "benutzer/administration/audit/aenderungen-nachvollziehen.md" },
         { "Audit-Auszug für eine Person" = "benutzer/administration/audit/audit-auszug-person.md" },
@@ -133,6 +137,7 @@ nav = [
     ] },
     { "atrion einrichten" = [
       "benutzer/einrichtung/index.md",
+      { "atrion Pre-check" = "benutzer/einrichtung/atrion_precheck.md" },
       { "Vorprüfung" = "benutzer/einrichtung/vorpruefung.md" },
     ] },
   ] },
@@ -175,14 +180,7 @@ nav = [
     "entwickler/index.md",
     { "atrion und Odoo" = "entwickler/aufbau.md" },
     { "Datenmodell" = "entwickler/datenmodell.md" },
-    { "Apps" = [
-      "entwickler/apps/index.md",
-      { "atrion Pre-check" = "entwickler/apps/atrion_precheck.md" },
-      { "Audit" = "entwickler/apps/audit_trail.md" },
-      { "atrion" = "entwickler/apps/atrion.md" },
-      { "Firma oder Person" = "entwickler/apps/partner_company_manual.md" },
-      { "atrion Feedback" = "entwickler/apps/atrion_feedback.md" },
-    ] },
+    { "Apps" = "entwickler/apps.md" },
   ] },
 ]
 # NAV-ENDE

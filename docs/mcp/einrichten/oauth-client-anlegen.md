@@ -28,4 +28,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Viele KI-Assistenten registrieren sich beim ersten Verbinden selbst. Sie erscheinen dann hier mit der Herkunft **Automatisch**.
 - Wer sich verbindet, bestätigt die Verbindung mit dem eigenen Login und arbeitet danach mit den eigenen Rechten.
-- Welche Personen verbunden sind, siehst du unter [Verbundene Apps](../../mcp/einrichten/verbundene-apps.md).
+- Welche Personen verbunden sind, siehst du unter [Verbundene Apps](verbundene-apps.md).

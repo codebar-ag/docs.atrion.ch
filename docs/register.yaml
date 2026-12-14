@@ -239,19 +239,19 @@
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: ''
 - funktion: modul.atrion_precheck
-  seite: entwickler/apps/atrion_precheck
+  seite: benutzer/einrichtung/atrion_precheck
   modul: atrion_precheck
 - funktion: modul.atrion_feedback
-  seite: entwickler/apps/atrion_feedback
+  seite: benutzer/im-alltag/zusammenarbeiten/atrion_feedback
   modul: atrion_feedback
 - funktion: modul.audit_trail
-  seite: entwickler/apps/audit_trail
+  seite: benutzer/administration/audit/audit_trail
   modul: audit_trail
 - funktion: modul.atrion
-  seite: entwickler/apps/atrion
+  seite: benutzer/verwaltung/atrion
   modul: atrion
 - funktion: modul.partner_company_manual
-  seite: entwickler/apps/partner_company_manual
+  seite: benutzer/verwaltung/kontakte-und-parteien/partner_company_manual
   modul: partner_company_manual
 - funktion: modul.atrion_api
   seite: api/atrion_api
@@ -507,3 +507,4 @@
 - seite: mcp/mcp-server
 - seite: entwickler/aufbau
 - seite: entwickler/datenmodell
+- seite: entwickler/apps
