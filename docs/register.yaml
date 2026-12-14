@@ -254,7 +254,7 @@
   seite: entwickler/apps/partner_company_manual
   modul: partner_company_manual
 - funktion: modul.atrion_api
-  seite: entwickler/apps/atrion_api
+  seite: api/atrion_api
   modul: atrion_api
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden

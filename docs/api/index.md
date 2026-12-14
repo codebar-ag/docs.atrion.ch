@@ -7,6 +7,7 @@ description: "Die REST-API von atrion: andere Programme wie eine Buchhaltung anb
 Über die REST-API lesen und schreiben andere Programme in atrion, zum Beispiel eine Buchhaltung oder der Import aus einem Vorsystem.
 
 <div class="atrion-karten" markdown>
+[**App atrion API** Was die App kann, Installation, Einstellungen und Rechte.](atrion_api.md)
 [**API einrichten** In atrion Clients anlegen, Schlüssel erzeugen und Grenzen setzen.](einrichten/index.md)
 [**Grundlagen** Anmeldung, Versionen, Suche, Probelauf, Fehler und Rate-Limits.](grundlagen.md)
 [**API-Explorer** Alle Operationen interaktiv, mit Codebeispielen in curl, Python, JavaScript und PHP.](explorer/index.html)

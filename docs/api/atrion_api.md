@@ -20,25 +20,25 @@ Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhalt
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](atrion.md). Es ist Schritt 4 der [Einrichtung](../../benutzer/einrichtung/index.md). Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../entwickler/apps/atrion.md). Es ist Schritt 4 der [Einrichtung](../benutzer/einrichtung/index.md). Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [API-Client anlegen](../../api/einrichten/api-client-anlegen.md) | **API › API-Clients** |
-| [Rate-Limits](../../api/einrichten/rate-limits.md) | **API › Rate-Limits** |
-| [REST-Anfragen nachvollziehen](../../api/einrichten/api-protokolle.md) | **API › Logs › REST-Anfragen** |
-| [API-Einstellungen](../../api/einrichten/api-einstellungen.md) | **API › Einstellungen** |
-| [Claude mit atrion verbinden](../../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
-| [MCP-Einstellungen](../../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
-| [OAuth-Client anlegen](../../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
-| [MCP-Schlüssel erzeugen](../../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
-| [Verbundene Apps](../../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
-| [MCP-Werkzeuge](../../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../../mcp/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
+| [API-Client anlegen](einrichten/api-client-anlegen.md) | **API › API-Clients** |
+| [Rate-Limits](einrichten/rate-limits.md) | **API › Rate-Limits** |
+| [REST-Anfragen nachvollziehen](einrichten/api-protokolle.md) | **API › Logs › REST-Anfragen** |
+| [API-Einstellungen](einrichten/api-einstellungen.md) | **API › Einstellungen** |
+| [Claude mit atrion verbinden](../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
+| [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
+| [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
+| [MCP-Schlüssel erzeugen](../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
+| [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
+| [MCP-Werkzeuge](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
+| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
 
-Technische Details stehen in der [API-Dokumentation](../../api/grundlagen.md) und der [MCP-Dokumentation](../../mcp/mcp-server.md).
+Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
 **Import aus einem Altsystem.** Ein API-Client mit dem Häkchen **Import** übernimmt Daten aus einem Altsystem. Er darf Mandate in ihrem bisherigen Zustand übernehmen: ein bereits beendetes Mandat direkt als gekündigt anlegen und Mandate aktivieren, kündigen und archivieren. Das geht nur über den Import-Weg und nur für einen aktiven Import-Client, nie über die normale Schnittstelle oder die Oberfläche.
 

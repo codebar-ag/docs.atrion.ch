@@ -42,7 +42,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfu
 | [Stammdaten ansehen](../../benutzer/stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
 | [Stammdaten pflegen](../../benutzer/stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
 
-Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
+Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 
 ## Einstellungen
 
