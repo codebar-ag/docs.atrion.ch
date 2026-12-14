@@ -570,6 +570,19 @@
       "eingabe": "290628c989b1c3f7393f546a2e482f467c8d378e49fe58268fdef7e97e5e5a1a"
     }
   },
+  "stammdaten-uebersicht": {
+    "eingabe": "01ba11bdc9c74f970563f8ffd5a1f511d993fe068ef99ca0611be0a13692e285",
+    "screenshots": {
+      "01-kontakte.png": "5842171958603e806dc270cf3e0942e5467d38ed4dbd8f3e331308d82cfabd33",
+      "02-mandate.png": "158f9b1e25b7f495fc88a1930ce4b36513f30ca78de23fd23e2393a2e1a46cd3",
+      "03-parteien.png": "09c0b5f7c7f3fd78d28166c83247fd525789c3dbbae213cbe130270ae64e8306"
+    },
+    "video": {
+      "datei": "stammdaten-uebersicht.mp4",
+      "sha256": "df53eec6fc81622dfe1f4b640263cbac83f4f6c6e6f6ce19886403002c8a5700",
+      "eingabe": "01ba11bdc9c74f970563f8ffd5a1f511d993fe068ef99ca0611be0a13692e285"
+    }
+  },
   "suchen": {
     "eingabe": "8c1c604823facd038995a0e19448f14cb47656233b40e4350e3bf86076588331",
     "screenshots": {
@@ -594,27 +607,51 @@
       "eingabe": "8e3869801c7c45a083383e4d459b90162a617489833f881b9012a876d7452c70"
     }
   },
-  "verwaltungseinheiten": {
-    "eingabe": "e79d5a4c3fb1c406ed7bd63a3866305240ab14809f13a7ede5d766b3514d6418",
+  "verwaltungseinheit-anlegen": {
+    "eingabe": "5310b12b33d6db99e11b90d1a8e171e088a92b21ba5b948d1aa6a2c5f03dbb96",
     "screenshots": {
-      "01-liste.png": "163e4c6ad308544ae268c488d93b579ae5ea58cdf7c9fe1fbcde238129a0d545",
+      "01-neu.png": "6b29270c87e8160f6ecc4039c0a9683a36cbc314bf6c45cadbef92b0b6e78e3f",
+      "02-formular.png": "b0441fd0004f63d5edd9c85ad15156a8ca069a05d59a61b8090cf7dea8a90123"
+    },
+    "video": {
+      "datei": "verwaltungseinheit-anlegen.mp4",
+      "sha256": "e04fe43365e01886b4c19f657af499ff1510166f4e0607ebc204e89194802cda",
+      "eingabe": "5310b12b33d6db99e11b90d1a8e171e088a92b21ba5b948d1aa6a2c5f03dbb96"
+    }
+  },
+  "verwaltungseinheiten": {
+    "eingabe": "018886d4f767739febe857f3303a07178deff9f8ac5a5b58ac5e8026e6fa9aa2",
+    "screenshots": {
+      "01-liste.png": "bba9dca3c68a4fdf20a7a9380f36296e89940c49fd574f4ca5396381a3aaeeb4",
       "02-eintrag.png": "03690890144b3b81acb0c30ba2f84eccbbeecd4bb019e876e5175a75efb1f5f6"
     },
     "video": {
       "datei": "verwaltungseinheiten.mp4",
-      "sha256": "03447e99d98986df3e852dc1ced1fe63e2ddd7dd47e934cd59ccd34b5c7e230d",
-      "eingabe": "e79d5a4c3fb1c406ed7bd63a3866305240ab14809f13a7ede5d766b3514d6418"
+      "sha256": "8367a4a702763e3e80d74040743bce05750cf23e9fdeac6e011ebd39a2b8a900",
+      "eingabe": "018886d4f767739febe857f3303a07178deff9f8ac5a5b58ac5e8026e6fa9aa2"
+    }
+  },
+  "verwaltungsgebiet-anlegen": {
+    "eingabe": "7fc850bc8b43a821ee731ee925d9c71d310c6306fff7b87b930612799caf1383",
+    "screenshots": {
+      "01-neu.png": "b90bea9e7b476f0c3f2eb468a94d89a202f2eacb66460c69f56c34fcde9c2d46",
+      "02-formular.png": "8f1ee788df1619cae37ef20250090eadfb0e5f1d58bf5f7d45c29edecb6375e6"
+    },
+    "video": {
+      "datei": "verwaltungsgebiet-anlegen.mp4",
+      "sha256": "f90fd58174da25e8ad72eef483ac8e063c8c6791fb576c39fbc2af5b64fb8089",
+      "eingabe": "7fc850bc8b43a821ee731ee925d9c71d310c6306fff7b87b930612799caf1383"
     }
   },
   "verwaltungsgebiete": {
-    "eingabe": "e822820658597b74cd9a0613f2905161bb18d772413ee942aa393584d06450e6",
+    "eingabe": "23dc0da17eac6c88454fbbdc2c4add96990e21dce4313ac655355a40374d03df",
     "screenshots": {
-      "01-liste.png": "8affee06e9c1812fc2e5a2a97e4833f0ba284f9e626120d154f29bc93b3f3dff"
+      "01-liste.png": "6646bf184eeff3c7e12395f8bb56def71bdfe43fa254167c274097a342da3453"
     },
     "video": {
       "datei": "verwaltungsgebiete.mp4",
-      "sha256": "a1f434079fb4298940c2a092ee4c155a28a64e1d7db2842e2030552db3d1b85e",
-      "eingabe": "e822820658597b74cd9a0613f2905161bb18d772413ee942aa393584d06450e6"
+      "sha256": "67d87fb1fdeaad3ac613923424f08c25cd928f65dfe57e21e56dbb398bdf5b34",
+      "eingabe": "23dc0da17eac6c88454fbbdc2c4add96990e21dce4313ac655355a40374d03df"
     }
   },
   "vorpruefung": {

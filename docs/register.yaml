@@ -352,6 +352,27 @@
   - atrion.view_master_region_list
   screenshots: assets/screenshots/verwaltungsgebiete
   vimeo: ''
+- funktion: organisation.verwaltungseinheit-anlegen
+  seite: benutzer/verwaltung/organisation/verwaltungseinheit-anlegen
+  modul: atrion
+  sichten:
+  - atrion.view_master_management_unit_list
+  screenshots: assets/screenshots/verwaltungseinheit-anlegen
+  vimeo: ''
+- funktion: organisation.verwaltungsgebiet-anlegen
+  seite: benutzer/verwaltung/organisation/verwaltungsgebiet-anlegen
+  modul: atrion
+  sichten:
+  - atrion.view_master_region_list
+  screenshots: assets/screenshots/verwaltungsgebiet-anlegen
+  vimeo: ''
+- funktion: stammdaten.stammdaten-uebersicht
+  seite: benutzer/stammdaten/stammdaten-uebersicht
+  modul: atrion
+  sichten:
+  - atrion.view_master_communication_type_list
+  screenshots: assets/screenshots/stammdaten-uebersicht
+  vimeo: ''
 - funktion: stammdaten.stammdaten-ansehen
   seite: benutzer/stammdaten/stammdaten-ansehen
   modul: atrion

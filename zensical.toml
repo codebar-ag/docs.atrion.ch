@@ -113,11 +113,14 @@ nav = [
       { "Organisation" = [
         "benutzer/verwaltung/organisation/index.md",
         { "Verwaltungseinheiten" = "benutzer/verwaltung/organisation/verwaltungseinheiten.md" },
+        { "Verwaltungseinheit anlegen" = "benutzer/verwaltung/organisation/verwaltungseinheit-anlegen.md" },
         { "Verwaltungsgebiete" = "benutzer/verwaltung/organisation/verwaltungsgebiete.md" },
+        { "Verwaltungsgebiet anlegen" = "benutzer/verwaltung/organisation/verwaltungsgebiet-anlegen.md" },
       ] },
     ] },
     { "Stammdaten" = [
       "benutzer/stammdaten/index.md",
+      { "Stammdaten im Überblick" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
       { "Stammdaten ansehen" = "benutzer/stammdaten/stammdaten-ansehen.md" },
       { "Stammdaten pflegen" = "benutzer/stammdaten/stammdaten-pflegen.md" },
     ] },

@@ -829,6 +829,8 @@ def demodaten_aufraeumen(a):
             except Exception:
                 pass  # noch Rechtsträger eines aktiven Mandats
     a.aufraeumen("atrion.party", [["name", "=", "Erbengemeinschaft Frei"]])
+    a.aufraeumen("atrion.master.management.unit", [["code", "=like", "BS%"]])
+    a.aufraeumen("atrion.master.region", [["code", "=like", "BS-S%"]])
 
 
 def kuendigen_dialog(a):
@@ -903,6 +905,8 @@ def partei_anlegen(a):
     p = a.neu()
     if a.video_dir:
         a.aufraeumen("atrion.party", [["name", "=", "Erbengemeinschaft Frei"]])
+    a.aufraeumen("atrion.master.management.unit", [["code", "=like", "BS%"]])
+    a.aufraeumen("atrion.master.region", [["code", "=like", "BS-S%"]])
     a.gehe("/odoo/atrion-parties", ".o_list_view")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("partei-anlegen", 1, "neu")
@@ -966,6 +970,7 @@ def firma_oder_person(a):
 @seite
 def verwaltungseinheiten(a):
     p = a.neu()
+    demodaten_aufraeumen(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
     a.menue("Verwaltungseinheiten")
     a.bild("verwaltungseinheiten", 1, "liste")
@@ -976,9 +981,56 @@ def verwaltungseinheiten(a):
 @seite
 def verwaltungsgebiete(a):
     p = a.neu()
+    demodaten_aufraeumen(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
     a.menue("Verwaltungsgebiete")
     a.bild("verwaltungsgebiete", 1, "liste")
+
+
+def organisation_neu(a, modell, menue, slug, name, code):
+    """Neue Verwaltungseinheit oder neues Gebiet; im Video gespeichert, ein älterer Eintrag mit dem Code wird vorher archiviert."""
+    p = a.page
+    if a.video_dir:
+        alt = a.rpc(modell, "search", [[["code", "=", code]]], {"context": {"active_test": False}})
+        if alt:
+            a.rpc(modell, "write", [alt, {"code": f"{code}-alt-{int(time.time())}", "active": False}])
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    a.menue(menue)
+    p.locator(".o_list_button_add").click(); a.ruhe(1200)
+    a.bild(slug, 1, "neu")
+    p.locator("div[name=name] input").first.fill(name)
+    p.locator("div[name=code] input").first.fill(code); a.ruhe(600)
+    a.bild(slug, 2, "formular")
+    if p.locator(".o_form_button_cancel").count():
+        a.abschliessen()
+    elif a.video_dir:
+        p.locator(".o_list_button_save").click(); a.ruhe(2000)
+    else:
+        p.locator(".o_list_button_discard").click(); a.ruhe(800)
+
+
+@seite
+def verwaltungseinheit_anlegen(a):
+    a.neu()
+    organisation_neu(a, "atrion.master.management.unit", "Verwaltungseinheiten", "verwaltungseinheit-anlegen",
+                     "Bewirtschaftung Basel", "BS")
+
+
+@seite
+def verwaltungsgebiet_anlegen(a):
+    a.neu()
+    organisation_neu(a, "atrion.master.region", "Verwaltungsgebiete", "verwaltungsgebiet-anlegen", "Basel-Stadt", "BS-S")
+
+
+@seite
+def stammdaten_uebersicht(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
+    for nr, (bereich, liste, name) in enumerate([("Kontakte", "Kommunikationsarten", "kontakte"),
+                                                 ("Mandate", "Kündigungsgründe", "mandate"),
+                                                 ("Parteien", "Rollen in der Partei", "parteien")], 1):
+        a.menue(bereich, liste)
+        a.bild("stammdaten-uebersicht", nr, name)
 
 
 # Stammdaten
