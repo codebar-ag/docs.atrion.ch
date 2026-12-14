@@ -20,7 +20,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 ## Installation
 
-Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../einrichtung/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../einrichtung/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md) und [Firma oder Person](kontakte-und-parteien/partner_company_manual.md).
+Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../../entwickler/einrichtung/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../../entwickler/einrichtung/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md) und [Firma oder Person](kontakte-und-parteien/partner_company_manual.md).
 
 ## Funktionen
 

@@ -12,7 +12,6 @@ So bedienst du atrion. Jede Anleitung zeigt die Schritte mit Bildern aus der akt
 [**Mandate, Parteien und Kontakte** Die App atrion: Mandate, Kontakte, Parteien und die Organisation deiner Verwaltung.](verwaltung/index.md)
 [**Stammdaten** Die Auswahllisten für Kontakte, Mandate und Parteien.](stammdaten/index.md)
 [**Administration** Personen einladen, Rechte setzen und das Audit nutzen.](administration/index.md)
-[**atrion einrichten** In vier Schritten von der Odoo-Datenbank zu atrion.](einrichtung/index.md)
 </div>
 
 Programme bindest du über die [API](../api/index.md) an, KI-Assistenten unter [MCP](../mcp/index.md).

@@ -53,7 +53,7 @@ def art(rel):
     """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
     if rel in MODUL_RELS:
         return "module"
-    if rel.startswith("benutzer/einrichtung/"):
+    if rel.startswith("entwickler/einrichtung/"):
         return "einrichtung"
     if rel.startswith(("benutzer/", "api/einrichten/", "mcp/einrichten/")):
         return "benutzer"

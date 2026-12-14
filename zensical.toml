@@ -135,11 +135,6 @@ nav = [
         { "Audit einstellen" = "benutzer/administration/audit/audit-einstellungen.md" },
       ] },
     ] },
-    { "atrion einrichten" = [
-      "benutzer/einrichtung/index.md",
-      { "atrion Pre-check" = "benutzer/einrichtung/atrion_precheck.md" },
-      { "Vorprüfung" = "benutzer/einrichtung/vorpruefung.md" },
-    ] },
   ] },
   { "API" = [
     "api/index.md",
@@ -283,6 +278,11 @@ nav = [
   ] },
   { "Entwickler" = [
     "entwickler/index.md",
+    { "atrion einrichten" = [
+      "entwickler/einrichtung/index.md",
+      { "atrion Pre-check" = "entwickler/einrichtung/atrion_precheck.md" },
+      { "Vorprüfung" = "entwickler/einrichtung/vorpruefung.md" },
+    ] },
     { "atrion und Odoo" = "entwickler/aufbau.md" },
     { "Datenmodell" = "entwickler/datenmodell.md" },
     { "Apps" = "entwickler/apps.md" },
