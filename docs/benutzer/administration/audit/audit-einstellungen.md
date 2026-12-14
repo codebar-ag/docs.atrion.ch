@@ -16,6 +16,10 @@ Personen mit dem Recht **Audit: Administrieren**.
 
     ![Öffne Audit › Konfiguration › Einstellungen](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160152?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit einstellen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Jede Änderung dieser Einstellungen wird selbst als kritisches Ereignis protokolliert.

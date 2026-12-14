@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Wähle die Art und trage Name und Adresse ein](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159970?dnt=1&title=0&byline=0&portrait=0" title="Video: Partei erfassen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Für eine Person oder Firma wählst du statt der Adresse einen bestehenden Kontakt als **Anschrift**.

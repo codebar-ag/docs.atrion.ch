@@ -20,6 +20,10 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
     ![Öffne Integrität › Integrität prüfen, wähle den Zeitraum und die Tabellen und klicke Prüfung starten](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160137?dnt=1&title=0&byline=0&portrait=0" title="Video: Integrität prüfen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - atrion prüft die Integrität zusätzlich automatisch, wöchentlich und monatlich.

@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Das Mandat ist jetzt Aktiv](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159841?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat aktivieren" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Fehlt etwas, zum Beispiel eine vollständige Adresse (Strasse, PLZ, Ort) des Rechtsträgers, zeigt atrion eine nummerierte Liste mit allem, was noch fehlt. Ergänze es und klicke erneut **Aktivieren**.

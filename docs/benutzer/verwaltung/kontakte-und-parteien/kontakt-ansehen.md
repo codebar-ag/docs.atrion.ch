@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Im Reiter Parteien siehst du, in welchen Parteien der Kontakt Mitglied ist, mit Rolle, Anteil und Datum](../../../assets/screenshots/kontakt-ansehen/02-parteien.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159950?dnt=1&title=0&byline=0&portrait=0" title="Video: Kontakt ansehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Rechts im Verlauf steht jede Änderung am Kontakt, zum Beispiel wann er einer Partei beigetreten ist.

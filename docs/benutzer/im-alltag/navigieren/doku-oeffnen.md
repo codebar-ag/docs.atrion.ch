@@ -16,6 +16,10 @@ Alle angemeldeten Personen.
 
     ![Klicke oben rechts in der Kopfleiste auf das Fragezeichen neben den Nachrichten und Aktivitäten](../../../assets/screenshots/doku-oeffnen/01-symbol.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160199?dnt=1&title=0&byline=0&portrait=0" title="Video: Dokumentation öffnen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Fährst du mit der Maus über das Symbol, erscheint der Hinweis «atrion Dokumentation».

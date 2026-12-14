@@ -46,6 +46,10 @@ Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrat
 | Parteien | Parteiarten | Person, Firma oder Gemeinschaft | nein |
 | Parteien | Rollen in der Partei | Rolle eines Mitglieds, zum Beispiel Erbe oder Vertreter | nein |
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Die gesperrten Listen bringt atrion mit, weil atrion mit ihren Werten rechnet. Fehlt dir ein Wert, melde dich über das Feedback.

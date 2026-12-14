@@ -16,6 +16,10 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
     ![Öffne Audit › Berichte › Audit-Auszug Person](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160114?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit-Auszug für eine Person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Jeder erstellte Auszug wird selbst im Audit protokolliert, mit Begründung.

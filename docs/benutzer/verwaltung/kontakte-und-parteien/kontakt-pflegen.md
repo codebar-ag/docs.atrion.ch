@@ -24,6 +24,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Im Reiter Adressen weitere Adressen erfassen](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159930?dnt=1&title=0&byline=0&portrait=0" title="Video: Kontakt pflegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Die erste Nummer und die erste E-Mail-Adresse jeder Art erscheinen oben im Formular als **Telefon** und **E-Mail**. Mit **Standard** legst du fest, welche gilt.

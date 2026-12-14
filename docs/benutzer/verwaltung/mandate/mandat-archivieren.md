@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Das Mandat ist Archiviert und trägt das rote Band](../../../assets/screenshots/mandat-archivieren/02-archiviert.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159881?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat archivieren" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Archivieren geht erst, wenn das Ende der Verwaltung in der Vergangenheit liegt.

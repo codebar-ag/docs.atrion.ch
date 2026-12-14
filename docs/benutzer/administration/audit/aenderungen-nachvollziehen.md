@@ -20,6 +20,10 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
     ![Öffne eine Änderung](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160102?dnt=1&title=0&byline=0&portrait=0" title="Video: Änderungen nachvollziehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Unter **Protokolle** findest du ausserdem **Requests** (jeder Aufruf), **Ereignisse** (Anmeldungen, Sicherheits- und Geschäftsereignisse), **Sensible Lesezugriffe** und das **Joblog** der geplanten Aktionen.

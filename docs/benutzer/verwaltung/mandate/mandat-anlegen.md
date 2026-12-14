@@ -24,6 +24,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Wähle unter Rechtsträger, ob das Mandat einem Kontakt (einer Person oder Firma) oder einer Partei (zum Beispie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159820?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Leer gelassen, vergibt atrion die **Nummer** beim Speichern selbst. Nach der Aktivierung lässt sie sich nicht mehr ändern, ebenso die Mandatsart.

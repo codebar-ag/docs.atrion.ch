@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Lass den Schalter Firma für eine Person aus und trage im Reiter Person Vorname und Nachname ein, für eine Firm](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159901?dnt=1&title=0&byline=0&portrait=0" title="Video: Kontakt anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.

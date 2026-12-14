@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Das Mandat ist Gekündigt](../../../assets/screenshots/mandat-kuendigen/02-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159866?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat kündigen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Mit **Kündigung zurücknehmen** setzt du ein gekündigtes Mandat wieder auf **Aktiv**. Ende und Grund werden dabei entfernt.

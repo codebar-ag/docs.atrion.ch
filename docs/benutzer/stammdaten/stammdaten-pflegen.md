@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Klicke Neu und trage Name und Code ein](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160046?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten pflegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Einige Listen sind gesperrt, weil atrion mit ihren Werten rechnet, zum Beispiel **Mandatsstatus** oder **Parteiarten**. Dort kannst du nur ansehen.

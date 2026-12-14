@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Wähle eine Liste, zum Beispiel Mandatsarten](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160022?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten ansehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Die Listen im Überblick: **Kontakte** mit Adressarten, Ausländerausweisen, Branchen und Berufen, Geschlechtern, Kommunikationsarten, Rechtsformen, Verwendungen von Bankkonten, Zivilständen und Zustellwegen; **Mandate** mit Kündigungsgründen, Mandatsarten, Mandatsstatus und Verwaltungsarten; **Parteien** mit Arten der Gemeinschaft, Gründen für das Ende, Parteiarten und Rollen in der Partei.

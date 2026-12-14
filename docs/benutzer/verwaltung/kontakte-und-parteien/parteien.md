@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne eine Partei](../../../assets/screenshots/parteien/02-mitglieder.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159993?dnt=1&title=0&byline=0&portrait=0" title="Video: Parteien ansehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.

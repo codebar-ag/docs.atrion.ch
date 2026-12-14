@@ -16,6 +16,10 @@ Alle Personen, die Kontakte bearbeiten dürfen.
 
     ![Öffne in der App Kontakte einen Kontakt oder klicke Neu](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160005?dnt=1&title=0&byline=0&portrait=0" title="Video: Firma oder Person wählen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Trägst du eine Mehrwertsteuernummer ein, wird der Kontakt automatisch zur Firma.

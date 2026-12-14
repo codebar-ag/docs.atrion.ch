@@ -24,6 +24,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Wähle zum Beispiel Gekündigt](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159786?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandate finden" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Im Suchfeld findest du ein Mandat über seine Nummer oder seinen Namen, über den Rechtsträger, oder die Verwaltung.

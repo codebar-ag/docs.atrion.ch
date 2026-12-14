@@ -24,6 +24,10 @@ Die App **atrion Pre-check** ist installiert (unter **Apps** nach *atrion Pre-ch
 
 Steht oben «Diese Instanz ist bereit für atrion.», sind alle Punkte grün und du kannst die fehlenden Module und danach atrion installieren.
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160182?dnt=1&title=0&byline=0&portrait=0" title="Video: Vorprüfung" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Ein gelber oder roter Bereich zeigt aufgeklappt, was fehlt und wer es erledigt. Einige Punkte kann nur dein Hosting-Partner beheben.

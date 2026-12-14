@@ -20,6 +20,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Trage Name und Code ein](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160269?dnt=1&title=0&byline=0&portrait=0" title="Video: Verwaltung anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Den **Code** brauchen Importe und die Schnittstelle, zum Beispiel beim Anlegen eines Mandats. Wähle ihn kurz und ändere ihn später nicht.
