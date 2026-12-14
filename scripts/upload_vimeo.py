@@ -2,7 +2,11 @@
 """Lädt geänderte Doku-Videos über die Vimeo REST-API hoch und bettet sie auf den Seiten ein.
 
 Aufruf:
-    VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos [--ordner "atrion Dokumentation"] [--all]
+    VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos [--ordner "atrion Dokumentation" | --ordner-id 30840462] [--all]
+
+Mit --ordner-id legt das Skript unter diesem Vimeo-Ordner je Bereich einen Unterordner an (Titel der
+index.md über der Seite, zum Beispiel «Mandate» oder «API und MCP») und legt jedes Video, auch ein
+unverändertes, in seinen Unterordner.
 
 Liest videos.csv (aus capture_screenshots.py --videos) und vergleicht jede Datei mit
 docs/media.lock.json. Hochgeladen wird nur, was neu ist oder sich geändert hat (--all erzwingt
@@ -88,9 +92,45 @@ def ordner_uri(name):
     return p["uri"]
 
 
+def seite_von(slug):
+    return next(d for d in [*(ROOT / "docs" / "benutzer").rglob(f"{slug}.md"), ROOT / "docs" / "einrichtung" / f"{slug}.md"] if d.is_file())
+
+
+def bereich(slug):
+    """Name des Unterordners: die erste Überschrift der index.md im Ordner der Seite."""
+    index = seite_von(slug).parent / "index.md"
+    zeilen = index.read_text(encoding="utf-8").splitlines() if index.exists() else []
+    return next((z[2:].strip() for z in zeilen if z.startswith("# ")), seite_von(slug).parent.name)
+
+
+def unterordner(eltern, name, cache):
+    """Unterordner unter dem Ordner mit der Id eltern finden oder anlegen."""
+    if name in cache:
+        return cache[name]
+    _, _, ich = anfrage("GET", "/me")
+    basis = f"{ich['uri']}/projects"
+    if "_eltern" not in cache:
+        _, _, e = anfrage("GET", f"{basis}/{eltern}")
+        cache["_eltern"] = e["uri"]
+        seite = f"{basis}/{eltern}/items?type=folder&per_page=100"
+        while seite:
+            _, _, d = anfrage("GET", seite)
+            for item in d.get("data", []):
+                f = item.get("folder") or {}
+                if f.get("name"):
+                    cache[f["name"]] = f["uri"]
+            seite = (d.get("paging") or {}).get("next")
+        if name in cache:
+            return cache[name]
+    _, _, f = anfrage("POST", basis, {"name": name, "parent_folder_uri": cache["_eltern"]})
+    cache[name] = f["uri"]
+    print(f"  Unterordner angelegt: {name}")
+    return cache[name]
+
+
 def einbetten(slug, vid, titel):
     """Video nach den Schritten auf der Seite einbetten (ersetzt eine frühere Einbettung)."""
-    seite = next(d for d in [*(ROOT / "docs" / "benutzer").rglob(f"{slug}.md"), ROOT / "docs" / "einrichtung" / f"{slug}.md"] if d.is_file())
+    seite = seite_von(slug)
     text = re.sub(r"<!-- video -->.*?<!-- /video -->\n*", "", seite.read_text(encoding="utf-8"), flags=re.S)
     block = (f'<!-- video -->\n<div class="atrion-video"><iframe src="https://player.vimeo.com/video/{vid}'
              f'?dnt=1&title=0&byline=0&portrait=0" title="Video: {titel}" allow="fullscreen; picture-in-picture" '
@@ -99,11 +139,19 @@ def einbetten(slug, vid, titel):
     seite.write_text(text, encoding="utf-8")
 
 
+def einordnen(ordner, vid):
+    code, _, _ = anfrage("PUT", f"{ordner}/videos/{vid}", fehler_ok=True)
+    if code >= 400:  # braucht den Scope «interact»
+        print(f"  Hinweis: Video {vid} nicht in den Ordner verschoben (HTTP {code}, Token ohne Scope interact?)")
+
+
 def main():
     args = sys.argv[1:]
     alle = "--all" in args
     quelle = pathlib.Path(args[0]).expanduser().resolve()
     ordner = ordner_uri(args[args.index("--ordner") + 1]) if "--ordner" in args else None
+    eltern = args[args.index("--ordner-id") + 1] if "--ordner-id" in args else None
+    ordner_cache = {}
     lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
     status = {}
     zeilen = list(csv.DictReader(open(quelle / "videos.csv", encoding="utf-8")))
@@ -114,6 +162,8 @@ def main():
         vimeo = eintrag.get("vimeo", {})
         if not alle and vimeo.get("sha256") == hash_:
             status[slug] = "unverändert"
+            if eltern:
+                einordnen(unterordner(eltern, bereich(slug), ordner_cache), vimeo["id"])
             continue
         upload = {"approach": "tus", "size": str(datei.stat().st_size)}
         if vimeo.get("id"):
@@ -139,10 +189,10 @@ def main():
             status[slug] = "neu"
         tus(link, datei)
         anfrage("PUT", f"/videos/{vid}/privacy/domains/{DOMAIN}")
+        if eltern:
+            ordner = unterordner(eltern, bereich(slug), ordner_cache)
         if ordner:
-            code, _, _ = anfrage("PUT", f"{ordner}/videos/{vid}", fehler_ok=True)
-            if code >= 400:  # braucht den Scope «interact»
-                print(f"  Hinweis: Video nicht in den Ordner verschoben (HTTP {code}, Token ohne Scope interact)")
+            einordnen(ordner, vid)
         eintrag["vimeo"] = {"id": vid, "sha256": hash_}
         id_eintragen(slug, vid)
         einbetten(slug, vid, zeile["titel"])

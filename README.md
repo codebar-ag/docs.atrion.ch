@@ -102,7 +102,8 @@ Videos liegen nicht im Repo. Nach den Screenshots:
 ```bash
 pip install imageio-ffmpeg             # falls kein ffmpeg installiert ist
 python scripts/capture_screenshots.py --videos ../docs-videos           # nur geänderte Abläufe
-VIMEO_TOKEN=… python scripts/upload_vimeo.py ../docs-videos --ordner "atrion Dokumentation"
+set -a; . ../local/setups/docs.env; set +a   # enthält VIMEO_TOKEN, nicht in Git
+python scripts/upload_vimeo.py ../docs-videos --ordner-id 30840462   # ein Unterordner je Bereich
 ```
 
 Das Capture-Skript nimmt jeden geänderten Ablauf als eigenes Video auf, Anlege-Abläufe werden dabei wirklich gespeichert (nur Demodaten) (1440 × 900, ruhiges Tempo; QR-Codes, Schlüssel und Codes sind ausgeblendet), wandelt ihn in MP4 (H.264, yuv420p, faststart) um und führt `videos.csv` (slug, Titel, Seite, Dauer, Datei).
