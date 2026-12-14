@@ -1,10 +1,10 @@
 ---
-description: "Mandate in atrion finden: die Liste der Mandate öffnen und nach Status, Mandatsart oder Verwaltungseinheit filtern."
+description: "Mandate in atrion finden: die Liste der Mandate öffnen und nach Status, Mandatsart oder Verwaltung filtern."
 ---
 
 # Mandate finden
 
-Alle Mandate in einer Liste sehen und nach Status, Art oder Verwaltungseinheit eingrenzen.
+Alle Mandate in einer Liste sehen und nach Status, Art oder Verwaltung eingrenzen.
 
 ## Wer darf das
 
@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
-- Im Suchfeld findest du ein Mandat über seine Nummer oder seinen Namen, über den Rechtsträger, die Verwaltungseinheit oder das Gebiet.
+- Im Suchfeld findest du ein Mandat über seine Nummer oder seinen Namen, über den Rechtsträger, oder die Verwaltung.
 - Archivierte Mandate erscheinen nur mit dem Filter **Archiviert**.
-- Weitere Spalten wie **Verwaltungseinheit** und **Gebiet** blendest du über das Symbol rechts im Tabellenkopf ein, siehe [Spalten anpassen](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).
+- Weitere Spalten wie **Verwaltung** blendest du über das Symbol rechts im Tabellenkopf ein, siehe [Spalten anpassen](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).

@@ -49,4 +49,4 @@ Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrat
 ## Hinweise
 
 - Die gesperrten Listen bringt atrion mit, weil atrion mit ihren Werten rechnet. Fehlt dir ein Wert, melde dich über das Feedback.
-- Was du für deine Verwaltung selbst einrichtest: [Verwaltungseinheiten](../verwaltung/organisation/verwaltungseinheit-anlegen.md), [Verwaltungsgebiete](../verwaltung/organisation/verwaltungsgebiet-anlegen.md) und [Branchen und Berufe](stammdaten-pflegen.md).
+- Was du für deine Verwaltung selbst einrichtest: [Verwaltungen](../verwaltung/organisation/verwaltung-anlegen.md) und [Branchen und Berufe](stammdaten-pflegen.md).

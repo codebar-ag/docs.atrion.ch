@@ -338,33 +338,19 @@
   - partner_company_manual.view_partner_form
   screenshots: assets/screenshots/firma-oder-person
   vimeo: ''
-- funktion: organisation.verwaltungseinheiten
-  seite: benutzer/verwaltung/organisation/verwaltungseinheiten
+- funktion: organisation.verwaltungen
+  seite: benutzer/verwaltung/organisation/verwaltungen
   modul: atrion
   sichten:
   - atrion.view_master_management_unit_list
-  screenshots: assets/screenshots/verwaltungseinheiten
+  screenshots: assets/screenshots/verwaltungen
   vimeo: ''
-- funktion: organisation.verwaltungsgebiete
-  seite: benutzer/verwaltung/organisation/verwaltungsgebiete
-  modul: atrion
-  sichten:
-  - atrion.view_master_region_list
-  screenshots: assets/screenshots/verwaltungsgebiete
-  vimeo: ''
-- funktion: organisation.verwaltungseinheit-anlegen
-  seite: benutzer/verwaltung/organisation/verwaltungseinheit-anlegen
+- funktion: organisation.verwaltung-anlegen
+  seite: benutzer/verwaltung/organisation/verwaltung-anlegen
   modul: atrion
   sichten:
   - atrion.view_master_management_unit_list
-  screenshots: assets/screenshots/verwaltungseinheit-anlegen
-  vimeo: ''
-- funktion: organisation.verwaltungsgebiet-anlegen
-  seite: benutzer/verwaltung/organisation/verwaltungsgebiet-anlegen
-  modul: atrion
-  sichten:
-  - atrion.view_master_region_list
-  screenshots: assets/screenshots/verwaltungsgebiet-anlegen
+  screenshots: assets/screenshots/verwaltung-anlegen
   vimeo: ''
 - funktion: stammdaten.stammdaten-uebersicht
   seite: benutzer/stammdaten/stammdaten-uebersicht

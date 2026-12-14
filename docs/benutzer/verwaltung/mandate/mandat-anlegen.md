@@ -1,5 +1,5 @@
 ---
-description: "Ein neues Mandat in atrion anlegen: Mandatsart, Verwaltungseinheit und Rechtsträger erfassen. Schritt für Schritt mit Bildern."
+description: "Ein neues Mandat in atrion anlegen: Mandatsart, Verwaltung und Rechtsträger erfassen. Schritt für Schritt mit Bildern."
 ---
 
 # Mandat anlegen
@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne atrion › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltungseinheit** und, falls ihr mit Gebieten arbeitet, das **Gebiet**. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
+2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), und die **Verwaltung**. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
 
     ![Wähle unter Grunddaten die Mandatsart (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die Verwaltungse](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 

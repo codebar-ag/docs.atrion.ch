@@ -112,10 +112,8 @@ nav = [
       ] },
       { "Organisation" = [
         "benutzer/verwaltung/organisation/index.md",
-        { "Verwaltungseinheiten" = "benutzer/verwaltung/organisation/verwaltungseinheiten.md" },
-        { "Verwaltungseinheit anlegen" = "benutzer/verwaltung/organisation/verwaltungseinheit-anlegen.md" },
-        { "Verwaltungsgebiete" = "benutzer/verwaltung/organisation/verwaltungsgebiete.md" },
-        { "Verwaltungsgebiet anlegen" = "benutzer/verwaltung/organisation/verwaltungsgebiet-anlegen.md" },
+        { "Verwaltungen" = "benutzer/verwaltung/organisation/verwaltungen.md" },
+        { "Verwaltung anlegen" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
     { "Stammdaten" = [

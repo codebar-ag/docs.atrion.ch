@@ -24,4 +24,4 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Die Listen im Überblick: **Kontakte** mit Adressarten, Ausländerausweisen, Branchen und Berufen, Geschlechtern, Kommunikationsarten, Rechtsformen, Verwendungen von Bankkonten, Zivilständen und Zustellwegen; **Mandate** mit Kündigungsgründen, Mandatsarten, Mandatsstatus und Verwaltungsarten; **Parteien** mit Arten der Gemeinschaft, Gründen für das Ende, Parteiarten und Rollen in der Partei.
 - Jeder Wert hat einen Namen in Deutsch, Französisch, Italienisch und Englisch. atrion zeigt ihn in der Sprache der Person, die gerade arbeitet.
-- Verwaltungseinheiten und Verwaltungsgebiete findest du in der App **atrion**.
+- Die Verwaltungen findest du in der App **atrion** unter **Verwaltung**.

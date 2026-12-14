@@ -9,5 +9,5 @@ In der App **atrion** arbeitest du mit den Mandaten deiner Verwaltung, mit den K
 <div class="atrion-karten" markdown>
 [**Mandate** Mandate finden, anlegen, aktivieren, kündigen und archivieren.](mandate/index.md)
 [**Kontakte und Parteien** Personen und Firmen erfassen und sehen, wer zu einer Partei gehört.](kontakte-und-parteien/index.md)
-[**Organisation** Verwaltungseinheiten und Verwaltungsgebiete deiner Verwaltung.](organisation/index.md)
+[**Organisation** Die Verwaltungen deines Unternehmens.](organisation/index.md)
 </div>

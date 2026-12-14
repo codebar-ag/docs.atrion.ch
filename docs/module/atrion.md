@@ -2,7 +2,7 @@
 modul: atrion
 version: 20.0.1.0.0
 quelle: 2032733fd1c444e779f094130a62ba5442ca8133
-description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungseinheiten und Stammdaten der Liegenschaftsverwaltung auf Odoo."
+description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
 # atrion
@@ -11,11 +11,11 @@ Das Herz der Liegenschaftsverwaltung: Mandate, die Kontakte und Parteien, denen 
 
 ## Zweck
 
-Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, mit dem Rechtsträger, der Verwaltungseinheit und jedem Statuswechsel im Verlauf. Kontakte sind Personen und Firmen mit Schweizer Adresse, Anrede, Kommunikation und Bankkonten. Parteien fassen Kontakte zusammen, zum Beispiel ein Ehepaar oder eine Erbengemeinschaft, mit Rolle und Anteil jedes Mitglieds.
+Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, mit dem Rechtsträger, der Verwaltung und jedem Statuswechsel im Verlauf. Kontakte sind Personen und Firmen mit Schweizer Adresse, Anrede, Kommunikation und Bankkonten. Parteien fassen Kontakte zusammen, zum Beispiel ein Ehepaar oder eine Erbengemeinschaft, mit Rolle und Anteil jedes Mitglieds.
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **atrion** | Mandate, Parteien, Kontakte, Verwaltungseinheiten und Verwaltungsgebiete |
+| **atrion** | Mandate, Parteien, Kontakte und Verwaltungen |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet |
 
 ## Installation
@@ -36,10 +36,8 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfu
 | [Kontakt pflegen](../benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Kontakte**, Reiter **Kommunikation** und **Adressen** |
 | [Partei erfassen](../benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md) | **atrion › Parteien › Neu** |
 | [Parteien ansehen](../benutzer/verwaltung/kontakte-und-parteien/parteien.md) | **atrion › Parteien** |
-| [Verwaltungseinheiten](../benutzer/verwaltung/organisation/verwaltungseinheiten.md) | **atrion › Verwaltungseinheiten** |
-| [Verwaltungseinheit anlegen](../benutzer/verwaltung/organisation/verwaltungseinheit-anlegen.md) | **atrion › Verwaltungseinheiten › Neu** |
-| [Verwaltungsgebiete](../benutzer/verwaltung/organisation/verwaltungsgebiete.md) | **atrion › Verwaltungsgebiete** |
-| [Verwaltungsgebiet anlegen](../benutzer/verwaltung/organisation/verwaltungsgebiet-anlegen.md) | **atrion › Verwaltungsgebiete › Neu** |
+| [Verwaltungen](../benutzer/verwaltung/organisation/verwaltungen.md) | **atrion › Verwaltung** |
+| [Verwaltung anlegen](../benutzer/verwaltung/organisation/verwaltung-anlegen.md) | **atrion › Verwaltung › Neu** |
 | [Stammdaten im Überblick](../benutzer/stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen |
 | [Stammdaten ansehen](../benutzer/stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
 | [Stammdaten pflegen](../benutzer/stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
@@ -55,6 +53,6 @@ Keine eigenen. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie l
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungseinheiten, Verwaltungsgebiete und Stammdaten pflegen und die App **API & MCP** nutzen |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die App **API & MCP** nutzen |
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../benutzer/administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.

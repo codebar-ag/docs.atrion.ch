@@ -177,7 +177,11 @@ class Aufnahme:
         damit die Demodaten gleich bleiben."""
         if self.video_dir:
             self.page.locator(".o_form_button_save").click()
-            self.page.wait_for_url(re.compile(r"/\d+(\?.*)?$"), timeout=30000)  # gespeichert: der Datensatz hat eine Id
+            try:
+                self.page.wait_for_url(re.compile(r"/\d+(\?.*)?$"), timeout=30000)
+            except Exception:
+                self.page.screenshot(path=os.environ.get("DEBUG_PNG", "/dev/null"))
+                raise  # gespeichert: der Datensatz hat eine Id
             self.page.wait_for_selector(".o_form_view .o_form_sheet .o_field_widget", timeout=30000)
             self.ruhe(2500)
             return True
@@ -760,17 +764,13 @@ def mandate_finden(a):
 def mandat_anlegen(a):
     p = a.neu()
     eigentuemer = "Lea Muster"
-    if a.video_dir:  # ein Kontakt ist Rechtsträger höchstens eines Mandats: im Video ein frischer
-        eigentuemer = "Wohnbau Video AG"
-        a.aufraeumen("res.partner", [["name", "=", eigentuemer]])
-        a.rpc("res.partner", "create", [{"name": eigentuemer, "is_company": True, "atrion_managed": True,
-                                          "street_name": "Hardstrasse", "street_number": "9", "zip": "8005", "city": "Zürich"}])
+    if a.video_dir:  # ein Kontakt ist Rechtsträger höchstens eines Mandats, und jede Mandatsfirma braucht einen neuen Namen
+        _, eigentuemer = neuer_wohnbau(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("mandat-anlegen", 1, "neu")
     a.auswahl("mandate_type_id", "Mietliegenschaft")
     a.auswahl("management_unit_id", "Bewirtschaftung Bern")
-    a.auswahl("region_id", "Bern Mittelland")
     a.bild("mandat-anlegen", 2, "grunddaten")
     if a.video_dir:
         # die Demodaten haben feste Nummern, die der Nummernkreis nicht kennt: eine freie Nummer eintragen
@@ -786,13 +786,21 @@ def mandat_anlegen(a):
         a.rpc("atrion.mandate", "unlink", [m])  # Entwürfe dürfen weg, die Liste bleibt wie im Seed
 
 
+def neuer_wohnbau(a):
+    """Ein neuer Kontakt «Wohnbau <Ort> AG» als Rechtsträger; jeder Name nur einmal, weil die Mandatsfirma ihn behält."""
+    orte = ["Zürich", "Winterthur", "Uster", "Baden", "Zug", "Olten", "Aarau", "Thun", "Biel", "Chur"]
+    n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}})
+    name = f"Wohnbau {orte[n % len(orte)]}{'' if n < len(orte) else ' ' + str(n)} AG"
+    kontakt = a.rpc("res.partner", "create", [{"name": name, "is_company": True, "atrion_managed": True,
+                                               "street_name": "Hardstrasse", "street_number": "9", "zip": "8005", "city": "Zürich"}])
+    return kontakt, name
+
+
 def frisches_mandat(a, bis=""):
     """Ein neues Mandat im Entwurf, bei Bedarf schon aktiv oder gekündigt, damit jeder Lauf gleich beginnt."""
     einheit = a.rpc("atrion.master.management.unit", "search", [[["code", "=", "ZH"]]])[0]
-    orte = ["Zürich", "Winterthur", "Uster", "Baden", "Zug", "Olten", "Aarau", "Thun", "Biel", "Chur"]
-    n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}})
-    kontakt = a.rpc("res.partner", "create", [{"name": f"Wohnbau {orte[n % len(orte)]}{'' if n < len(orte) else ' ' + str(n)} AG", "is_company": True, "atrion_managed": True,
-                                               "street_name": "Hardstrasse", "street_number": "9", "zip": "8005", "city": "Zürich"}])
+    kontakt, _ = neuer_wohnbau(a)
+    n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}}) - 1
     m = a.rpc("atrion.operation", "execute", ["mandate.create", {
         "number": str(3001 + n), "type": "rental", "management_unit": einheit, "date_start": time.strftime("%Y-01-01"),
         "legal_owner": {"contact": {"id": kontakt}}}])
@@ -830,7 +838,6 @@ def demodaten_aufraeumen(a):
                 pass  # noch Rechtsträger eines aktiven Mandats
     a.aufraeumen("atrion.party", [["name", "=", "Erbengemeinschaft Frei"]])
     a.aufraeumen("atrion.master.management.unit", [["code", "=like", "BS%"]])
-    a.aufraeumen("atrion.master.region", [["code", "=like", "BS-S%"]])
 
 
 def kuendigen_dialog(a):
@@ -906,7 +913,6 @@ def partei_anlegen(a):
     if a.video_dir:
         a.aufraeumen("atrion.party", [["name", "=", "Erbengemeinschaft Frei"]])
     a.aufraeumen("atrion.master.management.unit", [["code", "=like", "BS%"]])
-    a.aufraeumen("atrion.master.region", [["code", "=like", "BS-S%"]])
     a.gehe("/odoo/atrion-parties", ".o_list_view")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("partei-anlegen", 1, "neu")
@@ -968,27 +974,18 @@ def firma_oder_person(a):
 
 
 @seite
-def verwaltungseinheiten(a):
+def verwaltungen(a):
     p = a.neu()
     demodaten_aufraeumen(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("Verwaltungseinheiten")
-    a.bild("verwaltungseinheiten", 1, "liste")
+    a.menue("Verwaltung")
+    a.bild("verwaltungen", 1, "liste")
     p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
-    a.bild("verwaltungseinheiten", 2, "eintrag")
-
-
-@seite
-def verwaltungsgebiete(a):
-    p = a.neu()
-    demodaten_aufraeumen(a)
-    a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("Verwaltungsgebiete")
-    a.bild("verwaltungsgebiete", 1, "liste")
+    a.bild("verwaltungen", 2, "eintrag")
 
 
 def organisation_neu(a, modell, menue, slug, name, code):
-    """Neue Verwaltungseinheit oder neues Gebiet; im Video gespeichert, ein älterer Eintrag mit dem Code wird vorher archiviert."""
+    """Neue Verwaltung; im Video gespeichert, ein älterer Eintrag mit dem Code wird vorher archiviert."""
     p = a.page
     if a.video_dir:
         alt = a.rpc(modell, "search", [[["code", "=", code]]], {"context": {"active_test": False}})
@@ -1010,16 +1007,9 @@ def organisation_neu(a, modell, menue, slug, name, code):
 
 
 @seite
-def verwaltungseinheit_anlegen(a):
+def verwaltung_anlegen(a):
     a.neu()
-    organisation_neu(a, "atrion.master.management.unit", "Verwaltungseinheiten", "verwaltungseinheit-anlegen",
-                     "Bewirtschaftung Basel", "BS")
-
-
-@seite
-def verwaltungsgebiet_anlegen(a):
-    a.neu()
-    organisation_neu(a, "atrion.master.region", "Verwaltungsgebiete", "verwaltungsgebiet-anlegen", "Basel-Stadt", "BS-S")
+    organisation_neu(a, "atrion.master.management.unit", "Verwaltung", "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
 @seite

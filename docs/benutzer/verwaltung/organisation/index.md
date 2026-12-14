@@ -1,14 +1,12 @@
 ---
-description: "Die Organisation deiner Verwaltung in atrion: Verwaltungseinheiten und Verwaltungsgebiete, denen die Mandate zugeordnet sind."
+description: "Die Organisation deines Unternehmens in atrion: die Verwaltungen, denen die Mandate gehören."
 ---
 
 # Organisation
 
-Verwaltungseinheiten und Verwaltungsgebiete bilden ab, wie deine Verwaltung aufgebaut ist. Du findest sie in der App **atrion**.
+Die **Verwaltungen** bilden ab, wie dein Unternehmen aufgebaut ist, zum Beispiel nach Filialen. Du findest sie in der App **atrion** unter **Verwaltung**.
 
 <div class="atrion-karten" markdown>
-[**Verwaltungseinheiten** Teams oder Filialen, denen jedes Mandat gehört.](verwaltungseinheiten.md)
-[**Verwaltungseinheit anlegen** Eine weitere Einheit mit Name und Code anlegen.](verwaltungseinheit-anlegen.md)
-[**Verwaltungsgebiete** Regionen, nach denen du Mandate einteilst.](verwaltungsgebiete.md)
-[**Verwaltungsgebiet anlegen** Ein weiteres Gebiet mit Name und Code anlegen.](verwaltungsgebiet-anlegen.md)
+[**Verwaltungen** Filialen oder Teams, denen jedes Mandat gehört.](verwaltungen.md)
+[**Verwaltung anlegen** Eine weitere Verwaltung mit Name und Code anlegen.](verwaltung-anlegen.md)
 </div>
