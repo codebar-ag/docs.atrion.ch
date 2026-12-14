@@ -12,11 +12,6 @@ extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
 # NAV-START
 nav = [
   { "Start" = "index.md" },
-  { "Installation" = [
-    "installation/index.md",
-    { "atrion Pre-check" = "installation/atrion_precheck.md" },
-    { "Vorprüfung" = "installation/vorpruefung.md" },
-  ] },
   { "Benutzer" = [
     "benutzer/index.md",
     { "Erste Schritte" = [
@@ -286,6 +281,11 @@ nav = [
     { "atrion und Odoo" = "entwickler/aufbau.md" },
     { "Datenmodell" = "entwickler/datenmodell.md" },
     { "Apps" = "entwickler/apps.md" },
+  ] },
+  { "Installation" = [
+    "installation/index.md",
+    { "atrion Pre-check" = "installation/atrion_precheck.md" },
+    { "Vorprüfung" = "installation/vorpruefung.md" },
   ] },
 ]
 # NAV-ENDE
