@@ -35,11 +35,22 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sprachen import PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt  # noqa: E402
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt  # noqa: E402
 
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
 
+
+
+def gemeinsam(sprache, ziel):
+    """Ziel liegt in einer gemeinsamen Datei, die bauen.py erst vor dem Bau in die Sprache kopiert:
+    dann zählt die Datei unter docs/."""
+    try:
+        rel = ziel.resolve().relative_to(sprache["docs"].resolve()).as_posix()
+    except ValueError:
+        return False
+    teile = [f"assets/{g}" for g in GEMEINSAM] + list(GEMEINSAM_WEITERE)
+    return any(rel == t or rel.startswith(t + "/") for t in teile) and (QUELLE["docs"] / rel).exists()
 
 def art(rel, MODUL_RELS):
     """Art einer Seite: einrichtung, module, benutzer (Anleitungen) oder technik."""
@@ -115,7 +126,7 @@ def pruefen(sprache):
         for ziel in LINK.findall(text):
             if re.match(r"^[a-z]+:", ziel):
                 continue
-            if not (datei.parent / ziel).resolve().exists():
+            if not (datei.parent / ziel).resolve().exists() and not gemeinsam(sprache, datei.parent / ziel):
                 fehler.append(f"R5 Link ins Leere: {QUELLE_TEXT}/{rel}.md → {ziel}")
 
     # R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
