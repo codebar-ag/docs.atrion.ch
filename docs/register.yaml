@@ -379,77 +379,77 @@
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/api-client-anlegen
-  vimeo: ''
-- funktion: api.oauth-client-anlegen
-  seite: api/einrichten/oauth-client-anlegen
+  vimeo: "1255167524"
+- funktion: mcp.oauth-client-anlegen
+  seite: agenten/einrichten/oauth-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_client_form
   screenshots: assets/screenshots/oauth-client-anlegen
-  vimeo: ''
+  vimeo: "1255167559"
 - funktion: mcp.verbundene-apps
   seite: agenten/einrichten/verbundene-apps
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_grant_list
   screenshots: assets/screenshots/verbundene-apps
-  vimeo: ''
+  vimeo: "1255167599"
 - funktion: mcp.mcp-werkzeuge
   seite: agenten/einrichten/mcp-werkzeuge
   modul: atrion_api
   sichten:
   - atrion_api.view_mcp_tool_list
   screenshots: assets/screenshots/mcp-werkzeuge
-  vimeo: ''
+  vimeo: "1255167630"
 - funktion: api.rate-limits
   seite: api/einrichten/rate-limits
   modul: atrion_api
   sichten:
   - atrion_api.view_rate_limit_list
   screenshots: assets/screenshots/rate-limits
-  vimeo: ''
+  vimeo: "1255167659"
 - funktion: api.api-protokolle
   seite: api/einrichten/api-protokolle
   modul: atrion_api
   sichten:
   - atrion_api.api_request_view_list
   screenshots: assets/screenshots/api-protokolle
-  vimeo: ''
+  vimeo: "1255167683"
 - funktion: api.api-einstellungen
   seite: api/einrichten/api-einstellungen
   modul: atrion_api
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/api-einstellungen
-  vimeo: ''
+  vimeo: "1255167706"
 - funktion: mcp.claude-verbinden
   seite: agenten/einrichten/claude-verbinden
   modul: atrion_api
   sichten:
   - atrion_api.oauth_consent
   screenshots: assets/screenshots/claude-verbinden
-  vimeo: ''
-- funktion: mcp.mcp-adresse
-  seite: agenten/einrichten/mcp-adresse
+  vimeo: "1255167805"
+- funktion: mcp.mcp-einstellungen
+  seite: agenten/einrichten/mcp-einstellungen
   modul: atrion_api
   sichten:
   - atrion_api.res_config_settings_view_form
-  screenshots: assets/screenshots/mcp-adresse
-  vimeo: ''
+  screenshots: assets/screenshots/mcp-einstellungen
+  vimeo: "1255167781"
 - funktion: mcp.mcp-schluessel
   seite: agenten/einrichten/mcp-schluessel
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/mcp-schluessel
-  vimeo: ''
+  vimeo: "1255167758"
 - funktion: mcp.mcp-protokolle
   seite: agenten/einrichten/mcp-protokolle
   modul: atrion_api
   sichten:
   - atrion_api.api_request_view_list
   screenshots: assets/screenshots/mcp-protokolle
-  vimeo: ''
+  vimeo: "1255167734"
 - funktion: audit.audit-dashboard
   seite: benutzer/administration/audit/audit-dashboard
   modul: audit_trail

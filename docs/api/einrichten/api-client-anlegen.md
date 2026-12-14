@@ -24,6 +24,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Klicke Schlüssel erzeugen (für REST) oder MCP-Schlüssel erzeugen (für KI-Assistenten)](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167524?dnt=1&title=0&byline=0&portrait=0" title="Video: API-Client anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Ein Client ist höchstens ein Jahr gültig. 30 Tage vorher erinnert atrion die verantwortliche Person, danach deaktiviert es den Client und löscht seine Schlüssel.

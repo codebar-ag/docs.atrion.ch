@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 2032733fd1c444e779f094130a62ba5442ca8133
+quelle: e81cb83
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -27,16 +27,16 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](atr
 | Funktion | Wo |
 |---|---|
 | [API-Client anlegen](../../api/einrichten/api-client-anlegen.md) | **API › API-Clients** |
-| [OAuth-Client anlegen](../../api/einrichten/oauth-client-anlegen.md) | **API › OAuth-Clients** |
 | [Rate-Limits](../../api/einrichten/rate-limits.md) | **API › Rate-Limits** |
-| [REST-Anfragen nachvollziehen](../../api/einrichten/api-protokolle.md) | **API › Logs** |
-| [API-Einstellungen](../../api/einrichten/api-einstellungen.md) | **Einstellungen › atrion API** |
+| [REST-Anfragen nachvollziehen](../../api/einrichten/api-protokolle.md) | **API › Logs › REST-Anfragen** |
+| [API-Einstellungen](../../api/einrichten/api-einstellungen.md) | **API › Einstellungen** |
 | [Claude mit atrion verbinden](../../agenten/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
-| [MCP-Adresse finden](../../agenten/einrichten/mcp-adresse.md) | **Einstellungen › atrion API › Adressen** |
-| [MCP-Schlüssel erzeugen](../../agenten/einrichten/mcp-schluessel.md) | **MCP › API-Clients** |
+| [MCP-Einstellungen](../../agenten/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
+| [OAuth-Client anlegen](../../agenten/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
+| [MCP-Schlüssel erzeugen](../../agenten/einrichten/mcp-schluessel.md) | **API › API-Clients** |
 | [Verbundene Apps](../../agenten/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
 | [MCP-Werkzeuge](../../agenten/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../../agenten/einrichten/mcp-protokolle.md) | **MCP › Logs** |
+| [MCP-Aufrufe nachvollziehen](../../agenten/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
 
 Technische Details stehen in der [API-Dokumentation](../../api/grundlagen.md) und der [MCP-Dokumentation](../../agenten/mcp-server.md).
 
@@ -44,15 +44,21 @@ Technische Details stehen in der [API-Dokumentation](../../api/grundlagen.md) un
 
 ## Einstellungen
 
-Unter **Einstellungen › atrion API**:
+Unter **API › Einstellungen** (REST-API):
+
+| Einstellung | Bedeutung |
+|---|---|
+| OpenAPI | Die Beschreibung der REST-Schnittstelle |
+| Token für Client Credentials | Wie lange ein Token eines Programms gültig ist |
+| Rate-Limits | Führt zur Liste der Grenzen |
+
+Unter **MCP › Einstellungen**:
 
 | Einstellung | Bedeutung |
 |---|---|
 | MCP-Adresse | Die Adresse, die du in Claude, ChatGPT oder Copilot Studio als Connector einträgst |
-| OpenAPI | Die Beschreibung der REST-Schnittstelle |
 | Zustimmung, Längste Zustimmung | Wie lange eine verbundene App ohne neue Zustimmung arbeiten darf |
-| Access Token, Client-Credentials-Token | Wie lange ein Token gültig ist |
-| Rate-Limits | Führt zur Liste der Grenzen |
+| Zugriffstoken | Wie lange ein Token gültig ist; die App erneuert es selbst |
 
 ## Rechte
 

@@ -1,23 +1,27 @@
 ---
-description: "Einstellungen der atrion API: OpenAPI-Beschreibung, wie lange Zustimmungen und Tokens gelten, und der Weg zu den Rate-Limits."
+description: "Die API-Einstellungen in atrion: die OpenAPI-Beschreibung finden, die Gültigkeit von Client-Tokens festlegen und die Rate-Limits öffnen."
 ---
 
 # API-Einstellungen
 
-Festlegen, wie lange Verbindungen und Tokens gelten, und die Beschreibung der REST-Schnittstelle finden.
+Die Beschreibung der REST-Schnittstelle finden und festlegen, wie lange Tokens von Programmen gelten.
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator** und Zugriff auf die Einstellungen.
 
 ## Schritte
 
-1. Öffne **Einstellungen** und wähle **atrion API**. Unter **OAuth** legst du fest, wie lange eine Zustimmung gilt (**Zustimmung**, höchstens **Längste Zustimmung**) und wie lange Tokens gültig sind. Speichere.
+1. Öffne **API › Einstellungen**. Unter **REST-API** findest du den Link zur **OpenAPI**-Beschreibung, legst unter **Token für Client Credentials** fest, wie lange ein Token eines Programms gilt, und öffnest die **Rate-Limits**. Speichere.
 
-    ![Öffne Einstellungen und wähle atrion API](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
+    ![Öffne API › Einstellungen](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167706?dnt=1&title=0&byline=0&portrait=0" title="Video: API-Einstellungen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 
-- Die Adresse für KI-Assistenten steht unter [MCP-Adresse finden](../../agenten/einrichten/mcp-adresse.md).
-- Unter **OpenAPI** findest du die Beschreibung der REST-Schnittstelle. Alles Technische steht in der [API-Dokumentation](../grundlagen.md).
+- Alles Technische zur Schnittstelle steht unter [Grundlagen](../grundlagen.md).
+- Die Einstellungen für KI-Assistenten, etwa die MCP-Adresse, stehen unter [MCP-Einstellungen](../../agenten/einrichten/mcp-einstellungen.md).
 - Jede Änderung an diesen Einstellungen protokolliert das Audit.

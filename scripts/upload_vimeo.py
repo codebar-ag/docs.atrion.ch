@@ -60,7 +60,7 @@ def anfrage(methode, url, daten=None, kopf=None, roh=None, fehler_ok=False):
 def id_eintragen(slug, vid):
     text, neu, aktuell = REGISTER.read_text(encoding="utf-8").splitlines(), [], None
     for zeile in text:
-        m = re.match(r"  seite: (?:benutzer/.+|einrichtung)/([^/\s]+)$", zeile)
+        m = re.match(r"  seite: (?:benutzer|api|agenten)/.+/([^/\s]+)$", zeile)
         if m:
             aktuell = m.group(1)
         if aktuell == slug and zeile.startswith("  vimeo:"):

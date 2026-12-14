@@ -8,7 +8,8 @@ description: "Agenten in atrion einrichten: KI-Assistenten wie Claude oder ChatG
 
 <div class="atrion-karten" markdown>
 [**Claude mit atrion verbinden** atrion als Connector in Claude hinzufügen.](claude-verbinden.md)
-[**MCP-Adresse finden** Die Adresse, die du im KI-Assistenten einträgst.](mcp-adresse.md)
+[**MCP-Einstellungen** Die MCP-Adresse und wie lange Verbindungen gelten.](mcp-einstellungen.md)
+[**OAuth-Client anlegen** Eine App mit fester Client-ID für alle freigeben.](oauth-client-anlegen.md)
 [**MCP-Schlüssel erzeugen** Einem eigenen Programm Zugang über MCP geben.](mcp-schluessel.md)
 [**Verbundene Apps** Sehen, wer welche App verbunden hat, und widerrufen.](verbundene-apps.md)
 [**MCP-Werkzeuge** Die Werkzeuge für KI-Assistenten ansehen.](mcp-werkzeuge.md)

@@ -12,11 +12,15 @@ Alle angemeldeten Personen. Claude darf danach genau das, was du in atrion darfs
 
 ## Schritte
 
-1. Kopiere die MCP-Adresse deiner atrion-Instanz, siehe [MCP-Adresse finden](mcp-adresse.md). Sie endet auf `/atrion/mcp`.
+1. Kopiere die MCP-Adresse deiner atrion-Instanz, siehe [MCP-Einstellungen](mcp-einstellungen.md). Sie endet auf `/atrion/mcp`.
 2. Öffne in Claude **Einstellungen › Connectors** und wähle **Benutzerdefinierten Connector hinzufügen**. Gib einen Namen ein, zum Beispiel atrion, füge die MCP-Adresse ein und klicke **Hinzufügen**, dann **Verbinden**.
 3. Claude öffnet atrion. Melde dich an, falls du es noch nicht bist. atrion fragt, ob Claude zugreifen darf. Wähle, wie lange der Zugriff gelten soll, und klicke **Zulassen**.
 
     ![atrion fragt, ob Claude zugreifen darf](../../assets/screenshots/claude-verbinden/01-zustimmung.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167805?dnt=1&title=0&byline=0&portrait=0" title="Video: Claude mit atrion verbinden" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

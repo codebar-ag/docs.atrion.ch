@@ -1085,7 +1085,7 @@ def api_client_anlegen(a):
 def oauth_client_anlegen(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "API")
+    schnittstelle(a, "MCP")
     a.menue("OAuth-Clients")
     a.bild("oauth-client-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
@@ -1131,20 +1131,26 @@ def api_protokolle(a):
     a.bild("api-protokolle", 2, "rest")
 
 
+def einstellungen_der_app(a, teil):
+    """Öffnet in der App «API» oder «MCP» den Menüpunkt Einstellungen (in core noch «Settings»)."""
+    schnittstelle(a, teil)
+    a.page.locator(".o_menu_sections a, .o_menu_sections button",
+                   has_text=re.compile(r"^\s*(Einstellungen|Settings)\s*$")).first.click()
+    a.page.wait_for_selector(".o_setting_container, .o_settings_container, .settings"); a.ruhe(1800)
+
+
 @seite
 def api_einstellungen(a):
-    p = a.neu()
-    a.gehe("/odoo/settings", ".o_setting_container, .o_settings_container, .settings")
-    p.locator(".o_searchview input, input.o_searchview_input").first.fill("Zustimmung"); a.ruhe(1500)
+    a.neu()
+    einstellungen_der_app(a, "API")
     a.bild("api-einstellungen", 1, "einstellungen")
 
 
 @seite
-def mcp_adresse(a):
-    p = a.neu()
-    a.gehe("/odoo/settings", ".o_setting_container, .o_settings_container, .settings")
-    p.locator(".o_searchview input, input.o_searchview_input").first.fill("MCP"); a.ruhe(1500)
-    a.bild("mcp-adresse", 1, "einstellungen")
+def mcp_einstellungen(a):
+    a.neu()
+    einstellungen_der_app(a, "MCP")
+    a.bild("mcp-einstellungen", 1, "einstellungen")
 
 
 @seite
@@ -1155,7 +1161,7 @@ def mcp_schluessel(a):
         ids = [a.rpc("atrion.api.client", "create", [{"name": "KI-Assistent", "code": "ki-assistent", "all_mandates": True,
                                                       "purpose": "Eigener KI-Assistent für Auswertungen."}])]
     a.rpc("atrion.api.client", "write", [ids, {"active": True}])
-    schnittstelle(a, "MCP")
+    schnittstelle(a, "API")
     a.menue("API-Clients")
     a.bild("mcp-schluessel", 1, "liste")
     a.gehe(f"/odoo/action-atrion_api.action_api_client/{ids[0]}", ".o_form_view .o_form_sheet"); a.ruhe(1000)

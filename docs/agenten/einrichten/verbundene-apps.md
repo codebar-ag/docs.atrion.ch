@@ -16,7 +16,11 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne MCP › Verbundene Apps](../../assets/screenshots/verbundene-apps/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167599?dnt=1&title=0&byline=0&portrait=0" title="Video: Verbundene Apps" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Öffne eine Verbindung und widerrufe sie. Das beendet die Verbindung und alle ihre Tokens sofort.
-- Eine Verbindung gilt so lange, wie unter **Einstellungen › atrion API › OAuth** festgelegt ist. Danach muss die Person neu zustimmen.
+- Eine Verbindung gilt so lange, wie unter [MCP-Einstellungen](mcp-einstellungen.md) festgelegt ist. Danach muss die Person neu zustimmen.

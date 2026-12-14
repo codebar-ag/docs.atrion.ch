@@ -27,7 +27,7 @@ Authorization: Bearer <schlüssel>
 Es gibt zwei Arten von Schlüsseln:
 
 - **API-Schlüssel eines API-Clients** für Programme ohne Person, zum Beispiel eine Schnittstelle zur Buchhaltung. Ein Administrator legt den Client an und erzeugt den Schlüssel, siehe [API-Client anlegen](einrichten/api-client-anlegen.md). Der Client bestimmt, welche Mandate und Operationen der Schlüssel sieht.
-- **OAuth-Token** für Programme, die im Namen einer Person arbeiten. atrion ist selbst der OAuth-2.1-Server mit PKCE: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, Metadaten unter `/.well-known/oauth-authorization-server`. Den Client legst du unter [OAuth-Client anlegen](einrichten/oauth-client-anlegen.md) an. Ein Token für die REST-API hat den Scope `atrion`.
+- **OAuth-Token** für Programme, die im Namen einer Person arbeiten. atrion ist selbst der OAuth-2.1-Server mit PKCE: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, Metadaten unter `/.well-known/oauth-authorization-server`. Den Client legst du unter [OAuth-Client anlegen](../agenten/einrichten/oauth-client-anlegen.md) an. Ein Token für die REST-API hat den Scope `atrion`.
 
 Ein Schlüssel sieht nie mehr, als die Person oder der Client darf. Eine Operation für **atrion Administrator** geht nur mit einem Schlüssel, dessen Benutzer diese Rolle hat.
 

@@ -16,6 +16,10 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne API › Rate-Limits](../../assets/screenshots/rate-limits/01-liste.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167659?dnt=1&title=0&byline=0&portrait=0" title="Video: Rate-Limits" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Wird eine Grenze überschritten, lehnt atrion weitere Anfragen kurz ab und sagt dem Programm, wann es weitermachen kann.
