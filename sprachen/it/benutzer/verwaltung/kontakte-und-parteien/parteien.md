@@ -1,0 +1,27 @@
+---
+description: "Parti in atrion: consultare coppie sposate, comunioni ereditarie e altre comunioni con membri, ruoli e quote."
+---
+
+# Consultare le parti
+
+Vedere chi fa parte di una parte, ad esempio una coppia sposata o una comunione ereditaria, con ruolo e quota.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**.
+
+## Passaggi
+
+1. Apri **atrion › Parti**. L'elenco mostra ogni parte con numero, tipo, nome, indirizzo e membri attuali.
+
+    ![Apri atrion › Parti](../../../assets/screenshots/parteien/01-liste.png)
+
+2. Apri una parte. Tipo di comunione, canale di notifica, lingua e indirizzo sono in alto; la scheda **Membri** elenca tutti i membri con **Ruolo**, **Quota**, **Membro dal** e **Membro fino al**.
+
+    ![Apri una parte](../../../assets/screenshots/parteien/02-mitglieder.png)
+
+## Note
+
+- Gli ex membri restano nell'elenco in grigio, con la data e il motivo dell'uscita.
+- atrion compone nome e formula di saluto di una comunione a partire dai suoi membri.
+- Oggi aggiungi i membri tramite l'interfaccia per programmi, ad esempio durante un'importazione. Solo **atrion Administrator** può correggere un'appartenenza.

@@ -1,0 +1,48 @@
+---
+modul: atrion_precheck
+version: 20.0.1.1.0
+quelle: 2181594
+description: "App Contrôle préalable atrion : vérifie si une base de données Odoo a tout ce dont atrion a besoin et montre ce qui manque encore."
+---
+
+# Contrôle préalable atrion
+
+Vérifie si une base de données Odoo a tout ce dont atrion a besoin et montre ce qui manque encore. Le contrôle préalable est la première étape quand vous [installez atrion](index.md).
+
+## Objectif
+
+Avant d'installer atrion, vous voyez d'un coup d'œil si la base de données est prête. Chaque point est vert, jaune ou rouge, et chacun indique ce qu'il faut faire.
+
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "precheck-ampel.svg"
+</figure>
+
+Il vérifie entre autres :
+
+| Domaine | Ce qui est vérifié |
+|---|---|
+| Odoo | Version et édition |
+| Modules | Tous les modules Odoo dont atrion a besoin |
+| Base de données | Version et droits pour le journal des modifications |
+| Documents PDF | Si les lettres et les factures QR peuvent être créées |
+| Langues et société | Allemand, français, italien et anglais ; société en Suisse en francs suisses |
+
+## Installation
+
+Cherchez *Contrôle préalable atrion* sous **Apps** et installez-la. L'app fonctionne sur toute base de données Odoo de version 20. Ensuite, l'app **Contrôle préalable** avec l'icône atrion sombre se trouve sur la page d'accueil.
+
+## Fonctions
+
+| Fonction | Où |
+|---|---|
+| [Consulter le rapport](vorpruefung.md) | App **Contrôle préalable** sur la page d'accueil |
+| Contrôler de nouveau après une modification | Bouton **Contrôler à nouveau** dans le rapport |
+| Installer les modules manquants | Bouton **Installer les modules manquants** dans le rapport ; l'audit vient toujours en premier |
+
+## Paramètres
+
+Aucun.
+
+## Droits
+
+Seule l'administration voit l'app **Contrôle préalable**. Elle est masquée pour toutes les autres personnes.

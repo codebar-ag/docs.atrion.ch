@@ -1,0 +1,26 @@
+---
+description: "Le amministrazioni in atrion: filiali o team della tua amministrazione immobiliare a cui appartiene ogni mandato."
+---
+
+# Amministrazioni
+
+Consultare le amministrazioni della tua azienda, ad esempio filiali o team a cui appartengono i mandati.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrion Administrator** può modificarle.
+
+## Passaggi
+
+1. Apri **atrion › Amministrazione**. L'elenco mostra ogni amministrazione con codice e nome.
+
+    ![Apri atrion › Amministrazione](../../../assets/screenshots/verwaltungen/01-liste.png)
+
+2. Apri un'amministrazione. Vedi nome, codice, indirizzo, la società di amministrazione e, nella scheda **Traduzioni**, il nome in tutte le lingue.
+
+    ![Apri un'amministrazione](../../../assets/screenshots/verwaltungen/02-eintrag.png)
+
+## Note
+
+- Ogni mandato appartiene esattamente a un'amministrazione. Se ce n'è una sola, atrion la compila per i nuovi mandati.
+- Le amministrazioni fanno parte dell'organizzazione della tua azienda. Per questo si trovano nell'app **atrion** e non sotto **Dati di base**.

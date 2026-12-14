@@ -1,0 +1,26 @@
+---
+description: "Télécharger les données d'une liste dans un fichier Excel ou CSV. Comment faire dans atrion, pas à pas avec images."
+---
+
+# Exporter
+
+Télécharger les données d'une liste dans un fichier Excel ou CSV.
+
+## Qui peut le faire
+
+Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans toutes les listes ; les images montrent comme exemple la liste des utilisateurs sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**.
+
+## Étapes
+
+1. Sélectionnez les lignes souhaitées (ou toutes avec la case de l'en-tête) et choisissez sous **Actions** **Exporter**.
+
+    ![Sélectionnez les lignes souhaitées et choisissez Exporter sous Actions](../../../assets/screenshots/exportieren/01-aktion.png)
+
+2. Composez à gauche les champs, choisissez le **Format** et cliquez sur **Exporter**.
+
+    ![Composez les champs, choisissez le format et cliquez sur Exporter](../../../assets/screenshots/exportieren/02-dialog.png)
+
+## Remarques
+
+- Vous enregistrez une sélection de champs comme modèle avec **Sélectionner un modèle...**.
+- **Champs modifiables uniquement** ne montre que les champs que vous pourrez réimporter plus tard.

@@ -1,0 +1,22 @@
+---
+description: "Le tableau de bord de l'audit dans atrion : modifications, personnes actives, connexions échouées, événements de sécurité et intégrité en un coup d'œil."
+---
+
+# Tableau de bord de l'audit
+
+Voir en un coup d'œil combien de choses ont été modifiées dans atrion, qui était actif et si le journal est intact.
+
+## Qui peut le faire
+
+Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a dès le départ.
+
+## Étapes
+
+1. Ouvrez l'app **Audit**. Le **Tableau de bord** montre les modifications du jour et sur 7 jours, les personnes actives, les connexions échouées, les événements de sécurité, l'état de l'**Intégrité**, la taille du journal, la file d'attente et, en dessous, les modifications par jour.
+
+    ![Ouvrez l'app Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
+
+## Remarques
+
+- Un avertissement d'intégrité signale qu'aucun contrôle d'intégrité n'a encore été effectué. Voir [Contrôler l'intégrité](integritaet-pruefen.md).
+- Le journal ne peut être ni modifié ni supprimé, pas même par l'administration.

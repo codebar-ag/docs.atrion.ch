@@ -1,0 +1,52 @@
+---
+description: "Tutti gli elenchi dei dati di base di atrion in sintesi: a cosa serve ogni elenco e quali puoi aggiornare tu stesso."
+---
+
+# Dati di base in sintesi
+
+Durante la configurazione, verifica quali elenchi di selezione porta atrion e quali completi per la tua amministrazione.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator** possono consultare. Solo **atrion Administrator** può aggiornare.
+
+## Passaggi
+
+1. Apri l'app **Dati di base** e scegli **Contatti › Tipi di comunicazione**. Gli elenchi per i contatti definiscono cosa scegli per persone e aziende.
+
+    ![Dati di base › Contatti › Tipi di comunicazione](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+
+2. Sotto **Mandati**, ad esempio **Motivi della disdetta**, si trovano gli elenchi per i mandati.
+
+    ![Dati di base › Mandati › Motivi della disdetta](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+
+3. Sotto **Parti**, ad esempio **Ruoli nelle parti**, si trovano gli elenchi per le comunioni e i loro membri.
+
+    ![Dati di base › Parti › Ruoli nelle parti](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+
+## Tutti gli elenchi
+
+| Ambito | Elenco | Serve per | Aggiornato da te |
+|---|---|---|---|
+| Contatti | Tipi di indirizzo | Tipo di un altro indirizzo, ad esempio corrispondenza o fattura | no |
+| Contatti | Utilizzi dei conti bancari | A cosa serve un conto bancario | no |
+| Contatti | Tipi di comunicazione | Telefono, cellulare, e-mail e altro | no |
+| Contatti | Sessi | Base per formula di saluto e intestazione delle lettere | no |
+| Contatti | Settori e professioni | Settore di un'azienda o professione di una persona | sì |
+| Contatti | Forme giuridiche | Forma giuridica di un'azienda, ad esempio SA o Sagl | no |
+| Contatti | Stati civili | Stato civile di una persona | no |
+| Contatti | Canali di notifica | Come arrivano lettere e fatture, ad esempio per posta | no |
+| Contatti | Permessi per stranieri | Permesso di una persona senza cittadinanza svizzera | no |
+| Mandati | Tipi di amministrazione | Amministrazione completa o parziale | no |
+| Mandati | Stati del mandato | Bozza, Attivo, Disdetto, Archiviato | no |
+| Mandati | Tipi di mandato | Immobile locativo, proprietà per piani e altro | no |
+| Mandati | Motivi della disdetta | Perché un mandato termina | no |
+| Parti | Tipi di comunione | Coppia sposata, comunione ereditaria e altro | no |
+| Parti | Motivi della fine | Perché un'appartenenza termina | no |
+| Parti | Ruoli nelle parti | Ruolo di un membro, ad esempio erede o rappresentante | no |
+| Parti | Tipi di parte | Persona, azienda o comunione | no |
+
+## Note
+
+- atrion porta gli elenchi bloccati perché calcola con i loro valori. Se ti manca un valore, segnalacelo tramite il feedback.
+- Cosa configuri tu stesso per la tua amministrazione: [amministrazioni](../verwaltung/organisation/verwaltung-anlegen.md) e [settori e professioni](stammdaten-pflegen.md).

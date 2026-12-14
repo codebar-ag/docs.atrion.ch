@@ -1,0 +1,27 @@
+---
+description: "Disdire un mandato in atrion: registrare data di disdetta, fine dell'amministrazione e motivo, o revocare una disdetta."
+---
+
+# Disdire un mandato
+
+Disdire un mandato attivo, con data di disdetta, fine dell'amministrazione e motivo.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion Administrator**.
+
+## Passaggi
+
+1. Apri il mandato attivo e fai clic su **Disdire**. Nella finestra inserisci quando è stato disdetto (**Disdetto il**), quando finisce l'amministrazione (**Fine dell'amministrazione**) e il **Motivo della disdetta**, poi fai clic su **Disdire**.
+
+    ![Apri il mandato attivo e fai clic su Disdire](../../../assets/screenshots/mandat-kuendigen/01-dialog.png)
+
+2. Il mandato è **Disdetto**. Fino alla fine dell'amministrazione continui a lavorarci come al solito. Data di disdetta, fine e motivo compaiono ora nei dati di base e nella cronologia.
+
+    ![Il mandato è Disdetto](../../../assets/screenshots/mandat-kuendigen/02-gekuendigt.png)
+
+## Note
+
+- **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi.
+- Aggiorni i motivi della disdetta sotto **Dati di base › Mandati › Motivi della disdetta**.
+- Il filtro **Disdetti con fine entro 90 giorni** nell'elenco dei mandati mostra quali mandati terminano presto.

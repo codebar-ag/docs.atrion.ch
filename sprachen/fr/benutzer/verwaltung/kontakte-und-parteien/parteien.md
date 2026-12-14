@@ -1,0 +1,27 @@
+---
+description: "Parties dans atrion : consulter couples mariés, hoiries et autres communautés avec leurs membres, rôles et parts."
+---
+
+# Consulter les parties
+
+Voir qui fait partie d'une partie, par exemple un couple marié ou une hoirie, avec rôle et part.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+
+## Étapes
+
+1. Ouvrez **atrion › Parties**. La liste montre chaque partie avec numéro, type, nom, adresse et membres actuels.
+
+    ![Ouvrez atrion › Parties](../../../assets/screenshots/parteien/01-liste.png)
+
+2. Ouvrez une partie. Type de communauté, canal de notification, langue et adresse figurent en haut ; l'onglet **Membres** liste tous les membres avec **Rôle**, **Part**, **Membre depuis** et **Membre jusqu'au**.
+
+    ![Ouvrez une partie](../../../assets/screenshots/parteien/02-mitglieder.png)
+
+## Remarques
+
+- Les anciens membres restent dans la liste en gris, avec la date et le motif de leur départ.
+- atrion compose le nom et la formule d'appel d'une communauté à partir de ses membres.
+- Aujourd'hui, vous ajoutez les membres via l'interface pour programmes, par exemple lors d'un import. Seul **atrion Administrator** peut corriger une affiliation.

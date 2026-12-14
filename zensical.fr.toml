@@ -1,0 +1,403 @@
+# Erzeugt von scripts/gen_nav.py aus zensical.toml für Français, bitte nicht von Hand ändern.
+[project]
+site_name = "Documentation atrion"
+site_description = "Documentation publique pour les utilisateurs et les développeurs d'atrion, le logiciel ouvert de gérance immobilière."
+site_url = "https://docs.atrion.ch/fr/"
+docs_dir = "sprachen/fr"
+site_dir = "site/fr"
+site_author = "codebar Solutions AG"
+repo_url = "https://github.com/codebar-ag/docs.atrion.ch"
+repo_name = "codebar-ag/docs.atrion.ch"
+edit_uri = "edit/main/sprachen/fr/"
+copyright = "Project atrion · © codebar Solutions AG · Contenus sous CC BY 4.0"
+extra_css = ["assets/stylesheets/fonts.css", "assets/stylesheets/atrion.css"]
+extra_javascript = ["assets/javascripts/sprache.js"]
+
+# Navigation wird von scripts/gen_nav.py erzeugt, bitte nicht von Hand ändern.
+# NAV-START
+nav = [
+  { "Accueil" = "index.md" },
+  { "Utilisateurs" = [
+    "benutzer/index.md",
+    { "Premiers pas" = [
+      "benutzer/erste-schritte/index.md",
+      { "Connexion et déconnexion" = [
+        "benutzer/erste-schritte/anmelden-und-abmelden/index.md",
+        { "Se connecter" = "benutzer/erste-schritte/anmelden-und-abmelden/anmelden.md" },
+        { "Se déconnecter" = "benutzer/erste-schritte/anmelden-und-abmelden/abmelden.md" },
+        { "Se déconnecter de tous les appareils" = "benutzer/erste-schritte/anmelden-und-abmelden/alle-geraete-abmelden.md" },
+      ] },
+      { "Mot de passe" = [
+        "benutzer/erste-schritte/passwort/index.md",
+        { "Modifier son mot de passe" = "benutzer/erste-schritte/passwort/passwort-aendern.md" },
+        { "Réinitialiser son mot de passe" = "benutzer/erste-schritte/passwort/passwort-zuruecksetzen.md" },
+      ] },
+      { "Double facteur et clés d'accès" = [
+        "benutzer/erste-schritte/zwei-faktor-und-passkeys/index.md",
+        { "Configurer l'authentification à deux facteurs" = "benutzer/erste-schritte/zwei-faktor-und-passkeys/zwei-faktor-einrichten.md" },
+        { "Se connecter avec un deuxième facteur" = "benutzer/erste-schritte/zwei-faktor-und-passkeys/zwei-faktor-anmelden.md" },
+        { "Configurer une clé d'accès" = "benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-einrichten.md" },
+        { "Se connecter avec une clé d'accès" = "benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-anmelden.md" },
+        { "Supprimer une clé d'accès" = "benutzer/erste-schritte/zwei-faktor-und-passkeys/passkey-entfernen.md" },
+      ] },
+      { "Paramètres personnels" = [
+        "benutzer/erste-schritte/persoenliche-einstellungen/index.md",
+        { "Changer de langue" = "benutzer/erste-schritte/persoenliche-einstellungen/sprache-wechseln.md" },
+        { "Définir son fuseau horaire" = "benutzer/erste-schritte/persoenliche-einstellungen/zeitzone-einstellen.md" },
+        { "Profil et signature e-mail" = "benutzer/erste-schritte/persoenliche-einstellungen/profil-und-signatur.md" },
+        { "Notifications par e-mail ou dans atrion" = "benutzer/erste-schritte/persoenliche-einstellungen/benachrichtigungen.md" },
+        { "Affichage clair ou sombre" = "benutzer/erste-schritte/persoenliche-einstellungen/darstellung.md" },
+      ] },
+    ] },
+    { "Au quotidien" = [
+      "benutzer/im-alltag/index.md",
+      { "Naviguer" = [
+        "benutzer/im-alltag/navigieren/index.md",
+        { "Apps et menus" = "benutzer/im-alltag/navigieren/apps-und-menues.md" },
+        { "Changer de vue" = "benutzer/im-alltag/navigieren/ansichten-wechseln.md" },
+        { "Palette de commandes" = "benutzer/im-alltag/navigieren/befehlspalette.md" },
+        { "Raccourcis clavier" = "benutzer/im-alltag/navigieren/tastaturkuerzel.md" },
+        { "Ouvrir la documentation" = "benutzer/im-alltag/navigieren/doku-oeffnen.md" },
+      ] },
+      { "Trouver et trier" = [
+        "benutzer/im-alltag/finden-und-ordnen/index.md",
+        { "Rechercher" = "benutzer/im-alltag/finden-und-ordnen/suchen.md" },
+        { "Filtrer" = "benutzer/im-alltag/finden-und-ordnen/filtern.md" },
+        { "Regrouper" = "benutzer/im-alltag/finden-und-ordnen/gruppieren.md" },
+        { "Enregistrer des favoris" = "benutzer/im-alltag/finden-und-ordnen/favoriten.md" },
+        { "Trier et parcourir" = "benutzer/im-alltag/finden-und-ordnen/sortieren-und-blaettern.md" },
+        { "Afficher et masquer des colonnes" = "benutzer/im-alltag/finden-und-ordnen/spalten-anpassen.md" },
+      ] },
+      { "Modifier des enregistrements" = [
+        "benutzer/im-alltag/datensaetze-bearbeiten/index.md",
+        { "Créer et modifier un enregistrement" = "benutzer/im-alltag/datensaetze-bearbeiten/datensatz-bearbeiten.md" },
+        { "Annuler des modifications" = "benutzer/im-alltag/datensaetze-bearbeiten/aenderungen-verwerfen.md" },
+        { "Dupliquer un enregistrement" = "benutzer/im-alltag/datensaetze-bearbeiten/duplizieren.md" },
+        { "Sélectionner et modifier plusieurs enregistrements" = "benutzer/im-alltag/datensaetze-bearbeiten/auswaehlen-und-massenbearbeitung.md" },
+        { "Archiver, restaurer et supprimer" = "benutzer/im-alltag/datensaetze-bearbeiten/archivieren-und-loeschen.md" },
+      ] },
+      { "Échanger des données" = [
+        "benutzer/im-alltag/daten-austauschen/index.md",
+        { "Exporter" = "benutzer/im-alltag/daten-austauschen/exportieren.md" },
+        { "Importer" = "benutzer/im-alltag/daten-austauschen/importieren.md" },
+      ] },
+      { "Travailler ensemble" = [
+        "benutzer/im-alltag/zusammenarbeiten/index.md",
+        { "atrion Feedback" = "benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md" },
+        { "Messages et notes" = "benutzer/im-alltag/zusammenarbeiten/chatter.md" },
+        { "Planifier des activités" = "benutzer/im-alltag/zusammenarbeiten/aktivitaeten.md" },
+        { "Suivre des enregistrements" = "benutzer/im-alltag/zusammenarbeiten/folgen.md" },
+        { "Ajouter des pièces jointes" = "benutzer/im-alltag/zusammenarbeiten/anhaenge.md" },
+        { "Boîte de réception et mentions" = "benutzer/im-alltag/zusammenarbeiten/posteingang.md" },
+        { "Messages directs et canaux" = "benutzer/im-alltag/zusammenarbeiten/discuss.md" },
+      ] },
+    ] },
+    { "Mandats, parties et contacts" = [
+      "benutzer/verwaltung/index.md",
+      { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Mandats" = [
+        "benutzer/verwaltung/mandate/index.md",
+        { "Trouver des mandats" = "benutzer/verwaltung/mandate/mandate-finden.md" },
+        { "Créer un mandat" = "benutzer/verwaltung/mandate/mandat-anlegen.md" },
+        { "Activer un mandat" = "benutzer/verwaltung/mandate/mandat-aktivieren.md" },
+        { "Résilier un mandat" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
+        { "Archiver un mandat" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
+      ] },
+      { "Contacts et parties" = [
+        "benutzer/verwaltung/kontakte-und-parteien/index.md",
+        { "Créer un contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
+        { "Tenir un contact à jour" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
+        { "Consulter un contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Saisir une partie" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
+        { "Consulter les parties" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
+        { "Entreprise ou personne" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
+        { "Entreprise ou personne" = "benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md" },
+      ] },
+      { "Organisation" = [
+        "benutzer/verwaltung/organisation/index.md",
+        { "Gérances" = "benutzer/verwaltung/organisation/verwaltungen.md" },
+        { "Créer une gérance" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
+      ] },
+    ] },
+    { "Données de base" = [
+      "benutzer/stammdaten/index.md",
+      { "Données de base en un coup d'œil" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
+      { "Consulter les données de base" = "benutzer/stammdaten/stammdaten-ansehen.md" },
+      { "Tenir les données de base à jour" = "benutzer/stammdaten/stammdaten-pflegen.md" },
+    ] },
+    { "Administration" = [
+      "benutzer/administration/index.md",
+      { "Inviter une personne" = "benutzer/administration/benutzer-einladen.md" },
+      { "Définir les droits d'accès" = "benutzer/administration/zugriffsrechte-setzen.md" },
+      { "Autorisations" = [
+        "benutzer/administration/berechtigungen/index.md",
+        { "Autorisations" = "benutzer/administration/berechtigungen/atrion_permissions.md" },
+        { "Créer une équipe" = "benutzer/administration/berechtigungen/team-anlegen.md" },
+        { "Personnes d'une gérance" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
+        { "Gérances et équipes d'une personne" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },
+      ] },
+      { "Réinitialiser le mot de passe d'une autre personne" = "benutzer/administration/passwort-fuer-andere-zuruecksetzen.md" },
+      { "Audit" = [
+        "benutzer/administration/audit/index.md",
+        { "Audit" = "benutzer/administration/audit/audit_trail.md" },
+        { "Tableau de bord de l'audit" = "benutzer/administration/audit/audit-dashboard.md" },
+        { "Retracer les modifications" = "benutzer/administration/audit/aenderungen-nachvollziehen.md" },
+        { "Extrait d'audit pour une personne" = "benutzer/administration/audit/audit-auszug-person.md" },
+        { "Contrôler l'intégrité" = "benutzer/administration/audit/integritaet-pruefen.md" },
+        { "Configurer l'audit" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
+    ] },
+  ] },
+  { "API" = [
+    "api/index.md",
+    { "atrion API" = "api/atrion_api.md" },
+    { "Mettre en place l'API" = [
+      "api/einrichten/index.md",
+      { "Créer un client API" = "api/einrichten/api-client-anlegen.md" },
+      { "Limites de requêtes" = "api/einrichten/rate-limits.md" },
+      { "Retracer les requêtes REST" = "api/einrichten/api-protokolle.md" },
+      { "Paramètres de l'API" = "api/einrichten/api-einstellungen.md" },
+    ] },
+    { "Principes" = "api/grundlagen.md" },
+    { "Référence de l'API" = [
+      "api/referenz/index.md",
+      { "Mandats" = [
+        "api/referenz/mandate/index.md",
+        { "mandate_search" = "api/referenz/mandate/mandate_search.md" },
+        { "mandate_create" = "api/referenz/mandate/mandate_create.md" },
+        { "mandate_read" = "api/referenz/mandate/mandate_read.md" },
+        { "mandate_update" = "api/referenz/mandate/mandate_update.md" },
+        { "mandate_activate" = "api/referenz/mandate/mandate_activate.md" },
+        { "mandate_archive" = "api/referenz/mandate/mandate_archive.md" },
+        { "mandate_reactivate" = "api/referenz/mandate/mandate_reactivate.md" },
+        { "mandate_terminate" = "api/referenz/mandate/mandate_terminate.md" },
+      ] },
+      { "Parties et affiliations" = [
+        "api/referenz/parteien/index.md",
+        { "party_find_duplicates" = "api/referenz/parteien/party_find_duplicates.md" },
+        { "party_search" = "api/referenz/parteien/party_search.md" },
+        { "party_create" = "api/referenz/parteien/party_create.md" },
+        { "party_read" = "api/referenz/parteien/party_read.md" },
+        { "party_update" = "api/referenz/parteien/party_update.md" },
+        { "party_archive" = "api/referenz/parteien/party_archive.md" },
+        { "party_move" = "api/referenz/parteien/party_move.md" },
+        { "membership_search" = "api/referenz/parteien/membership_search.md" },
+        { "membership_create" = "api/referenz/parteien/membership_create.md" },
+        { "membership_read" = "api/referenz/parteien/membership_read.md" },
+        { "membership_correct" = "api/referenz/parteien/membership_correct.md" },
+        { "membership_end" = "api/referenz/parteien/membership_end.md" },
+      ] },
+      { "Contacts et adresses" = [
+        "api/referenz/kontakte/index.md",
+        { "contact_search" = "api/referenz/kontakte/contact_search.md" },
+        { "contact_create" = "api/referenz/kontakte/contact_create.md" },
+        { "contact_read" = "api/referenz/kontakte/contact_read.md" },
+        { "contact_update" = "api/referenz/kontakte/contact_update.md" },
+        { "contact_archive" = "api/referenz/kontakte/contact_archive.md" },
+        { "contact_move" = "api/referenz/kontakte/contact_move.md" },
+        { "address_search" = "api/referenz/kontakte/address_search.md" },
+        { "address_create" = "api/referenz/kontakte/address_create.md" },
+        { "address_read" = "api/referenz/kontakte/address_read.md" },
+        { "address_update" = "api/referenz/kontakte/address_update.md" },
+        { "address_archive" = "api/referenz/kontakte/address_archive.md" },
+      ] },
+      { "Gérances, équipes et utilisateurs" = [
+        "api/referenz/berechtigungen/index.md",
+        { "management_unit_search" = "api/referenz/berechtigungen/management_unit_search.md" },
+        { "management_unit_create" = "api/referenz/berechtigungen/management_unit_create.md" },
+        { "management_unit_read" = "api/referenz/berechtigungen/management_unit_read.md" },
+        { "management_unit_update" = "api/referenz/berechtigungen/management_unit_update.md" },
+        { "management_unit_archive" = "api/referenz/berechtigungen/management_unit_archive.md" },
+        { "team_search" = "api/referenz/berechtigungen/team_search.md" },
+        { "team_create" = "api/referenz/berechtigungen/team_create.md" },
+        { "team_read" = "api/referenz/berechtigungen/team_read.md" },
+        { "team_update" = "api/referenz/berechtigungen/team_update.md" },
+        { "team_archive" = "api/referenz/berechtigungen/team_archive.md" },
+        { "atrion_user_search" = "api/referenz/berechtigungen/atrion_user_search.md" },
+        { "atrion_user_read" = "api/referenz/berechtigungen/atrion_user_read.md" },
+        { "atrion_user_update" = "api/referenz/berechtigungen/atrion_user_update.md" },
+      ] },
+      { "Import" = [
+        "api/referenz/import/index.md",
+        { "import_run_search" = "api/referenz/import/import_run_search.md" },
+        { "import_run_read" = "api/referenz/import/import_run_read.md" },
+        { "import_run_finish" = "api/referenz/import/import_run_finish.md" },
+        { "import_run_revert" = "api/referenz/import/import_run_revert.md" },
+        { "import_run_start" = "api/referenz/import/import_run_start.md" },
+        { "batch" = "api/referenz/import/batch.md" },
+        { "data_go_live" = "api/referenz/import/data_go_live.md" },
+        { "data_reset" = "api/referenz/import/data_reset.md" },
+        { "data_status" = "api/referenz/import/data_status.md" },
+      ] },
+      { "Données de base" = [
+        "api/referenz/stammdaten/index.md",
+        { "master_address_type_search" = "api/referenz/stammdaten/master_address_type_search.md" },
+        { "master_address_type_read" = "api/referenz/stammdaten/master_address_type_read.md" },
+        { "master_bank_usage_search" = "api/referenz/stammdaten/master_bank_usage_search.md" },
+        { "master_bank_usage_read" = "api/referenz/stammdaten/master_bank_usage_read.md" },
+        { "master_communication_type_search" = "api/referenz/stammdaten/master_communication_type_search.md" },
+        { "master_communication_type_read" = "api/referenz/stammdaten/master_communication_type_read.md" },
+        { "master_community_type_search" = "api/referenz/stammdaten/master_community_type_search.md" },
+        { "master_community_type_read" = "api/referenz/stammdaten/master_community_type_read.md" },
+        { "master_data_lists" = "api/referenz/stammdaten/master_data_lists.md" },
+        { "master_gender_search" = "api/referenz/stammdaten/master_gender_search.md" },
+        { "master_gender_read" = "api/referenz/stammdaten/master_gender_read.md" },
+        { "master_industry_search" = "api/referenz/stammdaten/master_industry_search.md" },
+        { "master_industry_create" = "api/referenz/stammdaten/master_industry_create.md" },
+        { "master_industry_read" = "api/referenz/stammdaten/master_industry_read.md" },
+        { "master_industry_update" = "api/referenz/stammdaten/master_industry_update.md" },
+        { "master_industry_archive" = "api/referenz/stammdaten/master_industry_archive.md" },
+        { "master_legal_form_search" = "api/referenz/stammdaten/master_legal_form_search.md" },
+        { "master_legal_form_read" = "api/referenz/stammdaten/master_legal_form_read.md" },
+        { "master_management_scope_search" = "api/referenz/stammdaten/master_management_scope_search.md" },
+        { "master_management_scope_read" = "api/referenz/stammdaten/master_management_scope_read.md" },
+        { "master_mandate_state_search" = "api/referenz/stammdaten/master_mandate_state_search.md" },
+        { "master_mandate_state_read" = "api/referenz/stammdaten/master_mandate_state_read.md" },
+        { "master_mandate_type_search" = "api/referenz/stammdaten/master_mandate_type_search.md" },
+        { "master_mandate_type_read" = "api/referenz/stammdaten/master_mandate_type_read.md" },
+        { "master_marital_status_search" = "api/referenz/stammdaten/master_marital_status_search.md" },
+        { "master_marital_status_read" = "api/referenz/stammdaten/master_marital_status_read.md" },
+        { "master_membership_end_reason_search" = "api/referenz/stammdaten/master_membership_end_reason_search.md" },
+        { "master_membership_end_reason_read" = "api/referenz/stammdaten/master_membership_end_reason_read.md" },
+        { "master_membership_role_search" = "api/referenz/stammdaten/master_membership_role_search.md" },
+        { "master_membership_role_read" = "api/referenz/stammdaten/master_membership_role_read.md" },
+        { "master_notification_channel_search" = "api/referenz/stammdaten/master_notification_channel_search.md" },
+        { "master_notification_channel_read" = "api/referenz/stammdaten/master_notification_channel_read.md" },
+        { "master_party_type_search" = "api/referenz/stammdaten/master_party_type_search.md" },
+        { "master_party_type_read" = "api/referenz/stammdaten/master_party_type_read.md" },
+        { "master_residence_permit_search" = "api/referenz/stammdaten/master_residence_permit_search.md" },
+        { "master_residence_permit_read" = "api/referenz/stammdaten/master_residence_permit_read.md" },
+        { "master_termination_reason_search" = "api/referenz/stammdaten/master_termination_reason_search.md" },
+        { "master_termination_reason_read" = "api/referenz/stammdaten/master_termination_reason_read.md" },
+      ] },
+    ] },
+  ] },
+  { "MCP" = [
+    "mcp/index.md",
+    { "Mettre en place MCP" = [
+      "mcp/einrichten/index.md",
+      { "Connecter Claude à atrion" = "mcp/einrichten/claude-verbinden.md" },
+      { "Paramètres MCP" = "mcp/einrichten/mcp-einstellungen.md" },
+      { "Créer un client OAuth" = "mcp/einrichten/oauth-client-anlegen.md" },
+      { "Générer une clé MCP" = "mcp/einrichten/mcp-schluessel.md" },
+      { "Applications connectées" = "mcp/einrichten/verbundene-apps.md" },
+      { "Outils MCP" = "mcp/einrichten/mcp-werkzeuge.md" },
+      { "Retracer les appels MCP" = "mcp/einrichten/mcp-protokolle.md" },
+    ] },
+    { "Serveur MCP" = "mcp/mcp-server.md" },
+    { "Outils MCP" = [
+      "mcp/werkzeuge/index.md",
+      { "Mandats" = "mcp/werkzeuge/mandate.md" },
+      { "Parties et affiliations" = "mcp/werkzeuge/parteien.md" },
+      { "Contacts et adresses" = "mcp/werkzeuge/kontakte.md" },
+      { "Gérances, équipes et utilisateurs" = "mcp/werkzeuge/berechtigungen.md" },
+      { "Import" = "mcp/werkzeuge/import.md" },
+      { "Données de base" = "mcp/werkzeuge/stammdaten.md" },
+    ] },
+  ] },
+  { "Développeurs" = [
+    "entwickler/index.md",
+    { "atrion et Odoo" = "entwickler/aufbau.md" },
+    { "Modèle de données" = "entwickler/datenmodell.md" },
+    { "Apps" = "entwickler/apps.md" },
+  ] },
+  { "Installation" = [
+    "installation/index.md",
+    { "Contrôle préalable atrion" = "installation/atrion_precheck.md" },
+    { "Contrôle préalable" = "installation/vorpruefung.md" },
+  ] },
+]
+# NAV-ENDE
+
+[project.theme]
+language = "fr"
+custom_dir = "overrides"
+logo = "assets/images/logo-weiss.svg"
+favicon = "assets/images/favicon.svg"
+# Schriften lokal ausgeliefert (keine Google Fonts), siehe assets/stylesheets/fonts.css
+font = false
+features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Mode sombre"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Mode clair"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.base_path = ["sprachen/fr/assets/illustration"]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+
+# SPRACHEN-START (von scripts/gen_nav.py erzeugt)
+[project.extra]
+quelle = "https://github.com/codebar-ag/docs.atrion.ch/edit/main/sprachen/fr/"
+slogan = "installer et utiliser atrion"
+locale = "fr_CH"
+inlanguage = "fr-CH"
+start = "Accueil"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/"
+lang = "de"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/fr/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"
+
+# SPRACHEN-ENDE

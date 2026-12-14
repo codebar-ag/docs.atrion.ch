@@ -1,0 +1,28 @@
+---
+description: "Saisir une partie dans atrion : créer une communauté, par exemple une hoirie ou un couple marié, avec type, nom et adresse."
+---
+
+# Saisir une partie
+
+Créer une partie, par exemple une hoirie, pour qu'elle puisse devenir titulaire d'un mandat.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+
+## Étapes
+
+1. Ouvrez **atrion › Parties** et cliquez sur **Nouveau**.
+
+    ![Ouvrez atrion › Parties et cliquez sur Nouveau](../../../assets/screenshots/partei-anlegen/01-neu.png)
+
+2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez le nom et l'adresse à laquelle vont les lettres, et enregistrez avec l'icône de nuage.
+
+    ![Choisissez le type et saisissez nom et adresse](../../../assets/screenshots/partei-anlegen/02-formular.png)
+
+## Remarques
+
+- Pour une personne ou une entreprise, vous choisissez un contact existant comme **Contact d'adresse** au lieu d'une adresse.
+- atrion attribue le numéro de partie à l'enregistrement.
+- Le type d'une partie ne peut plus être modifié dès qu'elle a des membres ou qu'elle est titulaire d'un mandat.
+- Aujourd'hui, vous ajoutez les membres via l'interface pour programmes, par exemple lors d'un import ou avec un outil MCP. Qui en fait déjà partie est indiqué sous [Consulter les parties](parteien.md).

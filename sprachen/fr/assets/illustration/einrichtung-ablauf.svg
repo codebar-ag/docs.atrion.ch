@@ -1,12 +1,12 @@
 <svg class="atrion-illustration" viewBox="0 0 708 140" role="img" aria-labelledby="ia-einrichtung-titel ia-einrichtung-text" xmlns="http://www.w3.org/2000/svg">
   <title id="ia-einrichtung-titel">Installer atrion en quatre étapes</title>
-  <desc id="ia-einrichtung-text">1 Pre-check, 2 modules manquants, 3 atrion, 4 API et MCP, tous disponibles. Chaque étape s'appuie sur la précédente.</desc>
+  <desc id="ia-einrichtung-text">1 Contrôle préalable, 2 modules manquants, 3 atrion, 4 API et MCP, tous disponibles. Chaque étape s'appuie sur la précédente.</desc>
   <g transform="translate(2 4)">
     <rect class="ai-karte-stark" width="158" height="132" rx="14"/>
     <rect class="ai-akzent" x="14" y="0" width="130" height="3" rx="1.5"/>
     <circle class="ai-marke" cx="32" cy="34" r="16"/>
     <text class="ai-marke-text" x="32" y="39.5" font-size="15" text-anchor="middle">1</text>
-    <text class="ai-titel" x="16" y="78" font-size="16">Pre-check</text>
+    <text class="ai-titel" x="16" y="68" font-size="16"><tspan x="16">Contrôle</tspan><tspan x="16" dy="19">préalable</tspan></text>
     <rect class="ai-ok-flaeche" x="16" y="94" width="80" height="24" rx="12"/>
     <text class="ai-ok" x="56" y="110" font-size="12.5" font-weight="600" text-anchor="middle">Disponible</text>
   </g>

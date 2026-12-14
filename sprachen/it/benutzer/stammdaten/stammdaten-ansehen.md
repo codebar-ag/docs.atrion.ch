@@ -1,0 +1,27 @@
+---
+description: "L'app Dati di base in atrion: consultare tutti gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico."
+---
+
+# Consultare i dati di base
+
+Consultare gli elenchi di selezione di atrion, ad esempio i tipi di mandato, le forme giuridiche o i ruoli in una parte.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**.
+
+## Passaggi
+
+1. Apri l'app **Dati di base**. Gli ambiti **Contatti**, **Mandati** e **Parti** sono in alto. Un clic mostra i loro elenchi in ordine alfabetico.
+
+    ![Apri l'app Dati di base](../../assets/screenshots/stammdaten-ansehen/01-menue.png)
+
+2. Scegli un elenco, ad esempio **Tipi di mandato**. Vedi ogni valore con codice e nome.
+
+    ![Scegli un elenco, ad esempio Tipi di mandato](../../assets/screenshots/stammdaten-ansehen/02-liste.png)
+
+## Note
+
+- Gli elenchi in sintesi: **Contatti** con tipi di indirizzo, utilizzi dei conti bancari, tipi di comunicazione, sessi, settori e professioni, forme giuridiche, stati civili, canali di notifica e permessi per stranieri; **Mandati** con tipi di amministrazione, stati del mandato, tipi di mandato e motivi della disdetta; **Parti** con tipi di comunione, motivi della fine, ruoli nelle parti e tipi di parte.
+- Ogni valore ha un nome in tedesco, francese, italiano e inglese. atrion lo mostra nella lingua della persona che lavora.
+- Le amministrazioni si trovano nell'app **atrion** sotto **Amministrazione**.

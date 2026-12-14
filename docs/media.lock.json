@@ -30,10 +30,10 @@
     }
   },
   "aktivitaeten": {
-    "eingabe": "3c51124134ce0ecd12bfc6b7b8ee414bfe133867f9d07386f999475ee20ed001",
+    "eingabe": "1a0012a097258c6adec0cc3ac859bcd7cea9c470b16f0cd771f23615550d0467",
     "screenshots": {
-      "01-planen.png": "dbfa403ff33d744c56503918250c7daa25bc478270265a4da3f1290b75522573",
-      "02-uebersicht.png": "3841c312b7a134d36433ac7d2f1ea968b9c2b571ebb51c38561e6c014f65c3fd"
+      "01-planen.png": "36e34f0e080b307c2d73e897f5442cd57cd26cbde4c39c2b62dd1968a92432d2",
+      "02-uebersicht.png": "7b4409c45b7999a305052b0c15e4a15d65a97205d0a0145d86ad15998209e61d"
     }
   },
   "alle-geraete-abmelden": {
@@ -640,10 +640,10 @@
     }
   },
   "passwort-fuer-andere-zuruecksetzen": {
-    "eingabe": "b4329e78268e08b38ae87e7a6d6a0905e02578b3b128ea974a1f5c852963824f",
+    "eingabe": "a13bae6a5d326481851681b78f6eca57341ef10284a045f77cdfb7b1522e38b2",
     "screenshots": {
-      "01-aktion.png": "92bffc42ec55bb8d8db53b58bccd1fa8422ad4f11e47b9e40207a1267b6b5c83",
-      "02-dialog.png": "51b23860096e87baa10bd22ecc493e311901e3b8bd9e6c7c2dd2e5aa4f70c068"
+      "01-aktion.png": "14474ecac43bd2361a59f13f06e71a24b191545fcbcd66b81f768979f6e3fb7f",
+      "02-dialog.png": "974708133f4dc0bb222dcbc85b425527a8b341d0a4eb5b36b7daa0977db3a163"
     }
   },
   "passwort-zuruecksetzen": {
@@ -853,9 +853,9 @@
     }
   },
   "zugriffsrechte-setzen": {
-    "eingabe": "c652eff6061d7cbb1d1bd39694b32ae9eaaf85da7595923b6b2824e7637aa6f7",
+    "eingabe": "7319feb312e2965b0fccef295c00a6daf1931ae23c1b40d5aab26142e85e6988",
     "screenshots": {
-      "01-rolle.png": "f9843ab41043280b27ed44307cac1f75b94702dbf182599306a9c624fc2536df"
+      "01-rolle.png": "260fa3918372ac1007c89392a26acb4bd367548d8ac1d0eab0db3326c1022e4c"
     }
   },
   "zwei-faktor-anmelden": {

@@ -1,0 +1,22 @@
+---
+description: "Creare da atrion un estratto di audit per una persona, in PDF o CSV, ad esempio per una richiesta di informazioni."
+---
+
+# Estratto di audit per una persona
+
+Produrre in PDF o CSV tutto ciò che una persona ha fatto o che è stato registrato su di lei, ad esempio per una richiesta di informazioni.
+
+## Chi può farlo
+
+Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha fin dall'inizio.
+
+## Passaggi
+
+1. Apri **Audit › Rapporti › Estratto di audit persona**. Scegli se valuti una persona con accesso (**Utente**) o un contatto (**Partner**), il periodo, i **Contenuti** (modifiche, eventi, richieste, consultazioni) e il **Formato**. Inserisci un **Motivo**, ad esempio una richiesta di informazioni secondo l'art. 25 LPD, e fai clic su **Crea**.
+
+    ![Apri Audit › Rapporti › Estratto di audit persona](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
+
+## Note
+
+- Ogni estratto creato viene a sua volta registrato nell'audit, con il suo motivo.
+- Sotto **Rapporti › Elenco degli ancoraggi** trovi gli ancoraggi giornalieri come prova per i revisori.

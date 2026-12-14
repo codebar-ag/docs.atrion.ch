@@ -1,0 +1,17 @@
+---
+description: "Référence complète de l'API REST d'atrion : toutes les opérations par domaine, générées à partir de la description OpenAPI."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Référence de l'API
+
+Toutes les opérations de l'API REST, par domaine. Chaque opération existe aussi comme outil MCP sous le même nom, sauf les listes de données de base verrouillées et l'appel groupé.
+
+<div class="atrion-karten" markdown>
+[**Mandats** Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate/index.md)
+[**Parties et affiliations** Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien/index.md)
+[**Contacts et adresses** Personnes et entreprises avec leurs autres adresses.](kontakte/index.md)
+[**Gérances, équipes et utilisateurs** Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen/index.md)
+[**Import** Imports pour la reprise depuis un ancien système et appels groupés.](import/index.md)
+[**Données de base** Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten/index.md)
+</div>

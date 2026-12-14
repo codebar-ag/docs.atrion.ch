@@ -1,0 +1,20 @@
+---
+description: "Tutti i moduli di atrion con nome tecnico, dipendenze e la pagina che li descrive."
+---
+
+# App
+
+Tutti i moduli di atrion da [core.atrion.ch](https://github.com/codebar-ag/core.atrion.ch), nell'ordine di installazione. La pagina di ogni app si trova nel suo ambito.
+
+| Modulo | App | Dipende da | Descritto in |
+|---|---|---|---|
+| `atrion_precheck` | Verifica preliminare atrion | `base`, `web` | [Installazione](../installation/atrion_precheck.md) |
+| `audit_trail` | Audit | `base`, `web`, `mail` | [Amministrazione › Audit](../benutzer/administration/audit/audit_trail.md) |
+| `partner_company_manual` | Azienda o persona | `base` | [Contatti e parti](../benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md) |
+| `atrion` | atrion | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual` | [Mandati, parti e contatti](../benutzer/verwaltung/atrion.md) |
+| `atrion_permissions` | Autorizzazioni | `atrion` | [Amministrazione › Autorizzazioni](../benutzer/administration/berechtigungen/atrion_permissions.md) |
+| `atrion_api` | API e MCP (due app) | `atrion` | [API](../api/atrion_api.md) |
+| `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Collaborare](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |
+| `atrion_theme` | atrion Theme | `web`, `web_enterprise` | Colori, carattere e favicon dell'interfaccia; nessuna funzione propria |
+
+Come i moduli si combinano è descritto in [atrion e Odoo](aufbau.md), i loro modelli in [Modello di dati](datenmodell.md).

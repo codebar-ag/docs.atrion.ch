@@ -97,6 +97,7 @@ INHALT = {
         "en": "Exports mandates and contacts to accounting.",
         "fr": "Exporte les mandats et les contacts vers la comptabilité.",
         "it": "Esporta mandati e contatti verso la contabilità."},
+    "Bewirtschaftung Basel": {"en": "Property management Basel", "fr": "Gérance Bâle", "it": "Amministrazione Basilea"},
     "KI-Assistent": {"en": "AI assistant", "fr": "Assistant IA", "it": "Assistente IA"},
     "Eigener KI-Assistent für Auswertungen.": {
         "en": "Own AI assistant for reports.", "fr": "Assistant IA propre pour les analyses.",
@@ -259,7 +260,8 @@ class Aufnahme:
     def sprache_setzen(self, code):
         """Oberfläche aller internen Personen auf eine Sprache stellen."""
         ids = self.rpc("res.users", "search", [[["share", "=", False]]])
-        self.rpc("res.users", "write", [ids, {"lang": code}])
+        # ohne Verlauf: sonst schreibt jeder Wechsel die übersetzte Adresse jeder Person in den Chatter
+        self.rpc("res.users", "write", [ids, {"lang": code}], {"context": {"tracking_disable": True}})
 
     def auswahl(self, feld, text):
         """Many2one-Feld im Formular füllen und den ersten Vorschlag wählen."""
@@ -508,9 +510,9 @@ def passkeys(a):
     a.benutzermenue()
     p.click(f".o-dropdown--menu >> text={T('Log out', 'web')}"); p.wait_for_selector("input[name=login]", timeout=30000); a.ruhe()
     a.sitzung = None  # alte Sitzung ist abgemeldet
-    p.hover(f"text={T('Use Passkey', 'auth_passkey')}")
+    p.hover("a.passkey_login_link")
     a.bild("passkey-anmelden", 1, "anmeldeseite")
-    p.click(f"text={T('Use Passkey', 'auth_passkey')}"); p.wait_for_selector(".o_main_navbar", timeout=30000); a.ruhe(1500)
+    p.click("a.passkey_login_link"); p.wait_for_selector(".o_main_navbar", timeout=30000); a.ruhe(1500)
     a.bild("passkey-anmelden", 2, "angemeldet")
     a.sitzung = p.context.storage_state()
     a.praeferenzen("Security")
@@ -776,7 +778,7 @@ def aktivitaeten(a):
     p.click(".o-mail-Chatter-activity"); p.wait_for_selector(".modal-content"); a.ruhe(1500)
     a.bild("aktivitaeten", 1, "planen")
     p.keyboard.press("Escape"); a.ruhe(500)
-    p.click(".o_menu_systray button:has(i[aria-label='Aktivitäten'])"); a.ruhe(1000)
+    p.click(".o_menu_systray button:has(i[data-icon=schedule])"); a.ruhe(1000)
     a.bild("aktivitaeten", 2, "uebersicht")
 
 
@@ -1100,7 +1102,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
     a.menue(menue)
     p.locator(".o_list_button_add").click(); a.ruhe(1200)
     a.bild(slug, 1, "neu")
-    p.locator("div[name=name] input").first.fill(name)
+    p.locator("div[name=name] input").first.fill(L(name))
     p.locator("div[name=code] input").first.fill(code); a.ruhe(600)
     a.bild(slug, 2, "formular")
     if p.locator(".o_form_button_cancel").count():
@@ -1161,9 +1163,9 @@ def schnittstelle(a, teil):
 @seite
 def api_client_anlegen(a):
     p = a.neu()
-    alt = a.rpc("atrion.api.client", "search", [[["name", "=", L("Buchhaltung Export")]]], {"context": {"active_test": False}})
-    if alt:
-        a.rpc("atrion.api.client", "write", [alt, {"name": L("Buchhaltung Export") + " (alt)", "code": f"alt-{int(time.time())}"}])
+    alt = a.rpc("atrion.api.client", "search", [[["code", "=", "buchhaltung-export"]]], {"context": {"active_test": False}})
+    for i, nr in enumerate(alt):
+        a.rpc("atrion.api.client", "write", [[nr], {"name": L("Buchhaltung Export") + " (alt)", "code": f"alt-{int(time.time())}-{i}"}])
     a.page.goto(URL + "/odoo"); a.ruhe(800)
     schnittstelle(a, "API")
     a.menue("atrion_api.menu_atrion_api_clients")
