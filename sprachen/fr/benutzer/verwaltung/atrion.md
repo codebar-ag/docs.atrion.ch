@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.1.0.0
-quelle: c689e49
+version: 20.0.2.0.0
+quelle: cef81a4
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -20,7 +20,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 ## Installation
 
-Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../../installation/vorpruefung.md) doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'[installation](../../installation/index.md) ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md).
+Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../../installation/vorpruefung.md) doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'[installation](../../installation/index.md) ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md).
 
 ## Fonctions
 

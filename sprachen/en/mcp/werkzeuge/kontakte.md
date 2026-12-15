@@ -11,6 +11,7 @@ People and companies with their further addresses. The input fields are on the l
 |---|---|---|---|
 | `contact_archive` | writing | atrion Administrator | Archives a contact. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
 | `contact_create` | writing | atrion User | Creates a contact. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_merge` | writing | atrion Administrator | Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted. ([REST](../../api/referenz/kontakte/contact_merge.md)) |
 | `contact_move` | writing | atrion User | Moves a contact to a new main address from a date on. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | reading | atrion User | Reads one contact by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | reading | atrion User | Searches contacts by filter, free text and sort. ([REST](../../api/referenz/kontakte/contact_search.md)) |

@@ -45,4 +45,4 @@ Modifie des champs de la partie. Les champs omis restent inchangés.
 | `canton` | Valeur : id ou code |  | Statut |
 | `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Case postale |
+| `po_box` | string |  | Numéro de la case postale. |

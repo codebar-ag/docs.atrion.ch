@@ -18,6 +18,6 @@ Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.
 | `party_update` | écriture | atrion User | Modifie des champs de la partie. ([REST](../../api/referenz/parteien/party_update.md)) |
 | `membership_correct` | écriture | atrion Administrator | Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une note obligatoire. ([REST](../../api/referenz/parteien/membership_correct.md)) |
 | `membership_create` | écriture | atrion User | Crée une affiliation. ([REST](../../api/referenz/parteien/membership_create.md)) |
-| `membership_end` | écriture | atrion User | Met fin à une affiliation à une date avec un motif, au besoin avec un successeur. ([REST](../../api/referenz/parteien/membership_end.md)) |
+| `membership_end` | écriture | atrion User | Termine une affiliation à une date avec un motif, éventuellement avec un successeur. ([REST](../../api/referenz/parteien/membership_end.md)) |
 | `membership_read` | lecture | atrion User | Lit une affiliation par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/parteien/membership_read.md)) |
 | `membership_search` | lecture | atrion User | Recherche les affiliations par filtre, texte libre et tri. ([REST](../../api/referenz/parteien/membership_search.md)) |

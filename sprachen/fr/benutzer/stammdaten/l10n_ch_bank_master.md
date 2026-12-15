@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.0.0
-quelle: c689e49
+quelle: cef81a4
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 

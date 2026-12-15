@@ -26,4 +26,4 @@ Recherche les autorisations de séjour par filtre, texte libre et tri. Renvoie u
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
-**Filtres :** `filter[code]`, `filter[name]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[code]`, `filter[name]`, `filter[active]`, `filter[official_code]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

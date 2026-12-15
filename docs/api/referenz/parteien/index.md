@@ -19,5 +19,5 @@ Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.
 [**membership_create** `POST /memberships` Legt eine Mitgliedschaft an.](membership_create.md)
 [**membership_read** `GET /memberships/{id}` Liest eine Mitgliedschaft über die Id, mit allen Feldern, die die API zeigt.](membership_read.md)
 [**membership_correct** `POST /memberships/{id}/correct` Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit einem Pflichtvermerk.](membership_correct.md)
-[**membership_end** `POST /memberships/{id}/end` Beendet eine Mitgliedschaft auf ein Datum mit einem Grund, auf Wunsch mit einer Nachfolge.](membership_end.md)
+[**membership_end** `POST /memberships/{id}/end` Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer Nachfolge.](membership_end.md)
 </div>

@@ -37,7 +37,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `legal_owner.contact.first_name` | string |  | Nome di una persona. |
 | `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
 | `legal_owner.contact.is_company` | boolean |  | True per un'azienda. |
-| `legal_owner.contact.gender` | Valore: id o codice (`female`, `male`, `other`) |  | Sesso di una persona: id o codice. |
+| `legal_owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
 | `legal_owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.contact.street` | string |  | Via. |
 | `legal_owner.contact.house_number` | string |  | Numero civico. |

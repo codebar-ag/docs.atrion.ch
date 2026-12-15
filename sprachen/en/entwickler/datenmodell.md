@@ -115,48 +115,55 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `atrion_academic_title` | char |  | Academic title: For example Dr. or Prof. |
-| `atrion_address_block` | text |  | Address block: Recipient block by Swiss postal standard. |
-| `atrion_address_block_manual` | boolean |  | Address block by hand: Keep the address block as typed; it is no longer generated. |
-| `atrion_address_type_id` | → `atrion.master.address.type` |  | Address type: Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. *(computed)* |
-| `atrion_business_uid` | char |  | UID: Swiss business identification number, CHE-123.456.789. |
-| `atrion_canton_of_origin_id` | → `res.country.state` |  | Canton of origin |
-| `atrion_care_of` | char |  | c/o |
-| `atrion_commercial_register` | char |  | Commercial register number |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Communication |
-| `atrion_date_end` | date |  | Valid until |
-| `atrion_date_of_birth` | date |  | Date of birth |
-| `atrion_date_of_death` | date |  | Date of death |
-| `atrion_date_start` | date |  | Valid from |
-| `atrion_employer` | char |  | Employer |
-| `atrion_first_name` | char |  | First name |
-| `atrion_gender_id` | → `atrion.master.gender` |  | Gender |
-| `atrion_house_number_suffix` | char |  | House number suffix: For example a in 12a. |
-| `atrion_industry_id` | → `atrion.master.industry` |  | Industry or occupation: Industry of a company or occupation of a person; maintained in Stammdaten. |
 | `atrion_is_party_address` | boolean |  | Address of a community: The address contact of a community party; it is never a member itself. |
-| `atrion_last_name` | char |  | Last name |
-| `atrion_legal_form_id` | → `atrion.master.legal.form` |  | Legal form |
-| `atrion_letter_salutation` | char |  | Letter salutation *(computed)* |
 | `atrion_managed` | boolean |  | atrion contact: Set by atrion when it uses this contact. atrion screens, REST and MCP show only these. |
-| `atrion_marital_status_id` | → `atrion.master.marital.status` |  | Marital status |
 | `atrion_membership_ids` | ⇇ `atrion.party.membership` |  | Party memberships |
-| `atrion_name_addition` | char |  | Name addition: Extra line in the address block. |
+| `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Merged contacts: Duplicates merged into this contact, with the import keys a later import run finds it by. |
 | `atrion_name_key` | char |  | Name for duplicate search |
-| `atrion_nationality_id` | → `res.country` |  | Nationality |
-| `atrion_nickname` | char |  | Nickname |
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Notification channel: How letters and notices reach the contact. |
 | `atrion_party_id` | → `atrion.party` |  | Party of this address *(computed)* |
-| `atrion_place_of_origin` | char |  | Place of origin |
-| `atrion_po_box` | char |  | PO box |
-| `atrion_reported_date` | date |  | Reported on: When the change of address was reported. |
-| `atrion_residence_permit_id` | → `atrion.master.residence.permit` |  | Residence permit |
-| `atrion_residence_permit_until` | date |  | Residence permit until |
-| `atrion_salutation` | char |  | Salutation *(computed)* |
 | `atrion_search_key` | char |  | Search key: Short name to find the contact quickly. |
 | `company_type` | selection |  | Company Type: Switch between a person and a company; the same as "Is a Company". *(computed)* |
+| `industry_id` | → `res.partner.industry` |  | Industry or occupation: Industry of a company or occupation of a person; maintained in Stammdaten. |
 | `is_company` | boolean |  | Is a Company: Check if the contact is a company, otherwise it is a person |
+| `l10n_ch_academic_title` | char |  | Academic title: For example Dr. or Prof. |
+| `l10n_ch_address_block` | text |  | Address block: Recipient block by the rules of Swiss Post. |
+| `l10n_ch_address_block_manual` | boolean |  | Address block by hand: Keep the address block as typed; it is no longer generated. |
+| `l10n_ch_address_block_warning` | char |  | Address block warning *(computed)* |
+| `l10n_ch_address_type_id` | → `l10n_ch.address.type` |  | Address type: Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. *(computed)* |
 | `l10n_ch_bfs_number` | integer |  | BFS number *(computed)* |
+| `l10n_ch_call_name` | char |  | Call name: Name the person goes by (eCH-0011 callName). |
+| `l10n_ch_canton_of_origin_id` | → `res.country.state` |  | Canton of origin |
+| `l10n_ch_care_of` | char |  | c/o |
+| `l10n_ch_commercial_register` | char |  | Commercial register number: For example CH-020.3.012.345-6. |
+| `l10n_ch_date_end` | date |  | Valid until |
+| `l10n_ch_date_of_birth` | date |  | Date of birth |
+| `l10n_ch_date_of_death` | date |  | Date of death |
+| `l10n_ch_date_start` | date |  | Valid from |
+| `l10n_ch_employer` | char |  | Employer |
+| `l10n_ch_first_name` | char |  | First name |
+| `l10n_ch_gender_id` | → `l10n_ch.gender` |  | Gender |
+| `l10n_ch_house_number_suffix` | char |  | House number suffix: For example a in 12a. |
+| `l10n_ch_is_swiss` | boolean |  | Swiss citizen *(computed)* |
+| `l10n_ch_last_name` | char |  | Last name |
+| `l10n_ch_legal_form_id` | → `l10n_ch.legal.form` |  | Legal form |
+| `l10n_ch_legal_form_registered` | boolean |  | In the commercial register: Legal forms of group 01, entered in the commercial register. *(computed)* |
+| `l10n_ch_letter_salutation` | char |  | Letter salutation *(computed)* |
+| `l10n_ch_marital_status_id` | → `l10n_ch.marital.status` |  | Marital status |
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Municipality: Municipality of the address, from the official locality register. |
+| `l10n_ch_name_addition` | char |  | Name addition: Extra line in the address block. |
+| `l10n_ch_nationality_id` | → `res.country` |  | Nationality |
+| `l10n_ch_place_of_origin` | char |  | Place of origin: Of Swiss citizens; several separated by commas, the canton of origin belongs to the first. |
+| `l10n_ch_po_box` | char |  | PO box: Number of the PO box. |
+| `l10n_ch_po_box_only` | boolean |  | PO box without number |
+| `l10n_ch_reported_date` | date |  | Reported on: When the change of address was reported. |
+| `l10n_ch_residence_permit_agreement` | selection |  | Permit agreement: Subcategory of eCH-0006; empty when not known. |
+| `l10n_ch_residence_permit_expired` | boolean |  | Residence permit expired *(computed)* |
+| `l10n_ch_residence_permit_id` | → `l10n_ch.residence.permit` |  | Residence permit |
+| `l10n_ch_residence_permit_until` | date |  | Residence permit until |
+| `l10n_ch_salutation` | char |  | Salutation *(computed)* |
+| `l10n_ch_uid` | char |  | UID: Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN. |
 | `type` | selection |  | Address Type |
 
 
@@ -280,22 +287,16 @@ All selection lists have the same fields from `atrion.master.mixin`. Locked list
 
 | Model | Description | Editable |
 |---|---|---|
-| `atrion.master.address.type` | address type | no, locked |
 | `atrion.master.bank.usage` | bank account usage | no, locked |
 | `atrion.master.communication.type` | communication type | no, locked |
 | `atrion.master.community.type` | kind of community | no, locked |
-| `atrion.master.gender` | gender | no, locked |
-| `atrion.master.industry` | industry or occupation | yes |
-| `atrion.master.legal.form` | legal form | no, locked |
 | `atrion.master.management.scope` | kind of management | no, locked |
 | `atrion.master.mandate.state` | mandate status | no, locked |
 | `atrion.master.mandate.type` | mandate type | no, locked |
-| `atrion.master.marital.status` | marital status | no, locked |
 | `atrion.master.membership.end.reason` | membership end reason | no, locked |
 | `atrion.master.membership.role` | membership role | no, locked |
 | `atrion.master.notification.channel` | notification channel | no, locked |
 | `atrion.master.party.type` | party type | no, locked |
-| `atrion.master.residence.permit` | residence permit | no, locked |
 | `atrion.master.termination.reason` | termination reason | no, locked |
 
 Common fields:
@@ -498,7 +499,7 @@ atrion: API client. Module `atrion_api`, inherits `mail.activity.mixin`, `mail.t
 | `active` | boolean |  | Active |
 | `all_mandates` | boolean |  | All mandates: All mandates, also the ones created later (onboarding and operation). |
 | `code` | char | yes | Short name: 3 to 32 characters: lowercase letters, digits and hyphens, e.g. abacus-export. |
-| `expires_at` | date | yes | Valid until: At most one year ahead. Afterwards the client is deactivated and its keys deleted. |
+| `expires_at` | date | yes | Client valid until: At most one year ahead. Afterwards the client is deactivated and its keys deleted. |
 | `expires_soon` | boolean |  | Expires Soon *(computed)* |
 | `expiry_reminded` | boolean |  | Expiry reminded |
 | `key_count` | integer |  | Active keys *(computed)* |
@@ -509,7 +510,7 @@ atrion: API client. Module `atrion_api`, inherits `mail.activity.mixin`, `mail.t
 | `oauth_client_ids` | ⇇ `atrion.oauth.client` |  | OAuth access |
 | `oauth_scopes` | selection | yes | OAuth scopes: What tokens from client_credentials are valid for. |
 | `purpose` | text | yes | Purpose |
-| `responsible_id` | → `res.users` | yes | Responsible |
+| `responsible_id` | → `res.users` | yes | API responsible |
 | `user_id` | → `res.users` | yes | Technical user |
 
 

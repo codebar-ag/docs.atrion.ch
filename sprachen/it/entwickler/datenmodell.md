@@ -115,48 +115,55 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
-| `atrion_academic_title` | char |  | Titolo accademico: Per esempio Dr. o Prof. |
-| `atrion_address_block` | text |  | Blocco indirizzo: Blocco destinatario secondo lo standard della Posta Svizzera. |
-| `atrion_address_block_manual` | boolean |  | Blocco indirizzo manuale: Mantenere il blocco indirizzo come inserito; non viene più generato. |
-| `atrion_address_type_id` | → `atrion.master.address.type` |  | Tipo di indirizzo: Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. *(calcolato)* |
-| `atrion_business_uid` | char |  | IDI: Numero d'identificazione delle imprese (IDI), CHE-123.456.789. |
-| `atrion_canton_of_origin_id` | → `res.country.state` |  | Cantone di attinenza |
-| `atrion_care_of` | char |  | c/o |
-| `atrion_commercial_register` | char |  | Numero di registro di commercio |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Comunicazione |
-| `atrion_date_end` | date |  | Valido fino al |
-| `atrion_date_of_birth` | date |  | Data di nascita |
-| `atrion_date_of_death` | date |  | Data di decesso |
-| `atrion_date_start` | date |  | Valido dal |
-| `atrion_employer` | char |  | Datore di lavoro |
-| `atrion_first_name` | char |  | Nome |
-| `atrion_gender_id` | → `atrion.master.gender` |  | Sesso |
-| `atrion_house_number_suffix` | char |  | Complemento del numero civico: Per esempio a in 12a. |
-| `atrion_industry_id` | → `atrion.master.industry` |  | Settore/professione: Settore di un'azienda o professione di una persona; gestito nei dati di base. |
 | `atrion_is_party_address` | boolean |  | Indirizzo di una comunione: Il contatto indirizzo di una parte comunione; non è mai esso stesso membro. |
-| `atrion_last_name` | char |  | Cognome |
-| `atrion_legal_form_id` | → `atrion.master.legal.form` |  | Forma giuridica |
-| `atrion_letter_salutation` | char |  | Formula di saluto *(calcolato)* |
 | `atrion_managed` | boolean |  | Contatto atrion: Impostato da atrion quando utilizza questo contatto. Le viste di atrion, REST e MCP mostrano solo questi. |
-| `atrion_marital_status_id` | → `atrion.master.marital.status` |  | Stato civile |
 | `atrion_membership_ids` | ⇇ `atrion.party.membership` |  | Appartenenze a parti |
-| `atrion_name_addition` | char |  | Complemento del nome: Riga supplementare nel blocco indirizzo. |
+| `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Contatti uniti: Duplicati uniti in questo contatto, con le chiavi d'importazione con cui un'importazione successiva lo riconosce. |
 | `atrion_name_key` | char |  | Nome per la ricerca di duplicati |
-| `atrion_nationality_id` | → `res.country` |  | Nazionalità |
-| `atrion_nickname` | char |  | Nome d'uso |
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Canale di notifica: Come lettere e comunicazioni raggiungono il contatto. |
 | `atrion_party_id` | → `atrion.party` |  | Parte di questo indirizzo *(calcolato)* |
-| `atrion_place_of_origin` | char |  | Luogo di attinenza |
-| `atrion_po_box` | char |  | Casella postale |
-| `atrion_reported_date` | date |  | Comunicato il: Quando è stato comunicato il cambiamento d'indirizzo. |
-| `atrion_residence_permit_id` | → `atrion.master.residence.permit` |  | Permesso per stranieri |
-| `atrion_residence_permit_until` | date |  | Permesso per stranieri valido fino al |
-| `atrion_salutation` | char |  | Appellativo *(calcolato)* |
 | `atrion_search_key` | char |  | Chiave di ricerca: Nome breve per trovare rapidamente il contatto. |
 | `company_type` | selection |  | Tipo di contatto: Passa da persona a ditta e viceversa; equivale a «È un'azienda». *(calcolato)* |
+| `industry_id` | → `res.partner.industry` |  | Settore: Settore di un'azienda o professione di una persona; gestito nei dati di base. |
 | `is_company` | boolean |  | È un'azienda: Spunta se il contatto è un'azienda, altrimenti è una persona |
+| `l10n_ch_academic_title` | char |  | Titolo accademico: Per esempio Dr. o Prof. |
+| `l10n_ch_address_block` | text |  | Blocco indirizzo: Blocco destinatario secondo le regole della Posta Svizzera. |
+| `l10n_ch_address_block_manual` | boolean |  | Blocco indirizzo manuale: Mantenere il blocco indirizzo come inserito; non viene più generato. |
+| `l10n_ch_address_block_warning` | char |  | Avviso sul blocco indirizzo *(calcolato)* |
+| `l10n_ch_address_type_id` | → `l10n_ch.address.type` |  | Tipo di indirizzo: Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. *(calcolato)* |
 | `l10n_ch_bfs_number` | integer |  | Numero UST *(calcolato)* |
+| `l10n_ch_call_name` | char |  | Nome d'uso: Nome con cui la persona è chiamata (eCH-0011 callName). |
+| `l10n_ch_canton_of_origin_id` | → `res.country.state` |  | Cantone di attinenza |
+| `l10n_ch_care_of` | char |  | c/o |
+| `l10n_ch_commercial_register` | char |  | Numero di registro di commercio: Ad esempio CH-020.3.012.345-6. |
+| `l10n_ch_date_end` | date |  | Valido fino al |
+| `l10n_ch_date_of_birth` | date |  | Data di nascita |
+| `l10n_ch_date_of_death` | date |  | Data di decesso |
+| `l10n_ch_date_start` | date |  | Valido dal |
+| `l10n_ch_employer` | char |  | Datore di lavoro |
+| `l10n_ch_first_name` | char |  | Nome |
+| `l10n_ch_gender_id` | → `l10n_ch.gender` |  | Sesso |
+| `l10n_ch_house_number_suffix` | char |  | Complemento del numero civico: Per esempio a in 12a. |
+| `l10n_ch_is_swiss` | boolean |  | Cittadino/a svizzero/a *(calcolato)* |
+| `l10n_ch_last_name` | char |  | Cognome |
+| `l10n_ch_legal_form_id` | → `l10n_ch.legal.form` |  | Forma giuridica |
+| `l10n_ch_legal_form_registered` | boolean |  | Nel registro di commercio: Forme giuridiche del gruppo 01, iscritte nel registro di commercio. *(calcolato)* |
+| `l10n_ch_letter_salutation` | char |  | Formula di saluto *(calcolato)* |
+| `l10n_ch_marital_status_id` | → `l10n_ch.marital.status` |  | Stato civile |
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Comune: Comune dell'indirizzo, secondo l'elenco ufficiale delle località. |
+| `l10n_ch_name_addition` | char |  | Complemento del nome: Riga supplementare nel blocco indirizzo. |
+| `l10n_ch_nationality_id` | → `res.country` |  | Nazionalità |
+| `l10n_ch_place_of_origin` | char |  | Luogo di attinenza: Per i cittadini svizzeri; più luoghi separati da virgola, il cantone di attinenza si riferisce al primo. |
+| `l10n_ch_po_box` | char |  | Casella postale: Numero della casella postale. |
+| `l10n_ch_po_box_only` | boolean |  | Casella postale senza numero |
+| `l10n_ch_reported_date` | date |  | Comunicato il: Quando è stato comunicato il cambiamento d'indirizzo. |
+| `l10n_ch_residence_permit_agreement` | selection |  | Permesso secondo l'accordo: Sottocategoria secondo eCH-0006; vuota se non nota. |
+| `l10n_ch_residence_permit_expired` | boolean |  | Permesso per stranieri scaduto *(calcolato)* |
+| `l10n_ch_residence_permit_id` | → `l10n_ch.residence.permit` |  | Permesso per stranieri |
+| `l10n_ch_residence_permit_until` | date |  | Permesso per stranieri valido fino al |
+| `l10n_ch_salutation` | char |  | Appellativo *(calcolato)* |
+| `l10n_ch_uid` | char |  | IDI: Numero d'identificazione delle imprese (IDI), CHE-123.456.789. Conservato nell'identificativo CH_EN. |
 | `type` | selection |  | Tipologia indirizzo |
 
 
@@ -280,22 +287,16 @@ Tutti gli elenchi di selezione hanno gli stessi campi di `atrion.master.mixin`. 
 
 | Modello | Descrizione | Modificabile |
 |---|---|---|
-| `atrion.master.address.type` | tipo di indirizzo | no, bloccato |
 | `atrion.master.bank.usage` | utilizzo del conto bancario | no, bloccato |
 | `atrion.master.communication.type` | tipo di comunicazione | no, bloccato |
 | `atrion.master.community.type` | tipo di comunione | no, bloccato |
-| `atrion.master.gender` | sesso | no, bloccato |
-| `atrion.master.industry` | settore/professione | sì |
-| `atrion.master.legal.form` | forma giuridica | no, bloccato |
 | `atrion.master.management.scope` | tipo di amministrazione | no, bloccato |
 | `atrion.master.mandate.state` | stato del mandato | no, bloccato |
 | `atrion.master.mandate.type` | tipo di mandato | no, bloccato |
-| `atrion.master.marital.status` | stato civile | no, bloccato |
 | `atrion.master.membership.end.reason` | motivo della fine dell'appartenenza | no, bloccato |
 | `atrion.master.membership.role` | ruolo nella parte | no, bloccato |
 | `atrion.master.notification.channel` | canale di notifica | no, bloccato |
 | `atrion.master.party.type` | tipo di parte | no, bloccato |
-| `atrion.master.residence.permit` | permesso per stranieri | no, bloccato |
 | `atrion.master.termination.reason` | motivo della disdetta | no, bloccato |
 
 Campi comuni:
@@ -498,7 +499,7 @@ atrion: client API. Modulo `atrion_api`, eredita `mail.activity.mixin`, `mail.th
 | `active` | boolean |  | Attivo |
 | `all_mandates` | boolean |  | Tutti i mandati: Tutti i mandati, anche quelli creati in seguito (onboarding e gestione corrente). |
 | `code` | char | sì | Nome breve: Da 3 a 32 caratteri: lettere minuscole, cifre e trattini, ad es. abacus-export. |
-| `expires_at` | date | sì | Valido fino al: Al massimo un anno in anticipo. In seguito il client viene disattivato e le sue chiavi eliminate. |
+| `expires_at` | date | sì | Client valido fino al: Al massimo un anno in anticipo. In seguito il client viene disattivato e le sue chiavi eliminate. |
 | `expires_soon` | boolean |  | Scade a breve *(calcolato)* |
 | `expiry_reminded` | boolean |  | Scadenza ricordata |
 | `key_count` | integer |  | Chiavi attive *(calcolato)* |
@@ -509,7 +510,7 @@ atrion: client API. Modulo `atrion_api`, eredita `mail.activity.mixin`, `mail.th
 | `oauth_client_ids` | ⇇ `atrion.oauth.client` |  | Accesso OAuth |
 | `oauth_scopes` | selection | sì | Ambiti OAuth: Per cosa valgono i token ottenuti con client_credentials. |
 | `purpose` | text | sì | Scopo |
-| `responsible_id` | → `res.users` | sì | Responsabile |
+| `responsible_id` | → `res.users` | sì | Responsabile API |
 | `user_id` | → `res.users` | sì | Utente tecnico |
 
 

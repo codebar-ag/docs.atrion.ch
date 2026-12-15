@@ -109,6 +109,9 @@ nav = [
         { "Parteien ansehen" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Firma oder Person wählen" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
         { "Firma oder Person" = "benutzer/verwaltung/kontakte-und-parteien/partner_company_manual.md" },
+        { "Schweizer Personendaten" = "benutzer/verwaltung/kontakte-und-parteien/l10n_ch_person.md" },
+        { "Schweizer Firmendaten" = "benutzer/verwaltung/kontakte-und-parteien/l10n_ch_company.md" },
+        { "Schweizer Adressen" = "benutzer/verwaltung/kontakte-und-parteien/l10n_ch_address.md" },
       ] },
       { "Organisation" = [
         "benutzer/verwaltung/organisation/index.md",
@@ -193,6 +196,7 @@ nav = [
         { "contact_read" = "api/referenz/kontakte/contact_read.md" },
         { "contact_update" = "api/referenz/kontakte/contact_update.md" },
         { "contact_archive" = "api/referenz/kontakte/contact_archive.md" },
+        { "contact_merge" = "api/referenz/kontakte/contact_merge.md" },
         { "contact_move" = "api/referenz/kontakte/contact_move.md" },
         { "address_search" = "api/referenz/kontakte/address_search.md" },
         { "address_create" = "api/referenz/kontakte/address_create.md" },

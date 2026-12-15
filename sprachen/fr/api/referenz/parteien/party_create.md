@@ -49,7 +49,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `canton` | Valeur : id ou code |  | Statut |
 | `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Case postale |
+| `po_box` | string |  | Numéro de la case postale. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |

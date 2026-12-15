@@ -33,9 +33,10 @@ flowchart TB
 | `atrion_precheck` | Prüft, ob die Odoo-Instanz alles hat, was atrion braucht. | Odoo |
 | `audit_trail` | Unveränderliches Protokoll: Änderungen, Anmeldungen, Ereignisse, Lesezugriffe. | Odoo |
 | `partner_company_manual` | Jeder Kontakt kann Firma oder Person sein, mit oder ohne MWST-Nummer. | Odoo |
+| `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Schweizer Personendaten, Firmendaten und Adressen mit den amtlichen Codes; ohne atrion-Logik, für jede Schweizer Odoo-Instanz. | `contacts` |
 | `l10n_ch_locality` | Amtliche Postleitzahlen (swisstopo), Gemeinden und Bezirke (BFS), monatlich abgeglichen; Ort, Kanton und Gemeinde folgen der Postleitzahl. Ohne Bezug zu atrion. | Odoo |
 | `l10n_ch_bank_master` | Bankenstamm von SIX, monatlich abgeglichen; die Bank eines Bankkontos folgt aus der IBAN. Ohne Bezug zu atrion. | Odoo |
-| `atrion` | Mandate, Parteien, Kontakte, Stammdaten, Operationen; zeigt die Register unter **Stammdaten › Register**. | die fünf oben, `contacts`, `l10n_ch` |
+| `atrion` | Mandate, Parteien, Kontakte, Stammdaten, Operationen. | die Module oben, `contacts`, `l10n_ch` |
 | `atrion_api` | REST, OAuth und MCP für die Operationen. | `atrion` |
 | `atrion_permissions` | Teams und welche Personen für welche Verwaltung arbeiten. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Erscheinungsbild und Rückmeldungen aus der Oberfläche. | Odoo |

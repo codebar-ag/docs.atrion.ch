@@ -45,4 +45,4 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 | `canton` | Wert: Id oder Code |  | Status |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Postfach |
+| `po_box` | string |  | Nummer des Postfachs. |

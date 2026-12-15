@@ -11,6 +11,7 @@ Personen und Firmen mit ihren weiteren Adressen. Die Eingabefelder stehen auf de
 |---|---|---|---|
 | `contact_archive` | schreibend | atrion Administrator | Archiviert einen Kontakt. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
 | `contact_create` | schreibend | atrion User | Legt einen Kontakt an. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_merge` | schreibend | atrion Administrator | Führt Duplikate mit der Zusammenführung von Odoo zu einem Kontakt zusammen: Mitgliedschaften, Adressen, Kommunikation, Bankkonten, Mandate und Verlauf gehen an den Kontakt, der bleibt, die Duplikate werden gelöscht. ([REST](../../api/referenz/kontakte/contact_merge.md)) |
 | `contact_move` | schreibend | atrion User | Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | lesend | atrion User | Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lesend | atrion User | Sucht Kontakte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/kontakte/contact_search.md)) |

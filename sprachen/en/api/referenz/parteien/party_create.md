@@ -49,7 +49,7 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `canton` | Value: id or code |  | State |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
+| `po_box` | string |  | Number of the PO box. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |

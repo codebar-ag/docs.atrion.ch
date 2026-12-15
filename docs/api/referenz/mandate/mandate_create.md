@@ -36,7 +36,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `legal_owner.contact.first_name` | string |  | Vorname einer Person. |
 | `legal_owner.contact.last_name` | string |  | Nachname einer Person. |
 | `legal_owner.contact.is_company` | boolean |  | True für eine Firma. |
-| `legal_owner.contact.gender` | Wert: Id oder Code (`female`, `male`, `other`) |  | Geschlecht einer Person: Id oder Code. |
+| `legal_owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
 | `legal_owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `legal_owner.contact.street` | string |  | Strasse. |
 | `legal_owner.contact.house_number` | string |  | Hausnummer. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_end (POST /memberships/{id}/end): Beendet eine Mitgliedschaft auf ein Datum mit einem Grund, auf Wunsch mit einer Nachfolge."
+description: "atrion API membership_end (POST /memberships/{id}/end): Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer Nachfolge."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_end (POST /memberships/{id}/end): Beendet ei
 
 `POST /api/atrion/v1/memberships/{id}/end`
 
-Beendet eine Mitgliedschaft auf ein Datum mit einem Grund, auf Wunsch mit einer Nachfolge. Die Mitgliedschaft bleibt im Verlauf.
+Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer Nachfolge. Die Mitgliedschaft bleibt in der Geschichte.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -31,7 +31,7 @@ Beendet eine Mitgliedschaft auf ein Datum mit einem Grund, auf Wunsch mit einer 
 |---|---|---|---|
 | `date_end` | date | ja | Letzter Tag der Mitgliedschaft. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) | ja | Warum sie endet: Id oder Code von atrion.master.membership.end.reason. |
-| `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: Eine Gemeinschaft hat mindestens zwei Mitglieder, eine Person oder Firma eines. |
+| `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: eine Gemeinschaft hat mindestens zwei Mitglieder, eine Person oder Firma eines. |
 | `successor.contact_id` | integer | ja | Id des Kontakts, der übernimmt. |
-| `successor.role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rolle: Id oder Code; ohne Angabe die Rolle der beendeten Mitgliedschaft. |
+| `successor.role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rolle: Id oder Code; Standard ist die Rolle der beendeten Mitgliedschaft. |
 | `successor.share` | number oder null |  | Anteil 0 bis 1. |

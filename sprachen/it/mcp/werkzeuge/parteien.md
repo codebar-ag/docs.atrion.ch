@@ -18,6 +18,6 @@ Parti (persona, azienda, comunione) e i loro membri con ruolo e quota. I campi d
 | `party_update` | scrittura | atrion User | Modifica campi della parte. ([REST](../../api/referenz/parteien/party_update.md)) |
 | `membership_correct` | scrittura | atrion Administrator | Corregge a posteriori date, quota o ruolo di un'appartenenza, con una nota obbligatoria. ([REST](../../api/referenz/parteien/membership_correct.md)) |
 | `membership_create` | scrittura | atrion User | Crea un'appartenenza. ([REST](../../api/referenz/parteien/membership_create.md)) |
-| `membership_end` | scrittura | atrion User | Termina un'appartenenza a una data con un motivo, se necessario con un successore. ([REST](../../api/referenz/parteien/membership_end.md)) |
+| `membership_end` | scrittura | atrion User | Termina un'appartenenza a una data con un motivo, facoltativamente con un successore. ([REST](../../api/referenz/parteien/membership_end.md)) |
 | `membership_read` | lettura | atrion User | Legge un'appartenenza tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/parteien/membership_read.md)) |
 | `membership_search` | lettura | atrion User | Cerca le appartenenze per filtro, testo libero e ordinamento. ([REST](../../api/referenz/parteien/membership_search.md)) |

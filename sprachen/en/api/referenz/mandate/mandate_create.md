@@ -36,7 +36,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `legal_owner.contact.first_name` | string |  | First name of a person. |
 | `legal_owner.contact.last_name` | string |  | Last name of a person. |
 | `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.gender` | Value: id or code (`female`, `male`, `other`) |  | Gender of a person: id or code. |
+| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
 | `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.contact.street` | string |  | Street. |
 | `legal_owner.contact.house_number` | string |  | House number. |
