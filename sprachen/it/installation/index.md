@@ -27,7 +27,7 @@ Tutte e quattro le app sono disponibili. La [verifica preliminare](vorpruefung.m
 --8<-- "precheck-ampel.svg"
 </figure>
 
-Alcuni punti possono essere risolti solo dal tuo partner di hosting, ad esempio la versione del database o il servizio che crea i documenti PDF. Il rapporto indica per ogni punto cosa bisogna fare.
+Alcuni punti possono essere risolti solo dal tuo partner di hosting, ad esempio la versione del database, l'estensione pgvector per le funzioni di IA o il servizio che crea i documenti PDF. Il rapporto indica per ogni punto cosa bisogna fare.
 
 ## Buono a sapersi
 
