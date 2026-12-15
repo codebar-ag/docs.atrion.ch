@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
 version: 20.0.1.1.0
-quelle: 7ce28c6
+quelle: c689e49
 description: "atrion-App Pre-check: Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht, und zeigt, was noch fehlt."
 ---
 
@@ -22,10 +22,10 @@ Geprüft werden unter anderem:
 | Bereich | Was geprüft wird |
 |---|---|
 | Odoo | Version und Edition |
-| Module | Alle Odoo-Module, die atrion braucht |
+| Module | Alle Odoo-Module, die atrion braucht, auch [Ortschaften und Gemeinden](../benutzer/stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../benutzer/stammdaten/l10n_ch_bank_master.md) |
 | Datenbank | Version, die Erweiterung pgvector für die KI-Funktionen und Rechte für das Änderungsprotokoll |
 | PDF-Dokumente | Ob Briefe und QR-Rechnungen erstellt werden können |
-| Sprachen und Firma | Deutsch, Französisch, Italienisch und Englisch; Firma in der Schweiz mit Franken |
+| Sprachen und Firma | Deutsch, Französisch, Italienisch und Englisch; Firma in der Schweiz mit Franken; ob Postleitzahlen, Gemeinden und Bankenstamm geladen und höchstens 45 Tage alt sind (sonst eine Warnung) |
 
 ## Installation
 

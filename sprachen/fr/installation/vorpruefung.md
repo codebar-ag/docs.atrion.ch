@@ -33,3 +33,4 @@ Si en haut figure « Cette instance est prête pour atrion. », tous les points 
 - Un domaine jaune ou rouge montre, une fois ouvert, ce qui manque et qui s'en occupe. Certains points ne peuvent être réglés que par votre partenaire d'hébergement.
 - Le contrôle préalable installe les modules manquants dans le bon ordre, l'audit en premier, afin que chaque installation suivante soit journalisée.
 - atrion lui-même ne s'installe que lorsqu'aucun point n'est plus rouge.
+- Juste après l'installation, le contrôle préalable affiche un avertissement jusqu'au premier chargement des numéros postaux, des communes et du répertoire des banques. Cela se fait tout seul peu après ; plus d'informations sous [Localités et communes](../benutzer/stammdaten/l10n_ch_locality.md) et [Répertoire des banques](../benutzer/stammdaten/l10n_ch_bank_master.md).

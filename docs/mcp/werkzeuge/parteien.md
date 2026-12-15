@@ -18,6 +18,6 @@ Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.
 | `party_update` | schreibend | atrion User | Ändert Felder der Partei. ([REST](../../api/referenz/parteien/party_update.md)) |
 | `membership_correct` | schreibend | atrion Administrator | Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit einem Pflichtvermerk. ([REST](../../api/referenz/parteien/membership_correct.md)) |
 | `membership_create` | schreibend | atrion User | Legt eine Mitgliedschaft an. ([REST](../../api/referenz/parteien/membership_create.md)) |
-| `membership_end` | schreibend | atrion User | Beendet eine Mitgliedschaft auf ein Datum mit einem Grund. ([REST](../../api/referenz/parteien/membership_end.md)) |
+| `membership_end` | schreibend | atrion User | Beendet eine Mitgliedschaft auf ein Datum mit einem Grund, auf Wunsch mit einer Nachfolge. ([REST](../../api/referenz/parteien/membership_end.md)) |
 | `membership_read` | lesend | atrion User | Liest eine Mitgliedschaft über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/parteien/membership_read.md)) |
 | `membership_search` | lesend | atrion User | Sucht Mitgliedschaften nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/parteien/membership_search.md)) |

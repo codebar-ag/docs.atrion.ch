@@ -38,3 +38,7 @@ Creates a team. With dry_run it only checks and returns all errors.
 | `management_units` | List of Value: id or code |  | The management units the team works for. |
 | `phone` | string |  | Phone |
 | `email` | string |  | E-mail |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_date` | date-time |  | Imported on |

@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.1.0.0
-quelle: 2181594
+quelle: c689e49
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -16,11 +16,11 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 | App auf der Startseite | Was darin steht |
 |---|---|
 | **atrion** | Mandate, Parteien, Kontakte und Verwaltungen |
-| **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet |
+| **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
 
-Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../../installation/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../../installation/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md) und [Firma oder Person](kontakte-und-parteien/partner_company_manual.md).
+Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../../installation/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../../installation/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md), [Ortschaften und Gemeinden](../stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../stammdaten/l10n_ch_bank_master.md).
 
 ## Funktionen
 
@@ -41,6 +41,8 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfu
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen |
 | [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
 | [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
+| [Postleitzahlen, Gemeinden und Bezirke](../stammdaten/l10n_ch_locality.md) | **Stammdaten › Register**, nur lesen |
+| [Bankenstamm](../stammdaten/l10n_ch_bank_master.md) | **Stammdaten › Register › Bankenstamm**, nur lesen |
 
 Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 

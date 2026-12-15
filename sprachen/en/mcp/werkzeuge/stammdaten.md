@@ -9,9 +9,16 @@ The selection lists. Locked lists are only available for reading through REST. T
 
 | Tool | Type | Right | What it does |
 |---|---|---|---|
+| `bank_read` | reading | atrion User | Reads one bank of the bank master by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/bank_read.md)) |
+| `bank_search` | reading | atrion User | Searches banks by filter, free text and sort. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
+| `bank_lookup_iban` | reading | atrion User | Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks. ([REST](../../api/referenz/stammdaten/bank_lookup_iban.md)) |
 | `master_data_lists` | reading | atrion User | Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
 | `master_industry_archive` | writing | atrion Administrator | Archives a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
 | `master_industry_create` | writing | atrion Administrator | Creates a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
 | `master_industry_read` | reading | atrion User | Reads one industry or occupation by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | reading | atrion User | Searches master industries by filter, free text and sort. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | writing | atrion Administrator | Changes fields of a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `municipality_read` | reading | atrion User | Reads one municipality by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
+| `municipality_search` | reading | atrion User | Searches municipalities by filter, free text and sort. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
+| `postal_code_read` | reading | atrion User | Reads one postal code by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |
+| `postal_code_search` | reading | atrion User | Searches postal codes by filter, free text and sort. ([REST](../../api/referenz/stammdaten/postal_code_search.md)) |

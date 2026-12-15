@@ -33,3 +33,4 @@ Se in alto compare «Questa istanza è pronta per atrion.», tutti i punti sono 
 - Un ambito giallo o rosso, una volta aperto, mostra cosa manca e chi se ne occupa. Alcuni punti possono essere risolti solo dal tuo partner di hosting.
 - La verifica preliminare installa i moduli mancanti nell'ordine giusto, per primo l'audit, affinché ogni installazione successiva venga registrata.
 - atrion stesso si installa solo quando nessun punto è più rosso.
+- Subito dopo l'installazione la verifica preliminare mostra un avviso finché numeri postali, comuni e anagrafica bancaria non sono caricati per la prima volta. Ciò avviene da sé poco dopo; maggiori informazioni in [Località e comuni](../benutzer/stammdaten/l10n_ch_locality.md) e [Anagrafica bancaria](../benutzer/stammdaten/l10n_ch_bank_master.md).

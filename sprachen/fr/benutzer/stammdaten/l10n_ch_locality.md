@@ -1,0 +1,63 @@
+---
+modul: l10n_ch_locality
+version: 20.0.1.0.0
+quelle: c689e49
+description: "Localités et communes : numéros postaux, communes et districts officiels de Suisse dans atrion, mis à jour chaque mois, avec des adresses correctes."
+---
+
+# Localités et communes
+
+Les numéros postaux, localités, communes et districts officiels de Suisse et du Liechtenstein, à jour chaque mois.
+
+## Objectif
+
+L'app charge deux répertoires officiels et les tient à jour :
+
+| Répertoire | Source | Contenu |
+|---|---|---|
+| Numéros postaux | swisstopo, répertoire officiel des localités | Numéro postal avec chiffre complémentaire, localité, canton, commune, langue, coordonnées et validité |
+| Communes et districts | Office fédéral de la statistique (OFS) | Communes avec numéro OFS, district et canton, et la commune qui succède après une fusion |
+
+Pour chaque contact ayant une adresse en Suisse ou au Liechtenstein, la localité, le canton et la commune suivent le numéro postal. Lorsque vous saisissez un numéro postal, atrion remplit la localité et le canton ; si un numéro postal compte plusieurs localités, vous choisissez la bonne. Un numéro postal inconnu n'entraîne qu'un avis, et vous pouvez tout de même enregistrer.
+
+Après chaque mise à jour, atrion contrôle les adresses de tous les contacts existants : la localité, le canton et la commune sont complétés ou corrigés lorsqu'ils ne correspondent plus au répertoire. Le journal de la mise à jour indique combien de contacts ont été corrigés.
+
+## Installation
+
+Installée automatiquement avec [atrion](../verwaltung/atrion.md) ; le [contrôle préalable](../../installation/vorpruefung.md) compte l'app parmi les modules nécessaires. L'app elle-même ne dépend pas d'atrion et peut aussi être utilisée dans une autre base de données Odoo.
+
+La première mise à jour charge les répertoires peu après l'installation, puis une fois par mois. Pour cela, le serveur doit pouvoir joindre `data.geo.admin.ch` et `www.agvchapp.bfs.admin.ch` ; votre partenaire d'hébergement s'en charge. Si ce n'est pas possible, téléversez vous-même les fichiers (voir Paramètres). Jusqu'à la première mise à jour, le contrôle préalable affiche un avertissement sous **Langues et société**.
+
+## Fonctions
+
+| Fonction | Où |
+|---|---|
+| Consulter et rechercher les numéros postaux par numéro, localité, commune ou canton | **Données de base › Registres › Numéros postaux** |
+| Consulter les communes avec district, canton, localités et fusions | **Données de base › Registres › Communes** |
+| Consulter les districts | **Données de base › Registres › Districts** |
+| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Données de base › Registres › Mises à jour : numéros postaux et communes** |
+| Localité, canton et commune à partir du numéro postal | Adresse d'un contact dans **atrion › Contacts** |
+
+Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les entrées qui disparaissent sont archivées, jamais supprimées, afin que les anciennes adresses gardent leur référence. Les programmes connectés et les assistants d'IA lisent les numéros postaux et les communes via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md).
+
+## Paramètres
+
+Sous **Paramètres › Paramètres généraux**, bloc **Registres suisses**, entrée **Localités et communes** :
+
+| Paramètre | Signification |
+|---|---|
+| **Mettre à jour automatiquement les localités et communes** | Mise à jour mensuelle activée ou non (activée par défaut) |
+| **Mettre à jour maintenant** | Lance la mise à jour immédiatement |
+| **Téléverser un fichier** | Pour les serveurs sans accès aux sources : téléchargez vous-même les fichiers de swisstopo et de l'OFS et téléversez-les ici |
+| **Mises à jour** | Le journal de toutes les exécutions avec les entrées nouvelles, modifiées et archivées |
+
+Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient nettement moins d'entrées que le précédent ; un fichier incomplet ne vide donc jamais les répertoires.
+
+## Droits
+
+| Rôle | Peut |
+|---|---|
+| **atrion User** | Consulter les numéros postaux, les communes et les districts |
+| **atrion Administrator** | En plus consulter le journal des mises à jour, lancer une mise à jour et téléverser des fichiers |
+
+Les paramètres sont visibles par la personne qui administre Odoo.

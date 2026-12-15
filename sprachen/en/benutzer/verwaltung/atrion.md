@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.1.0.0
-quelle: 2181594
+quelle: c689e49
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -16,11 +16,11 @@ With atrion you take the mandates of your management company from draft to archi
 | App on the home page | What it contains |
 |---|---|
 | **atrion** | Mandates, parties, contacts and management units |
-| **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order |
+| **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
 
 ## Installation
 
-Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md) and [Company or person](kontakte-und-parteien/partner_company_manual.md).
+Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md).
 
 ## Features
 
@@ -41,6 +41,8 @@ Search for *atrion* under **Apps** and install it. The [pre-check](../../install
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists |
 | [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** |
 | [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
+| [Postcodes, municipalities and districts](../stammdaten/l10n_ch_locality.md) | **Master data › Registers**, read only |
+| [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Master data › Registers › Bank master**, read only |
 
 Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
 

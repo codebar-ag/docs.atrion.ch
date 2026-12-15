@@ -18,6 +18,6 @@ Parties (person, company, community) and their members with role and share. The 
 | `party_update` | writing | atrion User | Changes fields of a party. ([REST](../../api/referenz/parteien/party_update.md)) |
 | `membership_correct` | writing | atrion Administrator | Corrects dates, share or role of a membership afterwards, with a required note. ([REST](../../api/referenz/parteien/membership_correct.md)) |
 | `membership_create` | writing | atrion User | Creates a membership. ([REST](../../api/referenz/parteien/membership_create.md)) |
-| `membership_end` | writing | atrion User | Ends a membership on a date with a reason. ([REST](../../api/referenz/parteien/membership_end.md)) |
+| `membership_end` | writing | atrion User | Ends a membership on a date with a reason, optionally with a successor. ([REST](../../api/referenz/parteien/membership_end.md)) |
 | `membership_read` | reading | atrion User | Reads one membership by its id with all fields the API shows. ([REST](../../api/referenz/parteien/membership_read.md)) |
 | `membership_search` | reading | atrion User | Searches memberships by filter, free text and sort. ([REST](../../api/referenz/parteien/membership_search.md)) |

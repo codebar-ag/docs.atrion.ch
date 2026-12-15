@@ -1,0 +1,31 @@
+---
+description: "atrion API bank_lookup_iban (POST /op/bank.lookup_iban): Trova la banca di un IBAN svizzero o del Liechtenstein nell'anagrafica bancaria di SIX: la voce del …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# bank_lookup_iban
+
+`POST /api/atrion/v1/op/bank.lookup_iban`
+
+Trova la banca di un IBAN svizzero o del Liechtenstein nell'anagrafica bancaria di SIX: la voce del suo IID, la banca i cui dati valgono (la succeditrice di una banca fusa, la titolare di un QR-IID) e un avviso per QR-IBAN e banche fuse, non valide o sconosciute. Non modifica nulla.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `bank_lookup_iban` |
+| Diritto | atrion User |
+| Tipo | lettura |
+| Operazione | `bank.lookup_iban` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `iban` | string | sì | IBAN o QR-IBAN, con o senza spazi. |

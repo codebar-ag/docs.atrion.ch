@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.1.0.0
-quelle: 2181594
+quelle: c689e49
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -16,11 +16,11 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
 | **atrion** | Mandats, parties, contacts et gérances |
-| **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique |
+| **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
 
-Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../../installation/vorpruefung.md) doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'[installation](../../installation/index.md) ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md) et de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md).
+Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../../installation/vorpruefung.md) doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'[installation](../../installation/index.md) ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md).
 
 ## Fonctions
 
@@ -41,6 +41,8 @@ Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../..
 | [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes |
 | [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties** |
 | [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
+| [Numéros postaux, communes et districts](../stammdaten/l10n_ch_locality.md) | **Données de base › Registres**, en lecture seule |
+| [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Données de base › Registres › Répertoire des banques**, en lecture seule |
 
 Tout ce que vous faites dans l'interface, les programmes connectés et les assistants d'IA peuvent le faire de la même façon via l'[API atrion](../../api/atrion_api.md), avec les mêmes règles et les mêmes droits.
 

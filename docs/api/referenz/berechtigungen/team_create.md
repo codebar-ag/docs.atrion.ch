@@ -38,3 +38,7 @@ Legt ein Team an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurück.
 | `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
 | `phone` | string |  | Telefon |
 | `email` | string |  | E-Mail |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_date` | date-time |  | Importiert am |

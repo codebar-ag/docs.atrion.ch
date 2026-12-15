@@ -95,6 +95,15 @@
       "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[municipality]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on municipality; other operators as filter[municipality][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "filter[country]",
       "in": "query",
       "required": false,
@@ -415,6 +424,34 @@
                }
               ]
              },
+             "municipality": {
+              "title": "Municipality",
+              "description": "Municipality of the locality, from the postcode register (read only).",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.municipality"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "country": {
               "title": "Country",
               "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -606,6 +643,7 @@
              "zip",
              "city",
              "canton",
+             "municipality",
              "country",
              "care_of",
              "po_box",
@@ -1126,6 +1164,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -1317,6 +1383,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -1594,6 +1661,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -1785,6 +1880,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -2249,6 +2345,34 @@
               }
              ]
             },
+            "municipality": {
+             "title": "Municipality",
+             "description": "Municipality of the locality, from the postcode register (read only).",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.municipality"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "country": {
              "title": "Country",
              "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -2440,6 +2564,7 @@
             "zip",
             "city",
             "canton",
+            "municipality",
             "country",
             "care_of",
             "po_box",
@@ -2732,6 +2857,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -2923,6 +3076,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -3650,6 +3804,1017 @@
     ]
    }
   },
+  "/banks": {
+   "get": {
+    "operationId": "bank_search",
+    "summary": "Searches banks by filter, free text and sort.",
+    "description": "Searches banks by filter, free text and sort. Returns one page and a cursor for the next.",
+    "tags": [
+     "bank"
+    ],
+    "x-atrion-operation": "bank.search",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "filter[iid]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on iid; other operators as filter[iid][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[name]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[bic]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on bic; other operators as filter[bic][<operator>]: =, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[type]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on type; other operators as filter[type][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[qr_iid]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on qr_iid; other operators as filter[qr_iid][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[zip]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on zip; other operators as filter[zip][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[city]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on city; other operators as filter[city][<operator>]: =, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[country]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on country; other operators as filter[country][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[merged]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on merged; other operators as filter[merged][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[active]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "text",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "description": "Free text, searched in the name of the bank of the bank master."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "iid",
+        "-iid",
+        "name",
+        "-name",
+        "id",
+        "-id"
+       ],
+       "x-atrion-labels": {
+        "iid": "iid",
+        "-iid": "-iid",
+        "name": "name",
+        "-name": "-name",
+        "id": "id",
+        "-id": "-id"
+       },
+       "default": "id"
+      },
+      "description": "Field to sort by; a leading minus sorts descending."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      },
+      "description": "Entries per page, at most 200."
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 500
+      },
+      "description": "next_cursor of the previous page, to get the next one."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "title": "ID",
+              "description": "Id of the bank of the bank master."
+             },
+             "iid": {
+              "title": "IID",
+              "description": "IID (formerly clearing number).",
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "title": "Name",
+              "description": "Name",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bic": {
+              "title": "BIC",
+              "description": "BIC (owned by SWIFT).",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "type": {
+              "title": "Type",
+              "description": "Type",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "headquarters",
+                 "main_branch",
+                 "qr_iid"
+                ],
+                "x-atrion-labels": {
+                 "headquarters": "Headquarters",
+                 "main_branch": "Main branch",
+                 "qr_iid": "QR-IID"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "qr_iid": {
+              "type": "boolean",
+              "title": "QR-IID",
+              "description": "IIDs 30000 to 31999 are QR-IIDs: QR-IBANs for QR-bills with a QR reference only."
+             },
+             "qr_iid_bank": {
+              "title": "QR-IID of",
+              "description": "For a QR-IID: the bank it is allocated to.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.bank"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "headquarters": {
+              "title": "Headquarters",
+              "description": "Headquarters",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.bank"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "sic_iid": {
+              "title": "SIC IID",
+              "description": "SIC IID",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "street": {
+              "title": "Street",
+              "description": "Street",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "building_number": {
+              "title": "Building Number",
+              "description": "Building Number",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "zip": {
+              "title": "Postcode",
+              "description": "Postcode",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "city": {
+              "title": "City",
+              "description": "City",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "country": {
+              "title": "Country",
+              "description": "Country",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the value."
+                 },
+                 "code": {
+                  "type": "string",
+                  "description": "Fixed code of the value."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Label of the value."
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "res.country"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "sic": {
+              "type": "boolean",
+              "title": "SIC",
+              "description": "SIC"
+             },
+             "rtgs_chf": {
+              "type": "boolean",
+              "title": "RTGS customer payments CHF",
+              "description": "RTGS customer payments CHF"
+             },
+             "ip_chf": {
+              "type": "boolean",
+              "title": "Instant payments CHF",
+              "description": "Instant payments CHF"
+             },
+             "eurosic": {
+              "type": "boolean",
+              "title": "euroSIC",
+              "description": "euroSIC"
+             },
+             "lsv_chf": {
+              "type": "boolean",
+              "title": "LSV+/BDD CHF",
+              "description": "LSV+/BDD CHF"
+             },
+             "lsv_eur": {
+              "type": "boolean",
+              "title": "LSV+/BDD EUR",
+              "description": "LSV+/BDD EUR"
+             },
+             "in_liquidation": {
+              "type": "boolean",
+              "title": "In Liquidation",
+              "description": "In Liquidation"
+             },
+             "merged": {
+              "type": "boolean",
+              "title": "Merged",
+              "description": "Merged"
+             },
+             "successor": {
+              "title": "Successor",
+              "description": "Bank it merged into.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.bank"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_from": {
+              "title": "Valid From",
+              "description": "Valid From",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_to": {
+              "title": "Valid To",
+              "description": "Valid To",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "active": {
+              "type": "boolean",
+              "title": "Active",
+              "description": "False when the entry is no longer valid (archived)."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "iid",
+             "name",
+             "bic",
+             "type",
+             "qr_iid",
+             "qr_iid_bank",
+             "headquarters",
+             "sic_iid",
+             "street",
+             "building_number",
+             "zip",
+             "city",
+             "country",
+             "sic",
+             "rtgs_chf",
+             "ip_chf",
+             "eurosic",
+             "lsv_chf",
+             "lsv_eur",
+             "in_liquidation",
+             "merged",
+             "successor",
+             "valid_from",
+             "valid_to",
+             "active"
+            ]
+           },
+           "description": "The bank of the bank master entries found."
+          },
+          "next_cursor": {
+           "title": "Next cursor",
+           "description": "Cursor of the next page, null on the last.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "total": {
+           "type": "integer",
+           "title": "Total",
+           "description": "Number of entries matching, over all pages."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "items",
+          "total"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/banks/{id}": {
+   "get": {
+    "operationId": "bank_read",
+    "summary": "Reads one bank of the bank master by its id with all fields the API shows.",
+    "description": "Reads one bank of the bank master by its id with all fields the API shows.",
+    "tags": [
+     "bank"
+    ],
+    "x-atrion-operation": "bank.read",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of the record."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer",
+           "title": "ID",
+           "description": "Id of the bank of the bank master."
+          },
+          "iid": {
+           "title": "IID",
+           "description": "IID (formerly clearing number).",
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "name": {
+           "title": "Name",
+           "description": "Name",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "bic": {
+           "title": "BIC",
+           "description": "BIC (owned by SWIFT).",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "type": {
+           "title": "Type",
+           "description": "Type",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "headquarters",
+              "main_branch",
+              "qr_iid"
+             ],
+             "x-atrion-labels": {
+              "headquarters": "Headquarters",
+              "main_branch": "Main branch",
+              "qr_iid": "QR-IID"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "qr_iid": {
+           "type": "boolean",
+           "title": "QR-IID",
+           "description": "IIDs 30000 to 31999 are QR-IIDs: QR-IBANs for QR-bills with a QR reference only."
+          },
+          "qr_iid_bank": {
+           "title": "QR-IID of",
+           "description": "For a QR-IID: the bank it is allocated to.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.bank"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "headquarters": {
+           "title": "Headquarters",
+           "description": "Headquarters",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.bank"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "sic_iid": {
+           "title": "SIC IID",
+           "description": "SIC IID",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "street": {
+           "title": "Street",
+           "description": "Street",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "building_number": {
+           "title": "Building Number",
+           "description": "Building Number",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "zip": {
+           "title": "Postcode",
+           "description": "Postcode",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "city": {
+           "title": "City",
+           "description": "City",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "country": {
+           "title": "Country",
+           "description": "Country",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the value."
+              },
+              "code": {
+               "type": "string",
+               "description": "Fixed code of the value."
+              },
+              "name": {
+               "type": "string",
+               "description": "Label of the value."
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "res.country"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "sic": {
+           "type": "boolean",
+           "title": "SIC",
+           "description": "SIC"
+          },
+          "rtgs_chf": {
+           "type": "boolean",
+           "title": "RTGS customer payments CHF",
+           "description": "RTGS customer payments CHF"
+          },
+          "ip_chf": {
+           "type": "boolean",
+           "title": "Instant payments CHF",
+           "description": "Instant payments CHF"
+          },
+          "eurosic": {
+           "type": "boolean",
+           "title": "euroSIC",
+           "description": "euroSIC"
+          },
+          "lsv_chf": {
+           "type": "boolean",
+           "title": "LSV+/BDD CHF",
+           "description": "LSV+/BDD CHF"
+          },
+          "lsv_eur": {
+           "type": "boolean",
+           "title": "LSV+/BDD EUR",
+           "description": "LSV+/BDD EUR"
+          },
+          "in_liquidation": {
+           "type": "boolean",
+           "title": "In Liquidation",
+           "description": "In Liquidation"
+          },
+          "merged": {
+           "type": "boolean",
+           "title": "Merged",
+           "description": "Merged"
+          },
+          "successor": {
+           "title": "Successor",
+           "description": "Bank it merged into.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.bank"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_from": {
+           "title": "Valid From",
+           "description": "Valid From",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_to": {
+           "title": "Valid To",
+           "description": "Valid To",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "active": {
+           "type": "boolean",
+           "title": "Active",
+           "description": "False when the entry is no longer valid (archived)."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "id",
+          "iid",
+          "name",
+          "bic",
+          "type",
+          "qr_iid",
+          "qr_iid_bank",
+          "headquarters",
+          "sic_iid",
+          "street",
+          "building_number",
+          "zip",
+          "city",
+          "country",
+          "sic",
+          "rtgs_chf",
+          "ip_chf",
+          "eurosic",
+          "lsv_chf",
+          "lsv_eur",
+          "in_liquidation",
+          "merged",
+          "successor",
+          "valid_from",
+          "valid_to",
+          "active"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
   "/contacts": {
    "get": {
     "operationId": "contact_search",
@@ -3888,6 +5053,15 @@
        "type": "string"
       },
       "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[municipality]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on municipality; other operators as filter[municipality][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
       "name": "filter[country]",
@@ -4706,6 +5880,34 @@
                }
               ]
              },
+             "municipality": {
+              "title": "Municipality",
+              "description": "Municipality of the locality, from the postcode register (read only).",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.municipality"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "country": {
               "title": "Country",
               "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -5152,6 +6354,77 @@
                    "type": "null"
                   }
                  ]
+                },
+                "bank": {
+                 "description": "The bank of the IID in the SIX bank master.",
+                 "anyOf": [
+                  {
+                   "type": "object",
+                   "properties": {
+                    "id": {
+                     "type": "integer",
+                     "description": "Id of the entry in the bank master (bank.read)."
+                    },
+                    "iid": {
+                     "type": "integer",
+                     "description": "IID."
+                    },
+                    "name": {
+                     "description": "Name of the bank.",
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ]
+                    },
+                    "bic": {
+                     "description": "BIC.",
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ]
+                    }
+                   },
+                   "additionalProperties": false,
+                   "required": [
+                    "id",
+                    "iid"
+                   ]
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bank_notice": {
+                 "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+                 "anyOf": [
+                  {
+                   "type": "string",
+                   "enum": [
+                    "qr_iid",
+                    "merged",
+                    "invalid",
+                    "unknown"
+                   ],
+                   "x-atrion-labels": {
+                    "qr_iid": "qr_iid",
+                    "merged": "merged",
+                    "invalid": "invalid",
+                    "unknown": "unknown"
+                   }
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
                 }
                },
                "additionalProperties": false,
@@ -5431,6 +6704,7 @@
              "zip",
              "city",
              "canton",
+             "municipality",
              "country",
              "care_of",
              "po_box",
@@ -5856,6 +7130,77 @@
               {
                "type": "string",
                "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank": {
+             "description": "The bank of the IID in the SIX bank master.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the entry in the bank master (bank.read)."
+                },
+                "iid": {
+                 "type": "integer",
+                 "description": "IID."
+                },
+                "name": {
+                 "description": "Name of the bank.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bic": {
+                 "description": "BIC.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "id",
+                "iid"
+               ]
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank_notice": {
+             "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "qr_iid",
+                "merged",
+                "invalid",
+                "unknown"
+               ],
+               "x-atrion-labels": {
+                "qr_iid": "qr_iid",
+                "merged": "merged",
+                "invalid": "invalid",
+                "unknown": "unknown"
+               }
               },
               {
                "type": "null"
@@ -7152,6 +8497,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -7598,6 +8971,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -7877,6 +9321,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -8670,6 +10115,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -9116,6 +10589,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -9395,6 +10939,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -9794,6 +11339,77 @@
               {
                "type": "string",
                "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank": {
+             "description": "The bank of the IID in the SIX bank master.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the entry in the bank master (bank.read)."
+                },
+                "iid": {
+                 "type": "integer",
+                 "description": "IID."
+                },
+                "name": {
+                 "description": "Name of the bank.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bic": {
+                 "description": "BIC.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "id",
+                "iid"
+               ]
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank_notice": {
+             "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "qr_iid",
+                "merged",
+                "invalid",
+                "unknown"
+               ],
+               "x-atrion-labels": {
+                "qr_iid": "qr_iid",
+                "merged": "merged",
+                "invalid": "invalid",
+                "unknown": "unknown"
+               }
               },
               {
                "type": "null"
@@ -11061,6 +12677,34 @@
               }
              ]
             },
+            "municipality": {
+             "title": "Municipality",
+             "description": "Municipality of the locality, from the postcode register (read only).",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.municipality"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "country": {
              "title": "Country",
              "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -11507,6 +13151,77 @@
                   "type": "null"
                  }
                 ]
+               },
+               "bank": {
+                "description": "The bank of the IID in the SIX bank master.",
+                "anyOf": [
+                 {
+                  "type": "object",
+                  "properties": {
+                   "id": {
+                    "type": "integer",
+                    "description": "Id of the entry in the bank master (bank.read)."
+                   },
+                   "iid": {
+                    "type": "integer",
+                    "description": "IID."
+                   },
+                   "name": {
+                    "description": "Name of the bank.",
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ]
+                   },
+                   "bic": {
+                    "description": "BIC.",
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "id",
+                   "iid"
+                  ]
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "bank_notice": {
+                "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "qr_iid",
+                   "merged",
+                   "invalid",
+                   "unknown"
+                  ],
+                  "x-atrion-labels": {
+                   "qr_iid": "qr_iid",
+                   "merged": "merged",
+                   "invalid": "invalid",
+                   "unknown": "unknown"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
                }
               },
               "additionalProperties": false,
@@ -11786,6 +13501,7 @@
             "zip",
             "city",
             "canton",
+            "municipality",
             "country",
             "care_of",
             "po_box",
@@ -12594,6 +14310,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -13040,6 +14784,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -13319,6 +15134,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -14219,6 +16035,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -14665,6 +16509,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -14944,6 +16859,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -16043,6 +17959,10 @@
              "type": "integer",
              "description": "Deleted mandates."
             },
+            "teams": {
+             "type": "integer",
+             "description": "Deleted teams."
+            },
             "parties": {
              "type": "integer",
              "description": "Deleted parties."
@@ -16076,6 +17996,7 @@
            "required": [
             "memberships",
             "mandates",
+            "teams",
             "parties",
             "management_units",
             "communications",
@@ -34160,8 +36081,8 @@
   "/memberships/{id}/end": {
    "post": {
     "operationId": "membership_end",
-    "summary": "Ends a membership on a date with a reason.",
-    "description": "Ends a membership on a date with a reason. The membership stays in the history.",
+    "summary": "Ends a membership on a date with a reason, optionally with a successor.",
+    "description": "Ends a membership on a date with a reason, optionally with a successor. The membership stays in the history.",
     "tags": [
      "membership"
     ],
@@ -34223,6 +36144,81 @@
            "other": "Other"
           },
           "description": "Why it ends: id or code of atrion.master.membership.end.reason."
+         },
+         "successor": {
+          "type": "object",
+          "properties": {
+           "contact_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the contact who takes over."
+           },
+           "role": {
+            "anyOf": [
+             {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Id of the value."
+             },
+             {
+              "type": "string",
+              "description": "Code of the value.",
+              "enum": [
+               "owner",
+               "co_owner",
+               "spouse",
+               "partner",
+               "heir",
+               "flatmate",
+               "member"
+              ]
+             },
+             {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Id of the value."
+               }
+              },
+              "required": [
+               "id"
+              ],
+              "description": "A value as the API shows it; only id counts."
+             }
+            ],
+            "x-atrion-resource": "atrion.master.membership.role",
+            "x-atrion-labels": {
+             "owner": "Owner",
+             "co_owner": "Co-owner",
+             "spouse": "Spouse",
+             "partner": "Partner",
+             "heir": "Heir",
+             "flatmate": "Flatmate",
+             "member": "Member"
+            },
+            "description": "Role: id or code; default the role of the ended membership."
+           },
+           "share": {
+            "description": "Share 0 to 1.",
+            "anyOf": [
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             {
+              "type": "null"
+             }
+            ]
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "contact_id"
+          ],
+          "description": "Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: a community has at least two members, a person or company one."
          }
         },
         "additionalProperties": false,
@@ -34570,6 +36566,1520 @@
     ]
    }
   },
+  "/municipalities": {
+   "get": {
+    "operationId": "municipality_search",
+    "summary": "Searches municipalities by filter, free text and sort.",
+    "description": "Searches municipalities by filter, free text and sort. Returns one page and a cursor for the next.",
+    "tags": [
+     "municipality"
+    ],
+    "x-atrion-operation": "municipality.search",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "filter[bfs_number]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on bfs_number; other operators as filter[bfs_number][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[name]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[district]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on district; other operators as filter[district][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[canton]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[active]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "text",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "description": "Free text, searched in the name of the municipality."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "bfs_number",
+        "-bfs_number",
+        "name",
+        "-name",
+        "valid_from",
+        "-valid_from",
+        "id",
+        "-id"
+       ],
+       "x-atrion-labels": {
+        "bfs_number": "bfs_number",
+        "-bfs_number": "-bfs_number",
+        "name": "name",
+        "-name": "-name",
+        "valid_from": "valid_from",
+        "-valid_from": "-valid_from",
+        "id": "id",
+        "-id": "-id"
+       },
+       "default": "id"
+      },
+      "description": "Field to sort by; a leading minus sorts descending."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      },
+      "description": "Entries per page, at most 200."
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 500
+      },
+      "description": "next_cursor of the previous page, to get the next one."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "title": "ID",
+              "description": "Id of the municipality."
+             },
+             "bfs_number": {
+              "title": "BFS number",
+              "description": "BFS number of the municipality.",
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "title": "Name",
+              "description": "Name",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "short_name": {
+              "title": "Short name",
+              "description": "Short name",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "district": {
+              "title": "District",
+              "description": "District",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.district"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "canton": {
+              "title": "Canton",
+              "description": "Canton",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "res.country.state"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_from": {
+              "title": "Valid from",
+              "description": "Valid from",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_to": {
+              "title": "Valid until",
+              "description": "Valid until",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "successor": {
+              "title": "Successor",
+              "description": "Municipality it merged into.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.municipality"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "mutation_number": {
+              "title": "Mutation number",
+              "description": "BFS mutation that ended it.",
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "active": {
+              "type": "boolean",
+              "title": "Active",
+              "description": "False when the entry is no longer valid (archived)."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "bfs_number",
+             "name",
+             "short_name",
+             "district",
+             "canton",
+             "valid_from",
+             "valid_to",
+             "successor",
+             "mutation_number",
+             "active"
+            ]
+           },
+           "description": "The municipality entries found."
+          },
+          "next_cursor": {
+           "title": "Next cursor",
+           "description": "Cursor of the next page, null on the last.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "total": {
+           "type": "integer",
+           "title": "Total",
+           "description": "Number of entries matching, over all pages."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "items",
+          "total"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/municipalities/{id}": {
+   "get": {
+    "operationId": "municipality_read",
+    "summary": "Reads one municipality by its id with all fields the API shows.",
+    "description": "Reads one municipality by its id with all fields the API shows.",
+    "tags": [
+     "municipality"
+    ],
+    "x-atrion-operation": "municipality.read",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of the record."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer",
+           "title": "ID",
+           "description": "Id of the municipality."
+          },
+          "bfs_number": {
+           "title": "BFS number",
+           "description": "BFS number of the municipality.",
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "name": {
+           "title": "Name",
+           "description": "Name",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "short_name": {
+           "title": "Short name",
+           "description": "Short name",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "district": {
+           "title": "District",
+           "description": "District",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.district"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "canton": {
+           "title": "Canton",
+           "description": "Canton",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "res.country.state"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_from": {
+           "title": "Valid from",
+           "description": "Valid from",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_to": {
+           "title": "Valid until",
+           "description": "Valid until",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "successor": {
+           "title": "Successor",
+           "description": "Municipality it merged into.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "mutation_number": {
+           "title": "Mutation number",
+           "description": "BFS mutation that ended it.",
+           "anyOf": [
+            {
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "active": {
+           "type": "boolean",
+           "title": "Active",
+           "description": "False when the entry is no longer valid (archived)."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "id",
+          "bfs_number",
+          "name",
+          "short_name",
+          "district",
+          "canton",
+          "valid_from",
+          "valid_to",
+          "successor",
+          "mutation_number",
+          "active"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/op/bank.lookup_iban": {
+   "post": {
+    "operationId": "bank_lookup_iban",
+    "summary": "Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks.",
+    "description": "Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks. Changes nothing.",
+    "tags": [
+     "master_data"
+    ],
+    "x-atrion-operation": "bank.lookup_iban",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "iban": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "IBAN or QR-IBAN, with or without spaces."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "iban"
+        ]
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 128
+      },
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409."
+     },
+     {
+      "name": "atrion-Import-Run",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "iban": {
+           "type": "string",
+           "description": "The IBAN without spaces."
+          },
+          "iid": {
+           "type": "integer",
+           "description": "IID, positions 5 to 9 of the IBAN."
+          },
+          "bank": {
+           "description": "Entry of the bank master.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "title": "ID",
+               "description": "Id of the bank of the bank master."
+              },
+              "iid": {
+               "title": "IID",
+               "description": "IID (formerly clearing number).",
+               "anyOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "name": {
+               "title": "Name",
+               "description": "Name",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "bic": {
+               "title": "BIC",
+               "description": "BIC (owned by SWIFT).",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "type": {
+               "title": "Type",
+               "description": "Type",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "enum": [
+                  "headquarters",
+                  "main_branch",
+                  "qr_iid"
+                 ],
+                 "x-atrion-labels": {
+                  "headquarters": "Headquarters",
+                  "main_branch": "Main branch",
+                  "qr_iid": "QR-IID"
+                 }
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "qr_iid": {
+               "type": "boolean",
+               "title": "QR-IID",
+               "description": "IIDs 30000 to 31999 are QR-IIDs: QR-IBANs for QR-bills with a QR reference only."
+              },
+              "qr_iid_bank": {
+               "title": "QR-IID of",
+               "description": "For a QR-IID: the bank it is allocated to.",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "headquarters": {
+               "title": "Headquarters",
+               "description": "Headquarters",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "sic_iid": {
+               "title": "SIC IID",
+               "description": "SIC IID",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "street": {
+               "title": "Street",
+               "description": "Street",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "building_number": {
+               "title": "Building Number",
+               "description": "Building Number",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "zip": {
+               "title": "Postcode",
+               "description": "Postcode",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "city": {
+               "title": "City",
+               "description": "City",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "country": {
+               "title": "Country",
+               "description": "Country",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the value."
+                  },
+                  "code": {
+                   "type": "string",
+                   "description": "Fixed code of the value."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Label of the value."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "code",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "res.country"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "sic": {
+               "type": "boolean",
+               "title": "SIC",
+               "description": "SIC"
+              },
+              "rtgs_chf": {
+               "type": "boolean",
+               "title": "RTGS customer payments CHF",
+               "description": "RTGS customer payments CHF"
+              },
+              "ip_chf": {
+               "type": "boolean",
+               "title": "Instant payments CHF",
+               "description": "Instant payments CHF"
+              },
+              "eurosic": {
+               "type": "boolean",
+               "title": "euroSIC",
+               "description": "euroSIC"
+              },
+              "lsv_chf": {
+               "type": "boolean",
+               "title": "LSV+/BDD CHF",
+               "description": "LSV+/BDD CHF"
+              },
+              "lsv_eur": {
+               "type": "boolean",
+               "title": "LSV+/BDD EUR",
+               "description": "LSV+/BDD EUR"
+              },
+              "in_liquidation": {
+               "type": "boolean",
+               "title": "In Liquidation",
+               "description": "In Liquidation"
+              },
+              "merged": {
+               "type": "boolean",
+               "title": "Merged",
+               "description": "Merged"
+              },
+              "successor": {
+               "title": "Successor",
+               "description": "Bank it merged into.",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "valid_from": {
+               "title": "Valid From",
+               "description": "Valid From",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "format": "date"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "valid_to": {
+               "title": "Valid To",
+               "description": "Valid To",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "format": "date"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "active": {
+               "type": "boolean",
+               "title": "Active",
+               "description": "False when the entry is no longer valid (archived)."
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "iid",
+              "name",
+              "bic",
+              "type",
+              "qr_iid",
+              "qr_iid_bank",
+              "headquarters",
+              "sic_iid",
+              "street",
+              "building_number",
+              "zip",
+              "city",
+              "country",
+              "sic",
+              "rtgs_chf",
+              "ip_chf",
+              "eurosic",
+              "lsv_chf",
+              "lsv_eur",
+              "in_liquidation",
+              "merged",
+              "successor",
+              "valid_from",
+              "valid_to",
+              "active"
+             ]
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "paying_bank": {
+           "description": "Entry of the bank master.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "title": "ID",
+               "description": "Id of the bank of the bank master."
+              },
+              "iid": {
+               "title": "IID",
+               "description": "IID (formerly clearing number).",
+               "anyOf": [
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "name": {
+               "title": "Name",
+               "description": "Name",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "bic": {
+               "title": "BIC",
+               "description": "BIC (owned by SWIFT).",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "type": {
+               "title": "Type",
+               "description": "Type",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "enum": [
+                  "headquarters",
+                  "main_branch",
+                  "qr_iid"
+                 ],
+                 "x-atrion-labels": {
+                  "headquarters": "Headquarters",
+                  "main_branch": "Main branch",
+                  "qr_iid": "QR-IID"
+                 }
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "qr_iid": {
+               "type": "boolean",
+               "title": "QR-IID",
+               "description": "IIDs 30000 to 31999 are QR-IIDs: QR-IBANs for QR-bills with a QR reference only."
+              },
+              "qr_iid_bank": {
+               "title": "QR-IID of",
+               "description": "For a QR-IID: the bank it is allocated to.",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "headquarters": {
+               "title": "Headquarters",
+               "description": "Headquarters",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "sic_iid": {
+               "title": "SIC IID",
+               "description": "SIC IID",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "street": {
+               "title": "Street",
+               "description": "Street",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "building_number": {
+               "title": "Building Number",
+               "description": "Building Number",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "zip": {
+               "title": "Postcode",
+               "description": "Postcode",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "city": {
+               "title": "City",
+               "description": "City",
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "country": {
+               "title": "Country",
+               "description": "Country",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the value."
+                  },
+                  "code": {
+                   "type": "string",
+                   "description": "Fixed code of the value."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Label of the value."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "code",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "res.country"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "sic": {
+               "type": "boolean",
+               "title": "SIC",
+               "description": "SIC"
+              },
+              "rtgs_chf": {
+               "type": "boolean",
+               "title": "RTGS customer payments CHF",
+               "description": "RTGS customer payments CHF"
+              },
+              "ip_chf": {
+               "type": "boolean",
+               "title": "Instant payments CHF",
+               "description": "Instant payments CHF"
+              },
+              "eurosic": {
+               "type": "boolean",
+               "title": "euroSIC",
+               "description": "euroSIC"
+              },
+              "lsv_chf": {
+               "type": "boolean",
+               "title": "LSV+/BDD CHF",
+               "description": "LSV+/BDD CHF"
+              },
+              "lsv_eur": {
+               "type": "boolean",
+               "title": "LSV+/BDD EUR",
+               "description": "LSV+/BDD EUR"
+              },
+              "in_liquidation": {
+               "type": "boolean",
+               "title": "In Liquidation",
+               "description": "In Liquidation"
+              },
+              "merged": {
+               "type": "boolean",
+               "title": "Merged",
+               "description": "Merged"
+              },
+              "successor": {
+               "title": "Successor",
+               "description": "Bank it merged into.",
+               "anyOf": [
+                {
+                 "type": "object",
+                 "properties": {
+                  "id": {
+                   "type": "integer",
+                   "description": "Id of the linked record."
+                  },
+                  "name": {
+                   "type": "string",
+                   "description": "Display name of the linked record."
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "name"
+                 ],
+                 "additionalProperties": false,
+                 "x-atrion-resource": "l10n_ch.bank"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "valid_from": {
+               "title": "Valid From",
+               "description": "Valid From",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "format": "date"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "valid_to": {
+               "title": "Valid To",
+               "description": "Valid To",
+               "anyOf": [
+                {
+                 "type": "string",
+                 "format": "date"
+                },
+                {
+                 "type": "null"
+                }
+               ]
+              },
+              "active": {
+               "type": "boolean",
+               "title": "Active",
+               "description": "False when the entry is no longer valid (archived)."
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "iid",
+              "name",
+              "bic",
+              "type",
+              "qr_iid",
+              "qr_iid_bank",
+              "headquarters",
+              "sic_iid",
+              "street",
+              "building_number",
+              "zip",
+              "city",
+              "country",
+              "sic",
+              "rtgs_chf",
+              "ip_chf",
+              "eurosic",
+              "lsv_chf",
+              "lsv_eur",
+              "in_liquidation",
+              "merged",
+              "successor",
+              "valid_from",
+              "valid_to",
+              "active"
+             ]
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "notice": {
+           "description": "qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "qr_iid",
+              "merged",
+              "invalid",
+              "unknown"
+             ],
+             "x-atrion-labels": {
+              "qr_iid": "qr_iid",
+              "merged": "merged",
+              "invalid": "invalid",
+              "unknown": "unknown"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "notice_text": {
+           "description": "The notice as a sentence.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "iban",
+          "iid"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
   "/op/data.go_live": {
    "post": {
     "operationId": "data_go_live",
@@ -34792,6 +38302,10 @@
              "type": "integer",
              "description": "Deleted mandates."
             },
+            "teams": {
+             "type": "integer",
+             "description": "Deleted teams."
+            },
             "parties": {
              "type": "integer",
              "description": "Deleted parties."
@@ -34825,6 +38339,7 @@
            "required": [
             "memberships",
             "mandates",
+            "teams",
             "parties",
             "management_units",
             "communications",
@@ -35770,6 +39285,15 @@
       "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[municipality]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on municipality; other operators as filter[municipality][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "filter[country]",
       "in": "query",
       "required": false,
@@ -36189,6 +39713,34 @@
                 ],
                 "additionalProperties": false,
                 "x-atrion-resource": "res.country.state"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "municipality": {
+              "title": "Municipality",
+              "description": "Municipality of the locality, from the postcode register (read only).",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.municipality"
                },
                {
                 "type": "null"
@@ -36636,6 +40188,77 @@
                    "type": "null"
                   }
                  ]
+                },
+                "bank": {
+                 "description": "The bank of the IID in the SIX bank master.",
+                 "anyOf": [
+                  {
+                   "type": "object",
+                   "properties": {
+                    "id": {
+                     "type": "integer",
+                     "description": "Id of the entry in the bank master (bank.read)."
+                    },
+                    "iid": {
+                     "type": "integer",
+                     "description": "IID."
+                    },
+                    "name": {
+                     "description": "Name of the bank.",
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ]
+                    },
+                    "bic": {
+                     "description": "BIC.",
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ]
+                    }
+                   },
+                   "additionalProperties": false,
+                   "required": [
+                    "id",
+                    "iid"
+                   ]
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bank_notice": {
+                 "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+                 "anyOf": [
+                  {
+                   "type": "string",
+                   "enum": [
+                    "qr_iid",
+                    "merged",
+                    "invalid",
+                    "unknown"
+                   ],
+                   "x-atrion-labels": {
+                    "qr_iid": "qr_iid",
+                    "merged": "merged",
+                    "invalid": "invalid",
+                    "unknown": "unknown"
+                   }
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
                 }
                },
                "additionalProperties": false,
@@ -36892,6 +40515,7 @@
              "zip",
              "city",
              "canton",
+             "municipality",
              "country",
              "care_of",
              "po_box",
@@ -37316,6 +40940,77 @@
               {
                "type": "string",
                "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank": {
+             "description": "The bank of the IID in the SIX bank master.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the entry in the bank master (bank.read)."
+                },
+                "iid": {
+                 "type": "integer",
+                 "description": "IID."
+                },
+                "name": {
+                 "description": "Name of the bank.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bic": {
+                 "description": "BIC.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "id",
+                "iid"
+               ]
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank_notice": {
+             "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "qr_iid",
+                "merged",
+                "invalid",
+                "unknown"
+               ],
+               "x-atrion-labels": {
+                "qr_iid": "qr_iid",
+                "merged": "merged",
+                "invalid": "invalid",
+                "unknown": "unknown"
+               }
               },
               {
                "type": "null"
@@ -38058,6 +41753,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -38499,6 +42222,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -38755,6 +42549,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -39164,6 +42959,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -39605,6 +43428,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -39861,6 +43755,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -40259,6 +44154,77 @@
               {
                "type": "string",
                "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank": {
+             "description": "The bank of the IID in the SIX bank master.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the entry in the bank master (bank.read)."
+                },
+                "iid": {
+                 "type": "integer",
+                 "description": "IID."
+                },
+                "name": {
+                 "description": "Name of the bank.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "bic": {
+                 "description": "BIC.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "id",
+                "iid"
+               ]
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "bank_notice": {
+             "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "qr_iid",
+                "merged",
+                "invalid",
+                "unknown"
+               ],
+               "x-atrion-labels": {
+                "qr_iid": "qr_iid",
+                "merged": "merged",
+                "invalid": "invalid",
+                "unknown": "unknown"
+               }
               },
               {
                "type": "null"
@@ -40839,6 +44805,34 @@
               }
              ]
             },
+            "municipality": {
+             "title": "Municipality",
+             "description": "Municipality of the locality, from the postcode register (read only).",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.municipality"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "country": {
              "title": "Country",
              "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -41280,6 +45274,77 @@
                   "type": "null"
                  }
                 ]
+               },
+               "bank": {
+                "description": "The bank of the IID in the SIX bank master.",
+                "anyOf": [
+                 {
+                  "type": "object",
+                  "properties": {
+                   "id": {
+                    "type": "integer",
+                    "description": "Id of the entry in the bank master (bank.read)."
+                   },
+                   "iid": {
+                    "type": "integer",
+                    "description": "IID."
+                   },
+                   "name": {
+                    "description": "Name of the bank.",
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ]
+                   },
+                   "bic": {
+                    "description": "BIC.",
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "id",
+                   "iid"
+                  ]
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "bank_notice": {
+                "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "qr_iid",
+                   "merged",
+                   "invalid",
+                   "unknown"
+                  ],
+                  "x-atrion-labels": {
+                   "qr_iid": "qr_iid",
+                   "merged": "merged",
+                   "invalid": "invalid",
+                   "unknown": "unknown"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
                }
               },
               "additionalProperties": false,
@@ -41536,6 +45601,7 @@
             "zip",
             "city",
             "canton",
+            "municipality",
             "country",
             "care_of",
             "po_box",
@@ -41954,6 +46020,34 @@
              ],
              "additionalProperties": false,
              "x-atrion-resource": "res.country.state"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
             },
             {
              "type": "null"
@@ -42401,6 +46495,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -42657,6 +46822,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -43173,6 +47339,34 @@
             }
            ]
           },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality of the locality, from the postcode register (read only).",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "country": {
            "title": "Country",
            "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
@@ -43614,6 +47808,77 @@
                 "type": "null"
                }
               ]
+             },
+             "bank": {
+              "description": "The bank of the IID in the SIX bank master.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the entry in the bank master (bank.read)."
+                 },
+                 "iid": {
+                  "type": "integer",
+                  "description": "IID."
+                 },
+                 "name": {
+                  "description": "Name of the bank.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 },
+                 "bic": {
+                  "description": "BIC.",
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "iid"
+                ]
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "bank_notice": {
+              "description": "Read only, ignored on input. qr_iid: QR-IBAN, only for QR-bills; merged: the bank merged, ask for the new IBAN; invalid: the bank is no longer valid; unknown: the IID is not in the bank master.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "qr_iid",
+                 "merged",
+                 "invalid",
+                 "unknown"
+                ],
+                "x-atrion-labels": {
+                 "qr_iid": "qr_iid",
+                 "merged": "merged",
+                 "invalid": "invalid",
+                 "unknown": "unknown"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -43870,6 +48135,7 @@
           "zip",
           "city",
           "canton",
+          "municipality",
           "country",
           "care_of",
           "po_box",
@@ -43883,6 +48149,819 @@
           "bank_accounts",
           "addresses",
           "members"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/postal_codes": {
+   "get": {
+    "operationId": "postal_code_search",
+    "summary": "Searches postal codes by filter, free text and sort.",
+    "description": "Searches postal codes by filter, free text and sort. Returns one page and a cursor for the next.",
+    "tags": [
+     "postal_code"
+    ],
+    "x-atrion-operation": "postal_code.search",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "filter[zip]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on zip; other operators as filter[zip][<operator>]: =, in, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[additional_number]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on additional_number; other operators as filter[additional_number][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[name]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[canton]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[country]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on country; other operators as filter[country][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[municipality]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on municipality; other operators as filter[municipality][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[language]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on language; other operators as filter[language][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[active]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "text",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "description": "Free text, searched in the name of the postal code."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "zip",
+        "-zip",
+        "name",
+        "-name",
+        "valid_from",
+        "-valid_from",
+        "id",
+        "-id"
+       ],
+       "x-atrion-labels": {
+        "zip": "zip",
+        "-zip": "-zip",
+        "name": "name",
+        "-name": "-name",
+        "valid_from": "valid_from",
+        "-valid_from": "-valid_from",
+        "id": "id",
+        "-id": "-id"
+       },
+       "default": "id"
+      },
+      "description": "Field to sort by; a leading minus sorts descending."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      },
+      "description": "Entries per page, at most 200."
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 500
+      },
+      "description": "next_cursor of the previous page, to get the next one."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "title": "ID",
+              "description": "Id of the postal code."
+             },
+             "zip": {
+              "title": "Zip",
+              "description": "Postcode, 4 digits.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "additional_number": {
+              "title": "Additional number",
+              "description": "Additional number of the postcode (8000-00).",
+              "anyOf": [
+               {
+                "type": "string",
+                "maxLength": 2
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "title": "Name",
+              "description": "Locality.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "canton": {
+              "title": "State",
+              "description": "State",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "res.country.state"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "country": {
+              "title": "Country",
+              "description": "Country",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the value."
+                 },
+                 "code": {
+                  "type": "string",
+                  "description": "Fixed code of the value."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Label of the value."
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "res.country"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "municipality": {
+              "title": "Municipality",
+              "description": "Municipality with the largest share of the addresses.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.municipality"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "municipalities": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.municipality"
+              },
+              "title": "All municipalities",
+              "description": "All municipalities the locality spans."
+             },
+             "language": {
+              "title": "Language",
+              "description": "Language",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "de",
+                 "fr",
+                 "it",
+                 "rm",
+                 "multiple"
+                ],
+                "x-atrion-labels": {
+                 "de": "German",
+                 "fr": "French",
+                 "it": "Italian",
+                 "rm": "Romansh",
+                 "multiple": "Several"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "coord_e": {
+              "title": "East (LV95)",
+              "description": "Centre, east coordinate (LV95).",
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "coord_n": {
+              "title": "North (LV95)",
+              "description": "Centre, north coordinate (LV95).",
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_from": {
+              "title": "Valid from",
+              "description": "Valid from",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "valid_to": {
+              "title": "Valid until",
+              "description": "Valid until",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "active": {
+              "type": "boolean",
+              "title": "Active",
+              "description": "False when the entry is no longer valid (archived)."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "zip",
+             "additional_number",
+             "name",
+             "canton",
+             "country",
+             "municipality",
+             "municipalities",
+             "language",
+             "coord_e",
+             "coord_n",
+             "valid_from",
+             "valid_to",
+             "active"
+            ]
+           },
+           "description": "The postal code entries found."
+          },
+          "next_cursor": {
+           "title": "Next cursor",
+           "description": "Cursor of the next page, null on the last.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "total": {
+           "type": "integer",
+           "title": "Total",
+           "description": "Number of entries matching, over all pages."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "items",
+          "total"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/postal_codes/{id}": {
+   "get": {
+    "operationId": "postal_code_read",
+    "summary": "Reads one postal code by its id with all fields the API shows.",
+    "description": "Reads one postal code by its id with all fields the API shows.",
+    "tags": [
+     "postal_code"
+    ],
+    "x-atrion-operation": "postal_code.read",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": true,
+    "x-atrion-group": "atrion.group_user",
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of the record."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "integer",
+           "title": "ID",
+           "description": "Id of the postal code."
+          },
+          "zip": {
+           "title": "Zip",
+           "description": "Postcode, 4 digits.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "additional_number": {
+           "title": "Additional number",
+           "description": "Additional number of the postcode (8000-00).",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 2
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "name": {
+           "title": "Name",
+           "description": "Locality.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "canton": {
+           "title": "State",
+           "description": "State",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "res.country.state"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "country": {
+           "title": "Country",
+           "description": "Country",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the value."
+              },
+              "code": {
+               "type": "string",
+               "description": "Fixed code of the value."
+              },
+              "name": {
+               "type": "string",
+               "description": "Label of the value."
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "res.country"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "municipality": {
+           "title": "Municipality",
+           "description": "Municipality with the largest share of the addresses.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "municipalities": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "l10n_ch.municipality"
+           },
+           "title": "All municipalities",
+           "description": "All municipalities the locality spans."
+          },
+          "language": {
+           "title": "Language",
+           "description": "Language",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "de",
+              "fr",
+              "it",
+              "rm",
+              "multiple"
+             ],
+             "x-atrion-labels": {
+              "de": "German",
+              "fr": "French",
+              "it": "Italian",
+              "rm": "Romansh",
+              "multiple": "Several"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "coord_e": {
+           "title": "East (LV95)",
+           "description": "Centre, east coordinate (LV95).",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "coord_n": {
+           "title": "North (LV95)",
+           "description": "Centre, north coordinate (LV95).",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_from": {
+           "title": "Valid from",
+           "description": "Valid from",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "valid_to": {
+           "title": "Valid until",
+           "description": "Valid until",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "active": {
+           "type": "boolean",
+           "title": "Active",
+           "description": "False when the entry is no longer valid (archived)."
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "id",
+          "zip",
+          "additional_number",
+          "name",
+          "canton",
+          "country",
+          "municipality",
+          "municipalities",
+          "language",
+          "coord_e",
+          "coord_n",
+          "valid_from",
+          "valid_to",
+          "active"
          ]
         }
        }
@@ -43984,6 +49063,33 @@
        "type": "string"
       },
       "description": "Filter on clerk_user; other operators as filter[clerk_user][<operator>]: =, in, is_null. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[import_source]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_source; other operators as filter[import_source][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[import_internal_key]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_internal_key; other operators as filter[import_internal_key][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[import_reference]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_reference; other operators as filter[import_reference][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
       "name": "text",
@@ -44246,6 +49352,65 @@
                 "type": "null"
                }
               ]
+             },
+             "import_source": {
+              "title": "Import source",
+              "description": "Legacy system this record was imported from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "Rimo R5",
+                 "immotop2": "ImmoTop2",
+                 "other": "Other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "title": "Internal import key",
+              "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "title": "Import reference",
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "title": "Imported on",
+              "description": "Imported on",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -44261,7 +49426,11 @@
              "management_units",
              "phone",
              "email",
-             "mandate_count"
+             "mandate_count",
+             "import_source",
+             "import_internal_key",
+             "import_reference",
+             "import_date"
             ]
            },
            "description": "The team entries found."
@@ -44403,6 +49572,37 @@
           "type": "string",
           "title": "E-mail",
           "description": "E-mail"
+         },
+         "import_source": {
+          "type": "string",
+          "enum": [
+           "rimo_r5",
+           "immotop2",
+           "other"
+          ],
+          "x-atrion-labels": {
+           "rimo_r5": "Rimo R5",
+           "immotop2": "ImmoTop2",
+           "other": "Other"
+          },
+          "title": "Import source",
+          "description": "Legacy system this record was imported from."
+         },
+         "import_internal_key": {
+          "type": "string",
+          "title": "Internal import key",
+          "description": "Key of the record inside the legacy system, e.g. its database id or UUID."
+         },
+         "import_reference": {
+          "type": "string",
+          "title": "Import reference",
+          "description": "Number users saw in the legacy system."
+         },
+         "import_date": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Imported on",
+          "description": "Imported on"
          }
         },
         "additionalProperties": false,
@@ -44647,6 +49847,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -44662,7 +49921,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }
@@ -44934,6 +50197,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -44949,7 +50271,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }
@@ -45318,6 +50644,65 @@
                "type": "null"
               }
              ]
+            },
+            "import_source": {
+             "title": "Import source",
+             "description": "Legacy system this record was imported from.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "rimo_r5",
+                "immotop2",
+                "other"
+               ],
+               "x-atrion-labels": {
+                "rimo_r5": "Rimo R5",
+                "immotop2": "ImmoTop2",
+                "other": "Other"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_internal_key": {
+             "title": "Internal import key",
+             "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_reference": {
+             "title": "Import reference",
+             "description": "Number users saw in the legacy system.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_date": {
+             "title": "Imported on",
+             "description": "Imported on",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
             }
            },
            "additionalProperties": false,
@@ -45333,7 +50718,11 @@
             "management_units",
             "phone",
             "email",
-            "mandate_count"
+            "mandate_count",
+            "import_source",
+            "import_internal_key",
+            "import_reference",
+            "import_date"
            ]
           },
           {
@@ -45620,6 +51009,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -45635,7 +51083,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }

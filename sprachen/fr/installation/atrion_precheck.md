@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
 version: 20.0.1.1.0
-quelle: 7ce28c6
+quelle: c689e49
 description: "App Contrôle préalable atrion : vérifie si une base de données Odoo a tout ce dont atrion a besoin et montre ce qui manque encore."
 ---
 
@@ -22,10 +22,10 @@ Il vérifie entre autres :
 | Domaine | Ce qui est vérifié |
 |---|---|
 | Odoo | Version et édition |
-| Modules | Tous les modules Odoo dont atrion a besoin |
+| Modules | Tous les modules Odoo dont atrion a besoin, y compris [Localités et communes](../benutzer/stammdaten/l10n_ch_locality.md) et le [répertoire des banques](../benutzer/stammdaten/l10n_ch_bank_master.md) |
 | Base de données | Version, extension pgvector pour les fonctions d'IA et droits pour le journal des modifications |
 | Documents PDF | Si les lettres et les factures QR peuvent être créées |
-| Langues et société | Allemand, français, italien et anglais ; société en Suisse en francs suisses |
+| Langues et société | Allemand, français, italien et anglais ; société en Suisse en francs suisses ; si les numéros postaux, les communes et le répertoire des banques sont chargés et datent de 45 jours au plus (sinon un avertissement) |
 
 ## Installation
 

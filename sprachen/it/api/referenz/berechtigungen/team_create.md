@@ -38,3 +38,7 @@ Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
 | `phone` | string |  | Telefono |
 | `email` | string |  | E-mail |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_date` | date-time |  | Importato il |

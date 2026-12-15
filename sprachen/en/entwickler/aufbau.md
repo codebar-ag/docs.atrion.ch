@@ -33,7 +33,9 @@ flowchart TB
 | `atrion_precheck` | Checks whether the Odoo instance has everything atrion needs. | Odoo |
 | `audit_trail` | Unchangeable log: changes, sign-ins, events, read access. | Odoo |
 | `partner_company_manual` | Every contact can be a company or a person, with or without a VAT number. | Odoo |
-| `atrion` | Mandates, parties, contacts, master data, operations. | the three above, `contacts`, `l10n_ch` |
+| `l10n_ch_locality` | Official postcodes (swisstopo), municipalities and districts (FSO), compared every month; locality, canton and municipality follow the postcode. Independent of atrion. | Odoo |
+| `l10n_ch_bank_master` | SIX bank master, compared every month; the bank of a bank account follows from the IBAN. Independent of atrion. | Odoo |
+| `atrion` | Mandates, parties, contacts, master data, operations; shows the registers under **Master data › Registers**. | the five above, `contacts`, `l10n_ch` |
 | `atrion_api` | REST, OAuth and MCP for the operations. | `atrion` |
 | `atrion_permissions` | Teams and which people work for which management unit. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Look and feel, and feedback from the interface. | Odoo |
