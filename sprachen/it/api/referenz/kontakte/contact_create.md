@@ -39,25 +39,25 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `first_name` | string |  | Nome |
 | `last_name` | string |  | Cognome |
 | `name_addition` | string |  | Riga supplementare nel blocco indirizzo. |
-| `nickname` | string |  | Nome d'uso |
+| `nickname` | string |  | Nome con cui la persona è chiamata (eCH-0011 callName). |
 | `academic_title` | string |  | Per esempio Dr. o Prof. |
-| `industry` | Valore: id o codice |  | Ramo o professione: id o codice di atrion.master.industry (dati di base). |
-| `gender` | Valore: id o codice (`female`, `male`, `other`) |  | Sesso |
+| `industry` | Valore: id o codice |  | Settore o professione: id o codice di res.partner.industry (dati di base). |
+| `gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso |
 | `date_of_birth` | date |  | Data di nascita |
 | `date_of_death` | date |  | Data di decesso |
 | `nationality` | Valore: id o codice |  | Nazionalità: id o codice ISO 3166 del paese, p. es. CH. |
-| `place_of_origin` | string |  | Luogo di attinenza |
+| `place_of_origin` | string |  | Per i cittadini svizzeri; più luoghi separati da virgola, il cantone di attinenza si riferisce al primo. |
 | `canton_of_origin` | Valore: id o codice |  | Cantone di attinenza |
-| `marital_status` | Valore: id o codice (`single`, `married`, `registered_partnership`, `divorced`, `widowed`) |  | Stato civile |
+| `marital_status` | Valore: id o codice (`single`, `married`, `widowed`, `divorced`, `unmarried`, `registered_partnership`, `dissolved_partnership`, `unknown`) |  | Stato civile |
 | `occupation` | string |  | Posizione lavorativa |
 | `employer` | string |  | Datore di lavoro |
-| `residence_permit` | Valore: id o codice (`l`, `b`, `c`, `ci`, `g`) |  | Permesso per stranieri |
+| `residence_permit` | Valore: id o codice (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Permesso per stranieri |
 | `residence_permit_until` | date |  | Permesso per stranieri valido fino al |
-| `legal_form` | Valore: id o codice (`ag`, `gmbh`, `cooperative`, `association`, `foundation`, `sole_proprietorship`, `partnership`, `public_body`, `other`) |  | Forma giuridica |
-| `business_uid` | string |  | Numero d'identificazione delle imprese (IDI), CHE-123.456.789. |
+| `legal_form` | Valore: id o codice (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Forma giuridica |
+| `business_uid` | string |  | Numero d'identificazione delle imprese (IDI), CHE-123.456.789. Conservato nell'identificativo CH_EN. |
 | `vat_number` | string |  | È possibile utilizzare '/' per indicare che il cliente non possiede un codice fiscale. |
-| `commercial_register` | string |  | Numero di registro di commercio |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `commercial_register` | string |  | Ad esempio CH-020.3.012.345-6. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `tags` | Elenco di Valore: id o codice |  | Etichette |
 | `note` | string |  | Note |
@@ -70,7 +70,7 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `canton` | Valore: id o codice |  | Stato |
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Casella postale |
+| `po_box` | string |  | Numero della casella postale. |
 | `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
 | `import_internal_key` | string |  | Chiave d'importazione interna |

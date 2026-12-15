@@ -37,7 +37,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `legal_owner.contact.first_name` | string |  | Prénom d'une personne. |
 | `legal_owner.contact.last_name` | string |  | Nom de famille d'une personne. |
 | `legal_owner.contact.is_company` | boolean |  | True pour une entreprise. |
-| `legal_owner.contact.gender` | Valeur : id ou code (`female`, `male`, `other`) |  | Sexe d'une personne : id ou code. |
+| `legal_owner.contact.gender` | Valeur : id ou code (`male`, `female`, `other`) |  | Sexe d'une personne : id ou code. |
 | `legal_owner.contact.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `legal_owner.contact.street` | string |  | Rue. |
 | `legal_owner.contact.house_number` | string |  | Numéro de maison. |
@@ -60,5 +60,5 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `vat_option` | boolean |  | Option TVA |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `team` | Valeur : id ou code |  | L'équipe qui s'occupe de ce mandat. |

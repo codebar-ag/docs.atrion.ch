@@ -13,6 +13,7 @@ Personen und Firmen mit ihren weiteren Adressen.
 [**contact_read** `GET /contacts/{id}` Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt.](contact_read.md)
 [**contact_update** `PATCH /contacts/{id}` Ändert Felder des Kontakts.](contact_update.md)
 [**contact_archive** `POST /contacts/{id}/archive` Archiviert einen Kontakt.](contact_archive.md)
+[**contact_merge** `POST /contacts/{id}/merge` Führt Duplikate mit der Zusammenführung von Odoo zu einem Kontakt zusammen: Mitgliedschaften, Adressen, Kommunikation, Bankkonten, Mandate und Verlauf gehen an den Kontakt, der bleibt, die Duplikate werden gelöscht.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse.](contact_move.md)
 [**address_search** `GET /addresses` Sucht Adressen nach Filter, Freitext und Sortierung.](address_search.md)
 [**address_create** `POST /addresses` Legt eine Adresse an.](address_create.md)

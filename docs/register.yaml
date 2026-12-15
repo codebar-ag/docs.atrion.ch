@@ -280,6 +280,15 @@
 - funktion: modul.partner_company_manual
   seite: benutzer/verwaltung/kontakte-und-parteien/partner_company_manual
   modul: partner_company_manual
+- funktion: modul.l10n_ch_person
+  seite: benutzer/verwaltung/kontakte-und-parteien/l10n_ch_person
+  modul: l10n_ch_person
+- funktion: modul.l10n_ch_company
+  seite: benutzer/verwaltung/kontakte-und-parteien/l10n_ch_company
+  modul: l10n_ch_company
+- funktion: modul.l10n_ch_address
+  seite: benutzer/verwaltung/kontakte-und-parteien/l10n_ch_address
+  modul: l10n_ch_address
 - funktion: modul.atrion_api
   seite: api/atrion_api
   modul: atrion_api

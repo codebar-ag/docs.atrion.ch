@@ -14,4 +14,7 @@ Ein **Kontakt** ist eine Person oder Firma. Eine **Partei** fasst Kontakte zusam
 [**Parteien ansehen** Mitglieder einer Partei mit Rolle und Anteil.](parteien.md)
 [**Firma oder Person wählen** Einen Kontakt als Firma führen, auch ohne Mehrwertsteuernummer.](firma-oder-person.md)
 [**App Firma oder Person** Was die App kann, Installation und Rechte.](partner_company_manual.md)
+[**App Schweizer Personendaten** Geburtsdatum, Heimatort, Zivilstand, Ausländerausweis und Anrede.](l10n_ch_person.md)
+[**App Schweizer Firmendaten** UID, Handelsregisternummer und Rechtsform.](l10n_ch_company.md)
+[**App Schweizer Adressen** Adressblock nach der Post, Adressarten und Umzüge.](l10n_ch_address.md)
 </div>

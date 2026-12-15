@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_end (POST /memberships/{id}/end): Termina un'appartenenza a una data con un motivo."
+description: "atrion API membership_end (POST /memberships/{id}/end): Termina un'appartenenza a una data con un motivo, facoltativamente con un successore."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_end (POST /memberships/{id}/end): Termina un
 
 `POST /api/atrion/v1/memberships/{id}/end`
 
-Termina un'appartenenza a una data con un motivo. L'appartenenza resta nella cronologia.
+Termina un'appartenenza a una data con un motivo, facoltativamente con un successore. L'appartenenza resta nello storico.
 
 | Proprietà | Valore |
 |---|---|
@@ -31,3 +31,7 @@ Termina un'appartenenza a una data con un motivo. L'appartenenza resta nella cro
 |---|---|---|---|
 | `date_end` | date | sì | Ultimo giorno dell'appartenenza. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) | sì | Perché termina: id o codice di atrion.master.membership.end.reason. |
+| `successor` | object |  | Chi subentra dal giorno dopo date_end. Necessario quando la parte scenderebbe altrimenti sotto il suo minimo: una comunione ha almeno due membri, una persona o azienda uno. |
+| `successor.contact_id` | integer | sì | Id del contatto che subentra. |
+| `successor.role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Ruolo: id o codice; per default il ruolo dell'appartenenza terminata. |
+| `successor.share` | number o null |  | Quota da 0 a 1. |

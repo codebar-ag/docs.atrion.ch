@@ -37,7 +37,7 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `legal_owner.contact.first_name` | string |  | First name of a person. |
 | `legal_owner.contact.last_name` | string |  | Last name of a person. |
 | `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.gender` | Value: id or code (`female`, `male`, `other`) |  | Gender of a person: id or code. |
+| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
 | `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.contact.street` | string |  | Street. |
 | `legal_owner.contact.house_number` | string |  | House number. |
@@ -60,5 +60,5 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `vat_option` | boolean |  | Opted for VAT |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `team` | Value: id or code |  | The team that looks after this mandate. |

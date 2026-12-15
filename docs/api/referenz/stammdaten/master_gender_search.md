@@ -26,4 +26,4 @@ Sucht Geschlechter nach Filter, Freitext und Sortierung. Gibt eine Seite und ein
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[code]`, `filter[name]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[code]`, `filter[name]`, `filter[active]`, `filter[official_code]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

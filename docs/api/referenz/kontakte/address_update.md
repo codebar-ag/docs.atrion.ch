@@ -30,7 +30,7 @@ description: "atrion API address_update (PATCH /addresses/{id}): Ändert Felder 
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `type` | Wert: Id oder Code (`invoice`, `delivery`, `other`, `correspondence`, `payout`) |  | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
+| `type` | Wert: Id oder Code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
 | `name` | string |  | Name des Empfängers, falls abweichend. |
 | `street` | string |  | Strassenname |
 | `house_number` | string |  | Haus |
@@ -41,7 +41,7 @@ description: "atrion API address_update (PATCH /addresses/{id}): Ändert Felder 
 | `canton` | Wert: Id oder Code |  | Status |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Postfach |
+| `po_box` | string |  | Nummer des Postfachs. |
 | `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
 | `date_start` | date |  | Gültig ab |
 | `date_end` | date |  | Gültig bis |

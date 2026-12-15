@@ -1,5 +1,5 @@
 ---
-description: "atrion API membership_end (POST /memberships/{id}/end): Ends a membership on a date with a reason."
+description: "atrion API membership_end (POST /memberships/{id}/end): Ends a membership on a date with a reason, optionally with a successor."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API membership_end (POST /memberships/{id}/end): Ends a mem
 
 `POST /api/atrion/v1/memberships/{id}/end`
 
-Ends a membership on a date with a reason. The membership stays in the history.
+Ends a membership on a date with a reason, optionally with a successor. The membership stays in the history.
 
 | Property | Value |
 |---|---|
@@ -31,3 +31,7 @@ Ends a membership on a date with a reason. The membership stays in the history.
 |---|---|---|---|
 | `date_end` | date | yes | Last day of the membership. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) | yes | Why it ends: id or code of atrion.master.membership.end.reason. |
+| `successor` | object |  | Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: a community has at least two members, a person or company one. |
+| `successor.contact_id` | integer | yes | Id of the contact who takes over. |
+| `successor.role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Role: id or code; default the role of the ended membership. |
+| `successor.share` | number or null |  | Share 0 to 1. |

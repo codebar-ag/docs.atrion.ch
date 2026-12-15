@@ -19,5 +19,5 @@ Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.
 [**membership_create** `POST /memberships` Crée une affiliation.](membership_create.md)
 [**membership_read** `GET /memberships/{id}` Lit une affiliation par son id, avec tous les champs que l'API affiche.](membership_read.md)
 [**membership_correct** `POST /memberships/{id}/correct` Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une note obligatoire.](membership_correct.md)
-[**membership_end** `POST /memberships/{id}/end` Met fin à une affiliation à une date avec un motif.](membership_end.md)
+[**membership_end** `POST /memberships/{id}/end` Termine une affiliation à une date avec un motif, éventuellement avec un successeur.](membership_end.md)
 </div>

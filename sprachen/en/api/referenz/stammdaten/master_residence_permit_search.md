@@ -26,4 +26,4 @@ Searches master residence permits by filter, free text and sort. Returns one pag
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[code]`, `filter[name]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[code]`, `filter[name]`, `filter[active]`, `filter[official_code]`. Operators as `filter[field][operator]`, several values separated by commas.

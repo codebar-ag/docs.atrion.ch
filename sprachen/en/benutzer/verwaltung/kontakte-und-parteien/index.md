@@ -14,4 +14,7 @@ A **contact** is a person or company. A **party** brings contacts together, for 
 [**Viewing parties** Members of a party with role and share.](parteien.md)
 [**Company or person** Keep a contact as a company, even without a VAT number.](firma-oder-person.md)
 [**Company or Person app** What the app does, installation and access rights.](partner_company_manual.md)
+[**Swiss personal data app** Date of birth, place of origin, marital status, residence permit and salutation.](l10n_ch_person.md)
+[**Swiss company data app** UID, commercial register number and legal form.](l10n_ch_company.md)
+[**Swiss addresses app** Address block by Swiss Post, address types and moves.](l10n_ch_address.md)
 </div>
