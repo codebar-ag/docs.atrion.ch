@@ -1,0 +1,66 @@
+---
+modul: l10n_ch_bank_master
+version: 20.0.1.0.0
+quelle: cef81a4
+description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
+---
+
+# Bankenstamm
+
+Alle Banken und Finanzinstitute der Schweiz und von Liechtenstein aus dem Bankenstamm von SIX, jeden Monat aktuell. Aus der IBAN eines Bankkontos folgt die Bank.
+
+## Zweck
+
+Jede Schweizer und Liechtensteiner IBAN enthält an der 5. bis 9. Stelle die Nummer ihrer Bank, die IID (früher Bankenclearing-Nummer). Der Bankenstamm von SIX nennt zu jeder IID den Namen, die Adresse, den BIC und die Teilnahme am Zahlungsverkehr. Fusioniert eine Bank, steht die Nachfolgerin darin.
+
+Erfasst du bei einem Kontakt ein Bankkonto mit Schweizer oder Liechtensteiner IBAN, setzt atrion die Bank, ihren Namen, den BIC, die Adresse und die Clearing-Nummer selbst. Ein Hinweis beim Bankkonto zeigt, wenn etwas zu beachten ist:
+
+| Hinweis | Bedeutung |
+|---|---|
+| QR-IBAN | Die IBAN ist eine QR-IBAN und dient nur dem Empfang von Zahlungen mit QR-Referenz. Als Bank gilt die Bank, der die QR-IID gehört. |
+| Bank fusioniert | Die Bank ist in einer anderen aufgegangen. Die IBAN bleibt gültig, die Angaben der Nachfolgerin gelten; frag bei Gelegenheit nach der neuen IBAN. |
+| Bank nicht mehr gültig | Die Bank steht nicht mehr im Bankenstamm oder ist in Liquidation. |
+| Bank unbekannt | Die IID steht nicht im Bankenstamm, zum Beispiel wegen eines Tippfehlers. |
+
+Nach jeder Aktualisierung verknüpft atrion auch bestehende Bankkonten, die noch keine Bank haben. Namen, BIC und Adresse ersetzt atrion nur, wenn sie leer sind oder noch von der Bank stammen; was du selbst eingetragen hast, bleibt.
+
+## Installation
+
+Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die [Vorprüfung](../../installation/vorpruefung.md) zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
+
+Den Bankenstamm lädt die erste Aktualisierung, kurz nach der Installation, danach einmal im Monat. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Datei selbst hoch (siehe Einstellungen). Bis zur ersten Aktualisierung meldet die Vorprüfung unter **Sprachen und Firma** eine Warnung.
+
+## Funktionen
+
+| Funktion | Wo |
+|---|---|
+| Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Stammdaten › Register › Bankenstamm** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Stammdaten › Register › Aktualisierungen: Bankenstamm** |
+| Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **atrion › Kontakte**, Reiter **Bank** |
+| Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**) |
+
+Der Bankenstamm ist nur zum Lesen da: Ändern kann ihn nur die Aktualisierung. Verschwundene und fusionierte Banken werden archiviert, nie gelöscht. Angebundene Programme und KI-Assistenten lesen den Bankenstamm über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md); das Werkzeug `bank_lookup_iban` nennt zu einer IBAN die Bank und den Hinweis, ohne etwas zu speichern.
+
+Quelle der Daten ist der Bankenstamm von SIX Interbank Clearing. Der BIC gehört SWIFT; SIX veröffentlicht ihn mit dessen Zustimmung im Bankenstamm.
+
+## Einstellungen
+
+Unter **Einstellungen › Allgemeine Einstellungen**, Block **Bankenstamm Schweiz**:
+
+| Einstellung | Bedeutung |
+|---|---|
+| **Bankenstamm automatisch aktualisieren** | Monatliche Aktualisierung ein oder aus (Standard ein) |
+| **Jetzt aktualisieren** | Startet die Aktualisierung sofort |
+| **Datei hochladen** | Für Server ohne Zugang zu SIX: die Datei des Bankenstamms selbst herunterladen und hier hochladen |
+| **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten, fusionierten und archivierten Banken |
+
+Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutlich weniger Banken enthält als die bisherige; so macht eine unvollständige Datei den Bankenstamm nicht leer.
+
+## Rechte
+
+| Rolle | Darf |
+|---|---|
+| **atrion User** | Bankenstamm ansehen; die Bank folgt bei jedem Bankkonto, das er erfasst |
+| **atrion Administrator** | zusätzlich das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und eine Datei hochladen |
+
+Die Einstellungen sieht, wer Odoo administriert.

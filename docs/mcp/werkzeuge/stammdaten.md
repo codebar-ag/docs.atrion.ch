@@ -9,9 +9,16 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 
 | Werkzeug | Art | Recht | Was es tut |
 |---|---|---|---|
+| `bank_read` | lesend | atrion User | Liest eine Bank des Bankenstamms über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/bank_read.md)) |
+| `bank_search` | lesend | atrion User | Sucht Banken des Bankenstamms nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
+| `bank_lookup_iban` | lesend | atrion User | Findet die Bank einer Schweizer oder Liechtensteiner IBAN im Bankenstamm von SIX: den Eintrag ihrer IID, die Bank, deren Angaben gelten (die Nachfolgerin einer fusionierten Bank, die Inhaberin einer QR-IID), und einen Hinweis für QR-IBAN sowie fusionierte, ungültige und unbekannte Banken. ([REST](../../api/referenz/stammdaten/bank_lookup_iban.md)) |
 | `master_data_lists` | lesend | atrion User | Gibt alle Stammdatenlisten von atrion auf einmal zurück: je Liste ihre Werte mit Id, Code, Bezeichnungen auf Deutsch, Französisch, Italienisch und Englisch, Position und Aktiv-Kennzeichen. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
 | `master_industry_archive` | schreibend | atrion Administrator | Archiviert eine Branche oder einen Beruf. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
 | `master_industry_create` | schreibend | atrion Administrator | Legt eine Branche oder einen Beruf an. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
 | `master_industry_read` | lesend | atrion User | Liest eine Branche oder einen Beruf über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | lesend | atrion User | Sucht Branchen und Berufe nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | schreibend | atrion Administrator | Ändert Felder der Branche oder des Berufs. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `municipality_read` | lesend | atrion User | Liest eine Gemeinde über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
+| `municipality_search` | lesend | atrion User | Sucht Gemeinden nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
+| `postal_code_read` | lesend | atrion User | Liest eine Postleitzahl über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |
+| `postal_code_search` | lesend | atrion User | Sucht Postleitzahlen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/postal_code_search.md)) |

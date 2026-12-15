@@ -14,7 +14,9 @@ All modules of atrion from [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `l10n_ch_person` | Swiss personal data | `contacts` | [Contacts and parties](../benutzer/verwaltung/kontakte-und-parteien/l10n_ch_person.md) |
 | `l10n_ch_company` | Swiss company data | `contacts` | [Contacts and parties](../benutzer/verwaltung/kontakte-und-parteien/l10n_ch_company.md) |
 | `l10n_ch_address` | Swiss addresses | `contacts`, `base_address_extended` | [Contacts and parties](../benutzer/verwaltung/kontakte-und-parteien/l10n_ch_address.md) |
-| `atrion` | atrion | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual`, `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | [Mandates, parties and contacts](../benutzer/verwaltung/atrion.md) |
+| `l10n_ch_locality` | Localities and municipalities | `base_address_extended`, `base_setup` | [Master data](../benutzer/stammdaten/l10n_ch_locality.md) |
+| `l10n_ch_bank_master` | Bank master | `base_setup` | [Master data](../benutzer/stammdaten/l10n_ch_bank_master.md) |
+| `atrion` | atrion | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual`, `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master` | [Mandates, parties and contacts](../benutzer/verwaltung/atrion.md) |
 | `atrion_permissions` | Permissions | `atrion` | [Administration › Permissions](../benutzer/administration/berechtigungen/atrion_permissions.md) |
 | `atrion_api` | API and MCP (two apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Working together](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |

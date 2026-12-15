@@ -60,5 +60,5 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `vat_option` | boolean |  | Option TVA |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `team` | Valeur : id ou code |  | L'équipe qui s'occupe de ce mandat. |

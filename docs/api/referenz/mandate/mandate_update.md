@@ -60,5 +60,5 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `vat_option` | boolean |  | MWST-Option |
 | `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `team` | Wert: Id oder Code |  | Das Team, das dieses Mandat betreut. |

@@ -292,6 +292,12 @@
 - funktion: modul.atrion_api
   seite: api/atrion_api
   modul: atrion_api
+- funktion: modul.l10n_ch_locality
+  seite: benutzer/stammdaten/l10n_ch_locality
+  modul: l10n_ch_locality
+- funktion: modul.l10n_ch_bank_master
+  seite: benutzer/stammdaten/l10n_ch_bank_master
+  modul: l10n_ch_bank_master
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
   modul: atrion

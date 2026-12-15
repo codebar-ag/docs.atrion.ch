@@ -92,6 +92,15 @@ BEGRIFFE = {
     "user": {"de": ("einen Benutzer", "des Benutzers", "Benutzer", "atrion Benutzer"),
              "fr": ("un utilisateur", "de l'utilisateur", "utilisateur", "les utilisateurs atrion"),
              "it": ("un utente", "dell'utente", "utente", "gli utenti atrion")},
+    "bank of the bank master": {"de": ("eine Bank des Bankenstamms", "der Bank im Bankenstamm", "Bank", "Banken des Bankenstamms"),
+                                "fr": ("une banque du répertoire des banques", "de la banque dans le répertoire des banques", "banque", "les banques du répertoire des banques"),
+                                "it": ("una banca dell'anagrafica bancaria", "della banca nell'anagrafica bancaria", "banca", "le banche dell'anagrafica bancaria")},
+    "municipality": {"de": ("eine Gemeinde", "der Gemeinde", "Gemeinde", "Gemeinden"),
+                     "fr": ("une commune", "de la commune", "commune", "les communes"),
+                     "it": ("un comune", "del comune", "comune", "i comuni")},
+    "postal code": {"de": ("eine Postleitzahl", "der Postleitzahl", "Postleitzahl", "Postleitzahlen"),
+                    "fr": ("un numéro postal", "du numéro postal", "numéro postal", "les numéros postaux"),
+                    "it": ("un numero postale", "del numero postale", "numero postale", "i numeri postali")},
 }
 # Mehrzahl in "Searches … by filter" → Begriff
 MEHRZAHL = {
@@ -106,6 +115,7 @@ MEHRZAHL = {
     "master membership roles": "membership role", "master notification channels": "notification channel",
     "master party types": "party type", "master residence permits": "residence permit",
     "master termination reasons": "termination reason",
+    "banks": "bank of the bank master", "municipalities": "municipality", "postal codes": "postal code",
 }
 _B = "|".join(sorted((re.escape(b) for b in BEGRIFFE), key=len, reverse=True))
 _M = "|".join(sorted((re.escape(b) for b in MEHRZAHL), key=len, reverse=True))

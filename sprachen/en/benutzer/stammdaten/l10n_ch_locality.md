@@ -1,0 +1,63 @@
+---
+modul: l10n_ch_locality
+version: 20.0.1.0.0
+quelle: cef81a4
+description: "Localities and municipalities: official Swiss postcodes, municipalities and districts in atrion, updated monthly, with correct addresses."
+---
+
+# Localities and municipalities
+
+The official postcodes, localities, municipalities and districts of Switzerland and Liechtenstein, up to date every month.
+
+## Purpose
+
+The app loads two official directories and keeps them up to date:
+
+| Directory | Source | What it contains |
+|---|---|---|
+| Postcodes | swisstopo, official directory of localities | Postcode with additional digits, locality, canton, municipality, language, coordinates and validity |
+| Municipalities and districts | Federal Statistical Office (FSO) | Municipalities with FSO number, district and canton, and the successor municipality after a merger |
+
+On every contact with an address in Switzerland or Liechtenstein, the locality, canton and municipality follow the postcode. When you type a postcode, atrion sets the locality and the canton; if a postcode has several localities, you pick the right one. An unknown postcode only gives a notice, and you can still save.
+
+After every update atrion checks the addresses of all existing contacts: the locality, canton and municipality are added or corrected where they no longer match the directory. The log of the update shows how many contacts were corrected.
+
+## Installation
+
+Installed automatically with [atrion](../verwaltung/atrion.md); the [pre-check](../../installation/vorpruefung.md) counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
+
+The first update loads the directories shortly after installation, then once a month. For this the server must reach `data.geo.admin.ch` and `www.agvchapp.bfs.admin.ch`; your hosting partner sets this up. If that is not possible, upload the files yourself (see Settings). Until the first update, the pre-check shows a warning under **Languages and company**.
+
+## Features
+
+| Feature | Where |
+|---|---|
+| View and search postcodes by postcode, locality, municipality or canton | **Master data › Registers › Postcodes** |
+| View municipalities with district, canton, localities and mergers | **Master data › Registers › Municipalities** |
+| View districts | **Master data › Registers › Districts** |
+| Log of the updates, start an update by hand, upload a file | **Master data › Registers › Updates: postcodes and municipalities** |
+| Locality, canton and municipality from the postcode | Address of a contact in **atrion › Contacts** |
+
+The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
+
+## Settings
+
+Under **Settings › General Settings**, block **Swiss registers**, entry **Localities and municipalities**:
+
+| Setting | Meaning |
+|---|---|
+| **Update localities and municipalities automatically** | Monthly update on or off (on by default) |
+| **Update now** | Starts the update right away |
+| **Upload file** | For servers without access to the sources: download the files from swisstopo and the FSO yourself and upload them here |
+| **Updates** | The log of all runs with new, changed and archived entries |
+
+An update stops without changing anything if the new file holds clearly fewer entries than the previous one; an incomplete file therefore never empties the directories.
+
+## Access rights
+
+| Role | May |
+|---|---|
+| **atrion User** | View postcodes, municipalities and districts |
+| **atrion Administrator** | In addition view the log of the updates, start an update and upload files |
+
+The settings are visible to whoever administers Odoo.

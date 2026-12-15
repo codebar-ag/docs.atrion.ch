@@ -111,7 +111,7 @@ Kontakte sind Odoos `res.partner`. atrion fügt Felder mit dem Präfix `atrion_`
 
 ### res.partner
 
-Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -125,13 +125,14 @@ Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
 | `atrion_party_id` | → `atrion.party` |  | Partei dieser Anschrift *(berechnet)* |
 | `atrion_search_key` | char |  | Suchbegriff: Kurzname, um den Kontakt schnell zu finden. |
 | `company_type` | selection |  | Kontaktart: Wechselt zwischen Person und Firma; dasselbe wie «Ist ein Unternehmen». *(berechnet)* |
-| `industry_id` | → `res.partner.industry` |  | Branche/Beruf: Branche einer Firma oder Beruf einer Person; gepflegt in den Stammdaten. |
+| `industry_id` | → `res.partner.industry` |  | Branche: Branche einer Firma oder Beruf einer Person; gepflegt in den Stammdaten. |
 | `is_company` | boolean |  | Ist ein Unternehmen: Markieren, falls der Kontakt ein Unternehmen ist, andernfalls ist es eine Person |
 | `l10n_ch_academic_title` | char |  | Titel: Zum Beispiel Dr. oder Prof. |
 | `l10n_ch_address_block` | text |  | Adressblock: Empfängerblock nach den Regeln der Schweizerischen Post. |
 | `l10n_ch_address_block_manual` | boolean |  | Adressblock von Hand: Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
 | `l10n_ch_address_block_warning` | char |  | Warnung zum Adressblock *(berechnet)* |
 | `l10n_ch_address_type_id` | → `l10n_ch.address.type` |  | Adressart: Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. *(berechnet)* |
+| `l10n_ch_bfs_number` | integer |  | BFS-Nummer *(berechnet)* |
 | `l10n_ch_call_name` | char |  | Rufname: Name, mit dem die Person angesprochen wird (eCH-0011 callName). |
 | `l10n_ch_canton_of_origin_id` | → `res.country.state` |  | Heimatkanton |
 | `l10n_ch_care_of` | char |  | c/o |
@@ -150,6 +151,7 @@ Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
 | `l10n_ch_legal_form_registered` | boolean |  | Im Handelsregister: Rechtsformen der Gruppe 01, im Handelsregister eingetragen. *(berechnet)* |
 | `l10n_ch_letter_salutation` | char |  | Briefanrede *(berechnet)* |
 | `l10n_ch_marital_status_id` | → `l10n_ch.marital.status` |  | Zivilstand |
+| `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Gemeinde: Gemeinde der Adresse, aus dem amtlichen Ortschaftenverzeichnis. |
 | `l10n_ch_name_addition` | char |  | Namenszusatz: Zusatzzeile im Adressblock. |
 | `l10n_ch_nationality_id` | → `res.country` |  | Nationalität |
 | `l10n_ch_place_of_origin` | char |  | Heimatort: Bei Schweizer Bürgerinnen und Bürgern; mehrere durch Komma getrennt, der Heimatkanton gehört zum ersten. |
@@ -183,7 +185,7 @@ atrion: Kommunikation. Modul `atrion`, erbt `atrion.import.mixin`.
 
 ### res.partner.bank
 
-Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -192,6 +194,10 @@ Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
 | `atrion_holder_address` | char |  | Adresse Kontoinhaber:in: Adresse einer abweichenden Kontoinhaberin. |
 | `atrion_note` | char |  | Bemerkung |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Verwendung |
+| `l10n_ch_bank_id` | → `l10n_ch.bank` |  | Bank (Bankenstamm): Die Bank der IID im Bankenstamm von SIX, aus der IBAN gesetzt. |
+| `l10n_ch_bank_notice` | selection |  | Bankhinweis |
+| `l10n_ch_bank_notice_text` | char |  | Text des Bankhinweises *(berechnet)* |
+| `l10n_ch_iid` | integer |  | IID: Stellen 5 bis 9 einer IBAN aus der Schweiz oder Liechtenstein. |
 
 
 ## Organisation
@@ -200,7 +206,7 @@ Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_compan
 
 ### res.company
 
-Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -248,7 +254,7 @@ atrion: Team. Modul `atrion_permissions`, erbt `atrion.import.mixin`.
 
 ### res.users
 
-Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -303,6 +309,181 @@ Gemeinsame Felder:
 | `name` | char | ja | Name |
 | `name_translations` | html |  | Übersetzungen: Der Name in jeder aktiven Sprache. *(berechnet)* |
 | `sequence` | integer |  | Reihenfolge |
+
+## Register der Schweiz
+
+Die amtlichen Verzeichnisse aus den Modulen `l10n_ch_locality` (Postleitzahlen von swisstopo, Gemeinden und Bezirke des BFS) und `l10n_ch_bank_master` (Bankenstamm von SIX). Ein monatlicher Lauf gleicht sie mit der Quelle ab und schreibt ein Protokoll; nichts wird gelöscht, Verschwundenes wird archiviert. Kontakte verweisen über `l10n_ch_municipality_id` auf die Gemeinde, Bankkonten über `l10n_ch_bank_id` auf den Bankenstamm.
+
+### res.city
+
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `active` | boolean |  | Aktiv |
+| `l10n_ch_additional_number` | char |  | Zusatzziffer: Zwei Ziffern, die Ortschaften mit derselben Postleitzahl unterscheiden. |
+| `l10n_ch_bfs_number` | integer |  | BFS-Nummer: Gemeinde mit dem grössten Anteil an den Adressen der Ortschaft. |
+| `l10n_ch_changed_on` | date |  | Letzte Änderung: Datum der Aktualisierung, die zuletzt einen Wert aus der Quelle geändert hat. |
+| `l10n_ch_coord_e` | float |  | Ost (LV95) |
+| `l10n_ch_coord_n` | float |  | Nord (LV95) |
+| `l10n_ch_language` | selection |  | Sprache |
+| `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Gemeinde |
+| `l10n_ch_municipality_ids` | ⇄ `l10n_ch.municipality` |  | Alle Gemeinden: Alle Gemeinden, in die die Ortschaft reicht. |
+| `l10n_ch_run_id` | → `l10n_ch.locality.run` |  | Letzte Aktualisierung |
+| `l10n_ch_source` | selection |  | Quelle: swisstopo: von der monatlichen Aktualisierung nachgeführt. Manuell: wird von ihr nie archiviert. |
+| `l10n_ch_valid_from` | date |  | Gültig ab |
+| `l10n_ch_valid_to` | date |  | Gültig bis |
+| `l10n_ch_zip6` | char |  | PLZ6: Postleitzahl und Zusatzziffer, z. B. 8000-00. |
+| `l10n_ch_zip_id` | integer |  | ZIP_ID: Schlüssel der Ortschaft bei der Post und bei swisstopo; der Import gleicht darüber ab. |
+
+
+### l10n_ch.municipality
+
+Gemeinde (Schweiz). Modul `l10n_ch_locality`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `active` | boolean |  | Aktiv |
+| `bfs_number` | integer | ja | BFS-Nummer |
+| `city_ids` | ⇇ `res.city` |  | Ortschaften |
+| `district_id` | → `l10n_ch.district` |  | Bezirk |
+| `historical_code` | integer | ja | Historische Nummer: Schlüssel der Gemeinde im amtlichen Gemeindeverzeichnis; ändert bei jeder Mutation. |
+| `mutation_number` | integer |  | Mutationsnummer: Nummer der Mutation des Bundesamts für Statistik, die diese Gemeinde beendet hat. |
+| `name` | char | ja | Name |
+| `predecessor_ids` | ⇇ `l10n_ch.municipality` |  | Vorgänger |
+| `run_id` | → `l10n_ch.locality.run` |  | Letzte Aktualisierung |
+| `short_name` | char |  | Kurzname |
+| `state_id` | → `res.country.state` |  | Kanton |
+| `successor_id` | → `l10n_ch.municipality` |  | Nachfolger: Gemeinde, die diese nach einer Fusion oder anderen Mutation weiterführt. |
+| `valid_from` | date |  | Gültig ab |
+| `valid_to` | date |  | Gültig bis |
+
+
+### l10n_ch.district
+
+Bezirk (Schweiz). Modul `l10n_ch_locality`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `active` | boolean |  | Aktiv |
+| `bfs_number` | integer | ja | BFS-Nummer |
+| `historical_code` | integer | ja | Historische Nummer: Schlüssel des Bezirks im amtlichen Gemeindeverzeichnis; ändert bei jeder Mutation. |
+| `municipality_ids` | ⇇ `l10n_ch.municipality` |  | Gemeinden |
+| `name` | char | ja | Name |
+| `run_id` | → `l10n_ch.locality.run` |  | Letzte Aktualisierung |
+| `short_name` | char |  | Kurzname |
+| `state_id` | → `res.country.state` |  | Kanton |
+| `valid_from` | date |  | Gültig ab |
+| `valid_to` | date |  | Gültig bis |
+
+
+### res.country.state
+
+Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `l10n_ch_bfs_number` | integer |  | BFS-Kantonsnummer: Nummer des Kantons im amtlichen Gemeindeverzeichnis des Bundesamts für Statistik, z. B. 1 für Zürich. |
+
+
+### l10n_ch.locality.run
+
+Aktualisierung der Schweizer Ortschaften oder Gemeinden. Modul `l10n_ch_locality`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `count_archived` | integer |  | Nicht mehr gültig |
+| `count_created` | integer |  | Neu |
+| `count_partners` | integer |  | Kontakte korrigiert |
+| `count_reactivated` | integer |  | Wieder gültig |
+| `count_read` | integer |  | Gelesen |
+| `count_unchanged` | integer |  | Unverändert |
+| `count_updated` | integer |  | Geändert |
+| `data_date` | date |  | Datenstand |
+| `file_hash` | char |  | SHA-256 |
+| `file_name` | char |  | Datei |
+| `file_size` | integer |  | Bytes |
+| `finished_at` | datetime |  | Beendet |
+| `message` | text |  | Meldung |
+| `mutations_url` | char |  | Quelle der Mutationen |
+| `register` | selection | ja | Register |
+| `source_url` | char |  | Quelle |
+| `started_at` | datetime | ja | Gestartet |
+| `state` | selection | ja | Status |
+| `trigger` | selection | ja | Auslöser |
+| `unchanged_file` | boolean |  | Gleiche Datei wie letztes Mal |
+| `user_id` | → `res.users` |  | Gestartet von |
+
+
+### l10n_ch.bank
+
+Eintrag im Bankenstamm (IID). Modul `l10n_ch_bank_master`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `account_count` | integer |  | Anzahl Konten *(berechnet)* |
+| `account_ids` | ⇇ `res.partner.bank` |  | Bankkonten |
+| `active` | boolean |  | Aktiv |
+| `bic` | char |  | BIC |
+| `building_number` | char |  | Hausnummer |
+| `changed_on` | date |  | Geändert am |
+| `city` | char |  | Ort |
+| `concatenated` | boolean |  | Fusioniert |
+| `country_id` | → `res.country` |  | Land |
+| `eurosic` | boolean |  | euroSIC |
+| `headquarters_id` | → `l10n_ch.bank` |  | Hauptsitz |
+| `headquarters_iid` | integer |  | IID des Hauptsitzes |
+| `iid` | integer | ja | IID: Institut-Identifikation (früher Clearing-Nummer), Stellen 5 bis 9 der IBAN. |
+| `iid_code` | char |  | IID (5-stellig) |
+| `iid_type` | selection |  | Art |
+| `in_liquidation` | boolean |  | In Liquidation |
+| `ip_chf` | boolean |  | Instant Payments CHF |
+| `is_qr_iid` | boolean |  | QR-IID: IIDs 30000 bis 31999 sind QR-IIDs: QR-IBANs nur für QR-Rechnungen mit QR-Referenz. |
+| `lsv_chf` | boolean |  | LSV+/BDD CHF |
+| `lsv_eur` | boolean |  | LSV+/BDD EUR |
+| `name` | char |  | Name |
+| `qr_iid_bank_id` | → `l10n_ch.bank` |  | QR-IID von: Bei einer QR-IID: die Bank, der sie zugeteilt ist. |
+| `qr_iid_bank_iid` | integer |  | QR-IID zugeteilt an IID |
+| `rtgs_chf` | boolean |  | RTGS-Kundenzahlungen CHF |
+| `run_id` | → `l10n_ch.bank.run` |  | Letzte Aktualisierung |
+| `sic` | boolean |  | SIC |
+| `sic_iid` | char |  | SIC-IID |
+| `street` | char |  | Strasse |
+| `successor_id` | → `l10n_ch.bank` |  | Nachfolger |
+| `successor_iid` | integer |  | Nachfolge-IID |
+| `valid_from` | date |  | Gültig ab |
+| `valid_to` | date |  | Gültig bis |
+| `zip` | char |  | PLZ |
+
+
+### l10n_ch.bank.run
+
+Aktualisierung des Bankenstamms. Modul `l10n_ch_bank_master`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `count_accounts` | integer |  | Bankkonten verknüpft |
+| `count_archived` | integer |  | Nicht mehr gültig |
+| `count_created` | integer |  | Neu |
+| `count_merged` | integer |  | Fusioniert |
+| `count_reactivated` | integer |  | Wieder gültig |
+| `count_read` | integer |  | Gelesen |
+| `count_unchanged` | integer |  | Unverändert |
+| `count_updated` | integer |  | Geändert |
+| `data_date` | date |  | Datenstand |
+| `file_hash` | char |  | SHA-256 |
+| `file_name` | char |  | Datei |
+| `file_size` | integer |  | Bytes |
+| `finished_at` | datetime |  | Beendet |
+| `message` | text |  | Meldung |
+| `register` | selection | ja | Register |
+| `source_url` | char |  | Quelle |
+| `started_at` | datetime | ja | Gestartet |
+| `state` | selection | ja | Status |
+| `trigger` | selection | ja | Auslöser |
+| `unchanged_file` | boolean |  | Gleiche Datei wie letztes Mal |
+| `user_id` | → `res.users` |  | Gestartet von |
+
 
 ## Schnittstelle
 

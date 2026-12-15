@@ -57,7 +57,7 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `business_uid` | string |  | Unternehmens-Identifikationsnummer, CHE-123.456.789. Gespeichert in der Kennung CH_EN. |
 | `vat_number` | string |  | Sie können „/“ verwenden, um anzugeben, dass der Kunde keine USt-IdNr. hat. |
 | `commercial_register` | string |  | Zum Beispiel CH-020.3.012.345-6. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `tags` | Liste von Wert: Id oder Code |  | Schlagwörter |
 | `note` | string |  | Notizen |

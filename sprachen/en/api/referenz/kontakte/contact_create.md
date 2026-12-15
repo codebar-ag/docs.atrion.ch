@@ -57,7 +57,7 @@ Creates a contact. With dry_run it only checks and returns all errors.
 | `business_uid` | string |  | Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN. |
 | `vat_number` | string |  | You can use '/' to indicate that the customer has no Tax ID. |
 | `commercial_register` | string |  | For example CH-020.3.012.345-6. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `tags` | List of Value: id or code |  | Tags |
 | `note` | string |  | Notes |

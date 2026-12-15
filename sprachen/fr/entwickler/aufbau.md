@@ -34,6 +34,8 @@ flowchart TB
 | `audit_trail` | Journal immuable : modifications, connexions, événements, accès en lecture. | Odoo |
 | `partner_company_manual` | Chaque contact peut être une entreprise ou une personne, avec ou sans numéro de TVA. | Odoo |
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Données personnelles, données d'entreprise et adresses suisses avec les codes officiels ; sans logique atrion, pour toute instance Odoo suisse. | `contacts` |
+| `l10n_ch_locality` | Numéros postaux officiels (swisstopo), communes et districts (OFS), comparés chaque mois ; localité, canton et commune suivent le numéro postal. Indépendant d'atrion. | Odoo |
+| `l10n_ch_bank_master` | Répertoire des banques de SIX, comparé chaque mois ; la banque d'un compte bancaire découle de l'IBAN. Indépendant d'atrion. | Odoo |
 | `atrion` | Mandats, parties, contacts, données de base, opérations. | les modules ci-dessus, `contacts`, `l10n_ch` |
 | `atrion_api` | REST, OAuth et MCP pour les opérations. | `atrion` |
 | `atrion_permissions` | Équipes et quelles personnes travaillent pour quelle gérance. | `atrion` |

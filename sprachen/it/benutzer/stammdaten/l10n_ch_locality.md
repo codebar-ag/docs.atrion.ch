@@ -1,0 +1,63 @@
+---
+modul: l10n_ch_locality
+version: 20.0.1.0.0
+quelle: cef81a4
+description: "Località e comuni: numeri postali, comuni e distretti ufficiali della Svizzera in atrion, aggiornati ogni mese, con indirizzi corretti."
+---
+
+# Località e comuni
+
+I numeri postali, le località, i comuni e i distretti ufficiali della Svizzera e del Liechtenstein, aggiornati ogni mese.
+
+## Scopo
+
+L'app carica due elenchi ufficiali e li tiene aggiornati:
+
+| Elenco | Fonte | Contenuto |
+|---|---|---|
+| Numeri postali | swisstopo, elenco ufficiale delle località | Numero postale con cifra aggiuntiva, località, cantone, comune, lingua, coordinate e validità |
+| Comuni e distretti | Ufficio federale di statistica (UST) | Comuni con numero UST, distretto e cantone, e il comune che subentra dopo una fusione |
+
+Per ogni contatto con un indirizzo in Svizzera o nel Liechtenstein, località, cantone e comune seguono il numero postale. Quando digiti un numero postale, atrion imposta la località e il cantone; se un numero postale ha più località, scegli quella giusta. Un numero postale sconosciuto dà solo un avviso e puoi comunque salvare.
+
+Dopo ogni aggiornamento atrion controlla gli indirizzi di tutti i contatti esistenti: località, cantone e comune vengono completati o corretti se non corrispondono più all'elenco. Il protocollo dell'aggiornamento indica quanti contatti sono stati corretti.
+
+## Installazione
+
+Installata automaticamente con [atrion](../verwaltung/atrion.md); la [verifica preliminare](../../installation/vorpruefung.md) conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
+
+Il primo aggiornamento carica gli elenchi poco dopo l'installazione, poi una volta al mese. Per questo il server deve raggiungere `data.geo.admin.ch` e `www.agvchapp.bfs.admin.ch`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso i file (vedi Impostazioni). Fino al primo aggiornamento la verifica preliminare mostra un avviso sotto **Lingue e azienda**.
+
+## Funzioni
+
+| Funzione | Dove |
+|---|---|
+| Consultare e cercare i numeri postali per numero, località, comune o cantone | **Dati di base › Registri › Numeri postali** |
+| Consultare i comuni con distretto, cantone, località e fusioni | **Dati di base › Registri › Comuni** |
+| Consultare i distretti | **Dati di base › Registri › Distretti** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Dati di base › Registri › Aggiornamenti: numeri postali e comuni** |
+| Località, cantone e comune dal numero postale | Indirizzo di un contatto in **atrion › Contatti** |
+
+Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che scompaiono vengono archiviate, mai eliminate, così i vecchi indirizzi mantengono il loro riferimento. I programmi collegati e gli assistenti IA leggono numeri postali e comuni tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md).
+
+## Impostazioni
+
+In **Impostazioni › Impostazioni generali**, blocco **Registri svizzeri**, voce **Località e comuni**:
+
+| Impostazione | Significato |
+|---|---|
+| **Aggiorna automaticamente località e comuni** | Aggiornamento mensile attivo o no (attivo di default) |
+| **Aggiorna ora** | Avvia subito l'aggiornamento |
+| **Carica file** | Per server senza accesso alle fonti: scarica tu stesso i file di swisstopo e dell'UST e caricali qui |
+| **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le voci nuove, modificate e archiviate |
+
+Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene molte meno voci del precedente; così un file incompleto non svuota mai gli elenchi.
+
+## Diritti
+
+| Ruolo | Può |
+|---|---|
+| **atrion User** | Consultare numeri postali, comuni e distretti |
+| **atrion Administrator** | Inoltre consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare file |
+
+Le impostazioni sono visibili a chi amministra Odoo.

@@ -9,9 +9,16 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 
 | Strumento | Tipo | Diritto | Cosa fa |
 |---|---|---|---|
+| `bank_read` | lettura | atrion User | Legge una banca dell'anagrafica bancaria tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/bank_read.md)) |
+| `bank_search` | lettura | atrion User | Cerca le banche dell'anagrafica bancaria per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
+| `bank_lookup_iban` | lettura | atrion User | Trova la banca di un IBAN svizzero o del Liechtenstein nell'anagrafica bancaria di SIX: la voce del suo IID, la banca i cui dati valgono (la succeditrice di una banca fusa, la titolare di un QR-IID) e un avviso per QR-IBAN e banche fuse, non valide o sconosciute. ([REST](../../api/referenz/stammdaten/bank_lookup_iban.md)) |
 | `master_data_lists` | lettura | atrion User | Restituisce tutti gli elenchi di dati di base di atrion in una volta: per elenco i suoi valori con id, codice, etichette in tedesco, francese, italiano e inglese, posizione e indicatore attivo. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
 | `master_industry_archive` | scrittura | atrion Administrator | Archivia un ramo o una professione. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
 | `master_industry_create` | scrittura | atrion Administrator | Crea un ramo o una professione. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
 | `master_industry_read` | lettura | atrion User | Legge un ramo o una professione tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | lettura | atrion User | Cerca i rami e le professioni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | scrittura | atrion Administrator | Modifica campi del ramo o della professione. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `municipality_read` | lettura | atrion User | Legge un comune tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
+| `municipality_search` | lettura | atrion User | Cerca i comuni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
+| `postal_code_read` | lettura | atrion User | Legge un numero postale tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |
+| `postal_code_search` | lettura | atrion User | Cerca i numeri postali per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/postal_code_search.md)) |

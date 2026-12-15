@@ -8,6 +8,8 @@ description: "atrion API-Referenz: Stammdaten. Jede Operation auf einer eigenen 
 Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 
 <div class="atrion-karten" markdown>
+[**bank_search** `GET /banks` Sucht Banken des Bankenstamms nach Filter, Freitext und Sortierung.](bank_search.md)
+[**bank_read** `GET /banks/{id}` Liest eine Bank des Bankenstamms über die Id, mit allen Feldern, die die API zeigt.](bank_read.md)
 [**master_address_type_search** `GET /master_address_types` Sucht Adressarten nach Filter, Freitext und Sortierung.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Liest eine Adressart über die Id, mit allen Feldern, die die API zeigt.](master_address_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Sucht Kontoverwendungen nach Filter, Freitext und Sortierung.](master_bank_usage_search.md)
@@ -16,6 +18,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**master_communication_type_read** `GET /master_communication_types/{id}` Liest eine Kommunikationsart über die Id, mit allen Feldern, die die API zeigt.](master_communication_type_read.md)
 [**master_community_type_search** `GET /master_community_types` Sucht Arten der Gemeinschaft nach Filter, Freitext und Sortierung.](master_community_type_search.md)
 [**master_community_type_read** `GET /master_community_types/{id}` Liest eine Art der Gemeinschaft über die Id, mit allen Feldern, die die API zeigt.](master_community_type_read.md)
+[**bank_lookup_iban** `POST /op/bank.lookup_iban` Findet die Bank einer Schweizer oder Liechtensteiner IBAN im Bankenstamm von SIX: den Eintrag ihrer IID, die Bank, deren Angaben gelten (die Nachfolgerin einer fusionierten Bank, die Inhaberin einer QR-IID), und einen Hinweis für QR-IBAN sowie fusionierte, ungültige und unbekannte Banken.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Gibt alle Stammdatenlisten von atrion auf einmal zurück: je Liste ihre Werte mit Id, Code, Bezeichnungen auf Deutsch, Französisch, Italienisch und Englisch, Position und Aktiv-Kennzeichen.](master_data_lists.md)
 [**master_gender_search** `GET /master_genders` Sucht Geschlechter nach Filter, Freitext und Sortierung.](master_gender_search.md)
 [**master_gender_read** `GET /master_genders/{id}` Liest ein Geschlecht über die Id, mit allen Feldern, die die API zeigt.](master_gender_read.md)
@@ -46,4 +49,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**master_residence_permit_read** `GET /master_residence_permits/{id}` Liest einen Ausländerausweis über die Id, mit allen Feldern, die die API zeigt.](master_residence_permit_read.md)
 [**master_termination_reason_search** `GET /master_termination_reasons` Sucht Kündigungsgründe nach Filter, Freitext und Sortierung.](master_termination_reason_search.md)
 [**master_termination_reason_read** `GET /master_termination_reasons/{id}` Liest einen Kündigungsgrund über die Id, mit allen Feldern, die die API zeigt.](master_termination_reason_read.md)
+[**municipality_search** `GET /municipalities` Sucht Gemeinden nach Filter, Freitext und Sortierung.](municipality_search.md)
+[**municipality_read** `GET /municipalities/{id}` Liest eine Gemeinde über die Id, mit allen Feldern, die die API zeigt.](municipality_read.md)
+[**postal_code_search** `GET /postal_codes` Sucht Postleitzahlen nach Filter, Freitext und Sortierung.](postal_code_search.md)
+[**postal_code_read** `GET /postal_codes/{id}` Liest eine Postleitzahl über die Id, mit allen Feldern, die die API zeigt.](postal_code_read.md)
 </div>

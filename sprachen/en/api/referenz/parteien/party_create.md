@@ -39,7 +39,7 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `type` | Value: id or code (`individual`, `company`, `community`) | yes | Kind of party: id or code of atrion.master.party.type. |
 | `subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `street` | string |  | Street Name |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |

@@ -60,5 +60,5 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `vat_option` | boolean |  | Opted for VAT |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `team` | Value: id or code |  | The team that looks after this mandate. |

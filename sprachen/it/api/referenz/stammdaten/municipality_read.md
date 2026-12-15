@@ -1,0 +1,24 @@
+---
+description: "atrion API municipality_read (GET /municipalities/{id}): Legge un comune tramite il suo id, con tutti i campi che l'API mostra."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# municipality_read
+
+`GET /api/atrion/v1/municipalities/{id}`
+
+Legge un comune tramite il suo id, con tutti i campi che l'API mostra.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `municipality_read` |
+| Diritto | atrion User |
+| Tipo | lettura |
+| Operazione | `municipality.read` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |

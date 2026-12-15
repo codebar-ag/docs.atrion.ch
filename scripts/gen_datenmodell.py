@@ -27,7 +27,10 @@ KERN = [["atrion.mandate"], ["atrion.party", "atrion.party.membership"],
         ["res.company", "atrion.management.unit", "atrion.team", "res.users"], ["atrion.import.run"]]
 SCHNITTSTELLE = ["atrion.api.client", "atrion.api.client.key", "atrion.oauth.client", "atrion.oauth.client.template",
                  "atrion.oauth.grant", "atrion.oauth.code", "atrion.rate.limit", "atrion.idempotency"]
-ODOO = {"res.partner", "res.partner.bank", "res.company", "res.users"}
+# Register der Schweiz (l10n_ch_locality, l10n_ch_bank_master): Titel und Einleitung je Sprache in TEXT["register"]
+REGISTER = ["res.city", "l10n_ch.municipality", "l10n_ch.district", "res.country.state", "l10n_ch.locality.run",
+            "l10n_ch.bank", "l10n_ch.bank.run"]
+ODOO = {"res.partner", "res.partner.bank", "res.company", "res.users", "res.city", "res.country.state"}
 IMPORT_FELDER = ("import_", "atrion_import_")
 TYP = {"many2one": "→", "one2many": "⇇", "many2many": "⇄"}
 
@@ -110,7 +113,7 @@ TEXT = {
             ("Import", "Ein Importlauf fasst alle Schreibvorgänge einer Übernahme aus einem Vorsystem zusammen und lässt sich "
                        "rückgängig machen.")],
         "kopf": ["Feld", "Typ", "Pflicht", "Bedeutung"], "ja": "ja", "berechnet": "berechnet",
-        "odoo": "Modell von Odoo. Hier nur die Felder, die atrion hinzufügt oder ändert.",
+        "odoo": "Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.",
         "modul": "Modul", "erbt": "erbt",
         "desc": "Das Datenmodell von atrion: Mandate, Parteien, Kontakte, Stammdaten und Schnittstelle mit allen Feldern, erzeugt aus dem Code.",
         "titel": "Datenmodell",
@@ -129,6 +132,11 @@ TEXT = {
                  "Programme verweisen auf ihre Werte über `code`.",
         "stamm_kopf": "| Modell | Beschreibung | Pflegbar |", "nein_gesperrt": "nein, gesperrt",
         "gemeinsam": "Gemeinsame Felder:",
+        "register": "## Register der Schweiz\n\nDie amtlichen Verzeichnisse aus den Modulen `l10n_ch_locality` "
+                    "(Postleitzahlen von swisstopo, Gemeinden und Bezirke des BFS) und `l10n_ch_bank_master` "
+                    "(Bankenstamm von SIX). Ein monatlicher Lauf gleicht sie mit der Quelle ab und schreibt ein Protokoll; "
+                    "nichts wird gelöscht, Verschwundenes wird archiviert. Kontakte verweisen über `l10n_ch_municipality_id` "
+                    "auf die Gemeinde, Bankkonten über `l10n_ch_bank_id` auf den Bankenstamm.",
         "schnitt": "## Schnittstelle\n\nDie Modelle der App atrion API für Clients, Schlüssel, OAuth und Grenzen. "
                    "Zur Nutzung siehe [API](../api/index.md) und [MCP](../mcp/index.md)."},
     "en": {
@@ -149,7 +157,7 @@ TEXT = {
                              "Management units divide it. Teams (Permissions app) look after mandates."),
             ("Import", "An import run groups all writes of a migration from a previous system and can be undone.")],
         "kopf": ["Field", "Type", "Required", "Meaning"], "ja": "yes", "berechnet": "computed",
-        "odoo": "Odoo model. Only the fields atrion adds or changes are listed here.",
+        "odoo": "Odoo model. Only the fields atrion and its modules add or change are listed here.",
         "modul": "Module", "erbt": "inherits",
         "desc": "The atrion data model: mandates, parties, contacts, master data and interface with all fields, generated from the code.",
         "titel": "Data model",
@@ -168,6 +176,11 @@ TEXT = {
                  "programs refer to their values through `code`.",
         "stamm_kopf": "| Model | Description | Editable |", "nein_gesperrt": "no, locked",
         "gemeinsam": "Common fields:",
+        "register": "## Swiss registers\n\nThe official directories of the modules `l10n_ch_locality` "
+                    "(postcodes from swisstopo, municipalities and districts of the FSO) and `l10n_ch_bank_master` "
+                    "(bank master of SIX). A monthly run compares them with the source and writes a log; nothing is "
+                    "deleted, vanished entries are archived. Contacts refer to their municipality through "
+                    "`l10n_ch_municipality_id`, bank accounts to the bank master through `l10n_ch_bank_id`.",
         "schnitt": "## Interface\n\nThe models of the atrion API app for clients, keys, OAuth and limits. "
                    "For usage see [API](../api/index.md) and [MCP](../mcp/index.md)."},
     "fr": {
@@ -188,7 +201,7 @@ TEXT = {
                              "Les gérances la divisent en unités. Les équipes (app Autorisations) s'occupent des mandats."),
             ("Import", "Un import regroupe toutes les écritures d'une reprise depuis un ancien système et peut être annulé.")],
         "kopf": ["Champ", "Type", "Obligatoire", "Signification"], "ja": "oui", "berechnet": "calculé",
-        "odoo": "Modèle d'Odoo. Seuls les champs qu'atrion ajoute ou modifie figurent ici.",
+        "odoo": "Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient figurent ici.",
         "modul": "Module", "erbt": "hérite de",
         "desc": "Le modèle de données d'atrion : mandats, parties, contacts, données de base et interface avec tous les champs, généré à partir du code.",
         "titel": "Modèle de données",
@@ -206,6 +219,11 @@ TEXT = {
                  "les programmes renvoient à leurs valeurs par `code`.",
         "stamm_kopf": "| Modèle | Description | Modifiable |", "nein_gesperrt": "non, verrouillée",
         "gemeinsam": "Champs communs :",
+        "register": "## Registres suisses\n\nLes répertoires officiels des modules `l10n_ch_locality` "
+                    "(numéros postaux de swisstopo, communes et districts de l'OFS) et `l10n_ch_bank_master` "
+                    "(répertoire des banques de SIX). Une exécution mensuelle les compare à la source et écrit un journal ; "
+                    "rien n'est supprimé, les entrées disparues sont archivées. Les contacts renvoient à leur commune via "
+                    "`l10n_ch_municipality_id`, les comptes bancaires au répertoire des banques via `l10n_ch_bank_id`.",
         "schnitt": "## Interface\n\nLes modèles de l'app atrion API pour les clients, les clés, OAuth et les limites. "
                    "Pour l'utilisation, voir [API](../api/index.md) et [MCP](../mcp/index.md)."},
     "it": {
@@ -226,7 +244,7 @@ TEXT = {
                                "Le amministrazioni la suddividono in unità. I team (app Autorizzazioni) seguono i mandati."),
             ("Importazione", "Un'importazione raggruppa tutte le scritture di una migrazione da un sistema precedente e si può annullare.")],
         "kopf": ["Campo", "Tipo", "Obbligatorio", "Significato"], "ja": "sì", "berechnet": "calcolato",
-        "odoo": "Modello di Odoo. Qui figurano solo i campi che atrion aggiunge o modifica.",
+        "odoo": "Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.",
         "modul": "Modulo", "erbt": "eredita",
         "desc": "Il modello di dati di atrion: mandati, parti, contatti, dati di base e interfaccia con tutti i campi, generato dal codice.",
         "titel": "Modello di dati",
@@ -244,6 +262,11 @@ TEXT = {
                  "i programmi si riferiscono ai loro valori tramite `code`.",
         "stamm_kopf": "| Modello | Descrizione | Modificabile |", "nein_gesperrt": "no, bloccato",
         "gemeinsam": "Campi comuni:",
+        "register": "## Registri svizzeri\n\nGli elenchi ufficiali dei moduli `l10n_ch_locality` "
+                    "(numeri postali di swisstopo, comuni e distretti dell'UST) e `l10n_ch_bank_master` "
+                    "(anagrafica bancaria di SIX). Un'esecuzione mensile li confronta con la fonte e scrive un protocollo; "
+                    "nulla viene eliminato, le voci scomparse vengono archiviate. I contatti rimandano al loro comune tramite "
+                    "`l10n_ch_municipality_id`, i conti bancari all'anagrafica bancaria tramite `l10n_ch_bank_id`.",
         "schnitt": "## Interfaccia\n\nI modelli dell'app atrion API per client, chiavi, OAuth e limiti. "
                    "Per l'uso vedi [API](../api/index.md) e [MCP](../mcp/index.md)."},
 }
@@ -281,6 +304,8 @@ def seite(dm, code):
         f"| `{n}` | {zelle(sprachlich(dm[n]['beschreibung'])).removeprefix('atrion: ')} | {t['ja'] if n in offen else t['nein_gesperrt']} |"
         for n in listen) + "\n")
     teile.append(t["gemeinsam"] + "\n\n" + tabelle("", beispiel))
+    teile.append(t["register"] + "\n")
+    teile += [modell_md(m, dm[m]) for m in REGISTER if m in dm]
     teile.append(t["schnitt"] + "\n")
     teile += [modell_md(m, dm[m]) for m in SCHNITTSTELLE if m in dm]
     return "\n".join(teile).rstrip() + "\n"
