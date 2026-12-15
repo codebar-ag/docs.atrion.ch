@@ -39,25 +39,25 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `first_name` | string |  | Vorname |
 | `last_name` | string |  | Nachname |
 | `name_addition` | string |  | Zusatzzeile im Adressblock. |
-| `nickname` | string |  | Rufname |
+| `nickname` | string |  | Name, mit dem die Person angesprochen wird (eCH-0011 callName). |
 | `academic_title` | string |  | Zum Beispiel Dr. oder Prof. |
-| `industry` | Wert: Id oder Code |  | Branche oder Beruf: Id oder Code von atrion.master.industry (Stammdaten). |
-| `gender` | Wert: Id oder Code (`female`, `male`, `other`) |  | Geschlecht |
+| `industry` | Wert: Id oder Code |  | Branche oder Beruf: Id oder Code von res.partner.industry (Stammdaten). |
+| `gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht |
 | `date_of_birth` | date |  | Geburtsdatum |
 | `date_of_death` | date |  | Todesdatum |
 | `nationality` | Wert: Id oder Code |  | Nationalität: Id oder ISO-3166-Code des Landes, z. B. CH. |
-| `place_of_origin` | string |  | Heimatort |
+| `place_of_origin` | string |  | Bei Schweizer Bürgerinnen und Bürgern; mehrere durch Komma getrennt, der Heimatkanton gehört zum ersten. |
 | `canton_of_origin` | Wert: Id oder Code |  | Heimatkanton |
-| `marital_status` | Wert: Id oder Code (`single`, `married`, `registered_partnership`, `divorced`, `widowed`) |  | Zivilstand |
+| `marital_status` | Wert: Id oder Code (`single`, `married`, `widowed`, `divorced`, `unmarried`, `registered_partnership`, `dissolved_partnership`, `unknown`) |  | Zivilstand |
 | `occupation` | string |  | Stelle |
 | `employer` | string |  | Arbeitgeber |
-| `residence_permit` | Wert: Id oder Code (`l`, `b`, `c`, `ci`, `g`) |  | Ausländerausweis |
+| `residence_permit` | Wert: Id oder Code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Ausländerausweis |
 | `residence_permit_until` | date |  | Ausländerausweis gültig bis |
-| `legal_form` | Wert: Id oder Code (`ag`, `gmbh`, `cooperative`, `association`, `foundation`, `sole_proprietorship`, `partnership`, `public_body`, `other`) |  | Rechtsform |
-| `business_uid` | string |  | Unternehmens-Identifikationsnummer, CHE-123.456.789. |
+| `legal_form` | Wert: Id oder Code (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Rechtsform |
+| `business_uid` | string |  | Unternehmens-Identifikationsnummer, CHE-123.456.789. Gespeichert in der Kennung CH_EN. |
 | `vat_number` | string |  | Sie können „/“ verwenden, um anzugeben, dass der Kunde keine USt-IdNr. hat. |
-| `commercial_register` | string |  | Handelsregisternummer |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `commercial_register` | string |  | Zum Beispiel CH-020.3.012.345-6. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `tags` | Liste von Wert: Id oder Code |  | Schlagwörter |
 | `note` | string |  | Notizen |
@@ -70,7 +70,7 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `canton` | Wert: Id oder Code |  | Status |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Postfach |
+| `po_box` | string |  | Nummer des Postfachs. |
 | `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
 | `import_internal_key` | string |  | Interne Importkennung |

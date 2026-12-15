@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.1.0.0
-quelle: 2181594
+version: 20.0.2.0.0
+quelle: 2901575
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -20,7 +20,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 ## Installation
 
-Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../../installation/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../../installation/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md) und [Firma oder Person](kontakte-und-parteien/partner_company_manual.md).
+Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfung](../../installation/vorpruefung.md) ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der [Einrichtung](../../installation/index.md) und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md) und die Schweizer Apps für [Personendaten](kontakte-und-parteien/l10n_ch_person.md), [Firmendaten](kontakte-und-parteien/l10n_ch_company.md) und [Adressen](kontakte-und-parteien/l10n_ch_address.md).
 
 ## Funktionen
 

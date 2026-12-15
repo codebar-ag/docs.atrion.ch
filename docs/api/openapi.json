@@ -296,7 +296,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.address.type"
+                "x-atrion-resource": "l10n_ch.address.type"
                },
                {
                 "type": "null"
@@ -462,7 +462,7 @@
              },
              "po_box": {
               "title": "PO box",
-              "description": "PO box",
+              "description": "Number of the PO box.",
               "anyOf": [
                {
                 "type": "string"
@@ -474,7 +474,7 @@
              },
              "address_block": {
               "title": "Address block",
-              "description": "Recipient block by Swiss postal standard.",
+              "description": "Recipient block by the rules of Swiss Post.",
               "anyOf": [
                {
                 "type": "string"
@@ -720,11 +720,11 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
+             "correspondence",
              "invoice",
              "delivery",
-             "other",
-             "correspondence",
-             "payout"
+             "payout",
+             "other"
             ]
            },
            {
@@ -742,13 +742,13 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.address.type",
+          "x-atrion-resource": "l10n_ch.address.type",
           "x-atrion-labels": {
+           "correspondence": "Correspondence",
            "invoice": "Invoice",
            "delivery": "Delivery",
-           "other": "Other",
-           "correspondence": "Correspondence",
-           "payout": "Payout"
+           "payout": "Payout",
+           "other": "Other"
           },
           "title": "Address type",
           "description": "Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses."
@@ -833,7 +833,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          },
          "address_block_manual": {
           "type": "boolean",
@@ -1007,7 +1007,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.address.type"
+             "x-atrion-resource": "l10n_ch.address.type"
             },
             {
              "type": "null"
@@ -1173,7 +1173,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -1185,7 +1185,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -1475,7 +1475,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.address.type"
+             "x-atrion-resource": "l10n_ch.address.type"
             },
             {
              "type": "null"
@@ -1641,7 +1641,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -1653,7 +1653,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -1866,11 +1866,11 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
+             "correspondence",
              "invoice",
              "delivery",
-             "other",
-             "correspondence",
-             "payout"
+             "payout",
+             "other"
             ]
            },
            {
@@ -1888,13 +1888,13 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.address.type",
+          "x-atrion-resource": "l10n_ch.address.type",
           "x-atrion-labels": {
+           "correspondence": "Correspondence",
            "invoice": "Invoice",
            "delivery": "Delivery",
-           "other": "Other",
-           "correspondence": "Correspondence",
-           "payout": "Payout"
+           "payout": "Payout",
+           "other": "Other"
           },
           "title": "Address type",
           "description": "Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses."
@@ -1979,7 +1979,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          },
          "address_block_manual": {
           "type": "boolean",
@@ -2130,7 +2130,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.address.type"
+               "x-atrion-resource": "l10n_ch.address.type"
               },
               {
                "type": "null"
@@ -2296,7 +2296,7 @@
             },
             "po_box": {
              "title": "PO box",
-             "description": "PO box",
+             "description": "Number of the PO box.",
              "anyOf": [
               {
                "type": "string"
@@ -2308,7 +2308,7 @@
             },
             "address_block": {
              "title": "Address block",
-             "description": "Recipient block by Swiss postal standard.",
+             "description": "Recipient block by the rules of Swiss Post.",
              "anyOf": [
               {
                "type": "string"
@@ -2613,7 +2613,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.address.type"
+             "x-atrion-resource": "l10n_ch.address.type"
             },
             {
              "type": "null"
@@ -2779,7 +2779,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -2791,7 +2791,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -4124,8 +4124,8 @@
               ]
              },
              "nickname": {
-              "title": "Nickname",
-              "description": "Nickname",
+              "title": "Call name",
+              "description": "Name the person goes by (eCH-0011 callName).",
               "anyOf": [
                {
                 "type": "string"
@@ -4149,7 +4149,7 @@
              },
              "industry": {
               "title": "Industry or occupation",
-              "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+              "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
               "anyOf": [
                {
                 "type": "object",
@@ -4173,7 +4173,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.industry"
+                "x-atrion-resource": "res.partner.industry"
                },
                {
                 "type": "null"
@@ -4206,7 +4206,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.gender"
+                "x-atrion-resource": "l10n_ch.gender"
                },
                {
                 "type": "null"
@@ -4274,7 +4274,7 @@
              },
              "place_of_origin": {
               "title": "Place of origin",
-              "description": "Place of origin",
+              "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
               "anyOf": [
                {
                 "type": "string"
@@ -4338,7 +4338,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.marital.status"
+                "x-atrion-resource": "l10n_ch.marital.status"
                },
                {
                 "type": "null"
@@ -4395,7 +4395,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.residence.permit"
+                "x-atrion-resource": "l10n_ch.residence.permit"
                },
                {
                 "type": "null"
@@ -4441,7 +4441,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.legal.form"
+                "x-atrion-resource": "l10n_ch.legal.form"
                },
                {
                 "type": "null"
@@ -4450,7 +4450,7 @@
              },
              "business_uid": {
               "title": "UID",
-              "description": "Swiss business identification number, CHE-123.456.789.",
+              "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
               "anyOf": [
                {
                 "type": "string"
@@ -4474,7 +4474,7 @@
              },
              "commercial_register": {
               "title": "Commercial register number",
-              "description": "Commercial register number",
+              "description": "For example CH-020.3.012.345-6.",
               "anyOf": [
                {
                 "type": "string"
@@ -4491,13 +4491,11 @@
                {
                 "type": "string",
                 "enum": [
-                 "en_GB",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
-                 "en_GB": "English (UK)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -4753,7 +4751,7 @@
              },
              "po_box": {
               "title": "PO box",
-              "description": "PO box",
+              "description": "Number of the PO box.",
               "anyOf": [
                {
                 "type": "string"
@@ -4765,7 +4763,7 @@
              },
              "address_block": {
               "title": "Address block",
-              "description": "Recipient block by Swiss postal standard.",
+              "description": "Recipient block by the rules of Swiss Post.",
               "anyOf": [
                {
                 "type": "string"
@@ -5193,7 +5191,7 @@
                   "name"
                  ],
                  "additionalProperties": false,
-                 "x-atrion-resource": "atrion.master.address.type",
+                 "x-atrion-resource": "l10n_ch.address.type",
                  "description": "Address type."
                 },
                 "address_block": {
@@ -5386,6 +5384,101 @@
                ]
               },
               "description": "Parties the contact is or was a member of."
+             },
+             "merged_contacts": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id the merged contact had; it no longer exists."
+                },
+                "number": {
+                 "description": "Number the merged contact had.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Name the merged contact had."
+                },
+                "import_source": {
+                 "description": "Legacy system it came from.",
+                 "anyOf": [
+                  {
+                   "type": "string",
+                   "enum": [
+                    "rimo_r5",
+                    "immotop2",
+                    "other"
+                   ],
+                   "x-atrion-labels": {
+                    "rimo_r5": "rimo_r5",
+                    "immotop2": "immotop2",
+                    "other": "other"
+                   }
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "import_internal_key": {
+                 "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "import_reference": {
+                 "description": "Number users saw in the legacy system.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "import_date": {
+                 "description": "When it was imported.",
+                 "anyOf": [
+                  {
+                   "type": "string",
+                   "format": "date-time"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
+                },
+                "merged_on": {
+                 "type": "string",
+                 "format": "date-time",
+                 "description": "When it was merged into this contact."
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "id",
+                "name",
+                "merged_on"
+               ],
+               "description": "A duplicate merged into this contact."
+              },
+              "description": "Duplicates merged into this contact (contact.merge), with their import keys."
              }
             },
             "additionalProperties": false,
@@ -5444,7 +5537,8 @@
              "communications",
              "bank_accounts",
              "addresses",
-             "memberships"
+             "memberships",
+             "merged_contacts"
             ]
            },
            "description": "The contact entries found."
@@ -5916,8 +6010,8 @@
          },
          "nickname": {
           "type": "string",
-          "title": "Nickname",
-          "description": "Nickname"
+          "title": "Call name",
+          "description": "Name the person goes by (eCH-0011 callName)."
          },
          "academic_title": {
           "type": "string",
@@ -5950,9 +6044,9 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.industry",
+          "x-atrion-resource": "res.partner.industry",
           "title": "Industry or occupation",
-          "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten)."
+          "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten)."
          },
          "gender": {
           "anyOf": [
@@ -5965,8 +6059,8 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
-             "female",
              "male",
+             "female",
              "other"
             ]
            },
@@ -5985,11 +6079,11 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.gender",
+          "x-atrion-resource": "l10n_ch.gender",
           "x-atrion-labels": {
-           "female": "Female",
            "male": "Male",
-           "other": "Other"
+           "female": "Female",
+           "other": "Unspecified"
           },
           "title": "Gender",
           "description": "Gender"
@@ -6039,7 +6133,7 @@
          "place_of_origin": {
           "type": "string",
           "title": "Place of origin",
-          "description": "Place of origin"
+          "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first."
          },
          "canton_of_origin": {
           "type": "integer",
@@ -6061,9 +6155,12 @@
             "enum": [
              "single",
              "married",
-             "registered_partnership",
+             "widowed",
              "divorced",
-             "widowed"
+             "unmarried",
+             "registered_partnership",
+             "dissolved_partnership",
+             "unknown"
             ]
            },
            {
@@ -6081,13 +6178,16 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.marital.status",
+          "x-atrion-resource": "l10n_ch.marital.status",
           "x-atrion-labels": {
            "single": "Single",
            "married": "Married",
-           "registered_partnership": "Registered partnership",
+           "widowed": "Widowed",
            "divorced": "Divorced",
-           "widowed": "Widowed"
+           "unmarried": "Unmarried",
+           "registered_partnership": "Registered partnership",
+           "dissolved_partnership": "Dissolved partnership",
+           "unknown": "Unknown"
           },
           "title": "Marital status",
           "description": "Marital status"
@@ -6113,11 +6213,18 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
-             "l",
              "b",
              "c",
              "ci",
-             "g"
+             "f",
+             "g",
+             "l",
+             "n",
+             "s",
+             "notifiable",
+             "diplomat",
+             "international_official",
+             "unassigned"
             ]
            },
            {
@@ -6135,13 +6242,20 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.residence.permit",
+          "x-atrion-resource": "l10n_ch.residence.permit",
           "x-atrion-labels": {
+           "b": "B (resident)",
+           "c": "C (settled)",
+           "ci": "Ci (spouse or child of foreign representation staff, employed)",
+           "f": "F (provisionally admitted)",
+           "g": "G (cross-border commuter)",
            "l": "L (short stay)",
-           "b": "B (residence)",
-           "c": "C (settlement)",
-           "ci": "Ci (with gainful employment)",
-           "g": "G (cross-border commuter)"
+           "n": "N (asylum seeker)",
+           "s": "S (person in need of protection)",
+           "notifiable": "Subject to notification",
+           "diplomat": "Diplomat or international official with diplomatic immunity",
+           "international_official": "International official without diplomatic immunity",
+           "unassigned": "Not assigned"
           },
           "title": "Residence permit",
           "description": "Residence permit"
@@ -6163,14 +6277,43 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
+             "sole_proprietorship",
+             "partnership",
+             "limited_partnership",
+             "partnership_limited_by_shares",
              "ag",
              "gmbh",
              "cooperative",
              "association",
              "foundation",
-             "sole_proprietorship",
-             "partnership",
+             "foreign_branch",
+             "special_form",
+             "collective_investment_partnership",
+             "sicav",
+             "sicaf",
+             "public_institution",
+             "non_commercial_procuration",
+             "family_community_head",
+             "swiss_branch",
+             "federal_administration",
+             "cantonal_administration",
+             "district_administration",
+             "municipal_administration",
              "public_body",
+             "federal_enterprise",
+             "cantonal_enterprise",
+             "district_enterprise",
+             "municipal_enterprise",
+             "public_corporation_enterprise",
+             "simple_partnership",
+             "foreign_branch_unregistered",
+             "foreign_public_enterprise",
+             "foreign_public_administration",
+             "international_organisation",
+             "other_cooperative",
+             "trust",
+             "fund",
+             "foreign_enterprise",
              "other"
             ]
            },
@@ -6189,17 +6332,46 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.legal.form",
+          "x-atrion-resource": "l10n_ch.legal.form",
           "x-atrion-labels": {
+           "sole_proprietorship": "Sole proprietorship",
+           "partnership": "General partnership",
+           "limited_partnership": "Limited partnership",
+           "partnership_limited_by_shares": "Partnership limited by shares",
            "ag": "Company limited by shares (AG)",
            "gmbh": "Limited liability company (GmbH)",
            "cooperative": "Cooperative",
            "association": "Association",
            "foundation": "Foundation",
-           "sole_proprietorship": "Sole proprietorship",
-           "partnership": "Partnership",
-           "public_body": "Public body",
-           "other": "Other"
+           "foreign_branch": "Foreign branch entered in the commercial register",
+           "special_form": "Special legal form",
+           "collective_investment_partnership": "Limited partnership for collective investment",
+           "sicav": "Investment company with variable capital (SICAV)",
+           "sicaf": "Investment company with fixed capital (SICAF)",
+           "public_institution": "Public law institution",
+           "non_commercial_procuration": "Non-commercial power of attorney",
+           "family_community_head": "Head of a family community",
+           "swiss_branch": "Swiss branch entered in the commercial register",
+           "federal_administration": "Federal administration",
+           "cantonal_administration": "Cantonal administration",
+           "district_administration": "District administration",
+           "municipal_administration": "Municipal administration",
+           "public_body": "Public law corporation (administration)",
+           "federal_enterprise": "Federal enterprise",
+           "cantonal_enterprise": "Cantonal enterprise",
+           "district_enterprise": "District enterprise",
+           "municipal_enterprise": "Municipal enterprise",
+           "public_corporation_enterprise": "Public law corporation (enterprise)",
+           "simple_partnership": "Simple partnership",
+           "foreign_branch_unregistered": "Foreign branch not entered in the commercial register",
+           "foreign_public_enterprise": "Foreign public enterprise",
+           "foreign_public_administration": "Foreign public administration",
+           "international_organisation": "International organisation",
+           "other_cooperative": "Other cooperative",
+           "trust": "Trust",
+           "fund": "Fund",
+           "foreign_enterprise": "Foreign enterprise",
+           "other": "Legal form undetermined or unknown"
           },
           "title": "Legal form",
           "description": "Legal form"
@@ -6207,7 +6379,7 @@
          "business_uid": {
           "type": "string",
           "title": "UID",
-          "description": "Swiss business identification number, CHE-123.456.789."
+          "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN."
          },
          "vat_number": {
           "type": "string",
@@ -6217,18 +6389,16 @@
          "commercial_register": {
           "type": "string",
           "title": "Commercial register number",
-          "description": "Commercial register number"
+          "description": "For example CH-020.3.012.345-6."
          },
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -6366,7 +6536,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          },
          "address_block_manual": {
           "type": "boolean",
@@ -6570,8 +6740,8 @@
            ]
           },
           "nickname": {
-           "title": "Nickname",
-           "description": "Nickname",
+           "title": "Call name",
+           "description": "Name the person goes by (eCH-0011 callName).",
            "anyOf": [
             {
              "type": "string"
@@ -6595,7 +6765,7 @@
           },
           "industry": {
            "title": "Industry or occupation",
-           "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+           "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
            "anyOf": [
             {
              "type": "object",
@@ -6619,7 +6789,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.industry"
+             "x-atrion-resource": "res.partner.industry"
             },
             {
              "type": "null"
@@ -6652,7 +6822,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.gender"
+             "x-atrion-resource": "l10n_ch.gender"
             },
             {
              "type": "null"
@@ -6720,7 +6890,7 @@
           },
           "place_of_origin": {
            "title": "Place of origin",
-           "description": "Place of origin",
+           "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
            "anyOf": [
             {
              "type": "string"
@@ -6784,7 +6954,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.marital.status"
+             "x-atrion-resource": "l10n_ch.marital.status"
             },
             {
              "type": "null"
@@ -6841,7 +7011,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.residence.permit"
+             "x-atrion-resource": "l10n_ch.residence.permit"
             },
             {
              "type": "null"
@@ -6887,7 +7057,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.legal.form"
+             "x-atrion-resource": "l10n_ch.legal.form"
             },
             {
              "type": "null"
@@ -6896,7 +7066,7 @@
           },
           "business_uid": {
            "title": "UID",
-           "description": "Swiss business identification number, CHE-123.456.789.",
+           "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
            "anyOf": [
             {
              "type": "string"
@@ -6920,7 +7090,7 @@
           },
           "commercial_register": {
            "title": "Commercial register number",
-           "description": "Commercial register number",
+           "description": "For example CH-020.3.012.345-6.",
            "anyOf": [
             {
              "type": "string"
@@ -6937,13 +7107,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -7199,7 +7367,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -7211,7 +7379,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -7639,7 +7807,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -7832,6 +8000,101 @@
             ]
            },
            "description": "Parties the contact is or was a member of."
+          },
+          "merged_contacts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id the merged contact had; it no longer exists."
+             },
+             "number": {
+              "description": "Number the merged contact had.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "type": "string",
+              "description": "Name the merged contact had."
+             },
+             "import_source": {
+              "description": "Legacy system it came from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "rimo_r5",
+                 "immotop2": "immotop2",
+                 "other": "other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "description": "When it was imported.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "merged_on": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it was merged into this contact."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "merged_on"
+            ],
+            "description": "A duplicate merged into this contact."
+           },
+           "description": "Duplicates merged into this contact (contact.merge), with their import keys."
           }
          },
          "additionalProperties": false,
@@ -7890,7 +8153,8 @@
           "communications",
           "bank_accounts",
           "addresses",
-          "memberships"
+          "memberships",
+          "merged_contacts"
          ]
         }
        }
@@ -8088,8 +8352,8 @@
            ]
           },
           "nickname": {
-           "title": "Nickname",
-           "description": "Nickname",
+           "title": "Call name",
+           "description": "Name the person goes by (eCH-0011 callName).",
            "anyOf": [
             {
              "type": "string"
@@ -8113,7 +8377,7 @@
           },
           "industry": {
            "title": "Industry or occupation",
-           "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+           "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
            "anyOf": [
             {
              "type": "object",
@@ -8137,7 +8401,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.industry"
+             "x-atrion-resource": "res.partner.industry"
             },
             {
              "type": "null"
@@ -8170,7 +8434,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.gender"
+             "x-atrion-resource": "l10n_ch.gender"
             },
             {
              "type": "null"
@@ -8238,7 +8502,7 @@
           },
           "place_of_origin": {
            "title": "Place of origin",
-           "description": "Place of origin",
+           "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
            "anyOf": [
             {
              "type": "string"
@@ -8302,7 +8566,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.marital.status"
+             "x-atrion-resource": "l10n_ch.marital.status"
             },
             {
              "type": "null"
@@ -8359,7 +8623,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.residence.permit"
+             "x-atrion-resource": "l10n_ch.residence.permit"
             },
             {
              "type": "null"
@@ -8405,7 +8669,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.legal.form"
+             "x-atrion-resource": "l10n_ch.legal.form"
             },
             {
              "type": "null"
@@ -8414,7 +8678,7 @@
           },
           "business_uid": {
            "title": "UID",
-           "description": "Swiss business identification number, CHE-123.456.789.",
+           "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
            "anyOf": [
             {
              "type": "string"
@@ -8438,7 +8702,7 @@
           },
           "commercial_register": {
            "title": "Commercial register number",
-           "description": "Commercial register number",
+           "description": "For example CH-020.3.012.345-6.",
            "anyOf": [
             {
              "type": "string"
@@ -8455,13 +8719,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -8717,7 +8979,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -8729,7 +8991,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -9157,7 +9419,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -9350,6 +9612,101 @@
             ]
            },
            "description": "Parties the contact is or was a member of."
+          },
+          "merged_contacts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id the merged contact had; it no longer exists."
+             },
+             "number": {
+              "description": "Number the merged contact had.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "type": "string",
+              "description": "Name the merged contact had."
+             },
+             "import_source": {
+              "description": "Legacy system it came from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "rimo_r5",
+                 "immotop2": "immotop2",
+                 "other": "other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "description": "When it was imported.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "merged_on": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it was merged into this contact."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "merged_on"
+            ],
+            "description": "A duplicate merged into this contact."
+           },
+           "description": "Duplicates merged into this contact (contact.merge), with their import keys."
           }
          },
          "additionalProperties": false,
@@ -9408,7 +9765,8 @@
           "communications",
           "bank_accounts",
           "addresses",
-          "memberships"
+          "memberships",
+          "merged_contacts"
          ]
         }
        }
@@ -9844,8 +10202,8 @@
          },
          "nickname": {
           "type": "string",
-          "title": "Nickname",
-          "description": "Nickname"
+          "title": "Call name",
+          "description": "Name the person goes by (eCH-0011 callName)."
          },
          "academic_title": {
           "type": "string",
@@ -9878,9 +10236,9 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.industry",
+          "x-atrion-resource": "res.partner.industry",
           "title": "Industry or occupation",
-          "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten)."
+          "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten)."
          },
          "gender": {
           "anyOf": [
@@ -9893,8 +10251,8 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
-             "female",
              "male",
+             "female",
              "other"
             ]
            },
@@ -9913,11 +10271,11 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.gender",
+          "x-atrion-resource": "l10n_ch.gender",
           "x-atrion-labels": {
-           "female": "Female",
            "male": "Male",
-           "other": "Other"
+           "female": "Female",
+           "other": "Unspecified"
           },
           "title": "Gender",
           "description": "Gender"
@@ -9967,7 +10325,7 @@
          "place_of_origin": {
           "type": "string",
           "title": "Place of origin",
-          "description": "Place of origin"
+          "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first."
          },
          "canton_of_origin": {
           "type": "integer",
@@ -9989,9 +10347,12 @@
             "enum": [
              "single",
              "married",
-             "registered_partnership",
+             "widowed",
              "divorced",
-             "widowed"
+             "unmarried",
+             "registered_partnership",
+             "dissolved_partnership",
+             "unknown"
             ]
            },
            {
@@ -10009,13 +10370,16 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.marital.status",
+          "x-atrion-resource": "l10n_ch.marital.status",
           "x-atrion-labels": {
            "single": "Single",
            "married": "Married",
-           "registered_partnership": "Registered partnership",
+           "widowed": "Widowed",
            "divorced": "Divorced",
-           "widowed": "Widowed"
+           "unmarried": "Unmarried",
+           "registered_partnership": "Registered partnership",
+           "dissolved_partnership": "Dissolved partnership",
+           "unknown": "Unknown"
           },
           "title": "Marital status",
           "description": "Marital status"
@@ -10041,11 +10405,18 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
-             "l",
              "b",
              "c",
              "ci",
-             "g"
+             "f",
+             "g",
+             "l",
+             "n",
+             "s",
+             "notifiable",
+             "diplomat",
+             "international_official",
+             "unassigned"
             ]
            },
            {
@@ -10063,13 +10434,20 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.residence.permit",
+          "x-atrion-resource": "l10n_ch.residence.permit",
           "x-atrion-labels": {
+           "b": "B (resident)",
+           "c": "C (settled)",
+           "ci": "Ci (spouse or child of foreign representation staff, employed)",
+           "f": "F (provisionally admitted)",
+           "g": "G (cross-border commuter)",
            "l": "L (short stay)",
-           "b": "B (residence)",
-           "c": "C (settlement)",
-           "ci": "Ci (with gainful employment)",
-           "g": "G (cross-border commuter)"
+           "n": "N (asylum seeker)",
+           "s": "S (person in need of protection)",
+           "notifiable": "Subject to notification",
+           "diplomat": "Diplomat or international official with diplomatic immunity",
+           "international_official": "International official without diplomatic immunity",
+           "unassigned": "Not assigned"
           },
           "title": "Residence permit",
           "description": "Residence permit"
@@ -10091,14 +10469,43 @@
             "type": "string",
             "description": "Code of the value.",
             "enum": [
+             "sole_proprietorship",
+             "partnership",
+             "limited_partnership",
+             "partnership_limited_by_shares",
              "ag",
              "gmbh",
              "cooperative",
              "association",
              "foundation",
-             "sole_proprietorship",
-             "partnership",
+             "foreign_branch",
+             "special_form",
+             "collective_investment_partnership",
+             "sicav",
+             "sicaf",
+             "public_institution",
+             "non_commercial_procuration",
+             "family_community_head",
+             "swiss_branch",
+             "federal_administration",
+             "cantonal_administration",
+             "district_administration",
+             "municipal_administration",
              "public_body",
+             "federal_enterprise",
+             "cantonal_enterprise",
+             "district_enterprise",
+             "municipal_enterprise",
+             "public_corporation_enterprise",
+             "simple_partnership",
+             "foreign_branch_unregistered",
+             "foreign_public_enterprise",
+             "foreign_public_administration",
+             "international_organisation",
+             "other_cooperative",
+             "trust",
+             "fund",
+             "foreign_enterprise",
              "other"
             ]
            },
@@ -10117,17 +10524,46 @@
             "description": "A value as the API shows it; only id counts."
            }
           ],
-          "x-atrion-resource": "atrion.master.legal.form",
+          "x-atrion-resource": "l10n_ch.legal.form",
           "x-atrion-labels": {
+           "sole_proprietorship": "Sole proprietorship",
+           "partnership": "General partnership",
+           "limited_partnership": "Limited partnership",
+           "partnership_limited_by_shares": "Partnership limited by shares",
            "ag": "Company limited by shares (AG)",
            "gmbh": "Limited liability company (GmbH)",
            "cooperative": "Cooperative",
            "association": "Association",
            "foundation": "Foundation",
-           "sole_proprietorship": "Sole proprietorship",
-           "partnership": "Partnership",
-           "public_body": "Public body",
-           "other": "Other"
+           "foreign_branch": "Foreign branch entered in the commercial register",
+           "special_form": "Special legal form",
+           "collective_investment_partnership": "Limited partnership for collective investment",
+           "sicav": "Investment company with variable capital (SICAV)",
+           "sicaf": "Investment company with fixed capital (SICAF)",
+           "public_institution": "Public law institution",
+           "non_commercial_procuration": "Non-commercial power of attorney",
+           "family_community_head": "Head of a family community",
+           "swiss_branch": "Swiss branch entered in the commercial register",
+           "federal_administration": "Federal administration",
+           "cantonal_administration": "Cantonal administration",
+           "district_administration": "District administration",
+           "municipal_administration": "Municipal administration",
+           "public_body": "Public law corporation (administration)",
+           "federal_enterprise": "Federal enterprise",
+           "cantonal_enterprise": "Cantonal enterprise",
+           "district_enterprise": "District enterprise",
+           "municipal_enterprise": "Municipal enterprise",
+           "public_corporation_enterprise": "Public law corporation (enterprise)",
+           "simple_partnership": "Simple partnership",
+           "foreign_branch_unregistered": "Foreign branch not entered in the commercial register",
+           "foreign_public_enterprise": "Foreign public enterprise",
+           "foreign_public_administration": "Foreign public administration",
+           "international_organisation": "International organisation",
+           "other_cooperative": "Other cooperative",
+           "trust": "Trust",
+           "fund": "Fund",
+           "foreign_enterprise": "Foreign enterprise",
+           "other": "Legal form undetermined or unknown"
           },
           "title": "Legal form",
           "description": "Legal form"
@@ -10135,7 +10571,7 @@
          "business_uid": {
           "type": "string",
           "title": "UID",
-          "description": "Swiss business identification number, CHE-123.456.789."
+          "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN."
          },
          "vat_number": {
           "type": "string",
@@ -10145,18 +10581,16 @@
          "commercial_register": {
           "type": "string",
           "title": "Commercial register number",
-          "description": "Commercial register number"
+          "description": "For example CH-020.3.012.345-6."
          },
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -10294,7 +10728,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          },
          "address_block_manual": {
           "type": "boolean",
@@ -10479,8 +10913,8 @@
              ]
             },
             "nickname": {
-             "title": "Nickname",
-             "description": "Nickname",
+             "title": "Call name",
+             "description": "Name the person goes by (eCH-0011 callName).",
              "anyOf": [
               {
                "type": "string"
@@ -10504,7 +10938,7 @@
             },
             "industry": {
              "title": "Industry or occupation",
-             "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+             "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
              "anyOf": [
               {
                "type": "object",
@@ -10528,7 +10962,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.industry"
+               "x-atrion-resource": "res.partner.industry"
               },
               {
                "type": "null"
@@ -10561,7 +10995,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.gender"
+               "x-atrion-resource": "l10n_ch.gender"
               },
               {
                "type": "null"
@@ -10629,7 +11063,7 @@
             },
             "place_of_origin": {
              "title": "Place of origin",
-             "description": "Place of origin",
+             "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
              "anyOf": [
               {
                "type": "string"
@@ -10693,7 +11127,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.marital.status"
+               "x-atrion-resource": "l10n_ch.marital.status"
               },
               {
                "type": "null"
@@ -10750,7 +11184,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.residence.permit"
+               "x-atrion-resource": "l10n_ch.residence.permit"
               },
               {
                "type": "null"
@@ -10796,7 +11230,7 @@
                 "name"
                ],
                "additionalProperties": false,
-               "x-atrion-resource": "atrion.master.legal.form"
+               "x-atrion-resource": "l10n_ch.legal.form"
               },
               {
                "type": "null"
@@ -10805,7 +11239,7 @@
             },
             "business_uid": {
              "title": "UID",
-             "description": "Swiss business identification number, CHE-123.456.789.",
+             "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
              "anyOf": [
               {
                "type": "string"
@@ -10829,7 +11263,7 @@
             },
             "commercial_register": {
              "title": "Commercial register number",
-             "description": "Commercial register number",
+             "description": "For example CH-020.3.012.345-6.",
              "anyOf": [
               {
                "type": "string"
@@ -10846,13 +11280,11 @@
               {
                "type": "string",
                "enum": [
-                "en_GB",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
-                "en_GB": "English (UK)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -11108,7 +11540,7 @@
             },
             "po_box": {
              "title": "PO box",
-             "description": "PO box",
+             "description": "Number of the PO box.",
              "anyOf": [
               {
                "type": "string"
@@ -11120,7 +11552,7 @@
             },
             "address_block": {
              "title": "Address block",
-             "description": "Recipient block by Swiss postal standard.",
+             "description": "Recipient block by the rules of Swiss Post.",
              "anyOf": [
               {
                "type": "string"
@@ -11548,7 +11980,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.address.type",
+                "x-atrion-resource": "l10n_ch.address.type",
                 "description": "Address type."
                },
                "address_block": {
@@ -11741,6 +12173,101 @@
               ]
              },
              "description": "Parties the contact is or was a member of."
+            },
+            "merged_contacts": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id the merged contact had; it no longer exists."
+               },
+               "number": {
+                "description": "Number the merged contact had.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "name": {
+                "type": "string",
+                "description": "Name the merged contact had."
+               },
+               "import_source": {
+                "description": "Legacy system it came from.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "rimo_r5",
+                   "immotop2",
+                   "other"
+                  ],
+                  "x-atrion-labels": {
+                   "rimo_r5": "rimo_r5",
+                   "immotop2": "immotop2",
+                   "other": "other"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_internal_key": {
+                "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_reference": {
+                "description": "Number users saw in the legacy system.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_date": {
+                "description": "When it was imported.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date-time"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "merged_on": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When it was merged into this contact."
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "id",
+               "name",
+               "merged_on"
+              ],
+              "description": "A duplicate merged into this contact."
+             },
+             "description": "Duplicates merged into this contact (contact.merge), with their import keys."
             }
            },
            "additionalProperties": false,
@@ -11799,7 +12326,8 @@
             "communications",
             "bank_accounts",
             "addresses",
-            "memberships"
+            "memberships",
+            "merged_contacts"
            ]
           },
           {
@@ -12012,8 +12540,8 @@
            ]
           },
           "nickname": {
-           "title": "Nickname",
-           "description": "Nickname",
+           "title": "Call name",
+           "description": "Name the person goes by (eCH-0011 callName).",
            "anyOf": [
             {
              "type": "string"
@@ -12037,7 +12565,7 @@
           },
           "industry": {
            "title": "Industry or occupation",
-           "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+           "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
            "anyOf": [
             {
              "type": "object",
@@ -12061,7 +12589,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.industry"
+             "x-atrion-resource": "res.partner.industry"
             },
             {
              "type": "null"
@@ -12094,7 +12622,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.gender"
+             "x-atrion-resource": "l10n_ch.gender"
             },
             {
              "type": "null"
@@ -12162,7 +12690,7 @@
           },
           "place_of_origin": {
            "title": "Place of origin",
-           "description": "Place of origin",
+           "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
            "anyOf": [
             {
              "type": "string"
@@ -12226,7 +12754,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.marital.status"
+             "x-atrion-resource": "l10n_ch.marital.status"
             },
             {
              "type": "null"
@@ -12283,7 +12811,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.residence.permit"
+             "x-atrion-resource": "l10n_ch.residence.permit"
             },
             {
              "type": "null"
@@ -12329,7 +12857,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.legal.form"
+             "x-atrion-resource": "l10n_ch.legal.form"
             },
             {
              "type": "null"
@@ -12338,7 +12866,7 @@
           },
           "business_uid": {
            "title": "UID",
-           "description": "Swiss business identification number, CHE-123.456.789.",
+           "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
            "anyOf": [
             {
              "type": "string"
@@ -12362,7 +12890,7 @@
           },
           "commercial_register": {
            "title": "Commercial register number",
-           "description": "Commercial register number",
+           "description": "For example CH-020.3.012.345-6.",
            "anyOf": [
             {
              "type": "string"
@@ -12379,13 +12907,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -12641,7 +13167,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -12653,7 +13179,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -13081,7 +13607,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -13274,6 +13800,101 @@
             ]
            },
            "description": "Parties the contact is or was a member of."
+          },
+          "merged_contacts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id the merged contact had; it no longer exists."
+             },
+             "number": {
+              "description": "Number the merged contact had.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "type": "string",
+              "description": "Name the merged contact had."
+             },
+             "import_source": {
+              "description": "Legacy system it came from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "rimo_r5",
+                 "immotop2": "immotop2",
+                 "other": "other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "description": "When it was imported.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "merged_on": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it was merged into this contact."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "merged_on"
+            ],
+            "description": "A duplicate merged into this contact."
+           },
+           "description": "Duplicates merged into this contact (contact.merge), with their import keys."
           }
          },
          "additionalProperties": false,
@@ -13332,7 +13953,1677 @@
           "communications",
           "bank_accounts",
           "addresses",
-          "memberships"
+          "memberships",
+          "merged_contacts"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ]
+   }
+  },
+  "/contacts/{id}/merge": {
+   "post": {
+    "operationId": "contact_merge",
+    "summary": "Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted.",
+    "description": "Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted. Their numbers and import keys stay with it, so a later import run does not create them again. Refused while two of them are members of the same party at the same time. Only atrion Administrator.",
+    "tags": [
+     "contact"
+    ],
+    "x-atrion-operation": "contact.merge",
+    "x-atrion-version": 1,
+    "x-atrion-read-only": false,
+    "x-atrion-group": "atrion.group_admin",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "merge_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "maxItems": 2,
+          "description": "Ids of the duplicates merged into it, one or two. They are deleted afterwards."
+         },
+         "dry_run": {
+          "type": "boolean",
+          "title": "Dry run",
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "default": false
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "merge_ids"
+        ]
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "atrion-Version",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Version of the operation; default the latest. The answer names the version used."
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of the record."
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 128
+      },
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409."
+     },
+     {
+      "name": "atrion-Import-Run",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer."
+     },
+     {
+      "name": "dry_run",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success, or the result of a dry run.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "integer",
+             "title": "ID",
+             "description": "Id of the contact."
+            },
+            "number": {
+             "title": "Reference",
+             "description": "Reference",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "name": {
+             "title": "Name",
+             "description": "Full name; for people composed from first and last name when left out.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "is_company": {
+             "type": "boolean",
+             "title": "Is a Company",
+             "description": "True for a company, false for a person."
+            },
+            "company": {
+             "title": "Related Company",
+             "description": "Company this person is a contact person of.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.partner"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "search_key": {
+             "title": "Search key",
+             "description": "Short name to find the contact quickly.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "first_name": {
+             "title": "First name",
+             "description": "First name",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "last_name": {
+             "title": "Last name",
+             "description": "Last name",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "name_addition": {
+             "title": "Name addition",
+             "description": "Extra line in the address block.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "nickname": {
+             "title": "Call name",
+             "description": "Name the person goes by (eCH-0011 callName).",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "academic_title": {
+             "title": "Academic title",
+             "description": "For example Dr. or Prof.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "industry": {
+             "title": "Industry or occupation",
+             "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.partner.industry"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "gender": {
+             "title": "Gender",
+             "description": "Gender",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.gender"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "date_of_birth": {
+             "title": "Date of birth",
+             "description": "Date of birth",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "date_of_death": {
+             "title": "Date of death",
+             "description": "Date of death",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "nationality": {
+             "title": "Nationality",
+             "description": "Nationality: id or ISO 3166 code of the country, e.g. CH.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.country"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "place_of_origin": {
+             "title": "Place of origin",
+             "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "canton_of_origin": {
+             "title": "Canton of origin",
+             "description": "Canton of origin",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.country.state"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "marital_status": {
+             "title": "Marital status",
+             "description": "Marital status",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.marital.status"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "occupation": {
+             "title": "Job Position",
+             "description": "Job Position",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "employer": {
+             "title": "Employer",
+             "description": "Employer",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "residence_permit": {
+             "title": "Residence permit",
+             "description": "Residence permit",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.residence.permit"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "residence_permit_until": {
+             "title": "Residence permit until",
+             "description": "Residence permit until",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "legal_form": {
+             "title": "Legal form",
+             "description": "Legal form",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "l10n_ch.legal.form"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "business_uid": {
+             "title": "UID",
+             "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "vat_number": {
+             "title": "Tax ID",
+             "description": "You can use '/' to indicate that the customer has no Tax ID.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "commercial_register": {
+             "title": "Commercial register number",
+             "description": "For example CH-020.3.012.345-6.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "lang": {
+             "title": "Language",
+             "description": "Correspondence language.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "fr_CH",
+                "de_CH",
+                "it_IT"
+               ],
+               "x-atrion-labels": {
+                "fr_CH": "French (CH) / Français (CH)",
+                "de_CH": "German (CH) / Deutsch (CH)",
+                "it_IT": "Italian / Italiano"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "notification_channel": {
+             "title": "Notification channel",
+             "description": "How letters and notices reach the contact.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "atrion.master.notification.channel"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "tags": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id of the linked record."
+               },
+               "name": {
+                "type": "string",
+                "description": "Display name of the linked record."
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "additionalProperties": false,
+              "x-atrion-resource": "res.partner.category"
+             },
+             "title": "Tags",
+             "description": "Tags"
+            },
+            "note": {
+             "title": "Notes",
+             "description": "Notes",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "email": {
+             "title": "Email",
+             "description": "Default email (from communications, read only).",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "phone": {
+             "title": "Phone",
+             "description": "Default phone (from communications, read only).",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "active": {
+             "type": "boolean",
+             "title": "Active",
+             "description": "False when archived."
+            },
+            "street": {
+             "title": "Street Name",
+             "description": "Street Name",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "house_number": {
+             "title": "House",
+             "description": "House",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "house_number_suffix": {
+             "title": "House number suffix",
+             "description": "For example a in 12a.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "street2": {
+             "title": "Street2",
+             "description": "Street2",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "zip": {
+             "title": "Zip",
+             "description": "Zip",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "city": {
+             "title": "City",
+             "description": "City",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "canton": {
+             "title": "State",
+             "description": "State",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.country.state"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "country": {
+             "title": "Country",
+             "description": "Country: its id or ISO 3166 code, e.g. CH; default CH.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the value."
+                },
+                "code": {
+                 "type": "string",
+                 "description": "Fixed code of the value."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Label of the value."
+                }
+               },
+               "required": [
+                "id",
+                "code",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.country"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "care_of": {
+             "title": "c/o",
+             "description": "c/o",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "po_box": {
+             "title": "PO box",
+             "description": "Number of the PO box.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "address_block": {
+             "title": "Address block",
+             "description": "Recipient block by the rules of Swiss Post.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "address_block_manual": {
+             "type": "boolean",
+             "title": "Address block by hand",
+             "description": "Keep the address block as typed; it is no longer generated."
+            },
+            "import_source": {
+             "title": "Import source",
+             "description": "Import source",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "rimo_r5",
+                "immotop2",
+                "other"
+               ],
+               "x-atrion-labels": {
+                "rimo_r5": "Rimo R5",
+                "immotop2": "ImmoTop2",
+                "other": "Other"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_internal_key": {
+             "title": "Internal import key",
+             "description": "Internal import key",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_reference": {
+             "title": "Import reference",
+             "description": "Import reference",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_date": {
+             "title": "Imported on",
+             "description": "Imported on",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "salutation": {
+             "description": "Salutation, built from the data (read only).",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "letter_salutation": {
+             "type": "string",
+             "description": "Letter salutation (read only)."
+            },
+            "communications": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Id of an existing entry to change; leave out for a new one."
+               },
+               "type": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the value."
+                 },
+                 "code": {
+                  "type": "string",
+                  "description": "Fixed code of the value."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Label of the value."
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "atrion.master.communication.type",
+                "description": "Kind of entry."
+               },
+               "value": {
+                "type": "string",
+                "maxLength": 256,
+                "description": "Number (stored as E.164), email or web address."
+               },
+               "note": {
+                "description": "Note, for example: only in the evening.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 256
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "is_default": {
+                "type": "boolean",
+                "description": "Default of its type; phone and email are copied to the contact."
+               },
+               "import_source": {
+                "description": "Legacy system of the entry.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "rimo_r5",
+                   "immotop2",
+                   "other"
+                  ],
+                  "x-atrion-labels": {
+                   "rimo_r5": "rimo_r5",
+                   "immotop2": "immotop2",
+                   "other": "other"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_internal_key": {
+                "description": "Key of the entry in the legacy system; an entry without id but with a known key is changed, not added.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 128
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_reference": {
+                "description": "Number users saw in the legacy system.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 128
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_date": {
+                "description": "When the entry was imported.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date-time"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "type",
+               "value"
+              ],
+              "description": "A phone number, email address or website."
+             },
+             "description": "Phone, email, website."
+            },
+            "bank_accounts": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Id of an existing account to change; leave out for a new one."
+               },
+               "iban": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "IBAN or QR-IBAN."
+               },
+               "bic": {
+                "description": "BIC of the bank.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 16
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "holder_name": {
+                "description": "Account holder, if not the contact.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 128
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "holder_address": {
+                "description": "Address of a different account holder.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 256
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "usage": {
+                "description": "What the account is for: id or code of atrion.master.bank.usage.",
+                "anyOf": [
+                 {
+                  "type": "object",
+                  "properties": {
+                   "id": {
+                    "type": "integer",
+                    "description": "Id of the value."
+                   },
+                   "code": {
+                    "type": "string",
+                    "description": "Fixed code of the value."
+                   },
+                   "name": {
+                    "type": "string",
+                    "description": "Label of the value."
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "code",
+                   "name"
+                  ],
+                  "additionalProperties": false,
+                  "x-atrion-resource": "atrion.master.bank.usage"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "date_start": {
+                "description": "Valid from.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "date_end": {
+                "description": "Valid until.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "note": {
+                "description": "Note.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 256
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_source": {
+                "description": "Legacy system of the entry.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "rimo_r5",
+                   "immotop2",
+                   "other"
+                  ],
+                  "x-atrion-labels": {
+                   "rimo_r5": "rimo_r5",
+                   "immotop2": "immotop2",
+                   "other": "other"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_internal_key": {
+                "description": "Key of the entry in the legacy system; an entry without id but with a known key is changed, not added.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 128
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_reference": {
+                "description": "Number users saw in the legacy system.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 128
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_date": {
+                "description": "When the entry was imported.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date-time"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "iban"
+              ],
+              "description": "A bank account."
+             },
+             "description": "Bank accounts."
+            },
+            "addresses": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id of the address."
+               },
+               "type": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the value."
+                 },
+                 "code": {
+                  "type": "string",
+                  "description": "Fixed code of the value."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Label of the value."
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "l10n_ch.address.type",
+                "description": "Address type."
+               },
+               "address_block": {
+                "description": "Recipient block.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "date_start": {
+                "description": "Valid from.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "date_end": {
+                "description": "Valid until.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "active": {
+                "type": "boolean",
+                "description": "False when archived."
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "id",
+               "type",
+               "active"
+              ]
+             },
+             "description": "Further addresses with type."
+            },
+            "memberships": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id of the membership."
+               },
+               "party": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the party."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Name of the party."
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "description": "The party."
+               },
+               "contact": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the contact."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Name of the contact."
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "description": "The member contact."
+               },
+               "role": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the value."
+                 },
+                 "code": {
+                  "type": "string",
+                  "description": "Fixed code of the value."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Label of the value."
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "atrion.master.membership.role",
+                "description": "Role in the party."
+               },
+               "share": {
+                "description": "Share 0 to 1.",
+                "anyOf": [
+                 {
+                  "type": "number"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "date_start": {
+                "type": "string",
+                "format": "date",
+                "description": "Member from."
+               },
+               "date_end": {
+                "description": "Member until; null while current.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "end_reason": {
+                "description": "Why it ended.",
+                "anyOf": [
+                 {
+                  "type": "object",
+                  "properties": {
+                   "id": {
+                    "type": "integer",
+                    "description": "Id of the value."
+                   },
+                   "code": {
+                    "type": "string",
+                    "description": "Fixed code of the value."
+                   },
+                   "name": {
+                    "type": "string",
+                    "description": "Label of the value."
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "code",
+                   "name"
+                  ],
+                  "additionalProperties": false,
+                  "x-atrion-resource": "atrion.master.membership.end.reason"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "id",
+               "role",
+               "date_start"
+              ]
+             },
+             "description": "Parties the contact is or was a member of."
+            },
+            "merged_contacts": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id the merged contact had; it no longer exists."
+               },
+               "number": {
+                "description": "Number the merged contact had.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "name": {
+                "type": "string",
+                "description": "Name the merged contact had."
+               },
+               "import_source": {
+                "description": "Legacy system it came from.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "enum": [
+                   "rimo_r5",
+                   "immotop2",
+                   "other"
+                  ],
+                  "x-atrion-labels": {
+                   "rimo_r5": "rimo_r5",
+                   "immotop2": "immotop2",
+                   "other": "other"
+                  }
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_internal_key": {
+                "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_reference": {
+                "description": "Number users saw in the legacy system.",
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "import_date": {
+                "description": "When it was imported.",
+                "anyOf": [
+                 {
+                  "type": "string",
+                  "format": "date-time"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ]
+               },
+               "merged_on": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When it was merged into this contact."
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "id",
+               "name",
+               "merged_on"
+              ],
+              "description": "A duplicate merged into this contact."
+             },
+             "description": "Duplicates merged into this contact (contact.merge), with their import keys."
+            }
+           },
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "number",
+            "name",
+            "is_company",
+            "company",
+            "search_key",
+            "first_name",
+            "last_name",
+            "name_addition",
+            "nickname",
+            "academic_title",
+            "industry",
+            "gender",
+            "date_of_birth",
+            "date_of_death",
+            "nationality",
+            "place_of_origin",
+            "canton_of_origin",
+            "marital_status",
+            "occupation",
+            "employer",
+            "residence_permit",
+            "residence_permit_until",
+            "legal_form",
+            "business_uid",
+            "vat_number",
+            "commercial_register",
+            "lang",
+            "notification_channel",
+            "tags",
+            "note",
+            "email",
+            "phone",
+            "active",
+            "street",
+            "house_number",
+            "house_number_suffix",
+            "street2",
+            "zip",
+            "city",
+            "canton",
+            "country",
+            "care_of",
+            "po_box",
+            "address_block",
+            "address_block_manual",
+            "import_source",
+            "import_internal_key",
+            "import_reference",
+            "import_date",
+            "letter_salutation",
+            "communications",
+            "bank_accounts",
+            "addresses",
+            "memberships",
+            "merged_contacts"
+           ]
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
          ]
         }
        }
@@ -13637,8 +15928,8 @@
            ]
           },
           "nickname": {
-           "title": "Nickname",
-           "description": "Nickname",
+           "title": "Call name",
+           "description": "Name the person goes by (eCH-0011 callName).",
            "anyOf": [
             {
              "type": "string"
@@ -13662,7 +15953,7 @@
           },
           "industry": {
            "title": "Industry or occupation",
-           "description": "Industry or occupation: id or code of atrion.master.industry (Stammdaten).",
+           "description": "Industry or occupation: id or code of res.partner.industry (Stammdaten).",
            "anyOf": [
             {
              "type": "object",
@@ -13686,7 +15977,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.industry"
+             "x-atrion-resource": "res.partner.industry"
             },
             {
              "type": "null"
@@ -13719,7 +16010,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.gender"
+             "x-atrion-resource": "l10n_ch.gender"
             },
             {
              "type": "null"
@@ -13787,7 +16078,7 @@
           },
           "place_of_origin": {
            "title": "Place of origin",
-           "description": "Place of origin",
+           "description": "Of Swiss citizens; several separated by commas, the canton of origin belongs to the first.",
            "anyOf": [
             {
              "type": "string"
@@ -13851,7 +16142,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.marital.status"
+             "x-atrion-resource": "l10n_ch.marital.status"
             },
             {
              "type": "null"
@@ -13908,7 +16199,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.residence.permit"
+             "x-atrion-resource": "l10n_ch.residence.permit"
             },
             {
              "type": "null"
@@ -13954,7 +16245,7 @@
               "name"
              ],
              "additionalProperties": false,
-             "x-atrion-resource": "atrion.master.legal.form"
+             "x-atrion-resource": "l10n_ch.legal.form"
             },
             {
              "type": "null"
@@ -13963,7 +16254,7 @@
           },
           "business_uid": {
            "title": "UID",
-           "description": "Swiss business identification number, CHE-123.456.789.",
+           "description": "Swiss enterprise identification number, CHE-123.456.789. Kept in the identifier CH_EN.",
            "anyOf": [
             {
              "type": "string"
@@ -13987,7 +16278,7 @@
           },
           "commercial_register": {
            "title": "Commercial register number",
-           "description": "Commercial register number",
+           "description": "For example CH-020.3.012.345-6.",
            "anyOf": [
             {
              "type": "string"
@@ -14004,13 +16295,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -14266,7 +16555,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -14278,7 +16567,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -14706,7 +16995,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -14899,6 +17188,101 @@
             ]
            },
            "description": "Parties the contact is or was a member of."
+          },
+          "merged_contacts": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id the merged contact had; it no longer exists."
+             },
+             "number": {
+              "description": "Number the merged contact had.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "type": "string",
+              "description": "Name the merged contact had."
+             },
+             "import_source": {
+              "description": "Legacy system it came from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "rimo_r5",
+                 "immotop2": "immotop2",
+                 "other": "other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "description": "Its key in the legacy system: a later import run with this key is refused, the contact lives on here.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "description": "When it was imported.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "merged_on": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When it was merged into this contact."
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "merged_on"
+            ],
+            "description": "A duplicate merged into this contact."
+           },
+           "description": "Duplicates merged into this contact (contact.merge), with their import keys."
           }
          },
          "additionalProperties": false,
@@ -14957,7 +17341,8 @@
           "communications",
           "bank_accounts",
           "addresses",
-          "memberships"
+          "memberships",
+          "merged_contacts"
          ]
         }
        }
@@ -16043,6 +18428,10 @@
              "type": "integer",
              "description": "Deleted mandates."
             },
+            "teams": {
+             "type": "integer",
+             "description": "Deleted teams."
+            },
             "parties": {
              "type": "integer",
              "description": "Deleted parties."
@@ -16076,6 +18465,7 @@
            "required": [
             "memberships",
             "mandates",
+            "teams",
             "parties",
             "management_units",
             "communications",
@@ -18418,13 +20808,11 @@
                {
                 "type": "string",
                 "enum": [
-                 "en_GB",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
-                 "en_GB": "English (UK)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -18893,8 +21281,8 @@
                 "type": "string",
                 "description": "Code of the value.",
                 "enum": [
-                 "female",
                  "male",
+                 "female",
                  "other"
                 ]
                },
@@ -18913,11 +21301,11 @@
                 "description": "A value as the API shows it; only id counts."
                }
               ],
-              "x-atrion-resource": "atrion.master.gender",
+              "x-atrion-resource": "l10n_ch.gender",
               "x-atrion-labels": {
-               "female": "Female",
                "male": "Male",
-               "other": "Other"
+               "female": "Female",
+               "other": "Unspecified"
               },
               "description": "Gender of a person: id or code."
              },
@@ -19347,13 +21735,11 @@
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -19720,13 +22106,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -20420,13 +22804,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -20869,8 +23251,8 @@
                 "type": "string",
                 "description": "Code of the value.",
                 "enum": [
-                 "female",
                  "male",
+                 "female",
                  "other"
                 ]
                },
@@ -20889,11 +23271,11 @@
                 "description": "A value as the API shows it; only id counts."
                }
               ],
-              "x-atrion-resource": "atrion.master.gender",
+              "x-atrion-resource": "l10n_ch.gender",
               "x-atrion-labels": {
-               "female": "Female",
                "male": "Male",
-               "other": "Other"
+               "female": "Female",
+               "other": "Unspecified"
               },
               "description": "Gender of a person: id or code."
              },
@@ -21271,13 +23653,11 @@
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -21622,13 +24002,11 @@
               {
                "type": "string",
                "enum": [
-                "en_GB",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
-                "en_GB": "English (UK)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -22337,13 +24715,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -23047,13 +25423,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -23757,13 +26131,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -24540,13 +26912,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -24976,6 +27346,15 @@
       "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[official_code]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on official_code; other operators as filter[official_code][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -25058,7 +27437,7 @@
              },
              "code": {
               "title": "Code",
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Technical key; interfaces refer to the value by it.",
               "anyOf": [
                {
                 "type": "string"
@@ -25101,6 +27480,18 @@
               "type": "boolean",
               "title": "Locked",
               "description": "Delivered with atrion and read-only."
+             },
+             "official_code": {
+              "title": "Official code",
+              "description": "Code of the Swiss standard (eCH), if any.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -25110,7 +27501,8 @@
              "name",
              "sequence",
              "active",
-             "locked"
+             "locked",
+             "official_code"
             ]
            },
            "description": "The address type entries found."
@@ -25220,7 +27612,7 @@
           },
           "code": {
            "title": "Code",
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Technical key; interfaces refer to the value by it.",
            "anyOf": [
             {
              "type": "string"
@@ -25263,6 +27655,18 @@
            "type": "boolean",
            "title": "Locked",
            "description": "Delivered with atrion and read-only."
+          },
+          "official_code": {
+           "title": "Official code",
+           "description": "Code of the Swiss standard (eCH), if any.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -25272,7 +27676,8 @@
           "name",
           "sequence",
           "active",
-          "locked"
+          "locked",
+          "official_code"
          ]
         }
        }
@@ -26504,6 +28909,15 @@
       "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[official_code]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on official_code; other operators as filter[official_code][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -26586,7 +29000,7 @@
              },
              "code": {
               "title": "Code",
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Technical key; interfaces refer to the value by it.",
               "anyOf": [
                {
                 "type": "string"
@@ -26629,6 +29043,18 @@
               "type": "boolean",
               "title": "Locked",
               "description": "Delivered with atrion and read-only."
+             },
+             "official_code": {
+              "title": "Official code",
+              "description": "Code of the Swiss standard (eCH), if any.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -26638,7 +29064,8 @@
              "name",
              "sequence",
              "active",
-             "locked"
+             "locked",
+             "official_code"
             ]
            },
            "description": "The gender entries found."
@@ -26748,7 +29175,7 @@
           },
           "code": {
            "title": "Code",
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Technical key; interfaces refer to the value by it.",
            "anyOf": [
             {
              "type": "string"
@@ -26791,6 +29218,18 @@
            "type": "boolean",
            "title": "Locked",
            "description": "Delivered with atrion and read-only."
+          },
+          "official_code": {
+           "title": "Official code",
+           "description": "Code of the Swiss standard (eCH), if any.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -26800,7 +29239,8 @@
           "name",
           "sequence",
           "active",
-          "locked"
+          "locked",
+          "official_code"
          ]
         }
        }
@@ -28202,6 +30642,15 @@
       "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[official_code]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on official_code; other operators as filter[official_code][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -28284,7 +30733,7 @@
              },
              "code": {
               "title": "Code",
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Technical key; interfaces refer to the value by it.",
               "anyOf": [
                {
                 "type": "string"
@@ -28327,6 +30776,18 @@
               "type": "boolean",
               "title": "Locked",
               "description": "Delivered with atrion and read-only."
+             },
+             "official_code": {
+              "title": "Official code",
+              "description": "Code of the Swiss standard (eCH), if any.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -28336,7 +30797,8 @@
              "name",
              "sequence",
              "active",
-             "locked"
+             "locked",
+             "official_code"
             ]
            },
            "description": "The legal form entries found."
@@ -28446,7 +30908,7 @@
           },
           "code": {
            "title": "Code",
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Technical key; interfaces refer to the value by it.",
            "anyOf": [
             {
              "type": "string"
@@ -28489,6 +30951,18 @@
            "type": "boolean",
            "title": "Locked",
            "description": "Delivered with atrion and read-only."
+          },
+          "official_code": {
+           "title": "Official code",
+           "description": "Code of the Swiss standard (eCH), if any.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -28498,7 +30972,8 @@
           "name",
           "sequence",
           "active",
-          "locked"
+          "locked",
+          "official_code"
          ]
         }
        }
@@ -29730,6 +32205,15 @@
       "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[official_code]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on official_code; other operators as filter[official_code][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -29812,7 +32296,7 @@
              },
              "code": {
               "title": "Code",
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Technical key; interfaces refer to the value by it.",
               "anyOf": [
                {
                 "type": "string"
@@ -29855,6 +32339,18 @@
               "type": "boolean",
               "title": "Locked",
               "description": "Delivered with atrion and read-only."
+             },
+             "official_code": {
+              "title": "Official code",
+              "description": "Code of the Swiss standard (eCH), if any.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -29864,7 +32360,8 @@
              "name",
              "sequence",
              "active",
-             "locked"
+             "locked",
+             "official_code"
             ]
            },
            "description": "The marital status entries found."
@@ -29974,7 +32471,7 @@
           },
           "code": {
            "title": "Code",
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Technical key; interfaces refer to the value by it.",
            "anyOf": [
             {
              "type": "string"
@@ -30017,6 +32514,18 @@
            "type": "boolean",
            "title": "Locked",
            "description": "Delivered with atrion and read-only."
+          },
+          "official_code": {
+           "title": "Official code",
+           "description": "Code of the Swiss standard (eCH), if any.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -30026,7 +32535,8 @@
           "name",
           "sequence",
           "active",
-          "locked"
+          "locked",
+          "official_code"
          ]
         }
        }
@@ -31640,6 +34150,15 @@
       "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[official_code]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on official_code; other operators as filter[official_code][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -31722,7 +34241,7 @@
              },
              "code": {
               "title": "Code",
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Technical key; interfaces refer to the value by it.",
               "anyOf": [
                {
                 "type": "string"
@@ -31765,6 +34284,18 @@
               "type": "boolean",
               "title": "Locked",
               "description": "Delivered with atrion and read-only."
+             },
+             "official_code": {
+              "title": "Official code",
+              "description": "Code of the Swiss standard (eCH), if any.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -31774,7 +34305,8 @@
              "name",
              "sequence",
              "active",
-             "locked"
+             "locked",
+             "official_code"
             ]
            },
            "description": "The residence permit entries found."
@@ -31884,7 +34416,7 @@
           },
           "code": {
            "title": "Code",
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Technical key; interfaces refer to the value by it.",
            "anyOf": [
             {
              "type": "string"
@@ -31927,6 +34459,18 @@
            "type": "boolean",
            "title": "Locked",
            "description": "Delivered with atrion and read-only."
+          },
+          "official_code": {
+           "title": "Official code",
+           "description": "Code of the Swiss standard (eCH), if any.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -31936,7 +34480,8 @@
           "name",
           "sequence",
           "active",
-          "locked"
+          "locked",
+          "official_code"
          ]
         }
        }
@@ -34160,8 +36705,8 @@
   "/memberships/{id}/end": {
    "post": {
     "operationId": "membership_end",
-    "summary": "Ends a membership on a date with a reason.",
-    "description": "Ends a membership on a date with a reason. The membership stays in the history.",
+    "summary": "Ends a membership on a date with a reason, optionally with a successor.",
+    "description": "Ends a membership on a date with a reason, optionally with a successor. The membership stays in the history.",
     "tags": [
      "membership"
     ],
@@ -34223,6 +36768,81 @@
            "other": "Other"
           },
           "description": "Why it ends: id or code of atrion.master.membership.end.reason."
+         },
+         "successor": {
+          "type": "object",
+          "properties": {
+           "contact_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the contact who takes over."
+           },
+           "role": {
+            "anyOf": [
+             {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Id of the value."
+             },
+             {
+              "type": "string",
+              "description": "Code of the value.",
+              "enum": [
+               "owner",
+               "co_owner",
+               "spouse",
+               "partner",
+               "heir",
+               "flatmate",
+               "member"
+              ]
+             },
+             {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Id of the value."
+               }
+              },
+              "required": [
+               "id"
+              ],
+              "description": "A value as the API shows it; only id counts."
+             }
+            ],
+            "x-atrion-resource": "atrion.master.membership.role",
+            "x-atrion-labels": {
+             "owner": "Owner",
+             "co_owner": "Co-owner",
+             "spouse": "Spouse",
+             "partner": "Partner",
+             "heir": "Heir",
+             "flatmate": "Flatmate",
+             "member": "Member"
+            },
+            "description": "Role: id or code; default the role of the ended membership."
+           },
+           "share": {
+            "description": "Share 0 to 1.",
+            "anyOf": [
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             {
+              "type": "null"
+             }
+            ]
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "contact_id"
+          ],
+          "description": "Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: a community has at least two members, a person or company one."
          }
         },
         "additionalProperties": false,
@@ -34792,6 +37412,10 @@
              "type": "integer",
              "description": "Deleted mandates."
             },
+            "teams": {
+             "type": "integer",
+             "description": "Deleted teams."
+            },
             "parties": {
              "type": "integer",
              "description": "Deleted parties."
@@ -34825,6 +37449,7 @@
            "required": [
             "memberships",
             "mandates",
+            "teams",
             "parties",
             "management_units",
             "communications",
@@ -35324,7 +37949,7 @@
              },
              "model": {
               "type": "string",
-              "description": "Table of the list, e.g. atrion.master.legal.form."
+              "description": "Table of the list, e.g. l10n_ch.legal.form."
              },
              "name": {
               "type": "string",
@@ -35346,6 +37971,17 @@
                 "code": {
                  "type": "string",
                  "description": "Fixed code of the value."
+                },
+                "official_code": {
+                 "description": "Code of the Swiss standard (eCH), for the Swiss lists; else null.",
+                 "anyOf": [
+                  {
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ]
                 },
                 "labels": {
                  "type": "object",
@@ -36049,13 +38685,11 @@
                {
                 "type": "string",
                 "enum": [
-                 "en_GB",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
-                 "en_GB": "English (UK)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -36242,7 +38876,7 @@
              },
              "po_box": {
               "title": "PO box",
-              "description": "PO box",
+              "description": "Number of the PO box.",
               "anyOf": [
                {
                 "type": "string"
@@ -36254,7 +38888,7 @@
              },
              "address_block": {
               "title": "Address block",
-              "description": "Recipient block by Swiss postal standard.",
+              "description": "Recipient block by the rules of Swiss Post.",
               "anyOf": [
                {
                 "type": "string"
@@ -36677,7 +39311,7 @@
                   "name"
                  ],
                  "additionalProperties": false,
-                 "x-atrion-resource": "atrion.master.address.type",
+                 "x-atrion-resource": "l10n_ch.address.type",
                  "description": "Address type."
                 },
                 "address_block": {
@@ -37568,13 +40202,11 @@
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -37657,7 +40289,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          },
          "import_source": {
           "type": "string",
@@ -37912,13 +40544,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -38105,7 +40735,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -38117,7 +40747,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -38540,7 +41170,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -39018,13 +41648,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -39211,7 +41839,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -39223,7 +41851,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -39646,7 +42274,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -40371,13 +42999,11 @@
          "lang": {
           "type": "string",
           "enum": [
-           "en_GB",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
-           "en_GB": "English (UK)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -40460,7 +43086,7 @@
          "po_box": {
           "type": "string",
           "title": "PO box",
-          "description": "PO box"
+          "description": "Number of the PO box."
          }
         },
         "additionalProperties": false
@@ -40693,13 +43319,11 @@
               {
                "type": "string",
                "enum": [
-                "en_GB",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
-                "en_GB": "English (UK)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -40886,7 +43510,7 @@
             },
             "po_box": {
              "title": "PO box",
-             "description": "PO box",
+             "description": "Number of the PO box.",
              "anyOf": [
               {
                "type": "string"
@@ -40898,7 +43522,7 @@
             },
             "address_block": {
              "title": "Address block",
-             "description": "Recipient block by Swiss postal standard.",
+             "description": "Recipient block by the rules of Swiss Post.",
              "anyOf": [
               {
                "type": "string"
@@ -41321,7 +43945,7 @@
                  "name"
                 ],
                 "additionalProperties": false,
-                "x-atrion-resource": "atrion.master.address.type",
+                "x-atrion-resource": "l10n_ch.address.type",
                 "description": "Address type."
                },
                "address_block": {
@@ -41814,13 +44438,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -42007,7 +44629,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -42019,7 +44641,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -42442,7 +45064,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -43027,13 +45649,11 @@
             {
              "type": "string",
              "enum": [
-              "en_GB",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
-              "en_GB": "English (UK)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -43220,7 +45840,7 @@
           },
           "po_box": {
            "title": "PO box",
-           "description": "PO box",
+           "description": "Number of the PO box.",
            "anyOf": [
             {
              "type": "string"
@@ -43232,7 +45852,7 @@
           },
           "address_block": {
            "title": "Address block",
-           "description": "Recipient block by Swiss postal standard.",
+           "description": "Recipient block by the rules of Swiss Post.",
            "anyOf": [
             {
              "type": "string"
@@ -43655,7 +46275,7 @@
                "name"
               ],
               "additionalProperties": false,
-              "x-atrion-resource": "atrion.master.address.type",
+              "x-atrion-resource": "l10n_ch.address.type",
               "description": "Address type."
              },
              "address_block": {
@@ -43986,6 +46606,33 @@
       "description": "Filter on clerk_user; other operators as filter[clerk_user][<operator>]: =, in, is_null. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[import_source]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_source; other operators as filter[import_source][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[import_internal_key]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_internal_key; other operators as filter[import_internal_key][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[import_reference]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on import_reference; other operators as filter[import_reference][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "text",
       "in": "query",
       "required": false,
@@ -44246,6 +46893,65 @@
                 "type": "null"
                }
               ]
+             },
+             "import_source": {
+              "title": "Import source",
+              "description": "Legacy system this record was imported from.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "x-atrion-labels": {
+                 "rimo_r5": "Rimo R5",
+                 "immotop2": "ImmoTop2",
+                 "other": "Other"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_internal_key": {
+              "title": "Internal import key",
+              "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_reference": {
+              "title": "Import reference",
+              "description": "Number users saw in the legacy system.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "import_date": {
+              "title": "Imported on",
+              "description": "Imported on",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date-time"
+               },
+               {
+                "type": "null"
+               }
+              ]
              }
             },
             "additionalProperties": false,
@@ -44261,7 +46967,11 @@
              "management_units",
              "phone",
              "email",
-             "mandate_count"
+             "mandate_count",
+             "import_source",
+             "import_internal_key",
+             "import_reference",
+             "import_date"
             ]
            },
            "description": "The team entries found."
@@ -44403,6 +47113,37 @@
           "type": "string",
           "title": "E-mail",
           "description": "E-mail"
+         },
+         "import_source": {
+          "type": "string",
+          "enum": [
+           "rimo_r5",
+           "immotop2",
+           "other"
+          ],
+          "x-atrion-labels": {
+           "rimo_r5": "Rimo R5",
+           "immotop2": "ImmoTop2",
+           "other": "Other"
+          },
+          "title": "Import source",
+          "description": "Legacy system this record was imported from."
+         },
+         "import_internal_key": {
+          "type": "string",
+          "title": "Internal import key",
+          "description": "Key of the record inside the legacy system, e.g. its database id or UUID."
+         },
+         "import_reference": {
+          "type": "string",
+          "title": "Import reference",
+          "description": "Number users saw in the legacy system."
+         },
+         "import_date": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Imported on",
+          "description": "Imported on"
          }
         },
         "additionalProperties": false,
@@ -44647,6 +47388,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -44662,7 +47462,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }
@@ -44934,6 +47738,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -44949,7 +47812,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }
@@ -45318,6 +48185,65 @@
                "type": "null"
               }
              ]
+            },
+            "import_source": {
+             "title": "Import source",
+             "description": "Legacy system this record was imported from.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "rimo_r5",
+                "immotop2",
+                "other"
+               ],
+               "x-atrion-labels": {
+                "rimo_r5": "Rimo R5",
+                "immotop2": "ImmoTop2",
+                "other": "Other"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_internal_key": {
+             "title": "Internal import key",
+             "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_reference": {
+             "title": "Import reference",
+             "description": "Number users saw in the legacy system.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "import_date": {
+             "title": "Imported on",
+             "description": "Imported on",
+             "anyOf": [
+              {
+               "type": "string",
+               "format": "date-time"
+              },
+              {
+               "type": "null"
+              }
+             ]
             }
            },
            "additionalProperties": false,
@@ -45333,7 +48259,11 @@
             "management_units",
             "phone",
             "email",
-            "mandate_count"
+            "mandate_count",
+            "import_source",
+            "import_internal_key",
+            "import_reference",
+            "import_date"
            ]
           },
           {
@@ -45620,6 +48550,65 @@
              "type": "null"
             }
            ]
+          },
+          "import_source": {
+           "title": "Import source",
+           "description": "Legacy system this record was imported from.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "x-atrion-labels": {
+              "rimo_r5": "Rimo R5",
+              "immotop2": "ImmoTop2",
+              "other": "Other"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_internal_key": {
+           "title": "Internal import key",
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_reference": {
+           "title": "Import reference",
+           "description": "Number users saw in the legacy system.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "import_date": {
+           "title": "Imported on",
+           "description": "Imported on",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date-time"
+            },
+            {
+             "type": "null"
+            }
+           ]
           }
          },
          "additionalProperties": false,
@@ -45635,7 +48624,11 @@
           "management_units",
           "phone",
           "email",
-          "mandate_count"
+          "mandate_count",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "import_date"
          ]
         }
        }

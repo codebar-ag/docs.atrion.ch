@@ -30,7 +30,7 @@ Changes fields of a address. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `type` | Value: id or code (`invoice`, `delivery`, `other`, `correspondence`, `payout`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
+| `type` | Value: id or code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
 | `name` | string |  | Recipient name if different. |
 | `street` | string |  | Street Name |
 | `house_number` | string |  | House |
@@ -41,7 +41,7 @@ Changes fields of a address. Fields left out stay as they are.
 | `canton` | Value: id or code |  | State |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | PO box |
+| `po_box` | string |  | Number of the PO box. |
 | `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
 | `date_start` | date |  | Valid from |
 | `date_end` | date |  | Valid until |

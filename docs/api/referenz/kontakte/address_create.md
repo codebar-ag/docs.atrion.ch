@@ -30,7 +30,7 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `contact` | Wert: Id oder Code | ja | Kontakt oder Adresskontakt der Partei, zu der die Adresse gehört. |
-| `type` | Wert: Id oder Code (`invoice`, `delivery`, `other`, `correspondence`, `payout`) | ja | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
+| `type` | Wert: Id oder Code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | ja | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
 | `name` | string |  | Name des Empfängers, falls abweichend. |
 | `street` | string |  | Strassenname |
 | `house_number` | string |  | Haus |
@@ -41,7 +41,7 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `canton` | Wert: Id oder Code |  | Status |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Postfach |
+| `po_box` | string |  | Nummer des Postfachs. |
 | `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
 | `date_start` | date |  | Gültig ab |
 | `date_end` | date |  | Gültig bis |

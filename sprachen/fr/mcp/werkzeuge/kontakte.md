@@ -11,6 +11,7 @@ Personnes et entreprises avec leurs autres adresses. Les champs d'entrée figure
 |---|---|---|---|
 | `contact_archive` | écriture | atrion Administrator | Archive un contact. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
 | `contact_create` | écriture | atrion User | Crée un contact. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_merge` | écriture | atrion Administrator | Fusionne des doublons en un seul contact avec la fusion d'Odoo : affiliations, adresses, communications, comptes bancaires, mandats et historique passent au contact qui reste, les doublons sont supprimés. ([REST](../../api/referenz/kontakte/contact_merge.md)) |
 | `contact_move` | écriture | atrion User | Déménage un contact vers une nouvelle adresse principale à partir d'une date. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | lecture | atrion User | Lit un contact par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lecture | atrion User | Recherche les contacts par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/contact_search.md)) |

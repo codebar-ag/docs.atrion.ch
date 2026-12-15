@@ -14,4 +14,7 @@ Un **contact** est une personne ou une entreprise. Une **partie** réunit des co
 [**Consulter les parties** Membres d'une partie avec rôle et part.](parteien.md)
 [**Entreprise ou personne** Tenir un contact comme entreprise, même sans numéro de TVA.](firma-oder-person.md)
 [**App Entreprise ou personne** Ce que fait l'app, installation et droits d'accès.](partner_company_manual.md)
+[**App Données personnelles suisses** Date de naissance, lieu d'origine, état civil, autorisation de séjour et formule d'appel.](l10n_ch_person.md)
+[**App Données d'entreprise suisses** IDE, numéro du registre du commerce et forme juridique.](l10n_ch_company.md)
+[**App Adresses suisses** Bloc d'adresse selon La Poste, types d'adresse et déménagements.](l10n_ch_address.md)
 </div>

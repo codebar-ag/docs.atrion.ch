@@ -37,7 +37,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `legal_owner.contact.first_name` | string |  | Vorname einer Person. |
 | `legal_owner.contact.last_name` | string |  | Nachname einer Person. |
 | `legal_owner.contact.is_company` | boolean |  | True für eine Firma. |
-| `legal_owner.contact.gender` | Wert: Id oder Code (`female`, `male`, `other`) |  | Geschlecht einer Person: Id oder Code. |
+| `legal_owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
 | `legal_owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `legal_owner.contact.street` | string |  | Strasse. |
 | `legal_owner.contact.house_number` | string |  | Hausnummer. |
@@ -60,5 +60,5 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `vat_option` | boolean |  | MWST-Option |
 | `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `team` | Wert: Id oder Code |  | Das Team, das dieses Mandat betreut. |

@@ -30,7 +30,7 @@ Modifica campi dell'indirizzo. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `type` | Valore: id o codice (`invoice`, `delivery`, `other`, `correspondence`, `payout`) |  | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
+| `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
 | `name` | string |  | Nome del destinatario se diverso. |
 | `street` | string |  | Nome via |
 | `house_number` | string |  | Civico |
@@ -41,7 +41,7 @@ Modifica campi dell'indirizzo. I campi omessi restano invariati.
 | `canton` | Valore: id o codice |  | Stato |
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `care_of` | string |  | c/o |
-| `po_box` | string |  | Casella postale |
+| `po_box` | string |  | Numero della casella postale. |
 | `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
 | `date_start` | date |  | Valido dal |
 | `date_end` | date |  | Valido fino al |

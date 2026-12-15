@@ -3,13 +3,14 @@
 Läuft in der odoo shell einer Instanz mit allen atrion-Modulen und schreibt JSON auf stdout:
     docker exec -i core-docs-odoo-1 odoo shell -d odoo_atrion_docs --no-http --log-level=warn \
         < scripts/datenmodell_export.py > docs/entwickler/datenmodell.json
-Enthalten sind alle Modelle atrion.* und von Odoo-Modellen nur die Felder, die ein atrion-Modul hinzufügt.
+Enthalten sind alle Modelle atrion.* und l10n_ch.* und von Odoo-Modellen nur die Felder, die ein atrion-Modul hinzufügt.
 Bezeichnung, Hilfe und Modellname stehen in jeder Sprache der Doku (de, en, fr, it), aus den Übersetzungen der Module.
 """
 import json
 
-EIGENE = ('atrion', 'atrion_api', 'atrion_permissions', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual')
-ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.company', 'res.users', 'res.country')
+EIGENE = ('atrion', 'atrion_api', 'atrion_permissions', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual',
+          'l10n_ch_person', 'l10n_ch_company', 'l10n_ch_address')
+ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.partner.industry', 'res.company', 'res.users', 'res.country')
 
 
 SPRACHEN = {'de': 'de_CH', 'en': 'en_US', 'fr': 'fr_CH', 'it': 'it_IT'}
@@ -26,7 +27,7 @@ def eigen(module):
 aus = {}
 for model in env['ir.model'].search([], order='model'):
     name = model.model
-    if not (name.startswith('atrion.') or name in ODOO_MIT_FELDERN):
+    if not (name.startswith(('atrion.', 'l10n_ch.')) or name in ODOO_MIT_FELDERN):
         continue
     Model = env.get(name)
     if Model is None or Model._transient:

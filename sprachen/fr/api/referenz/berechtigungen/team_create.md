@@ -38,3 +38,7 @@ Crée une équipe. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
 | `phone` | string |  | Téléphone |
 | `email` | string |  | E-mail |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_date` | date-time |  | Importé le |

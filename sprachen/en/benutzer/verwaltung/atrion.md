@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.1.0.0
-quelle: 2181594
+version: 20.0.2.0.0
+quelle: 2901575
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -20,7 +20,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 ## Installation
 
-Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md) and [Company or person](kontakte-und-parteien/partner_company_manual.md).
+Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md) and the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md) and [addresses](kontakte-und-parteien/l10n_ch_address.md).
 
 ## Features
 

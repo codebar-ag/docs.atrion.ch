@@ -19,5 +19,5 @@ Parties (person, company, community) and their members with role and share.
 [**membership_create** `POST /memberships` Creates a membership.](membership_create.md)
 [**membership_read** `GET /memberships/{id}` Reads one membership by its id with all fields the API shows.](membership_read.md)
 [**membership_correct** `POST /memberships/{id}/correct` Corrects dates, share or role of a membership afterwards, with a required note.](membership_correct.md)
-[**membership_end** `POST /memberships/{id}/end` Ends a membership on a date with a reason.](membership_end.md)
+[**membership_end** `POST /memberships/{id}/end` Ends a membership on a date with a reason, optionally with a successor.](membership_end.md)
 </div>

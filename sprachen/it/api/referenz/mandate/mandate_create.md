@@ -36,7 +36,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `legal_owner.contact.first_name` | string |  | Nome di una persona. |
 | `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
 | `legal_owner.contact.is_company` | boolean |  | True per un'azienda. |
-| `legal_owner.contact.gender` | Valore: id o codice (`female`, `male`, `other`) |  | Sesso di una persona: id o codice. |
+| `legal_owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
 | `legal_owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.contact.street` | string |  | Via. |
 | `legal_owner.contact.house_number` | string |  | Numero civico. |
@@ -61,7 +61,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `vat_option` | boolean |  | Opzione IVA |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |

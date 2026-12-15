@@ -36,7 +36,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `legal_owner.contact.first_name` | string |  | First name of a person. |
 | `legal_owner.contact.last_name` | string |  | Last name of a person. |
 | `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.gender` | Value: id or code (`female`, `male`, `other`) |  | Gender of a person: id or code. |
+| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
 | `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.contact.street` | string |  | Street. |
 | `legal_owner.contact.house_number` | string |  | House number. |
@@ -61,7 +61,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `vat_option` | boolean |  | Opted for VAT |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |

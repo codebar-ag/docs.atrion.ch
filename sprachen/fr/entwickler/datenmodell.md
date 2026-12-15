@@ -115,46 +115,53 @@ Modèle d'Odoo. Seuls les champs qu'atrion ajoute ou modifie figurent ici.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
-| `atrion_academic_title` | char |  | Titre académique: Par exemple Dr ou Prof. |
-| `atrion_address_block` | text |  | Bloc d'adresse: Bloc destinataire selon la norme de La Poste Suisse. |
-| `atrion_address_block_manual` | boolean |  | Bloc d'adresse saisi manuellement: Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
-| `atrion_address_type_id` | → `atrion.master.address.type` |  | Type d'adresse: Enregistré dans le champ type d'Odoo, qu'Odoo utilise pour les adresses de facturation et de livraison. *(calculé)* |
-| `atrion_business_uid` | char |  | IDE: Numéro d'identification des entreprises (IDE), CHE-123.456.789. |
-| `atrion_canton_of_origin_id` | → `res.country.state` |  | Canton d'origine |
-| `atrion_care_of` | char |  | c/o |
-| `atrion_commercial_register` | char |  | Numéro du registre du commerce |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Communication |
-| `atrion_date_end` | date |  | Valable jusqu'au |
-| `atrion_date_of_birth` | date |  | Date de naissance |
-| `atrion_date_of_death` | date |  | Date de décès |
-| `atrion_date_start` | date |  | Valable dès |
-| `atrion_employer` | char |  | Employeur |
-| `atrion_first_name` | char |  | Prénom |
-| `atrion_gender_id` | → `atrion.master.gender` |  | Sexe |
-| `atrion_house_number_suffix` | char |  | Complément du numéro de maison: Par exemple a dans 12a. |
-| `atrion_industry_id` | → `atrion.master.industry` |  | Branche/profession: Branche d'une entreprise ou profession d'une personne ; gérée dans les données de base. |
 | `atrion_is_party_address` | boolean |  | Adresse d'une communauté: Le contact d'adresse d'une communauté; il n'est jamais membre lui-même. |
-| `atrion_last_name` | char |  | Nom |
-| `atrion_legal_form_id` | → `atrion.master.legal.form` |  | Forme juridique |
-| `atrion_letter_salutation` | char |  | Formule d'appel *(calculé)* |
 | `atrion_managed` | boolean |  | Contact atrion: Défini par atrion dès qu'atrion utilise ce contact. Les vues atrion, REST et MCP n'affichent que ceux-ci. |
-| `atrion_marital_status_id` | → `atrion.master.marital.status` |  | État civil |
 | `atrion_membership_ids` | ⇇ `atrion.party.membership` |  | Affiliations à des parties |
-| `atrion_name_addition` | char |  | Complément de nom: Ligne supplémentaire dans le bloc d'adresse. |
+| `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Contacts fusionnés: Doublons fusionnés dans ce contact, avec les clés d'import par lesquelles un import ultérieur le reconnaît. |
 | `atrion_name_key` | char |  | Nom pour la recherche de doublons |
-| `atrion_nationality_id` | → `res.country` |  | Nationalité |
-| `atrion_nickname` | char |  | Nom usuel |
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Canal de notification: Comment les lettres et les communications parviennent au contact. |
 | `atrion_party_id` | → `atrion.party` |  | Partie de cette adresse *(calculé)* |
-| `atrion_place_of_origin` | char |  | Lieu d'origine |
-| `atrion_po_box` | char |  | Case postale |
-| `atrion_reported_date` | date |  | Annoncé le: Date à laquelle le changement d'adresse a été annoncé. |
-| `atrion_residence_permit_id` | → `atrion.master.residence.permit` |  | Autorisation de séjour |
-| `atrion_residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
-| `atrion_salutation` | char |  | Civilité *(calculé)* |
 | `atrion_search_key` | char |  | Terme de recherche: Nom court pour trouver rapidement le contact. |
-| `company_type` | selection |  | Company Type: Switch between a person and a company; the same as "Is a Company". *(calculé)* |
+| `company_type` | selection |  | Type de société: Bascule entre personne et entreprise ; identique à «Est une société». *(calculé)* |
+| `industry_id` | → `res.partner.industry` |  | Branche/profession: Branche d'une entreprise ou profession d'une personne ; gérée dans les données de base. |
 | `is_company` | boolean |  | Est une société: Cochez si ce contact est une société, sinon il s'agit d'un particulier |
+| `l10n_ch_academic_title` | char |  | Titre académique: Par exemple Dr ou Prof. |
+| `l10n_ch_address_block` | text |  | Bloc d'adresse: Bloc destinataire selon les règles de La Poste Suisse. |
+| `l10n_ch_address_block_manual` | boolean |  | Bloc d'adresse saisi manuellement: Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
+| `l10n_ch_address_block_warning` | char |  | Avertissement sur le bloc d'adresse *(calculé)* |
+| `l10n_ch_address_type_id` | → `l10n_ch.address.type` |  | Type d'adresse: Enregistré dans le champ type d'Odoo, qu'Odoo utilise pour les adresses de facturation et de livraison. *(calculé)* |
+| `l10n_ch_call_name` | char |  | Nom usuel: Nom sous lequel la personne est connue (eCH-0011 callName). |
+| `l10n_ch_canton_of_origin_id` | → `res.country.state` |  | Canton d'origine |
+| `l10n_ch_care_of` | char |  | c/o |
+| `l10n_ch_commercial_register` | char |  | Numéro du registre du commerce: Par exemple CH-020.3.012.345-6. |
+| `l10n_ch_date_end` | date |  | Valable jusqu'au |
+| `l10n_ch_date_of_birth` | date |  | Date de naissance |
+| `l10n_ch_date_of_death` | date |  | Date de décès |
+| `l10n_ch_date_start` | date |  | Valable dès |
+| `l10n_ch_employer` | char |  | Employeur |
+| `l10n_ch_first_name` | char |  | Prénom |
+| `l10n_ch_gender_id` | → `l10n_ch.gender` |  | Sexe |
+| `l10n_ch_house_number_suffix` | char |  | Complément du numéro de maison: Par exemple a dans 12a. |
+| `l10n_ch_is_swiss` | boolean |  | Citoyen(ne) suisse *(calculé)* |
+| `l10n_ch_last_name` | char |  | Nom |
+| `l10n_ch_legal_form_id` | → `l10n_ch.legal.form` |  | Forme juridique |
+| `l10n_ch_legal_form_registered` | boolean |  | Au registre du commerce: Formes juridiques du groupe 01, inscrites au registre du commerce. *(calculé)* |
+| `l10n_ch_letter_salutation` | char |  | Formule d'appel *(calculé)* |
+| `l10n_ch_marital_status_id` | → `l10n_ch.marital.status` |  | État civil |
+| `l10n_ch_name_addition` | char |  | Complément de nom: Ligne supplémentaire dans le bloc d'adresse. |
+| `l10n_ch_nationality_id` | → `res.country` |  | Nationalité |
+| `l10n_ch_place_of_origin` | char |  | Lieu d'origine: Pour les citoyens suisses ; plusieurs séparés par des virgules, le canton d'origine se rapporte au premier. |
+| `l10n_ch_po_box` | char |  | Case postale: Numéro de la case postale. |
+| `l10n_ch_po_box_only` | boolean |  | Case postale sans numéro |
+| `l10n_ch_reported_date` | date |  | Annoncé le: Date à laquelle le changement d'adresse a été annoncé. |
+| `l10n_ch_residence_permit_agreement` | selection |  | Autorisation selon l'accord: Sous-catégorie selon eCH-0006 ; vide si inconnue. |
+| `l10n_ch_residence_permit_expired` | boolean |  | Autorisation de séjour échue *(calculé)* |
+| `l10n_ch_residence_permit_id` | → `l10n_ch.residence.permit` |  | Autorisation de séjour |
+| `l10n_ch_residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
+| `l10n_ch_salutation` | char |  | Civilité *(calculé)* |
+| `l10n_ch_uid` | char |  | IDE: Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. |
 | `type` | selection |  | Type d'adresse |
 
 
@@ -255,7 +262,7 @@ Un import regroupe toutes les écritures d'une reprise depuis un ancien système
 
 ### atrion.import.run
 
-atrion: exécution d'import. Module `atrion`.
+atrion: exécution d'import. Module `atrion, atrion_permissions`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -274,22 +281,16 @@ Toutes les listes de sélection ont les mêmes champs issus de `atrion.master.mi
 
 | Modèle | Description | Modifiable |
 |---|---|---|
-| `atrion.master.address.type` | atrion : type d'adresse | non, verrouillée |
 | `atrion.master.bank.usage` | atrion : utilisation du compte bancaire | non, verrouillée |
 | `atrion.master.communication.type` | atrion : type de communication | non, verrouillée |
 | `atrion.master.community.type` | atrion : type de communauté | non, verrouillée |
-| `atrion.master.gender` | atrion : sexe | non, verrouillée |
-| `atrion.master.industry` | atrion : branche/profession | oui |
-| `atrion.master.legal.form` | atrion : forme juridique | non, verrouillée |
 | `atrion.master.management.scope` | atrion : type de gérance | non, verrouillée |
 | `atrion.master.mandate.state` | atrion : statut de mandat | non, verrouillée |
 | `atrion.master.mandate.type` | atrion : type de mandat | non, verrouillée |
-| `atrion.master.marital.status` | atrion : état civil | non, verrouillée |
 | `atrion.master.membership.end.reason` | atrion : motif de fin d'affiliation | non, verrouillée |
 | `atrion.master.membership.role` | atrion : rôle dans la partie | non, verrouillée |
 | `atrion.master.notification.channel` | atrion : canal de notification | non, verrouillée |
 | `atrion.master.party.type` | atrion : type de partie | non, verrouillée |
-| `atrion.master.residence.permit` | atrion : autorisation de séjour | non, verrouillée |
 | `atrion.master.termination.reason` | atrion : motif de résiliation | non, verrouillée |
 
 Champs communs :
@@ -317,7 +318,7 @@ atrion : client API. Module `atrion_api`, hérite de `mail.activity.mixin`, `mai
 | `active` | boolean |  | Actif |
 | `all_mandates` | boolean |  | Tous les mandats: Tous les mandats, y compris ceux créés ultérieurement (reprise et exploitation). |
 | `code` | char | oui | Nom court: 3 à 32 caractères : lettres minuscules, chiffres et traits d'union, p. ex. abacus-export. |
-| `expires_at` | date | oui | Valable jusqu'au: Au maximum un an à l'avance. Ensuite, le client est désactivé et ses clés sont supprimées. |
+| `expires_at` | date | oui | Client valable jusqu'au: Au maximum un an à l'avance. Ensuite, le client est désactivé et ses clés sont supprimées. |
 | `expires_soon` | boolean |  | Expire bientôt *(calculé)* |
 | `expiry_reminded` | boolean |  | Rappel d'expiration envoyé |
 | `key_count` | integer |  | Clés actives *(calculé)* |
@@ -328,7 +329,7 @@ atrion : client API. Module `atrion_api`, hérite de `mail.activity.mixin`, `mai
 | `oauth_client_ids` | ⇇ `atrion.oauth.client` |  | Accès OAuth |
 | `oauth_scopes` | selection | oui | Portées OAuth: Ce à quoi donnent accès les jetons obtenus via client_credentials. |
 | `purpose` | text | oui | Objet |
-| `responsible_id` | → `res.users` | oui | Responsable |
+| `responsible_id` | → `res.users` | oui | Responsable API |
 | `user_id` | → `res.users` | oui | Utilisateur technique |
 
 

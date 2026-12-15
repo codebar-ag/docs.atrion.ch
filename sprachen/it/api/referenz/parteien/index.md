@@ -19,5 +19,5 @@ Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.
 [**membership_create** `POST /memberships` Crea un'appartenenza.](membership_create.md)
 [**membership_read** `GET /memberships/{id}` Legge un'appartenenza tramite il suo id, con tutti i campi che l'API mostra.](membership_read.md)
 [**membership_correct** `POST /memberships/{id}/correct` Corregge a posteriori date, quota o ruolo di un'appartenenza, con una nota obbligatoria.](membership_correct.md)
-[**membership_end** `POST /memberships/{id}/end` Termina un'appartenenza a una data con un motivo.](membership_end.md)
+[**membership_end** `POST /memberships/{id}/end` Termina un'appartenenza a una data con un motivo, facoltativamente con un successore.](membership_end.md)
 </div>
