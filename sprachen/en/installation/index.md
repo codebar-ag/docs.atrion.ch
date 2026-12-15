@@ -27,7 +27,7 @@ All four apps are available. The [pre-check](vorpruefung.md) guides you step by 
 --8<-- "precheck-ampel.svg"
 </figure>
 
-Some items can only be done by your hosting partner, for example the database version or the service that creates PDF documents. The report says for every item what needs to be done.
+Some items can only be done by your hosting partner, for example the database version, the pgvector extension for the AI features or the service that creates PDF documents. The report says for every item what needs to be done.
 
 ## Good to know
 

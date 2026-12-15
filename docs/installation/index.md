@@ -27,7 +27,7 @@ Alle vier Apps stehen bereit. Die [Vorprüfung](vorpruefung.md) führt dich Schr
 --8<-- "precheck-ampel.svg"
 </figure>
 
-Einige Punkte kann nur dein Hosting-Partner erledigen, zum Beispiel die Version der Datenbank oder den Dienst, der PDF-Dokumente erstellt. Der Bericht sagt bei jedem Punkt, was zu tun ist.
+Einige Punkte kann nur dein Hosting-Partner erledigen, zum Beispiel die Version der Datenbank, die Erweiterung pgvector für die KI-Funktionen oder den Dienst, der PDF-Dokumente erstellt. Der Bericht sagt bei jedem Punkt, was zu tun ist.
 
 ## Gut zu wissen
 

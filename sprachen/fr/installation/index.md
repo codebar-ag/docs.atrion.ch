@@ -27,7 +27,7 @@ Les quatre apps sont disponibles. Le [contrôle préalable](vorpruefung.md) vous
 --8<-- "precheck-ampel.svg"
 </figure>
 
-Certains points ne peuvent être réglés que par votre partenaire d'hébergement, par exemple la version de la base de données ou le service qui crée les documents PDF. Le rapport indique pour chaque point ce qu'il faut faire.
+Certains points ne peuvent être réglés que par votre partenaire d'hébergement, par exemple la version de la base de données, l'extension pgvector pour les fonctions d'IA ou le service qui crée les documents PDF. Le rapport indique pour chaque point ce qu'il faut faire.
 
 ## Bon à savoir
 
