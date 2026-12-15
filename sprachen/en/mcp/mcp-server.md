@@ -26,6 +26,17 @@ Without a key or with a wrong one, the server responds with `401` and a `WWW-Aut
 
 Every [operation of the API](../api/referenz/index.md) is a tool with the same name and the same input fields, for example `mandate_search` or `membership_create`. `tools/list` only shows what the person may do; a "read only" key only shows reading tools. Writing tools know `dry_run` to only check first. Searches return 50 entries per page with a cursor for the next one.
 
+## Knowledge of atrion
+
+The MCP server carries this documentation, so that an assistant understands atrion before it acts: what mandates, parties and contacts are, which rules apply (for example, a community always has at least two members) and who may do what.
+
+- When it connects, the assistant receives an overview of the concepts, rules, roles and way of working.
+- With the tools `docs_search` and `docs_read` it searches and reads every page of this documentation, in the language of the signed-in person (German, English, French or Italian).
+- Every tool names the page that explains it.
+- The pages are also available as MCP resources `atrion://docs/<language>/<path>`.
+
+The documentation is part of atrion itself; the server needs no internet access for it.
+
 ## Security
 
 - Requests from the browser must come from an allowed address (header `Origin`). Operations enters further addresses, separated by commas, in the system parameter `atrion_api.mcp_allowed_origins`.
