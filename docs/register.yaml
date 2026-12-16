@@ -271,6 +271,9 @@
 - funktion: modul.audit_trail
   seite: benutzer/administration/audit/audit_trail
   modul: audit_trail
+- funktion: modul.atrion_ai
+  seite: benutzer/administration/ki/atrion_ai
+  modul: atrion_ai
 - funktion: modul.atrion
   seite: benutzer/verwaltung/atrion
   modul: atrion

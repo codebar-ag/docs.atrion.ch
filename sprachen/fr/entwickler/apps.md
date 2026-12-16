@@ -18,6 +18,7 @@ Tous les modules d'atrion issus de [core.atrion.ch](https://github.com/codebar-a
 | `l10n_ch_bank_master` | Répertoire des banques | `base_setup` | [Données de base](../benutzer/stammdaten/l10n_ch_bank_master.md) |
 | `atrion` | atrion, Données de base, Autorisations | `mail`, `contacts`, `base_address_extended`, `phone_validation`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `partner_company_manual`, `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master` | [Mandats, parties et contacts](../benutzer/verwaltung/atrion.md) |
 | `atrion_api` | API et MCP (deux apps) | `atrion` | [API](../api/atrion_api.md) |
+| `atrion_ai` | AI | `atrion`, `atrion_api` | [Administration › AI](../benutzer/administration/ki/atrion_ai.md) |
 | `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Collaborer](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |
 | `atrion_theme` | atrion Theme | `web`, `web_enterprise` | Couleurs, police et favicon de l'interface ; aucune fonction propre |
 
