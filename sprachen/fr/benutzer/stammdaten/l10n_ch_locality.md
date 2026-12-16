@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 64c67dd
 description: "Localités et communes : numéros postaux, communes et districts officiels de Suisse dans atrion, mis à jour chaque mois, avec des adresses correctes."
 ---
 
@@ -35,8 +35,10 @@ La première mise à jour charge les répertoires peu après l'installation, pui
 | Consulter et rechercher les numéros postaux par numéro, localité, commune ou canton | **Données de base › Registres › Numéros postaux** |
 | Consulter les communes avec district, canton, localités et fusions | **Données de base › Registres › Communes** |
 | Consulter les districts | **Données de base › Registres › Districts** |
-| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Données de base › Registres › Mises à jour : numéros postaux et communes** |
+| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Registres suisses › Localités et communes** |
 | Localité, canton et commune à partir du numéro postal | Adresse d'un contact dans **atrion › Contacts** |
+
+Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. atrion ne fait que lister les registres sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
 Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les entrées qui disparaissent sont archivées, jamais supprimées, afin que les anciennes adresses gardent leur référence. Les programmes connectés et les assistants d'IA lisent les numéros postaux et les communes via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md).
 
@@ -58,6 +60,4 @@ Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter les numéros postaux, les communes et les districts |
-| **atrion Administrator** | En plus consulter le journal des mises à jour, lancer une mise à jour et téléverser des fichiers |
-
-Les paramètres sont visibles par la personne qui administre Odoo.
+| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour, lancer une mise à jour et téléverser des fichiers, et modifier les paramètres |

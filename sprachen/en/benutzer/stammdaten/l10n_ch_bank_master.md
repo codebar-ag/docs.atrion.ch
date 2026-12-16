@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 64c67dd
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 
@@ -35,9 +35,11 @@ The first update loads the bank master shortly after installation, then once a m
 | Feature | Where |
 |---|---|
 | View and search banks by IID, name or BIC, with mergers, headquarters and bank accounts | **Master data › Registers › Bank master** |
-| Log of the updates, start an update by hand, upload a file | **Master data › Registers › Updates: bank master** |
+| Log of the updates, start an update by hand, upload a file | **Swiss registers › Bank master** |
 | Bank from the IBAN, with notice | Bank account of a contact in **atrion › Contacts**, tab **Bank** |
 | Find bank accounts with a merged, invalid or unknown bank and QR-IBANs | Filters in the Odoo list of bank accounts (**Contacts › Configuration › Bank Accounts**) |
+
+Only Settings administrators see the app **Swiss registers** on the home screen. atrion only lists the banks under **Master data › Registers**; updating happens in **Swiss registers** only.
 
 The bank master is read only: only the update changes it. Banks that disappear or merge are archived, never deleted. Connected programs and AI assistants read the bank master through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md); the tool `bank_lookup_iban` gives the bank and the notice for an IBAN without saving anything.
 
@@ -61,6 +63,4 @@ An update stops without changing anything if the new file holds clearly fewer ba
 | Role | May |
 |---|---|
 | **atrion User** | View the bank master; the bank is filled in on every bank account they enter |
-| **atrion Administrator** | In addition view the log of the updates, start an update and upload a file |
-
-The settings are visible to whoever administers Odoo.
+| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates, start an update and upload a file, and change the settings |

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 64c67dd
 description: "Anagrafica bancaria: tutte le banche svizzere dall'anagrafica bancaria di SIX in atrion, aggiornata ogni mese; la banca deriva dall'IBAN."
 ---
 
@@ -35,9 +35,11 @@ Il primo aggiornamento carica l'anagrafica bancaria poco dopo l'installazione, p
 | Funzione | Dove |
 |---|---|
 | Consultare e cercare le banche per IID, nome o BIC, con fusioni, sede principale e conti bancari | **Dati di base › Registri › Anagrafica bancaria** |
-| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Dati di base › Registri › Aggiornamenti: anagrafica bancaria** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Registri svizzeri › Anagrafica bancaria** |
 | Banca dall'IBAN, con avviso | Conto bancario di un contatto in **atrion › Contatti**, scheda **Banca** |
 | Trovare i conti bancari con banca fusa, non valida o sconosciuta e i QR-IBAN | Filtri nell'elenco Odoo dei conti bancari (**Contatti › Configurazione › Conti bancari**) |
+
+Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. atrion elenca soltanto le banche sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
 
 L'anagrafica bancaria è di sola lettura: solo l'aggiornamento la modifica. Le banche che scompaiono o si fondono vengono archiviate, mai eliminate. I programmi collegati e gli assistenti IA leggono l'anagrafica tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md); lo strumento `bank_lookup_iban` indica la banca e l'avviso per un IBAN senza salvare nulla.
 
@@ -61,6 +63,4 @@ Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare l'anagrafica bancaria; la banca viene compilata su ogni conto bancario registrato |
-| **atrion Administrator** | Inoltre consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare un file |
-
-Le impostazioni sono visibili a chi amministra Odoo.
+| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare un file, e modificare le impostazioni |

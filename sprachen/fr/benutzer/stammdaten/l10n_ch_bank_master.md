@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 64c67dd
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 
@@ -35,9 +35,11 @@ La première mise à jour charge le répertoire des banques peu après l'install
 | Fonction | Où |
 |---|---|
 | Consulter et rechercher les banques par IID, nom ou BIC, avec fusions, siège principal et comptes bancaires | **Données de base › Registres › Répertoire des banques** |
-| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Données de base › Registres › Mises à jour : répertoire des banques** |
+| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Registres suisses › Répertoire des banques** |
 | Banque à partir de l'IBAN, avec avis | Compte bancaire d'un contact dans **atrion › Contacts**, onglet **Banque** |
 | Trouver les comptes bancaires avec une banque fusionnée, non valable ou inconnue et les QR-IBAN | Filtres dans la liste Odoo des comptes bancaires (**Contacts › Configuration › Comptes bancaires**) |
+
+Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. atrion ne fait que lister les banques sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
 Le répertoire des banques est en lecture seule : seule la mise à jour le modifie. Les banques qui disparaissent ou fusionnent sont archivées, jamais supprimées. Les programmes connectés et les assistants d'IA lisent le répertoire via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md) ; l'outil `bank_lookup_iban` indique la banque et l'avis pour un IBAN sans rien enregistrer.
 
@@ -61,6 +63,4 @@ Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter le répertoire des banques ; la banque est remplie sur chaque compte bancaire saisi |
-| **atrion Administrator** | En plus consulter le journal des mises à jour, lancer une mise à jour et téléverser un fichier |
-
-Les paramètres sont visibles par la personne qui administre Odoo.
+| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour, lancer une mise à jour et téléverser un fichier, et modifier les paramètres |

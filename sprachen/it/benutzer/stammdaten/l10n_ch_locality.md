@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 64c67dd
 description: "Località e comuni: numeri postali, comuni e distretti ufficiali della Svizzera in atrion, aggiornati ogni mese, con indirizzi corretti."
 ---
 
@@ -35,8 +35,10 @@ Il primo aggiornamento carica gli elenchi poco dopo l'installazione, poi una vol
 | Consultare e cercare i numeri postali per numero, località, comune o cantone | **Dati di base › Registri › Numeri postali** |
 | Consultare i comuni con distretto, cantone, località e fusioni | **Dati di base › Registri › Comuni** |
 | Consultare i distretti | **Dati di base › Registri › Distretti** |
-| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Dati di base › Registri › Aggiornamenti: numeri postali e comuni** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Registri svizzeri › Località e comuni** |
 | Località, cantone e comune dal numero postale | Indirizzo di un contatto in **atrion › Contatti** |
+
+Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. atrion elenca soltanto i registri sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
 
 Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che scompaiono vengono archiviate, mai eliminate, così i vecchi indirizzi mantengono il loro riferimento. I programmi collegati e gli assistenti IA leggono numeri postali e comuni tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md).
 
@@ -58,6 +60,4 @@ Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare numeri postali, comuni e distretti |
-| **atrion Administrator** | Inoltre consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare file |
-
-Le impostazioni sono visibili a chi amministra Odoo.
+| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare file, e modificare le impostazioni |
