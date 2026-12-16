@@ -8,7 +8,7 @@ description: "atrion API mandate_activate (POST /mandates/{id}/activate): Aktivi
 
 `POST /api/atrion/v1/mandates/{id}/activate`
 
-Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind. Gibt alle fehlenden Angaben auf einmal zurück. Nur atrion Administrator und der Import.
+Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind. Gibt alle fehlenden Angaben auf einmal zurück. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

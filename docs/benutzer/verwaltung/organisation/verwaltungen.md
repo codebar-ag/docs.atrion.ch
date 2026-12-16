@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 
     ![Öffne atrion › Verwaltung](../../../assets/screenshots/verwaltungen/01-liste.png)
 
-2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma und im Reiter **Übersetzungen** den Namen in allen Sprachen.
+2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma, in den Reitern **Benutzer** und **Teams** wer für sie arbeitet und im Reiter **Übersetzungen** den Namen in allen Sprachen.
 
     ![Öffne eine Verwaltung](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 

@@ -133,7 +133,6 @@ nav = [
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Berechtigungen" = [
         "benutzer/administration/berechtigungen/index.md",
-        { "Berechtigungen" = "benutzer/administration/berechtigungen/atrion_permissions.md" },
         { "Team anlegen" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "Personen einer Verwaltung" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Verwaltungen und Teams einer Person" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },

@@ -56,7 +56,7 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `business_uid` | string |  | Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. |
 | `vat_number` | string |  | Vous pouvez utiliser '/' pour indiquer que le client ne possède pas de numéro d'identification fiscale. |
 | `commercial_register` | string |  | Par exemple CH-020.3.012.345-6. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `tags` | Liste de Valeur : id ou code |  | Étiquettes |
 | `note` | string |  | Notes |

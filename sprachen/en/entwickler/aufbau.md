@@ -36,9 +36,8 @@ flowchart TB
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Swiss personal data, company data and addresses with the official codes; without atrion logic, for any Swiss Odoo instance. | `contacts` |
 | `l10n_ch_locality` | Official postcodes (swisstopo), municipalities and districts (FSO), compared every month; locality, canton and municipality follow the postcode. Independent of atrion. | Odoo |
 | `l10n_ch_bank_master` | SIX bank master, compared every month; the bank of a bank account follows from the IBAN. Independent of atrion. | Odoo |
-| `atrion` | Mandates, parties, contacts, master data, operations. | the modules above, `contacts`, `l10n_ch` |
+| `atrion` | Mandates, parties, contacts, master data, teams and who sees which mandates, operations. | the modules above, `contacts`, `l10n_ch` |
 | `atrion_api` | REST, OAuth and MCP for the operations. | `atrion` |
-| `atrion_permissions` | Teams and which people work for which management unit. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Look and feel, and feedback from the interface. | Odoo |
 
 All modules with their dependencies are listed under [Apps](apps.md); the page of every app is in its area.

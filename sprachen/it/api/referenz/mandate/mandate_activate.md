@@ -8,7 +8,7 @@ description: "atrion API mandate_activate (POST /mandates/{id}/activate): Attiva
 
 `POST /api/atrion/v1/mandates/{id}/activate`
 
-Attiva un mandato in bozza dopo aver verificato i suoi dati di base (nome, indirizzo, inizio). Restituisce tutti i dati mancanti in una volta. Solo atrion Administrator e l'importazione.
+Attiva un mandato in bozza dopo aver verificato i suoi dati di base (nome, indirizzo, inizio). Restituisce tutti i dati mancanti in una volta. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|

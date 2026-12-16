@@ -57,8 +57,8 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) |  | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
 | `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
+| `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `vat_option` | boolean |  | Option TVA |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
-| `team` | Valeur : id ou code |  | L'équipe qui s'occupe de ce mandat. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |

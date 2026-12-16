@@ -32,5 +32,5 @@ Le persone con il ruolo **atrion Administrator**.
 
 - Un client è valido al massimo un anno. 30 giorni prima atrion lo ricorda alla persona responsabile; poi disattiva il client ed elimina le sue chiavi.
 - **Disattiva** blocca subito un client; tutte le chiavi vengono eliminate.
-- **Importazione** serve a riprendere i dati da un sistema precedente. Un client di importazione può riprendere i mandati nel loro stato precedente: creare mandati già conclusi, attivarli, disdirli e archiviarli. Funziona solo tramite l'importazione, mai tramite l'interfaccia normale.
+- Per riprendere i dati da un sistema precedente crea un normale client API. L'importatore può fare ciò che può fare il suo utente: assegna all'utente del client il ruolo **atrion Administrator**, così che possa creare amministrazioni e team, avviare importazioni e riprendere i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). L'importatore verifica questo diritto prima di ogni esecuzione.
 - Sotto **Chiamate** vedi ogni richiesta del client.

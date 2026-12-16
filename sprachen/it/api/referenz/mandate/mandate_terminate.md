@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Disd
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Disdice un mandato attivo: resta attivo fino a date_end. Solo atrion Administrator e l'importazione.
+Disdice un mandato attivo: resta attivo fino a date_end. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|

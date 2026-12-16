@@ -57,8 +57,8 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
 | `date_start` | date |  | Start of management; default today. |
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
+| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `vat_option` | boolean |  | Opted for VAT |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `team` | Value: id or code |  | The team that looks after this mandate. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |

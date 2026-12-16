@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.0
-quelle: cef81a4
+quelle: d1bb4e6
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -16,6 +16,7 @@ With atrion you take the mandates of your management company from draft to archi
 | App on the home page | What it contains |
 |---|---|
 | **atrion** | Mandates, parties, contacts and management units |
+| **Permissions** | Teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
 
 ## Installation
@@ -38,6 +39,9 @@ Search for *atrion* under **Apps** and install it. The [pre-check](../../install
 | [Viewing parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
 | [Management units](organisation/verwaltungen.md) | **atrion › Management** |
 | [Creating a management unit](organisation/verwaltung-anlegen.md) | **atrion › Management › New** |
+| [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Permissions › Teams › New** |
+| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Management**, **Users** tab |
+| [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists |
 | [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** |
 | [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
@@ -54,7 +58,7 @@ None of its own. The company that manages is the main company of the database. H
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties and contacts, view master data; with [Permissions](../administration/berechtigungen/atrion_permissions.md) only the mandates of their own management units |
+| **atrion User** | View, create and edit mandates, parties and contacts, view master data; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened |
 | **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships, maintain management units and master data and use the **Permissions**, **API** and **MCP** apps; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul *
 
     ![Ouvrez atrion › Gérance](../../../assets/screenshots/verwaltungen/01-liste.png)
 
-2. Ouvrez une gérance. Vous voyez le nom, le code, l'adresse, la société de gérance et, dans l'onglet **Traductions**, le nom dans toutes les langues.
+2. Ouvrez une gérance. Vous voyez le nom, le code, l'adresse, la société de gérance, dans les onglets **Utilisateurs** et **Équipes** qui travaille pour elle et, dans l'onglet **Traductions**, le nom dans toutes les langues.
 
     ![Ouvrez une gérance](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 

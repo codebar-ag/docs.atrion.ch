@@ -32,5 +32,5 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Ein Client ist höchstens ein Jahr gültig. 30 Tage vorher erinnert atrion die verantwortliche Person, danach deaktiviert es den Client und löscht seine Schlüssel.
 - Mit **Deaktivieren** sperrst du einen Client sofort, alle Schlüssel werden gelöscht.
-- **Import** ist für die Übernahme aus einem Altsystem. Ein Import-Client darf Mandate in ihrem bisherigen Zustand übernehmen: bereits beendete Mandate anlegen, sie aktivieren, kündigen und archivieren. Das geht nur über den Import, nie über die normale Schnittstelle.
+- Für die Übernahme aus einem Altsystem legst du einen gewöhnlichen API-Client an. Der Importer darf, was sein Benutzer darf: Gib dem Benutzer des Clients die Rolle **atrion Administrator**, damit er Verwaltungen und Teams anlegen, Importläufe starten und Mandate in ihrem bisherigen Zustand übernehmen kann (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Der Importer prüft dieses Recht vor jedem Lauf.
 - Unter **Aufrufe** siehst du jede Anfrage des Clients.

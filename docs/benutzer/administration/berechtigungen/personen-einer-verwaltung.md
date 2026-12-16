@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Berechtigungen › Verwaltungen**. Die Liste zeigt jede Verwaltung mit ihren Personen und Teams. Öffne die Verwaltung.
+1. Öffne **atrion › Verwaltung**. Die Liste zeigt jede Verwaltung mit ihren Personen und Teams. Öffne die Verwaltung.
 
-    ![Öffne Berechtigungen › Verwaltungen](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
+    ![Öffne atrion › Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
 2. Im Reiter **Benutzer** fügst du mit **Zeile hinzufügen** Personen hinzu oder entfernst sie. Im Reiter **Teams** siehst du die Teams, die für die Verwaltung arbeiten. Speichere mit dem Wolkensymbol.
 
@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Eine Person mit der Rolle **atrion User** sieht danach genau die Mandate dieser Verwaltungen, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.
+- Eine Person mit der Rolle **atrion User** sieht danach die Mandate dieser Verwaltungen und die Mandate, die sie selbst eröffnet hat, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.
 - **atrion Administrator** sieht immer alle Mandate, unabhängig von den Verwaltungen.
 - Dieselbe Zuordnung findest du auch bei der Person unter [Verwaltungen und Teams einer Person](verwaltungen-einer-person.md).

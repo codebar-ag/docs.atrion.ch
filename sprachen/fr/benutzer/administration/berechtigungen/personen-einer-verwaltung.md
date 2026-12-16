@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Autorisations › Gérances**. La liste montre chaque gérance avec ses personnes et ses équipes. Ouvrez la gérance.
+1. Ouvrez **atrion › Gérance**. La liste montre chaque gérance avec ses personnes et ses équipes. Ouvrez la gérance.
 
-    ![Ouvrez Autorisations › Gérances](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
+    ![Ouvrez atrion › Gérance](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
 2. Dans l'onglet **Utilisateurs**, vous ajoutez des personnes avec **Ajouter une ligne** ou les retirez. L'onglet **Équipes** montre les équipes qui travaillent pour la gérance. Enregistrez avec l'icône de nuage.
 
@@ -26,6 +26,6 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Une personne ayant le rôle **atrion User** voit alors exactement les mandats de ces gérances, dès son prochain chargement de page. Elle voit immédiatement les nouveaux mandats d'une gérance.
+- Une personne ayant le rôle **atrion User** voit alors les mandats de ces gérances et les mandats qu'elle a ouverts elle-même, dès son prochain chargement de page. Elle voit immédiatement les nouveaux mandats d'une gérance.
 - **atrion Administrator** voit toujours tous les mandats, quelles que soient les gérances.
 - Vous trouvez la même attribution sur la personne sous [Gérances et équipes d'une personne](verwaltungen-einer-person.md).

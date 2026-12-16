@@ -5666,12 +5666,14 @@
                 "type": "string",
                 "enum": [
                  "en_GB",
+                 "en_US",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
                  "en_GB": "English (UK)",
+                 "en_US": "English (US)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -7742,12 +7744,14 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -8457,12 +8461,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -10171,12 +10177,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -12211,12 +12219,14 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -12907,12 +12917,14 @@
                "type": "string",
                "enum": [
                 "en_GB",
+                "en_US",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
                 "en_GB": "English (UK)",
+                "en_US": "English (US)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -14636,12 +14648,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -16402,12 +16416,14 @@
                "type": "string",
                "enum": [
                 "en_GB",
+                "en_US",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
                 "en_GB": "English (UK)",
+                "en_US": "English (US)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -18228,12 +18244,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -20781,6 +20799,54 @@
                }
               ]
              },
+             "users": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "res.users"
+              },
+              "title": "Users",
+              "description": "atrion Users who see the mandates of this management unit."
+             },
+             "teams": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "atrion.team"
+              },
+              "title": "Teams",
+              "description": "The teams that work for this management unit."
+             },
              "import_source": {
               "title": "Import source",
               "description": "Legacy system this record was imported from.",
@@ -20839,54 +20905,6 @@
                 "type": "null"
                }
               ]
-             },
-             "users": {
-              "type": "array",
-              "items": {
-               "type": "object",
-               "properties": {
-                "id": {
-                 "type": "integer",
-                 "description": "Id of the linked record."
-                },
-                "name": {
-                 "type": "string",
-                 "description": "Display name of the linked record."
-                }
-               },
-               "required": [
-                "id",
-                "name"
-               ],
-               "additionalProperties": false,
-               "x-atrion-resource": "res.users"
-              },
-              "title": "Users",
-              "description": "atrion Users who see the mandates of this management unit."
-             },
-             "teams": {
-              "type": "array",
-              "items": {
-               "type": "object",
-               "properties": {
-                "id": {
-                 "type": "integer",
-                 "description": "Id of the linked record."
-                },
-                "name": {
-                 "type": "string",
-                 "description": "Display name of the linked record."
-                }
-               },
-               "required": [
-                "id",
-                "name"
-               ],
-               "additionalProperties": false,
-               "x-atrion-resource": "atrion.team"
-              },
-              "title": "Teams",
-              "description": "The teams that work for this management unit."
              }
             },
             "additionalProperties": false,
@@ -20898,12 +20916,12 @@
              "active",
              "locked",
              "address_contact",
+             "users",
+             "teams",
              "import_source",
              "import_internal_key",
              "import_reference",
-             "import_date",
-             "users",
-             "teams"
+             "import_date"
             ]
            },
            "description": "The management unit entries found."
@@ -21009,6 +21027,26 @@
           "title": "Address",
           "description": "Address and sender of letters from this unit."
          },
+         "users": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1,
+           "x-atrion-resource": "res.users"
+          },
+          "title": "Users",
+          "description": "atrion Users who see the mandates of this management unit."
+         },
+         "teams": {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1,
+           "x-atrion-resource": "atrion.team"
+          },
+          "title": "Teams",
+          "description": "The teams that work for this management unit."
+         },
          "import_source": {
           "type": "string",
           "enum": [
@@ -21039,26 +21077,6 @@
           "format": "date-time",
           "title": "Imported on",
           "description": "Imported on"
-         },
-         "users": {
-          "type": "array",
-          "items": {
-           "type": "integer",
-           "minimum": 1,
-           "x-atrion-resource": "res.users"
-          },
-          "title": "Users",
-          "description": "atrion Users who see the mandates of this management unit."
-         },
-         "teams": {
-          "type": "array",
-          "items": {
-           "type": "integer",
-           "minimum": 1,
-           "x-atrion-resource": "atrion.team"
-          },
-          "title": "Teams",
-          "description": "The teams that work for this management unit."
          }
         },
         "additionalProperties": false,
@@ -21198,6 +21216,54 @@
             }
            ]
           },
+          "users": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "res.users"
+           },
+           "title": "Users",
+           "description": "atrion Users who see the mandates of this management unit."
+          },
+          "teams": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "atrion.team"
+           },
+           "title": "Teams",
+           "description": "The teams that work for this management unit."
+          },
           "import_source": {
            "title": "Import source",
            "description": "Legacy system this record was imported from.",
@@ -21256,54 +21322,6 @@
              "type": "null"
             }
            ]
-          },
-          "users": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "res.users"
-           },
-           "title": "Users",
-           "description": "atrion Users who see the mandates of this management unit."
-          },
-          "teams": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "atrion.team"
-           },
-           "title": "Teams",
-           "description": "The teams that work for this management unit."
           }
          },
          "additionalProperties": false,
@@ -21315,12 +21333,12 @@
           "active",
           "locked",
           "address_contact",
+          "users",
+          "teams",
           "import_source",
           "import_internal_key",
           "import_reference",
-          "import_date",
-          "users",
-          "teams"
+          "import_date"
          ]
         }
        }
@@ -21486,6 +21504,54 @@
             }
            ]
           },
+          "users": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "res.users"
+           },
+           "title": "Users",
+           "description": "atrion Users who see the mandates of this management unit."
+          },
+          "teams": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "atrion.team"
+           },
+           "title": "Teams",
+           "description": "The teams that work for this management unit."
+          },
           "import_source": {
            "title": "Import source",
            "description": "Legacy system this record was imported from.",
@@ -21544,54 +21610,6 @@
              "type": "null"
             }
            ]
-          },
-          "users": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "res.users"
-           },
-           "title": "Users",
-           "description": "atrion Users who see the mandates of this management unit."
-          },
-          "teams": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "atrion.team"
-           },
-           "title": "Teams",
-           "description": "The teams that work for this management unit."
           }
          },
          "additionalProperties": false,
@@ -21603,12 +21621,12 @@
           "active",
           "locked",
           "address_contact",
+          "users",
+          "teams",
           "import_source",
           "import_internal_key",
           "import_reference",
-          "import_date",
-          "users",
-          "teams"
+          "import_date"
          ]
         }
        }
@@ -21854,6 +21872,54 @@
               }
              ]
             },
+            "users": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id of the linked record."
+               },
+               "name": {
+                "type": "string",
+                "description": "Display name of the linked record."
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "additionalProperties": false,
+              "x-atrion-resource": "res.users"
+             },
+             "title": "Users",
+             "description": "atrion Users who see the mandates of this management unit."
+            },
+            "teams": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "id": {
+                "type": "integer",
+                "description": "Id of the linked record."
+               },
+               "name": {
+                "type": "string",
+                "description": "Display name of the linked record."
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "additionalProperties": false,
+              "x-atrion-resource": "atrion.team"
+             },
+             "title": "Teams",
+             "description": "The teams that work for this management unit."
+            },
             "import_source": {
              "title": "Import source",
              "description": "Legacy system this record was imported from.",
@@ -21912,54 +21978,6 @@
                "type": "null"
               }
              ]
-            },
-            "users": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "id": {
-                "type": "integer",
-                "description": "Id of the linked record."
-               },
-               "name": {
-                "type": "string",
-                "description": "Display name of the linked record."
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "additionalProperties": false,
-              "x-atrion-resource": "res.users"
-             },
-             "title": "Users",
-             "description": "atrion Users who see the mandates of this management unit."
-            },
-            "teams": {
-             "type": "array",
-             "items": {
-              "type": "object",
-              "properties": {
-               "id": {
-                "type": "integer",
-                "description": "Id of the linked record."
-               },
-               "name": {
-                "type": "string",
-                "description": "Display name of the linked record."
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "additionalProperties": false,
-              "x-atrion-resource": "atrion.team"
-             },
-             "title": "Teams",
-             "description": "The teams that work for this management unit."
             }
            },
            "additionalProperties": false,
@@ -21971,12 +21989,12 @@
             "active",
             "locked",
             "address_contact",
+            "users",
+            "teams",
             "import_source",
             "import_internal_key",
             "import_reference",
-            "import_date",
-            "users",
-            "teams"
+            "import_date"
            ]
           },
           {
@@ -22157,6 +22175,54 @@
             }
            ]
           },
+          "users": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "res.users"
+           },
+           "title": "Users",
+           "description": "atrion Users who see the mandates of this management unit."
+          },
+          "teams": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "integer",
+              "description": "Id of the linked record."
+             },
+             "name": {
+              "type": "string",
+              "description": "Display name of the linked record."
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "additionalProperties": false,
+            "x-atrion-resource": "atrion.team"
+           },
+           "title": "Teams",
+           "description": "The teams that work for this management unit."
+          },
           "import_source": {
            "title": "Import source",
            "description": "Legacy system this record was imported from.",
@@ -22215,54 +22281,6 @@
              "type": "null"
             }
            ]
-          },
-          "users": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "res.users"
-           },
-           "title": "Users",
-           "description": "atrion Users who see the mandates of this management unit."
-          },
-          "teams": {
-           "type": "array",
-           "items": {
-            "type": "object",
-            "properties": {
-             "id": {
-              "type": "integer",
-              "description": "Id of the linked record."
-             },
-             "name": {
-              "type": "string",
-              "description": "Display name of the linked record."
-             }
-            },
-            "required": [
-             "id",
-             "name"
-            ],
-            "additionalProperties": false,
-            "x-atrion-resource": "atrion.team"
-           },
-           "title": "Teams",
-           "description": "The teams that work for this management unit."
           }
          },
          "additionalProperties": false,
@@ -22274,12 +22292,12 @@
           "active",
           "locked",
           "address_contact",
+          "users",
+          "teams",
           "import_source",
           "import_internal_key",
           "import_reference",
-          "import_date",
-          "users",
-          "teams"
+          "import_date"
          ]
         }
        }
@@ -22428,6 +22446,15 @@
       "description": "Filter on management_unit; other operators as filter[management_unit][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[team]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on team; other operators as filter[team][<operator>]: =, in, is_null. Several values for 'in' separated by commas."
+     },
+     {
       "name": "filter[management_scope]",
       "in": "query",
       "required": false,
@@ -22489,15 +22516,6 @@
        "type": "string"
       },
       "description": "Filter on import_reference; other operators as filter[import_reference][<operator>]: =, in. Several values for 'in' separated by commas."
-     },
-     {
-      "name": "filter[team]",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Filter on team; other operators as filter[team][<operator>]: =, in, is_null. Several values for 'in' separated by commas."
      },
      {
       "name": "text",
@@ -22695,7 +22713,7 @@
              },
              "date_end": {
               "title": "End of management",
-              "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+              "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
               "anyOf": [
                {
                 "type": "string",
@@ -22785,6 +22803,34 @@
                }
               ]
              },
+             "team": {
+              "title": "Team",
+              "description": "Team that looks after the mandate: id of atrion.team.",
+              "anyOf": [
+               {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer",
+                  "description": "Id of the linked record."
+                 },
+                 "name": {
+                  "type": "string",
+                  "description": "Display name of the linked record."
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "additionalProperties": false,
+                "x-atrion-resource": "atrion.team"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "management_scope": {
               "title": "Kind of management",
               "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -22843,12 +22889,14 @@
                 "type": "string",
                 "enum": [
                  "en_GB",
+                 "en_US",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
                  "en_GB": "English (UK)",
+                 "en_US": "English (US)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -22985,14 +23033,12 @@
                 "enum": [
                  "ui",
                  "rest",
-                 "mcp",
-                 "import"
+                 "mcp"
                 ],
                 "x-atrion-labels": {
                  "ui": "User interface",
                  "rest": "REST",
-                 "mcp": "MCP",
-                 "import": "Import"
+                 "mcp": "MCP"
                 }
                },
                {
@@ -23053,34 +23099,6 @@
                {
                 "type": "string",
                 "format": "date-time"
-               },
-               {
-                "type": "null"
-               }
-              ]
-             },
-             "team": {
-              "title": "Team",
-              "description": "The team that looks after this mandate.",
-              "anyOf": [
-               {
-                "type": "object",
-                "properties": {
-                 "id": {
-                  "type": "integer",
-                  "description": "Id of the linked record."
-                 },
-                 "name": {
-                  "type": "string",
-                  "description": "Display name of the linked record."
-                 }
-                },
-                "required": [
-                 "id",
-                 "name"
-                ],
-                "additionalProperties": false,
-                "x-atrion-resource": "atrion.team"
                },
                {
                 "type": "null"
@@ -23175,6 +23193,7 @@
              "termination_date",
              "termination_reason",
              "management_unit",
+             "team",
              "management_scope",
              "vat_option",
              "vat_number",
@@ -23191,7 +23210,6 @@
              "import_internal_key",
              "import_reference",
              "import_date",
-             "team",
              "legal_owner"
             ]
            },
@@ -23640,7 +23658,7 @@
           "type": "string",
           "format": "date",
           "title": "End of management",
-          "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate."
+          "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate."
          },
          "termination_reason": {
           "anyOf": [
@@ -23718,6 +23736,13 @@
           "title": "Management unit",
           "description": "Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one."
          },
+         "team": {
+          "type": "integer",
+          "minimum": 1,
+          "x-atrion-resource": "atrion.team",
+          "title": "Team",
+          "description": "Team that looks after the mandate: id of atrion.team."
+         },
          "management_scope": {
           "anyOf": [
            {
@@ -23772,12 +23797,14 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -23815,13 +23842,6 @@
           "format": "date-time",
           "title": "Imported on",
           "description": "Imported on"
-         },
-         "team": {
-          "type": "integer",
-          "minimum": 1,
-          "x-atrion-resource": "atrion.team",
-          "title": "Team",
-          "description": "The team that looks after this mandate."
          }
         },
         "additionalProperties": false,
@@ -23997,7 +24017,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -24087,6 +24107,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -24145,12 +24193,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -24287,14 +24337,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -24355,34 +24403,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -24477,6 +24497,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -24493,7 +24514,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -24697,7 +24717,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -24787,6 +24807,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -24845,12 +24893,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -24987,14 +25037,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -25055,34 +25103,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -25177,6 +25197,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -25193,7 +25214,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -25642,6 +25662,13 @@
           "title": "Management unit",
           "description": "Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one."
          },
+         "team": {
+          "type": "integer",
+          "minimum": 1,
+          "x-atrion-resource": "atrion.team",
+          "title": "Team",
+          "description": "Team that looks after the mandate: id of atrion.team."
+         },
          "management_scope": {
           "anyOf": [
            {
@@ -25696,25 +25723,20 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
           },
           "title": "Language",
           "description": "Correspondence language."
-         },
-         "team": {
-          "type": "integer",
-          "minimum": 1,
-          "x-atrion-resource": "atrion.team",
-          "title": "Team",
-          "description": "The team that looks after this mandate."
          }
         },
         "additionalProperties": false
@@ -25899,7 +25921,7 @@
             },
             "date_end": {
              "title": "End of management",
-             "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+             "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
              "anyOf": [
               {
                "type": "string",
@@ -25989,6 +26011,34 @@
               }
              ]
             },
+            "team": {
+             "title": "Team",
+             "description": "Team that looks after the mandate: id of atrion.team.",
+             "anyOf": [
+              {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "integer",
+                 "description": "Id of the linked record."
+                },
+                "name": {
+                 "type": "string",
+                 "description": "Display name of the linked record."
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "additionalProperties": false,
+               "x-atrion-resource": "atrion.team"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "management_scope": {
              "title": "Kind of management",
              "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -26047,12 +26097,14 @@
                "type": "string",
                "enum": [
                 "en_GB",
+                "en_US",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
                 "en_GB": "English (UK)",
+                "en_US": "English (US)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -26189,14 +26241,12 @@
                "enum": [
                 "ui",
                 "rest",
-                "mcp",
-                "import"
+                "mcp"
                ],
                "x-atrion-labels": {
                 "ui": "User interface",
                 "rest": "REST",
-                "mcp": "MCP",
-                "import": "Import"
+                "mcp": "MCP"
                }
               },
               {
@@ -26257,34 +26307,6 @@
               {
                "type": "string",
                "format": "date-time"
-              },
-              {
-               "type": "null"
-              }
-             ]
-            },
-            "team": {
-             "title": "Team",
-             "description": "The team that looks after this mandate.",
-             "anyOf": [
-              {
-               "type": "object",
-               "properties": {
-                "id": {
-                 "type": "integer",
-                 "description": "Id of the linked record."
-                },
-                "name": {
-                 "type": "string",
-                 "description": "Display name of the linked record."
-                }
-               },
-               "required": [
-                "id",
-                "name"
-               ],
-               "additionalProperties": false,
-               "x-atrion-resource": "atrion.team"
               },
               {
                "type": "null"
@@ -26379,6 +26401,7 @@
             "termination_date",
             "termination_reason",
             "management_unit",
+            "team",
             "management_scope",
             "vat_option",
             "vat_number",
@@ -26395,7 +26418,6 @@
             "import_internal_key",
             "import_reference",
             "import_date",
-            "team",
             "legal_owner"
            ]
           },
@@ -26440,7 +26462,7 @@
    "post": {
     "operationId": "mandate_activate",
     "summary": "Activates a mandate in draft after checking its basic data (name, address, start).",
-    "description": "Activates a mandate in draft after checking its basic data (name, address, start). Returns all missing data at once. Only atrion Administrator and the import.",
+    "description": "Activates a mandate in draft after checking its basic data (name, address, start). Returns all missing data at once. Only atrion Administrator.",
     "tags": [
      "mandate"
     ],
@@ -26614,7 +26636,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -26704,6 +26726,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -26762,12 +26812,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -26904,14 +26956,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -26972,34 +27022,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -27094,6 +27116,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -27110,7 +27133,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -27324,7 +27346,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -27414,6 +27436,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -27472,12 +27522,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -27614,14 +27666,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -27682,34 +27732,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -27804,6 +27826,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -27820,7 +27843,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -28034,7 +28056,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -28124,6 +28146,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -28182,12 +28232,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -28324,14 +28376,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -28392,34 +28442,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -28514,6 +28536,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -28530,7 +28553,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -28570,7 +28592,7 @@
    "post": {
     "operationId": "mandate_terminate",
     "summary": "Terminates an active mandate: it stays active until date_end.",
-    "description": "Terminates an active mandate: it stays active until date_end. Only atrion Administrator and the import.",
+    "description": "Terminates an active mandate: it stays active until date_end. Only atrion Administrator.",
     "tags": [
      "mandate"
     ],
@@ -28817,7 +28839,7 @@
           },
           "date_end": {
            "title": "End of management",
-           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate.",
+           "description": "End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate.",
            "anyOf": [
             {
              "type": "string",
@@ -28907,6 +28929,34 @@
             }
            ]
           },
+          "team": {
+           "title": "Team",
+           "description": "Team that looks after the mandate: id of atrion.team.",
+           "anyOf": [
+            {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "integer",
+               "description": "Id of the linked record."
+              },
+              "name": {
+               "type": "string",
+               "description": "Display name of the linked record."
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "additionalProperties": false,
+             "x-atrion-resource": "atrion.team"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "management_scope": {
            "title": "Kind of management",
            "description": "Kind of management: id or code of atrion.master.management.scope; default full.",
@@ -28965,12 +29015,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -29107,14 +29159,12 @@
              "enum": [
               "ui",
               "rest",
-              "mcp",
-              "import"
+              "mcp"
              ],
              "x-atrion-labels": {
               "ui": "User interface",
               "rest": "REST",
-              "mcp": "MCP",
-              "import": "Import"
+              "mcp": "MCP"
              }
             },
             {
@@ -29175,34 +29225,6 @@
             {
              "type": "string",
              "format": "date-time"
-            },
-            {
-             "type": "null"
-            }
-           ]
-          },
-          "team": {
-           "title": "Team",
-           "description": "The team that looks after this mandate.",
-           "anyOf": [
-            {
-             "type": "object",
-             "properties": {
-              "id": {
-               "type": "integer",
-               "description": "Id of the linked record."
-              },
-              "name": {
-               "type": "string",
-               "description": "Display name of the linked record."
-              }
-             },
-             "required": [
-              "id",
-              "name"
-             ],
-             "additionalProperties": false,
-             "x-atrion-resource": "atrion.team"
             },
             {
              "type": "null"
@@ -29297,6 +29319,7 @@
           "termination_date",
           "termination_reason",
           "management_unit",
+          "team",
           "management_scope",
           "vat_option",
           "vat_number",
@@ -29313,7 +29336,6 @@
           "import_internal_key",
           "import_reference",
           "import_date",
-          "team",
           "legal_owner"
          ]
         }
@@ -41187,7 +41209,7 @@
    "post": {
     "operationId": "import_run_start",
     "summary": "Starts a run of the atrion importer and returns its id.",
-    "description": "Starts a run of the atrion importer and returns its id. Send it with every batch of the run: the audit notes it on every write and import_run.revert finds the records it created. Only an API client with the import right or atrion Administrator.",
+    "description": "Starts a run of the atrion importer and returns its id. Send it with every batch of the run: the audit notes it on every write and import_run.revert finds the records it created. Only atrion Administrator.",
     "tags": [
      "import_run"
     ],
@@ -42263,12 +42285,14 @@
                 "type": "string",
                 "enum": [
                  "en_GB",
+                 "en_US",
                  "fr_CH",
                  "de_CH",
                  "it_IT"
                 ],
                 "x-atrion-labels": {
                  "en_GB": "English (UK)",
+                 "en_US": "English (US)",
                  "fr_CH": "French (CH) / Français (CH)",
                  "de_CH": "German (CH) / Deutsch (CH)",
                  "it_IT": "Italian / Italiano"
@@ -43953,12 +43977,14 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -44297,12 +44323,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -45503,12 +45531,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -47027,12 +47057,14 @@
           "type": "string",
           "enum": [
            "en_GB",
+           "en_US",
            "fr_CH",
            "de_CH",
            "it_IT"
           ],
           "x-atrion-labels": {
            "en_GB": "English (UK)",
+           "en_US": "English (US)",
            "fr_CH": "French (CH) / Français (CH)",
            "de_CH": "German (CH) / Deutsch (CH)",
            "it_IT": "Italian / Italiano"
@@ -47349,12 +47381,14 @@
                "type": "string",
                "enum": [
                 "en_GB",
+                "en_US",
                 "fr_CH",
                 "de_CH",
                 "it_IT"
                ],
                "x-atrion-labels": {
                 "en_GB": "English (UK)",
+                "en_US": "English (US)",
                 "fr_CH": "French (CH) / Français (CH)",
                 "de_CH": "German (CH) / Deutsch (CH)",
                 "it_IT": "Italian / Italiano"
@@ -48570,12 +48604,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"
@@ -49883,12 +49919,14 @@
              "type": "string",
              "enum": [
               "en_GB",
+              "en_US",
               "fr_CH",
               "de_CH",
               "it_IT"
              ],
              "x-atrion-labels": {
               "en_GB": "English (UK)",
+              "en_US": "English (US)",
               "fr_CH": "French (CH) / Français (CH)",
               "de_CH": "German (CH) / Deutsch (CH)",
               "it_IT": "Italian / Italiano"

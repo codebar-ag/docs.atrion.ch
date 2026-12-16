@@ -32,5 +32,5 @@ People with the **atrion Administrator** role.
 
 - A client is valid for at most one year. 30 days before, atrion reminds the person responsible; afterwards it deactivates the client and deletes its keys.
 - **Deactivate** blocks a client immediately; all keys are deleted.
-- **Import** is for taking over data from a legacy system. An import client may take over mandates in their previous state: create mandates that have already ended, activate, terminate and archive them. This only works through the import, never through the normal interface.
+- To take over data from a legacy system, create an ordinary API client. The importer may do what its user may do: give the client's user the **atrion Administrator** role, so that it can create management units and teams, start import runs and take over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). The importer checks this right before every run.
 - Under **Calls** you see every request of the client.

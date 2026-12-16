@@ -55,15 +55,15 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) | yes | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
 | `date_start` | date |  | Start of management; default today. |
-| `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator and the import. Later only through mandate.terminate. |
+| `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate. |
 | `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
+| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `vat_option` | boolean |  | Opted for VAT |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_date` | date-time |  | Imported on |
-| `team` | Value: id or code |  | The team that looks after this mandate. |

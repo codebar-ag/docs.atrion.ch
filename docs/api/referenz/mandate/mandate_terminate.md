@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Kün
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. Nur atrion Administrator und der Import.
+Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

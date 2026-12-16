@@ -33,9 +33,9 @@ Crée une gérance. Avec dry_run, la requête vérifie seulement et renvoie tout
 | `name` | string | oui | Nom |
 | `sequence` | integer |  | Séquence |
 | `address_contact` | Valeur : id ou code |  | Adresse et expéditeur des lettres de cette gérance. |
+| `users` | Liste de Valeur : id ou code |  | Les atrion User qui voient les mandats de cette gérance. |
+| `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_date` | date-time |  | Importé le |
-| `users` | Liste de Valeur : id ou code |  | Les atrion User qui voient les mandats de cette gérance. |
-| `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance. |

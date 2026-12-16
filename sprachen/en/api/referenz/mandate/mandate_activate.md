@@ -8,7 +8,7 @@ description: "atrion API mandate_activate (POST /mandates/{id}/activate): Activa
 
 `POST /api/atrion/v1/mandates/{id}/activate`
 
-Activates a mandate in draft after checking its basic data (name, address, start). Returns all missing data at once. Only atrion Administrator and the import.
+Activates a mandate in draft after checking its basic data (name, address, start). Returns all missing data at once. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

@@ -9,7 +9,7 @@ Bezeichnung, Hilfe und Modellname stehen in jeder Sprache der Doku (de, en, fr, 
 """
 import json
 
-EIGENE = ('atrion', 'atrion_api', 'atrion_permissions', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual',
+EIGENE = ('atrion', 'atrion_api', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual',
           'l10n_ch_person', 'l10n_ch_company', 'l10n_ch_address', 'l10n_ch_locality', 'l10n_ch_bank_master')
 ODOO_MIT_FELDERN = ('res.partner', 'res.partner.bank', 'res.partner.industry', 'res.company', 'res.users', 'res.country',
                     'res.country.state', 'res.city')
