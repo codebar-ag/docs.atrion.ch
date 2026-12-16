@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.1.0
-quelle: 37420cb
+quelle: 64c67dd
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 

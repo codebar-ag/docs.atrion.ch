@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
 version: 20.0.1.1.0
-quelle: 37420cb
+quelle: 64c67dd
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden und Bezirke der Schweiz in atrion, monatlich aktualisiert, mit korrekten Adressen."
 ---
 
