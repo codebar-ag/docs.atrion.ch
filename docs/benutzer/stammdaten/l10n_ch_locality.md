@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 37420cb
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden und Bezirke der Schweiz in atrion, monatlich aktualisiert, mit korrekten Adressen."
 ---
 
@@ -35,8 +35,10 @@ Die Verzeichnisse lädt die erste Aktualisierung, kurz nach der Installation, da
 | Postleitzahlen ansehen und suchen, nach Postleitzahl, Ort, Gemeinde oder Kanton | **Stammdaten › Register › Postleitzahlen** |
 | Gemeinden ansehen, mit Bezirk, Kanton, Ortschaften und Fusionen | **Stammdaten › Register › Gemeinden** |
 | Bezirke ansehen | **Stammdaten › Register › Bezirke** |
-| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Stammdaten › Register › Aktualisierungen: PLZ und Gemeinden** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Schweizer Register › Ortschaften und Gemeinden** |
 | Ort, Kanton und Gemeinde aus der Postleitzahl | Adresse eines Kontakts in **atrion › Kontakte** |
+
+Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. atrion zeigt unter **Stammdaten › Register** nur die Listen; aktualisiert wird ausschliesslich in **Schweizer Register**.
 
 Die Verzeichnisse sind nur zum Lesen da: Ändern kann sie nur die Aktualisierung. Verschwundene Einträge werden archiviert, nie gelöscht, damit alte Adressen ihren Bezug behalten. Angebundene Programme und KI-Assistenten lesen Postleitzahlen und Gemeinden über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md).
 
@@ -58,6 +60,4 @@ Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutli
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Postleitzahlen, Gemeinden und Bezirke ansehen |
-| **atrion Administrator** | zusätzlich das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und Dateien hochladen |
-
-Die Einstellungen sieht, wer Odoo administriert.
+| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und Dateien hochladen, und die Einstellungen ändern |

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 37420cb
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 
@@ -35,9 +35,11 @@ Den Bankenstamm lädt die erste Aktualisierung, kurz nach der Installation, dana
 | Funktion | Wo |
 |---|---|
 | Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Stammdaten › Register › Bankenstamm** |
-| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Stammdaten › Register › Aktualisierungen: Bankenstamm** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Schweizer Register › Bankenstamm** |
 | Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **atrion › Kontakte**, Reiter **Bank** |
 | Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**) |
+
+Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. atrion zeigt unter **Stammdaten › Register** nur die Liste der Banken; aktualisiert wird ausschliesslich in **Schweizer Register**.
 
 Der Bankenstamm ist nur zum Lesen da: Ändern kann ihn nur die Aktualisierung. Verschwundene und fusionierte Banken werden archiviert, nie gelöscht. Angebundene Programme und KI-Assistenten lesen den Bankenstamm über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md); das Werkzeug `bank_lookup_iban` nennt zu einer IBAN die Bank und den Hinweis, ohne etwas zu speichern.
 
@@ -61,6 +63,4 @@ Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutli
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Bankenstamm ansehen; die Bank folgt bei jedem Bankkonto, das er erfasst |
-| **atrion Administrator** | zusätzlich das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und eine Datei hochladen |
-
-Die Einstellungen sieht, wer Odoo administriert.
+| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und eine Datei hochladen, und die Einstellungen ändern |

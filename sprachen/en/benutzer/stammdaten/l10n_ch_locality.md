@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.0.0
-quelle: cef81a4
+version: 20.0.1.1.0
+quelle: 37420cb
 description: "Localities and municipalities: official Swiss postcodes, municipalities and districts in atrion, updated monthly, with correct addresses."
 ---
 
@@ -35,8 +35,10 @@ The first update loads the directories shortly after installation, then once a m
 | View and search postcodes by postcode, locality, municipality or canton | **Master data › Registers › Postcodes** |
 | View municipalities with district, canton, localities and mergers | **Master data › Registers › Municipalities** |
 | View districts | **Master data › Registers › Districts** |
-| Log of the updates, start an update by hand, upload a file | **Master data › Registers › Updates: postcodes and municipalities** |
+| Log of the updates, start an update by hand, upload a file | **Swiss registers › Localities and municipalities** |
 | Locality, canton and municipality from the postcode | Address of a contact in **atrion › Contacts** |
+
+Only Settings administrators see the app **Swiss registers** on the home screen. atrion only lists the registers under **Master data › Registers**; updating happens in **Swiss registers** only.
 
 The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
 
@@ -58,6 +60,4 @@ An update stops without changing anything if the new file holds clearly fewer en
 | Role | May |
 |---|---|
 | **atrion User** | View postcodes, municipalities and districts |
-| **atrion Administrator** | In addition view the log of the updates, start an update and upload files |
-
-The settings are visible to whoever administers Odoo.
+| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates, start an update and upload files, and change the settings |
