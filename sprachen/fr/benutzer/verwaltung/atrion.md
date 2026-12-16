@@ -15,7 +15,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **atrion** | Mandats, parties, contacts et gérances |
+| **Gérance** | Mandats, parties, contacts et gérances |
 | **Autorisations** | Les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 

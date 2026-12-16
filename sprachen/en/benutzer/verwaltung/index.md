@@ -4,7 +4,7 @@ description: "The atrion app: create mandates and take them through their life c
 
 # Mandates, parties and contacts
 
-In the **atrion** app you work with the mandates of your management company, with the contacts and parties that own them, and with the organisation of your management company.
+In the **Management** app you work with the mandates of your management company, with the contacts and parties that own them, and with the organisation of your management company.
 
 <div class="atrion-karten" markdown>
 [**atrion app** What the app does, installation, settings and access rights.](atrion.md)

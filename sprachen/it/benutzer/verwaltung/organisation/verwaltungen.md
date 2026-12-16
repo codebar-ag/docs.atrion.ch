@@ -27,4 +27,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrio
 ## Note
 
 - Ogni mandato appartiene esattamente a un'amministrazione. Se ce n'è una sola, atrion la compila per i nuovi mandati.
-- Le amministrazioni fanno parte dell'organizzazione della tua azienda. Per questo si trovano nell'app **atrion** e non sotto **Dati di base**.
+- Le amministrazioni fanno parte dell'organizzazione della tua azienda. Per questo si trovano nell'app **Amministrazione** e non sotto **Dati di base**.

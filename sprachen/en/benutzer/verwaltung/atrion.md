@@ -15,7 +15,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **atrion** | Mandates, parties, contacts and management units |
+| **Management** | Mandates, parties, contacts and management units |
 | **Permissions** | Teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
 

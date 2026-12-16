@@ -28,4 +28,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 - Gli elenchi in sintesi: **Contatti** con tipi di indirizzo, utilizzi dei conti bancari, tipi di comunicazione, sessi, settori e professioni, forme giuridiche, stati civili, canali di notifica e permessi per stranieri; **Mandati** con tipi di amministrazione, stati del mandato, tipi di mandato e motivi della disdetta; **Parti** con tipi di comunione, motivi della fine, ruoli nelle parti e tipi di parte.
 - Ogni valore ha un nome in tedesco, francese, italiano e inglese. atrion lo mostra nella lingua della persona che lavora.
-- Le amministrazioni si trovano nell'app **atrion** sotto **Amministrazione**.
+- Le amministrazioni si trovano nell'app **Amministrazione** sotto **Amministrazione**.

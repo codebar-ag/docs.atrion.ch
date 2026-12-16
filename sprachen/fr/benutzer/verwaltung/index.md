@@ -4,7 +4,7 @@ description: "L'app atrion : créer des mandats et les conduire tout au long de 
 
 # Mandats, parties et contacts
 
-Dans l'app **atrion**, vous travaillez avec les mandats de votre gérance, avec les contacts et les parties qui les détiennent et avec l'organisation de votre gérance.
+Dans l'app **Gérance**, vous travaillez avec les mandats de votre gérance, avec les contacts et les parties qui les détiennent et avec l'organisation de votre gérance.
 
 <div class="atrion-karten" markdown>
 [**App atrion** Ce que fait l'app, installation, paramètres et droits d'accès.](atrion.md)
