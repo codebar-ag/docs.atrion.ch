@@ -12,6 +12,7 @@ Invite people, set access rights, assign teams and management units, reset passw
 [**Permissions** Create teams and decide who works for which management unit.](berechtigungen/index.md)
 [**Resetting someone's password** Set a new password for a person or send them a reset link.](passwort-fuer-andere-zuruecksetzen.md)
 [**Audit** Trace who viewed and changed what.](audit/index.md)
+[**AI** Manage AI providers, their keys and the token usage.](ki/index.md)
 </div>
 
 You connect programs and AI agents under [API](../../api/einrichten/index.md) and [MCP](../../mcp/einrichten/index.md).
