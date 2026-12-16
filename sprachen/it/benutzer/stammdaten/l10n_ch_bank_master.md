@@ -26,7 +26,7 @@ Dopo ogni aggiornamento atrion collega anche i conti bancari esistenti che non h
 
 ## Installazione
 
-Installata automaticamente con [atrion](../verwaltung/atrion.md); la [verifica preliminare](../../installation/vorpruefung.md) conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
+Installata automaticamente con [atrion](../verwaltung/atrion.md); la verifica preliminare conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
 
 L'app include l'anagrafica bancaria attuale e la carica durante l'installazione: un database nuovo o reimpostato dispone subito delle banche, anche senza Internet. Il protocollo mostra questa esecuzione con l'attivazione **Fornito con il modulo**. In seguito l'aggiornamento recupera lo stato più recente una volta al mese. Per questo il server deve raggiungere `api.six-group.com`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso il file (vedi Impostazioni).
 

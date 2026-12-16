@@ -67,6 +67,24 @@ REITER = [
     ("installation", {"de": "Installation", "en": "Installation", "fr": "Installation", "it": "Installazione"}),
 ]
 
+# Reiter, die vorerst nur lokal erscheinen: docs.atrion.ch baut sie nicht (kein Menü, keine Seiten, keine
+# Sitemap, keine Suche, nicht in llms.txt und nicht im MCP-Wissen von core.atrion.ch). Lokal zeigt sie
+# «python scripts/gen_nav.py --lokal» und «zensical serve -f zensical.lokal.toml». Zum Freigeben den Ordner
+# hier streichen, python scripts/gen_nav.py ausführen und die Links auf den öffentlichen Seiten wieder setzen.
+NUR_LOKAL = ("entwickler", "installation")
+
+
+def lokal_konfig(sprache):
+    """Konfiguration mit allen Reitern für den lokalen Bau: zensical.lokal.toml, zensical.lokal.<code>.toml."""
+    name = sprache["konfig"].name.replace("zensical.", "zensical.lokal.", 1)
+    return sprache["konfig"].with_name(name)
+
+
+def nur_lokal(rel):
+    """Liegt die Seite (Pfad unter docs/) in einem Reiter, der nur lokal erscheint?"""
+    return rel.split("/", 1)[0] in NUR_LOKAL
+
+
 # Pflichtabschnitte der Anleitungen und Modulseiten (deutsch) und ihre Überschrift je Sprache
 PFLICHT = {
     "benutzer": ["## Wer darf das", "## Schritte", "## Hinweise"],

@@ -8,11 +8,15 @@ lässt die Prüfung scheitern. Seitentitel kommen aus der ersten Überschrift de
 zensical.toml ist die Konfiguration für Deutsch und die Vorlage; zensical.<sprache>.toml wird
 daraus ganz erzeugt (Texte, Ordner, Sprache, Navigation). Alle bekommen den Sprachumschalter.
 Aufruf ohne Argument schreibt die Dateien, mit --check prüft die CI, ob sie aktuell sind.
+
+Die Reiter in NUR_LOKAL (sprachen.py) fehlen in diesen Konfigurationen: docs.atrion.ch baut sie nicht.
+Mit --lokal entstehen zusätzlich zensical.lokal.toml und zensical.lokal.<sprache>.toml (von Git
+ignoriert) mit allen Reitern, für «zensical serve -f zensical.lokal.toml» und «bauen.py --lokal».
 """
 import re
 import sys
 
-from sprachen import QUELLE, REITER, ROOT, SITE_URL, SPRACHEN, TEXTE
+from sprachen import NUR_LOKAL, QUELLE, REITER, ROOT, SITE_URL, SPRACHEN, TEXTE, lokal_konfig
 
 LINK = re.compile(r"\]\(([a-z0-9_-]+(?:/index)?\.md)\)")
 fehler = []
@@ -51,16 +55,23 @@ def ordner(docs, pfad, tiefe):
     return zeilen
 
 
-def nav(sprache):
+def nav(sprache, lokal):
     docs = sprache["docs"]
-    zeilen = ["nav = ["]
+    zeilen = []
+    if not lokal:
+        # Seiten der Reiter, die nur lokal erscheinen, baut zensical nicht (keine Seite, Sitemap, Suche)
+        zeilen += ['exclude_docs = """'] + [f"/{ziel}/" for ziel in NUR_LOKAL] + ['"""']
+    zeilen.append("nav = [")
     for ziel, namen in REITER:
         name = namen[sprache["code"]]
         if ziel.endswith(".md"):
             zeilen.append(f"  {{ {q(name)} = {q(ziel)} }},")
             continue
+        eintraege = ordner(docs, ziel, 2)
+        if ziel in NUR_LOKAL and not lokal:
+            continue
         zeilen.append(f"  {{ {q(name)} = [")
-        zeilen += ordner(docs, ziel, 2)
+        zeilen += eintraege
         zeilen.append("  ] },")
     zeilen.append("]")
     return "\n".join(zeilen)
@@ -81,11 +92,13 @@ def sprachblock(sprache):
     return "\n".join(teile)
 
 
-def konfig(vorlage, sprache):
+def konfig(vorlage, sprache, lokal=False):
     code, t = sprache["code"], TEXTE[sprache["code"]]
-    text = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", lambda m: m.group(1) + nav(sprache) + m.group(2),
+    text = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", lambda m: m.group(1) + nav(sprache, lokal) + m.group(2),
                   vorlage, flags=re.S)
     text = re.sub(r"\n*# SPRACHEN-START.*?# SPRACHEN-ENDE\n?", "\n", text, flags=re.S).rstrip() + "\n\n" + sprachblock(sprache) + "\n"
+    if sprache is QUELLE and lokal:
+        return "# Erzeugt von scripts/gen_nav.py --lokal, mit allen Reitern, nur für lokal.\n" + text
     if sprache is QUELLE:
         return text
     quelle = sprache["docs"].relative_to(ROOT).as_posix()
@@ -106,12 +119,18 @@ def konfig(vorlage, sprache):
     text = text.replace(f'toggle.name = {q(TEXTE["de"]["dunkel"])}', f'toggle.name = {q(t["dunkel"])}')
     text = text.replace(f'toggle.name = {q(TEXTE["de"]["hell"])}', f'toggle.name = {q(t["hell"])}')
     kopf = f"# Erzeugt von scripts/gen_nav.py aus zensical.toml für {sprache['name']}, bitte nicht von Hand ändern.\n"
+    if lokal:
+        kopf = f"# Erzeugt von scripts/gen_nav.py --lokal für {sprache['name']}, mit allen Reitern, nur für lokal.\n"
     return kopf + text
 
 
 def main():
     vorlage = QUELLE["konfig"].read_text(encoding="utf-8")
-    ausgabe = {s["konfig"]: konfig(vorlage, s) for s in SPRACHEN if (s["docs"] / "index.md").is_file()}
+    # Die Vorlage ohne den erzeugten Block, damit exclude_docs nicht doppelt hineinkommt
+    vorlage = re.sub(r"(# NAV-START.*?\n).*?(\n# NAV-ENDE)", r"\1\2", vorlage, flags=re.S)
+    sprachen = [s for s in SPRACHEN if (s["docs"] / "index.md").is_file()]
+    ausgabe = {s["konfig"]: konfig(vorlage, s) for s in sprachen}
+    lokal = {lokal_konfig(s): konfig(vorlage, s, lokal=True) for s in sprachen}
     if fehler:
         sys.exit("\n".join(fehler))
     if "--check" in sys.argv:
@@ -120,6 +139,8 @@ def main():
             sys.exit("Navigation veraltet: " + ", ".join(alt) + ". Bitte python scripts/gen_nav.py ausführen.")
         print(f"OK: Navigation aktuell ({len(ausgabe)} Sprachen).")
         return
+    if "--lokal" in sys.argv:
+        ausgabe |= lokal
     for p, t in ausgabe.items():
         p.write_text(t, encoding="utf-8")
     print(f"Navigation geschrieben: {', '.join(p.name for p in ausgabe)}.")

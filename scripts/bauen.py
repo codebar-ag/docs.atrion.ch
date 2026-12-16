@@ -10,12 +10,13 @@ Aufruf:
     python scripts/bauen.py              # alles bauen
     python scripts/bauen.py --strict     # abbrechen bei Warnungen (CI)
     python scripts/bauen.py --kopieren   # nur die gemeinsamen Dateien kopieren (für zensical serve -f …)
+    python scripts/bauen.py --lokal      # mit den Reitern, die nur lokal erscheinen (NUR_LOKAL in sprachen.py)
 """
 import shutil
 import subprocess
 import sys
 
-from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, QUELLE, UEBERSETZT
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, QUELLE, UEBERSETZT, lokal_konfig
 
 
 def kopieren():
@@ -42,12 +43,17 @@ def main():
         return
     zensical = [sys.executable, "-m", "zensical"] if shutil.which("zensical") is None else ["zensical"]
     strikt = ["--strict"] if "--strict" in sys.argv else []
+    lokal = "--lokal" in sys.argv
+    skripte = QUELLE["docs"].parent / "scripts"
+    if lokal:
+        subprocess.run([sys.executable, str(skripte / "gen_nav.py"), "--lokal"], check=True)
     for sprache in [QUELLE, *UEBERSETZT]:
         if not (sprache["docs"] / "index.md").is_file():
             continue
-        print(f"Baue {sprache['name']} …", flush=True)
-        subprocess.run([*zensical, "build", "--clean", *strikt, "-f", str(sprache["konfig"])], check=True)
-    subprocess.run([sys.executable, str(QUELLE["docs"].parent / "scripts" / "gen_agenten.py")], check=True)
+        print(f"Baue {sprache['name']}{' (lokal)' if lokal else ''} …", flush=True)
+        konfig = lokal_konfig(sprache) if lokal else sprache["konfig"]
+        subprocess.run([*zensical, "build", "--clean", *strikt, "-f", str(konfig)], check=True)
+    subprocess.run([sys.executable, str(skripte / "gen_agenten.py"), *(["--lokal"] if lokal else [])], check=True)
 
 
 if __name__ == "__main__":

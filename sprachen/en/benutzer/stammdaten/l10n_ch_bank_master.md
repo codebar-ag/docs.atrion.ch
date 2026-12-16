@@ -26,7 +26,7 @@ After every update atrion also links existing bank accounts that have no bank ye
 
 ## Installation
 
-Installed automatically with [atrion](../verwaltung/atrion.md); the [pre-check](../../installation/vorpruefung.md) counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
+Installed automatically with [atrion](../verwaltung/atrion.md); the pre-check counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
 
 The app comes with the current bank master and loads it at installation: a new or reset database has the banks right away, even without internet. The log shows this run with the trigger **Delivered**. After that, the update fetches the newest state once a month. For this the server must reach `api.six-group.com`; your hosting partner sets this up. If that is not possible, upload the file yourself (see Settings).
 

@@ -24,7 +24,7 @@ Dopo ogni aggiornamento atrion controlla gli indirizzi di tutti i contatti esist
 
 ## Installazione
 
-Installata automaticamente con [atrion](../verwaltung/atrion.md); la [verifica preliminare](../../installation/vorpruefung.md) conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
+Installata automaticamente con [atrion](../verwaltung/atrion.md); la verifica preliminare conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
 
 L'app include lo stato attuale degli elenchi e lo carica durante l'installazione: un database nuovo o reimpostato dispone subito dei numeri postali e dei comuni, anche senza Internet. Il protocollo mostra questa esecuzione con l'attivazione **Fornito con il modulo**. In seguito l'aggiornamento recupera lo stato più recente una volta al mese. Per questo il server deve raggiungere `data.geo.admin.ch` e `www.agvchapp.bfs.admin.ch`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso i file (vedi Impostazioni).
 

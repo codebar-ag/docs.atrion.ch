@@ -15,7 +15,7 @@ L'audit risponde alle domande di revisori, proprietari e protezione dei dati: ch
 
 ## Installazione
 
-Cerca *Audit* sotto **Applicazioni** e installala. La [verifica preliminare](../../../installation/vorpruefung.md) la installa come primo modulo, in modo che ogni installazione successiva venga registrata. Il database richiede PostgreSQL 14 o più recente e un proprio ruolo di database per l'audit; la verifica preliminare controlla entrambi. Se Odoo si collega con tutti i diritti sul database, l'installazione crea il ruolo da sé, altrimenti se ne occupa il tuo partner di hosting.
+Cerca *Audit* sotto **Applicazioni** e installala. La verifica preliminare la installa come primo modulo, in modo che ogni installazione successiva venga registrata. Il database richiede PostgreSQL 14 o più recente e un proprio ruolo di database per l'audit; la verifica preliminare controlla entrambi. Se Odoo si collega con tutti i diritti sul database, l'installazione crea il ruolo da sé, altrimenti se ne occupa il tuo partner di hosting.
 
 ## Funzioni
 

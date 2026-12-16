@@ -25,6 +25,8 @@ Prüft:
   R13 Der Produktname heisst immer «atrion», klein geschrieben, auch am Satzanfang, in Titeln und
       im Firmennamen «Project atrion GmbH». Geprüft werden Seiten, Illustrationen, zensical.toml,
       overrides/, README.md, LICENSE und scripts/.
+  R14 Öffentliche Seiten verlinken keine Seite in einem Reiter, der nur lokal erscheint (NUR_LOKAL in
+      sprachen.py): docs.atrion.ch baut diese Seiten nicht, der Link ginge dort ins Leere.
 """
 import hashlib
 import json
@@ -35,7 +37,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt  # noqa: E402
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt, nur_lokal  # noqa: E402
 
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
@@ -128,6 +130,12 @@ def pruefen(sprache):
                 continue
             if not (datei.parent / ziel).resolve().exists() and not gemeinsam(sprache, datei.parent / ziel):
                 fehler.append(f"R5 Link ins Leere: {QUELLE_TEXT}/{rel}.md → {ziel}")
+            try:
+                ziel_rel = (datei.parent / ziel).resolve().relative_to(DOCS.resolve()).as_posix()
+            except ValueError:
+                continue
+            if ziel_rel.endswith(".md") and nur_lokal(ziel_rel) and not nur_lokal(rel):
+                fehler.append(f"R14 Link auf eine Seite, die nur lokal erscheint: {QUELLE_TEXT}/{rel}.md → {ziel}")
 
     # R10: Modulseite verlinkt jede Seite, die im Register ihr Modul nennt
     for eintrag in register:

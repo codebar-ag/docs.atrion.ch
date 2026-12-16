@@ -24,7 +24,7 @@ After every update atrion checks the addresses of all existing contacts: the loc
 
 ## Installation
 
-Installed automatically with [atrion](../verwaltung/atrion.md); the [pre-check](../../installation/vorpruefung.md) counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
+Installed automatically with [atrion](../verwaltung/atrion.md); the pre-check counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
 
 The app comes with the current state of the directories and loads it at installation: a new or reset database has the postcodes and municipalities right away, even without internet. The log shows this run with the trigger **Delivered**. After that, the update fetches the newest state once a month. For this the server must reach `data.geo.admin.ch` and `www.agvchapp.bfs.admin.ch`; your hosting partner sets this up. If that is not possible, upload the files yourself (see Settings).
 

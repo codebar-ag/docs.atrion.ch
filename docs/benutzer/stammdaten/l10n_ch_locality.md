@@ -24,7 +24,7 @@ Nach jeder Aktualisierung gleicht atrion die Adressen aller bestehenden Kontakte
 
 ## Installation
 
-Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die [Vorprüfung](../../installation/vorpruefung.md) zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
+Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die Vorprüfung zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
 
 Die App bringt den aktuellen Stand der Verzeichnisse mit und lädt ihn bei der Installation: Eine neue oder zurückgesetzte Datenbank hat die Postleitzahlen und Gemeinden sofort, auch ohne Internet. Im Protokoll steht dieser Lauf mit dem Auslöser **Mitgeliefert**. Danach holt die Aktualisierung einmal im Monat den neusten Stand. Dafür muss der Server `data.geo.admin.ch` und `www.agvchapp.bfs.admin.ch` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Dateien selbst hoch (siehe Einstellungen).
 
