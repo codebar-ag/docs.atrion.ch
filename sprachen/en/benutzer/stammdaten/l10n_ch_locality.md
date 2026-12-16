@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Localities and municipalities: official Swiss postcodes, municipalities and districts in atrion, updated monthly, with correct addresses."
 ---
 
@@ -26,7 +26,7 @@ After every update atrion checks the addresses of all existing contacts: the loc
 
 Installed automatically with [atrion](../verwaltung/atrion.md); the [pre-check](../../installation/vorpruefung.md) counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
 
-The first update loads the directories shortly after installation, then once a month. For this the server must reach `data.geo.admin.ch` and `www.agvchapp.bfs.admin.ch`; your hosting partner sets this up. If that is not possible, upload the files yourself (see Settings). Until the first update, the pre-check shows a warning under **Languages and company**.
+The app comes with the current state of the directories and loads it at installation: a new or reset database has the postcodes and municipalities right away, even without internet. The log shows this run with the trigger **Delivered**. After that, the update fetches the newest state once a month. For this the server must reach `data.geo.admin.ch` and `www.agvchapp.bfs.admin.ch`; your hosting partner sets this up. If that is not possible, upload the files yourself (see Settings).
 
 ## Features
 

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 
@@ -28,7 +28,7 @@ After every update atrion also links existing bank accounts that have no bank ye
 
 Installed automatically with [atrion](../verwaltung/atrion.md); the [pre-check](../../installation/vorpruefung.md) counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
 
-The first update loads the bank master shortly after installation, then once a month. For this the server must reach `api.six-group.com`; your hosting partner sets this up. If that is not possible, upload the file yourself (see Settings). Until the first update, the pre-check shows a warning under **Languages and company**.
+The app comes with the current bank master and loads it at installation: a new or reset database has the banks right away, even without internet. The log shows this run with the trigger **Delivered**. After that, the update fetches the newest state once a month. For this the server must reach `api.six-group.com`; your hosting partner sets this up. If that is not possible, upload the file yourself (see Settings).
 
 ## Features
 
