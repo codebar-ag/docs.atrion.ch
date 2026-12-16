@@ -15,7 +15,7 @@ The audit answers questions from auditors, owners and data protection: who chang
 
 ## Installation
 
-Search for *Audit* under **Apps** and install it. The [pre-check](../../../installation/vorpruefung.md) installs it as the first module, so that every further installation is logged. The database needs PostgreSQL 14 or newer and its own database role for the audit; the pre-check checks both. If Odoo connects with full database rights, the installation sets up the role itself, otherwise your hosting partner does it.
+Search for *Audit* under **Apps** and install it. The pre-check installs it as the first module, so that every further installation is logged. The database needs PostgreSQL 14 or newer and its own database role for the audit; the pre-check checks both. If Odoo connects with full database rights, the installation sets up the role itself, otherwise your hosting partner does it.
 
 ## Features
 

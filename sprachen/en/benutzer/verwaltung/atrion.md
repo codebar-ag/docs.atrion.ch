@@ -21,7 +21,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 ## Installation
 
-Search for *atrion* under **Apps** and install it. The [pre-check](../../installation/vorpruefung.md) must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the [setup](../../installation/index.md) and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md).
+Search for *atrion* under **Apps** and install it. The pre-check must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the setup and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md).
 
 ## Features
 

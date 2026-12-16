@@ -20,7 +20,7 @@ Chaque fonction d'atrion existe aussi comme interface : pour une comptabilité, 
 
 ## Installation
 
-Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'[installation](../installation/index.md). Ensuite, les apps **API** et **MCP** apparaissent sur la page d'accueil.
+Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'installation. Ensuite, les apps **API** et **MCP** apparaissent sur la page d'accueil.
 
 ## Fonctions
 

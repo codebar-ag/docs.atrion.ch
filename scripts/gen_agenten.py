@@ -10,13 +10,14 @@
 Aufruf nach «zensical build»:
     python scripts/gen_agenten.py            # schreibt nach site/
     python scripts/gen_agenten.py --check    # prüft nur, ob jede Seite im Menü umgewandelt werden kann
+    python scripts/gen_agenten.py --lokal    # nach «bauen.py --lokal»: mit den Reitern, die nur lokal erscheinen
 """
 import pathlib
 import re
 import sys
 import tomllib
 
-from sprachen import SITE_URL, SPRACHEN
+from sprachen import SITE_URL, SPRACHEN, lokal_konfig
 
 HINWEIS = {
     "de": "Jede Seite gibt es auch als Markdown: an die Adresse der Seite .md statt / anhängen, zum Beispiel {beispiel}. "
@@ -85,8 +86,9 @@ def sauber(text):
     return text.strip() + "\n"
 
 
-def sprache_schreiben(sprache, pruefen):
-    config = tomllib.loads(sprache["konfig"].read_text(encoding="utf-8"))["project"]
+def sprache_schreiben(sprache, pruefen, lokal=False):
+    datei = lokal_konfig(sprache) if lokal else sprache["konfig"]
+    config = tomllib.loads(datei.read_text(encoding="utf-8"))["project"]
     docs, site, url = sprache["docs"], sprache["site"], SITE_URL + sprache["pfad"]
     liste = list(seiten(config))
     if pruefen:
@@ -126,7 +128,7 @@ def main():
     for sprache in SPRACHEN:
         if not sprache["konfig"].exists():
             continue
-        n = sprache_schreiben(sprache, pruefen)
+        n = sprache_schreiben(sprache, pruefen, "--lokal" in sys.argv)
         print(f"{'OK' if pruefen else 'Geschrieben'}: {sprache['name']}, {n} Seiten für Agenten.")
 
 

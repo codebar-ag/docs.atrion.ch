@@ -13,3 +13,6 @@ docs-videos/
 /sprachen/*/assets/stylesheets/
 /sprachen/*/assets/javascripts/
 /sprachen/*/api/openapi.json
+
+# Konfiguration mit den Reitern, die nur lokal erscheinen (scripts/gen_nav.py --lokal)
+/zensical.lokal*.toml

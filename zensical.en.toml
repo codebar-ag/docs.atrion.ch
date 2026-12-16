@@ -15,6 +15,10 @@ extra_javascript = ["assets/javascripts/sprache.js"]
 
 # Navigation wird von scripts/gen_nav.py erzeugt, bitte nicht von Hand ändern.
 # NAV-START
+exclude_docs = """
+/entwickler/
+/installation/
+"""
 nav = [
   { "Home" = "index.md" },
   { "Users" = [
@@ -310,17 +314,6 @@ nav = [
       { "Import" = "mcp/werkzeuge/import.md" },
       { "Master data" = "mcp/werkzeuge/stammdaten.md" },
     ] },
-  ] },
-  { "Developers" = [
-    "entwickler/index.md",
-    { "atrion and Odoo" = "entwickler/aufbau.md" },
-    { "Data model" = "entwickler/datenmodell.md" },
-    { "Apps" = "entwickler/apps.md" },
-  ] },
-  { "Installation" = [
-    "installation/index.md",
-    { "atrion Pre-check" = "installation/atrion_precheck.md" },
-    { "Pre-check" = "installation/vorpruefung.md" },
   ] },
 ]
 # NAV-ENDE

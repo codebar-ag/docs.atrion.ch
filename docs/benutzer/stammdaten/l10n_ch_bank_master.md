@@ -26,7 +26,7 @@ Nach jeder Aktualisierung verknüpft atrion auch bestehende Bankkonten, die noch
 
 ## Installation
 
-Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die [Vorprüfung](../../installation/vorpruefung.md) zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
+Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die Vorprüfung zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
 
 Die App bringt den aktuellen Bankenstamm mit und lädt ihn bei der Installation: Eine neue oder zurückgesetzte Datenbank hat die Banken sofort, auch ohne Internet. Im Protokoll steht dieser Lauf mit dem Auslöser **Mitgeliefert**. Danach holt die Aktualisierung einmal im Monat den neusten Stand. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Datei selbst hoch (siehe Einstellungen).
 
