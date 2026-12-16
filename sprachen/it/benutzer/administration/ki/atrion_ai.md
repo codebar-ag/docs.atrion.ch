@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: a0c54b6
+quelle: 39cb268
 description: "L'app AI: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire il consumo di token di ogni chiamata."
 ---
 
