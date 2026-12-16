@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 
@@ -28,7 +28,7 @@ Nach jeder Aktualisierung verknüpft atrion auch bestehende Bankkonten, die noch
 
 Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die [Vorprüfung](../../installation/vorpruefung.md) zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
 
-Den Bankenstamm lädt die erste Aktualisierung, kurz nach der Installation, danach einmal im Monat. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Datei selbst hoch (siehe Einstellungen). Bis zur ersten Aktualisierung meldet die Vorprüfung unter **Sprachen und Firma** eine Warnung.
+Die App bringt den aktuellen Bankenstamm mit und lädt ihn bei der Installation: Eine neue oder zurückgesetzte Datenbank hat die Banken sofort, auch ohne Internet. Im Protokoll steht dieser Lauf mit dem Auslöser **Mitgeliefert**. Danach holt die Aktualisierung einmal im Monat den neusten Stand. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Datei selbst hoch (siehe Einstellungen).
 
 ## Funktionen
 

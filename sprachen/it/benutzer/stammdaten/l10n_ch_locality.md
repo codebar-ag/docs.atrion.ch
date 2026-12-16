@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Località e comuni: numeri postali, comuni e distretti ufficiali della Svizzera in atrion, aggiornati ogni mese, con indirizzi corretti."
 ---
 
@@ -26,7 +26,7 @@ Dopo ogni aggiornamento atrion controlla gli indirizzi di tutti i contatti esist
 
 Installata automaticamente con [atrion](../verwaltung/atrion.md); la [verifica preliminare](../../installation/vorpruefung.md) conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
 
-Il primo aggiornamento carica gli elenchi poco dopo l'installazione, poi una volta al mese. Per questo il server deve raggiungere `data.geo.admin.ch` e `www.agvchapp.bfs.admin.ch`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso i file (vedi Impostazioni). Fino al primo aggiornamento la verifica preliminare mostra un avviso sotto **Lingue e azienda**.
+L'app include lo stato attuale degli elenchi e lo carica durante l'installazione: un database nuovo o reimpostato dispone subito dei numeri postali e dei comuni, anche senza Internet. Il protocollo mostra questa esecuzione con l'attivazione **Fornito con il modulo**. In seguito l'aggiornamento recupera lo stato più recente una volta al mese. Per questo il server deve raggiungere `data.geo.admin.ch` e `www.agvchapp.bfs.admin.ch`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso i file (vedi Impostazioni).
 
 ## Funzioni
 

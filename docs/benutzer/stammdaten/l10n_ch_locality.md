@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden und Bezirke der Schweiz in atrion, monatlich aktualisiert, mit korrekten Adressen."
 ---
 
@@ -26,7 +26,7 @@ Nach jeder Aktualisierung gleicht atrion die Adressen aller bestehenden Kontakte
 
 Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die [Vorprüfung](../../installation/vorpruefung.md) zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
 
-Die Verzeichnisse lädt die erste Aktualisierung, kurz nach der Installation, danach einmal im Monat. Dafür muss der Server `data.geo.admin.ch` und `www.agvchapp.bfs.admin.ch` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Dateien selbst hoch (siehe Einstellungen). Bis zur ersten Aktualisierung meldet die Vorprüfung unter **Sprachen und Firma** eine Warnung.
+Die App bringt den aktuellen Stand der Verzeichnisse mit und lädt ihn bei der Installation: Eine neue oder zurückgesetzte Datenbank hat die Postleitzahlen und Gemeinden sofort, auch ohne Internet. Im Protokoll steht dieser Lauf mit dem Auslöser **Mitgeliefert**. Danach holt die Aktualisierung einmal im Monat den neusten Stand. Dafür muss der Server `data.geo.admin.ch` und `www.agvchapp.bfs.admin.ch` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Dateien selbst hoch (siehe Einstellungen).
 
 ## Funktionen
 

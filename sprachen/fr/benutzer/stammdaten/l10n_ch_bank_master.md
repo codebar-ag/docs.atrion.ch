@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.1.0
-quelle: 64c67dd
+version: 20.0.1.2.0
+quelle: 93dfde4
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 
@@ -28,7 +28,7 @@ Après chaque mise à jour, atrion relie aussi les comptes bancaires existants q
 
 Installée automatiquement avec [atrion](../verwaltung/atrion.md) ; le [contrôle préalable](../../installation/vorpruefung.md) compte l'app parmi les modules nécessaires. L'app elle-même ne dépend pas d'atrion et peut aussi être utilisée dans une autre base de données Odoo.
 
-La première mise à jour charge le répertoire des banques peu après l'installation, puis une fois par mois. Pour cela, le serveur doit pouvoir joindre `api.six-group.com` ; votre partenaire d'hébergement s'en charge. Si ce n'est pas possible, téléversez vous-même le fichier (voir Paramètres). Jusqu'à la première mise à jour, le contrôle préalable affiche un avertissement sous **Langues et société**.
+L'application est livrée avec le répertoire des banques actuel et le charge lors de l'installation : une base de données nouvelle ou réinitialisée dispose immédiatement des banques, même sans Internet. Le journal affiche cette exécution avec le déclencheur **Fourni avec le module**. Ensuite, la mise à jour récupère l'état le plus récent une fois par mois. Pour cela, le serveur doit pouvoir joindre `api.six-group.com` ; votre partenaire d'hébergement s'en charge. Si ce n'est pas possible, téléversez vous-même le fichier (voir Paramètres).
 
 ## Fonctions
 
