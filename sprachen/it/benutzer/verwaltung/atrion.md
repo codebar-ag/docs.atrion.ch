@@ -15,7 +15,7 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **atrion** | Mandati, parti, contatti e amministrazioni |
+| **Amministrazione** | Mandati, parti, contatti e amministrazioni |
 | **Autorizzazioni** | I team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 

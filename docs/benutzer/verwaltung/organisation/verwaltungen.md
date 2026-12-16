@@ -27,4 +27,4 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 ## Hinweise
 
 - Jedes Mandat gehört zu genau einer Verwaltung. Gibt es nur eine, setzt atrion sie bei neuen Mandaten selbst ein.
-- Die Verwaltungen gehören zur Organisation deines Unternehmens. Darum stehen sie in der App **atrion** und nicht unter **Stammdaten**.
+- Die Verwaltungen gehören zur Organisation deines Unternehmens. Darum stehen sie in der App **Verwaltung** und nicht unter **Stammdaten**.

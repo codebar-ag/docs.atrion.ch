@@ -27,4 +27,4 @@ People with the **atrion User** or **atrion Administrator** role. Only **atrion 
 ## Notes
 
 - Every mandate belongs to exactly one management unit. If there is only one, atrion fills it in for new mandates.
-- The management units are part of your company's organisation. That is why they are in the **atrion** app and not under **Master data**.
+- The management units are part of your company's organisation. That is why they are in the **Management** app and not under **Master data**.

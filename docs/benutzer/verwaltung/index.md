@@ -4,7 +4,7 @@ description: "Die App atrion: Mandate anlegen und durch ihren Lebenslauf führen
 
 # Mandate, Parteien und Kontakte
 
-In der App **atrion** arbeitest du mit den Mandaten deiner Verwaltung, mit den Kontakten und Parteien, denen sie gehören, und mit der Organisation deiner Verwaltung.
+In der App **Verwaltung** arbeitest du mit den Mandaten deiner Verwaltung, mit den Kontakten und Parteien, denen sie gehören, und mit der Organisation deiner Verwaltung.
 
 <div class="atrion-karten" markdown>
 [**App atrion** Was die App kann, Installation, Einstellungen und Rechte.](atrion.md)

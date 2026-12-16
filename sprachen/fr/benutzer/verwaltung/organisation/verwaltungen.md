@@ -27,4 +27,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul *
 ## Remarques
 
 - Chaque mandat appartient à exactement une gérance. S'il n'y en a qu'une, atrion la remplit pour les nouveaux mandats.
-- Les gérances font partie de l'organisation de votre entreprise. C'est pourquoi elles se trouvent dans l'app **atrion** et non sous **Données de base**.
+- Les gérances font partie de l'organisation de votre entreprise. C'est pourquoi elles se trouvent dans l'app **Gérance** et non sous **Données de base**.

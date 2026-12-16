@@ -28,4 +28,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 - Les listes en un coup d'œil : **Contacts** avec types d'adresse, utilisations des comptes bancaires, types de communication, sexes, branches et professions, formes juridiques, états civils, canaux de notification et autorisations de séjour ; **Mandats** avec types de gérance, statuts de mandat, types de mandat et motifs de résiliation ; **Parties** avec types de communauté, motifs de fin, rôles dans les parties et types de partie.
 - Chaque valeur a un nom en allemand, français, italien et anglais. atrion l'affiche dans la langue de la personne qui travaille.
-- Vous trouvez les gérances dans l'app **atrion** sous **Gérance**.
+- Vous trouvez les gérances dans l'app **Gérance** sous **Gérance**.

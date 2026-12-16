@@ -4,7 +4,7 @@ description: "L'app atrion: creare mandati e accompagnarli lungo il loro ciclo d
 
 # Mandati, parti e contatti
 
-Nell'app **atrion** lavori con i mandati della tua amministrazione, con i contatti e le parti che li detengono e con l'organizzazione della tua amministrazione.
+Nell'app **Amministrazione** lavori con i mandati della tua amministrazione, con i contatti e le parti che li detengono e con l'organizzazione della tua amministrazione.
 
 <div class="atrion-karten" markdown>
 [**App atrion** Cosa fa l'app, installazione, impostazioni e diritti di accesso.](atrion.md)
