@@ -28,8 +28,8 @@ Trouve les doublons possibles avant la création : contacts par nom normalisé a
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `business_uid` | string |  | IDE, affine la comparaison des noms. |
+| `date_of_birth` | date |  | Date de naissance, affine la comparaison des noms. |
+| `member_ids` | Liste de Valeur : id ou code |  | Ids de contacts : trouve les communautés ayant exactement ces membres actuels. |
 | `name` | string |  | Nom d'une personne ou d'une entreprise. |
 | `zip` | string |  | NPA, affine la comparaison des noms. |
-| `date_of_birth` | date |  | Date de naissance, affine la comparaison des noms. |
-| `business_uid` | string |  | IDE, affine la comparaison des noms. |
-| `member_ids` | Liste de integer |  | Ids de contacts : trouve les communautés ayant exactement ces membres actuels. |

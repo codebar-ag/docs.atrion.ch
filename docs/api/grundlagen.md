@@ -35,6 +35,12 @@ Ein Schlüssel sieht nie mehr, als die Person oder der Client darf. Eine Operati
 
 Jede Operation hat eine Version. Ohne Angabe gilt die neueste. Mit der Kopfzeile `atrion-Version: 1` hältst du dein Programm auf einer Version fest; die Antwort nennt die verwendete Version.
 
+## IDs
+
+REST und MCP nennen jeden Datensatz mit einer UUID, zum Beispiel `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Das gilt für Kontakte, Adressen, Kommunikationen, Bankkonten, Parteien, Mitgliedschaften, Mandate, Teams, Benutzer, Firmen, Importläufe und die KI-Anbieter, -Verwendungen und -Nutzungen: in Pfaden, Feldern, Verweisen, Filtern, Ergebnissen des Sammelaufrufs, `candidates` eines möglichen Duplikats und der Kopfzeile `atrion-Import-Run`. Eine Zahl an dieser Stelle lehnt atrion ab (`422`). Die Werte der Stammdatenlisten, Verwaltungseinheiten, Länder und Schweizer Register behalten ihre Nummer.
+
+Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben dieselbe Antwort. So verrät eine ID weder, wie viele Datensätze es gibt, noch welche es gibt. Die Weboberfläche zeigt in ihren Adressen weiterhin die Nummern von Odoo; einen Importlauf öffnest du dort mit `/atrion/import_runs/<uuid>`.
+
 ## Suchen und blättern
 
 Suchen geht mit `GET` auf die Liste, zum Beispiel `/mandates`:

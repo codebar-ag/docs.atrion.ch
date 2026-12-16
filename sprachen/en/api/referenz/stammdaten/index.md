@@ -20,6 +20,8 @@ The selection lists. Locked lists are only available for reading through REST.
 [**master_community_type_read** `GET /master_community_types/{id}` Reads one kind of community by its id with all fields the API shows.](master_community_type_read.md)
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag.](master_data_lists.md)
+[**zefix_lookup** `POST /op/zefix.lookup` The details of one ZEFIX entry by its UID, with the legal address.](zefix_lookup.md)
+[**zefix_search** `POST /op/zefix.search` Searches ZEFIX, the central business name index of the Swiss commercial registers, by name or UID.](zefix_search.md)
 [**master_gender_search** `GET /master_genders` Searches master genders by filter, free text and sort.](master_gender_search.md)
 [**master_gender_read** `GET /master_genders/{id}` Reads one gender by its id with all fields the API shows.](master_gender_read.md)
 [**master_industry_search** `GET /master_industries` Searches master industries by filter, free text and sort.](master_industry_search.md)

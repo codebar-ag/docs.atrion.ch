@@ -30,19 +30,19 @@ Changes fields of a address. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `type` | Value: id or code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
-| `name` | string |  | Recipient name if different. |
-| `street` | string |  | Street Name |
+| `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
+| `canton` | Value: id or code |  | State |
+| `care_of` | string |  | c/o |
+| `city` | string |  | City |
+| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `date_end` | date |  | Valid until |
+| `date_start` | date |  | Valid from |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Value: id or code |  | State |
-| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
-| `care_of` | string |  | c/o |
+| `name` | string |  | Recipient name if different. |
 | `po_box` | string |  | Number of the PO box. |
-| `address_block_manual` | boolean |  | Keep the address block as typed; it is no longer generated. |
-| `date_start` | date |  | Valid from |
-| `date_end` | date |  | Valid until |
 | `reported_date` | date |  | When the change of address was reported. |
+| `street` | string |  | Street Name |
+| `street2` | string |  | Street2 |
+| `type` | Value: id or code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
+| `zip` | string |  | Zip |

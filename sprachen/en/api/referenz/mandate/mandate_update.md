@@ -30,35 +30,35 @@ Changes fields of a mandate. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `date_start` | date |  | Start of management; default today. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `legal_owner` | object |  | Who owns the property: exactly one of contact (a person or company) and party (e.g. a community of owners). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | An existing contact (id) or the data of a new one. |
-| `legal_owner.contact.id` | integer |  | Id of an existing contact; leave out to create one. |
-| `legal_owner.contact.name` | string |  | Name of a company, or the full name of a person. |
-| `legal_owner.contact.first_name` | string |  | First name of a person. |
-| `legal_owner.contact.last_name` | string |  | Last name of a person. |
-| `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
-| `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
-| `legal_owner.contact.street` | string |  | Street. |
-| `legal_owner.contact.house_number` | string |  | House number. |
-| `legal_owner.contact.zip` | string |  | Postcode. |
-| `legal_owner.contact.city` | string |  | Place. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
+| `legal_owner.contact.city` | string |  | Place. |
+| `legal_owner.contact.first_name` | string |  | First name of a person. |
+| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
+| `legal_owner.contact.house_number` | string |  | House number. |
+| `legal_owner.contact.id` | uuid |  | Id of an existing contact; leave out to create one. |
+| `legal_owner.contact.is_company` | boolean |  | True for a company. |
+| `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
+| `legal_owner.contact.last_name` | string |  | Last name of a person. |
+| `legal_owner.contact.name` | string |  | Name of a company, or the full name of a person. |
+| `legal_owner.contact.street` | string |  | Street. |
+| `legal_owner.contact.zip` | string |  | Postcode. |
 | `legal_owner.party` | object |  | An existing party (id) or the data of a new one. |
-| `legal_owner.party.id` | integer |  | Id of an existing party; leave out to create one. |
-| `legal_owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
-| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of a new community: id or code. |
-| `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `legal_owner.party.contact_id` | integer |  | For type individual or company: the existing contact. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
+| `legal_owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
+| `legal_owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `legal_owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.party.members` | List of object |  | Members of a new community. |
-| `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
-| `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
-| `date_start` | date |  | Start of management; default today. |
-| `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
-| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
+| `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
+| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of a new community: id or code. |
+| `legal_owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
-| `vat_option` | boolean |  | Opted for VAT |
+| `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
+| `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
+| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
+| `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `vat_option` | boolean |  | Opted for VAT |

@@ -29,4 +29,4 @@ Conclude un'esecuzione di importazione in corso e salva il suo rapporto: contegg
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `report` | oggetto | sì | Solo conteggi, per tipo di dati: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Nomi in snake_case, numeri almeno 0; mai valori di record. |
+| `report` | oggetto | sì | Solo conteggi, per tipo di dati: {"contact": {"source": 1916, "created": 1900, "skipped": 10, "refused": 6}}. Nomi in snake_case, numeri almeno 0; mai valori di record. Significato fisso: source (record nel vecchio sistema), created, updated, skipped (tralasciati di proposito), refused (rifiutati da atrion), merged; altri sono ammessi. |

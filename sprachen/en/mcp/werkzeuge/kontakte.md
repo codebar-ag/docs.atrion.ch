@@ -16,6 +16,7 @@ People and companies with their further addresses. The input fields are on the l
 | `contact_read` | reading | atrion User | Reads one contact by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | reading | atrion User | Searches contacts by filter, free text and sort. ([REST](../../api/referenz/kontakte/contact_search.md)) |
 | `contact_update` | writing | atrion User | Changes fields of a contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `contact_update_from_zefix` | writing | atrion User | Updates a company from ZEFIX, the central business name index of the Swiss commercial registers: by its UID, else by its name when exactly one entry carries exactly that name. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | writing | atrion User | Archives a address. ([REST](../../api/referenz/kontakte/address_archive.md)) |
 | `address_create` | writing | atrion User | Creates a address. ([REST](../../api/referenz/kontakte/address_create.md)) |
 | `address_read` | reading | atrion User | Reads one address by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/address_read.md)) |

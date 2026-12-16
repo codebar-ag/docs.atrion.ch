@@ -16,6 +16,7 @@ Personen und Firmen mit ihren weiteren Adressen. Die Eingabefelder stehen auf de
 | `contact_read` | lesend | atrion User | Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lesend | atrion User | Sucht Kontakte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/kontakte/contact_search.md)) |
 | `contact_update` | schreibend | atrion User | Ändert Felder des Kontakts. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `contact_update_from_zefix` | schreibend | atrion User | Aktualisiert ein Unternehmen aus ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister: nach seiner UID, sonst nach seinem Namen, wenn genau ein Eintrag genau diesen Namen trägt. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | schreibend | atrion User | Archiviert eine Adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |
 | `address_create` | schreibend | atrion User | Legt eine Adresse an. ([REST](../../api/referenz/kontakte/address_create.md)) |
 | `address_read` | lesend | atrion User | Liest eine Adresse über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/address_read.md)) |

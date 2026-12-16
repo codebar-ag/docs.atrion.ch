@@ -20,6 +20,8 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**master_community_type_read** `GET /master_community_types/{id}` Lit un type de communauté par son id, avec tous les champs que l'API affiche.](master_community_type_read.md)
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Trouve la banque d'un IBAN suisse ou liechtensteinois dans le répertoire des banques de SIX : l'entrée de son IID, la banque dont les données s'appliquent (la successeure d'une banque fusionnée, la titulaire d'un QR-IID) et un avis pour les QR-IBAN et les banques fusionnées, non valables ou inconnues.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Renvoie toutes les listes de données de base d'atrion en une fois : par liste, ses valeurs avec id, code, libellés en allemand, français, italien et anglais, position et indicateur actif.](master_data_lists.md)
+[**zefix_lookup** `POST /op/zefix.lookup` Les détails d'une entrée ZEFIX par son IDE, avec l'adresse du siège.](zefix_lookup.md)
+[**zefix_search** `POST /op/zefix.search` Recherche dans ZEFIX, l'index central des raisons de commerce des registres du commerce suisses, par nom ou IDE.](zefix_search.md)
 [**master_gender_search** `GET /master_genders` Recherche les sexes par filtre, texte libre et tri.](master_gender_search.md)
 [**master_gender_read** `GET /master_genders/{id}` Lit un sexe par son id, avec tous les champs que l'API affiche.](master_gender_read.md)
 [**master_industry_search** `GET /master_industries` Recherche les branches et professions par filtre, texte libre et tri.](master_industry_search.md)

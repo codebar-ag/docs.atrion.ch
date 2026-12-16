@@ -32,6 +32,6 @@ Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer 
 | `date_end` | date | ja | Letzter Tag der Mitgliedschaft. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) | ja | Warum sie endet: Id oder Code von atrion.master.membership.end.reason. |
 | `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: eine Gemeinschaft hat mindestens zwei Mitglieder, eine Person oder Firma eines. |
-| `successor.contact_id` | integer | ja | Id des Kontakts, der übernimmt. |
+| `successor.contact_id` | uuid | ja | Id des Kontakts, der übernimmt. |
 | `successor.role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rolle: Id oder Code; Standard ist die Rolle der beendeten Mitgliedschaft. |
 | `successor.share` | number oder null |  | Anteil 0 bis 1. |

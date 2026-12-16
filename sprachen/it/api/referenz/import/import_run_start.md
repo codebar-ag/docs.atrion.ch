@@ -28,5 +28,6 @@ Avvia un'esecuzione dell'importatore atrion e restituisce il suo id. Inviarlo co
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `source` | string: `rimo_r5`, `immotop2`, `other` | sì | Sistema precedente da cui provengono i dati. |
 | `kind` | string: `dry_run`, `import` | sì | dry_run quando i lotti sono inviati con dry_run, import quando vengono salvati. |
+| `operator` | string |  | Nome della persona che esegue l'importazione nell'importatore. L'audit e l'esecuzione la indicano; l'utente dell'esecuzione resta l'utente tecnico della chiave. |
+| `source` | string: `rimo_r5`, `immotop2`, `other` | sì | Sistema precedente da cui provengono i dati. |

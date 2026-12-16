@@ -29,4 +29,4 @@ Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `entries` | Liste de object | oui |  |
-| `import_run` | integer |  | Id d'une exécution d'import en cours : chaque entrée en fait partie. Comme l'en-tête atrion-Import-Run. |
+| `import_run` | uuid |  | Id d'une exécution d'import en cours : chaque entrée en fait partie. Comme l'en-tête atrion-Import-Run. |

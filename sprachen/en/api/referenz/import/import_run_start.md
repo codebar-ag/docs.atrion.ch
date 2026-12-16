@@ -28,5 +28,6 @@ Starts a run of the atrion importer and returns its id. Send it with every batch
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `source` | string: `rimo_r5`, `immotop2`, `other` | yes | Legacy system the data comes from. |
 | `kind` | string: `dry_run`, `import` | yes | dry_run when the batches are sent with dry_run, import when they are saved. |
+| `operator` | string |  | Name of the person who runs the import in the importer. The audit and the run name them; the user of the run stays the key's technical user. |
+| `source` | string: `rimo_r5`, `immotop2`, `other` | yes | Legacy system the data comes from. |

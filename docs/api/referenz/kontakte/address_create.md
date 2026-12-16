@@ -29,24 +29,24 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
+| `canton` | Wert: Id oder Code |  | Status |
+| `care_of` | string |  | c/o |
+| `city` | string |  | Ort |
 | `contact` | Wert: Id oder Code | ja | Kontakt oder Adresskontakt der Partei, zu der die Adresse gehört. |
-| `type` | Wert: Id oder Code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | ja | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
-| `name` | string |  | Name des Empfängers, falls abweichend. |
-| `street` | string |  | Strassenname |
+| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
+| `date_end` | date |  | Gültig bis |
+| `date_start` | date |  | Gültig ab |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
-| `street2` | string |  | Strasse2 |
-| `zip` | string |  | PLZ |
-| `city` | string |  | Ort |
-| `canton` | Wert: Id oder Code |  | Status |
-| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
-| `care_of` | string |  | c/o |
-| `po_box` | string |  | Nummer des Postfachs. |
-| `address_block_manual` | boolean |  | Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt. |
-| `date_start` | date |  | Gültig ab |
-| `date_end` | date |  | Gültig bis |
-| `reported_date` | date |  | Wann die Adressänderung gemeldet wurde. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
+| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Interne Importkennung |
 | `import_reference` | string |  | Alte Nummer |
-| `import_date` | date-time |  | Importiert am |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
+| `name` | string |  | Name des Empfängers, falls abweichend. |
+| `po_box` | string |  | Nummer des Postfachs. |
+| `reported_date` | date |  | Wann die Adressänderung gemeldet wurde. |
+| `street` | string |  | Strassenname |
+| `street2` | string |  | Strasse2 |
+| `type` | Wert: Id oder Code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | ja | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
+| `zip` | string |  | PLZ |

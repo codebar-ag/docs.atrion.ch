@@ -29,14 +29,14 @@ Déménage un contact vers une nouvelle adresse principale à partir d'une date.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `canton` | integer |  | Id du canton (res.country.state). |
+| `care_of` | string |  | c/o. |
+| `city` | string | oui | Localité. |
+| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `date` | date |  | Jour du déménagement ; par défaut aujourd'hui. L'ancienne adresse principale prend fin la veille. |
-| `street` | string | oui | Rue. |
 | `house_number` | string |  | Numéro de maison. |
 | `house_number_suffix` | string |  | Complément, par exemple a. |
+| `po_box` | string |  | Case postale. |
+| `street` | string | oui | Rue. |
 | `street2` | string |  | Deuxième ligne d'adresse. |
 | `zip` | string | oui | NPA. |
-| `city` | string | oui | Localité. |
-| `canton` | integer |  | Id du canton (res.country.state). |
-| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
-| `care_of` | string |  | c/o. |
-| `po_box` | string |  | Case postale. |

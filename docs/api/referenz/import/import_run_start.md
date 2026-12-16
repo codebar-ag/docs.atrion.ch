@@ -28,5 +28,6 @@ Startet einen Lauf des atrion Importers und gibt seine Id zurück. Bei jedem Sta
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `source` | string: `rimo_r5`, `immotop2`, `other` | ja | Altsystem, aus dem die Daten kommen. |
 | `kind` | string: `dry_run`, `import` | ja | dry_run, wenn die Stapel mit dry_run gesendet werden, import, wenn sie gespeichert werden. |
+| `operator` | string |  | Name der Person, die den Import im Importer ausführt. Das Audit und der Lauf nennen sie; Benutzer des Laufs bleibt der technische Benutzer des Schlüssels. |
+| `source` | string: `rimo_r5`, `immotop2`, `other` | ja | Altsystem, aus dem die Daten kommen. |

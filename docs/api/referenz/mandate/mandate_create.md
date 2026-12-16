@@ -29,41 +29,41 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `legal_owner` | object |  | Wem die Liegenschaft gehört: genau eines von contact (eine Person oder Firma) und party (z. B. eine Eigentümergemeinschaft). Eine spätere Änderung wird im Verlauf festgehalten. |
-| `legal_owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
-| `legal_owner.contact.id` | integer |  | Id eines bestehenden Kontakts; weglassen, um einen anzulegen. |
-| `legal_owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
-| `legal_owner.contact.first_name` | string |  | Vorname einer Person. |
-| `legal_owner.contact.last_name` | string |  | Nachname einer Person. |
-| `legal_owner.contact.is_company` | boolean |  | True für eine Firma. |
-| `legal_owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
-| `legal_owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
-| `legal_owner.contact.street` | string |  | Strasse. |
-| `legal_owner.contact.house_number` | string |  | Hausnummer. |
-| `legal_owner.contact.zip` | string |  | PLZ. |
-| `legal_owner.contact.city` | string |  | Ort. |
-| `legal_owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
-| `legal_owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
-| `legal_owner.party.id` | integer |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
-| `legal_owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
-| `legal_owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
-| `legal_owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `legal_owner.party.contact_id` | integer |  | Für die Art Person oder Firma: der bestehende Kontakt. |
-| `legal_owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
-| `legal_owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
-| `legal_owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Änderbar nur im Entwurf. |
-| `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) | ja | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
-| `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
 | `date_end` | date |  | Ende der Verwaltung. Beim Anlegen angegeben, beginnt das Mandat als gekündigt: Es bleibt bis dahin aktiv, und ein vergangenes Datum macht es sofort archivierbar. Braucht termination_reason; nur atrion Administrator. Später nur über mandate.terminate. |
-| `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Warum das Mandat endet: Id oder Code von atrion.master.termination.reason; beim Anlegen nur zusammen mit date_end. |
-| `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
-| `team` | Wert: Id oder Code |  | Team, das das Mandat betreut: Id von atrion.team. |
-| `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
-| `vat_option` | boolean |  | MWST-Option |
-| `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
+| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_date` | date-time |  | Importiert am |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `legal_owner` | object |  | Wem die Liegenschaft gehört: genau eines von contact (eine Person oder Firma) und party (z. B. eine Eigentümergemeinschaft). Eine spätere Änderung wird im Verlauf festgehalten. |
+| `legal_owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
+| `legal_owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
+| `legal_owner.contact.city` | string |  | Ort. |
+| `legal_owner.contact.first_name` | string |  | Vorname einer Person. |
+| `legal_owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
+| `legal_owner.contact.house_number` | string |  | Hausnummer. |
+| `legal_owner.contact.id` | uuid |  | Id eines bestehenden Kontakts; weglassen, um einen anzulegen. |
+| `legal_owner.contact.is_company` | boolean |  | True für eine Firma. |
+| `legal_owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
+| `legal_owner.contact.last_name` | string |  | Nachname einer Person. |
+| `legal_owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
+| `legal_owner.contact.street` | string |  | Strasse. |
+| `legal_owner.contact.zip` | string |  | PLZ. |
+| `legal_owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
+| `legal_owner.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `legal_owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
+| `legal_owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
+| `legal_owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
+| `legal_owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
+| `legal_owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `legal_owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
+| `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
+| `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
+| `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Änderbar nur im Entwurf. |
+| `team` | Wert: Id oder Code |  | Team, das das Mandat betreut: Id von atrion.team. |
+| `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Warum das Mandat endet: Id oder Code von atrion.master.termination.reason; beim Anlegen nur zusammen mit date_end. |
+| `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) | ja | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
+| `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
+| `vat_option` | boolean |  | MWST-Option |

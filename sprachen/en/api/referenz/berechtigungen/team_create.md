@@ -29,16 +29,16 @@ Creates a team. With dry_run it only checks and returns all errors.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
-| `name` | string | yes | Name |
-| `sequence` | integer |  | Sequence |
-| `responsible_user` | Value: id or code |  | Responsible |
 | `clerk_user` | Value: id or code |  | Clerk |
-| `members` | List of Value: id or code |  | Members |
-| `management_units` | List of Value: id or code |  | The management units the team works for. |
-| `phone` | string |  | Phone |
+| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `import_date` | date-time |  | Imported on |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `management_units` | List of Value: id or code |  | The management units the team works for. |
+| `members` | List of Value: id or code |  | Members |
+| `name` | string | yes | Name |
+| `phone` | string |  | Phone |
+| `responsible_user` | Value: id or code |  | Responsible |
+| `sequence` | integer |  | Sequence |

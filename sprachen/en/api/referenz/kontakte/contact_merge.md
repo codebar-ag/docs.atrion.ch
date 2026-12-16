@@ -30,4 +30,4 @@ Merges duplicates into one contact with Odoo's merge: memberships, addresses, co
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `merge_ids` | List of integer | yes | Ids of the duplicates merged into it, one or two. They are deleted afterwards. |
+| `merge_ids` | List of uuid | yes | Ids of the duplicates merged into it, one or two. They are deleted afterwards. |

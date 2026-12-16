@@ -29,4 +29,4 @@ The entries run in order, each in its own savepoint: a failed entry does not sto
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `entries` | List of object | yes |  |
-| `import_run` | integer |  | Id of a running import run: every entry belongs to it. Same as header atrion-Import-Run. |
+| `import_run` | uuid |  | Id of a running import run: every entry belongs to it. Same as header atrion-Import-Run. |

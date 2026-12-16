@@ -29,4 +29,4 @@ Schliesst einen laufenden Importlauf ab und speichert seinen Bericht: Zahlen je 
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `report` | Objekt | ja | Nur Zahlen, je Art von Daten: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Namen in snake_case, Zahlen mindestens 0; nie Werte von Datensätzen. |
+| `report` | Objekt | ja | Nur Zahlen, je Art von Daten: {"contact": {"source": 1916, "created": 1900, "skipped": 10, "refused": 6}}. Namen in snake_case, Zahlen mindestens 0; nie Werte von Datensätzen. Feste Bedeutung: source (Datensätze im Altsystem), created, updated, skipped (bewusst ausgelassen), refused (von atrion abgelehnt), merged; weitere sind erlaubt. |

@@ -20,6 +20,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**master_community_type_read** `GET /master_community_types/{id}` Liest eine Art der Gemeinschaft über die Id, mit allen Feldern, die die API zeigt.](master_community_type_read.md)
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Findet die Bank einer Schweizer oder Liechtensteiner IBAN im Bankenstamm von SIX: den Eintrag ihrer IID, die Bank, deren Angaben gelten (die Nachfolgerin einer fusionierten Bank, die Inhaberin einer QR-IID), und einen Hinweis für QR-IBAN sowie fusionierte, ungültige und unbekannte Banken.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Gibt alle Stammdatenlisten von atrion auf einmal zurück: je Liste ihre Werte mit Id, Code, Bezeichnungen auf Deutsch, Französisch, Italienisch und Englisch, Position und Aktiv-Kennzeichen.](master_data_lists.md)
+[**zefix_lookup** `POST /op/zefix.lookup` Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse.](zefix_lookup.md)
+[**zefix_search** `POST /op/zefix.search` Sucht in ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister, nach Name oder UID.](zefix_search.md)
 [**master_gender_search** `GET /master_genders` Sucht Geschlechter nach Filter, Freitext und Sortierung.](master_gender_search.md)
 [**master_gender_read** `GET /master_genders/{id}` Liest ein Geschlecht über die Id, mit allen Feldern, die die API zeigt.](master_gender_read.md)
 [**master_industry_search** `GET /master_industries` Sucht Branchen und Berufe nach Filter, Freitext und Sortierung.](master_industry_search.md)

@@ -29,12 +29,12 @@ Crée une affiliation. Avec dry_run, la requête vérifie seulement et renvoie t
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `party` | Valeur : id ou code | oui | Partie |
 | `contact` | Valeur : id ou code | oui | Membre |
-| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
-| `share` | number |  | Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété. |
 | `date_start` | date |  | Membre depuis |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_date` | date-time |  | Importé le |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `party` | Valeur : id ou code | oui | Partie |
+| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
+| `share` | number |  | Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété. |

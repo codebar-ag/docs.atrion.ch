@@ -29,24 +29,24 @@ Crea un indirizzo. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
+| `canton` | Valore: id o codice |  | Stato |
+| `care_of` | string |  | c/o |
+| `city` | string |  | Località |
 | `contact` | Valore: id o codice | sì | Contatto o contatto d'indirizzo della parte a cui appartiene l'indirizzo. |
-| `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | sì | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
-| `name` | string |  | Nome del destinatario se diverso. |
-| `street` | string |  | Nome via |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
+| `date_end` | date |  | Valido fino al |
+| `date_start` | date |  | Valido dal |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
-| `street2` | string |  | Indirizzo 2 |
-| `zip` | string |  | NPA |
-| `city` | string |  | Località |
-| `canton` | Valore: id o codice |  | Stato |
-| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `care_of` | string |  | c/o |
-| `po_box` | string |  | Numero della casella postale. |
-| `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
-| `date_start` | date |  | Valido dal |
-| `date_end` | date |  | Valido fino al |
-| `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
+| `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave d'importazione interna |
 | `import_reference` | string |  | Numero precedente |
-| `import_date` | date-time |  | Importato il |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
+| `name` | string |  | Nome del destinatario se diverso. |
+| `po_box` | string |  | Numero della casella postale. |
+| `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |
+| `street` | string |  | Nome via |
+| `street2` | string |  | Indirizzo 2 |
+| `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | sì | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
+| `zip` | string |  | NPA |

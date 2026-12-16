@@ -32,6 +32,6 @@ Termine une affiliation à une date avec un motif, éventuellement avec un succe
 | `date_end` | date | oui | Dernier jour de l'affiliation. |
 | `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) | oui | Pourquoi elle prend fin : id ou code de atrion.master.membership.end.reason. |
 | `successor` | object |  | Qui reprend dès le lendemain de date_end. Nécessaire lorsque la partie passerait sinon sous son minimum : une communauté a au moins deux membres, une personne ou entreprise un. |
-| `successor.contact_id` | integer | oui | Id du contact qui reprend. |
+| `successor.contact_id` | uuid | oui | Id du contact qui reprend. |
 | `successor.role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle : id ou code ; par défaut le rôle de l'affiliation terminée. |
 | `successor.share` | number ou null |  | Part de 0 à 1. |

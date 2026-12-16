@@ -29,14 +29,14 @@ Moves a contact to a new main address from a date on. The old main address stays
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `canton` | integer |  | Id of the canton (res.country.state). |
+| `care_of` | string |  | c/o. |
+| `city` | string | yes | Place. |
+| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `date` | date |  | Day of the move; default today. The old main address ends the day before. |
-| `street` | string | yes | Street. |
 | `house_number` | string |  | House number. |
 | `house_number_suffix` | string |  | Suffix, for example a. |
+| `po_box` | string |  | PO box. |
+| `street` | string | yes | Street. |
 | `street2` | string |  | Second address line. |
 | `zip` | string | yes | Postcode. |
-| `city` | string | yes | Place. |
-| `canton` | integer |  | Id of the canton (res.country.state). |
-| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
-| `care_of` | string |  | c/o. |
-| `po_box` | string |  | PO box. |

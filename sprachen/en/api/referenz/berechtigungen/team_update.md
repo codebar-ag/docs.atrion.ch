@@ -30,12 +30,12 @@ Changes fields of a team. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Sequence |
-| `responsible_user` | Value: id or code |  | Responsible |
 | `clerk_user` | Value: id or code |  | Clerk |
-| `members` | List of Value: id or code |  | Members |
-| `management_units` | List of Value: id or code |  | The management units the team works for. |
-| `phone` | string |  | Phone |
+| `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
+| `management_units` | List of Value: id or code |  | The management units the team works for. |
+| `members` | List of Value: id or code |  | Members |
+| `name` | string |  | Name |
+| `phone` | string |  | Phone |
+| `responsible_user` | Value: id or code |  | Responsible |
+| `sequence` | integer |  | Sequence |
