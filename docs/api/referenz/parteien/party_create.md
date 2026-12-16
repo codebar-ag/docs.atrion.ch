@@ -39,7 +39,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Parteiart: Id oder Code von atrion.master.party.type. |
 | `subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `street` | string |  | Strassenname |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |

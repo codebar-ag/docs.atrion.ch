@@ -34,7 +34,7 @@ A mandate is a managed property. Every mandate has its own Odoo company (`res.co
 
 ### atrion.mandate
 
-atrion: mandate. Module `atrion, atrion_api, atrion_permissions`, inherits `atrion.api.mixin`, `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandate. Module `atrion, atrion_api`, inherits `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -71,7 +71,7 @@ A party is a person, a company or a community (such as a community of heirs). It
 
 ### atrion.party
 
-atrion: party. Module `atrion`, inherits `atrion.api.mixin`, `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: party. Module `atrion`, inherits `atrion.import.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -89,7 +89,7 @@ atrion: party. Module `atrion`, inherits `atrion.api.mixin`, `atrion.import.mixi
 
 ### atrion.party.membership
 
-atrion: party membership. Module `atrion`, inherits `atrion.api.mixin`, `atrion.import.mixin`, `mail.thread`.
+atrion: party membership. Module `atrion`, inherits `atrion.import.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -216,7 +216,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 ### atrion.management.unit
 
-atrion: management unit. Module `atrion, atrion_permissions`, inherits `atrion.master.mixin`.
+atrion: management unit. Module `atrion`, inherits `atrion.master.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -234,7 +234,7 @@ atrion: management unit. Module `atrion, atrion_permissions`, inherits `atrion.m
 
 ### atrion.team
 
-atrion: team. Module `atrion_permissions`, inherits `atrion.import.mixin`.
+atrion: team. Module `atrion`, inherits `atrion.import.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -268,7 +268,7 @@ An import run groups all writes of a migration from a previous system and can be
 
 ### atrion.import.run
 
-atrion: import run. Module `atrion, atrion_permissions`.
+atrion: import run. Module `atrion`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|

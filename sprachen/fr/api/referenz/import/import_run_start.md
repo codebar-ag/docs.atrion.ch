@@ -8,7 +8,7 @@ description: "atrion API import_run_start (POST /op/import_run.start): Démarre 
 
 `POST /api/atrion/v1/op/import_run.start`
 
-Démarre une exécution de l'importateur atrion et renvoie son id. Envoyez-le avec chaque lot de l'exécution : l'audit le note à chaque écriture et import_run.revert retrouve les enregistrements créés. Uniquement un client API disposant du droit d'import ou atrion Administrator.
+Démarre une exécution de l'importateur atrion et renvoie son id. Envoyez-le avec chaque lot de l'exécution : l'audit le note à chaque écriture et import_run.revert retrouve les enregistrements créés. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

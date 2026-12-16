@@ -55,15 +55,15 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Modifiable uniquement en brouillon. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) | oui | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
 | `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
-| `date_end` | date |  | Fin de la gérance. Indiquée à la création, le mandat commence comme résilié : il reste actif jusque-là, et une date passée le rend immédiatement archivable. Nécessite termination_reason ; uniquement atrion Administrator et l'import. Par la suite uniquement via mandate.terminate. |
+| `date_end` | date |  | Fin de la gérance. Indiquée à la création, le mandat commence comme résilié : il reste actif jusque-là, et une date passée le rend immédiatement archivable. Nécessite termination_reason ; uniquement atrion Administrator. Par la suite uniquement via mandate.terminate. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Pourquoi le mandat prend fin : id ou code de atrion.master.termination.reason ; à la création uniquement avec date_end. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
+| `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `vat_option` | boolean |  | Option TVA |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_date` | date-time |  | Importé le |
-| `team` | Valeur : id ou code |  | L'équipe qui s'occupe de ce mandat. |

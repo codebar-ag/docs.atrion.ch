@@ -33,9 +33,9 @@ Crea un'amministrazione. Con dry_run verifica soltanto e restituisce tutti gli e
 | `name` | string | sì | Nome |
 | `sequence` | integer |  | Sequenza |
 | `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
+| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |
+| `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_date` | date-time |  | Importato il |
-| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |
-| `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |

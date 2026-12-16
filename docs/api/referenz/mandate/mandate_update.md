@@ -57,8 +57,8 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) |  | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
 | `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
+| `team` | Wert: Id oder Code |  | Team, das das Mandat betreut: Id von atrion.team. |
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `vat_option` | boolean |  | MWST-Option |
 | `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
-| `team` | Wert: Id oder Code |  | Das Team, das dieses Mandat betreut. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |

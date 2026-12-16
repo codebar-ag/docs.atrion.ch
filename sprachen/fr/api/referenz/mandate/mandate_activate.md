@@ -8,7 +8,7 @@ description: "atrion API mandate_activate (POST /mandates/{id}/activate): Active
 
 `POST /api/atrion/v1/mandates/{id}/activate`
 
-Active un mandat en brouillon après avoir vérifié ses données de base (nom, adresse, début). Renvoie toutes les données manquantes en une fois. Uniquement atrion Administrator et l'import.
+Active un mandat en brouillon après avoir vérifié ses données de base (nom, adresse, début). Renvoie toutes les données manquantes en une fois. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

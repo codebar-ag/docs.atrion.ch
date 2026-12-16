@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Rés
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Résilie un mandat actif : il reste actif jusqu'à date_end. Uniquement atrion Administrator et l'import.
+Résilie un mandat actif : il reste actif jusqu'à date_end. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

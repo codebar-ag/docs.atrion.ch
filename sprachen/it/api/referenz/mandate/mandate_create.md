@@ -55,15 +55,15 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Modificabile solo in bozza. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) | sì | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
-| `date_end` | date |  | Fine dell'amministrazione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator e l'importazione. In seguito solo tramite mandate.terminate. |
+| `date_end` | date |  | Fine dell'amministrazione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator. In seguito solo tramite mandate.terminate. |
 | `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Perché il mandato termina: id o codice di atrion.master.termination.reason; alla creazione solo insieme a date_end. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
+| `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `vat_option` | boolean |  | Opzione IVA |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_date` | date-time |  | Importato il |
-| `team` | Valore: id o codice |  | Il team che segue questo mandato. |

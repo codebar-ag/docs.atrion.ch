@@ -238,31 +238,28 @@
   - base.view_users_form
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: "1255243634"
-- funktion: modul.atrion_permissions
-  seite: benutzer/administration/berechtigungen/atrion_permissions
-  modul: atrion_permissions
 - funktion: berechtigungen.team-anlegen
   seite: benutzer/administration/berechtigungen/team-anlegen
-  modul: atrion_permissions
+  modul: atrion
   sichten:
-  - atrion_permissions.view_team_list
-  - atrion_permissions.view_team_form
+  - atrion.view_team_list
+  - atrion.view_team_form
   screenshots: assets/screenshots/team-anlegen
   vimeo: "1255243661"
 - funktion: berechtigungen.personen-einer-verwaltung
   seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
-  modul: atrion_permissions
+  modul: atrion
   sichten:
-  - atrion_permissions.view_management_unit_users_list
-  - atrion_permissions.view_management_unit_form
+  - atrion.view_management_unit_list
+  - atrion.view_management_unit_form
   screenshots: assets/screenshots/personen-einer-verwaltung
   vimeo: "1255243711"
 - funktion: berechtigungen.verwaltungen-einer-person
   seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
-  modul: atrion_permissions
+  modul: atrion
   sichten:
-  - atrion_permissions.view_users_atrion_list
-  - atrion_permissions.view_users_atrion_form
+  - atrion.view_users_atrion_list
+  - atrion.view_users_atrion_form
   screenshots: assets/screenshots/verwaltungen-einer-person
   vimeo: "1255243748"
 - funktion: modul.atrion_precheck

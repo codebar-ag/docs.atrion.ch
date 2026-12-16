@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Term
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Terminates an active mandate: it stays active until date_end. Only atrion Administrator and the import.
+Terminates an active mandate: it stays active until date_end. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

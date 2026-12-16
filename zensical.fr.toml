@@ -136,7 +136,6 @@ nav = [
       { "Définir les droits d'accès" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Autorisations" = [
         "benutzer/administration/berechtigungen/index.md",
-        { "Autorisations" = "benutzer/administration/berechtigungen/atrion_permissions.md" },
         { "Créer une équipe" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "Personnes d'une gérance" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Gérances et équipes d'une personne" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },

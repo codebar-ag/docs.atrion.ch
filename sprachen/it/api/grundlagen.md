@@ -48,7 +48,7 @@ Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
 - **Prova a vuoto:** con `?dry_run=true` atrion verifica tutto e non salva nulla. La risposta `{valid, errors}` indica tutti gli errori in una volta.
 - **Idempotenza:** con l'intestazione `Idempotency-Key`, la stessa chiamata entro 24 ore restituisce la risposta salvata (`Idempotent-Replayed: true`). La stessa chiave con altri input dà `409`.
 - **Gruppo:** `POST /batch` esegue fino a 500 operazioni in una sola chiamata.
-- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Solo un client API con il diritto **Importazione** può, tramite il canale di importazione, creare mandati conclusi e attivare, disdire e archiviare mandati.
+- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Le esecuzioni di importazione e le chiavi di importazione sono riservate ad atrion Administrator. L'importatore è un normale client API: l'utente della sua chiave ha bisogno del ruolo **atrion Administrator**, così da poter anche creare mandati conclusi e attivare, disdire e archiviare mandati.
 
 ## Errori
 

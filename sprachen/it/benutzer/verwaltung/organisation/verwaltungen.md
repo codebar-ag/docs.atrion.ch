@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrio
 
     ![Apri atrion › Amministrazione](../../../assets/screenshots/verwaltungen/01-liste.png)
 
-2. Apri un'amministrazione. Vedi nome, codice, indirizzo, la società di amministrazione e, nella scheda **Traduzioni**, il nome in tutte le lingue.
+2. Apri un'amministrazione. Vedi nome, codice, indirizzo, la società di amministrazione, nelle schede **Utenti** e **Team** chi lavora per essa e, nella scheda **Traduzioni**, il nome in tutte le lingue.
 
     ![Apri un'amministrazione](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 

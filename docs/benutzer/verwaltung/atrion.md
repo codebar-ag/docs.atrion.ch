@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.0
-quelle: cef81a4
+quelle: d1bb4e6
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -16,6 +16,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 | App auf der Startseite | Was darin steht |
 |---|---|
 | **atrion** | Mandate, Parteien, Kontakte und Verwaltungen |
+| **Berechtigungen** | Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
@@ -38,6 +39,9 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die [Vorprüfu
 | [Parteien ansehen](kontakte-und-parteien/parteien.md) | **atrion › Parteien** |
 | [Verwaltungen](organisation/verwaltungen.md) | **atrion › Verwaltung** |
 | [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **atrion › Verwaltung › Neu** |
+| [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
+| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Verwaltung**, Reiter **Benutzer** |
+| [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen |
 | [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
 | [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
@@ -54,7 +58,7 @@ Keine eigenen. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie l
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen; mit [Berechtigungen](../administration/berechtigungen/atrion_permissions.md) nur die Mandate der eigenen Verwaltungen |
+| **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten |
 | **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die Apps **Berechtigungen**, **API** und **MCP** nutzen; sieht alle Mandate |
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.

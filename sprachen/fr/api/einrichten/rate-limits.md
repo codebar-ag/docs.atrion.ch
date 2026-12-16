@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **API › Limites de requêtes**. Chaque ligne est une limite : pour quelle interface, comptée par personne, client API, client d'import ou adresse IP, pour la lecture ou l'écriture, combien de requêtes sont autorisées et dans quelle fenêtre de temps (en secondes). L'interrupteur **Actif** l'active ou la désactive.
+1. Ouvrez **API › Limites de requêtes**. Chaque ligne est une limite : pour quelle interface, comptée par personne, client API ou adresse IP, pour la lecture ou l'écriture, combien de requêtes sont autorisées et dans quelle fenêtre de temps (en secondes). L'interrupteur **Actif** l'active ou la désactive.
 
     ![Ouvrez API › Limites de requêtes](../../assets/screenshots/rate-limits/01-liste.png)
 
@@ -23,4 +23,5 @@ Les personnes ayant le rôle **atrion Administrator**.
 ## Remarques
 
 - Si une limite est dépassée, atrion refuse brièvement d'autres requêtes et indique au programme quand il peut continuer.
-- Les imports ont des limites plus élevées, et un lot compte comme une seule requête.
+- Un lot (`/batch`) compte comme une seule requête.
+- Si un programme comme l'importateur a besoin de plus de requêtes, créez des limites uniquement pour son utilisateur. Elles remplacent pour lui les limites générales.

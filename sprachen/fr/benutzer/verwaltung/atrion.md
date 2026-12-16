@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.0
-quelle: cef81a4
+quelle: d1bb4e6
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -16,6 +16,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
 | **atrion** | Mandats, parties, contacts et gérances |
+| **Autorisations** | Les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
@@ -38,6 +39,9 @@ Cherchez *atrion* sous **Apps** et installez-la. Le [contrôle préalable](../..
 | [Consulter les parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
 | [Gérances](organisation/verwaltungen.md) | **atrion › Gérance** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **atrion › Gérance › Nouveau** |
+| [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
+| [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Gérance**, onglet **Utilisateurs** |
+| [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
 | [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes |
 | [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties** |
 | [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
@@ -54,7 +58,7 @@ Aucun paramètre propre. L'entreprise qui gère est l'entreprise principale de l
 
 | Rôle | Peut |
 |---|---|
-| **atrion User** | Consulter, créer et modifier des mandats, des parties et des contacts, consulter les données de base ; avec [Autorisations](../administration/berechtigungen/atrion_permissions.md), uniquement les mandats de ses propres gérances |
+| **atrion User** | Consulter, créer et modifier des mandats, des parties et des contacts, consulter les données de base ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts |
 | **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations, tenir à jour les gérances et les données de base et utiliser les apps **Autorisations**, **API** et **MCP** ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

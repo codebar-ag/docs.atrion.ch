@@ -8,7 +8,7 @@ description: "atrion API import_run_start (POST /op/import_run.start): Avvia un'
 
 `POST /api/atrion/v1/op/import_run.start`
 
-Avvia un'esecuzione dell'importatore atrion e restituisce il suo id. Inviarlo con ogni lotto dell'esecuzione: l'audit lo annota a ogni scrittura e import_run.revert trova i record creati. Solo un client API con il diritto di importazione o atrion Administrator.
+Avvia un'esecuzione dell'importatore atrion e restituisce il suo id. Inviarlo con ogni lotto dell'esecuzione: l'audit lo annota a ogni scrittura e import_run.revert trova i record creati. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|

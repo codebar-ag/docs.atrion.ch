@@ -39,7 +39,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |
 | `subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Type de communauté : id ou code de atrion.master.community.type ; uniquement pour le type communauté. |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `street` | string |  | Nom de rue |
 | `house_number` | string |  | Maison |
 | `house_number_suffix` | string |  | Par exemple a dans 12a. |

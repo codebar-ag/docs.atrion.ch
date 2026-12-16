@@ -57,8 +57,8 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
+| `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `vat_option` | boolean |  | Opzione IVA |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
-| `team` | Valore: id o codice |  | Il team che segue questo mandato. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |

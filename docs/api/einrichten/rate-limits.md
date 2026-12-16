@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **API › Rate-Limits**. Jede Zeile ist eine Grenze: für welche Schnittstelle, gezählt je Person, API-Client, Import-Client oder IP-Adresse, für Lesen oder Schreiben, wie viele Anfragen erlaubt sind und in welchem Zeitfenster (in Sekunden). Mit dem Schalter **Aktiv** schaltest du sie ein oder aus.
+1. Öffne **API › Rate-Limits**. Jede Zeile ist eine Grenze: für welche Schnittstelle, gezählt je Person, API-Client oder IP-Adresse, für Lesen oder Schreiben, wie viele Anfragen erlaubt sind und in welchem Zeitfenster (in Sekunden). Mit dem Schalter **Aktiv** schaltest du sie ein oder aus.
 
     ![Öffne API › Rate-Limits](../../assets/screenshots/rate-limits/01-liste.png)
 
@@ -23,4 +23,5 @@ Personen mit der Rolle **atrion Administrator**.
 ## Hinweise
 
 - Wird eine Grenze überschritten, lehnt atrion weitere Anfragen kurz ab und sagt dem Programm, wann es weitermachen kann.
-- Für Importe gelten höhere Grenzen, ein Stapel zählt als eine Anfrage.
+- Ein Stapel (`/batch`) zählt als eine Anfrage.
+- Braucht ein Programm wie der Importer mehr Anfragen, lege Grenzen nur für seinen Benutzer an. Sie ersetzen für ihn die allgemeinen Grenzen.

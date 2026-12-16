@@ -8,7 +8,7 @@ description: "atrion API import_run_start (POST /op/import_run.start): Startet e
 
 `POST /api/atrion/v1/op/import_run.start`
 
-Startet einen Lauf des atrion Importers und gibt seine Id zurück. Bei jedem Stapel des Laufs mitsenden: Das Audit vermerkt sie bei jedem Schreiben, und import_run.revert findet die angelegten Datensätze. Nur ein API-Client mit dem Importrecht oder atrion Administrator.
+Startet einen Lauf des atrion Importers und gibt seine Id zurück. Bei jedem Stapel des Laufs mitsenden: Das Audit vermerkt sie bei jedem Schreiben, und import_run.revert findet die angelegten Datensätze. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
