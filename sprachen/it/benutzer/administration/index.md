@@ -12,6 +12,7 @@ Invitare persone, impostare i diritti di accesso, assegnare team e amministrazio
 [**Autorizzazioni** Creare team e decidere chi lavora per quale amministrazione.](berechtigungen/index.md)
 [**Reimpostare la password di un'altra persona** Impostare una nuova password per una persona o inviarle un link di ripristino.](passwort-fuer-andere-zuruecksetzen.md)
 [**Audit** Ricostruire chi ha consultato e modificato cosa.](audit/index.md)
+[**AI** Gestire i provider di IA, le loro chiavi e il consumo di token.](ki/index.md)
 </div>
 
 Colleghi programmi e agenti di IA sotto [API](../../api/einrichten/index.md) e [MCP](../../mcp/einrichten/index.md).

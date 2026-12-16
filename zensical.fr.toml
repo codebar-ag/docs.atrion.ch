@@ -150,6 +150,10 @@ nav = [
         { "Contrôler l'intégrité" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Configurer l'audit" = "benutzer/administration/audit/audit-einstellungen.md" },
       ] },
+      { "AI" = [
+        "benutzer/administration/ki/index.md",
+        { "AI" = "benutzer/administration/ki/atrion_ai.md" },
+      ] },
     ] },
   ] },
   { "API" = [
