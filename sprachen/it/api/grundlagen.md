@@ -35,6 +35,12 @@ Una chiave non vede mai più di quanto possa vedere la persona o il client. Un'o
 
 Ogni operazione ha una versione. Senza indicazione vale la più recente. Con l'intestazione `atrion-Version: 1` fissi il tuo programma su una versione; la risposta indica la versione usata.
 
+## ID
+
+REST e MCP indicano ogni record con un UUID, per esempio `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Vale per contatti, indirizzi, comunicazioni, conti bancari, parti, appartenenze, mandati, team, utenti, società, esecuzioni di importazione e i fornitori, gli utilizzi e i consumi di IA: nei percorsi, campi, riferimenti, filtri, risultati della chiamata cumulativa, `candidates` di un possibile duplicato e nell'intestazione `atrion-Import-Run`. Un numero in quel punto viene rifiutato (`422`). I valori delle liste di dati di base, unità di gestione, paesi e registri svizzeri mantengono il loro numero.
+
+Un record che non puoi vedere e uno che non esiste danno la stessa risposta. Un ID non rivela quindi né quanti record ci sono né quali esistono. L'interfaccia web continua a mostrare i numeri di Odoo nei suoi indirizzi; lì apri un'esecuzione di importazione con `/atrion/import_runs/<uuid>`.
+
 ## Cercare e sfogliare
 
 Cerchi con `GET` sull'elenco, ad esempio `/mandates`:

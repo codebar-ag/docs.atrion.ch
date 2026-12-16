@@ -30,12 +30,12 @@ Modifica campi del team. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
-| `name` | string |  | Nome |
-| `sequence` | integer |  | Sequenza |
-| `responsible_user` | Valore: id o codice |  | Responsabile |
 | `clerk_user` | Valore: id o codice |  | Addetto |
-| `members` | Elenco di Valore: id o codice |  | Membri |
-| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
-| `phone` | string |  | Telefono |
+| `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
+| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
+| `members` | Elenco di Valore: id o codice |  | Membri |
+| `name` | string |  | Nome |
+| `phone` | string |  | Telefono |
+| `responsible_user` | Valore: id o codice |  | Responsabile |
+| `sequence` | integer |  | Sequenza |

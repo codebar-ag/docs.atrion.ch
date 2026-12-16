@@ -16,6 +16,7 @@ Persone e aziende con i loro ulteriori indirizzi. I campi di input si trovano su
 | `contact_read` | lettura | atrion User | Legge un contatto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lettura | atrion User | Cerca i contatti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/kontakte/contact_search.md)) |
 | `contact_update` | scrittura | atrion User | Modifica campi del contatto. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `contact_update_from_zefix` | scrittura | atrion User | Aggiorna un'azienda da ZEFIX, l'indice centrale delle ditte dei registri di commercio svizzeri: tramite il suo IDI, altrimenti tramite il nome quando esattamente una voce porta esattamente quel nome. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | scrittura | atrion User | Archivia un indirizzo. ([REST](../../api/referenz/kontakte/address_archive.md)) |
 | `address_create` | scrittura | atrion User | Crea un indirizzo. ([REST](../../api/referenz/kontakte/address_create.md)) |
 | `address_read` | lettura | atrion User | Legge un indirizzo tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/kontakte/address_read.md)) |

@@ -13,6 +13,8 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `bank_search` | reading | atrion User | Searches banks by filter, free text and sort. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
 | `bank_lookup_iban` | reading | atrion User | Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks. ([REST](../../api/referenz/stammdaten/bank_lookup_iban.md)) |
 | `master_data_lists` | reading | atrion User | Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
+| `zefix_lookup` | reading | atrion User | The details of one ZEFIX entry by its UID, with the legal address. ([REST](../../api/referenz/stammdaten/zefix_lookup.md)) |
+| `zefix_search` | reading | atrion User | Searches ZEFIX, the central business name index of the Swiss commercial registers, by name or UID. ([REST](../../api/referenz/stammdaten/zefix_search.md)) |
 | `master_industry_archive` | writing | atrion Administrator | Archives a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
 | `master_industry_create` | writing | atrion Administrator | Creates a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
 | `master_industry_read` | reading | atrion User | Reads one industry or occupation by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |

@@ -29,6 +29,6 @@ Disdice un mandato attivo: resta attivo fino a date_end. Solo atrion Administrat
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `termination_date` | date | sì | Giorno in cui è stata data la disdetta. |
 | `date_end` | date | sì | Ultimo giorno dell'amministrazione. |
+| `termination_date` | date | sì | Giorno in cui è stata data la disdetta. |
 | `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | sì | Perché il mandato termina: id o codice; unknown per i dati precedenti importati. |

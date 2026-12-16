@@ -15,6 +15,7 @@ People and companies with their further addresses.
 [**contact_archive** `POST /contacts/{id}/archive` Archives a contact.](contact_archive.md)
 [**contact_merge** `POST /contacts/{id}/merge` Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Moves a contact to a new main address from a date on.](contact_move.md)
+[**contact_update_from_zefix** `POST /contacts/{id}/update_from_zefix` Updates a company from ZEFIX, the central business name index of the Swiss commercial registers: by its UID, else by its name when exactly one entry carries exactly that name.](contact_update_from_zefix.md)
 [**address_search** `GET /addresses` Searches addresses by filter, free text and sort.](address_search.md)
 [**address_create** `POST /addresses` Creates a address.](address_create.md)
 [**address_read** `GET /addresses/{id}` Reads one address by its id with all fields the API shows.](address_read.md)

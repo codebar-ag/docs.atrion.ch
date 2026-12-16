@@ -29,4 +29,4 @@ Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlg
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `entries` | Liste von object | ja |  |
-| `import_run` | integer |  | Id eines laufenden Importlaufs: Jeder Eintrag gehört dazu. Wie der Header atrion-Import-Run. |
+| `import_run` | uuid |  | Id eines laufenden Importlaufs: Jeder Eintrag gehört dazu. Wie der Header atrion-Import-Run. |

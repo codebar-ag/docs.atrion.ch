@@ -30,4 +30,4 @@ Fusionne des doublons en un seul contact avec la fusion d'Odoo : affiliations, a
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `merge_ids` | Liste de integer | oui | Ids des doublons fusionnés dans celui-ci, un ou deux. Ils sont ensuite supprimés. |
+| `merge_ids` | Liste de uuid | oui | Ids des doublons fusionnés dans celui-ci, un ou deux. Ils sont ensuite supprimés. |

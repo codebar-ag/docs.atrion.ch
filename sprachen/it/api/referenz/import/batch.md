@@ -29,4 +29,4 @@ Le voci vengono eseguite in ordine, ognuna nel proprio savepoint: una voce non r
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `entries` | Elenco di object | sì |  |
-| `import_run` | integer |  | Id di un'esecuzione di importazione in corso: ogni voce vi appartiene. Come l'header atrion-Import-Run. |
+| `import_run` | uuid |  | Id di un'esecuzione di importazione in corso: ogni voce vi appartiene. Come l'header atrion-Import-Run. |

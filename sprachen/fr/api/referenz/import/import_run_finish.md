@@ -29,4 +29,4 @@ Termine une exécution d'import en cours et enregistre son rapport : nombres par
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `report` | objet | oui | Uniquement des nombres, par type de données : {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Noms en snake_case, nombres d'au moins 0 ; jamais de valeurs d'enregistrements. |
+| `report` | objet | oui | Uniquement des nombres, par type de données : {"contact": {"source": 1916, "created": 1900, "skipped": 10, "refused": 6}}. Noms en snake_case, nombres d'au moins 0 ; jamais de valeurs d'enregistrements. Signification fixe : source (enregistrements dans l'ancien système), created, updated, skipped (omis volontairement), refused (refusés par atrion), merged ; d'autres sont admis. |

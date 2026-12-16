@@ -30,4 +30,4 @@ Unisce i duplicati in un solo contatto con l'unione di Odoo: appartenenze, indir
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `merge_ids` | Elenco di integer | sì | Id dei duplicati uniti in esso, uno o due. Vengono poi eliminati. |
+| `merge_ids` | Elenco di uuid | sì | Id dei duplicati uniti in esso, uno o due. Vengono poi eliminati. |

@@ -15,6 +15,7 @@ Personnes et entreprises avec leurs autres adresses.
 [**contact_archive** `POST /contacts/{id}/archive` Archive un contact.](contact_archive.md)
 [**contact_merge** `POST /contacts/{id}/merge` Fusionne des doublons en un seul contact avec la fusion d'Odoo : affiliations, adresses, communications, comptes bancaires, mandats et historique passent au contact qui reste, les doublons sont supprimés.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Déménage un contact vers une nouvelle adresse principale à partir d'une date.](contact_move.md)
+[**contact_update_from_zefix** `POST /contacts/{id}/update_from_zefix` Met à jour une entreprise à partir de ZEFIX, l'index central des raisons de commerce des registres du commerce suisses : par son IDE, sinon par son nom lorsqu'exactement une entrée porte exactement ce nom.](contact_update_from_zefix.md)
 [**address_search** `GET /addresses` Recherche les adresses par filtre, texte libre et tri.](address_search.md)
 [**address_create** `POST /addresses` Crée une adresse.](address_create.md)
 [**address_read** `GET /addresses/{id}` Lit une adresse par son id, avec tous les champs que l'API affiche.](address_read.md)

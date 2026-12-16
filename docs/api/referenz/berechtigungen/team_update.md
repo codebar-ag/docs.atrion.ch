@@ -30,12 +30,12 @@ description: "atrion API team_update (PATCH /teams/{id}): Ändert Felder des Tea
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `code` | string |  | Fester Kurzschlüssel des Teams, z. B. seine Nummer in Rimo (``verwgebiet``). |
-| `name` | string |  | Name |
-| `sequence` | integer |  | Reihenfolge |
-| `responsible_user` | Wert: Id oder Code |  | Verantwortung |
 | `clerk_user` | Wert: Id oder Code |  | Sachbearbeitung |
-| `members` | Liste von Wert: Id oder Code |  | Mitglieder |
-| `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
-| `phone` | string |  | Telefon |
+| `code` | string |  | Fester Kurzschlüssel des Teams, z. B. seine Nummer in Rimo (``verwgebiet``). |
 | `email` | string |  | E-Mail |
+| `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
+| `members` | Liste von Wert: Id oder Code |  | Mitglieder |
+| `name` | string |  | Name |
+| `phone` | string |  | Telefon |
+| `responsible_user` | Wert: Id oder Code |  | Verantwortung |
+| `sequence` | integer |  | Reihenfolge |

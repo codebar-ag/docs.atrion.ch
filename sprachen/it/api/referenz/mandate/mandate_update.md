@@ -30,35 +30,35 @@ Modifica campi del mandato. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `legal_owner` | object |  | A chi appartiene l'immobile: esattamente uno tra contact (una persona o un'azienda) e party (p. es. una comunione di proprietari). Una modifica successiva viene registrata nella cronologia. |
 | `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
-| `legal_owner.contact.id` | integer |  | Id di un contatto esistente; da omettere per crearne uno. |
-| `legal_owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
-| `legal_owner.contact.first_name` | string |  | Nome di una persona. |
-| `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
-| `legal_owner.contact.is_company` | boolean |  | True per un'azienda. |
-| `legal_owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
-| `legal_owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
-| `legal_owner.contact.street` | string |  | Via. |
-| `legal_owner.contact.house_number` | string |  | Numero civico. |
-| `legal_owner.contact.zip` | string |  | NPA. |
-| `legal_owner.contact.city` | string |  | Località. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
+| `legal_owner.contact.city` | string |  | Località. |
+| `legal_owner.contact.first_name` | string |  | Nome di una persona. |
+| `legal_owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
+| `legal_owner.contact.house_number` | string |  | Numero civico. |
+| `legal_owner.contact.id` | uuid |  | Id di un contatto esistente; da omettere per crearne uno. |
+| `legal_owner.contact.is_company` | boolean |  | True per un'azienda. |
+| `legal_owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
+| `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
+| `legal_owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
+| `legal_owner.contact.street` | string |  | Via. |
+| `legal_owner.contact.zip` | string |  | NPA. |
 | `legal_owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
-| `legal_owner.party.id` | integer |  | Id di una parte esistente; da omettere per crearne una. |
-| `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
-| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Tipo di una nuova comunione: id o codice. |
-| `legal_owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `legal_owner.party.contact_id` | integer |  | Per il tipo persona o azienda: il contatto esistente. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
+| `legal_owner.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `legal_owner.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `legal_owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |
-| `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Modificabile solo in bozza. |
-| `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
-| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
-| `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
-| `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
+| `legal_owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
-| `vat_option` | boolean |  | Opzione IVA |
+| `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
+| `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Modificabile solo in bozza. |
+| `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
+| `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `vat_option` | boolean |  | Opzione IVA |

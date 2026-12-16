@@ -29,4 +29,4 @@ Finishes a running import run and stores its report: counts per kind of data, no
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `report` | object | yes | Counts only, per kind of data: {"contact": {"source": 1916, "created": 1900, "skipped": 16}}. Names in snake_case, numbers at least 0; never values of records. |
+| `report` | object | yes | Counts only, per kind of data: {"contact": {"source": 1916, "created": 1900, "skipped": 10, "refused": 6}}. Names in snake_case, numbers at least 0; never values of records. Fixed meaning: source (records in the legacy system), created, updated, skipped (left out on purpose), refused (refused by atrion), merged; others are allowed. |

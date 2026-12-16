@@ -30,12 +30,12 @@ Modifie des champs de l'équipe. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `code` | string |  | Clé courte fixe de l'équipe, p. ex. son numéro dans Rimo (``verwgebiet``). |
-| `name` | string |  | Nom |
-| `sequence` | integer |  | Séquence |
-| `responsible_user` | Valeur : id ou code |  | Responsable |
 | `clerk_user` | Valeur : id ou code |  | Gestionnaire |
-| `members` | Liste de Valeur : id ou code |  | Membres |
-| `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
-| `phone` | string |  | Téléphone |
+| `code` | string |  | Clé courte fixe de l'équipe, p. ex. son numéro dans Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
+| `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
+| `members` | Liste de Valeur : id ou code |  | Membres |
+| `name` | string |  | Nom |
+| `phone` | string |  | Téléphone |
+| `responsible_user` | Valeur : id ou code |  | Responsable |
+| `sequence` | integer |  | Séquence |

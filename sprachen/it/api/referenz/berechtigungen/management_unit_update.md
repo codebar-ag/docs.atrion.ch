@@ -30,9 +30,9 @@ Modifica campi dell'amministrazione. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
 | `code` | string |  | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
 | `name` | string |  | Nome |
 | `sequence` | integer |  | Sequenza |
-| `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
-| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |
 | `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |
+| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |

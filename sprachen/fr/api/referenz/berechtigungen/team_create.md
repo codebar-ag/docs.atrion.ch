@@ -29,16 +29,16 @@ Crée une équipe. Avec dry_run, la requête vérifie seulement et renvoie toute
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `code` | string |  | Clé courte fixe de l'équipe, p. ex. son numéro dans Rimo (``verwgebiet``). |
-| `name` | string | oui | Nom |
-| `sequence` | integer |  | Séquence |
-| `responsible_user` | Valeur : id ou code |  | Responsable |
 | `clerk_user` | Valeur : id ou code |  | Gestionnaire |
-| `members` | Liste de Valeur : id ou code |  | Membres |
-| `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
-| `phone` | string |  | Téléphone |
+| `code` | string |  | Clé courte fixe de l'équipe, p. ex. son numéro dans Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_date` | date-time |  | Importé le |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `management_units` | Liste de Valeur : id ou code |  | Les gérances pour lesquelles l'équipe travaille. |
+| `members` | Liste de Valeur : id ou code |  | Membres |
+| `name` | string | oui | Nom |
+| `phone` | string |  | Téléphone |
+| `responsible_user` | Valeur : id ou code |  | Responsable |
+| `sequence` | integer |  | Séquence |

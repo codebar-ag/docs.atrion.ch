@@ -29,16 +29,16 @@ Legt ein Team an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurück.
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `code` | string |  | Fester Kurzschlüssel des Teams, z. B. seine Nummer in Rimo (``verwgebiet``). |
-| `name` | string | ja | Name |
-| `sequence` | integer |  | Reihenfolge |
-| `responsible_user` | Wert: Id oder Code |  | Verantwortung |
 | `clerk_user` | Wert: Id oder Code |  | Sachbearbeitung |
-| `members` | Liste von Wert: Id oder Code |  | Mitglieder |
-| `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
-| `phone` | string |  | Telefon |
+| `code` | string |  | Fester Kurzschlüssel des Teams, z. B. seine Nummer in Rimo (``verwgebiet``). |
 | `email` | string |  | E-Mail |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_date` | date-time |  | Importiert am |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
+| `members` | Liste von Wert: Id oder Code |  | Mitglieder |
+| `name` | string | ja | Name |
+| `phone` | string |  | Telefon |
+| `responsible_user` | Wert: Id oder Code |  | Verantwortung |
+| `sequence` | integer |  | Reihenfolge |

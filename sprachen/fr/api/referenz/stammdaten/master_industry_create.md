@@ -30,9 +30,9 @@ Crée une branche ou profession. Avec dry_run, la requête vérifie seulement et
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `code` | string | oui | Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
-| `name` | string | oui | Nom |
-| `sequence` | integer |  | Séquence |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_date` | date-time |  | Importé le |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `name` | string | oui | Nom |
+| `sequence` | integer |  | Séquence |

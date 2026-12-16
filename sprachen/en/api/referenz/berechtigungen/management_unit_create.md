@@ -29,13 +29,13 @@ Creates a management unit. With dry_run it only checks and returns all errors.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `code` | string | yes | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string | yes | Name |
-| `sequence` | integer |  | Sequence |
 | `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
-| `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |
-| `teams` | List of Value: id or code |  | The teams that work for this management unit. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `code` | string | yes | Fixed technical key; REST, MCP and the importer refer to the value by it. |
+| `import_date` | date-time |  | Imported on |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_date` | date-time |  | Imported on |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `name` | string | yes | Name |
+| `sequence` | integer |  | Sequence |
+| `teams` | List of Value: id or code |  | The teams that work for this management unit. |
+| `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |

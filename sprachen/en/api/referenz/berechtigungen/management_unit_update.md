@@ -30,9 +30,9 @@ Changes fields of a management unit. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
 | `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Sequence |
-| `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
-| `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |
 | `teams` | List of Value: id or code |  | The teams that work for this management unit. |
+| `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |

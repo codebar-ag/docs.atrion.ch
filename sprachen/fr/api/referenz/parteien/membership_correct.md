@@ -29,9 +29,9 @@ Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une n
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date_start` | date |  | Début corrigé. |
-| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
-| `share` | number ou null |  | Part corrigée. |
-| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
-| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
 | `correction_note` | string | oui | Pourquoi les données sont corrigées. |
+| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
+| `date_start` | date |  | Début corrigé. |
+| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
+| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
+| `share` | number ou null |  | Part corrigée. |

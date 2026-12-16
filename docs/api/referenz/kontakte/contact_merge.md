@@ -30,4 +30,4 @@ Führt Duplikate mit der Zusammenführung von Odoo zu einem Kontakt zusammen: Mi
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `merge_ids` | Liste von integer | ja | Ids der Duplikate, die in ihn zusammengeführt werden, eines oder zwei. Sie werden danach gelöscht. |
+| `merge_ids` | Liste von uuid | ja | Ids der Duplikate, die in ihn zusammengeführt werden, eines oder zwei. Sie werden danach gelöscht. |

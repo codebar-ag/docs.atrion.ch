@@ -16,6 +16,7 @@ Personnes et entreprises avec leurs autres adresses. Les champs d'entrée figure
 | `contact_read` | lecture | atrion User | Lit un contact par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lecture | atrion User | Recherche les contacts par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/contact_search.md)) |
 | `contact_update` | écriture | atrion User | Modifie des champs du contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
+| `contact_update_from_zefix` | écriture | atrion User | Met à jour une entreprise à partir de ZEFIX, l'index central des raisons de commerce des registres du commerce suisses : par son IDE, sinon par son nom lorsqu'exactement une entrée porte exactement ce nom. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | écriture | atrion User | Archive une adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |
 | `address_create` | écriture | atrion User | Crée une adresse. ([REST](../../api/referenz/kontakte/address_create.md)) |
 | `address_read` | lecture | atrion User | Lit une adresse par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/address_read.md)) |
