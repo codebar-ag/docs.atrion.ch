@@ -104,6 +104,9 @@ nav = [
         { "Mandat kündigen" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
         { "Mandat archivieren" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
       ] },
+      { "Bestand" = [
+        "benutzer/verwaltung/bestand/index.md",
+      ] },
       { "Kontakte und Parteien" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Kontakt anlegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },

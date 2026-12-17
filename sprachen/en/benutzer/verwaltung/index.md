@@ -9,6 +9,7 @@ In the **Management** app you work with the mandates of your management company,
 <div class="atrion-karten" markdown>
 [**atrion app** What the app does, installation, settings and access rights.](atrion.md)
 [**Mandates** Find, create, activate, terminate and archive mandates.](mandate/index.md)
+[**Portfolio** Record, find and keep properties.](bestand/index.md)
 [**Contacts and parties** Record people and companies and see who belongs to a party.](kontakte-und-parteien/index.md)
 [**Organisation** The management units of your company.](organisation/index.md)
 </div>

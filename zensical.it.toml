@@ -107,6 +107,9 @@ nav = [
         { "Disdire un mandato" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
         { "Archiviare un mandato" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
       ] },
+      { "Patrimonio immobiliare" = [
+        "benutzer/verwaltung/bestand/index.md",
+      ] },
       { "Contatti e parti" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Creare un contatto" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },

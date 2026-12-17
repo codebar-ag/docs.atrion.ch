@@ -107,6 +107,9 @@ nav = [
         { "Terminating a mandate" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
         { "Archiving a mandate" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
       ] },
+      { "Portfolio" = [
+        "benutzer/verwaltung/bestand/index.md",
+      ] },
       { "Contacts and parties" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Creating a contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },

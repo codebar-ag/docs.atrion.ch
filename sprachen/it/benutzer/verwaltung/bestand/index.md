@@ -1,0 +1,19 @@
+---
+description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato con numero, indirizzo, tipo, EGRID, opzione IVA e valori."
+---
+
+# Patrimonio immobiliare
+
+Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società.
+
+Un immobile comprende:
+
+- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Patrimonio immobiliare**), puoi sovrascriverlo; ogni numero esiste una sola volta,
+- il **nome**: se resta vuoto, atrion usa via e numero civico,
+- l'**indirizzo**: via, numero civico, NPA e località; atrion completa comune e cantone dal registro delle località,
+- il **tipo** (abitazione, commercio, misto, parcheggio, terreno edificabile) e l'**EGRID** del registro fondiario (CH e 12 cifre),
+- l'**opzione IVA** con inizio e fine, oltre al **valore venale** e al **valore fiscale**.
+
+Un nuovo immobile è nello stato **Bozza**. Stato, archiviazione e fine cambiano solo tramite i pulsanti, mai direttamente nel campo. Un immobile non si elimina, si archivia.
+
+L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create` e `property_update`.

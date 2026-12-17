@@ -9,6 +9,7 @@ Dans l'app **Gérance**, vous travaillez avec les mandats de votre gérance, ave
 <div class="atrion-karten" markdown>
 [**App atrion** Ce que fait l'app, installation, paramètres et droits d'accès.](atrion.md)
 [**Mandats** Trouver, créer, activer, résilier et archiver des mandats.](mandate/index.md)
+[**Parc immobilier** Saisir, trouver et tenir les immeubles.](bestand/index.md)
 [**Contacts et parties** Saisir des personnes et des entreprises et voir qui fait partie d'une partie.](kontakte-und-parteien/index.md)
 [**Organisation** Les gérances de votre entreprise.](organisation/index.md)
 </div>

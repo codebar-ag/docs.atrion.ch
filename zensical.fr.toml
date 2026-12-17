@@ -107,6 +107,9 @@ nav = [
         { "Résilier un mandat" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
         { "Archiver un mandat" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
       ] },
+      { "Parc immobilier" = [
+        "benutzer/verwaltung/bestand/index.md",
+      ] },
       { "Contacts et parties" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Créer un contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
