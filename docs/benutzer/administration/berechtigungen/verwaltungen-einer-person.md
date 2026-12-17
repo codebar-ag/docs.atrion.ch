@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne Berechtigungen › Benutzer](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. Im Reiter **Verwaltungen** fügst du Verwaltungen hinzu oder entfernst sie, im Reiter **Teams** die Teams. Speichere mit dem Wolkensymbol.
+2. Im Reiter **Verwaltungen** fügst du Verwaltungen hinzu oder entfernst sie, im Reiter **Teams** die Teams. Speichere mit **Speichern**.
 
     ![Im Reiter Verwaltungen die Verwaltungen der Person](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
 

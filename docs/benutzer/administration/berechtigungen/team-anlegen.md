@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne Berechtigungen › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 
-2. Trage **Name** und **Code** ein, dazu **Telefon** und **E-Mail** des Teams. Wähle unter **Personen** die **Verantwortung**, die **Sachbearbeitung** und weitere **Mitglieder**. Im Reiter **Verwaltungen** fügst du die Verwaltungen hinzu, für die das Team arbeitet. Speichere mit dem Wolkensymbol.
+2. Trage **Name** und **Code** ein, dazu **Telefon** und **E-Mail** des Teams. Wähle unter **Personen** die **Verantwortung**, die **Sachbearbeitung** und weitere **Mitglieder**. Im Reiter **Verwaltungen** fügst du die Verwaltungen hinzu, für die das Team arbeitet. Speichere mit **Speichern**.
 
     ![Trage Name, Code und die Personen des Teams ein](../../../assets/screenshots/team-anlegen/02-formular.png)
 

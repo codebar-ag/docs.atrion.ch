@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Wähle unter Grunddaten Mandatsart, Verwaltung und Team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
-3. Wähle unter **Rechtsträger**, ob das Mandat einem **Kontakt** (einer Person oder Firma) oder einer **Partei** (zum Beispiel einer Erbengemeinschaft) gehört, und wähle ihn aus. Die Adresse erscheint darunter. Mit dem Wolkensymbol oben speicherst du das Mandat.
+3. Wähle unter **Rechtsträger** die **Partei**, der das Mandat gehört, zum Beispiel eine Erbengemeinschaft. Du findest sie über ihre Nummer, ihren Namen oder den Namen eines Mitglieds. Gehört das Mandat einer Person oder Firma, die noch keine Partei ist, wählst du sie unter **Oder Kontakt wählen**: atrion legt beim Speichern ihre Partei an. Die Adresse erscheint darunter. Mit **Speichern** oben speicherst du das Mandat.
 
     ![Wähle unter Rechtsträger einen Kontakt oder eine Partei](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
@@ -31,6 +31,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 ## Hinweise
 
 - Leer gelassen, vergibt atrion die **Nummer** beim Speichern selbst. Nach der Aktivierung lässt sie sich nicht mehr ändern, ebenso die Mandatsart.
-- Ein Kontakt oder eine Partei kann Rechtsträger von nur einem Mandat sein.
+- Der Rechtsträger ist immer eine Partei: eine Person, eine Firma oder eine Gemeinschaft. Eine Partei kann Rechtsträger von nur einem Mandat sein.
+- Sobald das Mandat aktiv ist, sind Rechtsträger, Verwaltungsart, MWST-Option und Verwaltung schreibgeschützt. Du änderst sie mit dem Knopf **Stammdaten ändern** und gibst dabei einen Grund an; er steht danach im Verlauf des Mandats.
 - Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Verwaltung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
 - Wie du das Mandat danach aktivierst: [Mandat aktivieren](mandat-aktivieren.md).

@@ -28,5 +28,8 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.
 - Den Namen und die Anrede einer Gemeinschaft setzt atrion aus ihren Mitgliedern zusammen, zum Beispiel «Sehr geehrte Frau und Sehr geehrter Herr Beispiel».
+- Die Rolle erscheint nach dem Geschlecht des Mitglieds, zum Beispiel **Eigentümerin** oder **Eigentümer**, ohne Angabe in der neutralen Form.
 - Mitglieder fügst du mit **Mitglied hinzufügen** hinzu. Eine Mitgliedschaft korrigieren darf nur **atrion Administrator**.
+- Eine irrtümlich erfasste Partei löscht **atrion Administrator** mit **Fehlerfassung löschen**, solange kein Mandat auf sie verweist. Sonst wird sie archiviert, damit ihre Historie erhalten bleibt.
+- Im Reiter **Verlauf** siehst du jede Änderung der Partei: wann, wer, über welchen Kanal und was vorher und nachher stand. Wie jedes atrion-Formular hat auch jeder Kontakt, jedes Mandat und jede Stammdatenliste diesen Reiter.
 - Eine Gemeinschaft behält immer mindestens zwei Mitglieder, eine Person oder Firma ihr eines. Wenn ein Mitglied wechselt, wählst du beim Beenden unter **Nachfolge** das neue Mitglied: Es übernimmt ab dem nächsten Tag Rolle und Anteil. Eine Partei, die es nicht mehr gibt, archivierst du mit ihren Mitgliedern.

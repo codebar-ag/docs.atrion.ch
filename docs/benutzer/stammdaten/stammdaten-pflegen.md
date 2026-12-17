@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne die Liste in Stammdaten, zum Beispiel Kontakte › Branchen und Berufe](../../assets/screenshots/stammdaten-pflegen/01-liste.png)
 
-2. Klicke **Neu** und trage **Name** und **Code** ein. Im Reiter **Übersetzungen** siehst du den Namen in allen Sprachen. Speichere mit dem Wolkensymbol.
+2. Klicke **Neu** und trage **Name** und **Code** ein. Im Reiter **Übersetzungen** siehst du den Namen in allen Sprachen. Speichere mit **Speichern**.
 
     ![Klicke Neu und trage Name und Code ein](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 

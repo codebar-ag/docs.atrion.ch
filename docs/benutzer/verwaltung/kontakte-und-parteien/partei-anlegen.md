@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne atrion › Parteien und klicke Neu](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage den Namen und die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du mindestens zwei Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Speichere dann mit dem Wolkensymbol.
+2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du die Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Den Namen bildet atrion selbst aus den Mitgliedern. Speichere dann mit **Speichern**.
 
     ![Wähle die Art und trage Name und Adresse ein](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -29,6 +29,19 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - Für eine Person oder Firma wählst du statt der Adresse einen bestehenden Kontakt als **Anschrift**.
 - atrion vergibt die Parteinummer beim Speichern.
 - Die Art einer Partei lässt sich nicht mehr ändern, sobald sie Mitglieder hat oder Rechtsträger eines Mandats ist.
-- Eine Gemeinschaft hat immer mindestens zwei Mitglieder. Mit weniger lässt sie sich nicht speichern, auch nicht über die Schnittstelle oder ein MCP-Werkzeug.
+- Eine Gemeinschaft hat immer mindestens zwei Mitglieder. Jede Art hat dazu eigene Regeln, die überall gelten, auch über die Schnittstelle oder ein MCP-Werkzeug:
+
+    | Art der Gemeinschaft | Mitglieder | Firmen | Anteile | Rolle ohne Angabe |
+    |---|---|---|---|---|
+    | Ehepaar oder eingetragene Partnerschaft | genau 2 | nein | keine | Ehegatte |
+    | Konkubinat | genau 2 | nein | freiwillig | Partner |
+    | Wohngemeinschaft | ab 2 | nein | keine | Mitbewohnende |
+    | Erbengemeinschaft | ab 2 | ja | keine | Erbberechtigte Person |
+    | Miteigentum | ab 2 | ja | Pflicht, zusammen 100 % | Miteigentum |
+    | Stockwerkeigentum | ab 2 | ja | keine | Mitglied |
+    | Einfache Gesellschaft | ab 2 | ja | freiwillig | Gesellschafter |
+    | Andere | ab 2 | ja | freiwillig | Mitglied |
+
+- Den Namen einer Gemeinschaft bildet atrion aus ihren aktuellen Mitgliedern, du tippst ihn nicht: «Anna und Beat Muster» für ein Paar, «Muster, Keller und Weber» für mehrere, ab vier Namen «Muster und Mitbeteiligte», «Erbengemeinschaft» mit der verstorbenen Person, «STWEG» mit der Strasse. Wechselt ein Mitglied oder sein Name, passt atrion den Namen an und hält die Änderung im Verlauf fest.
 - Eine Person oder Firma ist automatisch ihr eigenes Mitglied.
 - Weitere Mitglieder fügst du später in der Partei mit **Mitglied hinzufügen** hinzu. Wer schon dazugehört, siehst du unter [Parteien ansehen](parteien.md).

@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne atrion › Kontakte](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
-2. Lass den Schalter **Firma** für eine Person aus und trage im Reiter **Person** **Vorname** und **Nachname** ein, für eine Firma schalte ihn ein und trage den Namen oben ein. Darunter erfasst du **Adresse**, **Sprache**, **Zustellweg** und weitere Angaben, und speicherst mit dem Wolkensymbol.
+2. Lass den Schalter **Firma** für eine Person aus und trage im Reiter **Person** **Vorname** und **Nachname** ein, für eine Firma schalte ihn ein und trage den Namen oben ein. Darunter erfasst du **Adresse**, **Sprache**, **Zustellweg** und weitere Angaben, und speicherst mit **Speichern**.
 
     ![Lass den Schalter Firma für eine Person aus und trage im Reiter Person Vorname und Nachname ein, für eine Firm](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
