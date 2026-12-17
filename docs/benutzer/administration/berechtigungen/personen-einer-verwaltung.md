@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne atrion › Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. Im Reiter **Benutzer** fügst du mit **Zeile hinzufügen** Personen hinzu oder entfernst sie. Im Reiter **Teams** siehst du die Teams, die für die Verwaltung arbeiten. Speichere mit dem Wolkensymbol.
+2. Im Reiter **Benutzer** fügst du mit **Zeile hinzufügen** Personen hinzu oder entfernst sie. Im Reiter **Teams** siehst du die Teams, die für die Verwaltung arbeiten. Speichere mit **Speichern**.
 
     ![Im Reiter Benutzer die Personen der Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
 

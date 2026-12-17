@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne atrion › Verwaltung und klicke Neu](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
-2. Trage **Name** und **Code** ein, zum Beispiel «Bewirtschaftung Basel» und «BS». Wähle bei Bedarf die **Adresse** und die **Verwaltungsfirma**, und speichere mit dem Wolkensymbol.
+2. Trage **Name** und **Code** ein, zum Beispiel «Bewirtschaftung Basel» und «BS». Wähle bei Bedarf die **Adresse** und die **Verwaltungsfirma**, und Speichere mit **Speichern**.
 
     ![Trage Name und Code ein](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 

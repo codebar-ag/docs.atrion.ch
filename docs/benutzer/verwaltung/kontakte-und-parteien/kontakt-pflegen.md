@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne den Kontakt unter atrion › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Im Reiter **Kommunikation** klickst du **Zeile hinzufügen**, wählst die **Art** (zum Beispiel Mobile) und trägst die Nummer oder E-Mail-Adresse ein. Speichere mit dem Wolkensymbol.
+2. Im Reiter **Kommunikation** klickst du **Zeile hinzufügen**, wählst die **Art** (zum Beispiel Mobile) und trägst die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
 
     ![Im Reiter Kommunikation eine Zeile hinzufügen](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
