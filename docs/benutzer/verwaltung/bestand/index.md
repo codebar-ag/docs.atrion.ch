@@ -1,5 +1,5 @@
 ---
-description: "Der Bestand in atrion: die Liegenschaften eines Mandats mit Nummer, Adresse, Art, EGRID, Mehrwertsteuer-Option und Werten."
+description: "Der Bestand in atrion: Liegenschaften und Gebäude eines Mandats mit Nummer, Adresse, EGRID, EGID, Mehrwertsteuer-Option und Lebenslauf."
 ---
 
 # Bestand
@@ -15,6 +15,12 @@ Zu einer Liegenschaft gehören:
 - das **Analytikkonto**: atrion legt es mit der Liegenschaft im Plan «Liegenschaften» der Mandatsfirma an (Code = Nummer, Name = Nummer und Name) und führt Nummer und Name nach; hat es Buchungen, bleibt die Liegenschaft im Mandat,
 - die **Mehrwertsteuer-Option** mit Beginn und Ende sowie **Verkehrswert** und **Steuerwert**.
 
+## Gebäude
+
+Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Bestand › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein Gebäude hat Name, Adresse, die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID schreibgeschützt. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren.
+
+## Status
+
 Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führt sie mit den Schaltflächen weiter:
 
 - **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
@@ -24,4 +30,4 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 
 Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
 
-Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive`.
+Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`.

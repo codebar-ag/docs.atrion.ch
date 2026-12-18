@@ -15,6 +15,12 @@ Un immeuble comprend :
 - le **compte analytique** : atrion le crée avec l'immeuble dans le plan « Immeubles » de la société du mandat (code = numéro, nom = numéro et nom) et suit le numéro et le nom ; dès qu'il a des écritures, l'immeuble reste dans son mandat,
 - l'**option TVA** avec début et fin, ainsi que la **valeur vénale** et la **valeur fiscale**.
 
+## Bâtiments
+
+Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un bâtiment a un nom, une adresse, l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID sont en lecture seule. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
+
+## Statut
+
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
@@ -24,4 +30,4 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive`.
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`.

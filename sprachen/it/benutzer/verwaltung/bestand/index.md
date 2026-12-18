@@ -15,6 +15,12 @@ Un immobile comprende:
 - il **conto analitico**: atrion lo crea con l'immobile nel piano «Immobili» della società del mandato (codice = numero, nome = numero e nome) e aggiorna numero e nome; quando ha registrazioni, l'immobile resta nel suo mandato,
 - l'**opzione IVA** con inizio e fine, oltre al **valore venale** e al **valore fiscale**.
 
+## Edifici
+
+Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un edificio ha nome, indirizzo, l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
+
+## Stato
+
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
@@ -24,4 +30,4 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 
 Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Per il resto un immobile non si elimina mai, si archivia.
 
-L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive`.
+L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`.

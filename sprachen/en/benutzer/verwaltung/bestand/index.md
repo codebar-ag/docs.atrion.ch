@@ -15,6 +15,12 @@ A property has:
 - the **analytic account**: atrion creates it with the property in the plan «Real estate» of the mandate company (code = number, name = number and name) and keeps number and name up to date; once it has bookings, the property stays in its mandate,
 - the **VAT option** with start and end, and the **market value** and **tax value**.
 
+## Buildings
+
+Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A building has a name, an address, the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
+
+## Status
+
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
@@ -24,4 +30,4 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 
 From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
 
-The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive`.
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`.
