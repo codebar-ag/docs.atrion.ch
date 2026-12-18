@@ -8,6 +8,7 @@ Nell'app **Amministrazione** lavori con i mandati della tua amministrazione, con
 
 <div class="atrion-karten" markdown>
 [**App atrion** Cosa fa l'app, installazione, impostazioni e diritti di accesso.](atrion.md)
+[**Panoramica** Le tue amministrazioni con i loro mandati a colpo d'occhio, con la ricerca e gli immobili di ogni mandato.](uebersicht.md)
 [**Mandati** Trovare, creare, attivare, disdire e archiviare mandati.](mandate/index.md)
 [**Patrimonio immobiliare** Registrare, trovare e gestire gli immobili.](bestand/index.md)
 [**Contatti e parti** Registrare persone e aziende e vedere chi fa parte di una parte.](kontakte-und-parteien/index.md)

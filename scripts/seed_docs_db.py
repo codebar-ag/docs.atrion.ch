@@ -149,8 +149,8 @@ if "atrion.mandate" in env:
         return Partner.create({"name": name, "atrion_managed": True, "country_id": env.ref("base.ch").id, **werte})
 
     def person(vorname, nachname, geschlecht, strasse, nr, plz, ort, **werte):
-        return kontakt(f"{vorname} {nachname}", atrion_first_name=vorname, atrion_last_name=nachname,
-                       atrion_gender_id=env.ref(f"atrion.master_gender_{geschlecht}").id,
+        return kontakt(f"{vorname} {nachname}", l10n_ch_first_name=vorname, l10n_ch_last_name=nachname,
+                       l10n_ch_gender_id=env.ref(f"l10n_ch_person.gender_{geschlecht}").id,
                        street_name=strasse, street_number=nr, zip=plz, city=ort, **werte)
 
     ruth = person("Ruth", "Beispiel", "female", "Seestrasse", "12", "8002", "Zürich", email="ruth.beispiel@example.ch", phone="+41 44 000 01 01")
@@ -160,29 +160,29 @@ if "atrion.mandate" in env:
     sophie = person("Sophie", "Exemple", "female", "Rue de l'Exemple", "8", "1003", "Lausanne", lang="fr_CH")
     firma_ag = kontakt("Muster Immobilien AG", is_company=True, street_name="Industriestrasse", street_number="40",
                        zip="8005", city="Zürich", email="info@muster-immobilien.example.ch",
-                       atrion_legal_form_id=env.ref("atrion.master_legal_form_ag").id)
+                       l10n_ch_legal_form_id=env.ref("l10n_ch_company.legal_form_ag").id)
     pk = kontakt("Pensionskasse Beispiel", is_company=True, street_name="Postgasse", street_number="1",
-                 zip="3011", city="Bern", atrion_legal_form_id=env.ref("atrion.master_legal_form_foundation").id)
+                 zip="3011", city="Bern", l10n_ch_legal_form_id=env.ref("l10n_ch_company.legal_form_foundation").id)
     stweg = kontakt("STWEG Sonnenhalde", is_company=True, street_name="Sonnenhalde", street_number="7",
-                    zip="8800", city="Thalwil", atrion_legal_form_id=env.ref("atrion.master_legal_form_other").id)
+                    zip="8800", city="Thalwil", l10n_ch_legal_form_id=env.ref("l10n_ch_company.legal_form_other").id)
     anlagen = kontakt("Beispiel Anlagen AG", is_company=True, street_name="Limmatquai", street_number="20",
-                      zip="8001", city="Zürich", atrion_legal_form_id=env.ref("atrion.master_legal_form_ag").id)
+                      zip="8001", city="Zürich", l10n_ch_legal_form_id=env.ref("l10n_ch_company.legal_form_ag").id)
     kontakt("Hauswartung Frei GmbH", is_company=True, street_name="Werkstrasse", street_number="2", zip="4051", city="Basel",
-            atrion_legal_form_id=env.ref("atrion.master_legal_form_gmbh").id)
+            l10n_ch_legal_form_id=env.ref("l10n_ch_company.legal_form_gmbh").id)
 
     Party = env["atrion.party"].with_context(active_test=False)
     if not Party.search([("member_ids", "in", ruth.ids)], limit=1):
         op("party.create", {"type": "community", "subtype": "couple", "members": [
-            {"contact_id": ruth.id, "role": "co_owner", "share": 0.5, "date_start": "2019-04-01"},
-            {"contact_id": peter.id, "role": "co_owner", "share": 0.5, "date_start": "2019-04-01"}]})
+            {"contact_id": ruth.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"},
+            {"contact_id": peter.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"}]})
     ehepaar = Party.search([("member_ids", "in", ruth.ids)], limit=1)
     if not ehepaar.partner_id.street:
         ehepaar.partner_id.write({"street_name": "Seestrasse", "street_number": "12", "zip": "8002", "city": "Zürich"})
     if not Party.search([("member_ids", "in", lea.ids)], limit=1):
         op("party.create", {"type": "community", "subtype": "heirs", "members": [
-            {"contact_id": lea.id, "role": "heir", "share": 0.5, "date_start": "2024-02-01"},
-            {"contact_id": marco.id, "role": "heir", "share": 0.25, "date_start": "2024-02-01"},
-            {"contact_id": sophie.id, "role": "heir", "share": 0.25, "date_start": "2024-02-01"}]})
+            {"contact_id": lea.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
+            {"contact_id": marco.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
+            {"contact_id": sophie.atrion_uuid, "role": "heir", "date_start": "2024-02-01"}]})
 
     Mandat = env["atrion.mandate"].with_context(active_test=False)
 
@@ -190,26 +190,49 @@ if "atrion.mandate" in env:
         rec = Mandat.search([("number", "=", nummer)], limit=1)
         if rec:
             return rec
-        owner = {"party": {"id": eigentum.id}} if eigentum._name == "atrion.party" else {"contact": {"id": eigentum.id}}
-        rec = Mandat.browse(op("mandate.create", {"number": nummer, "type": typ, "date_start": start,
-                                                 "management_unit": einheiten[einheit].id,
-                                                 "legal_owner": owner})["id"])
+        owner = {"party": {"id": eigentum.atrion_uuid}} if eigentum._name == "atrion.party" else {"contact": {"id": eigentum.atrion_uuid}}
+        uuid = op("mandate.create", {"number": nummer, "type": typ, "date_start": start,
+                                     "management_unit": einheiten[einheit].id, "legal_owner": owner})["id"]
+        rec = Mandat.search([("atrion_uuid", "=", uuid)])
         if team in teams and "team_id" in rec._fields:
             rec.team_id = teams[team]
         if status in ("active", "terminated", "archived"):
-            op("mandate.activate", {"id": rec.id})
+            op("mandate.activate", {"id": rec.atrion_uuid})
         if status in ("terminated", "archived"):
-            op("mandate.terminate", {"id": rec.id, "termination_date": str(ende - timedelta(days=90)),
+            op("mandate.terminate", {"id": rec.atrion_uuid, "termination_date": str(ende - timedelta(days=90)),
                                      "date_end": str(ende), "termination_reason": grund})
         return rec
 
-    mandat("1001", "rental", firma_ag, "ZH", "ZH-S", "2015-01-01")
-    mandat("1002", "rental", pk, "BE", "BE-M", "2018-07-01")
-    mandat("2001", "condominium", stweg, "STW", "ZH-L", "2020-01-01")
-    mandat("1003", "rental", ehepaar, "ZH", "ZH-S", "2021-10-01")
+    m1001 = mandat("1001", "rental", firma_ag, "ZH", "ZH-S", "2015-01-01")
+    m1002 = mandat("1002", "rental", pk, "BE", "BE-M", "2018-07-01")
+    m2001 = mandat("2001", "condominium", stweg, "STW", "ZH-L", "2020-01-01")
+    m1003 = mandat("1003", "rental", ehepaar, "ZH", "ZH-S", "2021-10-01")
     mandat("1004", "rental", anlagen, "ZH", "ZH-S", "2016-04-01", status="terminated",
            ende=heute + timedelta(days=60), grund="sale")
     mandat("1005", "rental", lea, "BE", "BE-M", str(heute), status="draft")
+
+    # Liegenschaften mit ihren Objekten, für die Übersicht (Dialog eines Mandats)
+    if "atrion.property" in env:
+        Liegenschaft = env["atrion.property"].with_context(active_test=False)
+
+        def liegenschaft(mandat_rec, nummer, typ, strasse, nr, plz, ort, objekte):
+            if Liegenschaft.search_count([("number", "=", nummer)]):
+                return
+            rec = op("property.create", {"mandate": mandat_rec.atrion_uuid, "number": nummer, "type": typ,
+                                         "street": strasse, "house_number": nr, "zip": plz, "city": ort,
+                                         "date_start": str(mandat_rec.date_start)})
+            for objekt in objekte:
+                op("unit.create", {"property": rec["id"], "type": objekt})
+
+        liegenschaft(m1001, "101", "residential", "Seestrasse", "12", "8002", "Zürich",
+                     ["apartment", "apartment", "apartment", "studio", "garage_space", "garage_space"])
+        liegenschaft(m1001, "102", "commercial", "Industriestrasse", "40", "8005", "Zürich", ["office", "office", "retail"])
+        liegenschaft(m1001, "103", "parking", "Industriestrasse", "42", "8005", "Zürich",
+                     ["garage_space", "garage_space", "garage_space", "garage_space"])
+        liegenschaft(m1002, "201", "mixed", "Bahnhofstrasse", "5", "3011", "Bern", ["apartment", "apartment", "retail"])
+        liegenschaft(m2001, "301", "residential", "Sonnenhalde", "7", "8800", "Thalwil",
+                     ["apartment", "apartment", "apartment", "apartment", "garage_space"])
+        liegenschaft(m1003, "401", "residential", "Seestrasse", "14", "8002", "Zürich", ["house"])
 
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()

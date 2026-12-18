@@ -1,0 +1,40 @@
+---
+description: "La panoramica in atrion: le tue amministrazioni con i loro mandati a colpo d'occhio, con ricerca, filtri e gli immobili di ogni mandato."
+---
+
+# Panoramica
+
+La panoramica mostra a colpo d'occhio com'è organizzata la tua amministrazione: la società di amministrazione, sotto le amministrazioni e in ognuna i mandati che vedi.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli stessi mandati dell'elenco **Mandati**: come atrion User i mandati delle tue amministrazioni e quelli che hai aperto tu, come atrion Administrator tutti.
+
+## Passaggi
+
+1. Apri l'app **Amministrazione**. Si apre su **Panoramica**. Sotto la società di amministrazione c'è ogni amministrazione con codice e nome, e sotto i suoi mandati come schede, con numero, nome, tipo di mandato e luogo. Con la freccia davanti a un'amministrazione la chiudi o la apri.
+
+    ![La panoramica con amministrazioni e mandati](../../assets/screenshots/uebersicht/01-karte.png)
+
+2. Nella ricerca il filtro **Attivo** è già impostato: vedi i mandati amministrati oggi, cioè le bozze, quelli attivi e quelli disdetti per una data futura. La freccia a destra nella ricerca apre i filtri: sotto **Filtro** i tipi di mandato e **Attivo**, sotto **Amministrazione** ogni amministrazione, ognuno con il numero dei suoi mandati.
+
+    ![I filtri della panoramica](../../assets/screenshots/uebersicht/02-filter.png)
+
+3. Scegli per esempio l'amministrazione **ZH · Bewirtschaftung Zürich** e digita un nome nella ricerca. La ricerca guarda numero, nome, luogo e tipo del mandato e codice e nome della sua amministrazione. Ogni filtro appare come campo a sé nella ricerca; lo togli con **×**.
+
+    ![Filtrato per amministrazione e nome](../../assets/screenshots/uebersicht/03-suche.png)
+
+4. Clicca su un mandato. Una finestra di dialogo mostra i suoi immobili, ognuno con numero, nome, NPA e luogo, tipo di immobile e il numero dei suoi oggetti.
+
+    ![Gli immobili di un mandato nella finestra di dialogo](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+
+5. Con **↗** apri il modulo, qui accanto all'immobile **101 · Seestrasse 12**. Lo stesso simbolo si trova su ogni scheda di mandato e nella riga di ogni amministrazione.
+
+    ![Il modulo dell'immobile](../../assets/screenshots/uebersicht/05-formular.png)
+
+## Note
+
+- La panoramica mostra soltanto. Modifichi nel modulo che apri con **↗**.
+- Senza il filtro **Attivo** vedi anche i mandati terminati e archiviati.
+- Torni alla panoramica in ogni momento dal menu **Panoramica** o dal percorso in alto a sinistra.
+- Come atrion Administrator decidi nelle autorizzazioni chi vede quali mandati; lo verifichi in [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md).

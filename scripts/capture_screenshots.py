@@ -861,6 +861,28 @@ def mandat_zeile(a, text):
 
 
 @seite
+def uebersicht(a):
+    """Verwaltung › Übersicht: Verwaltungen mit ihren Mandaten, Suche und Filter, Liegenschaften im Dialog."""
+    p = a.neu()
+    demodaten_aufraeumen(a)
+    a.app("atrion.menu_atrion_root")  # die App öffnet auf der Übersicht
+    p.wait_for_selector(".o_atrion_map_tree", timeout=30000); a.ruhe(1200)
+    a.bild("uebersicht", 1, "karte")
+    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    a.bild("uebersicht", 2, "filter")
+    p.locator(".o_atrion_map_unit_option", has_text="Bewirtschaftung Zürich").click(); a.ruhe(600)
+    p.locator(".o_atrion_map_toggle").click(); a.ruhe(400)
+    p.locator(".o_atrion_map .o_searchview_input").fill("Muster"); a.ruhe(1000)
+    a.bild("uebersicht", 3, "suche")
+    p.locator(".o_atrion_map_mandate[data-number='1001']").click()
+    p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
+    a.bild("uebersicht", 4, "liegenschaften")
+    p.locator(".o_atrion_map_dialog .o_atrion_map_property", has_text="Seestrasse 12").locator(".o_atrion_map_open_record").click()
+    p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1500)
+    a.bild("uebersicht", 5, "formular")
+
+
+@seite
 def mandate_finden(a):
     p = a.neu()
     demodaten_aufraeumen(a)
@@ -898,7 +920,7 @@ def mandat_anlegen(a):
         a.auswahl("legal_owner_party_id", eigentuemer)
     a.bild("mandat-anlegen", 3, "rechtstraeger")
     if a.abschliessen():
-        m = a.rpc("atrion.mandate", "search", [[["legal_owner_contact_id.name", "=", eigentuemer]]])
+        m = a.rpc("atrion.mandate", "search", [[["legal_owner_partner_id.name", "=", eigentuemer]]])
         a.rpc("atrion.mandate", "unlink", [m])  # Entwürfe dürfen weg, die Liste bleibt wie im Seed
 
 
@@ -932,7 +954,7 @@ def frisches_mandat(a, bis=""):
 def wohnbau_archivieren(a):
     """Mandate «Wohnbau … AG» aus früheren Läufen kündigen und archivieren, damit die Mandatsliste dem Seed entspricht."""
     gestern = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
-    for m in a.rpc("atrion.mandate", "search_read", [[["legal_owner_contact_id.name", "=like", "Wohnbau % AG"]],
+    for m in a.rpc("atrion.mandate", "search_read", [[["legal_owner_partner_id.name", "=like", "Wohnbau % AG"]],
                                                      ["state_code", "date_end"]]):
         if m["state_code"] == "draft":
             a.rpc("atrion.mandate", "unlink", [[m["id"]]])
@@ -1376,6 +1398,27 @@ def team_anlegen(a):
     a.auswahl("member_ids", "Jutta Musterfrau")
     a.bild("team-anlegen", 2, "formular")
     a.abschliessen()
+
+
+@seite
+def wer_sieht_was(a):
+    """Berechtigungen › Wer sieht was: eine Person in die Suche setzen und lesen, welche Mandate sie sieht."""
+    p = a.neu()
+    a.app("atrion.menu_permissions_root")  # die App öffnet auf Wer sieht was
+    p.wait_for_selector(".o_atrion_map_empty", timeout=30000); a.ruhe(800)
+    a.bild("wer-sieht-was", 1, "leer")
+    p.locator(".o_atrion_map .o_searchview_input").fill("Jutta"); a.ruhe(1000)
+    a.bild("wer-sieht-was", 2, "person-suchen")
+    p.locator(".o_atrion_map_user", has_text="Jutta Musterfrau").click()
+    p.wait_for_selector(".o_atrion_map_tree", timeout=20000); a.ruhe(1200)
+    # Bern ist zu, weil Jutta dort nichts sieht: aufklappen, damit die blassen Mandate zu sehen sind
+    p.locator(".o_atrion_map_unit[data-code='BE'] .o_atrion_map_unit_head").click(); a.ruhe(800)
+    a.bild("wer-sieht-was", 3, "karte")
+    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    p.locator(".o_atrion_map_sight[data-sight='team']").click(); a.ruhe(800)
+    a.bild("wer-sieht-was", 4, "filter-recht")
+    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    a.bild("wer-sieht-was", 5, "gefiltert")
 
 
 @seite

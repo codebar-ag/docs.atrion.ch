@@ -1,0 +1,40 @@
+---
+description: "La vue d'ensemble dans atrion : vos gérances avec leurs mandats en un coup d'œil, avec recherche, filtres et les immeubles de chaque mandat."
+---
+
+# Vue d'ensemble
+
+La vue d'ensemble montre d'un coup d'œil comment votre gérance est organisée : la société de gérance, en dessous les gérances et dans chacune les mandats que vous voyez.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous voyez ici les mêmes mandats que dans la liste **Mandats** : comme atrion User les mandats de vos gérances et ceux que vous avez ouverts vous-même, comme atrion Administrator tous.
+
+## Étapes
+
+1. Ouvrez l'app **Gérance**. Elle s'ouvre sur **Vue d'ensemble**. Sous la société de gérance figure chaque gérance avec son code et son nom, et en dessous ses mandats sous forme de cartes, avec numéro, nom, type de mandat et lieu. La flèche devant une gérance la replie ou la déplie.
+
+    ![La vue d'ensemble avec les gérances et les mandats](../../assets/screenshots/uebersicht/01-karte.png)
+
+2. Le filtre **Actif** est déjà posé dans la recherche : vous voyez les mandats gérés aujourd'hui, c'est-à-dire les brouillons, les mandats actifs et ceux résiliés pour une date ultérieure. La flèche à droite de la recherche ouvre les filtres : sous **Filtre** les types de mandat et **Actif**, sous **Gérance** chaque gérance, chacun avec le nombre de ses mandats.
+
+    ![Les filtres de la vue d'ensemble](../../assets/screenshots/uebersicht/02-filter.png)
+
+3. Choisissez par exemple la gérance **ZH · Bewirtschaftung Zürich** et tapez un nom dans la recherche. La recherche porte sur le numéro, le nom, le lieu et le type du mandat et sur le code et le nom de sa gérance. Chaque filtre apparaît comme un champ à part dans la recherche ; retirez-le avec **×**.
+
+    ![Filtré par gérance et par nom](../../assets/screenshots/uebersicht/03-suche.png)
+
+4. Cliquez sur un mandat. Une boîte de dialogue montre ses immeubles, chacun avec numéro, nom, NPA et lieu, type d'immeuble et le nombre de ses objets.
+
+    ![Les immeubles d'un mandat dans la boîte de dialogue](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+
+5. **↗** ouvre le formulaire, ici à côté de l'immeuble **101 · Seestrasse 12**. Le même symbole figure sur chaque carte de mandat et dans la ligne de chaque gérance.
+
+    ![Le formulaire de l'immeuble](../../assets/screenshots/uebersicht/05-formular.png)
+
+## Remarques
+
+- La vue d'ensemble ne fait que montrer. Vous modifiez dans le formulaire que **↗** ouvre.
+- Sans le filtre **Actif**, vous voyez aussi les mandats terminés et archivés.
+- Vous revenez à tout moment à la vue d'ensemble par le menu **Vue d'ensemble** ou le fil d'Ariane en haut à gauche.
+- Comme atrion Administrator, vous décidez dans les autorisations qui voit quels mandats ; vous le vérifiez sous [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md).

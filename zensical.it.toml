@@ -99,6 +99,7 @@ nav = [
     { "Mandati, parti e contatti" = [
       "benutzer/verwaltung/index.md",
       { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Panoramica" = "benutzer/verwaltung/uebersicht.md" },
       { "Mandati" = [
         "benutzer/verwaltung/mandate/index.md",
         { "Trovare mandati" = "benutzer/verwaltung/mandate/mandate-finden.md" },
@@ -143,6 +144,7 @@ nav = [
       { "Impostare i diritti di accesso" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Autorizzazioni" = [
         "benutzer/administration/berechtigungen/index.md",
+        { "Chi vede cosa" = "benutzer/administration/berechtigungen/wer-sieht-was.md" },
         { "Creare un team" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "Persone di un'amministrazione" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Amministrazioni e team di una persona" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },

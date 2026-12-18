@@ -99,6 +99,7 @@ nav = [
     { "Mandates, parties and contacts" = [
       "benutzer/verwaltung/index.md",
       { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Overview" = "benutzer/verwaltung/uebersicht.md" },
       { "Mandates" = [
         "benutzer/verwaltung/mandate/index.md",
         { "Finding mandates" = "benutzer/verwaltung/mandate/mandate-finden.md" },
@@ -143,6 +144,7 @@ nav = [
       { "Setting access rights" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Permissions" = [
         "benutzer/administration/berechtigungen/index.md",
+        { "Who sees what" = "benutzer/administration/berechtigungen/wer-sieht-was.md" },
         { "Creating a team" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "People of a management unit" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Management units and teams of a person" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },
