@@ -130,6 +130,11 @@ nav = [
         { "Creating a management unit" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "Data Checks" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Working on findings" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Setting up the checks" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Master data" = [
       "benutzer/stammdaten/index.md",
       { "Master data at a glance" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
@@ -137,11 +142,6 @@ nav = [
       { "Maintaining master data" = "benutzer/stammdaten/stammdaten-pflegen.md" },
       { "Localities and municipalities" = "benutzer/stammdaten/l10n_ch_locality.md" },
       { "Bank master" = "benutzer/stammdaten/l10n_ch_bank_master.md" },
-    ] },
-    { "Data Checks" = [
-      "benutzer/datenqualitaet/index.md",
-      { "Working on findings" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
-      { "Setting up the checks" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
     ] },
     { "Administration" = [
       "benutzer/administration/index.md",
