@@ -47588,7 +47588,7 @@
          },
          "successor": {
           "additionalProperties": false,
-          "description": "Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: a community has at least two members, a person or company one.",
+          "description": "Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: every party keeps at least one member, a community as many as its kind asks for.",
           "properties": {
            "contact_id": {
             "description": "Id of the contact who takes over.",

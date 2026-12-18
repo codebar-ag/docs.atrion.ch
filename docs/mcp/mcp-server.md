@@ -28,7 +28,7 @@ Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselbe
 
 ## Wissen über atrion
 
-Der MCP-Server bringt diese Dokumentation mit, damit ein Assistent atrion versteht, bevor er handelt: was Mandate, Parteien und Kontakte sind, welche Regeln gelten (zum Beispiel hat eine Gemeinschaft immer mindestens zwei Mitglieder) und wer was darf.
+Der MCP-Server bringt diese Dokumentation mit, damit ein Assistent atrion versteht, bevor er handelt: was Mandate, Parteien und Kontakte sind, welche Regeln gelten (zum Beispiel hat jede Partei immer mindestens ein Mitglied) und wer was darf.
 
 - Schon beim Verbinden erhält der Assistent eine Übersicht über Begriffe, Regeln, Rollen und Arbeitsweise.
 - Mit den Werkzeugen `docs_search` und `docs_read` sucht und liest er jede Seite dieser Dokumentation, in der Sprache der angemeldeten Person (Deutsch, Englisch, Französisch oder Italienisch).

@@ -28,7 +28,7 @@ Every [operation of the API](../api/referenz/index.md) is a tool with the same n
 
 ## Knowledge of atrion
 
-The MCP server carries this documentation, so that an assistant understands atrion before it acts: what mandates, parties and contacts are, which rules apply (for example, a community always has at least two members) and who may do what.
+The MCP server carries this documentation, so that an assistant understands atrion before it acts: what mandates, parties and contacts are, which rules apply (for example, every party always has at least one member) and who may do what.
 
 - When it connects, the assistant receives an overview of the concepts, rules, roles and way of working.
 - With the tools `docs_search` and `docs_read` it searches and reads every page of this documentation, in the language of the signed-in person (German, English, French or Italian).

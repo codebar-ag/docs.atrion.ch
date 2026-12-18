@@ -28,7 +28,7 @@ Ogni [operazione dell'API](../api/referenz/index.md) è uno strumento con lo ste
 
 ## Conoscenza di atrion
 
-Il server MCP contiene questa documentazione, affinché un assistente capisca atrion prima di agire: che cosa sono i mandati, le parti e i contatti, quali regole valgono (per esempio, una comunità ha sempre almeno due membri) e chi può fare che cosa.
+Il server MCP contiene questa documentazione, affinché un assistente capisca atrion prima di agire: che cosa sono i mandati, le parti e i contatti, quali regole valgono (per esempio, ogni parte ha sempre almeno un membro) e chi può fare che cosa.
 
 - Già alla connessione l'assistente riceve una panoramica di concetti, regole, ruoli e modo di lavorare.
 - Con gli strumenti `docs_search` e `docs_read` cerca e legge ogni pagina di questa documentazione, nella lingua della persona connessa (tedesco, inglese, francese o italiano).

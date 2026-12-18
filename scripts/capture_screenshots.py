@@ -1066,7 +1066,7 @@ def partei_anlegen(a):
     p.locator("div[name=city] input").fill("Bern"); a.ruhe(800)
     a.bild("partei-anlegen", 2, "formular")
     if a.video_dir:
-        # eine Gemeinschaft wird mit mindestens zwei Mitgliedern gespeichert
+        # zwei Mitglieder, wie für ein Paar üblich (eines würde reichen)
         namen = [k["name"] for k in a.rpc("res.partner", "search_read", [[["atrion_managed", "=", True], ["is_company", "=", False]]],
                                            {"fields": ["name"], "limit": 2, "order": "id"})]
         for name in namen:
