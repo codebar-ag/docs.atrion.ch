@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Amministrazione**. L'elenco mostra ogni amministrazione con le sue persone e i suoi team. Apri l'amministrazione.
+1. Apri **Amministrazione › Mandati › Amministrazioni**. L'elenco mostra ogni amministrazione con le sue persone e i suoi team. Apri l'amministrazione.
 
-    ![Apri atrion › Amministrazione](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
+    ![Apri Amministrazione › Mandati › Amministrazioni](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
 2. Nella scheda **Utenti** aggiungi persone con **Aggiungi riga** o le rimuovi. La scheda **Team** mostra i team che lavorano per l'amministrazione. Salva con l'icona della nuvola.
 

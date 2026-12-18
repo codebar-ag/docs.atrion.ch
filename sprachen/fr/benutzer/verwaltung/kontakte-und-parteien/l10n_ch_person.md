@@ -21,7 +21,7 @@ Installée automatiquement avec [atrion](../atrion.md).
 
 | Fonction | Où |
 |---|---|
-| [Saisir les données personnelles](kontakt-anlegen.md) | Contact dans **atrion › Contacts**, onglet **Personne** ; dans **Contacts** aussi onglet **Personne** |
+| [Saisir les données personnelles](kontakt-anlegen.md) | Contact dans **Gérance › Contacts › Contacts**, onglet **Personne** ; dans **Contacts** aussi onglet **Personne** |
 | [Consulter les données personnelles](kontakt-ansehen.md) | Contact, onglet **Personne** |
 | [Consulter les listes](../../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts** : sexes, états civils, autorisations de séjour |
 

@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Parti** e fai clic su **Nuovo**.
+1. Apri **Amministrazione › Contatti › Parti** e fai clic su **Nuovo**.
 
-    ![Apri atrion › Parti e fai clic su Nuovo](../../../assets/screenshots/partei-anlegen/01-neu.png)
+    ![Apri Amministrazione › Contatti › Parti e fai clic su Nuovo](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
 2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci il nome e l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci almeno due membri, con ruolo, quota e data d'inizio. Salva poi con l'icona della nuvola.
 

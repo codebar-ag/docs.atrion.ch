@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **atrion › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
+1. Ouvrez **Gérance › Mandats › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
 
-    ![Ouvrez atrion › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
 2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
 

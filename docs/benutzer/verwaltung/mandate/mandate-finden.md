@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Mandate**. Die Liste zeigt zuerst die aktiven Mandate und die Entwürfe, mit Status, Nummer, Name und Mandatsart.
+1. Öffne **Verwaltung › Mandate › Mandate**. Die Liste zeigt zuerst die aktiven Mandate und die Entwürfe, mit Status, Nummer, Name und Mandatsart.
 
-    ![Öffne atrion › Mandate](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Öffne Verwaltung › Mandate › Mandate](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Klicke im Suchfeld auf den Pfeil. Unter **Filter** findest du **Entwurf**, **Aktiv**, **Gekündigt**, **Archiviert**, **Befristet** und **Gekündigt per < 90 Tage**, unter **Gruppieren nach** **Status** und **Mandatsart**.
 

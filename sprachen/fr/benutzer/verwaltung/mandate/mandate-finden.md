@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **atrion › Mandats**. La liste montre d'abord les mandats actifs et les brouillons, avec statut, numéro, nom et type de mandat.
+1. Ouvrez **Gérance › Mandats › Mandats**. La liste montre d'abord les mandats actifs et les brouillons, avec statut, numéro, nom et type de mandat.
 
-    ![Ouvrez atrion › Mandats](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Ouvrez Gérance › Mandats › Mandats](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Cliquez sur la flèche du champ de recherche. Sous **Filtres**, vous trouvez **Brouillon**, **Actif**, **Résilié**, **Archivé**, **Durée déterminée** et **Fin dans moins de 90 jours**, sous **Regrouper par** **Statut** et **Type de mandat**.
 

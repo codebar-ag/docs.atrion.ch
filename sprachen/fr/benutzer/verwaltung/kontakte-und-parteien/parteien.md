@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **atrion › Parties**. La liste montre chaque partie avec numéro, type, nom, adresse et membres actuels.
+1. Ouvrez **Gérance › Contacts › Parties**. La liste montre chaque partie avec numéro, type, nom, adresse et membres actuels.
 
-    ![Ouvrez atrion › Parties](../../../assets/screenshots/parteien/01-liste.png)
+    ![Ouvrez Gérance › Contacts › Parties](../../../assets/screenshots/parteien/01-liste.png)
 
 2. Ouvrez une partie. Type de communauté, canal de notification, langue et adresse figurent en haut ; l'onglet **Membres** liste tous les membres avec **Rôle**, **Part**, **Membre depuis** et **Membre jusqu'au**.
 

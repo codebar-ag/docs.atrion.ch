@@ -26,4 +26,4 @@ Cerca i numeri postali per filtro, testo libero e ordinamento. Restituisce una p
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
-**Filtri:** `filter[zip]`, `filter[additional_number]`, `filter[name]`, `filter[canton]`, `filter[country]`, `filter[municipality]`, `filter[language]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[zip]`, `filter[additional_number]`, `filter[name]`, `filter[source]`, `filter[zip_type]`, `filter[canton]`, `filter[country]`, `filter[municipality]`, `filter[language]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez le contact sous **atrion › Contacts**. Vous modifiez nom, adresse, langue et canal de notification directement dans le formulaire.
+1. Ouvrez le contact sous **Gérance › Contacts › Contacts**. Vous modifiez nom, adresse, langue et canal de notification directement dans le formulaire.
 
-    ![Ouvrez le contact sous atrion › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
+    ![Ouvrez le contact sous Gérance › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
 2. Dans l'onglet **Communication**, cliquez sur **Ajouter une ligne**, choisissez le **Type** (par exemple Mobile) et saisissez le numéro ou l'adresse e-mail. Enregistrez avec l'icône de nuage.
 

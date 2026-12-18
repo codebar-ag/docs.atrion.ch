@@ -31,7 +31,7 @@ Modifie des champs de la gérance. Les champs omis restent inchangés.
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `address_contact` | Valeur : id ou code |  | Adresse et expéditeur des lettres de cette gérance. |
-| `code` | string |  | Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `code` | string |  | Clé technique fixe ; sans elle, la gérance reçoit le prochain numéro libre (valeur de départ dans les paramètres). |
 | `name` | string |  | Nom |
 | `sequence` | integer |  | Séquence |
 | `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance. |

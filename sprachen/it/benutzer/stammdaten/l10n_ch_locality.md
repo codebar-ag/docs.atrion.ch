@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.13.0
+quelle: e141245
 description: "Località e comuni: numeri postali, comuni e distretti ufficiali della Svizzera in atrion, aggiornati ogni mese, con indirizzi corretti."
 ---
 
@@ -36,7 +36,7 @@ L'app include lo stato attuale degli elenchi e lo carica durante l'installazione
 | Consultare i comuni con distretto, cantone, località e fusioni | **Dati di base › Registri › Comuni** |
 | Consultare i distretti | **Dati di base › Registri › Distretti** |
 | Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Registri svizzeri › Località e comuni** |
-| Località, cantone e comune dal numero postale | Indirizzo di un contatto in **atrion › Contatti** |
+| Località, cantone e comune dal numero postale | Indirizzo di un contatto in **Amministrazione › Contatti › Contatti** |
 
 Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. atrion elenca soltanto i registri sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
 
@@ -44,15 +44,17 @@ Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che 
 
 ## Impostazioni
 
-In **Impostazioni › Impostazioni generali**, blocco **Registri svizzeri**, voce **Località e comuni**:
+In **Impostazioni › Registri svizzeri**, blocco **Località e comuni**:
 
 | Impostazione | Significato |
 |---|---|
-| **Aggiorna automaticamente località e comuni** | Aggiornamento mensile attivo o no (attivo di default) |
+| **Aggiorna automaticamente** | Aggiornamento attivo o no (attivo di default), giornaliero, settimanale o mensile (mensile di default), con la data del prossimo aggiornamento |
 | **Aggiorna ora** | Avvia subito l'aggiornamento |
-| **Carica file** | Per server senza accesso alle fonti: scarica tu stesso i file di swisstopo e dell'UST e caricali qui |
 | **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le voci nuove, modificate e archiviate |
 
+Nel blocco **Elenco delle vie della Posta** attivi l'aggiornamento delle vie, dei numeri civici e degli NPA delle caselle postali della Posta e inserisci l'utente tecnico e la password che ricevi dalla Posta.
+
+Per server senza accesso alle fonti carica tu stesso i file di swisstopo e dell'UST nell'app **Registri svizzeri**.
 Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene molte meno voci del precedente; così un file incompleto non svuota mai gli elenchi.
 
 ## Diritti

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.13.0
+quelle: e141245
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden und Bezirke der Schweiz in atrion, monatlich aktualisiert, mit korrekten Adressen."
 ---
 
@@ -36,7 +36,7 @@ Die App bringt den aktuellen Stand der Verzeichnisse mit und lädt ihn bei der I
 | Gemeinden ansehen, mit Bezirk, Kanton, Ortschaften und Fusionen | **Stammdaten › Register › Gemeinden** |
 | Bezirke ansehen | **Stammdaten › Register › Bezirke** |
 | Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Schweizer Register › Ortschaften und Gemeinden** |
-| Ort, Kanton und Gemeinde aus der Postleitzahl | Adresse eines Kontakts in **atrion › Kontakte** |
+| Ort, Kanton und Gemeinde aus der Postleitzahl | Adresse eines Kontakts in **Verwaltung › Kontakte › Kontakte** |
 
 Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. atrion zeigt unter **Stammdaten › Register** nur die Listen; aktualisiert wird ausschliesslich in **Schweizer Register**.
 
@@ -44,14 +44,17 @@ Die Verzeichnisse sind nur zum Lesen da: Ändern kann sie nur die Aktualisierung
 
 ## Einstellungen
 
-Unter **Einstellungen › Allgemeine Einstellungen**, Block **Register Schweiz**, Eintrag **Ortschaften und Gemeinden**:
+Unter **Einstellungen › Schweizer Register**, Block **Ortschaften und Gemeinden**:
 
 | Einstellung | Bedeutung |
 |---|---|
-| **Ortschaften und Gemeinden automatisch aktualisieren** | Monatliche Aktualisierung ein oder aus (Standard ein) |
+| **Automatisch aktualisieren** | Aktualisierung ein oder aus (Standard ein), täglich, wöchentlich oder monatlich (Standard monatlich), mit dem Tag der nächsten Aktualisierung |
 | **Jetzt aktualisieren** | Startet die Aktualisierung sofort |
-| **Datei hochladen** | Für Server ohne Zugang zu den Quellen: die Dateien von swisstopo und vom BFS selbst herunterladen und hier hochladen |
 | **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten und archivierten Einträgen |
+
+Im Block **Strassenverzeichnis der Post** schaltest du die Aktualisierung der Strassen, Hausnummern und Postfach-Postleitzahlen der Post ein und trägst den technischen Benutzer und das Passwort ein, die du von der Post erhältst.
+
+Für Server ohne Zugang zu den Quellen lädst du die Dateien von swisstopo und vom BFS in der App **Schweizer Register** selbst hoch.
 
 Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutlich weniger Einträge enthält als die bisherige; so macht eine unvollständige Datei die Verzeichnisse nicht leer.
 

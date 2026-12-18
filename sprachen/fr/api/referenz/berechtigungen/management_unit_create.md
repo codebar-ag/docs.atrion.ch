@@ -30,7 +30,7 @@ Crée une gérance. Avec dry_run, la requête vérifie seulement et renvoie tout
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `address_contact` | Valeur : id ou code |  | Adresse et expéditeur des lettres de cette gérance. |
-| `code` | string | oui | Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `code` | string |  | Clé technique fixe ; sans elle, la gérance reçoit le prochain numéro libre (valeur de départ dans les paramètres). |
 | `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |

@@ -60,5 +60,7 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
 | `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
+| `vat_liable` | boolean |  | The bookkeeping of the mandate is registered for VAT (with vat_number). |
+| `vat_liable_start` | date |  | Liable for VAT from this day; needs vat_liable. |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `vat_option` | boolean |  | Opted for VAT |
+| `vat_option` | boolean |  | Default for new properties: opted for VAT from the start of their management. |

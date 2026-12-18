@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.3
-quelle: 0eb9d9f
+quelle: e141245
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -15,7 +15,7 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | Panoramica (l'app si apre su di essa), mandati, patrimonio immobiliare, parti, contatti e amministrazioni |
+| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti, proprietà), **Contatti** (contatti e parti) e **Impostazioni** |
 | **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
@@ -28,24 +28,24 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | Funzione | Dove |
 |---|---|
 | [Panoramica](uebersicht.md) | **Amministrazione › Panoramica**, la pagina iniziale dell'app |
-| [Trovare mandati](mandate/mandate-finden.md) | **atrion › Mandati** |
-| [Creare un mandato](mandate/mandat-anlegen.md) | **atrion › Mandati › Nuovo** |
+| [Trovare mandati](mandate/mandate-finden.md) | **Amministrazione › Mandati › Mandati** |
+| [Creare un mandato](mandate/mandat-anlegen.md) | **Amministrazione › Mandati › Mandati › Nuovo** |
 | [Attivare un mandato](mandate/mandat-aktivieren.md) | Pulsante **Attivare** nel mandato |
 | [Disdire un mandato](mandate/mandat-kuendigen.md) | Pulsanti **Disdire** e **Revocare la disdetta** nel mandato |
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
-| [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Contatti › Nuovo** |
-| [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Contatti** |
-| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Contatti**, schede **Comunicazione** e **Indirizzi** |
-| [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **atrion › Parti › Nuovo** |
-| [Consultare le parti](kontakte-und-parteien/parteien.md) | **atrion › Parti** |
-| [Amministrazioni](organisation/verwaltungen.md) | **atrion › Amministrazione** |
-| [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **atrion › Amministrazione › Nuovo** |
-| [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Patrimonio immobiliare** |
-| [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, **Patrimonio immobiliare › Identificativi REA mancanti** |
+| [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
+| [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti** |
+| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, schede **Comunicazione** e **Indirizzi** |
+| [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **Amministrazione › Contatti › Parti › Nuovo** |
+| [Consultare le parti](kontakte-und-parteien/parteien.md) | **Amministrazione › Contatti › Parti** |
+| [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione › Mandati › Amministrazioni** |
+| [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione › Mandati › Amministrazioni › Nuovo** |
+| [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
+| [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
 | [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Autorizzazioni › Team › Nuovo** |
-| [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Amministrazione**, scheda **Utenti** |
+| [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Utenti** |
 | [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |
 | [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi |
 | [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti** |
@@ -57,7 +57,15 @@ Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di I
 
 ## Impostazioni
 
-Nessuna impostazione propria. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
+In **Impostazioni › atrion**, blocco **Numerazione**, stabilisci quale numero ricevono la prossima nuova amministrazione, il prossimo nuovo mandato e il prossimo nuovo immobile:
+
+| Impostazione | Significato |
+|---|---|
+| **Numeri di unità di gestione** | Numero della prossima nuova amministrazione (da 1 per default) |
+| **Numeri di mandato** | Numero del prossimo nuovo mandato (da 1001 per default) |
+| **Numeri di immobile** | Numero del prossimo nuovo immobile (da 1 per default) |
+
+atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
 
 ## Diritti
 

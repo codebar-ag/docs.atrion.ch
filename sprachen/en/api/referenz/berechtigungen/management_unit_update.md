@@ -31,7 +31,7 @@ Changes fields of a management unit. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
-| `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
+| `code` | string |  | Fixed technical key; without it the unit takes the next free number (start in the settings). |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Sequence |
 | `teams` | List of Value: id or code |  | The teams that work for this management unit. |

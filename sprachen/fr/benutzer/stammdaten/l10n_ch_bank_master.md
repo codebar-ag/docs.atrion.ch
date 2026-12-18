@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.12.0
+quelle: e141245
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 
@@ -36,7 +36,7 @@ L'application est livrée avec le répertoire des banques actuel et le charge lo
 |---|---|
 | Consulter et rechercher les banques par IID, nom ou BIC, avec fusions, siège principal et comptes bancaires | **Données de base › Registres › Répertoire des banques** |
 | Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Registres suisses › Répertoire des banques** |
-| Banque à partir de l'IBAN, avec avis | Compte bancaire d'un contact dans **atrion › Contacts**, onglet **Banque** |
+| Banque à partir de l'IBAN, avec avis | Compte bancaire d'un contact dans **Gérance › Contacts › Contacts**, onglet **Banque** |
 | Trouver les comptes bancaires avec une banque fusionnée, non valable ou inconnue et les QR-IBAN | Filtres dans la liste Odoo des comptes bancaires (**Contacts › Configuration › Comptes bancaires**) |
 
 Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. atrion ne fait que lister les banques sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
@@ -47,15 +47,15 @@ Les données proviennent du répertoire des banques de SIX Interbank Clearing. L
 
 ## Paramètres
 
-Sous **Paramètres › Paramètres généraux**, bloc **Répertoire suisse des banques** :
+Sous **Paramètres › Registres suisses**, bloc **Répertoire des banques** :
 
 | Paramètre | Signification |
 |---|---|
-| **Mettre à jour automatiquement le répertoire des banques** | Mise à jour mensuelle activée ou non (activée par défaut) |
+| **Mettre à jour automatiquement** | Mise à jour activée ou non (activée par défaut), quotidienne, hebdomadaire ou mensuelle (mensuelle par défaut), avec la date de la prochaine mise à jour |
 | **Mettre à jour maintenant** | Lance la mise à jour immédiatement |
-| **Téléverser un fichier** | Pour les serveurs sans accès à SIX : téléchargez vous-même le fichier du répertoire et téléversez-le ici |
 | **Mises à jour** | Le journal de toutes les exécutions avec les banques nouvelles, modifiées, fusionnées et archivées |
 
+Pour les serveurs sans accès à SIX, téléversez vous-même le fichier du répertoire dans l'app **Registres suisses**.
 Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient nettement moins de banques que le précédent ; un fichier incomplet ne vide donc jamais le répertoire.
 
 ## Droits

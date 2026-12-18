@@ -4,7 +4,7 @@ description: "Die Organisation deines Unternehmens in atrion: die Verwaltungen, 
 
 # Organisation
 
-Die **Verwaltungen** bilden ab, wie dein Unternehmen aufgebaut ist, zum Beispiel nach Filialen. Du findest sie in der App **Verwaltung** unter **Verwaltung**.
+Die **Verwaltungen** bilden ab, wie dein Unternehmen aufgebaut ist, zum Beispiel nach Filialen. Du findest sie in der App **Verwaltung** unter **Mandate › Verwaltungen**.
 
 ## So hängt alles zusammen
 

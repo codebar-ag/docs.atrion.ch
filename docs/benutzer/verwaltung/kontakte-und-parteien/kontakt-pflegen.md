@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne den Kontakt unter **atrion › Kontakte**. Name, Adresse, Sprache und Zustellweg änderst du direkt im Formular.
+1. Öffne den Kontakt unter **Verwaltung › Kontakte › Kontakte**. Name, Adresse, Sprache und Zustellweg änderst du direkt im Formular.
 
-    ![Öffne den Kontakt unter atrion › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
+    ![Öffne den Kontakt unter Verwaltung › Kontakte › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
 2. Im Reiter **Kommunikation** klickst du **Zeile hinzufügen**, wählst die **Art** (zum Beispiel Mobile) und trägst die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
 

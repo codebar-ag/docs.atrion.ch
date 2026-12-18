@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Parti**. L'elenco mostra ogni parte con numero, tipo, nome, indirizzo e membri attuali.
+1. Apri **Amministrazione › Contatti › Parti**. L'elenco mostra ogni parte con numero, tipo, nome, indirizzo e membri attuali.
 
-    ![Apri atrion › Parti](../../../assets/screenshots/parteien/01-liste.png)
+    ![Apri Amministrazione › Contatti › Parti](../../../assets/screenshots/parteien/01-liste.png)
 
 2. Apri una parte. Tipo di comunione, canale di notifica, lingua e indirizzo sono in alto; la scheda **Membri** elenca tutti i membri con **Ruolo**, **Quota**, **Membro dal** e **Membro fino al**.
 

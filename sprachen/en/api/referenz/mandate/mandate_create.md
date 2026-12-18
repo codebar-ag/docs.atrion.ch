@@ -65,5 +65,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
 | `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) | yes | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
+| `vat_liable` | boolean |  | The bookkeeping of the mandate is registered for VAT (with vat_number). |
+| `vat_liable_start` | date |  | Liable for VAT from this day; needs vat_liable. |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `vat_option` | boolean |  | Opted for VAT |
+| `vat_option` | boolean |  | Default for new properties: opted for VAT from the start of their management. |

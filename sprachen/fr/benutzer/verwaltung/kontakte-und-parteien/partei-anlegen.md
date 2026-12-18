@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **atrion › Parties** et cliquez sur **Nouveau**.
+1. Ouvrez **Gérance › Contacts › Parties** et cliquez sur **Nouveau**.
 
-    ![Ouvrez atrion › Parties et cliquez sur Nouveau](../../../assets/screenshots/partei-anlegen/01-neu.png)
+    ![Ouvrez Gérance › Contacts › Parties et cliquez sur Nouveau](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
 2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez le nom et l'adresse à laquelle vont les lettres. Dans l'onglet **Membres**, saisissez au moins deux membres, avec rôle, part et date de début. Enregistrez ensuite avec l'icône de nuage.
 

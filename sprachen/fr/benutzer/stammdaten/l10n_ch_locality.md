@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.13.0
+quelle: e141245
 description: "Localités et communes : numéros postaux, communes et districts officiels de Suisse dans atrion, mis à jour chaque mois, avec des adresses correctes."
 ---
 
@@ -36,7 +36,7 @@ L'application est livrée avec l'état actuel des répertoires et le charge lors
 | Consulter les communes avec district, canton, localités et fusions | **Données de base › Registres › Communes** |
 | Consulter les districts | **Données de base › Registres › Districts** |
 | Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Registres suisses › Localités et communes** |
-| Localité, canton et commune à partir du numéro postal | Adresse d'un contact dans **atrion › Contacts** |
+| Localité, canton et commune à partir du numéro postal | Adresse d'un contact dans **Gérance › Contacts › Contacts** |
 
 Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. atrion ne fait que lister les registres sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
@@ -44,15 +44,17 @@ Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les 
 
 ## Paramètres
 
-Sous **Paramètres › Paramètres généraux**, bloc **Registres suisses**, entrée **Localités et communes** :
+Sous **Paramètres › Registres suisses**, bloc **Localités et communes** :
 
 | Paramètre | Signification |
 |---|---|
-| **Mettre à jour automatiquement les localités et communes** | Mise à jour mensuelle activée ou non (activée par défaut) |
+| **Mettre à jour automatiquement** | Mise à jour activée ou non (activée par défaut), quotidienne, hebdomadaire ou mensuelle (mensuelle par défaut), avec la date de la prochaine mise à jour |
 | **Mettre à jour maintenant** | Lance la mise à jour immédiatement |
-| **Téléverser un fichier** | Pour les serveurs sans accès aux sources : téléchargez vous-même les fichiers de swisstopo et de l'OFS et téléversez-les ici |
 | **Mises à jour** | Le journal de toutes les exécutions avec les entrées nouvelles, modifiées et archivées |
 
+Dans le bloc **Répertoire des rues de La Poste**, vous activez la mise à jour des rues, numéros et NPA de case postale de La Poste et saisissez l'utilisateur technique et le mot de passe que La Poste vous fournit.
+
+Pour les serveurs sans accès aux sources, téléversez vous-même les fichiers de swisstopo et de l'OFS dans l'app **Registres suisses**.
 Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient nettement moins d'entrées que le précédent ; un fichier incomplet ne vide donc jamais les répertoires.
 
 ## Droits

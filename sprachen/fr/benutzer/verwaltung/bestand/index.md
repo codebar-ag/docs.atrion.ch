@@ -6,11 +6,11 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société.
 
-Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets, vacances et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
+Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
 
 Un immeuble comprend :
 
-- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Paramètres › atrion › Parc immobilier**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
+- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Paramètres › atrion › Numérotation**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
 - le **nom** : laissé vide, atrion reprend la rue et le numéro,
 - l'**adresse** : rue, numéro, NPA et localité ; atrion complète la commune et le canton à partir du répertoire des localités,
 - le **type** (habitation, commerce, mixte, stationnement, terrain à bâtir) et l'**EGRID** du registre foncier (CH et 12 chiffres),
@@ -39,7 +39,7 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
 - **Supprimer** (atrion Administrator) : à partir d'une date, aujourd'hui ou avant, avec un motif. L'occupation se termine la veille ; l'objet est ensuite «supprimé» et archivé.
 
-Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Sous **Parc immobilier › Vacance** vous voyez les vacances du jour avec motif, depuis, durée et libre dès, filtrables par motif et «plus de 3 mois». L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
+Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
 
 ## RegBL
 
@@ -47,7 +47,7 @@ Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des
 
 - **Rechercher dans le RegBL** dans le bâtiment : atrion cherche le bâtiment par son adresse (ou par son EGID, s'il est déjà saisi) et affiche les résultats, le meilleur d'abord. Avec **Reprendre** sur une ligne, atrion reprend l'EGID, l'année de construction et les étages ; ce que le RegBL ne connaît pas reste inchangé.
 - **Proposer les EWID** dans le bâtiment, dès qu'il a un EGID : atrion compare les logements du RegBL avec les objets sans EWID, selon l'étage, les pièces, la surface, le numéro de logement et la position (gauche, droite, milieu). Si une attribution est claire, atrion reprend l'EWID tout de suite et indique combien d'objets en ont reçu un. Les autres attendent sur la liste de contrôle.
-- **Parc immobilier › Identifiants RegBL manquants** montre chaque bâtiment sans EGID et chaque objet sans EWID des immeubles en brouillon ou actifs, avec la meilleure proposition et son degré de concordance. Choisissez **Reprendre**, **Écarter** (atrion redemande à la prochaine proposition) ou, pour un bâtiment sans proposition, **Rechercher**. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois.
+- Vous trouvez les bâtiments sans EGID sous **Parc immobilier › Bâtiments** avec le filtre **Sans EGID**, et les objets sans EWID sous **Parc immobilier › Objets** avec le filtre **Sans EWID**. Les programmes connectés lisent toute la liste de contrôle avec la meilleure proposition par entrée via `gwr_missing` et reprennent ou écartent les propositions avec `gwr_take` et `gwr_dismiss`. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois.
 
 Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
 

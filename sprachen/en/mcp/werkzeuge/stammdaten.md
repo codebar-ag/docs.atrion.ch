@@ -18,6 +18,7 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `building_search` | reading | atrion User | Searches buildings by filter, free text and sort. ([REST](../../api/referenz/stammdaten/building_search.md)) |
 | `building_update` | writing | atrion User | Changes fields of a building. ([REST](../../api/referenz/stammdaten/building_update.md)) |
 | `unit_gwr_suggest` | writing | atrion User | Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number. ([REST](../../api/referenz/stammdaten/unit_gwr_suggest.md)) |
+| `address_check` | reading | atrion User | Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. ([REST](../../api/referenz/stammdaten/address_check.md)) |
 | `bank_lookup_iban` | reading | atrion User | Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks. ([REST](../../api/referenz/stammdaten/bank_lookup_iban.md)) |
 | `master_data_lists` | reading | atrion User | Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag. ([REST](../../api/referenz/stammdaten/master_data_lists.md)) |
 | `zefix_lookup` | reading | atrion User | The details of one ZEFIX entry by its UID, with the legal address. ([REST](../../api/referenz/stammdaten/zefix_lookup.md)) |
@@ -50,6 +51,8 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `property_read` | reading | atrion User | Reads one property by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/property_read.md)) |
 | `property_search` | reading | atrion User | Searches properties by filter, free text and sort. ([REST](../../api/referenz/stammdaten/property_search.md)) |
 | `property_update` | writing | atrion User | Changes fields of a property. ([REST](../../api/referenz/stammdaten/property_update.md)) |
+| `street_read` | reading | atrion User | Reads one street of Swiss Post by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/street_read.md)) |
+| `street_search` | reading | atrion User | Searches streets by filter, free text and sort. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | writing | atrion User | Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
 | `unit_archive` | writing | atrion Administrator | Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
 | `unit_create` | writing | atrion User | Creates a unit. ([REST](../../api/referenz/stammdaten/unit_create.md)) |

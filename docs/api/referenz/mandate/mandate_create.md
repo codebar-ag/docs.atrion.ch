@@ -65,5 +65,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `team` | Wert: Id oder Code |  | Team, das das Mandat betreut: Id von atrion.team. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Warum das Mandat endet: Id oder Code von atrion.master.termination.reason; beim Anlegen nur zusammen mit date_end. |
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) | ja | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
+| `vat_liable` | boolean |  | Die Buchhaltung des Mandats ist für die Mehrwertsteuer registriert (mit vat_number). |
+| `vat_liable_start` | date |  | Ab diesem Tag mehrwertsteuerpflichtig; braucht vat_liable. |
 | `vat_number` | string |  | MWST-Nummer der Mandatsfirma. |
-| `vat_option` | boolean |  | MWST-Option |
+| `vat_option` | boolean |  | Standard für neue Liegenschaften: ab Beginn ihrer Verwaltung für die Mehrwertsteuer optiert. |

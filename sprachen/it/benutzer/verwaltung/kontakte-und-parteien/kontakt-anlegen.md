@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Contatti**. L'elenco mostra ogni contatto con numero, nome, NPA, località, e-mail e telefono. Fai clic su **Nuovo**.
+1. Apri **Amministrazione › Contatti › Contatti**. L'elenco mostra ogni contatto con numero, nome, NPA, località, e-mail e telefono. Fai clic su **Nuovo**.
 
-    ![Apri atrion › Contatti](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
+    ![Apri Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
 2. Per una persona lascia spento l'interruttore **Ditta** e inserisci **Nome** e **Cognome** nella scheda **Persona**; per un'azienda accendilo e inserisci il nome in alto. Sotto registri **Indirizzo**, **Lingua**, **Canale di notifica** e altri dati, e salvi con l'icona della nuvola.
 

@@ -23,5 +23,5 @@ Everyone who may edit contacts.
 ## Notes
 
 - If you enter a VAT number, the contact automatically becomes a company.
-- In **atrion › Contacts** the same switch is called **Company**.
+- In **Management › Contacts › Contacts** the same switch is called **Company**.
 - During an import you can also state whether a contact is a company.

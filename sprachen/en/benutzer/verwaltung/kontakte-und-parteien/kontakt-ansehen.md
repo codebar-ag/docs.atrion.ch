@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Contacts** and click the contact. Number, salutation and address are at the top; search key, language, notification channel, email and phone on the right.
+1. Open **Management › Contacts › Contacts** and click the contact. Number, salutation and address are at the top; search key, language, notification channel, email and phone on the right.
 
-    ![Open atrion › Contacts and click the contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
+    ![Open Management › Contacts › Contacts and click the contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
 2. The **Parties** tab shows which parties the contact is a member of, with role, share and dates.
 

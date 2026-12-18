@@ -21,7 +21,7 @@ Wird mit [atrion](../atrion.md) automatisch installiert.
 
 | Funktion | Wo |
 |---|---|
-| [Personendaten erfassen](kontakt-anlegen.md) | Kontakt in **atrion › Kontakte**, Reiter **Person**; in **Kontakte** ebenfalls Reiter **Person** |
+| [Personendaten erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**, Reiter **Person**; in **Kontakte** ebenfalls Reiter **Person** |
 | [Personendaten ansehen](kontakt-ansehen.md) | Kontakt, Reiter **Person** |
 | [Listen ansehen](../../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte**: Geschlechter, Zivilstände, Ausländerausweise |
 

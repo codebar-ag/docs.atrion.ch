@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role. Only **atrion 
 
 ## Steps
 
-1. Open **atrion › Management**. The list shows every management unit with code and name.
+1. Open **Management › Mandates › Management units**. The list shows every management unit with code and name.
 
-    ![Open atrion › Management](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Open Management › Mandates › Management units](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Open a management unit. You see name, code, address, the management company, in the **Users** and **Teams** tabs who works for it and, in the **Translations** tab, the name in all languages.
 

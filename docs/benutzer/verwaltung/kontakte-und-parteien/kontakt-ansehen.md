@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail und Telefon.
+1. Öffne **Verwaltung › Kontakte › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail und Telefon.
 
-    ![Öffne atrion › Kontakte und klicke auf den Kontakt](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
+    ![Öffne Verwaltung › Kontakte › Kontakte und klicke auf den Kontakt](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
 2. Im Reiter **Parteien** siehst du, in welchen Parteien der Kontakt Mitglied ist, mit Rolle, Anteil und Datum.
 

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.12.0
+quelle: e141245
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 
@@ -36,7 +36,7 @@ Die App bringt den aktuellen Bankenstamm mit und lädt ihn bei der Installation:
 |---|---|
 | Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Stammdaten › Register › Bankenstamm** |
 | Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Schweizer Register › Bankenstamm** |
-| Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **atrion › Kontakte**, Reiter **Bank** |
+| Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **Verwaltung › Kontakte › Kontakte**, Reiter **Bank** |
 | Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**) |
 
 Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. atrion zeigt unter **Stammdaten › Register** nur die Liste der Banken; aktualisiert wird ausschliesslich in **Schweizer Register**.
@@ -47,14 +47,15 @@ Quelle der Daten ist der Bankenstamm von SIX Interbank Clearing. Der BIC gehört
 
 ## Einstellungen
 
-Unter **Einstellungen › Allgemeine Einstellungen**, Block **Bankenstamm Schweiz**:
+Unter **Einstellungen › Schweizer Register**, Block **Bankenstamm**:
 
 | Einstellung | Bedeutung |
 |---|---|
-| **Bankenstamm automatisch aktualisieren** | Monatliche Aktualisierung ein oder aus (Standard ein) |
+| **Automatisch aktualisieren** | Aktualisierung ein oder aus (Standard ein), täglich, wöchentlich oder monatlich (Standard monatlich), mit dem Tag der nächsten Aktualisierung |
 | **Jetzt aktualisieren** | Startet die Aktualisierung sofort |
-| **Datei hochladen** | Für Server ohne Zugang zu SIX: die Datei des Bankenstamms selbst herunterladen und hier hochladen |
 | **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten, fusionierten und archivierten Banken |
+
+Für Server ohne Zugang zu SIX lädst du die Datei des Bankenstamms in der App **Schweizer Register** selbst hoch.
 
 Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutlich weniger Banken enthält als die bisherige; so macht eine unvollständige Datei den Bankenstamm nicht leer.
 

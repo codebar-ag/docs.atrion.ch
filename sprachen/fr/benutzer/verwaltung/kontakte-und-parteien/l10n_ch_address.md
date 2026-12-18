@@ -21,7 +21,7 @@ Installée automatiquement avec [atrion](../atrion.md). À l'installation, chaqu
 
 | Fonction | Où |
 |---|---|
-| [Saisir une adresse](kontakt-anlegen.md) | Contact dans **atrion › Contacts** ; dans **Contacts** onglet **Adresse suisse** |
+| [Saisir une adresse](kontakt-anlegen.md) | Contact dans **Gérance › Contacts › Contacts** ; dans **Contacts** onglet **Adresse suisse** |
 | [Gérer d'autres adresses](kontakt-pflegen.md) | Contact, onglet **Adresses** |
 | [Consulter les types d'adresse](../../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts › Types d'adresse** |
 
