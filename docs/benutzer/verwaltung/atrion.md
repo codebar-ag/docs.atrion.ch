@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.1.0
-quelle: 98b52c1
+quelle: f797ace
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
