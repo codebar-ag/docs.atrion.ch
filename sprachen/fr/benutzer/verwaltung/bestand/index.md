@@ -6,7 +6,7 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société.
 
-Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Portefeuille** ne montrent alors que ses immeubles, bâtiments, objets, vacances et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au portefeuille. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
+Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets, vacances et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
 
 Un immeuble comprend :
 
@@ -27,7 +27,7 @@ Les objets sont les appartements, bureaux, magasins, places de parc et tout ce q
 
 ## Propriété
 
-Dans l'onglet **Propriété** de l'immeuble, **Ajouter un propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Portefeuille › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+Dans l'onglet **Propriété** de l'immeuble, **Ajouter un propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Parc immobilier › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter un propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
@@ -39,7 +39,7 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
 - **Supprimer** (atrion Administrator) : à partir d'une date, aujourd'hui ou avant, avec un motif. L'occupation se termine la veille ; l'objet est ensuite «supprimé» et archivé.
 
-Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Sous **Portefeuille › Vacance** vous voyez les vacances du jour avec motif, depuis, durée et libre dès, filtrables par motif et «plus de 3 mois». L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
+Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Sous **Parc immobilier › Vacance** vous voyez les vacances du jour avec motif, depuis, durée et libre dès, filtrables par motif et «plus de 3 mois». L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
 
 ## Statut
 
