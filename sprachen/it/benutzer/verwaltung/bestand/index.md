@@ -27,6 +27,8 @@ Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affi
 
 Nella scheda **Proprietà** dell'immobile, **Aggiungi proprietà** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Tutte le proprietà sono elencate in **Portafoglio › Proprietà**. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
 
+Per una vendita o una successione scelga **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifica. Con due eredi, aggiunga il secondo in seguito con **Aggiungi proprietà**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
+
 ## Sfitto e occupazione
 
 Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta ogni giorno. Finché non ci sono contratti di locazione, si tratta di uno **sfitto** con un motivo: prima locazione, ristrutturazione, sfitto, non affittabile o uso proprio. Il primo sfitto inizia con l'immobile (in bozza) oppure oggi; il motivo è «sfitto», per una nuova costruzione scelga «prima locazione».
