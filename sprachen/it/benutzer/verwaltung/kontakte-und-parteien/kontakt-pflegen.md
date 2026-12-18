@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri il contatto sotto **atrion › Contatti**. Modifichi nome, indirizzo, lingua e canale di notifica direttamente nel modulo.
+1. Apri il contatto sotto **Amministrazione › Contatti › Contatti**. Modifichi nome, indirizzo, lingua e canale di notifica direttamente nel modulo.
 
-    ![Apri il contatto sotto atrion › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
+    ![Apri il contatto sotto Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
 2. Nella scheda **Comunicazione** fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con l'icona della nuvola.
 

@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrio
 
 ## Passaggi
 
-1. Apri **atrion › Amministrazione**. L'elenco mostra ogni amministrazione con codice e nome.
+1. Apri **Amministrazione › Mandati › Amministrazioni**. L'elenco mostra ogni amministrazione con codice e nome.
 
-    ![Apri atrion › Amministrazione](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Apri Amministrazione › Mandati › Amministrazioni](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Apri un'amministrazione. Vedi nome, codice, indirizzo, la società di amministrazione, nelle schede **Utenti** e **Team** chi lavora per essa e, nella scheda **Traduzioni**, il nome in tutte le lingue.
 

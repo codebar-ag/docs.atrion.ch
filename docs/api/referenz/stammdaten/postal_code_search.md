@@ -26,4 +26,4 @@ Sucht Postleitzahlen nach Filter, Freitext und Sortierung. Gibt eine Seite und e
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[zip]`, `filter[additional_number]`, `filter[name]`, `filter[canton]`, `filter[country]`, `filter[municipality]`, `filter[language]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[zip]`, `filter[additional_number]`, `filter[name]`, `filter[source]`, `filter[zip_type]`, `filter[canton]`, `filter[country]`, `filter[municipality]`, `filter[language]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

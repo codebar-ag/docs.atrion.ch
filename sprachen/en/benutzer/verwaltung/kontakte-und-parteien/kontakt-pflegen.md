@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open the contact under **atrion › Contacts**. You change name, address, language and notification channel directly in the form.
+1. Open the contact under **Management › Contacts › Contacts**. You change name, address, language and notification channel directly in the form.
 
-    ![Open the contact under atrion › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
+    ![Open the contact under Management › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
 2. In the **Communication** tab, click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
 

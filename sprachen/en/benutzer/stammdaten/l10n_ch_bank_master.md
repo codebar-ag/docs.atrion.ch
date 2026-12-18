@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.12.0
+quelle: e141245
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 
@@ -36,7 +36,7 @@ The app comes with the current bank master and loads it at installation: a new o
 |---|---|
 | View and search banks by IID, name or BIC, with mergers, headquarters and bank accounts | **Master data › Registers › Bank master** |
 | Log of the updates, start an update by hand, upload a file | **Swiss registers › Bank master** |
-| Bank from the IBAN, with notice | Bank account of a contact in **atrion › Contacts**, tab **Bank** |
+| Bank from the IBAN, with notice | Bank account of a contact in **Management › Contacts › Contacts**, tab **Bank** |
 | Find bank accounts with a merged, invalid or unknown bank and QR-IBANs | Filters in the Odoo list of bank accounts (**Contacts › Configuration › Bank Accounts**) |
 
 Only Settings administrators see the app **Swiss registers** on the home screen. atrion only lists the banks under **Master data › Registers**; updating happens in **Swiss registers** only.
@@ -47,15 +47,15 @@ The data comes from the bank master of SIX Interbank Clearing. The BIC is owned 
 
 ## Settings
 
-Under **Settings › General Settings**, block **Swiss bank master**:
+Under **Settings › Swiss registers**, block **Bank master**:
 
 | Setting | Meaning |
 |---|---|
-| **Update the bank master automatically** | Monthly update on or off (on by default) |
+| **Update automatically** | Update on or off (on by default), daily, weekly or monthly (monthly by default), with the date of the next update |
 | **Update now** | Starts the update right away |
-| **Upload file** | For servers without access to SIX: download the bank master file yourself and upload it here |
 | **Updates** | The log of all runs with new, changed, merged and archived banks |
 
+For servers without access to SIX, upload the bank master file yourself in the **Swiss registers** app.
 An update stops without changing anything if the new file holds clearly fewer banks than the previous one; an incomplete file therefore never empties the bank master.
 
 ## Access rights

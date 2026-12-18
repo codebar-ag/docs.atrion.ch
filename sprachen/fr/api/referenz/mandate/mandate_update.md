@@ -60,5 +60,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Ne change qu'en brouillon. |
 | `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) |  | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
+| `vat_liable` | boolean |  | La comptabilité du mandat est immatriculée à la TVA (avec vat_number). |
+| `vat_liable_start` | date |  | Assujetti à la TVA à partir de ce jour ; nécessite vat_liable. |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `vat_option` | boolean |  | Option TVA |
+| `vat_option` | boolean |  | Valeur par défaut des nouveaux immeubles : option pour la TVA dès le début de leur gérance. |

@@ -12,9 +12,9 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Management**. The list shows every management unit with its people and teams. Open the management unit.
+1. Open **Management › Mandates › Management units**. The list shows every management unit with its people and teams. Open the management unit.
 
-    ![Open atrion › Management](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
+    ![Open Management › Mandates › Management units](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
 2. In the **Users** tab you add people with **Add a line** or remove them. The **Teams** tab shows the teams that work for the management unit. Save with the cloud icon.
 

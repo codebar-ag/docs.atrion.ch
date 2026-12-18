@@ -21,7 +21,7 @@ Wird mit [atrion](../atrion.md) automatisch installiert.
 
 | Funktion | Wo |
 |---|---|
-| [Firmendaten erfassen](kontakt-anlegen.md) | Kontakt in **atrion › Kontakte**, Reiter **Firma**; in **Kontakte** bei der Funktion |
+| [Firmendaten erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**, Reiter **Firma**; in **Kontakte** bei der Funktion |
 | [Firmendaten ansehen](kontakt-ansehen.md) | Kontakt, Reiter **Firma** |
 | [Rechtsformen ansehen](../../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte › Rechtsformen** |
 

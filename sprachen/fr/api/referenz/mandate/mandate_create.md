@@ -65,5 +65,7 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Pourquoi le mandat prend fin : id ou code de atrion.master.termination.reason ; à la création uniquement avec date_end. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) | oui | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
+| `vat_liable` | boolean |  | La comptabilité du mandat est immatriculée à la TVA (avec vat_number). |
+| `vat_liable_start` | date |  | Assujetti à la TVA à partir de ce jour ; nécessite vat_liable. |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |
-| `vat_option` | boolean |  | Option TVA |
+| `vat_option` | boolean |  | Valeur par défaut des nouveaux immeubles : option pour la TVA dès le début de leur gérance. |

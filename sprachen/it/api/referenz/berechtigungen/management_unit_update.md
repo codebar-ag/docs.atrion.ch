@@ -31,7 +31,7 @@ Modifica campi dell'amministrazione. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
-| `code` | string |  | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `code` | string |  | Chiave tecnica fissa; senza di essa l'amministrazione riceve il prossimo numero libero (valore iniziale nelle impostazioni). |
 | `name` | string |  | Nome |
 | `sequence` | integer |  | Sequenza |
 | `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |

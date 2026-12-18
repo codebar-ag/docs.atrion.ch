@@ -1,16 +1,16 @@
 ---
-description: "Der Bestand in atrion: Liegenschaften und Gebäude eines Mandats mit Nummer, Adresse, EGRID, EGID, Mehrwertsteuer-Option und Lebenslauf."
+description: "Das Portfolio in atrion: Liegenschaften und Gebäude eines Mandats mit Nummer, Adresse, EGRID, EGID, Mehrwertsteuer-Option und Lebenslauf."
 ---
 
-# Bestand
+# Portfolio
 
-Im Menü **Bestand › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst nur die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast.
+Im Menü **Portfolio › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst nur die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast.
 
-Wähle oben rechts im Firmenwechsler ein Mandat (es erscheint als «Nummer · Name»), dann zeigen alle Listen unter **Bestand** nur dessen Liegenschaften, Gebäude, Objekte, Leerstände und Eigentum, und eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt zum Bestand. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
+Wähle oben rechts im Firmenwechsler ein Mandat (es erscheint als «Nummer · Name»), dann zeigen alle Listen unter **Portfolio** nur dessen Liegenschaften, Gebäude, Objekte und Eigentum, und eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt ins Portfolio. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
 
 Zu einer Liegenschaft gehören:
 
-- die **Nummer**: atrion schlägt die nächste freie Nummer vor (ab 1, der Startwert lässt sich unter **Einstellungen › atrion › Bestand** ändern), du kannst sie überschreiben; jede Nummer gibt es nur einmal,
+- die **Nummer**: atrion schlägt die nächste freie Nummer vor (ab 1, den Startwert änderst du unter **Einstellungen › atrion › Nummernvergabe**), du kannst sie überschreiben; jede Nummer gibt es nur einmal,
 - der **Name**: ohne Eingabe setzt atrion Strasse und Hausnummer ein,
 - die **Adresse**: Strasse, Hausnummer, PLZ und Ort; Gemeinde und Kanton ergänzt atrion aus dem Ortsverzeichnis,
 - die **Art** (Wohnen, Gewerbe, gemischt, Parkierung, Bauland) und die **EGRID** aus dem Grundbuch (CH und 12 Ziffern),
@@ -19,15 +19,15 @@ Zu einer Liegenschaft gehören:
 
 ## Gebäude
 
-Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Bestand › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein Gebäude hat Name, Adresse, die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID schreibgeschützt. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren.
+Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Portfolio › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein Gebäude hat Name, Adresse, die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID schreibgeschützt. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren.
 
 ## Objekte
 
-Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Bestand › Objekte**. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an.
+Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Portfolio › Objekte**. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an.
 
 ## Eigentum
 
-Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Eigentum hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Alle Eigentumsverhältnisse siehst du unter **Bestand › Eigentum**. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
+Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Eigentum hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Alle Eigentumsverhältnisse siehst du unter **Portfolio › Eigentum**. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
 
 Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Eigentum hinzufügen**. Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
 
@@ -39,7 +39,7 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.
 - **Aufheben** (atrion Administrator): ab einem Datum, heute oder früher, mit Grund. Die Belegung endet am Vortag, das Objekt ist danach «aufgehoben» und archiviert.
 
-Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Aufheben «aufgehoben»). Unter **Bestand › Leerstand** siehst du die heutigen Leerstände mit Grund, seit, Dauer und frei ab, filterbar nach Grund und «länger als 3 Monate». Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag.
+Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Aufheben «aufgehoben»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag.
 
 ## GWR
 
@@ -47,7 +47,7 @@ Die EGID der Gebäude und die EWID der Wohnungen holst du aus dem eidgenössisch
 
 - **Im GWR suchen** im Gebäude: atrion sucht das Gebäude über die Adresse (oder über die EGID, falls schon eingetragen) und zeigt die Treffer, der beste zuerst. Mit **Übernehmen** in einer Zeile setzt atrion EGID, Baujahr und Geschosse; was das GWR nicht kennt, bleibt, wie es ist.
 - **EWID vorschlagen** im Gebäude, sobald es eine EGID hat: atrion vergleicht die Wohnungen im GWR mit den Objekten ohne EWID, nach Geschoss, Zimmern, Fläche, Wohnungsnummer und Lage (links, rechts, Mitte). Ist eine Zuordnung eindeutig, übernimmt atrion die EWID sofort und meldet, wie viele Objekte eine bekommen haben. Die übrigen warten auf der Prüfliste.
-- **Bestand › Fehlende GWR-Kennungen** zeigt jedes Gebäude ohne EGID und jedes Objekt ohne EWID in Liegenschaften im Entwurf oder aktiv, mit dem besten Vorschlag und dessen Übereinstimmung. Du wählst **Übernehmen**, **Verwerfen** (dann fragt atrion beim nächsten Vorschlag wieder) oder bei einem Gebäude ohne Vorschlag **Suchen**. Eine EWID, die im Gebäude inzwischen vergeben ist, übernimmt atrion nicht ein zweites Mal.
+- Gebäude ohne EGID und Objekte ohne EWID findest du unter **Portfolio › Gebäude** mit dem Filter **Ohne EGID** und unter **Portfolio › Objekte** mit dem Filter **Ohne EWID**. Angebundene Programme lesen die ganze Prüfliste mit dem besten Vorschlag je Eintrag über `gwr_missing` und übernehmen oder verwerfen Vorschläge mit `gwr_take` und `gwr_dismiss`. Eine EWID, die im Gebäude inzwischen vergeben ist, übernimmt atrion nicht ein zweites Mal.
 
 Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt sich atrion einen Tag lang.
 

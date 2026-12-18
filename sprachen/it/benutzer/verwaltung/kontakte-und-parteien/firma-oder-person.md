@@ -23,5 +23,5 @@ Tutte le persone che possono modificare i contatti.
 ## Note
 
 - Se inserisci un numero IVA, il contatto diventa automaticamente un'azienda.
-- In **atrion › Contatti** lo stesso interruttore si chiama **Ditta**.
+- In **Amministrazione › Contatti › Contatti** lo stesso interruttore si chiama **Ditta**.
 - Durante un'importazione puoi anche indicare se un contatto è un'azienda.

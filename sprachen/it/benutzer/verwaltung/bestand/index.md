@@ -6,11 +6,11 @@ description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato co
 
 Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società.
 
-Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti, sfitti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
+Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
 
 Un immobile comprende:
 
-- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Patrimonio immobiliare**), puoi sovrascriverlo; ogni numero esiste una sola volta,
+- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Numerazione**), puoi sovrascriverlo; ogni numero esiste una sola volta,
 - il **nome**: se resta vuoto, atrion usa via e numero civico,
 - l'**indirizzo**: via, numero civico, NPA e località; atrion completa comune e cantone dal registro delle località,
 - il **tipo** (abitazione, commercio, misto, parcheggio, terreno edificabile) e l'**EGRID** del registro fondiario (CH e 12 cifre),
@@ -39,7 +39,7 @@ Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta
 - **Correggi** sull'occupazione: motivo, inizio, previsto fino al e libero dal di un inserimento errato, con una nota per la cronologia. L'occupazione precedente segue il nuovo inizio, non si crea nessun vuoto.
 - **Sopprimi** (atrion Administrator): da una data, oggi o prima, con un motivo. L'occupazione termina il giorno prima; l'oggetto è poi «soppresso» e archiviato.
 
-Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo la soppressione «soppresso»). In **Patrimonio immobiliare › Sfitto** vedi gli sfitti di oggi con motivo, dal, durata e libero dal, filtrabili per motivo e «più di 3 mesi». L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno.
+Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo la soppressione «soppresso»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno.
 
 ## REA
 
@@ -47,7 +47,7 @@ Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale de
 
 - **Cerca nel REA** nell'edificio: atrion cerca l'edificio tramite l'indirizzo (o tramite l'EGID, se già inserito) e mostra i risultati, il migliore per primo. Con **Riprendere** in una riga, atrion imposta EGID, anno di costruzione e piani; ciò che il REA non conosce resta com'è.
 - **Proporre gli EWID** nell'edificio, appena ha un EGID: atrion confronta le abitazioni del REA con gli oggetti senza EWID, per piano, locali, superficie, numero dell'abitazione e posizione (sinistra, destra, centro). Se un'attribuzione è chiara, atrion riprende subito l'EWID e ti dice quanti oggetti ne hanno ricevuto uno. Gli altri attendono nella lista di controllo.
-- **Patrimonio immobiliare › Identificativi REA mancanti** mostra ogni edificio senza EGID e ogni oggetto senza EWID negli immobili in bozza o attivi, con la proposta migliore e quanto corrisponde. Scegli **Riprendere**, **Scartare** (atrion chiede di nuovo con la prossima proposta) oppure, per un edificio senza proposta, **Cercare**. Un EWID nel frattempo già assegnato nell'edificio non viene ripreso una seconda volta.
+- Gli edifici senza EGID li trovi in **Patrimonio immobiliare › Edifici** con il filtro **Senza EGID**, gli oggetti senza EWID in **Patrimonio immobiliare › Oggetti** con il filtro **Senza EWID**. I programmi collegati leggono l'intera lista di controllo con la proposta migliore per voce tramite `gwr_missing` e riprendono o scartano le proposte con `gwr_take` e `gwr_dismiss`. Un EWID nel frattempo già assegnato nell'edificio non viene ripreso una seconda volta.
 
 Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
 

@@ -47,6 +47,8 @@ Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `street` | string | sì | Via. |
 | `tax_value` | number |  | Valore fiscale nella valuta del mandato. |
 | `type` | Valore: id o codice (`residential`, `commercial`, `mixed`, `parking`, `land`) | sì | Tipo di immobile: id o codice di atrion.master.property.type. |
+| `vat_option_art22` | boolean |  | Opzione vera e propria secondo l'art. 22 LIVA («echt optiert» in Rimo R5); richiede vat_option_start. |
 | `vat_option_end` | date |  | Opzione per l'IVA fino a questo giorno; vuoto finché dura. |
+| `vat_option_full` | boolean |  | L'opzione copre l'intero immobile: quota d'imposta precedente 100 %; richiede vat_option_start. |
 | `vat_option_start` | date |  | Opzione per l'IVA da questo giorno (art. 22 LIVA). |
 | `zip` | string | sì | NPA. |

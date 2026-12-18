@@ -30,7 +30,7 @@ Creates a management unit. With dry_run it only checks and returns all errors.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
-| `code` | string | yes | Fixed technical key; REST, MCP and the importer refer to the value by it. |
+| `code` | string |  | Fixed technical key; without it the unit takes the next free number (start in the settings). |
 | `import_date` | date-time |  | Imported on |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |

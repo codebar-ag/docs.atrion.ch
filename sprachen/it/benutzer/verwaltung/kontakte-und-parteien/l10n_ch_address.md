@@ -21,7 +21,7 @@ Installata automaticamente con [atrion](../atrion.md). All'installazione ogni co
 
 | Funzione | Dove |
 |---|---|
-| [Inserire un indirizzo](kontakt-anlegen.md) | Contatto in **atrion › Contatti**; in **Contatti** scheda **Indirizzo svizzero** |
+| [Inserire un indirizzo](kontakt-anlegen.md) | Contatto in **Amministrazione › Contatti › Contatti**; in **Contatti** scheda **Indirizzo svizzero** |
 | [Gestire altri indirizzi](kontakt-pflegen.md) | Contatto, scheda **Indirizzi** |
 | [Vedere i tipi di indirizzo](../../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti › Tipi di indirizzo** |
 

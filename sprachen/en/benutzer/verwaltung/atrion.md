@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.3
-quelle: 0eb9d9f
+quelle: e141245
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -15,7 +15,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **Management** | Overview (the app opens on it), mandates, portfolio, parties, contacts and management units |
+| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units, ownership), **Contacts** (contacts and parties) and **Settings** |
 | **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
 
@@ -28,24 +28,24 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | Feature | Where |
 |---|---|
 | [Overview](uebersicht.md) | **Management › Overview**, the start page of the app |
-| [Finding mandates](mandate/mandate-finden.md) | **atrion › Mandates** |
-| [Creating a mandate](mandate/mandat-anlegen.md) | **atrion › Mandates › New** |
+| [Finding mandates](mandate/mandate-finden.md) | **Management › Mandates › Mandates** |
+| [Creating a mandate](mandate/mandat-anlegen.md) | **Management › Mandates › Mandates › New** |
 | [Activating a mandate](mandate/mandat-aktivieren.md) | **Activate** button in the mandate |
 | [Terminating a mandate](mandate/mandat-kuendigen.md) | **Terminate** and **Take back termination** buttons in the mandate |
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
-| [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Contacts › New** |
-| [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Contacts** |
-| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Contacts**, tabs **Communication** and **Addresses** |
-| [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **atrion › Parties › New** |
-| [Viewing parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
-| [Management units](organisation/verwaltungen.md) | **atrion › Management** |
-| [Creating a management unit](organisation/verwaltung-anlegen.md) | **atrion › Management › New** |
-| [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Portfolio** |
-| [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR** and **Propose EWIDs** in the building, **Portfolio › Missing GWR ids** |
+| [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
+| [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts** |
+| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, tabs **Communication** and **Addresses** |
+| [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **Management › Contacts › Parties › New** |
+| [Viewing parties](kontakte-und-parteien/parteien.md) | **Management › Contacts › Parties** |
+| [Management units](organisation/verwaltungen.md) | **Management › Mandates › Management units** |
+| [Creating a management unit](organisation/verwaltung-anlegen.md) | **Management › Mandates › Management units › New** |
+| [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
+| [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR** and **Propose EWIDs** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
 | [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |
 | [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Permissions › Teams › New** |
-| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Management**, **Users** tab |
+| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Management › Mandates › Management units**, **Users** tab |
 | [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists |
 | [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** |
@@ -57,7 +57,15 @@ Everything you do in the interface, connected programs and AI assistants can do 
 
 ## Settings
 
-None of its own. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
+Under **Settings › atrion**, block **Numbering**, you set which number the next new management unit, mandate and property gets:
+
+| Setting | Meaning |
+|---|---|
+| **Management unit numbers** | Number of the next new management unit (from 1 by default) |
+| **Mandate numbers** | Number of the next new mandate (from 1001 by default) |
+| **Property numbers** | Number of the next new property (from 1 by default) |
+
+atrion skips numbers already in use. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
 
 ## Access rights
 

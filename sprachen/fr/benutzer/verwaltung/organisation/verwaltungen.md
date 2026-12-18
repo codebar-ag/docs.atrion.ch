@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul *
 
 ## Étapes
 
-1. Ouvrez **atrion › Gérance**. La liste montre chaque gérance avec code et nom.
+1. Ouvrez **Gérance › Mandats › Gérances**. La liste montre chaque gérance avec code et nom.
 
-    ![Ouvrez atrion › Gérance](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Ouvrez Gérance › Mandats › Gérances](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Ouvrez une gérance. Vous voyez le nom, le code, l'adresse, la société de gérance, dans les onglets **Utilisateurs** et **Équipes** qui travaille pour elle et, dans l'onglet **Traductions**, le nom dans toutes les langues.
 

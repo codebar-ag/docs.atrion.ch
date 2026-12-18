@@ -27237,7 +27237,7 @@
                 "type": "null"
                }
               ],
-              "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+              "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
               "title": "Code"
              },
              "id": {
@@ -27526,7 +27526,7 @@
           "x-atrion-resource": "res.partner"
          },
          "code": {
-          "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+          "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
           "title": "Code",
           "type": "string"
          },
@@ -27599,7 +27599,6 @@
          }
         },
         "required": [
-         "code",
          "name"
         ],
         "type": "object"
@@ -27668,7 +27667,7 @@
              "type": "null"
             }
            ],
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
            "title": "Code"
           },
           "id": {
@@ -27950,7 +27949,7 @@
              "type": "null"
             }
            ],
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
            "title": "Code"
           },
           "id": {
@@ -28223,7 +28222,7 @@
           "x-atrion-resource": "res.partner"
          },
          "code": {
-          "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+          "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
           "title": "Code",
           "type": "string"
          },
@@ -28322,7 +28321,7 @@
                "type": "null"
               }
              ],
-             "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+             "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
              "title": "Code"
             },
             "id": {
@@ -28629,7 +28628,7 @@
              "type": "null"
             }
            ],
-           "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+           "description": "Fixed technical key; without it the unit takes the next free number (start in the settings).",
            "title": "Code"
           },
           "id": {
@@ -28962,6 +28961,24 @@
       "description": "Filter on vat_option; other operators as filter[vat_option][<operator>]: =. Several values for 'in' separated by commas.",
       "in": "query",
       "name": "filter[vat_option]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on vat_liable; other operators as filter[vat_liable][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[vat_liable]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on vat_liable_start; other operators as filter[vat_liable_start][<operator>]: <=, >=, is_null. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[vat_liable_start]",
       "required": false,
       "schema": {
        "type": "string"
@@ -29593,6 +29610,24 @@
               "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
               "title": "Mandate type"
              },
+             "vat_liable": {
+              "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+              "title": "Liable for VAT",
+              "type": "boolean"
+             },
+             "vat_liable_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Liable for VAT from this day; needs vat_liable.",
+              "title": "Liable for VAT from"
+             },
              "vat_number": {
               "anyOf": [
                {
@@ -29606,7 +29641,7 @@
               "title": "Tax ID"
              },
              "vat_option": {
-              "description": "Opted for VAT",
+              "description": "Default for new properties: opted for VAT from the start of their management.",
               "title": "Opted for VAT",
               "type": "boolean"
              },
@@ -29638,6 +29673,8 @@
              "team",
              "management_scope",
              "vat_option",
+             "vat_liable",
+             "vat_liable_start",
              "vat_number",
              "lang",
              "retention_years",
@@ -30323,13 +30360,24 @@
           },
           "x-atrion-resource": "atrion.master.mandate.type"
          },
+         "vat_liable": {
+          "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+          "title": "Liable for VAT",
+          "type": "boolean"
+         },
+         "vat_liable_start": {
+          "description": "Liable for VAT from this day; needs vat_liable.",
+          "format": "date",
+          "title": "Liable for VAT from",
+          "type": "string"
+         },
          "vat_number": {
           "description": "VAT number of the mandate company.",
           "title": "Tax ID",
           "type": "string"
          },
          "vat_option": {
-          "description": "Opted for VAT",
+          "description": "Default for new properties: opted for VAT from the start of their management.",
           "title": "Opted for VAT",
           "type": "boolean"
          }
@@ -30862,6 +30910,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -30875,7 +30941,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -30907,6 +30973,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -31501,6 +31569,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -31514,7 +31600,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -31546,6 +31632,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -32132,13 +32220,24 @@
           },
           "x-atrion-resource": "atrion.master.mandate.type"
          },
+         "vat_liable": {
+          "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+          "title": "Liable for VAT",
+          "type": "boolean"
+         },
+         "vat_liable_start": {
+          "description": "Liable for VAT from this day; needs vat_liable.",
+          "format": "date",
+          "title": "Liable for VAT from",
+          "type": "string"
+         },
          "vat_number": {
           "description": "VAT number of the mandate company.",
           "title": "Tax ID",
           "type": "string"
          },
          "vat_option": {
-          "description": "Opted for VAT",
+          "description": "Default for new properties: opted for VAT from the start of their management.",
           "title": "Opted for VAT",
           "type": "boolean"
          }
@@ -32660,6 +32759,24 @@
              "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
              "title": "Mandate type"
             },
+            "vat_liable": {
+             "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+             "title": "Liable for VAT",
+             "type": "boolean"
+            },
+            "vat_liable_start": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Liable for VAT from this day; needs vat_liable.",
+             "title": "Liable for VAT from"
+            },
             "vat_number": {
              "anyOf": [
               {
@@ -32673,7 +32790,7 @@
              "title": "Tax ID"
             },
             "vat_option": {
-             "description": "Opted for VAT",
+             "description": "Default for new properties: opted for VAT from the start of their management.",
              "title": "Opted for VAT",
              "type": "boolean"
             },
@@ -32705,6 +32822,8 @@
             "team",
             "management_scope",
             "vat_option",
+            "vat_liable",
+            "vat_liable_start",
             "vat_number",
             "lang",
             "retention_years",
@@ -33324,6 +33443,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -33337,7 +33474,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -33369,6 +33506,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -33983,6 +34122,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -33996,7 +34153,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -34028,6 +34185,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -34642,6 +34801,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -34655,7 +34832,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -34687,6 +34864,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -35374,6 +35553,24 @@
            "description": "Kind of property management: id or code of atrion.master.mandate.type; changes only in draft.",
            "title": "Mandate type"
           },
+          "vat_liable": {
+           "description": "The bookkeeping of the mandate is registered for VAT (with vat_number).",
+           "title": "Liable for VAT",
+           "type": "boolean"
+          },
+          "vat_liable_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Liable for VAT from this day; needs vat_liable.",
+           "title": "Liable for VAT from"
+          },
           "vat_number": {
            "anyOf": [
             {
@@ -35387,7 +35584,7 @@
            "title": "Tax ID"
           },
           "vat_option": {
-           "description": "Opted for VAT",
+           "description": "Default for new properties: opted for VAT from the start of their management.",
            "title": "Opted for VAT",
            "type": "boolean"
           },
@@ -35419,6 +35616,8 @@
           "team",
           "management_scope",
           "vat_option",
+          "vat_liable",
+          "vat_liable_start",
           "vat_number",
           "lang",
           "retention_years",
@@ -49957,6 +50156,280 @@
     "x-atrion-version": 1
    }
   },
+  "/op/address.check": {
+   "post": {
+    "description": "Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing.",
+    "operationId": "address_check",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer.",
+      "in": "header",
+      "name": "atrion-Import-Run",
+      "required": false,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "description": "The addresses, at most 500.",
+          "items": {
+           "additionalProperties": false,
+           "description": "An address in Switzerland or Liechtenstein.",
+           "properties": {
+            "house_number": {
+             "description": "House number with its suffix, e.g. 12a.",
+             "maxLength": 32,
+             "type": "string"
+            },
+            "street": {
+             "description": "Street or building name, without number.",
+             "maxLength": 256,
+             "type": "string"
+            },
+            "zip": {
+             "description": "Postcode.",
+             "maxLength": 16,
+             "type": "string"
+            }
+           },
+           "required": [
+            "street",
+            "zip"
+           ],
+           "type": "object"
+          },
+          "maxItems": 500,
+          "type": "array"
+         }
+        },
+        "required": [
+         "items"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "items": {
+           "description": "One entry per address.",
+           "items": {
+            "additionalProperties": false,
+            "description": "The result, in the order of the input.",
+            "properties": {
+             "candidates": {
+              "description": "Other streets that come close.",
+              "items": {
+               "additionalProperties": false,
+               "description": "A street as Swiss Post knows it.",
+               "properties": {
+                "city": {
+                 "description": "Locality of the postcode.",
+                 "type": "string"
+                },
+                "street": {
+                 "description": "Street or building name as Swiss Post writes it.",
+                 "type": "string"
+                },
+                "zip": {
+                 "description": "Postcode of the street.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "street",
+                "zip",
+                "city"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "house_number_status": {
+              "description": "confirmed: Swiss Post delivers to it; unknown: not at that street; missing: none given; not_checked: no street found.",
+              "enum": [
+               "confirmed",
+               "unknown",
+               "missing",
+               "not_checked"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+               "confirmed": "confirmed",
+               "missing": "missing",
+               "not_checked": "not_checked",
+               "unknown": "unknown"
+              }
+             },
+             "street_status": {
+              "description": "confirmed: as written; corrected: another spelling of a street of this postcode (see suggestion); other_zip: the street exists only under another postcode (see candidates); unknown; missing: no street given.",
+              "enum": [
+               "confirmed",
+               "corrected",
+               "other_zip",
+               "unknown",
+               "missing"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+               "confirmed": "confirmed",
+               "corrected": "corrected",
+               "missing": "missing",
+               "other_zip": "other_zip",
+               "unknown": "unknown"
+              }
+             },
+             "suggestion": {
+              "anyOf": [
+               {
+                "additionalProperties": false,
+                "properties": {
+                 "city": {
+                  "description": "Locality of the postcode.",
+                  "type": "string"
+                 },
+                 "house_number": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "House number as given."
+                 },
+                 "street": {
+                  "description": "Street or building name as Swiss Post writes it.",
+                  "type": "string"
+                 },
+                 "zip": {
+                  "description": "Postcode of the street.",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "street",
+                 "zip",
+                 "city"
+                ],
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "The address as Swiss Post writes it."
+             },
+             "valid": {
+              "description": "Postcode known, street confirmed or corrected and house number confirmed.",
+              "type": "boolean"
+             },
+             "zip_status": {
+              "description": "official: in the official directory of localities; post: only Swiss Post knows it (PO box, company); unknown: neither.",
+              "enum": [
+               "official",
+               "post",
+               "unknown"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+               "official": "official",
+               "post": "post",
+               "unknown": "unknown"
+              }
+             }
+            },
+            "required": [
+             "zip_status",
+             "street_status",
+             "house_number_status",
+             "valid",
+             "candidates"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses.",
+    "tags": [
+     "master_data"
+    ],
+    "x-atrion-group": "atrion.group_user",
+    "x-atrion-operation": "address.check",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
   "/op/bank.lookup_iban": {
    "post": {
     "description": "Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks. Changes nothing.",
@@ -50831,6 +51304,238 @@
     ],
     "x-atrion-group": "atrion.group_user",
     "x-atrion-operation": "bank.lookup_iban",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/communication.normalize": {
+   "post": {
+    "description": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case. Changes nothing.",
+    "operationId": "communication_normalize",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer.",
+      "in": "header",
+      "name": "atrion-Import-Run",
+      "required": false,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "description": "The values, at most 500.",
+          "items": {
+           "additionalProperties": false,
+           "description": "A value to check.",
+           "properties": {
+            "country": {
+             "anyOf": [
+              {
+               "description": "Id of the value.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              {
+               "description": "Code of the value.",
+               "type": "string"
+              },
+              {
+               "description": "A value as the API shows it; only id counts.",
+               "properties": {
+                "id": {
+                 "description": "Id of the value.",
+                 "minimum": 1,
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "type": "object"
+              }
+             ],
+             "description": "Country of the contact, its id or ISO 3166 code; formats a number without country code. Default CH.",
+             "x-atrion-resource": "res.country"
+            },
+            "type": {
+             "anyOf": [
+              {
+               "description": "Id of the value.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              {
+               "description": "Code of the value.",
+               "enum": [
+                "phone_private",
+                "phone_business",
+                "mobile",
+                "email",
+                "website",
+                "fax"
+               ],
+               "type": "string"
+              },
+              {
+               "description": "A value as the API shows it; only id counts.",
+               "properties": {
+                "id": {
+                 "description": "Id of the value.",
+                 "minimum": 1,
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "type": "object"
+              }
+             ],
+             "description": "Kind of entry: id or code of atrion.master.communication.type, e.g. mobile or email.",
+             "x-atrion-labels": {
+              "email": "Email",
+              "fax": "Fax",
+              "mobile": "Mobile",
+              "phone_business": "Phone business",
+              "phone_private": "Phone private",
+              "website": "Website"
+             },
+             "x-atrion-resource": "atrion.master.communication.type"
+            },
+            "value": {
+             "description": "Number, email or web address as entered.",
+             "maxLength": 256,
+             "type": "string"
+            }
+           },
+           "required": [
+            "type",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 500,
+          "type": "array"
+         }
+        },
+        "required": [
+         "items"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "items": {
+           "description": "One entry per value.",
+           "items": {
+            "additionalProperties": false,
+            "description": "The checked value, in the order of the input.",
+            "properties": {
+             "error": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Why atrion does not take it; null when valid."
+             },
+             "valid": {
+              "description": "True when atrion takes the value.",
+              "type": "boolean"
+             },
+             "value": {
+              "description": "The value as atrion stores it: a number in E.164, an email address in lower case.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "valid"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.",
+    "tags": [
+     "parties"
+    ],
+    "x-atrion-group": "atrion.group_user",
+    "x-atrion-operation": "communication.normalize",
     "x-atrion-read-only": true,
     "x-atrion-version": 1
    }
@@ -66455,6 +67160,24 @@
       }
      },
      {
+      "description": "Filter on source; other operators as filter[source][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[source]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on zip_type; other operators as filter[zip_type][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[zip_type]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "description": "Filter on canton; other operators as filter[canton][<operator>]: =, in. Several values for 'in' separated by commas.",
       "in": "query",
       "name": "filter[canton]",
@@ -66582,7 +67305,6 @@
              "additional_number": {
               "anyOf": [
                {
-                "maxLength": 2,
                 "type": "string"
                },
                {
@@ -66618,8 +67340,8 @@
                 "type": "null"
                }
               ],
-              "description": "State",
-              "title": "State"
+              "description": "Canton",
+              "title": "Canton"
              },
              "coord_e": {
               "anyOf": [
@@ -66630,7 +67352,7 @@
                 "type": "null"
                }
               ],
-              "description": "Centre, east coordinate (LV95).",
+              "description": "Centre, east coordinate (LV95, official directory only).",
               "title": "East (LV95)"
              },
              "coord_n": {
@@ -66642,7 +67364,7 @@
                 "type": "null"
                }
               ],
-              "description": "Centre, north coordinate (LV95).",
+              "description": "Centre, north coordinate (LV95, official directory only).",
               "title": "North (LV95)"
              },
              "country": {
@@ -66711,7 +67433,7 @@
               "title": "Language"
              },
              "municipalities": {
-              "description": "All municipalities the locality spans.",
+              "description": "All municipalities the locality spans (official directory only).",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -66761,7 +67483,7 @@
                 "type": "null"
                }
               ],
-              "description": "Municipality with the largest share of the addresses.",
+              "description": "Municipality with the largest share of the addresses (official directory only).",
               "title": "Municipality"
              },
              "name": {
@@ -66775,6 +67497,28 @@
               ],
               "description": "Locality.",
               "title": "Name"
+             },
+             "source": {
+              "anyOf": [
+               {
+                "enum": [
+                 "swisstopo",
+                 "post",
+                 "both"
+                ],
+                "type": "string",
+                "x-atrion-labels": {
+                 "both": "swisstopo and Swiss Post",
+                 "post": "Swiss Post",
+                 "swisstopo": "swisstopo"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "swisstopo: official directory of localities only; post: only Swiss Post knows it (PO box, company or internal postcode), the locality is then the name Swiss Post uses; both: in both.",
+              "title": "Source"
              },
              "valid_from": {
               "anyOf": [
@@ -66812,7 +67556,35 @@
                }
               ],
               "description": "Postcode, 4 digits.",
-              "title": "Zip"
+              "title": "Postcode"
+             },
+             "zip_type": {
+              "anyOf": [
+               {
+                "enum": [
+                 "10",
+                 "20",
+                 "30",
+                 "40",
+                 "80",
+                 "official"
+                ],
+                "type": "string",
+                "x-atrion-labels": {
+                 "10": "Homes and PO boxes",
+                 "20": "Homes only",
+                 "30": "PO boxes only",
+                 "40": "Company postcode",
+                 "80": "Internal Swiss Post postcode",
+                 "official": "Official directory only"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Type at Swiss Post: 10 homes and PO boxes, 20 homes only, 30 PO boxes only, 40 company, 80 internal; official when only swisstopo knows it.",
+              "title": "Postcode type"
              }
             },
             "required": [
@@ -66820,6 +67592,8 @@
              "zip",
              "additional_number",
              "name",
+             "source",
+             "zip_type",
              "canton",
              "country",
              "municipality",
@@ -66941,7 +67715,6 @@
           "additional_number": {
            "anyOf": [
             {
-             "maxLength": 2,
              "type": "string"
             },
             {
@@ -66977,8 +67750,8 @@
              "type": "null"
             }
            ],
-           "description": "State",
-           "title": "State"
+           "description": "Canton",
+           "title": "Canton"
           },
           "coord_e": {
            "anyOf": [
@@ -66989,7 +67762,7 @@
              "type": "null"
             }
            ],
-           "description": "Centre, east coordinate (LV95).",
+           "description": "Centre, east coordinate (LV95, official directory only).",
            "title": "East (LV95)"
           },
           "coord_n": {
@@ -67001,7 +67774,7 @@
              "type": "null"
             }
            ],
-           "description": "Centre, north coordinate (LV95).",
+           "description": "Centre, north coordinate (LV95, official directory only).",
            "title": "North (LV95)"
           },
           "country": {
@@ -67070,7 +67843,7 @@
            "title": "Language"
           },
           "municipalities": {
-           "description": "All municipalities the locality spans.",
+           "description": "All municipalities the locality spans (official directory only).",
            "items": {
             "additionalProperties": false,
             "properties": {
@@ -67120,7 +67893,7 @@
              "type": "null"
             }
            ],
-           "description": "Municipality with the largest share of the addresses.",
+           "description": "Municipality with the largest share of the addresses (official directory only).",
            "title": "Municipality"
           },
           "name": {
@@ -67134,6 +67907,28 @@
            ],
            "description": "Locality.",
            "title": "Name"
+          },
+          "source": {
+           "anyOf": [
+            {
+             "enum": [
+              "swisstopo",
+              "post",
+              "both"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "both": "swisstopo and Swiss Post",
+              "post": "Swiss Post",
+              "swisstopo": "swisstopo"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "swisstopo: official directory of localities only; post: only Swiss Post knows it (PO box, company or internal postcode), the locality is then the name Swiss Post uses; both: in both.",
+           "title": "Source"
           },
           "valid_from": {
            "anyOf": [
@@ -67171,7 +67966,35 @@
             }
            ],
            "description": "Postcode, 4 digits.",
-           "title": "Zip"
+           "title": "Postcode"
+          },
+          "zip_type": {
+           "anyOf": [
+            {
+             "enum": [
+              "10",
+              "20",
+              "30",
+              "40",
+              "80",
+              "official"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "10": "Homes and PO boxes",
+              "20": "Homes only",
+              "30": "PO boxes only",
+              "40": "Company postcode",
+              "80": "Internal Swiss Post postcode",
+              "official": "Official directory only"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Type at Swiss Post: 10 homes and PO boxes, 20 homes only, 30 PO boxes only, 40 company, 80 internal; official when only swisstopo knows it.",
+           "title": "Postcode type"
           }
          },
          "required": [
@@ -67179,6 +68002,8 @@
           "zip",
           "additional_number",
           "name",
+          "source",
+          "zip_type",
           "canton",
           "country",
           "municipality",
@@ -67405,6 +68230,24 @@
       "description": "Filter on vat_option_end; other operators as filter[vat_option_end][<operator>]: =, <, <=, >, >=, is_null. Several values for 'in' separated by commas.",
       "in": "query",
       "name": "filter[vat_option_end]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on vat_option_art22; other operators as filter[vat_option_art22][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[vat_option_art22]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on vat_option_full; other operators as filter[vat_option_full][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[vat_option_full]",
       "required": false,
       "schema": {
        "type": "string"
@@ -67996,6 +68839,11 @@
               "title": "Opted for VAT",
               "type": "boolean"
              },
+             "vat_option_art22": {
+              "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+              "title": "Genuine option (art. 22 VAT Act)",
+              "type": "boolean"
+             },
              "vat_option_end": {
               "anyOf": [
                {
@@ -68008,6 +68856,11 @@
               ],
               "description": "Opted for VAT until this day; empty while it lasts.",
               "title": "Opted for VAT until"
+             },
+             "vat_option_full": {
+              "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+              "title": "Opted for the whole property (100 %)",
+              "type": "boolean"
              },
              "vat_option_start": {
               "anyOf": [
@@ -68059,6 +68912,8 @@
              "vat_option",
              "vat_option_start",
              "vat_option_end",
+             "vat_option_art22",
+             "vat_option_full",
              "market_value",
              "tax_value",
              "note",
@@ -68502,11 +69357,21 @@
           },
           "x-atrion-resource": "atrion.master.property.type"
          },
+         "vat_option_art22": {
+          "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+          "title": "Genuine option (art. 22 VAT Act)",
+          "type": "boolean"
+         },
          "vat_option_end": {
           "description": "Opted for VAT until this day; empty while it lasts.",
           "format": "date",
           "title": "Opted for VAT until",
           "type": "string"
+         },
+         "vat_option_full": {
+          "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+          "title": "Opted for the whole property (100 %)",
+          "type": "boolean"
          },
          "vat_option_start": {
           "description": "Opted for VAT from this day (art. 22 VAT Act).",
@@ -69023,6 +69888,11 @@
            "title": "Opted for VAT",
            "type": "boolean"
           },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
           "vat_option_end": {
            "anyOf": [
             {
@@ -69035,6 +69905,11 @@
            ],
            "description": "Opted for VAT until this day; empty while it lasts.",
            "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
           },
           "vat_option_start": {
            "anyOf": [
@@ -69086,6 +69961,8 @@
           "vat_option",
           "vat_option_start",
           "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
           "market_value",
           "tax_value",
           "note",
@@ -69642,6 +70519,11 @@
            "title": "Opted for VAT",
            "type": "boolean"
           },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
           "vat_option_end": {
            "anyOf": [
             {
@@ -69654,6 +70536,11 @@
            ],
            "description": "Opted for VAT until this day; empty while it lasts.",
            "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
           },
           "vat_option_start": {
            "anyOf": [
@@ -69705,6 +70592,8 @@
           "vat_option",
           "vat_option_start",
           "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
           "market_value",
           "tax_value",
           "note",
@@ -69956,11 +70845,21 @@
           },
           "x-atrion-resource": "atrion.master.property.type"
          },
+         "vat_option_art22": {
+          "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+          "title": "Genuine option (art. 22 VAT Act)",
+          "type": "boolean"
+         },
          "vat_option_end": {
           "description": "Opted for VAT until this day; empty while it lasts.",
           "format": "date",
           "title": "Opted for VAT until",
           "type": "string"
+         },
+         "vat_option_full": {
+          "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+          "title": "Opted for the whole property (100 %)",
+          "type": "boolean"
          },
          "vat_option_start": {
           "description": "Opted for VAT from this day (art. 22 VAT Act).",
@@ -70462,6 +71361,11 @@
              "title": "Opted for VAT",
              "type": "boolean"
             },
+            "vat_option_art22": {
+             "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+             "title": "Genuine option (art. 22 VAT Act)",
+             "type": "boolean"
+            },
             "vat_option_end": {
              "anyOf": [
               {
@@ -70474,6 +71378,11 @@
              ],
              "description": "Opted for VAT until this day; empty while it lasts.",
              "title": "Opted for VAT until"
+            },
+            "vat_option_full": {
+             "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+             "title": "Opted for the whole property (100 %)",
+             "type": "boolean"
             },
             "vat_option_start": {
              "anyOf": [
@@ -70525,6 +71434,8 @@
             "vat_option",
             "vat_option_start",
             "vat_option_end",
+            "vat_option_art22",
+            "vat_option_full",
             "market_value",
             "tax_value",
             "note",
@@ -71106,6 +72017,11 @@
            "title": "Opted for VAT",
            "type": "boolean"
           },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
           "vat_option_end": {
            "anyOf": [
             {
@@ -71118,6 +72034,11 @@
            ],
            "description": "Opted for VAT until this day; empty while it lasts.",
            "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
           },
           "vat_option_start": {
            "anyOf": [
@@ -71169,6 +72090,8 @@
           "vat_option",
           "vat_option_start",
           "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
           "market_value",
           "tax_value",
           "note",
@@ -71745,6 +72668,11 @@
            "title": "Opted for VAT",
            "type": "boolean"
           },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
           "vat_option_end": {
            "anyOf": [
             {
@@ -71757,6 +72685,11 @@
            ],
            "description": "Opted for VAT until this day; empty while it lasts.",
            "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
           },
           "vat_option_start": {
            "anyOf": [
@@ -71808,6 +72741,8 @@
           "vat_option",
           "vat_option_start",
           "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
           "market_value",
           "tax_value",
           "note",
@@ -72410,6 +73345,11 @@
            "title": "Opted for VAT",
            "type": "boolean"
           },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
           "vat_option_end": {
            "anyOf": [
             {
@@ -72422,6 +73362,11 @@
            ],
            "description": "Opted for VAT until this day; empty while it lasts.",
            "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
           },
           "vat_option_start": {
            "anyOf": [
@@ -72473,6 +73418,8 @@
           "vat_option",
           "vat_option_start",
           "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
           "market_value",
           "tax_value",
           "note",
@@ -72521,6 +73468,458 @@
     "x-atrion-group": "atrion.group_admin",
     "x-atrion-operation": "property.end",
     "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/streets": {
+   "get": {
+    "description": "Searches streets by filter, free text and sort. Returns one page and a cursor for the next.",
+    "operationId": "street_search",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Filter on zip; other operators as filter[zip][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[zip]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[name]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on kind; other operators as filter[kind][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[kind]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Free text, searched in the name of the street of Swiss Post.",
+      "in": "query",
+      "name": "text",
+      "required": false,
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Field to sort by; a leading minus sorts descending.",
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "id",
+       "enum": [
+        "zip",
+        "-zip",
+        "name",
+        "-name",
+        "id",
+        "-id"
+       ],
+       "type": "string",
+       "x-atrion-labels": {
+        "-id": "-id",
+        "-name": "-name",
+        "-zip": "-zip",
+        "id": "id",
+        "name": "name",
+        "zip": "zip"
+       }
+      }
+     },
+     {
+      "description": "Entries per page, at most 200.",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "next_cursor of the previous page, to get the next one.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "maxLength": 500,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "items": {
+           "description": "The street of Swiss Post entries found.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "house_numbers": {
+              "description": "House numbers Swiss Post delivers to at this street, such as 12a.",
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "id": {
+              "description": "Id of the street of Swiss Post.",
+              "minimum": 1,
+              "title": "ID",
+              "type": "integer"
+             },
+             "kind": {
+              "anyOf": [
+               {
+                "enum": [
+                 "street",
+                 "building"
+                ],
+                "type": "string",
+                "x-atrion-labels": {
+                 "building": "Building name",
+                 "street": "Street"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "street, or building: a building name used as the address.",
+              "title": "Kind"
+             },
+             "name": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Name as Swiss Post writes it.",
+              "title": "Name"
+             },
+             "official": {
+              "description": "Name of the official cadastral survey.",
+              "title": "Official",
+              "type": "boolean"
+             },
+             "other_names": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Other names and languages, one per line.",
+              "title": "Other names"
+             },
+             "short_name": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Short name (25 characters).",
+              "title": "Short name"
+             },
+             "zip": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Postcode the street belongs to.",
+              "title": "Postcode"
+             }
+            },
+            "required": [
+             "id",
+             "zip",
+             "name",
+             "short_name",
+             "other_names",
+             "kind",
+             "official",
+             "house_numbers"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "next_cursor": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Cursor of the next page, null on the last.",
+           "title": "Next cursor"
+          },
+          "total": {
+           "description": "Number of entries matching, over all pages.",
+           "title": "Total",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "items",
+          "total"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Searches streets by filter, free text and sort.",
+    "tags": [
+     "street"
+    ],
+    "x-atrion-group": "atrion.group_user",
+    "x-atrion-operation": "street.search",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/streets/{id}": {
+   "get": {
+    "description": "Reads one street of Swiss Post by its id with all fields the API shows.",
+    "operationId": "street_read",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "house_numbers": {
+           "description": "House numbers Swiss Post delivers to at this street, such as 12a.",
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          },
+          "id": {
+           "description": "Id of the street of Swiss Post.",
+           "minimum": 1,
+           "title": "ID",
+           "type": "integer"
+          },
+          "kind": {
+           "anyOf": [
+            {
+             "enum": [
+              "street",
+              "building"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "building": "Building name",
+              "street": "Street"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "street, or building: a building name used as the address.",
+           "title": "Kind"
+          },
+          "name": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Name as Swiss Post writes it.",
+           "title": "Name"
+          },
+          "official": {
+           "description": "Name of the official cadastral survey.",
+           "title": "Official",
+           "type": "boolean"
+          },
+          "other_names": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Other names and languages, one per line.",
+           "title": "Other names"
+          },
+          "short_name": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Short name (25 characters).",
+           "title": "Short name"
+          },
+          "zip": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Postcode the street belongs to.",
+           "title": "Postcode"
+          }
+         },
+         "required": [
+          "id",
+          "zip",
+          "name",
+          "short_name",
+          "other_names",
+          "kind",
+          "official",
+          "house_numbers"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Reads one street of Swiss Post by its id with all fields the API shows.",
+    "tags": [
+     "street"
+    ],
+    "x-atrion-group": "atrion.group_user",
+    "x-atrion-operation": "street.read",
+    "x-atrion-read-only": true,
     "x-atrion-version": 1
    }
   },
@@ -79441,238 +80840,6 @@
     "x-atrion-group": "atrion.group_user",
     "x-atrion-operation": "occupancy.split_vacancy",
     "x-atrion-read-only": false,
-    "x-atrion-version": 1
-   }
-  },
-  "/op/communication.normalize": {
-   "post": {
-    "description": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case. Changes nothing.",
-    "operationId": "communication_normalize",
-    "parameters": [
-     {
-      "description": "Version of the operation; default the latest. The answer names the version used.",
-      "in": "header",
-      "name": "atrion-Version",
-      "required": false,
-      "schema": {
-       "minimum": 1,
-       "type": "integer"
-      }
-     },
-     {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409.",
-      "in": "header",
-      "name": "Idempotency-Key",
-      "required": false,
-      "schema": {
-       "maxLength": 128,
-       "type": "string"
-      }
-     },
-     {
-      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer.",
-      "in": "header",
-      "name": "atrion-Import-Run",
-      "required": false,
-      "schema": {
-       "format": "uuid",
-       "type": "string"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "items": {
-          "description": "The values, at most 500.",
-          "items": {
-           "additionalProperties": false,
-           "description": "A value to check.",
-           "properties": {
-            "country": {
-             "anyOf": [
-              {
-               "description": "Id of the value.",
-               "minimum": 1,
-               "type": "integer"
-              },
-              {
-               "description": "Code of the value.",
-               "type": "string"
-              },
-              {
-               "description": "A value as the API shows it; only id counts.",
-               "properties": {
-                "id": {
-                 "description": "Id of the value.",
-                 "minimum": 1,
-                 "type": "integer"
-                }
-               },
-               "required": [
-                "id"
-               ],
-               "type": "object"
-              }
-             ],
-             "description": "Country of the contact, its id or ISO 3166 code; formats a number without country code. Default CH.",
-             "x-atrion-resource": "res.country"
-            },
-            "type": {
-             "anyOf": [
-              {
-               "description": "Id of the value.",
-               "minimum": 1,
-               "type": "integer"
-              },
-              {
-               "description": "Code of the value.",
-               "enum": [
-                "phone_private",
-                "phone_business",
-                "mobile",
-                "email",
-                "website",
-                "fax"
-               ],
-               "type": "string"
-              },
-              {
-               "description": "A value as the API shows it; only id counts.",
-               "properties": {
-                "id": {
-                 "description": "Id of the value.",
-                 "minimum": 1,
-                 "type": "integer"
-                }
-               },
-               "required": [
-                "id"
-               ],
-               "type": "object"
-              }
-             ],
-             "description": "Kind of entry: id or code of atrion.master.communication.type, e.g. mobile or email.",
-             "x-atrion-labels": {
-              "email": "Email",
-              "fax": "Fax",
-              "mobile": "Mobile",
-              "phone_business": "Phone business",
-              "phone_private": "Phone private",
-              "website": "Website"
-             },
-             "x-atrion-resource": "atrion.master.communication.type"
-            },
-            "value": {
-             "description": "Number, email or web address as entered.",
-             "maxLength": 256,
-             "type": "string"
-            }
-           },
-           "required": [
-            "type",
-            "value"
-           ],
-           "type": "object"
-          },
-          "maxItems": 500,
-          "type": "array"
-         }
-        },
-        "required": [
-         "items"
-        ],
-        "type": "object"
-       }
-      }
-     },
-     "required": true
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": false,
-         "properties": {
-          "items": {
-           "description": "One entry per value.",
-           "items": {
-            "additionalProperties": false,
-            "description": "The checked value, in the order of the input.",
-            "properties": {
-             "error": {
-              "anyOf": [
-               {
-                "type": "string"
-               },
-               {
-                "type": "null"
-               }
-              ],
-              "description": "Why atrion does not take it; null when valid."
-             },
-             "valid": {
-              "description": "True when atrion takes the value.",
-              "type": "boolean"
-             },
-             "value": {
-              "description": "The value as atrion stores it: a number in E.164, an email address in lower case.",
-              "type": "string"
-             }
-            },
-            "required": [
-             "value",
-             "valid"
-            ],
-            "type": "object"
-           },
-           "type": "array"
-          }
-         },
-         "type": "object"
-        }
-       }
-      },
-      "description": "Success."
-     },
-     "400": {
-      "$ref": "#/components/responses/Problem400"
-     },
-     "401": {
-      "$ref": "#/components/responses/Problem401"
-     },
-     "403": {
-      "$ref": "#/components/responses/Problem403"
-     },
-     "404": {
-      "$ref": "#/components/responses/Problem404"
-     },
-     "409": {
-      "$ref": "#/components/responses/Problem409"
-     },
-     "422": {
-      "$ref": "#/components/responses/Problem422"
-     },
-     "429": {
-      "$ref": "#/components/responses/Problem429"
-     }
-    },
-    "security": [
-     {
-      "bearer": []
-     }
-    ],
-    "summary": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.",
-    "tags": [
-     "parties"
-    ],
-    "x-atrion-group": "atrion.group_user",
-    "x-atrion-operation": "communication.normalize",
-    "x-atrion-read-only": true,
     "x-atrion-version": 1
    }
   }

@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Contacts**. The list shows every contact with number, name, postcode, town, email and phone. Click **New**.
+1. Open **Management › Contacts › Contacts**. The list shows every contact with number, name, postcode, town, email and phone. Click **New**.
 
-    ![Open atrion › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
+    ![Open Management › Contacts › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
 2. For a person, leave the **Company** switch off and enter **First name** and **Last name** in the **Person** tab; for a company, switch it on and enter the name at the top. Below, you record **Address**, **Language**, **Notification channel** and further details, and save with the cloud icon.
 

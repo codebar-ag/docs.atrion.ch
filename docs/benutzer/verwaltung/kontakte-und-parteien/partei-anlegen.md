@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Parteien** und klicke **Neu**.
+1. Öffne **Verwaltung › Kontakte › Parteien** und klicke **Neu**.
 
-    ![Öffne atrion › Parteien und klicke Neu](../../../assets/screenshots/partei-anlegen/01-neu.png)
+    ![Öffne Verwaltung › Kontakte › Parteien und klicke Neu](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
 2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du die Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Den Namen bildet atrion selbst aus den Mitgliedern. Speichere dann mit **Speichern**.
 

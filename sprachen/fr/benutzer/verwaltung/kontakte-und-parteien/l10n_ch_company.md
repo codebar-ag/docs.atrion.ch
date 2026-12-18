@@ -21,7 +21,7 @@ Installée automatiquement avec [atrion](../atrion.md).
 
 | Fonction | Où |
 |---|---|
-| [Saisir les données d'entreprise](kontakt-anlegen.md) | Contact dans **atrion › Contacts**, onglet **Entreprise** ; dans **Contacts** à côté de la fonction |
+| [Saisir les données d'entreprise](kontakt-anlegen.md) | Contact dans **Gérance › Contacts › Contacts**, onglet **Entreprise** ; dans **Contacts** à côté de la fonction |
 | [Consulter les données d'entreprise](kontakt-ansehen.md) | Contact, onglet **Entreprise** |
 | [Consulter les formes juridiques](../../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts › Formes juridiques** |
 

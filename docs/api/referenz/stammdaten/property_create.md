@@ -47,6 +47,8 @@ Legt eine Liegenschaft an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `street` | string | ja | Strasse. |
 | `tax_value` | number |  | Steuerwert in der Währung des Mandats. |
 | `type` | Wert: Id oder Code (`residential`, `commercial`, `mixed`, `parking`, `land`) | ja | Art der Liegenschaft: Id oder Code von atrion.master.property.type. |
+| `vat_option_art22` | boolean |  | Echte Option nach Art. 22 MWSTG («echt optiert» in Rimo R5); braucht vat_option_start. |
 | `vat_option_end` | date |  | Für die MWST optiert bis zu diesem Tag; leer, solange sie dauert. |
+| `vat_option_full` | boolean |  | Die Option gilt für die ganze Liegenschaft: Vorsteueranteil 100 %; braucht vat_option_start. |
 | `vat_option_start` | date |  | Für die MWST optiert ab diesem Tag (Art. 22 MWSTG). |
 | `zip` | string | ja | PLZ. |

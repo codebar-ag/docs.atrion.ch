@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Mandates** and click **New**. The mandate starts in the **Draft** state.
+1. Open **Management › Mandates › Mandates** and click **New**. The mandate starts in the **Draft** state.
 
-    ![Open atrion › Mandates and click New](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Open Management › Mandates › Mandates and click New](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
 2. Under **Basic data**, choose the **Mandate type** (for example Rental property or Condominium), the **Management unit** and, with the [Permissions](../../administration/berechtigungen/index.md) app, the **Team** that looks after the mandate. **Start of management** is today; you can change it.
 

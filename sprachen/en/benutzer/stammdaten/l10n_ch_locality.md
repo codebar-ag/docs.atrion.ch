@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.13.0
+quelle: e141245
 description: "Localities and municipalities: official Swiss postcodes, municipalities and districts in atrion, updated monthly, with correct addresses."
 ---
 
@@ -36,7 +36,7 @@ The app comes with the current state of the directories and loads it at installa
 | View municipalities with district, canton, localities and mergers | **Master data › Registers › Municipalities** |
 | View districts | **Master data › Registers › Districts** |
 | Log of the updates, start an update by hand, upload a file | **Swiss registers › Localities and municipalities** |
-| Locality, canton and municipality from the postcode | Address of a contact in **atrion › Contacts** |
+| Locality, canton and municipality from the postcode | Address of a contact in **Management › Contacts › Contacts** |
 
 Only Settings administrators see the app **Swiss registers** on the home screen. atrion only lists the registers under **Master data › Registers**; updating happens in **Swiss registers** only.
 
@@ -44,15 +44,17 @@ The directories are read only: only the update changes them. Entries that disapp
 
 ## Settings
 
-Under **Settings › General Settings**, block **Swiss registers**, entry **Localities and municipalities**:
+Under **Settings › Swiss registers**, block **Localities and municipalities**:
 
 | Setting | Meaning |
 |---|---|
-| **Update localities and municipalities automatically** | Monthly update on or off (on by default) |
+| **Update automatically** | Update on or off (on by default), daily, weekly or monthly (monthly by default), with the date of the next update |
 | **Update now** | Starts the update right away |
-| **Upload file** | For servers without access to the sources: download the files from swisstopo and the FSO yourself and upload them here |
 | **Updates** | The log of all runs with new, changed and archived entries |
 
+In the block **Street directory of Swiss Post** you switch on the update of the streets, house numbers and PO box postcodes of Swiss Post and enter the technical user and password you get from Swiss Post.
+
+For servers without access to the sources, upload the files from swisstopo and the FSO yourself in the **Swiss registers** app.
 An update stops without changing anything if the new file holds clearly fewer entries than the previous one; an incomplete file therefore never empties the directories.
 
 ## Access rights

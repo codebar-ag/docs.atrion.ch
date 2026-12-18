@@ -30,7 +30,7 @@ Crea un'amministrazione. Con dry_run verifica soltanto e restituisce tutti gli e
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `address_contact` | Valore: id o codice |  | Indirizzo e mittente delle lettere di questa amministrazione. |
-| `code` | string | sì | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `code` | string |  | Chiave tecnica fissa; senza di essa l'amministrazione riceve il prossimo numero libero (valore iniziale nelle impostazioni). |
 | `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |

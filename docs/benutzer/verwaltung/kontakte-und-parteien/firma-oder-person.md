@@ -23,5 +23,5 @@ Alle Personen, die Kontakte bearbeiten dürfen.
 ## Hinweise
 
 - Trägst du eine Mehrwertsteuernummer ein, wird der Kontakt automatisch zur Firma.
-- In **atrion › Kontakte** heisst derselbe Schalter **Firma**.
+- In **Verwaltung › Kontakte › Kontakte** heisst derselbe Schalter **Firma**.
 - Auch beim Import kannst du angeben, ob ein Kontakt eine Firma ist.

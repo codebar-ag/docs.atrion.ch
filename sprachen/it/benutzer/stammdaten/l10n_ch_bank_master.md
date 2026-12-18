@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.2.0
-quelle: 93dfde4
+version: 20.0.1.12.0
+quelle: e141245
 description: "Anagrafica bancaria: tutte le banche svizzere dall'anagrafica bancaria di SIX in atrion, aggiornata ogni mese; la banca deriva dall'IBAN."
 ---
 
@@ -36,7 +36,7 @@ L'app include l'anagrafica bancaria attuale e la carica durante l'installazione:
 |---|---|
 | Consultare e cercare le banche per IID, nome o BIC, con fusioni, sede principale e conti bancari | **Dati di base › Registri › Anagrafica bancaria** |
 | Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Registri svizzeri › Anagrafica bancaria** |
-| Banca dall'IBAN, con avviso | Conto bancario di un contatto in **atrion › Contatti**, scheda **Banca** |
+| Banca dall'IBAN, con avviso | Conto bancario di un contatto in **Amministrazione › Contatti › Contatti**, scheda **Banca** |
 | Trovare i conti bancari con banca fusa, non valida o sconosciuta e i QR-IBAN | Filtri nell'elenco Odoo dei conti bancari (**Contatti › Configurazione › Conti bancari**) |
 
 Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. atrion elenca soltanto le banche sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
@@ -47,15 +47,15 @@ I dati provengono dall'anagrafica bancaria di SIX Interbank Clearing. Il BIC app
 
 ## Impostazioni
 
-In **Impostazioni › Impostazioni generali**, blocco **Anagrafica bancaria svizzera**:
+In **Impostazioni › Registri svizzeri**, blocco **Anagrafica bancaria**:
 
 | Impostazione | Significato |
 |---|---|
-| **Aggiorna automaticamente l'anagrafica bancaria** | Aggiornamento mensile attivo o no (attivo di default) |
+| **Aggiorna automaticamente** | Aggiornamento attivo o no (attivo di default), giornaliero, settimanale o mensile (mensile di default), con la data del prossimo aggiornamento |
 | **Aggiorna ora** | Avvia subito l'aggiornamento |
-| **Carica file** | Per server senza accesso a SIX: scarica tu stesso il file dell'anagrafica e caricalo qui |
 | **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le banche nuove, modificate, fuse e archiviate |
 
+Per server senza accesso a SIX carica tu stesso il file dell'anagrafica nell'app **Registri svizzeri**.
 Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene molte meno banche del precedente; così un file incompleto non svuota mai l'anagrafica.
 
 ## Diritti

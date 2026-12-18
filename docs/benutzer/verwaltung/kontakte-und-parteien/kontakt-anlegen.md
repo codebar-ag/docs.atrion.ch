@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Kontakte**. Die Liste zeigt jeden Kontakt mit Nummer, Name, PLZ, Ort, E-Mail und Telefon. Klicke **Neu**.
+1. Öffne **Verwaltung › Kontakte › Kontakte**. Die Liste zeigt jeden Kontakt mit Nummer, Name, PLZ, Ort, E-Mail und Telefon. Klicke **Neu**.
 
-    ![Öffne atrion › Kontakte](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
+    ![Öffne Verwaltung › Kontakte › Kontakte](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
 2. Lass den Schalter **Firma** für eine Person aus und trage im Reiter **Person** **Vorname** und **Nachname** ein, für eine Firma schalte ihn ein und trage den Namen oben ein. Darunter erfasst du **Adresse**, **Sprache**, **Zustellweg** und weitere Angaben, und speicherst mit **Speichern**.
 

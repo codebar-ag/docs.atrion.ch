@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 
 ## Schritte
 
-1. Öffne **atrion › Verwaltung**. Die Liste zeigt jede Verwaltung mit Code und Name.
+1. Öffne **Verwaltung › Mandate › Verwaltungen**. Die Liste zeigt jede Verwaltung mit Code und Name.
 
-    ![Öffne atrion › Verwaltung](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Öffne Verwaltung › Mandate › Verwaltungen](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma, in den Reitern **Benutzer** und **Teams** wer für sie arbeitet und im Reiter **Übersetzungen** den Namen in allen Sprachen.
 

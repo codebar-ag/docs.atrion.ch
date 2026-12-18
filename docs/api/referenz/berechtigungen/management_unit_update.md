@@ -31,7 +31,7 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `address_contact` | Wert: Id oder Code |  | Adresse und Absender der Briefe dieser Verwaltung. |
-| `code` | string |  | Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. |
+| `code` | string |  | Fester technischer Schlüssel; fehlt er, bekommt die Verwaltung die nächste freie Nummer (Startwert in den Einstellungen). |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Reihenfolge |
 | `teams` | Liste von Wert: Id oder Code |  | Die Teams, die für diese Verwaltung arbeiten. |

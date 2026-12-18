@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.3
-quelle: 0eb9d9f
+quelle: e141245
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -15,7 +15,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | Übersicht, Mandate, Bestand, Parteien, Kontakte und Verwaltungen; die App startet auf der Übersicht |
+| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte, Eigentum), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
 | **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
@@ -28,25 +28,25 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | Funktion | Wo |
 |---|---|
 | [Übersicht](uebersicht.md) | **Verwaltung › Übersicht**, die Startseite der App |
-| [Mandate finden](mandate/mandate-finden.md) | **atrion › Mandate** |
-| [Mandat anlegen](mandate/mandat-anlegen.md) | **atrion › Mandate › Neu** |
+| [Mandate finden](mandate/mandate-finden.md) | **Verwaltung › Mandate › Mandate** |
+| [Mandat anlegen](mandate/mandat-anlegen.md) | **Verwaltung › Mandate › Mandate › Neu** |
 | [Mandat aktivieren](mandate/mandat-aktivieren.md) | Knopf **Aktivieren** im Mandat |
 | [Mandat kündigen](mandate/mandat-kuendigen.md) | Knöpfe **Kündigen** und **Kündigung zurücknehmen** im Mandat |
 | [Mandat archivieren](mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
-| [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **atrion › Kontakte › Neu** |
-| [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **atrion › Kontakte** |
-| [Kontakt pflegen](kontakte-und-parteien/kontakt-pflegen.md) | **atrion › Kontakte**, Reiter **Kommunikation** und **Adressen** |
-| [Partei erfassen](kontakte-und-parteien/partei-anlegen.md) | **atrion › Parteien › Neu** |
-| [Parteien ansehen](kontakte-und-parteien/parteien.md) | **atrion › Parteien** |
-| [Verwaltungen](organisation/verwaltungen.md) | **atrion › Verwaltung** |
-| [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **atrion › Verwaltung › Neu** |
-| [Bestand: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Bestand** |
-| [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen** und **EWID vorschlagen** im Gebäude, **Bestand › Fehlende GWR-Kennungen** |
+| [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
+| [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte** |
+| [Kontakt pflegen](kontakte-und-parteien/kontakt-pflegen.md) | **Verwaltung › Kontakte › Kontakte**, Reiter **Kommunikation** und **Adressen** |
+| [Partei erfassen](kontakte-und-parteien/partei-anlegen.md) | **Verwaltung › Kontakte › Parteien › Neu** |
+| [Parteien ansehen](kontakte-und-parteien/parteien.md) | **Verwaltung › Kontakte › Parteien** |
+| [Verwaltungen](organisation/verwaltungen.md) | **Verwaltung › Mandate › Verwaltungen** |
+| [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **Verwaltung › Mandate › Verwaltungen › Neu** |
+| [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
+| [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen** und **EWID vorschlagen** im Gebäude, Filter **Ohne EGID** und **Ohne EWID** im **Portfolio** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
 | [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
 | [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
-| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Verwaltung**, Reiter **Benutzer** |
+| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Benutzer** |
 | [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen |
 | [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
@@ -60,7 +60,15 @@ Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assi
 
 ## Einstellungen
 
-Keine eigenen. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
+Unter **Einstellungen › atrion**, Block **Nummernvergabe**, legst du fest, welche Nummer die nächste neue Verwaltung, das nächste neue Mandat und die nächste neue Liegenschaft bekommt:
+
+| Einstellung | Bedeutung |
+|---|---|
+| **Verwaltungsnummern** | Nummer der nächsten neuen Verwaltung (Standard ab 1) |
+| **Mandatsnummern** | Nummer des nächsten neuen Mandats (Standard ab 1001) |
+| **Liegenschaftsnummern** | Nummer der nächsten neuen Liegenschaft (Standard ab 1) |
+
+Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
 
 ## Rechte
 

@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Mandati**. L'elenco mostra prima i mandati attivi e le bozze, con stato, numero, nome e tipo di mandato.
+1. Apri **Amministrazione › Mandati › Mandati**. L'elenco mostra prima i mandati attivi e le bozze, con stato, numero, nome e tipo di mandato.
 
-    ![Apri atrion › Mandati](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Apri Amministrazione › Mandati › Mandati](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Fai clic sulla freccia del campo di ricerca. Sotto **Filtri** trovi **Bozza**, **Attivo**, **Disdetto**, **Archiviato**, **A tempo determinato** e **Disdetti con fine entro 90 giorni**, sotto **Raggruppa per** **Stato** e **Tipo di mandato**.
 

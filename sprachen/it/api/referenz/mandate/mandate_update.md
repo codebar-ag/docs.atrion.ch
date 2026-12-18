@@ -60,5 +60,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Cambia solo in bozza. |
 | `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
+| `vat_liable` | boolean |  | La contabilità del mandato è iscritta nel registro IVA (con vat_number). |
+| `vat_liable_start` | date |  | Assoggettato all'IVA da questo giorno; richiede vat_liable. |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `vat_option` | boolean |  | Opzione IVA |
+| `vat_option` | boolean |  | Valore predefinito dei nuovi immobili: opzione per l'IVA dall'inizio della loro amministrazione. |

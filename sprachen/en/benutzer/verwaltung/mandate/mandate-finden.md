@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Mandates**. The list first shows the active mandates and the drafts, with status, number, name and mandate type.
+1. Open **Management › Mandates › Mandates**. The list first shows the active mandates and the drafts, with status, number, name and mandate type.
 
-    ![Open atrion › Mandates](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Open Management › Mandates › Mandates](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Click the arrow in the search field. Under **Filters** you find **Draft**, **Active**, **Terminated**, **Archived**, **Fixed term** and **Ending within 90 days**, under **Group By** **Status** and **Mandate type**.
 

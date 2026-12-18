@@ -30,7 +30,7 @@ Legt eine Verwaltung an. Mit dry_run wird nur geprüft, und alle Fehler kommen z
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `address_contact` | Wert: Id oder Code |  | Adresse und Absender der Briefe dieser Verwaltung. |
-| `code` | string | ja | Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. |
+| `code` | string |  | Fester technischer Schlüssel; fehlt er, bekommt die Verwaltung die nächste freie Nummer (Startwert in den Einstellungen). |
 | `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |

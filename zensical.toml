@@ -105,7 +105,7 @@ nav = [
         { "Mandat kündigen" = "benutzer/verwaltung/mandate/mandat-kuendigen.md" },
         { "Mandat archivieren" = "benutzer/verwaltung/mandate/mandat-archivieren.md" },
       ] },
-      { "Bestand" = [
+      { "Portfolio" = [
         "benutzer/verwaltung/bestand/index.md",
       ] },
       { "Kontakte und Parteien" = [
@@ -264,6 +264,7 @@ nav = [
         { "master_communication_type_read" = "api/referenz/stammdaten/master_communication_type_read.md" },
         { "master_community_type_search" = "api/referenz/stammdaten/master_community_type_search.md" },
         { "master_community_type_read" = "api/referenz/stammdaten/master_community_type_read.md" },
+        { "address_check" = "api/referenz/stammdaten/address_check.md" },
         { "bank_lookup_iban" = "api/referenz/stammdaten/bank_lookup_iban.md" },
         { "master_data_lists" = "api/referenz/stammdaten/master_data_lists.md" },
         { "zefix_lookup" = "api/referenz/stammdaten/zefix_lookup.md" },
@@ -330,6 +331,8 @@ nav = [
         { "property_activate" = "api/referenz/stammdaten/property_activate.md" },
         { "property_archive" = "api/referenz/stammdaten/property_archive.md" },
         { "property_end" = "api/referenz/stammdaten/property_end.md" },
+        { "street_search" = "api/referenz/stammdaten/street_search.md" },
+        { "street_read" = "api/referenz/stammdaten/street_read.md" },
         { "unit_create_many" = "api/referenz/stammdaten/unit_create_many.md" },
         { "unit_search" = "api/referenz/stammdaten/unit_search.md" },
         { "unit_create" = "api/referenz/stammdaten/unit_create.md" },

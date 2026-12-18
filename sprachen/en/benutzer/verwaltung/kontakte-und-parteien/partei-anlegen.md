@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Parties** and click **New**.
+1. Open **Management › Contacts › Parties** and click **New**.
 
-    ![Open atrion › Parties and click New](../../../assets/screenshots/partei-anlegen/01-neu.png)
+    ![Open Management › Contacts › Parties and click New](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
 2. Choose the **Type**. For a community, choose **Community** and the **Kind of community**, for example **Community of heirs**. Enter the name and the address letters go to. In the **Members** tab, enter at least two members, with role, share and **Member from**. Then save with the cloud icon.
 

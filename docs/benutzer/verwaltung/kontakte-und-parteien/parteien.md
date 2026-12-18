@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Parteien**. Die Liste zeigt jede Partei mit Nummer, Art, Name, Adresse und den aktuellen Mitgliedern.
+1. Öffne **Verwaltung › Kontakte › Parteien**. Die Liste zeigt jede Partei mit Nummer, Art, Name, Adresse und den aktuellen Mitgliedern.
 
-    ![Öffne atrion › Parteien](../../../assets/screenshots/parteien/01-liste.png)
+    ![Öffne Verwaltung › Kontakte › Parteien](../../../assets/screenshots/parteien/01-liste.png)
 
 2. Öffne eine Partei. Oben stehen Art der Gemeinschaft, Zustellweg, Sprache und Adresse, im Reiter **Mitglieder** alle Mitglieder mit **Rolle**, **Anteil**, **Mitglied ab** und **Mitglied bis**.
 

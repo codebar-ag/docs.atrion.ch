@@ -21,7 +21,7 @@ Installed automatically with [atrion](../atrion.md).
 
 | Feature | Where |
 |---|---|
-| [Enter personal data](kontakt-anlegen.md) | Contact in **atrion › Contacts**, tab **Person**; in **Contacts** also tab **Person** |
+| [Enter personal data](kontakt-anlegen.md) | Contact in **Management › Contacts › Contacts**, tab **Person**; in **Contacts** also tab **Person** |
 | [View personal data](kontakt-ansehen.md) | Contact, tab **Person** |
 | [View the lists](../../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts**: genders, marital statuses, residence permits |
 

@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **atrion › Parties**. The list shows every party with number, type, name, address and the current members.
+1. Open **Management › Contacts › Parties**. The list shows every party with number, type, name, address and the current members.
 
-    ![Open atrion › Parties](../../../assets/screenshots/parteien/01-liste.png)
+    ![Open Management › Contacts › Parties](../../../assets/screenshots/parteien/01-liste.png)
 
 2. Open a party. Kind of community, notification channel, language and address are at the top; the **Members** tab lists all members with **Role**, **Share**, **Member from** and **Member until**.
 

@@ -1116,7 +1116,7 @@ def verwaltungen(a):
     p = a.neu()
     demodaten_aufraeumen(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("atrion.menu_atrion_management")
+    a.menue("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management")
     a.bild("verwaltungen", 1, "liste")
     p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
     a.bild("verwaltungen", 2, "eintrag")
@@ -1130,7 +1130,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
         if alt:
             a.rpc(modell, "write", [alt, {"code": f"{code}-alt-{int(time.time())}", "active": False}])
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue(menue)
+    a.menue(*menue)
     p.locator(".o_list_button_add").click(); a.ruhe(1200)
     a.bild(slug, 1, "neu")
     p.locator("div[name=name] input").first.fill(L(name))
@@ -1147,7 +1147,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
 @seite
 def verwaltung_anlegen(a):
     a.neu()
-    organisation_neu(a, "atrion.management.unit", "atrion.menu_atrion_management", "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
+    organisation_neu(a, "atrion.management.unit", ("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
 @seite
@@ -1424,7 +1424,8 @@ def wer_sieht_was(a):
 @seite
 def personen_einer_verwaltung(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-permissions-management-units", ".o_list_view")
+    a.gehe("/odoo/atrion-mandates", ".o_list_view")
+    a.menue("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management")
     a.bild("personen-einer-verwaltung", 1, "liste")
     p.locator(".o_data_row:has-text('Bewirtschaftung Zürich') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)

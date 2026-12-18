@@ -65,5 +65,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
 | `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Perché il mandato termina: id o codice di atrion.master.termination.reason; alla creazione solo insieme a date_end. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) | sì | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
+| `vat_liable` | boolean |  | La contabilità del mandato è iscritta nel registro IVA (con vat_number). |
+| `vat_liable_start` | date |  | Assoggettato all'IVA da questo giorno; richiede vat_liable. |
 | `vat_number` | string |  | Numero IVA della società del mandato. |
-| `vat_option` | boolean |  | Opzione IVA |
+| `vat_option` | boolean |  | Valore predefinito dei nuovi immobili: opzione per l'IVA dall'inizio della loro amministrazione. |

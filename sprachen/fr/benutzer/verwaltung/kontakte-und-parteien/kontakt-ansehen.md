@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **atrion › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail et téléphone à droite.
+1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail et téléphone à droite.
 
-    ![Ouvrez atrion › Contacts et cliquez sur le contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
+    ![Ouvrez Gérance › Contacts › Contacts et cliquez sur le contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
 2. L'onglet **Parties** montre de quelles parties le contact est membre, avec rôle, part et dates.
 

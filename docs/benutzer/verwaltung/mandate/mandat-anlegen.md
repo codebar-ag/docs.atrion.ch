@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **atrion › Mandate** und klicke **Neu**. Das Mandat beginnt im Status **Entwurf**.
+1. Öffne **Verwaltung › Mandate › Mandate** und klicke **Neu**. Das Mandat beginnt im Status **Entwurf**.
 
-    ![Öffne atrion › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Öffne Verwaltung › Mandate › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
 2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und, mit der App [Berechtigungen](../../administration/berechtigungen/index.md), das **Team**, das das Mandat betreut. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
 

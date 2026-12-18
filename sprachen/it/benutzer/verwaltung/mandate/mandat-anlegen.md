@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **atrion › Mandati** e fai clic su **Nuovo**. Il mandato inizia nello stato **Bozza**.
+1. Apri **Amministrazione › Mandati › Mandati** e fai clic su **Nuovo**. Il mandato inizia nello stato **Bozza**.
 
-    ![Apri atrion › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Apri Amministrazione › Mandati › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
 2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), il **Team** che segue il mandato. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
 

@@ -43,6 +43,8 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `street` | string |  | Rue. |
 | `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
 | `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Type d'immeuble : id ou code de atrion.master.property.type. |
+| `vat_option_art22` | boolean |  | Option proprement dite selon l'art. 22 LTVA (« echt optiert » dans Rimo R5) ; nécessite vat_option_start. |
 | `vat_option_end` | date |  | Option pour la TVA jusqu'à ce jour ; vide tant qu'elle dure. |
+| `vat_option_full` | boolean |  | L'option couvre tout l'immeuble : part de l'impôt préalable 100 % ; nécessite vat_option_start. |
 | `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA). |
 | `zip` | string |  | NPA. |

@@ -4,7 +4,7 @@ description: "L'organizzazione della tua azienda in atrion: le amministrazioni a
 
 # Organizzazione
 
-Le **amministrazioni** rispecchiano la struttura della tua azienda, ad esempio per filiale. Le trovi nell'app **Amministrazione** sotto **Amministrazione**.
+Le **amministrazioni** rispecchiano la struttura della tua azienda, ad esempio per filiale. Le trovi nell'app **Amministrazione** sotto **Mandati › Amministrazioni**.
 
 ## Come si struttura tutto
 

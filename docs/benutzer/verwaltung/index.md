@@ -10,7 +10,7 @@ In der App **Verwaltung** arbeitest du mit den Mandaten deiner Verwaltung, mit d
 [**App atrion** Was die App kann, Installation, Einstellungen und Rechte.](atrion.md)
 [**Übersicht** Deine Verwaltungen mit ihren Mandaten auf einen Blick, mit Suche und den Liegenschaften jedes Mandats.](uebersicht.md)
 [**Mandate** Mandate finden, anlegen, aktivieren, kündigen und archivieren.](mandate/index.md)
-[**Bestand** Liegenschaften erfassen, finden und pflegen.](bestand/index.md)
+[**Portfolio** Liegenschaften, Gebäude, Objekte und Eigentum erfassen, finden und pflegen.](bestand/index.md)
 [**Kontakte und Parteien** Personen und Firmen erfassen und sehen, wer zu einer Partei gehört.](kontakte-und-parteien/index.md)
 [**Organisation** Die Verwaltungen deines Unternehmens.](organisation/index.md)
 </div>
