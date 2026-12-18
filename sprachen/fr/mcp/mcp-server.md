@@ -28,7 +28,7 @@ Chaque [opération de l'API](../api/referenz/index.md) est un outil avec le mêm
 
 ## Connaissance d'atrion
 
-Le serveur MCP contient cette documentation, afin qu'un assistant comprenne atrion avant d'agir : ce que sont les mandats, les parties et les contacts, quelles règles s'appliquent (par exemple, une communauté a toujours au moins deux membres) et qui peut faire quoi.
+Le serveur MCP contient cette documentation, afin qu'un assistant comprenne atrion avant d'agir : ce que sont les mandats, les parties et les contacts, quelles règles s'appliquent (par exemple, chaque partie a toujours au moins un membre) et qui peut faire quoi.
 
 - Dès la connexion, l'assistant reçoit un aperçu des notions, des règles, des rôles et de la manière de travailler.
 - Avec les outils `docs_search` et `docs_read`, il recherche et lit chaque page de cette documentation, dans la langue de la personne connectée (allemand, anglais, français ou italien).
