@@ -1074,12 +1074,12 @@
     }
   },
   "uebersicht": {
-    "eingabe": "679847203b5f70a172078e89fc40cb6ac3aaefc98618e35ba8a5fa0f20cf4de2",
+    "eingabe": "8861987a1a818b00fdcfdcb235314b1692520df3eb19d370816c929a06108175",
     "screenshots": {
-      "01-karte.png": "5f2447709c1af7871ea5efd9ec76b34822ae4f2440642eef8b3f11ed4fa0b4e4",
-      "02-filter.png": "88c94058f4bf41a91cb573cb1a2e6e6e01c95eae27d117fd0a91c41aa808065f",
-      "03-suche.png": "e47ac7fbfbd3a16f01a7605d3c966a1b5c590834ad41aebe2578bee719866474",
-      "04-liegenschaften.png": "b6d490b29a172cc1bf6025ff4ab9151cf19e4ae69dea5656d4c182d666d1ab5a",
+      "01-karte.png": "6e8e5ee613228ee6e7f4e5c11a5540943b4e42e4208c0654e3eb1b7de5bb6b3e",
+      "02-filter.png": "b9f4b9e0a316e56bf7ab04e4eb9121a0c3f0f2c10e464eb1a1b911f4d09ba35b",
+      "03-suche.png": "c6f4aac9000e774a9b5e44d21d0b26a756a8b22d359919e1e5e9bf66131f5a76",
+      "04-liegenschaften.png": "137075c9a13012a851bb3b39a0e8b3345e29e9dbdef8fd0036f13fea7b1e0b44",
       "05-formular.png": "4014a1501969a00b348d0e56caa9cc2208aa65d6af6f7ad5f9117a6121d45b5e"
     }
   },
@@ -1163,13 +1163,13 @@
     }
   },
   "wer-sieht-was": {
-    "eingabe": "492b97755c80076b33b623f76c98488f611fc59d73fe23a965adc69016011fdc",
+    "eingabe": "4f286966c2c1f9d80b98bccda10b76f29adc9ee2d75b3bc474d8f8a00888b945",
     "screenshots": {
       "01-leer.png": "bb5ebb2dbe3c4c8f742f5a73e2926a878103794f0cc3506f77f5df73b43bda98",
       "02-person-suchen.png": "a6335143ecd05c0dcf65ceba3d07ea1b1426d036974c1656f66f30bc78792832",
-      "03-karte.png": "e26c50c97e69ba9762afd421d8f51e11f57f2d5d42abf64e661c3b8e38b40773",
+      "03-karte.png": "1ea234bb8b4e7281f30b77a8264b4a4312fe76a22ec632d3ddf380187d09c5f8",
       "04-filter-recht.png": "ee16ecde24d0ee046a2450a9b563c40f91bab25c93ca6496b71e7ecd371c5b55",
-      "05-gefiltert.png": "21b31b93e5352ede6499a9e625d0c4a51488359b406db197a6590c4615126c5f"
+      "05-gefiltert.png": "e84a6cd073ecc7e1610a88d53284f064ca830bd690a1d2eea9b09352529dd394"
     }
   },
   "zeitzone-einstellen": {
