@@ -23,6 +23,16 @@ Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble e
 
 Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position. Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois.
 
+## Vacance et occupation
+
+De sa création à sa suppression, chaque objet est occupé exactement une fois chaque jour. Tant qu'il n'y a pas de baux, c'est une **vacance** avec un motif : première location, rénovation, vacant, non louable ou usage propre. La première vacance commence avec l'immeuble (en brouillon) ou aujourd'hui ; son motif est «vacant», pour une construction neuve choisissez «première location».
+
+- **Modifier la vacance** sur l'objet : à partir d'une date avec un nouveau motif, au besoin prévu jusqu'au et libre dès, par exemple «dès le 1er avril rénovation jusqu'au 30 juin». La vacance en cours se termine la veille ; la date peut être dans le futur.
+- **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
+- **Supprimer** (atrion Administrator) : à partir d'une date, aujourd'hui ou avant, avec un motif. L'occupation se termine la veille ; l'objet est ensuite «supprimé» et archivé.
+
+Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Sous **Portefeuille › Vacance** vous voyez les vacances du jour avec motif, depuis, durée et libre dès, filtrables par motif et «plus de 3 mois». L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
+
 ## Statut
 
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
@@ -34,4 +44,4 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`.
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`.

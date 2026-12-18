@@ -23,6 +23,16 @@ Every property has at least one building. The first one comes with the property 
 
 Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once.
 
+## Vacancy and occupancy
+
+From its creation until it is closed, every unit is occupied exactly once every day. As long as there are no leases, that is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting».
+
+- **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
+- **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
+- **Close** (atrion Administrator): from a day, today or earlier, with a reason. The occupancy ends the day before; the unit is then «closed» and archived.
+
+Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», later «let», «notice given», «lease on its way», after closing «closed»). Under **Portfolio › Vacancy** you see today's vacancies with reason, since, duration and available from, filtered by reason and «longer than 3 months». The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day.
+
 ## Status
 
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
@@ -34,4 +44,4 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 
 From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
 
-The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`.
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`.
