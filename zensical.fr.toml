@@ -130,6 +130,11 @@ nav = [
         { "Créer une gérance" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "Qualité des données" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Traiter les constats" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Régler les contrôles" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Données de base" = [
       "benutzer/stammdaten/index.md",
       { "Données de base en un coup d'œil" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
@@ -137,11 +142,6 @@ nav = [
       { "Tenir les données de base à jour" = "benutzer/stammdaten/stammdaten-pflegen.md" },
       { "Localités et communes" = "benutzer/stammdaten/l10n_ch_locality.md" },
       { "Répertoire des banques" = "benutzer/stammdaten/l10n_ch_bank_master.md" },
-    ] },
-    { "Qualité des données" = [
-      "benutzer/datenqualitaet/index.md",
-      { "Traiter les constats" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
-      { "Régler les contrôles" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
     ] },
     { "Administration" = [
       "benutzer/administration/index.md",

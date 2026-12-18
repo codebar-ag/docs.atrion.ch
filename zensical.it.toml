@@ -130,6 +130,11 @@ nav = [
         { "Creare un'amministrazione" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "Qualità dei dati" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Gestire i risultati" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Impostare i controlli" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Dati di base" = [
       "benutzer/stammdaten/index.md",
       { "Dati di base in sintesi" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
@@ -137,11 +142,6 @@ nav = [
       { "Aggiornare i dati di base" = "benutzer/stammdaten/stammdaten-pflegen.md" },
       { "Località e comuni" = "benutzer/stammdaten/l10n_ch_locality.md" },
       { "Anagrafica bancaria" = "benutzer/stammdaten/l10n_ch_bank_master.md" },
-    ] },
-    { "Qualità dei dati" = [
-      "benutzer/datenqualitaet/index.md",
-      { "Gestire i risultati" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
-      { "Impostare i controlli" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
     ] },
     { "Amministrazione" = [
       "benutzer/administration/index.md",
