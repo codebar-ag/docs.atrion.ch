@@ -19,6 +19,10 @@ Un immobile comprende:
 
 Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un edificio ha nome, indirizzo, l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
 
+## Oggetti
+
+Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. atrion forma il nome da tipo, locali, piano e posizione. Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta.
+
 ## Stato
 
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:

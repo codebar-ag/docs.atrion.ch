@@ -19,6 +19,10 @@ Un immeuble comprend :
 
 Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un bâtiment a un nom, une adresse, l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID sont en lecture seule. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
 
+## Objets
+
+Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. atrion forme le nom à partir du type, des pièces, de l'étage et de la position. Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois.
+
 ## Statut
 
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :

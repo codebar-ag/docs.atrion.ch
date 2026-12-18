@@ -19,6 +19,10 @@ A property has:
 
 Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A building has a name, an address, the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
 
+## Units
+
+Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once.
+
 ## Status
 
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
