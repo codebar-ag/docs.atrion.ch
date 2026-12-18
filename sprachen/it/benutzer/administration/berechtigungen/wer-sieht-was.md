@@ -24,7 +24,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Chi vede cosa senza utente](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Digita il nome della persona nella ricerca. Sotto **Utente** compaiono le persone corrispondenti con il ruolo atrion User o atrion Administrator. Clicca sulla persona.
+2. Digita il nome della persona nella ricerca. Clicca sulla piccola freccia accanto a **Ricerca Utente per**: sotto compaiono le persone corrispondenti con il ruolo atrion User o atrion Administrator. Clicca sulla persona.
 
     ![Una persona nella ricerca](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,7 +40,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![I mandati visti da Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. La freccia a destra nella ricerca apre i filtri. Accanto a **Filtro** e **Amministrazione**, la persona impostata aggiunge il filtro **Diritto** con **vede**, **segue, non vede** e **non vede**, ognuno con il numero dei mandati. Scegli per esempio **segue, non vede**.
+4. La freccia a destra nella ricerca apre il menu. Sotto **Filtri**, accanto ad **Attivo**, ai tipi di mandato, a **Bozza** e a **Disdetto**, ci sono i filtri per la persona impostata: **Vede**, **Segue, non vede** e **Non vede**. Scegli per esempio **Segue, non vede**.
 
     ![Il filtro Diritto](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
@@ -54,3 +54,4 @@ Le persone con il ruolo **atrion Administrator**.
 - Come nella [panoramica](../../verwaltung/uebersicht.md), il filtro **Attivo** è già impostato; toglilo per verificare anche i mandati terminati e archiviati.
 - Per una persona con il ruolo **atrion Administrator** ogni amministrazione indica **Amministratore**: vede tutti i mandati.
 - Con **×** accanto a **Utente** nella ricerca togli la persona e puoi sceglierne un'altra.
+- Salva sotto **Preferiti** una ricerca che ti serve spesso, per esempio una persona con **Segue, non vede**.

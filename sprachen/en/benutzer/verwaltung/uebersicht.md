@@ -16,11 +16,11 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
     ![The overview with management units and mandates](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. The **Active** filter is already set in the search: you see the mandates that are managed today, that is drafts, active ones and those terminated as of a later date. The arrow on the right of the search opens the filters: under **Filter** the mandate types and **Active**, under **Management unit** each management unit, each with the number of its mandates.
+2. At the top is the same search as in every Odoo list, with the **Active** filter already set: you see the mandates that are managed today, that is drafts, active ones and those terminated as of a later date. The arrow on the right of the search opens the menu: under **Filters** are **Active**, the mandate types **Rental property**, **Condominium** and **Cooperative**, and **Draft** and **Terminated**; under **Favorites** you save a search you need often.
 
     ![The filters of the overview](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Choose for example the management unit **ZH · Bewirtschaftung Zürich** and type a name into the search. The search looks at number, name, place and type of the mandate and at code and name of its management unit. Each filter appears as a field of its own in the search; remove it with **×**.
+3. Type for example *Bewirtschaftung Zürich* into the search and choose **Search Management unit for: Bewirtschaftung Zürich**. Then type *Muster* and press Enter. Without a choice atrion searches under **Mandate** in number, name, place and type of the mandate and in code and name of its management unit. You can also search by **Mandate type**, **Team** or **Owner address**. Each search appears as a field of its own in the search bar; remove it with **×**.
 
     ![Filtered by management unit and name](../../assets/screenshots/uebersicht/03-suche.png)
 
@@ -40,5 +40,6 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
 - The overview only shows. You make changes in the form that **↗** opens.
 - Without the **Active** filter you also see ended and archived mandates.
+- There is no **Group By** here: the overview is always arranged by management unit.
 - You get back to the overview at any time through the **Overview** menu or the breadcrumb at the top left.
 - As atrion Administrator you decide in Permissions who sees which mandates; you can check it under [Who sees what](../administration/berechtigungen/wer-sieht-was.md).

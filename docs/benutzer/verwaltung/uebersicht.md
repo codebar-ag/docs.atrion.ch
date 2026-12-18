@@ -1,5 +1,5 @@
 ---
-description: "Die Übersicht in atrion: deine Verwaltungen mit ihren Mandaten auf einen Blick, mit Suche, Filtern und den Liegenschaften jedes Mandats."
+description: "Die Übersicht in atrion: deine Verwaltungen mit ihren Mandaten auf einen Blick, mit der Suche von Odoo, Filtern, Favoriten und den Liegenschaften jedes Mandats."
 ---
 
 # Übersicht
@@ -16,13 +16,13 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst 
 
     ![Die Übersicht mit Verwaltungen und Mandaten](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. In der Suche ist der Filter **Aktiv** schon gesetzt: Du siehst die Mandate, die heute verwaltet werden, also Entwürfe, aktive und auf ein späteres Datum gekündigte. Mit dem Pfeil rechts in der Suche öffnest du die Filter: unter **Filter** die Mandatsarten und **Aktiv**, unter **Verwaltung** jede Verwaltung, jeweils mit der Zahl ihrer Mandate.
+2. Oben steht dieselbe Suche wie in allen Listen von Odoo, der Filter **Aktiv** ist schon gesetzt: Du siehst die Mandate, die heute verwaltet werden, also Entwürfe, aktive und auf ein späteres Datum gekündigte. Mit dem Pfeil rechts in der Suche öffnest du das Menü: unter **Filter** stehen **Aktiv**, die Mandatsarten **Mietliegenschaft**, **Stockwerkeigentum** und **Genossenschaft** sowie **Entwurf** und **Gekündigt**, unter **Favoriten** speicherst du eine Suche, die du oft brauchst.
 
     ![Die Filter der Übersicht](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Wähle zum Beispiel die Verwaltung **ZH · Bewirtschaftung Zürich** und tippe einen Namen in die Suche. Gesucht wird in Nummer, Name, Ort und Mandatsart des Mandats und in Code und Name seiner Verwaltung. Jeder Filter steht als eigenes Feld in der Suche; mit **×** nimmst du ihn wieder weg.
+3. Tippe zum Beispiel *Bewirtschaftung Zürich* in die Suche und wähle **Suchen Verwaltung für: Bewirtschaftung Zürich**. Tippe danach *Muster* und drücke die Eingabetaste. Ohne Auswahl sucht atrion unter **Mandat** in Nummer, Name, Ort und Mandatsart des Mandats und in Code und Name seiner Verwaltung. Du kannst auch nach **Mandatsart**, **Team** oder **Anschrift Rechtsträger** suchen. Jede Suche steht als eigenes Feld in der Suchleiste; mit **×** nimmst du sie wieder weg.
 
-    ![Gefiltert nach Verwaltung und Name](../../assets/screenshots/uebersicht/03-suche.png)
+    ![Gesucht nach Verwaltung und Name](../../assets/screenshots/uebersicht/03-suche.png)
 
 4. Klicke auf ein Mandat. Ein Dialog zeigt seine Liegenschaften, jede mit Nummer, Name, Postleitzahl und Ort, Liegenschaftsart und der Zahl ihrer Objekte.
 
@@ -40,5 +40,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst 
 
 - Die Übersicht zeigt nur. Ändern kannst du im Formular, das du mit **↗** öffnest.
 - Ohne den Filter **Aktiv** siehst du auch beendete und archivierte Mandate.
+- **Gruppieren nach** gibt es hier nicht: Die Übersicht ist immer nach Verwaltung gegliedert.
 - Zurück zur Übersicht kommst du jederzeit über das Menü **Übersicht** oder die Brotkrume oben links.
 - Wer welche Mandate sieht, legst du als atrion Administrator in den Berechtigungen fest; prüfen kannst du es unter [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md).

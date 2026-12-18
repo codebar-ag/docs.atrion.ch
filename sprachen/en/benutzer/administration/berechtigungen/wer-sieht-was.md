@@ -24,7 +24,7 @@ People with the **atrion Administrator** role.
 
     ![Who sees what without a user](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Type the person's name into the search. Under **User** the matching people with the atrion User or atrion Administrator role appear. Click the person.
+2. Type the person's name into the search. Click the small arrow next to **Search User for**: the matching people with the role atrion User or atrion Administrator appear below it. Click the person.
 
     ![A person in the search](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,7 +40,7 @@ People with the **atrion Administrator** role.
 
     ![The mandates as Jutta Musterfrau sees them](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. The arrow on the right of the search opens the filters. Next to **Filter** and **Management unit**, the person you set adds the filter **Right** with **sees**, **looks after, does not see** and **does not see**, each with the number of mandates. Choose for example **looks after, does not see**.
+4. The arrow on the right of the search opens the menu. Under **Filters**, next to **Active**, the mandate types, **Draft** and **Terminated**, are the filters for the person set: **Sees**, **Looks after, does not see** and **Does not see**. Choose for example **Looks after, does not see**.
 
     ![The Right filter](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
@@ -54,3 +54,4 @@ People with the **atrion Administrator** role.
 - As in the [Overview](../../verwaltung/uebersicht.md), the **Active** filter is already set; remove it to check ended and archived mandates too.
 - For a person with the **atrion Administrator** role each management unit shows **Administrator**: they see all mandates.
 - **×** next to **User** in the search takes the person out again so you can set another one.
+- Save a search you need often, for example a person with **Looks after, does not see**, under **Favorites**.
