@@ -36,5 +36,5 @@ Creates a membership. With dry_run it only checks and returns all errors.
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `party` | Value: id or code | yes | Party |
-| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Role: id or code of atrion.master.membership.role; default member. |
+| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Role: id or code of atrion.master.membership.role; default member. |
 | `share` | number |  | Fraction between 0 and 1, for example a co-ownership quota. |

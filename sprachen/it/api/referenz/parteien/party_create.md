@@ -38,6 +38,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `contact_id` | uuid |  | Per il tipo persona o azienda: il contatto esistente. Senza di esso viene creato un nuovo contatto da name. |
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `date_start` | date |  | Per persona o azienda: membro dal; predefinito oggi. |
+| `decedent` | Valore: id o codice |  | Per una comunione ereditaria: la persona defunta (contatto); la comunione prende il suo nome. |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
 | `import_date` | date-time |  | Parte importata il |
@@ -46,11 +47,11 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `members` | Elenco di object |  | Membri di una nuova comunione. |
-| `name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `name` | string |  | Nome. Solo per una nuova persona o azienda senza contact_id (il nome del nuovo contatto). Una persona o azienda porta il nome del suo contatto; il nome di una comunione è formato dai suoi membri attuali e dal suo tipo e non può essere indicato. |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `po_box` | string |  | Numero della casella postale. |
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |
-| `subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Tipo di comunione: id o codice di atrion.master.community.type; solo per il tipo comunione. |
+| `subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di comunione: id o codice di atrion.master.community.type; solo per il tipo comunione. |
 | `type` | Valore: id o codice (`individual`, `company`, `community`) | sì | Tipo di parte: id o codice di atrion.master.party.type. |
 | `zip` | string |  | NPA |

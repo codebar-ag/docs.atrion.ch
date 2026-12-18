@@ -33,5 +33,5 @@ Corregge a posteriori date, quota o ruolo di un'appartenenza, con una nota obbli
 | `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
 | `date_start` | date |  | Inizio corretto. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
-| `role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Ruolo corretto: id o codice di atrion.master.membership.role. |
+| `role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Ruolo corretto: id o codice di atrion.master.membership.role. |
 | `share` | number o null |  | Quota corretta. |

@@ -1,0 +1,52 @@
+---
+description: "atrion API property_create (POST /properties): Crée un immeuble."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# property_create
+
+`POST /api/atrion/v1/properties`
+
+Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `property_create` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `property.create` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `buildings` | Liste de object |  | Bâtiments du nouvel immeuble, chacun comme building.create sans property ; les champs d'adresse omis viennent de l'immeuble. Sans bâtiments, un bâtiment avec l'adresse de l'immeuble est créé. |
+| `city` | string | oui | Localité ; pour la Suisse, la localité officielle du NPA. |
+| `country` | Valeur : id ou code |  | Pays : id ou code ISO ; par défaut la Suisse. |
+| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
+| `egrid` | string |  | Identificateur fédéral de l'immeuble au registre foncier (EGRID) : CH et 12 chiffres ; unique. |
+| `house_number` | string |  | Numéro de maison. |
+| `import_date` | date-time |  | Importé le |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `mandate` | Valeur : id ou code | oui | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
+| `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
+| `name` | string |  | Nom de l'immeuble ; s'il est omis, « rue numéro ». |
+| `note` | string |  | Description (HTML). |
+| `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
+| `street` | string | oui | Rue. |
+| `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
+| `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) | oui | Type d'immeuble : id ou code de atrion.master.property.type. |
+| `vat_option_end` | date |  | Option pour la TVA jusqu'à ce jour ; vide tant qu'elle dure. |
+| `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA). |
+| `zip` | string | oui | NPA. |

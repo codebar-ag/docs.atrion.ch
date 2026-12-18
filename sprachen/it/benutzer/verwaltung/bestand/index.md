@@ -1,0 +1,65 @@
+---
+description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato con numero, indirizzo, tipo, EGRID, opzione IVA e valori."
+---
+
+# Patrimonio immobiliare
+
+Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società.
+
+Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti, sfitti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
+
+Un immobile comprende:
+
+- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Patrimonio immobiliare**), puoi sovrascriverlo; ogni numero esiste una sola volta,
+- il **nome**: se resta vuoto, atrion usa via e numero civico,
+- l'**indirizzo**: via, numero civico, NPA e località; atrion completa comune e cantone dal registro delle località,
+- il **tipo** (abitazione, commercio, misto, parcheggio, terreno edificabile) e l'**EGRID** del registro fondiario (CH e 12 cifre),
+- il **conto analitico**: atrion lo crea con l'immobile nel piano «Immobili» della società del mandato (codice = numero, nome = numero e nome) e aggiorna numero e nome; quando ha registrazioni, l'immobile resta nel suo mandato,
+- l'**opzione IVA** con inizio e fine, oltre al **valore venale** e al **valore fiscale**.
+
+## Edifici
+
+Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un edificio ha nome, indirizzo, l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
+
+## Oggetti
+
+Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione. Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta.
+
+## Proprietà
+
+Nella scheda **Proprietà** dell'immobile, **Aggiungi proprietà** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Tutte le proprietà sono elencate in **Patrimonio immobiliare › Proprietà**. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
+
+Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi proprietà**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
+
+## Sfitto e occupazione
+
+Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta ogni giorno. Finché non ci sono contratti di locazione, si tratta di uno **sfitto** con un motivo: prima locazione, ristrutturazione, sfitto, non affittabile o uso proprio. Il primo sfitto inizia con l'immobile (in bozza) oppure oggi; il motivo è «sfitto», per una nuova costruzione scegli «prima locazione».
+
+- **Modifica sfitto** sull'oggetto: da una data con un nuovo motivo, eventualmente previsto fino al e libero dal, per esempio «dal 1° aprile ristrutturazione fino al 30 giugno». Lo sfitto in corso termina il giorno prima; la data può essere nel futuro.
+- **Correggi** sull'occupazione: motivo, inizio, previsto fino al e libero dal di un inserimento errato, con una nota per la cronologia. L'occupazione precedente segue il nuovo inizio, non si crea nessun vuoto.
+- **Sopprimi** (atrion Administrator): da una data, oggi o prima, con un motivo. L'occupazione termina il giorno prima; l'oggetto è poi «soppresso» e archiviato.
+
+Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo la soppressione «soppresso»). In **Patrimonio immobiliare › Sfitto** vedi gli sfitti di oggi con motivo, dal, durata e libero dal, filtrabili per motivo e «più di 3 mesi». L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno.
+
+## REA
+
+Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale degli edifici e delle abitazioni (REA) invece di digitarli.
+
+- **Cerca nel REA** nell'edificio: atrion cerca l'edificio tramite l'indirizzo (o tramite l'EGID, se già inserito) e mostra i risultati, il migliore per primo. Con **Riprendere** in una riga, atrion imposta EGID, anno di costruzione e piani; ciò che il REA non conosce resta com'è.
+- **Proporre gli EWID** nell'edificio, appena ha un EGID: atrion confronta le abitazioni del REA con gli oggetti senza EWID, per piano, locali, superficie, numero dell'abitazione e posizione (sinistra, destra, centro). Se un'attribuzione è chiara, atrion riprende subito l'EWID e ti dice quanti oggetti ne hanno ricevuto uno. Gli altri attendono nella lista di controllo.
+- **Patrimonio immobiliare › Identificativi REA mancanti** mostra ogni edificio senza EGID e ogni oggetto senza EWID negli immobili in bozza o attivi, con la proposta migliore e quanto corrisponde. Scegli **Riprendere**, **Scartare** (atrion chiede di nuovo con la prossima proposta) oppure, per un edificio senza proposta, **Cercare**. Un EWID nel frattempo già assegnato nell'edificio non viene ripreso una seconda volta.
+
+Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
+
+## Stato
+
+Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
+
+- **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
+- **Terminare**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più.
+- **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
+- **Eliminare registrazione errata**: solo in bozza e senza registrazioni, con il conto analitico.
+
+Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Per il resto un immobile non si elimina mai, si archivia.
+
+L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `gwr_dismiss`.

@@ -1,0 +1,65 @@
+---
+description: "The portfolio in atrion: the properties of a mandate with number, address, type, EGRID, VAT option and values."
+---
+
+# Portfolio
+
+In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right.
+
+Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units, vacancies and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. The interface has no company switcher; filter with `mandate` there.
+
+A property has:
+
+- the **number**: atrion proposes the next free number (from 1, the start value can be changed under **Settings › atrion › Portfolio**), you can overwrite it; each number exists only once,
+- the **name**: if you leave it empty, atrion uses street and house number,
+- the **address**: street, house number, postcode and city; atrion adds municipality and canton from the locality register,
+- the **type** (residential, commercial, mixed, parking, building land) and the **EGRID** from the land register (CH and 12 digits),
+- the **analytic account**: atrion creates it with the property in the plan «Real estate» of the mandate company (code = number, name = number and name) and keeps number and name up to date; once it has bookings, the property stays in its mandate,
+- the **VAT option** with start and end, and the **market value** and **tax value**.
+
+## Buildings
+
+Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A building has a name, an address, the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
+
+## Units
+
+Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once.
+
+## Ownership
+
+In the tab **Ownership** of the property, **Add owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+
+For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
+
+## Vacancy and occupancy
+
+From its creation until it is closed, every unit is occupied exactly once every day. As long as there are no leases, that is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting».
+
+- **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
+- **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
+- **Close** (atrion Administrator): from a day, today or earlier, with a reason. The occupancy ends the day before; the unit is then «closed» and archived.
+
+Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», later «let», «notice given», «lease on its way», after closing «closed»). Under **Portfolio › Vacancy** you see today's vacancies with reason, since, duration and available from, filtered by reason and «longer than 3 months». The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day.
+
+## GWR
+
+Take the EGID of the buildings and the EWID of the dwellings from the federal register of buildings and dwellings (GWR) instead of typing them.
+
+- **Look up in the GWR** in the building: atrion searches the building by its address (or by its EGID, if already set) and shows the hits, best first. With **Take** in a row, atrion sets EGID, year built and floors; what the GWR does not know stays as it is.
+- **Propose EWIDs** in the building, once it has an EGID: atrion compares the dwellings in the GWR with the units without EWID, by floor, rooms, area, dwelling number and position (left, right, middle). If a match is clear, atrion takes the EWID right away and tells you how many units got one. The others wait on the check list.
+- **Portfolio › Missing GWR ids** shows every building without EGID and every unit without EWID in draft or active properties, with the best proposal and how well it matches. Choose **Take**, **Dismiss** (atrion asks again with the next proposal) or, for a building without proposal, **Look up**. An EWID that has meanwhile been given in the building is not taken a second time.
+
+If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
+
+## Status
+
+A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
+
+- **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
+- **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed.
+- **Archive**: in draft or after the end; the analytic account becomes inactive.
+- **Delete mistake**: only in draft and without bookings, with the analytic account.
+
+From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
+
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `gwr_dismiss`.

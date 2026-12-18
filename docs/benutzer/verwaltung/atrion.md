@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.0
-quelle: 3868945
+version: 20.0.2.0.1
+quelle: bb0e763
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -15,7 +15,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | Mandate, Parteien, Kontakte und Verwaltungen |
+| **Verwaltung** | Mandate, Bestand, Parteien, Kontakte und Verwaltungen |
 | **Berechtigungen** | Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
@@ -40,6 +40,9 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Parteien ansehen](kontakte-und-parteien/parteien.md) | **atrion › Parteien** |
 | [Verwaltungen](organisation/verwaltungen.md) | **atrion › Verwaltung** |
 | [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **atrion › Verwaltung › Neu** |
+| [Bestand: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Bestand** |
+| [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen** und **EWID vorschlagen** im Gebäude, **Bestand › Fehlende GWR-Kennungen** |
+| [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
 | [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
 | [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Verwaltung**, Reiter **Benutzer** |
 | [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |

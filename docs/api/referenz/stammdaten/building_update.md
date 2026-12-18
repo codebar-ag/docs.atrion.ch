@@ -1,0 +1,48 @@
+---
+description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder des Gebäudes."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# building_update
+
+`PATCH /api/atrion/v1/buildings/{id}`
+
+Ändert Felder des Gebäudes. Weggelassene Felder bleiben, wie sie sind.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `building_update` |
+| Recht | atrion User |
+| Art | schreibend |
+| Operation | `building.update` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
+| `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `city` | string |  | Ort; fehlt er, von der Liegenschaft, für die Schweiz die amtliche Ortschaft. |
+| `country` | Wert: Id oder Code |  | Land: Id oder ISO-Code; fehlt es, von der Liegenschaft. |
+| `egid` | integer |  | Eidgenössischer Gebäudeidentifikator (GWR), 1 bis 999 999 999; eindeutig. |
+| `floors_above` | integer |  | Geschosse über Boden. |
+| `floors_below` | integer |  | Geschosse unter Boden. |
+| `group` | string |  | Überbauung oder Block, zu dem das Gebäude gehört. |
+| `house_number` | string |  | Hausnummer; fehlt sie, von der Liegenschaft. |
+| `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
+| `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
+| `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
+| `property` | Wert: Id oder Code |  | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
+| `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |
+| `volume_m3` | number |  | Volumen in m³ (SIA 416). |
+| `year_built` | integer |  | Baujahr. |
+| `year_renovated` | integer |  | Jahr der letzten Renovation. |
+| `zip` | string |  | Postleitzahl; fehlt sie, von der Liegenschaft. |

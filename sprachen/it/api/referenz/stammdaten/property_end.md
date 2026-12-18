@@ -1,0 +1,33 @@
+---
+description: "atrion API property_end (POST /properties/{id}/end): Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupazione e la sua …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# property_end
+
+`POST /api/atrion/v1/properties/{id}/end`
+
+Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupazione e la sua proprietà terminano lo stesso giorno. Archiviarlo in seguito. Solo atrion Administrator.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `property_end` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `property.end` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `date` | date | sì | Ultimo giorno dell'amministrazione dell'immobile. |
+| `reason` | string | sì | Perché termina, p. es. vendita o demolizione. |

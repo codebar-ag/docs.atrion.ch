@@ -33,5 +33,5 @@ Corrects dates, share or role of a membership afterwards, with a required note. 
 | `date_end` | date or null |  | Corrected end; null makes it current again. |
 | `date_start` | date |  | Corrected start. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
-| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Corrected role: id or code of atrion.master.membership.role. |
+| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Corrected role: id or code of atrion.master.membership.role. |
 | `share` | number or null |  | Corrected share. |

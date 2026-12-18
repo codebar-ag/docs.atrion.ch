@@ -36,5 +36,5 @@ Crea un'appartenenza. Con dry_run verifica soltanto e restituisce tutti gli erro
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `party` | Valore: id o codice | sì | Parte |
-| `role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Ruolo: id o codice di atrion.master.membership.role; predefinito member. |
+| `role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Ruolo: id o codice di atrion.master.membership.role; predefinito member. |
 | `share` | number |  | Frazione tra 0 e 1, per esempio una quota di comproprietà. |

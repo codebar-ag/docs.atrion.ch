@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.0
-quelle: d1bb4e6
+version: 20.0.2.0.1
+quelle: bb0e763
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -15,7 +15,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **Gérance** | Mandats, parties, contacts et gérances |
+| **Gérance** | Mandats, parc immobilier, parties, contacts et gérances |
 | **Autorisations** | Les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
@@ -39,6 +39,9 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Consulter les parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
 | [Gérances](organisation/verwaltungen.md) | **atrion › Gérance** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **atrion › Gérance › Nouveau** |
+| [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Parc immobilier** |
+| [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, **Parc immobilier › Identifiants RegBL manquants** |
+| [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
 | [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
 | [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Gérance**, onglet **Utilisateurs** |
 | [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |

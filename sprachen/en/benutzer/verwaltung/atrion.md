@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.0
-quelle: d1bb4e6
+version: 20.0.2.0.1
+quelle: bb0e763
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -15,7 +15,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **Management** | Mandates, parties, contacts and management units |
+| **Management** | Mandates, portfolio, parties, contacts and management units |
 | **Permissions** | Teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
 
@@ -39,6 +39,9 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Viewing parties](kontakte-und-parteien/parteien.md) | **atrion › Parties** |
 | [Management units](organisation/verwaltungen.md) | **atrion › Management** |
 | [Creating a management unit](organisation/verwaltung-anlegen.md) | **atrion › Management › New** |
+| [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Portfolio** |
+| [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR** and **Propose EWIDs** in the building, **Portfolio › Missing GWR ids** |
+| [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
 | [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Permissions › Teams › New** |
 | [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Management**, **Users** tab |
 | [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |

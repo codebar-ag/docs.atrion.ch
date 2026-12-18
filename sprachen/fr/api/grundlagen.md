@@ -53,7 +53,7 @@ Vous recherchez avec `GET` sur la liste, par exemple `/mandates` :
 
 - **Essai à blanc :** avec `?dry_run=true`, atrion vérifie tout et n'enregistre rien. La réponse `{valid, errors}` nomme toutes les erreurs à la fois.
 - **Idempotence :** avec l'en-tête `Idempotency-Key`, le même appel dans les 24 heures renvoie la réponse enregistrée (`Idempotent-Replayed: true`). La même clé avec d'autres entrées donne `409`.
-- **Lot :** `POST /batch` exécute jusqu'à 500 opérations en un seul appel.
+- **Lot :** `POST /batch` exécute jusqu'à 500 opérations en un seul appel. Lorsqu'une opération crée d'autres enregistrements, par exemple les bâtiments d'un immeuble, son résultat indique leurs identifiants par clé d'importation sous `nested`.
 - **Import :** une exécution d'import (`import_run_start`) regroupe toutes les écritures avec l'en-tête `atrion-Import-Run` ; `import_run_revert` l'annule. Les exécutions d'import et les clés d'import sont réservées à atrion Administrator. L'importateur est un client API ordinaire : l'utilisateur de sa clé a besoin du rôle **atrion Administrator**, afin de pouvoir aussi créer des mandats terminés et activer, résilier et archiver des mandats.
 
 ## Erreurs
