@@ -127,6 +127,11 @@ nav = [
         { "Verwaltung anlegen" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "Datenqualität" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Befunde bearbeiten" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Prüfungen einstellen" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Stammdaten" = [
       "benutzer/stammdaten/index.md",
       { "Stammdaten im Überblick" = "benutzer/stammdaten/stammdaten-uebersicht.md" },
@@ -156,9 +161,9 @@ nav = [
         { "Integrität prüfen" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Audit einstellen" = "benutzer/administration/audit/audit-einstellungen.md" },
       ] },
-      { "AI" = [
+      { "KI" = [
         "benutzer/administration/ki/index.md",
-        { "AI" = "benutzer/administration/ki/atrion_ai.md" },
+        { "KI" = "benutzer/administration/ki/atrion_ai.md" },
       ] },
     ] },
   ] },

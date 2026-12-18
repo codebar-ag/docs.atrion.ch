@@ -33,3 +33,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Le premier numéro et la première adresse e-mail de chaque type apparaissent en haut du formulaire comme **Téléphone** et **E-mail**. **Par défaut** décide lequel s'applique.
 - Passez un numéro qui n'est plus valable en inactif au lieu de le supprimer. Il reste en gris dans la liste.
 - Chaque modification apparaît dans le chatter à droite et dans l'audit.
+- Un contact dont vous n'avez plus besoin, vous l'archivez. Ce n'est possible que lorsqu'il n'est plus propriétaire juridique d'un mandat non archivé et plus membre d'une partie active. Sinon atrion montre toutes les raisons d'un coup au clic sur **Archiver**.
+- Ce que les contrôles de l'app [Qualité des données](../../datenqualitaet/index.md) trouvent sur un contact, par exemple un numéro de téléphone au mauvais format ou un doublon possible, vous le voyez là sous **Constats**.

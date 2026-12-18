@@ -138,6 +138,11 @@ nav = [
       { "Localities and municipalities" = "benutzer/stammdaten/l10n_ch_locality.md" },
       { "Bank master" = "benutzer/stammdaten/l10n_ch_bank_master.md" },
     ] },
+    { "Data Checks" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Working on findings" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Setting up the checks" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Administration" = [
       "benutzer/administration/index.md",
       { "Inviting a person" = "benutzer/administration/benutzer-einladen.md" },

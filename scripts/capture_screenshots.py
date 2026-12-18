@@ -1038,8 +1038,8 @@ def kontakt_anlegen(a):
     a.gehe("/odoo/atrion-contacts", ".o_list_view")
     a.bild("kontakt-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
-    p.locator("div[name=atrion_first_name] input").fill("Nina")
-    p.locator("div[name=atrion_last_name] input").fill("Beispiel"); a.ruhe(800)
+    p.locator("div[name=l10n_ch_first_name] input").fill("Nina")
+    p.locator("div[name=l10n_ch_last_name] input").fill("Beispiel"); a.ruhe(800)
     a.bild("kontakt-anlegen", 2, "formular")
     if a.video_dir:
         a.aufraeumen("res.partner", [["name", "=", "Nina Beispiel"]])
@@ -1056,13 +1056,24 @@ def partei_anlegen(a):
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("partei-anlegen", 1, "neu")
     a.auswahl("party_type_id", T("Community", "atrion"))
-    a.auswahl("community_type_id", T("Community of heirs", "atrion"))
-    p.locator("div[name=name] input").fill("Erbengemeinschaft Frei")
+    a.ruhe(600)
+    if p.locator("div[name=community_type_id] input").count():
+        a.auswahl("community_type_id", T("Community of heirs", "atrion"))
+    # den Namen bildet atrion aus den Mitgliedern
     p.locator("div[name=street_name] input").fill("Lindenweg")
     p.locator("div[name=street_number] input").fill("4")
     p.locator("div[name=zip] input").fill("3011")
     p.locator("div[name=city] input").fill("Bern"); a.ruhe(800)
     a.bild("partei-anlegen", 2, "formular")
+    if a.video_dir:
+        # eine Gemeinschaft wird mit mindestens zwei Mitgliedern gespeichert
+        namen = [k["name"] for k in a.rpc("res.partner", "search_read", [[["atrion_managed", "=", True], ["is_company", "=", False]]],
+                                           {"fields": ["name"], "limit": 2, "order": "id"})]
+        for name in namen:
+            p.locator("div[name=membership_ids] .o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
+            feld = p.locator("div[name=membership_ids] .o_selected_row div[name=contact_id] input")
+            feld.fill(name.split()[0]); a.ruhe(800)
+            p.locator(".o-autocomplete--dropdown-menu li", has_text=name).first.click(); a.ruhe(600)
     a.abschliessen()
 
 
@@ -1070,7 +1081,7 @@ def partei_anlegen(a):
 def kontakt_pflegen(a):
     p = a.neu()
     a.aufraeumen("res.partner", [["name", "=", "Tom Beispiel"]])
-    kontakt = a.rpc("res.partner", "create", [{"name": "Tom Beispiel", "atrion_first_name": "Tom", "atrion_last_name": "Beispiel",
+    kontakt = a.rpc("res.partner", "create", [{"name": "Tom Beispiel", "l10n_ch_first_name": "Tom", "l10n_ch_last_name": "Beispiel",
                                                "atrion_managed": True, "street_name": "Seestrasse", "street_number": "12",
                                                "zip": "8002", "city": "Zürich"}])
     a.gehe(f"/odoo/atrion-contacts/{kontakt}", ".o_form_view .o_form_sheet")
@@ -1149,6 +1160,47 @@ def organisation_neu(a, modell, menue, slug, name, code):
 def verwaltung_anlegen(a):
     a.neu()
     organisation_neu(a, "atrion.management.unit", ("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
+
+
+# Datenqualität
+
+def befunde_vorbereiten(a):
+    """Fiktive Daten mit Befunden: zwei Kontakte mit gleichem Namen und gleicher Adresse; dann die
+    Prüfungen ohne Netz laufen lassen."""
+    a.aufraeumen("res.partner", [["name", "=", "Lea Probst"]])
+    for telefon in ("044 000 00 00", "044 000 00 01"):
+        a.rpc("res.partner", "create", [{"name": "Lea Probst", "l10n_ch_first_name": "Lea", "l10n_ch_last_name": "Probst",
+                                         "atrion_managed": True, "street_name": "Rosenweg", "street_number": "7",
+                                         "zip": "8004", "city": "Zürich", "phone": telefon}])
+    pruefungen = a.rpc("atrion.quality.check", "search", [[["code", "in", ["contact_data", "duplicates", "persons", "iban"]]]])
+    a.rpc("atrion.quality.check", "action_run", [pruefungen])
+
+
+@seite
+def befunde_bearbeiten(a):
+    p = a.neu()
+    befunde_vorbereiten(a)
+    a.gehe("/odoo/atrion-findings", ".o_list_view")
+    a.menue("atrion.menu_quality_findings")
+    p.locator(".o_group_header", has_text=T("Contacts", "atrion")).first.click(); a.ruhe(800)
+    a.bild("befunde-bearbeiten", 1, "liste")
+    befund = a.rpc("atrion.quality.finding", "search", [[["check_id.code", "=", "duplicates"], ["state", "=", "open"]]], {"limit": 1})[0]
+    a.gehe(f"/odoo/atrion-findings/{befund}", ".o_form_view .o_form_sheet"); a.ruhe(800)
+    a.bild("befunde-bearbeiten", 2, "befund")
+
+
+@seite
+def pruefungen_einstellen(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-data-checks", ".o_list_view")
+    a.menue("atrion.menu_quality_settings", "atrion.menu_quality_checks")
+    for gruppe in p.locator(".o_group_header").all():
+        gruppe.click(); a.ruhe(400)
+    a.ruhe(600)
+    a.bild("pruefungen-einstellen", 1, "liste")
+    pruefung = a.rpc("atrion.quality.check", "search", [[["code", "=", "duplicates"]]])[0]
+    a.gehe(f"/odoo/atrion-data-checks/{pruefung}", ".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("pruefungen-einstellen", 2, "pruefung")
 
 
 @seite
@@ -1450,7 +1502,7 @@ def vorpruefung(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
     a.bild("vorpruefung", 1, "startseite")
-    p.locator(".o_app[data-menu-xmlid='atrion_precheck.atrion_precheck_menu']").first.click(); a.ruhe(2500)
+    p.locator(".o_app[data-menu-xmlid='atrion_precheck.menu_precheck_root']").first.click(); a.ruhe(2500)
     a.bild("vorpruefung", 2, "bericht")
 
 

@@ -33,3 +33,5 @@ People with the **atrion User** or **atrion Administrator** role.
 - The first number and the first email address of each type appear at the top of the form as **Phone** and **Email**. **Default** decides which one applies.
 - Switch a number that is no longer valid to inactive instead of deleting it. It stays grey in the list.
 - Every change is shown in the chatter on the right and in the audit.
+- You archive a contact you no longer need. That works only once it is no longer the legal owner of a mandate that is not archived and no longer a member of an active party. Otherwise atrion shows all reasons at once when you click **Archive**.
+- What the checks of the [Data Checks](../../datenqualitaet/index.md) app find about a contact, for example a phone number in the wrong format or a possible duplicate, you see there under **Findings**.

@@ -4,7 +4,7 @@ description: "The portfolio in atrion: the properties of a mandate with number, 
 
 # Portfolio
 
-In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right.
+In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right. If you chose no mandate there but only the management company, you see the properties of all your mandates.
 
 Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. The interface has no company switcher; filter with `mandate` there.
 
@@ -37,7 +37,7 @@ From its creation until it is closed, every unit is occupied exactly once every 
 
 - **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
 - **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
-- **Close** (atrion Administrator): from a day, today or earlier, with a reason. The occupancy ends the day before; the unit is then «closed» and archived.
+- **Archive** (atrion Administrator): in the dialog **Close unit**, from a day, today or earlier, with a reason; you confirm with **Archive** again. The occupancy ends the day before; the unit is then «closed» and archived.
 
 Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», later «let», «notice given», «lease on its way», after closing «closed»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day.
 
@@ -47,7 +47,7 @@ Take the EGID of the buildings and the EWID of the dwellings from the federal re
 
 - **Look up in the GWR** in the building: atrion searches the building by its address (or by its EGID, if already set) and shows the hits, best first. With **Take** in a row, atrion sets EGID, year built and floors; what the GWR does not know stays as it is.
 - **Propose EWIDs** in the building, once it has an EGID: atrion compares the dwellings in the GWR with the units without EWID, by floor, rooms, area, dwelling number and position (left, right, middle). If a match is clear, atrion takes the EWID right away and tells you how many units got one. The others wait on the check list.
-- You find buildings without EGID under **Portfolio › Buildings** with the filter **Without EGID**, and units without EWID under **Portfolio › Units** with the filter **Without EWID**. Connected programs read the whole checklist with the best proposal per entry through `gwr_missing` and take or dismiss proposals with `gwr_take` and `gwr_dismiss`. An EWID that has meanwhile been given in the building is not taken a second time.
+- You find buildings without EGID under **Portfolio › Buildings** with the filter **Without EGID**, and units without EWID under **Portfolio › Units** with the filter **Without EWID**. Connected programs read the whole checklist with the best proposal per entry through `gwr_missing` and take or dismiss proposals with `gwr_take` and `gwr_dismiss`. An EWID that has meanwhile been given in the building is not taken a second time. The [Data Checks](../../datenqualitaet/index.md) app looks them up in the GWR regularly and lists them with a proposal as findings of the check **Missing GWR ids**; further checks compare buildings, units and EGRID with the GWR.
 
 If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
 

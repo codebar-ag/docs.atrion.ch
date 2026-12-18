@@ -1,0 +1,33 @@
+---
+description: "Nell'app Qualità dei dati, guardare i risultati dei controlli, applicare una proposta o scartare un risultato."
+---
+
+# Gestire i risultati
+
+Vedere cosa hanno trovato i controlli e sistemare ogni risultato: correggere il record, applicare la proposta o scartare il risultato.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e i risultati senza mandato, per esempio su un contatto.
+
+## Passaggi
+
+1. Apri **Qualità dei dati › Risultati**. L'elenco mostra i risultati attivi, raggruppati per categoria. Apri una categoria.
+
+    ![Apri Qualità dei dati › Risultati e apri una categoria](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+
+2. Clicca un risultato. Mostra il controllo, il problema, il record, il valore attuale e, se c'è, la **Proposta**. **Apri il record** apre il record per correggerlo. **Applica** inserisce la proposta. Se il risultato non è pertinente, clicca **Scartare**.
+
+    ![Un risultato con Apri il record, Applica e Scartare](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546844?dnt=1&title=0&byline=0&portrait=0" title="Video: Gestire i risultati" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Note
+
+- Se un'esecuzione successiva non trova più il problema, il risultato è **Risolto**. Se il problema torna, il risultato torna attivo.
+- Un risultato scartato resta scartato, anche se il controllo continua a trovare il problema. **Riattivare** lo ripristina.
+- **Applica** c'è solo quando il controllo ha una proposta, per esempio la grafia della Posta, un IDI da ZEFIX o un EGID dal REA. atrion la applica con la stessa funzione che useresti a mano e registra la modifica nella cronologia.
+- I filtri **Attivo**, **Scartato** e **Risolto** e le categorie restringono l'elenco. In **Raggruppa per** trovi **Categoria**, **Controllo**, **Problema** e **Mandato**.
+- Gli identificativi REA mancanti di edifici e oggetti compaiono qui come risultati del controllo **Identificativi REA mancanti**.

@@ -4,7 +4,7 @@ description: "Das Portfolio in atrion: Liegenschaften und Gebäude eines Mandats
 
 # Portfolio
 
-Im Menü **Portfolio › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst nur die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast.
+Im Menü **Portfolio › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast. Hast du dort kein Mandat gewählt, sondern nur die Verwaltungsfirma, siehst du die Liegenschaften aller deiner Mandate.
 
 Wähle oben rechts im Firmenwechsler ein Mandat (es erscheint als «Nummer · Name»), dann zeigen alle Listen unter **Portfolio** nur dessen Liegenschaften, Gebäude, Objekte und Eigentum, und eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt ins Portfolio. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
 
@@ -37,7 +37,7 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 
 - **Leerstand ändern** im Objekt: ab einem Datum mit neuem Grund, optional befristet bis und frei ab, zum Beispiel «ab 1.4. Umbau bis 30.6.». Der laufende Leerstand endet am Vortag; das Datum darf in der Zukunft liegen.
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.
-- **Aufheben** (atrion Administrator): ab einem Datum, heute oder früher, mit Grund. Die Belegung endet am Vortag, das Objekt ist danach «aufgehoben» und archiviert.
+- **Archivieren** (atrion Administrator): im Dialog **Objekt aufheben** ab einem Datum, heute oder früher, mit Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet am Vortag, das Objekt ist danach «aufgehoben» und archiviert.
 
 Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Aufheben «aufgehoben»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag.
 
@@ -47,7 +47,7 @@ Die EGID der Gebäude und die EWID der Wohnungen holst du aus dem eidgenössisch
 
 - **Im GWR suchen** im Gebäude: atrion sucht das Gebäude über die Adresse (oder über die EGID, falls schon eingetragen) und zeigt die Treffer, der beste zuerst. Mit **Übernehmen** in einer Zeile setzt atrion EGID, Baujahr und Geschosse; was das GWR nicht kennt, bleibt, wie es ist.
 - **EWID vorschlagen** im Gebäude, sobald es eine EGID hat: atrion vergleicht die Wohnungen im GWR mit den Objekten ohne EWID, nach Geschoss, Zimmern, Fläche, Wohnungsnummer und Lage (links, rechts, Mitte). Ist eine Zuordnung eindeutig, übernimmt atrion die EWID sofort und meldet, wie viele Objekte eine bekommen haben. Die übrigen warten auf der Prüfliste.
-- Gebäude ohne EGID und Objekte ohne EWID findest du unter **Portfolio › Gebäude** mit dem Filter **Ohne EGID** und unter **Portfolio › Objekte** mit dem Filter **Ohne EWID**. Angebundene Programme lesen die ganze Prüfliste mit dem besten Vorschlag je Eintrag über `gwr_missing` und übernehmen oder verwerfen Vorschläge mit `gwr_take` und `gwr_dismiss`. Eine EWID, die im Gebäude inzwischen vergeben ist, übernimmt atrion nicht ein zweites Mal.
+- Gebäude ohne EGID und Objekte ohne EWID findest du unter **Portfolio › Gebäude** mit dem Filter **Ohne EGID** und unter **Portfolio › Objekte** mit dem Filter **Ohne EWID**. Die App [Datenqualität](../../datenqualitaet/index.md) sucht für sie regelmässig im GWR und listet sie mit Vorschlag als Befunde der Prüfung **Fehlende GWR-Kennungen**; weitere Prüfungen vergleichen Gebäude, Objekte und EGRID mit dem GWR. Angebundene Programme lesen die ganze Prüfliste mit dem besten Vorschlag je Eintrag über `gwr_missing` und übernehmen oder verwerfen Vorschläge mit `gwr_take` und `gwr_dismiss`. Eine EWID, die im Gebäude inzwischen vergeben ist, übernimmt atrion nicht ein zweites Mal.
 
 Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt sich atrion einen Tag lang.
 

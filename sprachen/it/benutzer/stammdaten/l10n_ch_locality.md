@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.13.0
-quelle: e141245
+version: 20.0.1.14.0
+quelle: 98b52c1
 description: "Località e comuni: numeri postali, comuni e distretti ufficiali della Svizzera in atrion, aggiornati ogni mese, con indirizzi corretti."
 ---
 
@@ -50,7 +50,7 @@ In **Impostazioni › Registri svizzeri**, blocco **Località e comuni**:
 |---|---|
 | **Aggiorna automaticamente** | Aggiornamento attivo o no (attivo di default), giornaliero, settimanale o mensile (mensile di default), con la data del prossimo aggiornamento |
 | **Aggiorna ora** | Avvia subito l'aggiornamento |
-| **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le voci nuove, modificate e archiviate |
+| **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le voci nuove, modificate e archiviate, per l'elenco delle vie della Posta anche con le vie e i numeri civici |
 
 Nel blocco **Elenco delle vie della Posta** attivi l'aggiornamento delle vie, dei numeri civici e degli NPA delle caselle postali della Posta e inserisci l'utente tecnico e la password che ricevi dalla Posta.
 

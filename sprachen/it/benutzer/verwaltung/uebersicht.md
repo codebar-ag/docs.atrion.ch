@@ -32,6 +32,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
     ![Il modulo dell'immobile](../../assets/screenshots/uebersicht/05-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256540054?dnt=1&title=0&byline=0&portrait=0" title="Video: Panoramica" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - La panoramica mostra soltanto. Modifichi nel modulo che apri con **↗**.

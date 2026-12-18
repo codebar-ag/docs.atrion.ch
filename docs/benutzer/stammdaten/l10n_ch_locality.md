@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.13.0
-quelle: e141245
+version: 20.0.1.14.0
+quelle: 98b52c1
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden und Bezirke der Schweiz in atrion, monatlich aktualisiert, mit korrekten Adressen."
 ---
 
@@ -50,7 +50,7 @@ Unter **Einstellungen › Schweizer Register**, Block **Ortschaften und Gemeinde
 |---|---|
 | **Automatisch aktualisieren** | Aktualisierung ein oder aus (Standard ein), täglich, wöchentlich oder monatlich (Standard monatlich), mit dem Tag der nächsten Aktualisierung |
 | **Jetzt aktualisieren** | Startet die Aktualisierung sofort |
-| **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten und archivierten Einträgen |
+| **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten und archivierten Einträgen, beim Strassenverzeichnis der Post auch mit den Strassen und Hausnummern |
 
 Im Block **Strassenverzeichnis der Post** schaltest du die Aktualisierung der Strassen, Hausnummern und Postfach-Postleitzahlen der Post ein und trägst den technischen Benutzer und das Passwort ein, die du von der Post erhältst.
 

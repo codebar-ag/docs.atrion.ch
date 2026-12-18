@@ -278,6 +278,22 @@
 - funktion: modul.audit_trail
   seite: benutzer/administration/audit/audit_trail
   modul: audit_trail
+- funktion: datenqualitaet.befunde-bearbeiten
+  seite: benutzer/datenqualitaet/befunde-bearbeiten
+  modul: atrion
+  sichten:
+  - atrion.view_quality_finding_list
+  - atrion.view_quality_finding_form
+  screenshots: assets/screenshots/befunde-bearbeiten
+  vimeo: "1256545347"
+- funktion: datenqualitaet.pruefungen-einstellen
+  seite: benutzer/datenqualitaet/pruefungen-einstellen
+  modul: atrion
+  sichten:
+  - atrion.view_quality_check_list
+  - atrion.view_quality_check_form
+  screenshots: assets/screenshots/pruefungen-einstellen
+  vimeo: "1256545379"
 - funktion: modul.atrion_ai
   seite: benutzer/administration/ki/atrion_ai
   modul: atrion_ai
@@ -311,7 +327,7 @@
   sichten:
   - komponente:atrion.map
   screenshots: assets/screenshots/uebersicht
-  vimeo: ''
+  vimeo: "1256535354"
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
   modul: atrion

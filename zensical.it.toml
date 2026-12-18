@@ -138,6 +138,11 @@ nav = [
       { "Località e comuni" = "benutzer/stammdaten/l10n_ch_locality.md" },
       { "Anagrafica bancaria" = "benutzer/stammdaten/l10n_ch_bank_master.md" },
     ] },
+    { "Qualità dei dati" = [
+      "benutzer/datenqualitaet/index.md",
+      { "Gestire i risultati" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
+      { "Impostare i controlli" = "benutzer/datenqualitaet/pruefungen-einstellen.md" },
+    ] },
     { "Amministrazione" = [
       "benutzer/administration/index.md",
       { "Invitare una persona" = "benutzer/administration/benutzer-einladen.md" },
@@ -159,9 +164,9 @@ nav = [
         { "Verificare l'integrità" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Configurare l'audit" = "benutzer/administration/audit/audit-einstellungen.md" },
       ] },
-      { "AI" = [
+      { "IA" = [
         "benutzer/administration/ki/index.md",
-        { "AI" = "benutzer/administration/ki/atrion_ai.md" },
+        { "IA" = "benutzer/administration/ki/atrion_ai.md" },
       ] },
     ] },
   ] },

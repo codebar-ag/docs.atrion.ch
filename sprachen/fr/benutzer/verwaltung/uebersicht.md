@@ -32,6 +32,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
     ![Le formulaire de l'immeuble](../../assets/screenshots/uebersicht/05-formular.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256538600?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Vue d'ensemble" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Remarques
 
 - La vue d'ensemble ne fait que montrer. Vous modifiez dans le formulaire que **↗** ouvre.

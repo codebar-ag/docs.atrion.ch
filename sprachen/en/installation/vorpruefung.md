@@ -16,7 +16,7 @@ The **atrion Pre-check** app is installed (search for *atrion Pre-check* under *
 
     ![Open the Pre-check app (dark icon) on the home page](../assets/screenshots/vorpruefung/01-startseite.png)
 
-2. The report shows per area (Odoo, modules, Python, database, PDF, languages and company) how many checks are in order. After a change, click **Run again**.
+2. The report shows per area (Odoo, modules, Python, database, PDF, localisation and security) how many checks are in order. After a change, click **Run again**.
 
     ![The report shows per area how many checks are in order](../assets/screenshots/vorpruefung/02-bericht.png)
 

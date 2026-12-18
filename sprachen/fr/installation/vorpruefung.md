@@ -16,7 +16,7 @@ L'app **Contrôle préalable atrion** est installée (cherchez *Contrôle préal
 
     ![Ouvrez l'app Contrôle préalable (icône sombre) sur la page d'accueil](../assets/screenshots/vorpruefung/01-startseite.png)
 
-2. Le rapport montre par domaine (Odoo, modules, Python, base de données, PDF, langues et société) combien de contrôles sont en ordre. Après une modification, cliquez sur **Contrôler à nouveau**.
+2. Le rapport montre par domaine (Odoo, modules, Python, base de données, PDF, localisation et sécurité) combien de contrôles sont en ordre. Après une modification, cliquez sur **Contrôler à nouveau**.
 
     ![Le rapport montre par domaine combien de contrôles sont en ordre](../assets/screenshots/vorpruefung/02-bericht.png)
 

@@ -30,3 +30,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - atrion compose le nom et la formule d'appel d'une communauté à partir de ses membres.
 - Vous ajoutez des membres avec **Ajouter un membre**. Seul **atrion Administrator** peut corriger une affiliation.
 - Une communauté garde toujours au moins deux membres, une personne ou une entreprise son membre unique. Lorsqu'un membre change, choisissez le nouveau membre sous **Successeur** en mettant fin à l'affiliation : il reprend rôle et part dès le lendemain. Une partie qui n'existe plus est archivée avec ses membres.
+- Une partie ne peut être archivée que lorsqu'elle n'est plus propriétaire juridique d'un mandat non archivé et ne possède plus d'immeuble en brouillon ou actif. Sinon atrion montre toutes les raisons au clic sur **Archiver**. Une partie archivée libère ses membres.

@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.3
-quelle: e141245
+version: 20.0.2.1.0
+quelle: 98b52c1
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -33,6 +33,8 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Activating a mandate](mandate/mandat-aktivieren.md) | **Activate** button in the mandate |
 | [Terminating a mandate](mandate/mandat-kuendigen.md) | **Terminate** and **Take back termination** buttons in the mandate |
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
+| [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app |
+| [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Settings › Checks** (atrion Administrator) |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts** |
 | [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, tabs **Communication** and **Addresses** |
