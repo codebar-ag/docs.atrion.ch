@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.1.0
-quelle: 98b52c1
+quelle: f797ace
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -78,5 +78,7 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 |---|---|
 | **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten |
 | **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, irrtümlich erfasste Parteien löschen, Verwaltungen und Stammdaten pflegen und die Apps **Berechtigungen**, **API** und **MCP** nutzen; sieht alle Mandate |
+
+Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentum**, **Leerstand**, **Fehlende GWR-Kennungen** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte bleiben ein gemeinsames Adressbuch; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.

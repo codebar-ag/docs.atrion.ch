@@ -4,9 +4,9 @@ description: "Das Portfolio in atrion: Liegenschaften und Gebäude eines Mandats
 
 # Portfolio
 
-Im Menü **Portfolio › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast. Hast du dort kein Mandat gewählt, sondern nur die Verwaltungsfirma, siehst du die Liegenschaften aller deiner Mandate.
+Im Menü **Portfolio › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat. Welche Mandate du sehen darfst, bestimmen allein deine Rechte, zum Beispiel die Verwaltungen, in denen du eingetragen bist (siehe [Wer sieht was](../../administration/berechtigungen/wer-sieht-was.md)).
 
-Wähle oben rechts im Firmenwechsler ein Mandat (es erscheint als «Nummer · Name»), dann zeigen alle Listen unter **Portfolio** nur dessen Liegenschaften, Gebäude, Objekte und Eigentum, und eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt ins Portfolio. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
+Der Firmenwechsler oben rechts setzt in den Listen nur einen Suchfilter. Wählst du dort ein Mandat (es erscheint als «Nummer · Name»), öffnen sich die Listen unter **Portfolio**, die Leerstände und die fehlenden GWR-Kennungen mit dem Filter **Gewählte Mandate** und zeigen nur dessen Liegenschaften, Gebäude, Objekte und Eigentum; eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Nimmst du den Filter in der Suche mit **×** weg, siehst du alles aus allen Mandaten, die du sehen darfst. Hast du oben rechts kein Mandat gewählt, sondern nur die Verwaltungsfirma, zeigt der Filter alles. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt ins Portfolio. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
 
 Zu einer Liegenschaft gehören:
 

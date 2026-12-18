@@ -8,7 +8,7 @@ Ansehen, was die Prüfungen gefunden haben, und jeden Befund erledigen: den Date
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion User**. Sie sehen die Befunde ihrer gewählten Mandate und die Befunde ohne Mandat, zum Beispiel zu einem Kontakt.
+Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die sie sehen dürfen, und die Befunde ohne Mandat, zum Beispiel zu einem Kontakt.
 
 ## Schritte
 
@@ -29,5 +29,6 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde ihrer gewählten M
 - Findet ein späterer Lauf das Problem nicht mehr, ist der Befund **Erledigt**. Kommt es wieder, ist er wieder aktiv.
 - Ein verworfener Befund bleibt verworfen, auch wenn die Prüfung das Problem weiter findet. Mit **Reaktivieren** holst du ihn zurück.
 - **Übernehmen** gibt es nur, wo die Prüfung einen Vorschlag hat, zum Beispiel die Schreibweise der Post, eine UID aus ZEFIX oder eine EGID aus dem GWR. atrion übernimmt ihn mit derselben Funktion, die du auch von Hand ausführen würdest, und hält die Änderung im Verlauf fest.
+- Die Liste öffnet sich mit dem Filter **Gewählte Mandate**: Sie zeigt die Befunde der Mandate, die du oben rechts im Firmenwechsler gewählt hast, und die Befunde ohne Mandat. Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Befunde. Nimmst du ihn in der Suche mit **×** weg, siehst du die Befunde aller Mandate, die du sehen darfst.
 - Mit den Filtern **Aktiv**, **Verworfen** und **Erledigt** und den Kategorien grenzt du die Liste ein. Unter **Gruppieren nach** findest du **Kategorie**, **Prüfung**, **Problem** und **Mandat**.
 - Die fehlenden GWR-Kennungen von Gebäuden und Objekten stehen hier als Befunde der Prüfung **Fehlende GWR-Kennungen**.

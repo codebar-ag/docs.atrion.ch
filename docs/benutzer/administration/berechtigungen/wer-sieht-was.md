@@ -51,6 +51,7 @@ Personen mit der Rolle **atrion Administrator**.
 ## Hinweise
 
 - Die Seite zeigt nur. Rechte änderst du über die Verwaltungen und Teams der Person.
+- Der Firmenwechsler oben rechts ändert nichts daran, was eine Person sehen darf. Ein dort gewähltes Mandat setzt in Listen wie **Kontakte**, **Parteien**, **Liegenschaften** oder **Befunde** nur den Filter **Gewählte Mandate**; ohne ihn sieht die Person alles aus allen Mandaten, die sie sehen darf.
 - Wie in der [Übersicht](../../verwaltung/uebersicht.md) ist der Filter **Aktiv** schon gesetzt; nimm ihn weg, um auch beendete und archivierte Mandate zu prüfen.
 - Bei einer Person mit der Rolle **atrion Administrator** steht in jeder Verwaltung **Administrator**: Sie sieht alle Mandate.
 - Mit **×** beim **Benutzer** in der Suche nimmst du die Person wieder heraus und kannst eine andere setzen.

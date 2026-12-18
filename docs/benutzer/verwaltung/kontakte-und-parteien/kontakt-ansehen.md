@@ -28,3 +28,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Rechts im Verlauf steht jede Änderung am Kontakt, zum Beispiel wann er einer Partei beigetreten ist.
 - Die Kontakte von atrion sind dieselben wie in der App **Kontakte**. In atrion siehst du nur die, die atrion verwaltet.
+- Die Liste **Kontakte** öffnet sich mit dem Filter **Gewählte Mandate**: Sie zeigt die Kontakte der Mandate, die du oben rechts im Firmenwechsler gewählt hast. Zu einem Mandat gehört ein Kontakt, wenn er sein Rechtsträger ist, eine seiner Liegenschaften besitzt (Eigentum, das nicht beendet ist) oder heute Mitglied einer solchen Partei ist. Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Kontakte. Nimmst du ihn in der Suche mit **×** weg, siehst du wieder alle.
+- Die Kontakte sind ein gemeinsames Adressbuch für alle Mandate. Der Filter grenzt nur die Liste ein, er nimmt dir keine Kontakte weg. Mit dem Filter **Ohne Mandat** findest du die Kontakte, die zu keinem Mandat gehören.
