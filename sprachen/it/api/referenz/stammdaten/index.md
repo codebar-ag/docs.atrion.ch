@@ -78,6 +78,7 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**ownership_read** `GET /ownerships/{id}` Legge una proprietà tramite il suo id, con tutti i campi che l'API mostra.](ownership_read.md)
 [**ownership_correct** `POST /ownerships/{id}/correct` Corregge quota, date, locatore o motivo di fine di una proprietà registrata in modo errato, con una nota obbligatoria.](ownership_correct.md)
 [**ownership_end** `POST /ownerships/{id}/end` Termina una proprietà in un giorno con un motivo, per una vendita o una successione, facoltativamente con il successore dal giorno dopo.](ownership_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formatta e verifica numeri di telefono e indirizzi e-mail esattamente come fa atrion quando un contatto li salva: i numeri in E.164 secondo il paese, gli indirizzi e-mail in minuscolo.](communication_normalize.md)
 [**postal_code_search** `GET /postal_codes` Cerca i numeri postali per filtro, testo libero e ordinamento.](postal_code_search.md)
 [**postal_code_read** `GET /postal_codes/{id}` Legge un numero postale tramite il suo id, con tutti i campi che l'API mostra.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Scarta una proposta REA della lista di controllo che non va bene; l'edificio o l'oggetto resta sulla lista senza proposta finché non viene cercato di nuovo.](gwr_dismiss.md)

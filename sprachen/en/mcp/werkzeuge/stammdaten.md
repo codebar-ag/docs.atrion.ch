@@ -37,6 +37,7 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `ownership_end` | writing | atrion User | Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day. ([REST](../../api/referenz/stammdaten/ownership_end.md)) |
 | `ownership_read` | reading | atrion User | Reads one ownership by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/ownership_read.md)) |
 | `ownership_search` | reading | atrion User | Searches ownerships by filter, free text and sort. ([REST](../../api/referenz/stammdaten/ownership_search.md)) |
+| `communication_normalize` | reading | atrion User | Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case. ([REST](../../api/referenz/stammdaten/communication_normalize.md)) |
 | `postal_code_read` | reading | atrion User | Reads one postal code by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |
 | `postal_code_search` | reading | atrion User | Searches postal codes by filter, free text and sort. ([REST](../../api/referenz/stammdaten/postal_code_search.md)) |
 | `gwr_dismiss` | writing | atrion User | Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without proposal until it is looked up again. ([REST](../../api/referenz/stammdaten/gwr_dismiss.md)) |
