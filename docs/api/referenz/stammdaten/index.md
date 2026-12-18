@@ -78,6 +78,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**ownership_read** `GET /ownerships/{id}` Liest ein Eigentum über die Id, mit allen Feldern, die die API zeigt.](ownership_read.md)
 [**ownership_correct** `POST /ownerships/{id}/correct` Korrigiert Anteil, Daten, Vermieter oder Endgrund eines falsch erfassten Eigentums, mit einer Pflichtnotiz.](ownership_correct.md)
 [**ownership_end** `POST /ownerships/{id}/end` Beendet ein Eigentum an einem Tag mit einem Grund, bei Verkauf oder Erbschaft, wahlweise mit dem Nachfolger ab dem nächsten Tag.](ownership_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formatiert und prüft Telefonnummern und E-Mail-Adressen genau so, wie atrion sie beim Speichern eines Kontakts ablegt: Nummern in E.164 nach dem Land, E-Mail-Adressen in Kleinbuchstaben.](communication_normalize.md)
 [**postal_code_search** `GET /postal_codes` Sucht Postleitzahlen nach Filter, Freitext und Sortierung.](postal_code_search.md)
 [**postal_code_read** `GET /postal_codes/{id}` Liest eine Postleitzahl über die Id, mit allen Feldern, die die API zeigt.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Verwirft einen GWR-Vorschlag der Prüfliste, der nicht passt; das Gebäude oder Objekt bleibt ohne Vorschlag auf der Liste, bis es wieder gesucht wird.](gwr_dismiss.md)

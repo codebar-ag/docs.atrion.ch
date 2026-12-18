@@ -318,6 +318,7 @@ nav = [
         { "ownership_read" = "api/referenz/stammdaten/ownership_read.md" },
         { "ownership_correct" = "api/referenz/stammdaten/ownership_correct.md" },
         { "ownership_end" = "api/referenz/stammdaten/ownership_end.md" },
+        { "communication_normalize" = "api/referenz/stammdaten/communication_normalize.md" },
         { "postal_code_search" = "api/referenz/stammdaten/postal_code_search.md" },
         { "postal_code_read" = "api/referenz/stammdaten/postal_code_read.md" },
         { "gwr_dismiss" = "api/referenz/stammdaten/gwr_dismiss.md" },

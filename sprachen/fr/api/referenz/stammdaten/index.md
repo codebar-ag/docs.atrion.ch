@@ -78,6 +78,7 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**ownership_read** `GET /ownerships/{id}` Lit une propriété par son id, avec tous les champs que l'API affiche.](ownership_read.md)
 [**ownership_correct** `POST /ownerships/{id}/correct` Corrige la part, les dates, le bailleur ou le motif de fin d'une propriété saisie par erreur, avec une note obligatoire.](ownership_correct.md)
 [**ownership_end** `POST /ownerships/{id}/end` Termine une propriété à un jour donné avec un motif, pour une vente ou une succession, au besoin avec le successeur dès le lendemain.](ownership_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formate et vérifie les numéros de téléphone et les adresses e-mail exactement comme atrion le fait lorsqu'un contact les enregistre : les numéros en E.164 selon le pays, les adresses e-mail en minuscules.](communication_normalize.md)
 [**postal_code_search** `GET /postal_codes` Recherche les numéros postaux par filtre, texte libre et tri.](postal_code_search.md)
 [**postal_code_read** `GET /postal_codes/{id}` Lit un numéro postal par son id, avec tous les champs que l'API affiche.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Écarte une proposition RegBL de la liste de contrôle qui ne convient pas ; le bâtiment ou l'objet reste sur la liste sans proposition jusqu'à une nouvelle recherche.](gwr_dismiss.md)

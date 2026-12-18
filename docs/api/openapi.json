@@ -79443,6 +79443,238 @@
     "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
+  },
+  "/op/communication.normalize": {
+   "post": {
+    "description": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case. Changes nothing.",
+    "operationId": "communication_normalize",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer.",
+      "in": "header",
+      "name": "atrion-Import-Run",
+      "required": false,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "items": {
+          "description": "The values, at most 500.",
+          "items": {
+           "additionalProperties": false,
+           "description": "A value to check.",
+           "properties": {
+            "country": {
+             "anyOf": [
+              {
+               "description": "Id of the value.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              {
+               "description": "Code of the value.",
+               "type": "string"
+              },
+              {
+               "description": "A value as the API shows it; only id counts.",
+               "properties": {
+                "id": {
+                 "description": "Id of the value.",
+                 "minimum": 1,
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "type": "object"
+              }
+             ],
+             "description": "Country of the contact, its id or ISO 3166 code; formats a number without country code. Default CH.",
+             "x-atrion-resource": "res.country"
+            },
+            "type": {
+             "anyOf": [
+              {
+               "description": "Id of the value.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              {
+               "description": "Code of the value.",
+               "enum": [
+                "phone_private",
+                "phone_business",
+                "mobile",
+                "email",
+                "website",
+                "fax"
+               ],
+               "type": "string"
+              },
+              {
+               "description": "A value as the API shows it; only id counts.",
+               "properties": {
+                "id": {
+                 "description": "Id of the value.",
+                 "minimum": 1,
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "type": "object"
+              }
+             ],
+             "description": "Kind of entry: id or code of atrion.master.communication.type, e.g. mobile or email.",
+             "x-atrion-labels": {
+              "email": "Email",
+              "fax": "Fax",
+              "mobile": "Mobile",
+              "phone_business": "Phone business",
+              "phone_private": "Phone private",
+              "website": "Website"
+             },
+             "x-atrion-resource": "atrion.master.communication.type"
+            },
+            "value": {
+             "description": "Number, email or web address as entered.",
+             "maxLength": 256,
+             "type": "string"
+            }
+           },
+           "required": [
+            "type",
+            "value"
+           ],
+           "type": "object"
+          },
+          "maxItems": 500,
+          "type": "array"
+         }
+        },
+        "required": [
+         "items"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "items": {
+           "description": "One entry per value.",
+           "items": {
+            "additionalProperties": false,
+            "description": "The checked value, in the order of the input.",
+            "properties": {
+             "error": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Why atrion does not take it; null when valid."
+             },
+             "valid": {
+              "description": "True when atrion takes the value.",
+              "type": "boolean"
+             },
+             "value": {
+              "description": "The value as atrion stores it: a number in E.164, an email address in lower case.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "value",
+             "valid"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.",
+    "tags": [
+     "parties"
+    ],
+    "x-atrion-group": "atrion.group_user",
+    "x-atrion-operation": "communication.normalize",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
   }
  },
  "security": [

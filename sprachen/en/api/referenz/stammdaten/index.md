@@ -78,6 +78,7 @@ The selection lists. Locked lists are only available for reading through REST.
 [**ownership_read** `GET /ownerships/{id}` Reads one ownership by its id with all fields the API shows.](ownership_read.md)
 [**ownership_correct** `POST /ownerships/{id}/correct` Corrects share, dates, lessor or end reason of an ownership captured wrongly, with a required note.](ownership_correct.md)
 [**ownership_end** `POST /ownerships/{id}/end` Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day.](ownership_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.](communication_normalize.md)
 [**postal_code_search** `GET /postal_codes` Searches postal codes by filter, free text and sort.](postal_code_search.md)
 [**postal_code_read** `GET /postal_codes/{id}` Reads one postal code by its id with all fields the API shows.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without proposal until it is looked up again.](gwr_dismiss.md)
