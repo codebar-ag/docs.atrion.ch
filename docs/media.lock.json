@@ -599,8 +599,8 @@
   "mandat-aktivieren": {
     "eingabe": "1ee20ea5f1e34e44bd4bb5c9114e1b5a1b70666e54c9627a0ef3a5254de7ae38",
     "screenshots": {
-      "01-entwurf.png": "a3ccd0f028249f678791263f3f6759c329d728f1c40ef5e79d7c30739be46a8c",
-      "02-aktiv.png": "d81eeacb2ce10baa924ffb737e3d503a13889190632c2b5555ad3923f3d73992"
+      "01-entwurf.png": "8c9f48d8b3c407e33b761aaaead76e9fae0f2a4225c1af25cb745098a2d72638",
+      "02-aktiv.png": "76f9e0e1a67c6a850fcbeca15bf0818dd0e8c42531ea9d1dd245dc87389eb5dc"
     },
     "video": {
       "datei": "mandat-aktivieren.mp4",
@@ -615,9 +615,9 @@
   "mandat-anlegen": {
     "eingabe": "9476ea8ddc4ea23566492ea3dd6af6649cffc5ac362fd2802b0fa251f8dea1d3",
     "screenshots": {
-      "01-neu.png": "675382807051ee5f549ac1d030438d6fcbb660c46f941847c077511911134d6a",
-      "02-grunddaten.png": "6793bf45685503081c0ae0e4ce7e62f8ab8607699f625eb03ab26f21ac58ea17",
-      "03-rechtstraeger.png": "eaea9c1843debcf107079045f9bfe132e2bd29baf54e84067a5e72cb07affa21"
+      "01-neu.png": "8f58dbb843c2e49b8aa9c623f29e8177ca381ac4e9096ac2ee6d169871941d91",
+      "02-grunddaten.png": "3564a50a98fa6690110cc7addb1d8a8a533a1e8b7f91315fb216e23b30d4497e",
+      "03-rechtstraeger.png": "99126aec10e35be17cc61d7b042707f1a9a581692a3af512309e3d17878d2c1b"
     },
     "video": {
       "datei": "mandat-anlegen.mp4",
@@ -632,8 +632,8 @@
   "mandat-archivieren": {
     "eingabe": "f57ad1b5d4e3a9c650b9a3dd2224f07e96f79e81d2a279d70d47ae622bcd19e8",
     "screenshots": {
-      "01-gekuendigt.png": "2e9ace35786ff5994a960f1c706f7b41a3c5aea0b33377a40315fa028064bb4c",
-      "02-archiviert.png": "d5cf72cd600d854a8e1d9888249fe7ba75f365ce1d39ce971ff0aeab893e5a2c"
+      "01-gekuendigt.png": "876b81671a6558c4649023e61701bf8a783be5429f65b63b3e740dffdbfdb2e3",
+      "02-archiviert.png": "41bb79dd7104921c71632e88dccf01478d795a7d796298c3e7da7dbfbd03fdd1"
     },
     "video": {
       "datei": "mandat-archivieren.mp4",
@@ -648,8 +648,8 @@
   "mandat-kuendigen": {
     "eingabe": "e4aa59886a55d945278e57bdb450068516908160c1c1965ddf3a410bfa4dc7fc",
     "screenshots": {
-      "01-dialog.png": "6cde403ab044394451014851975f6eeaceafa573d81200d35b4e72855c2a9f4e",
-      "02-gekuendigt.png": "991333e91fa46cdd816d36b1a98afa1488c9fe622a699b9fb0144fd6b10456c8"
+      "01-dialog.png": "6ca34de6997f158f51110aeee3622bb08ea1d044af7998a108ab531b4f3f3522",
+      "02-gekuendigt.png": "fa22f87b8c6f05eb849004db082675db2c999f7b2172bd419d6be8b3f265f7c3"
     },
     "video": {
       "datei": "mandat-kuendigen.mp4",
