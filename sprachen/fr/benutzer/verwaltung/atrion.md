@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.1
-quelle: bb0e763
+version: 20.0.2.0.3
+quelle: 0eb9d9f
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -15,8 +15,8 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **Gérance** | Mandats, parc immobilier, parties, contacts et gérances |
-| **Autorisations** | Les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
+| **Gérance** | Vue d'ensemble (l'app s'ouvre dessus), mandats, parc immobilier, parties, contacts et gérances |
+| **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
@@ -27,6 +27,7 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 
 | Fonction | Où |
 |---|---|
+| [Vue d'ensemble](uebersicht.md) | **Gérance › Vue d'ensemble**, la page d'accueil de l'app |
 | [Trouver des mandats](mandate/mandate-finden.md) | **atrion › Mandats** |
 | [Créer un mandat](mandate/mandat-anlegen.md) | **atrion › Mandats › Nouveau** |
 | [Activer un mandat](mandate/mandat-aktivieren.md) | Bouton **Activer** dans le mandat |
@@ -42,6 +43,7 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Parc immobilier** |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, **Parc immobilier › Identifiants RegBL manquants** |
 | [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
+| [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Autorisations › Qui voit quoi**, la page d'accueil de l'app |
 | [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
 | [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Gérance**, onglet **Utilisateurs** |
 | [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |

@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.1
-quelle: bb0e763
+version: 20.0.2.0.3
+quelle: 0eb9d9f
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -15,8 +15,8 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | Mandati, patrimonio immobiliare, parti, contatti e amministrazioni |
-| **Autorizzazioni** | I team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
+| **Amministrazione** | Panoramica (l'app si apre su di essa), mandati, patrimonio immobiliare, parti, contatti e amministrazioni |
+| **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
 ## Installazione
@@ -27,6 +27,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 
 | Funzione | Dove |
 |---|---|
+| [Panoramica](uebersicht.md) | **Amministrazione › Panoramica**, la pagina iniziale dell'app |
 | [Trovare mandati](mandate/mandate-finden.md) | **atrion › Mandati** |
 | [Creare un mandato](mandate/mandat-anlegen.md) | **atrion › Mandati › Nuovo** |
 | [Attivare un mandato](mandate/mandat-aktivieren.md) | Pulsante **Attivare** nel mandato |
@@ -42,6 +43,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Patrimonio immobiliare** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, **Patrimonio immobiliare › Identificativi REA mancanti** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
+| [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
 | [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Autorizzazioni › Team › Nuovo** |
 | [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Amministrazione**, scheda **Utenti** |
 | [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |

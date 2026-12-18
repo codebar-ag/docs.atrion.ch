@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.1
-quelle: bb0e763
+version: 20.0.2.0.3
+quelle: 0eb9d9f
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -15,8 +15,8 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | Mandate, Bestand, Parteien, Kontakte und Verwaltungen |
-| **Berechtigungen** | Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
+| **Verwaltung** | Übersicht, Mandate, Bestand, Parteien, Kontakte und Verwaltungen; die App startet auf der Übersicht |
+| **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
@@ -27,6 +27,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 
 | Funktion | Wo |
 |---|---|
+| [Übersicht](uebersicht.md) | **Verwaltung › Übersicht**, die Startseite der App |
 | [Mandate finden](mandate/mandate-finden.md) | **atrion › Mandate** |
 | [Mandat anlegen](mandate/mandat-anlegen.md) | **atrion › Mandate › Neu** |
 | [Mandat aktivieren](mandate/mandat-aktivieren.md) | Knopf **Aktivieren** im Mandat |
@@ -43,6 +44,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Bestand: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Bestand** |
 | [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen** und **EWID vorschlagen** im Gebäude, **Bestand › Fehlende GWR-Kennungen** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
+| [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
 | [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
 | [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Verwaltung**, Reiter **Benutzer** |
 | [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |

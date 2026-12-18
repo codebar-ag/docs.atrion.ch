@@ -99,6 +99,7 @@ nav = [
     { "Mandats, parties et contacts" = [
       "benutzer/verwaltung/index.md",
       { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Vue d'ensemble" = "benutzer/verwaltung/uebersicht.md" },
       { "Mandats" = [
         "benutzer/verwaltung/mandate/index.md",
         { "Trouver des mandats" = "benutzer/verwaltung/mandate/mandate-finden.md" },
@@ -143,6 +144,7 @@ nav = [
       { "Définir les droits d'accès" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Autorisations" = [
         "benutzer/administration/berechtigungen/index.md",
+        { "Qui voit quoi" = "benutzer/administration/berechtigungen/wer-sieht-was.md" },
         { "Créer une équipe" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "Personnes d'une gérance" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Gérances et équipes d'une personne" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },

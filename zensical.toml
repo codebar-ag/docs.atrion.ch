@@ -96,6 +96,7 @@ nav = [
     { "Mandate, Parteien und Kontakte" = [
       "benutzer/verwaltung/index.md",
       { "atrion" = "benutzer/verwaltung/atrion.md" },
+      { "Übersicht" = "benutzer/verwaltung/uebersicht.md" },
       { "Mandate" = [
         "benutzer/verwaltung/mandate/index.md",
         { "Mandate finden" = "benutzer/verwaltung/mandate/mandate-finden.md" },
@@ -140,6 +141,7 @@ nav = [
       { "Zugriffsrechte setzen" = "benutzer/administration/zugriffsrechte-setzen.md" },
       { "Berechtigungen" = [
         "benutzer/administration/berechtigungen/index.md",
+        { "Wer sieht was" = "benutzer/administration/berechtigungen/wer-sieht-was.md" },
         { "Team anlegen" = "benutzer/administration/berechtigungen/team-anlegen.md" },
         { "Personen einer Verwaltung" = "benutzer/administration/berechtigungen/personen-einer-verwaltung.md" },
         { "Verwaltungen und Teams einer Person" = "benutzer/administration/berechtigungen/verwaltungen-einer-person.md" },

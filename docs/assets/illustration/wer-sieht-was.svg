@@ -1,0 +1,68 @@
+<svg class="atrion-illustration" viewBox="0 0 708 300" role="img" aria-labelledby="ia-wsw-titel ia-wsw-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-wsw-titel">Verwaltung, Team und Mandat: wer sieht was</title>
+  <desc id="ia-wsw-text">Eine Person ist in Verwaltung A eingetragen und sieht deren Mandate. Ihr Team betreut ein Mandat in Verwaltung B; dort ist sie nicht eingetragen, also betreut sie es, sieht es aber nicht. Die Mandate von Verwaltung C sieht sie nicht.</desc>
+
+  <!-- Person und ihr Team -->
+  <g transform="translate(2 54)">
+    <rect class="ai-karte-stark" width="150" height="62" rx="14"/>
+    <rect class="ai-akzent" x="14" y="0" width="122" height="3" rx="1.5"/>
+    <text class="ai-titel" x="16" y="26" font-size="14">Person</text>
+    <text class="ai-leise" x="16" y="45" font-size="12">atrion User</text>
+  </g>
+  <path class="ai-pfeil" d="M77 118 V182 M72 177 L77 182 L82 177" stroke-dasharray="4 4"/>
+  <text class="ai-leise" x="86" y="154" font-size="12">Mitglied</text>
+  <g transform="translate(2 186)">
+    <rect class="ai-karte" width="150" height="62" rx="14"/>
+    <text class="ai-titel" x="16" y="26" font-size="14">Team</text>
+    <text class="ai-leise" x="16" y="45" font-size="12">betreut Mandate</text>
+  </g>
+
+  <!-- Person ist in Verwaltung A eingetragen -->
+  <path class="ai-pfeil" d="M154 85 H200 V41 H244 M239 36 L244 41 L239 46"/>
+  <!-- Team betreut ein Mandat in Verwaltung B -->
+  <path class="ai-pfeil" d="M154 217 H200 V163 H244 M239 158 L244 163 L239 168" stroke-dasharray="4 4"/>
+
+  <!-- Verwaltung A: eingetragen, sieht -->
+  <g transform="translate(250 2)">
+    <rect class="ai-karte" width="456" height="84" rx="14"/>
+    <text class="ai-titel" x="16" y="26" font-size="14">Verwaltung A</text>
+    <rect class="ai-ok-flaeche" x="340" y="10" width="100" height="24" rx="12"/>
+    <text class="ai-text" x="390" y="26.5" font-size="12" text-anchor="middle">eingetragen</text>
+    <g transform="translate(16 42)">
+      <rect class="ai-ok-flaeche" width="150" height="30" rx="15"/>
+      <circle class="ai-ok" cx="16" cy="15" r="5"/>
+      <text class="ai-text" x="30" y="19.5" font-size="12.5">Mandat · sieht</text>
+    </g>
+    <g transform="translate(178 42)">
+      <rect class="ai-ok-flaeche" width="150" height="30" rx="15"/>
+      <circle class="ai-ok" cx="16" cy="15" r="5"/>
+      <text class="ai-text" x="30" y="19.5" font-size="12.5">Mandat · sieht</text>
+    </g>
+  </g>
+
+  <!-- Verwaltung B: nicht eingetragen, das Team betreut ein Mandat -->
+  <g transform="translate(250 106)">
+    <rect class="ai-karte" width="456" height="84" rx="14"/>
+    <text class="ai-titel" x="16" y="26" font-size="14">Verwaltung B</text>
+    <rect class="ai-neutral-flaeche" x="310" y="10" width="130" height="24" rx="12"/>
+    <text class="ai-leise" x="375" y="26.5" font-size="12" text-anchor="middle">nicht eingetragen</text>
+    <g transform="translate(16 42)">
+      <rect class="ai-warn-flaeche" width="260" height="30" rx="15"/>
+      <circle class="ai-warn-punkt" cx="16" cy="15" r="5"/>
+      <text class="ai-text" x="30" y="19.5" font-size="12.5">Mandat · betreut, sieht nicht</text>
+    </g>
+  </g>
+
+  <!-- Verwaltung C: nicht eingetragen, sieht nicht -->
+  <g transform="translate(250 210)">
+    <rect class="ai-karte" width="456" height="84" rx="14"/>
+    <text class="ai-titel" x="16" y="26" font-size="14">Verwaltung C</text>
+    <rect class="ai-neutral-flaeche" x="310" y="10" width="130" height="24" rx="12"/>
+    <text class="ai-leise" x="375" y="26.5" font-size="12" text-anchor="middle">nicht eingetragen</text>
+    <g transform="translate(16 42)">
+      <rect class="ai-neutral-flaeche" width="190" height="30" rx="15"/>
+      <circle class="ai-leise" cx="16" cy="15" r="5"/>
+      <text class="ai-leise" x="30" y="19.5" font-size="12.5">Mandat · sieht nicht</text>
+    </g>
+  </g>
+</svg>

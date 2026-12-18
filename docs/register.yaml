@@ -238,6 +238,13 @@
   - base.view_users_form
   screenshots: assets/screenshots/passwort-fuer-andere-zuruecksetzen
   vimeo: "1255243634"
+- funktion: berechtigungen.wer-sieht-was
+  seite: benutzer/administration/berechtigungen/wer-sieht-was
+  modul: atrion
+  sichten:
+  - komponente:atrion.map
+  screenshots: assets/screenshots/wer-sieht-was
+  vimeo: ''
 - funktion: berechtigungen.team-anlegen
   seite: benutzer/administration/berechtigungen/team-anlegen
   modul: atrion
@@ -298,6 +305,13 @@
 - funktion: modul.l10n_ch_bank_master
   seite: benutzer/stammdaten/l10n_ch_bank_master
   modul: l10n_ch_bank_master
+- funktion: verwaltung.uebersicht
+  seite: benutzer/verwaltung/uebersicht
+  modul: atrion
+  sichten:
+  - komponente:atrion.map
+  screenshots: assets/screenshots/uebersicht
+  vimeo: ''
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
   modul: atrion
