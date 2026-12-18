@@ -16,11 +16,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
     ![La vue d'ensemble avec les gérances et les mandats](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. Le filtre **Actif** est déjà posé dans la recherche : vous voyez les mandats gérés aujourd'hui, c'est-à-dire les brouillons, les mandats actifs et ceux résiliés pour une date ultérieure. La flèche à droite de la recherche ouvre les filtres : sous **Filtre** les types de mandat et **Actif**, sous **Gérance** chaque gérance, chacun avec le nombre de ses mandats.
+2. En haut se trouve la même recherche que dans toutes les listes d'Odoo, avec le filtre **Actif** déjà posé : vous voyez les mandats gérés aujourd'hui, c'est-à-dire les brouillons, les actifs et ceux résiliés à une date ultérieure. La flèche à droite de la recherche ouvre le menu : sous **Filtres** se trouvent **Actif**, les types de mandat **Immeuble locatif**, **PPE (propriété par étages)** et **Société coopérative**, ainsi que **Brouillon** et **Résilié** ; sous **Favoris** vous enregistrez une recherche dont vous avez souvent besoin.
 
     ![Les filtres de la vue d'ensemble](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Choisissez par exemple la gérance **ZH · Bewirtschaftung Zürich** et tapez un nom dans la recherche. La recherche porte sur le numéro, le nom, le lieu et le type du mandat et sur le code et le nom de sa gérance. Chaque filtre apparaît comme un champ à part dans la recherche ; retirez-le avec **×**.
+3. Tapez par exemple *Bewirtschaftung Zürich* dans la recherche et choisissez **Rechercher Gérance pour: Bewirtschaftung Zürich**. Tapez ensuite *Muster* et appuyez sur Entrée. Sans choix, atrion cherche sous **Mandat** dans le numéro, le nom, le lieu et le type du mandat ainsi que dans le code et le nom de sa gérance. Vous pouvez aussi chercher par **Type de mandat**, **Équipe** ou **Adresse du titulaire**. Chaque recherche apparaît comme un champ à part dans la barre de recherche ; **×** la retire.
 
     ![Filtré par gérance et par nom](../../assets/screenshots/uebersicht/03-suche.png)
 
@@ -40,5 +40,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
 - La vue d'ensemble ne fait que montrer. Vous modifiez dans le formulaire que **↗** ouvre.
 - Sans le filtre **Actif**, vous voyez aussi les mandats terminés et archivés.
+- Il n'y a pas de **Regrouper par** ici : la vue d'ensemble est toujours organisée par gérance.
 - Vous revenez à tout moment à la vue d'ensemble par le menu **Vue d'ensemble** ou le fil d'Ariane en haut à gauche.
 - Comme atrion Administrator, vous décidez dans les autorisations qui voit quels mandats ; vous le vérifiez sous [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md).

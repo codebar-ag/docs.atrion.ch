@@ -1106,13 +1106,13 @@
     }
   },
   "uebersicht": {
-    "eingabe": "92fc348301706ddc5fca0aeeac820c1c071f75e2d9bfb861211634ca2fd829f1",
+    "eingabe": "100f5395828c997db1db7da730263cae601b1a277b5cc858f2261f0a97140288",
     "screenshots": {
-      "01-karte.png": "2d0ad228ebb25b29ed97c5ddef801c8bf91c3b2078aefd1fb7a0e44518dcb9b9",
-      "02-filter.png": "cac9c20c7f75c80ed73abdef7919c38e6790a52d6f8b3028ffc6f37baa220a73",
-      "03-suche.png": "a1404bd7f472efc453e496f088c222984856070a6b417060f2d3f6efa6ec305e",
-      "04-liegenschaften.png": "3159951f98a1cd0ea17537e1b5ae7cb8e8ee2c485f3941f89017120f2dc3561c",
-      "05-formular.png": "e0e48f6572c84871a0dabc0a08df0d4a61f6066caa509fa2e3ed516c0ab200b2"
+      "01-karte.png": "5c6976477a872daff275af6748a263a61baac0180024101594c682b1da02c93c",
+      "02-filter.png": "74c5b3248465622b4f68f335136064e0187689613ad978d019a18b84f2d1031e",
+      "03-suche.png": "c754c32e44a840a1b59726b623793a64dceb8804fb67536749fe3f4b376ec29c",
+      "04-liegenschaften.png": "5ab7d091d9e24128a87b9544d9db358fa34bdbf9d222586e5f19f93b33cfc326",
+      "05-formular.png": "299695108357a12fb3634b759ec63ab7ad06af8ed2988ee6a24ca8e4e7ddccc2"
     },
     "video": {
       "datei": "uebersicht.mp4",
@@ -1204,13 +1204,13 @@
     }
   },
   "wer-sieht-was": {
-    "eingabe": "48457834e322f4eea138dc7a4f1c474934aa0553d214228c9483f95406a27cb3",
+    "eingabe": "15da770887c9e6c96fd9413a3c4ee4963dd198b1aab186c0e91a01f192b551f1",
     "screenshots": {
-      "01-leer.png": "f6cc27824af564bc1ae95f8627858e28203a2af114bcd1b3d4e867afdb58c85d",
-      "02-person-suchen.png": "aca7f9fa7114f7fd80e26576785dbe3005c3644748dbfb3cc0bf354105c3febe",
-      "03-karte.png": "eb079190690aa29042b9a663094a103034807ea26b838f1c24fe06196bdf7745",
-      "04-filter-recht.png": "d94252f4e2bbd42067c11cbfa9108ae5495f2abe62dd1452225b2f6cc298d30b",
-      "05-gefiltert.png": "f3f6a824160bc91a372b6097e6144bb0c146be804010feb78a368ea29c12cd57"
+      "01-leer.png": "794d8320991a87a1f2098e18bd635b4150ba1b50f35427d1ac67a6f87970f541",
+      "02-person-suchen.png": "6365e2b0900a3c95e9887de140efd8697826c682c6fccb39ec9d1d7f64e3955b",
+      "03-karte.png": "a2706f7a1271b6a49d0a87d7345af4214e23aec92b8f5d4b6c426acf92221dd7",
+      "04-filter-recht.png": "1b6fd0b0c04394618d241344c2e0c6446e8fd8088bc2682b7f13ce8018ba184b",
+      "05-gefiltert.png": "22b5f82e1513e4a73e07e3f706209d7576dc014d6ccc5b516cfb71cd60e21114"
     }
   },
   "zeitzone-einstellen": {

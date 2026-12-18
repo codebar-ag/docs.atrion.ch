@@ -862,17 +862,22 @@ def mandat_zeile(a, text):
 
 @seite
 def uebersicht(a):
-    """Verwaltung › Übersicht: Verwaltungen mit ihren Mandaten, Suche und Filter, Liegenschaften im Dialog."""
+    """Verwaltung › Übersicht: Verwaltungen mit ihren Mandaten, Standardsuche mit Filtern, Liegenschaften im Dialog."""
     p = a.neu()
     demodaten_aufraeumen(a)
     a.app("atrion.menu_atrion_root")  # die App öffnet auf der Übersicht
     p.wait_for_selector(".o_atrion_map_tree", timeout=30000); a.ruhe(1200)
     a.bild("uebersicht", 1, "karte")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    suche = p.locator(".o_atrion_map .o_control_panel .o_searchview")
+    p.locator(".o_atrion_map .o_searchview_dropdown_toggler").click()
+    p.wait_for_selector(".o_search_bar_menu", timeout=10000); a.ruhe(800)
     a.bild("uebersicht", 2, "filter")
-    p.locator(".o_atrion_map_unit_option", has_text="Bewirtschaftung Zürich").click(); a.ruhe(600)
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(400)
-    p.locator(".o_atrion_map .o_searchview_input").fill("Muster"); a.ruhe(1000)
+    p.locator(".o_control_panel_breadcrumbs").click(); a.ruhe(400)
+    eingabe = suche.locator(".o_searchview_input")
+    eingabe.fill("Bewirtschaftung Zürich"); a.ruhe(800)
+    p.locator(".o_searchview_autocomplete .o-dropdown-item", has_text=T("Management unit", "atrion")).first.click(); a.ruhe(1000)
+    eingabe.fill("Muster"); a.ruhe(800)
+    eingabe.press("Enter"); a.ruhe(1200)
     a.bild("uebersicht", 3, "suche")
     p.locator(".o_atrion_map_mandate[data-number='1001']").click()
     p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
@@ -1455,22 +1460,26 @@ def team_anlegen(a):
 
 @seite
 def wer_sieht_was(a):
-    """Berechtigungen › Wer sieht was: eine Person in die Suche setzen und lesen, welche Mandate sie sieht."""
+    """Berechtigungen › Wer sieht was: eine Person in die Standardsuche setzen und lesen, welche Mandate sie sieht."""
     p = a.neu()
     a.app("atrion.menu_permissions_root")  # die App öffnet auf Wer sieht was
     p.wait_for_selector(".o_atrion_map_empty", timeout=30000); a.ruhe(800)
     a.bild("wer-sieht-was", 1, "leer")
-    p.locator(".o_atrion_map .o_searchview_input").fill("Jutta"); a.ruhe(1000)
+    eingabe = p.locator(".o_atrion_map .o_control_panel .o_searchview_input")
+    eingabe.fill("Jutta"); a.ruhe(800)
+    benutzer = p.locator(".o_searchview_autocomplete .o-dropdown-item", has_text=T("User", "atrion")).first
+    benutzer.locator(".o_expand").click(); a.ruhe(1000)
     a.bild("wer-sieht-was", 2, "person-suchen")
-    p.locator(".o_atrion_map_user", has_text="Jutta Musterfrau").click()
+    p.locator(".o_searchview_autocomplete .o-dropdown-item", has_text="Jutta Musterfrau").first.click()
     p.wait_for_selector(".o_atrion_map_tree", timeout=20000); a.ruhe(1200)
     # Bern ist zu, weil Jutta dort nichts sieht: aufklappen, damit die blassen Mandate zu sehen sind
     p.locator(".o_atrion_map_unit[data-code='BE'] .o_atrion_map_unit_head").click(); a.ruhe(800)
     a.bild("wer-sieht-was", 3, "karte")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
-    p.locator(".o_atrion_map_sight[data-sight='team']").click(); a.ruhe(800)
+    p.locator(".o_atrion_map .o_searchview_dropdown_toggler").click()
+    p.wait_for_selector(".o_search_bar_menu", timeout=10000); a.ruhe(600)
+    p.locator(".o_search_bar_menu .o-dropdown-item", has_text=T("Looks after, does not see", "atrion")).first.click(); a.ruhe(1000)
     a.bild("wer-sieht-was", 4, "filter-recht")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    p.locator(".o_control_panel_breadcrumbs").click(); a.ruhe(800)  # schliesst das Menü, ohne Fokusrahmen
     a.bild("wer-sieht-was", 5, "gefiltert")
 
 

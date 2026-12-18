@@ -16,11 +16,11 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
     ![La panoramica con amministrazioni e mandati](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. Nella ricerca il filtro **Attivo** è già impostato: vedi i mandati amministrati oggi, cioè le bozze, quelli attivi e quelli disdetti per una data futura. La freccia a destra nella ricerca apre i filtri: sotto **Filtro** i tipi di mandato e **Attivo**, sotto **Amministrazione** ogni amministrazione, ognuno con il numero dei suoi mandati.
+2. In alto c'è la stessa ricerca di tutti gli elenchi di Odoo, con il filtro **Attivo** già impostato: vedi i mandati amministrati oggi, cioè le bozze, quelli attivi e quelli disdetti a una data successiva. La freccia a destra nella ricerca apre il menu: sotto **Filtri** ci sono **Attivo**, i tipi di mandato **Stabile locativo**, **Proprietà per piani (PPP)** e **Società cooperativa**, e **Bozza** e **Disdetto**; sotto **Preferiti** salvi una ricerca che ti serve spesso.
 
     ![I filtri della panoramica](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Scegli per esempio l'amministrazione **ZH · Bewirtschaftung Zürich** e digita un nome nella ricerca. La ricerca guarda numero, nome, luogo e tipo del mandato e codice e nome della sua amministrazione. Ogni filtro appare come campo a sé nella ricerca; lo togli con **×**.
+3. Digita per esempio *Bewirtschaftung Zürich* nella ricerca e scegli **Ricerca Amministrazione per: Bewirtschaftung Zürich**. Digita poi *Muster* e premi Invio. Senza una scelta atrion cerca sotto **Mandato** in numero, nome, luogo e tipo del mandato e in codice e nome della sua amministrazione. Puoi anche cercare per **Tipo di mandato**, **Team** o **Indirizzo del titolare**. Ogni ricerca compare come un campo a sé nella barra di ricerca; con **×** la togli.
 
     ![Filtrato per amministrazione e nome](../../assets/screenshots/uebersicht/03-suche.png)
 
@@ -40,5 +40,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
 - La panoramica mostra soltanto. Modifichi nel modulo che apri con **↗**.
 - Senza il filtro **Attivo** vedi anche i mandati terminati e archiviati.
+- Qui non c'è **Raggruppa per**: la panoramica è sempre suddivisa per amministrazione.
 - Torni alla panoramica in ogni momento dal menu **Panoramica** o dal percorso in alto a sinistra.
 - Come atrion Administrator decidi nelle autorizzazioni chi vede quali mandati; lo verifichi in [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md).

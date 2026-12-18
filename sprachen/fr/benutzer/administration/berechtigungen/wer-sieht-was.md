@@ -24,7 +24,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Qui voit quoi sans utilisateur](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Tapez le nom de la personne dans la recherche. Sous **Utilisateur** apparaissent les personnes correspondantes ayant le rôle atrion User ou atrion Administrator. Cliquez sur la personne.
+2. Tapez le nom de la personne dans la recherche. Cliquez sur la petite flèche à côté de **Rechercher Utilisateur pour** : les personnes correspondantes ayant le rôle atrion User ou atrion Administrator apparaissent en dessous. Cliquez sur la personne.
 
     ![Une personne dans la recherche](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,7 +40,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Les mandats vus par Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. La flèche à droite de la recherche ouvre les filtres. À côté de **Filtre** et **Gérance**, la personne choisie ajoute le filtre **Droit** avec **voit**, **gère, ne voit pas** et **ne voit pas**, chacun avec le nombre de mandats. Choisissez par exemple **gère, ne voit pas**.
+4. La flèche à droite de la recherche ouvre le menu. Sous **Filtres**, à côté de **Actif**, des types de mandat, de **Brouillon** et de **Résilié**, se trouvent les filtres pour la personne posée : **Voit**, **Gère, ne voit pas** et **Ne voit pas**. Choisissez par exemple **Gère, ne voit pas**.
 
     ![Le filtre Droit](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
@@ -54,3 +54,4 @@ Les personnes ayant le rôle **atrion Administrator**.
 - Comme dans la [vue d'ensemble](../../verwaltung/uebersicht.md), le filtre **Actif** est déjà posé ; retirez-le pour vérifier aussi les mandats terminés et archivés.
 - Pour une personne ayant le rôle **atrion Administrator**, chaque gérance indique **Administrateur** : elle voit tous les mandats.
 - **×** à côté de **Utilisateur** dans la recherche retire la personne, et vous pouvez en choisir une autre.
+- Enregistrez une recherche dont vous avez souvent besoin, par exemple une personne avec **Gère, ne voit pas**, sous **Favoris**.
