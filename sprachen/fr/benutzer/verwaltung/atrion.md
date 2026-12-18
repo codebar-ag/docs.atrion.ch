@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.3
-quelle: e141245
+version: 20.0.2.1.0
+quelle: 98b52c1
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -33,6 +33,8 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Activer un mandat](mandate/mandat-aktivieren.md) | Bouton **Activer** dans le mandat |
 | [Résilier un mandat](mandate/mandat-kuendigen.md) | Boutons **Résilier** et **Révoquer la résiliation** dans le mandat |
 | [Archiver un mandat](mandate/mandat-archivieren.md) | Boutons **Archiver** et **Réactiver** dans le mandat |
+| [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats** |
+| [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Paramètres › Contrôles** (atrion Administrator) |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
 | [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** |
 | [Tenir un contact à jour](kontakte-und-parteien/kontakt-pflegen.md) | **Gérance › Contacts › Contacts**, onglets **Communication** et **Adresses** |

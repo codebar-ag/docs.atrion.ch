@@ -1,11 +1,11 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 65d1852
-description: "Die App AI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und den Token-Verbrauch jedes KI-Aufrufs nachvollziehen."
+quelle: 98b52c1
+description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und den Token-Verbrauch jedes KI-Aufrufs nachvollziehen."
 ---
 
-# AI
+# KI
 
 Hier legst du fest, welche KI atrion und seine Programme nutzen, und siehst, wie viele Tokens dabei verbraucht werden.
 
@@ -23,17 +23,19 @@ Unter **Apps** nach *atrion AI* suchen und installieren. Hängt an `atrion` und 
 
 | Funktion | Wo |
 |---|---|
-| Provider erfassen, prüfen und ihren Schlüssel setzen | **AI › Provider** |
-| Je Verwendung Provider und Modell wählen, Verwendung ein- und ausschalten | **AI › Verwendungen** |
-| Token-Verbrauch je Aufruf ansehen, summieren und auswerten, als Liste, Pivot oder Grafik | **AI › Token-Verbrauch** |
-| Einzelheiten eines Aufrufs ansehen: Anfrage, Antwort, Fehler, Dauer und Datensatz | **AI › Token-Verbrauch**, Aufruf öffnen |
-| Nachvollziehen, wann welches Programm einen Schlüssel abgerufen hat | **AI › Schlüsselabrufe** |
+| Provider erfassen, prüfen und ihren Schlüssel setzen | **KI › Provider** |
+| Je Verwendung Provider und Modell wählen, Verwendung ein- und ausschalten | **KI › Verwendungen** |
+| Token-Verbrauch je Aufruf ansehen, summieren und auswerten, als Liste, Pivot oder Grafik | **KI › Token-Verbrauch** |
+| Einzelheiten eines Aufrufs ansehen: Anfrage, Antwort, Fehler, Dauer und Datensatz | **KI › Token-Verbrauch**, Aufruf öffnen |
+| Nachvollziehen, wann welches Programm einen Schlüssel abgerufen hat | **KI › Schlüsselabrufe** |
 
 Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summen der Eingabe- und Ausgabe-Tokens und die durchschnittliche Dauer. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
 
+Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Providers, sobald seine Prüfung die Modelle gelesen hat; die Liste zeigt nur Modelle der passenden Art. Ein Modell, das die Liste nicht zeigt, trägst du unter **Anderes Modell** ein. Ohne Liste ist das Modell ein freies Feld. Lässt du es leer, zeigt atrion als Platzhalter das Modell, das stattdessen gilt, zum Beispiel «(vom Provider)». Die Spalte **Verwendetes Modell** zeigt, welches Modell tatsächlich genommen wird. Bietet der Provider das gewählte Modell nicht an, ist die Verwendung nicht bereit, mit dem Grund **Modell vom Provider nicht angeboten**.
+
 ## Einstellungen
 
-Unter **AI › Einstellungen** legst du fest, wie lange ein abgerufener Schlüssel gültig ist, wie oft eine Person ihn je Stunde abrufen darf, ab wie vielen Abrufen in zehn Minuten die Administration gewarnt wird und, unter **Token-Verbrauch**, wie viele Tage Anfrage, Antwort und Fehler eines Aufrufs aufbewahrt werden (Standard 30). Mit **Nur Zählungen** speichert atrion gar keine Texte, nur Tokens, Dauer und Status.
+Unter **KI › Einstellungen** legst du fest, wie lange ein abgerufener Schlüssel gültig ist, wie oft eine Person ihn je Stunde abrufen darf, ab wie vielen Abrufen in zehn Minuten die Administration gewarnt wird und, unter **Token-Verbrauch**, wie viele Tage Anfrage, Antwort und Fehler eines Aufrufs aufbewahrt werden (Standard 30). Mit **Nur Zählungen** speichert atrion gar keine Texte, nur Tokens, Dauer und Status.
 
 ## Rechte
 

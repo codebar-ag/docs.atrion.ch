@@ -4,7 +4,7 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 # Parc immobilier
 
-Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société.
+Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société. Si vous n'y avez choisi aucun mandat mais seulement la société de gérance, vous voyez les immeubles de tous vos mandats.
 
 Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
 
@@ -37,7 +37,7 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 
 - **Modifier la vacance** sur l'objet : à partir d'une date avec un nouveau motif, au besoin prévu jusqu'au et libre dès, par exemple «dès le 1er avril rénovation jusqu'au 30 juin». La vacance en cours se termine la veille ; la date peut être dans le futur.
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
-- **Supprimer** (atrion Administrator) : à partir d'une date, aujourd'hui ou avant, avec un motif. L'occupation se termine la veille ; l'objet est ensuite «supprimé» et archivé.
+- **Archiver** (atrion Administrator) : dans le dialogue **Supprimer l'objet**, à partir d'une date, aujourd'hui ou avant, avec un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine la veille ; l'objet est ensuite «supprimé» et archivé.
 
 Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
 
@@ -47,7 +47,7 @@ Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des
 
 - **Rechercher dans le RegBL** dans le bâtiment : atrion cherche le bâtiment par son adresse (ou par son EGID, s'il est déjà saisi) et affiche les résultats, le meilleur d'abord. Avec **Reprendre** sur une ligne, atrion reprend l'EGID, l'année de construction et les étages ; ce que le RegBL ne connaît pas reste inchangé.
 - **Proposer les EWID** dans le bâtiment, dès qu'il a un EGID : atrion compare les logements du RegBL avec les objets sans EWID, selon l'étage, les pièces, la surface, le numéro de logement et la position (gauche, droite, milieu). Si une attribution est claire, atrion reprend l'EWID tout de suite et indique combien d'objets en ont reçu un. Les autres attendent sur la liste de contrôle.
-- Vous trouvez les bâtiments sans EGID sous **Parc immobilier › Bâtiments** avec le filtre **Sans EGID**, et les objets sans EWID sous **Parc immobilier › Objets** avec le filtre **Sans EWID**. Les programmes connectés lisent toute la liste de contrôle avec la meilleure proposition par entrée via `gwr_missing` et reprennent ou écartent les propositions avec `gwr_take` et `gwr_dismiss`. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois.
+- Vous trouvez les bâtiments sans EGID sous **Parc immobilier › Bâtiments** avec le filtre **Sans EGID**, et les objets sans EWID sous **Parc immobilier › Objets** avec le filtre **Sans EWID**. Les programmes connectés lisent toute la liste de contrôle avec la meilleure proposition par entrée via `gwr_missing` et reprennent ou écartent les propositions avec `gwr_take` et `gwr_dismiss`. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois. L'app [Qualité des données](../../datenqualitaet/index.md) les recherche régulièrement dans le RegBL et les liste avec une proposition comme constats du contrôle **Identifiants RegBL manquants** ; d'autres contrôles comparent bâtiments, objets et EGRID avec le RegBL.
 
 Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
 

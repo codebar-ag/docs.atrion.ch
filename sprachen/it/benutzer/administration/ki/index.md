@@ -1,11 +1,11 @@
 ---
-description: "L'app AI in atrion: provider di IA, le loro chiavi, l'uso dell'IA e quanti token richiede ogni chiamata."
+description: "L'app IA in atrion: provider di IA, le loro chiavi, l'uso dell'IA e quanti token richiede ogni chiamata."
 ---
 
-# AI
+# IA
 
-L'app **AI** gestisce i provider di IA di atrion, i loro utilizzi e quanti token richiede ogni chiamata.
+L'app **IA** gestisce i provider di IA di atrion, i loro utilizzi e quanti token richiede ogni chiamata.
 
 <div class="atrion-karten" markdown>
-[**App AI** Cosa fa l'app, installazione, impostazioni e diritti.](atrion_ai.md)
+[**App IA** Cosa fa l'app, installazione, impostazioni e diritti.](atrion_ai.md)
 </div>

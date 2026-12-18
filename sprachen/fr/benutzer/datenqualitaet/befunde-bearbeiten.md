@@ -1,0 +1,33 @@
+---
+description: "Dans l'app Qualité des données, examiner les constats des contrôles, reprendre une proposition ou écarter un constat."
+---
+
+# Traiter les constats
+
+Voir ce que les contrôles ont trouvé et régler chaque constat : corriger l'enregistrement, reprendre la proposition ou écarter le constat.
+
+## Qui peut le faire
+
+Les personnes avec le rôle **atrion User**. Elles voient les constats des mandats choisis et les constats sans mandat, par exemple sur un contact.
+
+## Étapes
+
+1. Ouvrez **Qualité des données › Constats**. La liste montre les constats actifs, groupés par catégorie. Dépliez une catégorie.
+
+    ![Ouvrez Qualité des données › Constats et dépliez une catégorie](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+
+2. Cliquez sur un constat. Il montre le contrôle, le problème, l'enregistrement, la valeur actuelle et, s'il y en a une, la **Proposition**. **Ouvrir l'enregistrement** ouvre l'enregistrement pour le corriger. **Reprendre** met la proposition en place. Si le constat ne s'applique pas, cliquez sur **Écarter**.
+
+    ![Un constat avec Ouvrir l'enregistrement, Reprendre et Écarter](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546436?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Traiter les constats" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
+## Remarques
+
+- Si une exécution ultérieure ne trouve plus le problème, le constat est **Réglé**. S'il revient, le constat redevient actif.
+- Un constat écarté reste écarté, même si le contrôle trouve encore le problème. **Réactiver** le rétablit.
+- **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.
+- Les filtres **Actif**, **Écarté** et **Réglé** et les catégories restreignent la liste. Sous **Regrouper par**, vous trouvez **Catégorie**, **Contrôle**, **Problème** et **Mandat**.
+- Les identifiants RegBL manquants des bâtiments et des objets apparaissent ici comme constats du contrôle **Identifiants RegBL manquants**.

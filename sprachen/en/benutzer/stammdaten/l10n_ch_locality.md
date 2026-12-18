@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.13.0
-quelle: e141245
+version: 20.0.1.14.0
+quelle: 98b52c1
 description: "Localities and municipalities: official Swiss postcodes, municipalities and districts in atrion, updated monthly, with correct addresses."
 ---
 
@@ -50,7 +50,7 @@ Under **Settings › Swiss registers**, block **Localities and municipalities**:
 |---|---|
 | **Update automatically** | Update on or off (on by default), daily, weekly or monthly (monthly by default), with the date of the next update |
 | **Update now** | Starts the update right away |
-| **Updates** | The log of all runs with new, changed and archived entries |
+| **Updates** | The log of all runs with new, changed and archived entries, for the street directory of Swiss Post also with the streets and house numbers |
 
 In the block **Street directory of Swiss Post** you switch on the update of the streets, house numbers and PO box postcodes of Swiss Post and enter the technical user and password you get from Swiss Post.
 

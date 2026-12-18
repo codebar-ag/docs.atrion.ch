@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 65d1852
+quelle: 98b52c1
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the token usage of every AI call."
 ---
 
@@ -30,6 +30,8 @@ Under **Apps**, search for *atrion AI* and install it. It depends on `atrion` an
 | Trace when which program read a key | **AI › Key reads** |
 
 In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens and the average duration. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
+
+Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
 
 ## Settings
 

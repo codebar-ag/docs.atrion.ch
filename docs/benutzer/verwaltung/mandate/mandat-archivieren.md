@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Archivieren geht erst, wenn das Ende der Verwaltung in der Vergangenheit liegt.
+- Archivieren geht erst, wenn das Ende der Verwaltung in der Vergangenheit liegt und keine Liegenschaft des Mandats mehr im Entwurf oder aktiv ist. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.
 - Ein archiviertes Mandat bleibt mit allen Daten und dem ganzen Verlauf erhalten. Mit **Reaktivieren** holst du es zurück in den Status **Aktiv**; Kündigung und Ende der Verwaltung werden dabei entfernt.
 - Die Aufbewahrungsdauer (Standard 10 Jahre) steht im Reiter **Eröffnung**.

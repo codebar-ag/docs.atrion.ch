@@ -26,6 +26,6 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- You can only archive once the end of management lies in the past.
+- You can only archive once the end of management lies in the past and no property of the mandate is still in draft or active. Otherwise atrion shows all reasons at once when you click **Archive**.
 - An archived mandate is kept with all its data and its whole history. **Reactivate** brings it back to the **Active** state; termination and end of management are removed.
 - The retention period (10 years by default) is in the **Opening** tab.

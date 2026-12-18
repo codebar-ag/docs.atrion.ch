@@ -16,7 +16,7 @@ L'app **Verifica preliminare atrion** è installata (cerca *Verifica preliminare
 
     ![Apri l'app Verifica preliminare (icona scura) sulla pagina iniziale](../assets/screenshots/vorpruefung/01-startseite.png)
 
-2. Il rapporto mostra per ambito (Odoo, moduli, Python, database, PDF, lingue e azienda) quante verifiche sono in ordine. Dopo una modifica fai clic su **Verifica di nuovo**.
+2. Il rapporto mostra per ambito (Odoo, moduli, Python, database, PDF, localizzazione e sicurezza) quante verifiche sono in ordine. Dopo una modifica fai clic su **Verifica di nuovo**.
 
     ![Il rapporto mostra per ambito quante verifiche sono in ordine](../assets/screenshots/vorpruefung/02-bericht.png)
 

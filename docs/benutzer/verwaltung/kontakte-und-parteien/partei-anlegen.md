@@ -18,7 +18,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du die Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Den Namen bildet atrion selbst aus den Mitgliedern. Speichere dann mit **Speichern**.
 
-    ![Wähle die Art und trage Name und Adresse ein](../../../assets/screenshots/partei-anlegen/02-formular.png)
+    ![Wähle die Art und trage die Adresse ein](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159970?dnt=1&title=0&byline=0&portrait=0" title="Video: Partei erfassen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

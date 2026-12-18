@@ -33,3 +33,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - Die erste Nummer und die erste E-Mail-Adresse jeder Art erscheinen oben im Formular als **Telefon** und **E-Mail**. Mit **Standard** legst du fest, welche gilt.
 - Eine Nummer, die nicht mehr gilt, schaltest du auf inaktiv, statt sie zu löschen. Sie bleibt grau in der Liste.
 - Jede Änderung steht im Chatter rechts und im Audit.
+- Einen Kontakt, den du nicht mehr brauchst, archivierst du. Das geht erst, wenn er nicht mehr Rechtsträger eines Mandats ist, das nicht archiviert ist, und nicht mehr Mitglied einer aktiven Partei. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.
+- Was die Prüfungen der App [Datenqualität](../../datenqualitaet/index.md) an einem Kontakt finden, zum Beispiel eine Telefonnummer im falschen Format oder eine mögliche Dublette, siehst du dort unter **Befunde**.

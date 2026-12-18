@@ -1,11 +1,11 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 65d1852
-description: "L'app AI : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre la consommation de jetons de chaque appel."
+quelle: 98b52c1
+description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre la consommation de jetons de chaque appel."
 ---
 
-# AI
+# IA
 
 Ici, vous décidez quelle IA atrion et ses programmes utilisent, et vous voyez combien de jetons cela consomme.
 
@@ -23,17 +23,19 @@ Sous **Apps**, recherchez *atrion AI* et installez-la. Elle dépend de `atrion` 
 
 | Fonction | Où |
 |---|---|
-| Saisir des fournisseurs, les vérifier et définir leur clé | **AI › Fournisseurs** |
-| Choisir fournisseur et modèle par utilisation, activer et désactiver une utilisation | **AI › Utilisations** |
-| Voir, additionner et analyser la consommation de jetons de chaque appel, en liste, tableau croisé ou graphique | **AI › Consommation de jetons** |
-| Voir les détails d'un appel : question, réponse, erreur, durée et enregistrement | **AI › Consommation de jetons**, ouvrir un appel |
-| Retracer quand quel programme a lu une clé | **AI › Lectures de clé** |
+| Saisir des fournisseurs, les vérifier et définir leur clé | **IA › Fournisseurs** |
+| Choisir fournisseur et modèle par utilisation, activer et désactiver une utilisation | **IA › Utilisations** |
+| Voir, additionner et analyser la consommation de jetons de chaque appel, en liste, tableau croisé ou graphique | **IA › Consommation de jetons** |
+| Voir les détails d'un appel : question, réponse, erreur, durée et enregistrement | **IA › Consommation de jetons**, ouvrir un appel |
+| Retracer quand quel programme a lu une clé | **IA › Lectures de clé** |
 
 Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilisation, utilisateur, source, statut ou mois ; la liste affiche les totaux des jetons d'entrée et de sortie et la durée moyenne. Le filtre **Erreurs** trouve les appels auxquels le fournisseur n'a pas répondu. Un clic sur un appel ouvre ses détails avec les onglets **Erreur**, **Question** et **Réponse**. Sur un fournisseur et sur une utilisation, le bouton **Consommation de jetons** mène directement à leurs appels.
 
+Sous **IA › Utilisations**, vous choisissez le **Modèle** dans la liste du fournisseur dès que son contrôle a lu les modèles ; la liste ne montre que les modèles du type qui convient. Un modèle que la liste ne montre pas se saisit sous **Autre modèle**. Sans liste, le modèle est un champ libre. Si vous le laissez vide, atrion affiche comme indication le modèle qui s'applique à la place, par exemple «(du fournisseur)». La colonne **Modèle utilisé** montre quel modèle est réellement pris. Si le fournisseur ne propose pas le modèle choisi, l'utilisation n'est pas prête, avec le motif **Modèle non proposé par le fournisseur**.
+
 ## Paramètres
 
-Sous **AI › Paramètres**, vous définissez combien de temps une clé remise est valable, combien de fois une personne peut la lire par heure, après combien de lectures en dix minutes l'administration est avertie et, sous **Consommation de jetons**, pendant combien de jours la question, la réponse et l'erreur d'un appel sont conservées (30 par défaut). Avec **Compteurs seulement**, atrion ne conserve aucun texte, seulement les jetons, la durée et le statut.
+Sous **IA › Paramètres**, vous définissez combien de temps une clé remise est valable, combien de fois une personne peut la lire par heure, après combien de lectures en dix minutes l'administration est avertie et, sous **Consommation de jetons**, pendant combien de jours la question, la réponse et l'erreur d'un appel sont conservées (30 par défaut). Avec **Compteurs seulement**, atrion ne conserve aucun texte, seulement les jetons, la durée et le statut.
 
 ## Droits
 

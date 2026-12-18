@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.0.3
-quelle: e141245
+version: 20.0.2.1.0
+quelle: 98b52c1
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -33,6 +33,8 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Attivare un mandato](mandate/mandat-aktivieren.md) | Pulsante **Attivare** nel mandato |
 | [Disdire un mandato](mandate/mandat-kuendigen.md) | Pulsanti **Disdire** e **Revocare la disdetta** nel mandato |
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
+| [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati** |
+| [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Impostazioni › Controlli** (atrion Administrator) |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti** |
 | [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, schede **Comunicazione** e **Indirizzi** |

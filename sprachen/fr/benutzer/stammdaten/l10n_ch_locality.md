@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.13.0
-quelle: e141245
+version: 20.0.1.14.0
+quelle: 98b52c1
 description: "Localités et communes : numéros postaux, communes et districts officiels de Suisse dans atrion, mis à jour chaque mois, avec des adresses correctes."
 ---
 
@@ -50,7 +50,7 @@ Sous **Paramètres › Registres suisses**, bloc **Localités et communes** :
 |---|---|
 | **Mettre à jour automatiquement** | Mise à jour activée ou non (activée par défaut), quotidienne, hebdomadaire ou mensuelle (mensuelle par défaut), avec la date de la prochaine mise à jour |
 | **Mettre à jour maintenant** | Lance la mise à jour immédiatement |
-| **Mises à jour** | Le journal de toutes les exécutions avec les entrées nouvelles, modifiées et archivées |
+| **Mises à jour** | Le journal de toutes les exécutions avec les entrées nouvelles, modifiées et archivées, pour le répertoire des rues de la Poste aussi avec les rues et les numéros |
 
 Dans le bloc **Répertoire des rues de La Poste**, vous activez la mise à jour des rues, numéros et NPA de case postale de La Poste et saisissez l'utilisateur technique et le mot de passe que La Poste vous fournit.
 

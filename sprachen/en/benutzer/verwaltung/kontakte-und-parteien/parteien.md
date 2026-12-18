@@ -30,3 +30,4 @@ People with the **atrion User** or **atrion Administrator** role.
 - atrion puts together the name and salutation of a community from its members.
 - You add members with **Add member**. Only **atrion Administrator** may correct a membership.
 - A community always keeps at least two members, a person or company its one. When a member changes, choose the new member under **Successor** when ending the membership: they take over role and share from the next day. A party that no longer exists is archived together with its members.
+- A party can only be archived once it is no longer the legal owner of a mandate that is not archived and no longer owns a property in draft or active. Otherwise atrion shows all reasons when you click **Archive**. An archived party releases its members.
