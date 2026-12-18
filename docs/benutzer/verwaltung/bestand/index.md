@@ -6,6 +6,8 @@ description: "Der Bestand in atrion: Liegenschaften und Gebäude eines Mandats m
 
 Im Menü **Bestand › Liegenschaften** führst du die Liegenschaften deiner Mandate. Eine Liegenschaft gehört zu genau einem Mandat; du siehst nur die Liegenschaften der Mandate, die du oben rechts im Firmenwechsler gewählt hast.
 
+Wähle oben rechts im Firmenwechsler ein Mandat (es erscheint als «Nummer · Name»), dann zeigen alle Listen unter **Bestand** nur dessen Liegenschaften, Gebäude, Objekte, Leerstände und Eigentum, und eine neue Liegenschaft gehört vorbelegt zu diesem Mandat. Mehrere Mandate wählst du wie in Odoo gemeinsam. Im Mandat führen die Schaltflächen **Liegenschaften**, **Objekte** und **Leere Objekte** direkt zum Bestand. Über die Schnittstelle gibt es keinen Firmenwechsler; dort filterst du mit `mandate`.
+
 Zu einer Liegenschaft gehören:
 
 - die **Nummer**: atrion schlägt die nächste freie Nummer vor (ab 1, der Startwert lässt sich unter **Einstellungen › atrion › Bestand** ändern), du kannst sie überschreiben; jede Nummer gibt es nur einmal,

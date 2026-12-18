@@ -6,6 +6,8 @@ description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato co
 
 Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società.
 
+Scelga un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Portafoglio** mostrano allora solo i suoi immobili, edifici, oggetti, sfitti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al portafoglio. L'interfaccia non ha un selettore delle società; filtri con `mandate`.
+
 Un immobile comprende:
 
 - il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Patrimonio immobiliare**), puoi sovrascriverlo; ogni numero esiste una sola volta,

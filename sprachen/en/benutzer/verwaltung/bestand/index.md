@@ -6,6 +6,8 @@ description: "The portfolio in atrion: the properties of a mandate with number, 
 
 In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right.
 
+Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units, vacancies and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. The interface has no company switcher; filter with `mandate` there.
+
 A property has:
 
 - the **number**: atrion proposes the next free number (from 1, the start value can be changed under **Settings › atrion › Portfolio**), you can overwrite it; each number exists only once,

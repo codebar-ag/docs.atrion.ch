@@ -6,6 +6,8 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société.
 
+Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Portefeuille** ne montrent alors que ses immeubles, bâtiments, objets, vacances et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au portefeuille. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
+
 Un immeuble comprend :
 
 - le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Paramètres › atrion › Parc immobilier**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
