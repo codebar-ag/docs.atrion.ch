@@ -41,6 +41,16 @@ Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta
 
 Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo la soppressione «soppresso»). In **Patrimonio immobiliare › Sfitto** vedi gli sfitti di oggi con motivo, dal, durata e libero dal, filtrabili per motivo e «più di 3 mesi». L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno.
 
+## REA
+
+Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale degli edifici e delle abitazioni (REA) invece di digitarli.
+
+- **Cerca nel REA** nell'edificio: atrion cerca l'edificio tramite l'indirizzo (o tramite l'EGID, se già inserito) e mostra i risultati, il migliore per primo. Con **Riprendere** in una riga, atrion imposta EGID, anno di costruzione e piani; ciò che il REA non conosce resta com'è.
+- **Proporre gli EWID** nell'edificio, appena ha un EGID: atrion confronta le abitazioni del REA con gli oggetti senza EWID, per piano, locali, superficie, numero dell'abitazione e posizione (sinistra, destra, centro). Se un'attribuzione è chiara, atrion riprende subito l'EWID e ti dice quanti oggetti ne hanno ricevuto uno. Gli altri attendono nella lista di controllo.
+- **Patrimonio immobiliare › Identificativi REA mancanti** mostra ogni edificio senza EGID e ogni oggetto senza EWID negli immobili in bozza o attivi, con la proposta migliore e quanto corrisponde. Scegli **Riprendere**, **Scartare** (atrion chiede di nuovo con la prossima proposta) oppure, per un edificio senza proposta, **Cercare**. Un EWID nel frattempo già assegnato nell'edificio non viene ripreso una seconda volta.
+
+Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
+
 ## Stato
 
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
@@ -52,4 +62,4 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 
 Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Per il resto un immobile non si elimina mai, si archivia.
 
-L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`.
+L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `gwr_dismiss`.

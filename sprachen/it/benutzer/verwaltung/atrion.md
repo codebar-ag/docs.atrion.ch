@@ -1,6 +1,6 @@
 ---
 modul: atrion
-version: 20.0.2.0.0
+version: 20.0.2.0.1
 quelle: d1bb4e6
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
@@ -15,7 +15,7 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | Mandati, parti, contatti e amministrazioni |
+| **Amministrazione** | Mandati, patrimonio immobiliare, parti, contatti e amministrazioni |
 | **Autorizzazioni** | I team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
@@ -39,6 +39,9 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Consultare le parti](kontakte-und-parteien/parteien.md) | **atrion › Parti** |
 | [Amministrazioni](organisation/verwaltungen.md) | **atrion › Amministrazione** |
 | [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **atrion › Amministrazione › Nuovo** |
+| [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Patrimonio immobiliare** |
+| [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, **Patrimonio immobiliare › Identificativi REA mancanti** |
+| [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Autorizzazioni › Team › Nuovo** |
 | [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **atrion › Amministrazione**, scheda **Utenti** |
 | [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |

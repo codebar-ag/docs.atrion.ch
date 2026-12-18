@@ -41,6 +41,16 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 
 Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Aufheben «aufgehoben»). Unter **Bestand › Leerstand** siehst du die heutigen Leerstände mit Grund, seit, Dauer und frei ab, filterbar nach Grund und «länger als 3 Monate». Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag.
 
+## GWR
+
+Die EGID der Gebäude und die EWID der Wohnungen holst du aus dem eidgenössischen Gebäude- und Wohnungsregister (GWR), statt sie abzutippen.
+
+- **Im GWR suchen** im Gebäude: atrion sucht das Gebäude über die Adresse (oder über die EGID, falls schon eingetragen) und zeigt die Treffer, der beste zuerst. Mit **Übernehmen** in einer Zeile setzt atrion EGID, Baujahr und Geschosse; was das GWR nicht kennt, bleibt, wie es ist.
+- **EWID vorschlagen** im Gebäude, sobald es eine EGID hat: atrion vergleicht die Wohnungen im GWR mit den Objekten ohne EWID, nach Geschoss, Zimmern, Fläche, Wohnungsnummer und Lage (links, rechts, Mitte). Ist eine Zuordnung eindeutig, übernimmt atrion die EWID sofort und meldet, wie viele Objekte eine bekommen haben. Die übrigen warten auf der Prüfliste.
+- **Bestand › Fehlende GWR-Kennungen** zeigt jedes Gebäude ohne EGID und jedes Objekt ohne EWID in Liegenschaften im Entwurf oder aktiv, mit dem besten Vorschlag und dessen Übereinstimmung. Du wählst **Übernehmen**, **Verwerfen** (dann fragt atrion beim nächsten Vorschlag wieder) oder bei einem Gebäude ohne Vorschlag **Suchen**. Eine EWID, die im Gebäude inzwischen vergeben ist, übernimmt atrion nicht ein zweites Mal.
+
+Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt sich atrion einen Tag lang.
+
 ## Status
 
 Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führt sie mit den Schaltflächen weiter:
@@ -52,4 +62,4 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 
 Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
 
-Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`, für Objekte `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` und `unit_archive` (Filter `at` für den Stichtag) und für die Belegung `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` und `occupancy_correct`.
+Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`, für Objekte `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` und `unit_archive` (Filter `at` für den Stichtag) und für die Belegung `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` und `occupancy_correct`, für das GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` und `gwr_dismiss`.

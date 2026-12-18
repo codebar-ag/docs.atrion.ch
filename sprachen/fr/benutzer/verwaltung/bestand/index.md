@@ -41,6 +41,16 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 
 Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», plus tard «loué», «résilié», «bail en cours», après la suppression «supprimé»). Sous **Parc immobilier › Vacance** vous voyez les vacances du jour avec motif, depuis, durée et libre dès, filtrables par motif et «plus de 3 mois». L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour.
 
+## RegBL
+
+Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des bâtiments et des logements (RegBL) au lieu de les saisir.
+
+- **Rechercher dans le RegBL** dans le bâtiment : atrion cherche le bâtiment par son adresse (ou par son EGID, s'il est déjà saisi) et affiche les résultats, le meilleur d'abord. Avec **Reprendre** sur une ligne, atrion reprend l'EGID, l'année de construction et les étages ; ce que le RegBL ne connaît pas reste inchangé.
+- **Proposer les EWID** dans le bâtiment, dès qu'il a un EGID : atrion compare les logements du RegBL avec les objets sans EWID, selon l'étage, les pièces, la surface, le numéro de logement et la position (gauche, droite, milieu). Si une attribution est claire, atrion reprend l'EWID tout de suite et indique combien d'objets en ont reçu un. Les autres attendent sur la liste de contrôle.
+- **Parc immobilier › Identifiants RegBL manquants** montre chaque bâtiment sans EGID et chaque objet sans EWID des immeubles en brouillon ou actifs, avec la meilleure proposition et son degré de concordance. Choisissez **Reprendre**, **Écarter** (atrion redemande à la prochaine proposition) ou, pour un bâtiment sans proposition, **Rechercher**. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois.
+
+Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
+
 ## Statut
 
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
@@ -52,4 +62,4 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`.
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `gwr_dismiss`.

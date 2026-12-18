@@ -41,6 +41,16 @@ From its creation until it is closed, every unit is occupied exactly once every 
 
 Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», later «let», «notice given», «lease on its way», after closing «closed»). Under **Portfolio › Vacancy** you see today's vacancies with reason, since, duration and available from, filtered by reason and «longer than 3 months». The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day.
 
+## GWR
+
+Take the EGID of the buildings and the EWID of the dwellings from the federal register of buildings and dwellings (GWR) instead of typing them.
+
+- **Look up in the GWR** in the building: atrion searches the building by its address (or by its EGID, if already set) and shows the hits, best first. With **Take** in a row, atrion sets EGID, year built and floors; what the GWR does not know stays as it is.
+- **Propose EWIDs** in the building, once it has an EGID: atrion compares the dwellings in the GWR with the units without EWID, by floor, rooms, area, dwelling number and position (left, right, middle). If a match is clear, atrion takes the EWID right away and tells you how many units got one. The others wait on the check list.
+- **Portfolio › Missing GWR ids** shows every building without EGID and every unit without EWID in draft or active properties, with the best proposal and how well it matches. Choose **Take**, **Dismiss** (atrion asks again with the next proposal) or, for a building without proposal, **Look up**. An EWID that has meanwhile been given in the building is not taken a second time.
+
+If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
+
 ## Status
 
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
@@ -52,4 +62,4 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 
 From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
 
-The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`.
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `gwr_dismiss`.

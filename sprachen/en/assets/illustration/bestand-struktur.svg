@@ -1,0 +1,66 @@
+<svg class="atrion-illustration" viewBox="0 0 708 408" role="img" aria-labelledby="ia-struktur-titel ia-struktur-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-struktur-titel">How the portfolio fits together</title>
+  <desc id="ia-struktur-text">The management company has management units, each unit has mandates, a mandate has properties, a property has buildings and a building has units. Members of a management unit see its mandates. A team looks after mandates for information only and grants no access.</desc>
+  <g transform="translate(2 4)">
+    <rect class="ai-karte-stark" width="330" height="50" rx="14"/>
+    <rect class="ai-akzent" x="14" y="0" width="302" height="3" rx="1.5"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">1</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Management company</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">your business, exactly one</text>
+  </g>
+  <path class="ai-pfeil" d="M20 54 V99.0 H34 M29 94.0 L34 99.0 L29 104.0"/>
+  <g transform="translate(36 74)">
+    <rect class="ai-karte" width="330" height="50" rx="14"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">2</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Management unit</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">for example a branch</text>
+  </g>
+  <path class="ai-pfeil" d="M54 124 V169.0 H68 M63 164.0 L68 169.0 L63 174.0"/>
+  <g transform="translate(70 144)">
+    <rect class="ai-karte" width="330" height="50" rx="14"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">3</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Mandate</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">owner, own accounting</text>
+  </g>
+  <path class="ai-pfeil" d="M88 194 V239.0 H102 M97 234.0 L102 239.0 L97 244.0"/>
+  <g transform="translate(104 214)">
+    <rect class="ai-karte" width="330" height="50" rx="14"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">4</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Property</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">plot with a number</text>
+  </g>
+  <path class="ai-pfeil" d="M122 264 V309.0 H136 M131 304.0 L136 309.0 L131 314.0"/>
+  <g transform="translate(138 284)">
+    <rect class="ai-karte" width="330" height="50" rx="14"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">5</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Building</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">house with EGID</text>
+  </g>
+  <path class="ai-pfeil" d="M156 334 V379.0 H170 M165 374.0 L170 379.0 L165 384.0"/>
+  <g transform="translate(172 354)">
+    <rect class="ai-karte" width="330" height="50" rx="14"/>
+    <circle class="ai-marke" cx="26" cy="25.0" r="13"/>
+    <text class="ai-marke-text" x="26" y="30.0" font-size="14" text-anchor="middle">6</text>
+    <text class="ai-titel" x="50" y="22" font-size="14">Unit</text>
+    <text class="ai-leise" x="50" y="39" font-size="12">flat, shop, parking space</text>
+  </g>
+  <path class="ai-pfeil" d="M468 99.0 H368 M373 94.0 L368 99.0 L373 104.0"/>
+  <g transform="translate(470 66)">
+    <rect class="ai-karte" width="236" height="66" rx="14"/>
+    <text class="ai-titel" x="16" y="22" font-size="14">Users</text>
+    <text class="ai-leise" x="16" y="40" font-size="12">see the mandates</text>
+    <text class="ai-leise" x="16" y="56" font-size="12">of their units</text>
+  </g>
+  <path class="ai-pfeil" d="M468 169.0 H402 M407 164.0 L402 169.0 L407 174.0" stroke-dasharray="4 4"/>
+  <g transform="translate(470 136)">
+    <rect class="ai-karte" width="236" height="66" rx="14"/>
+    <text class="ai-titel" x="16" y="22" font-size="14">Team</text>
+    <text class="ai-leise" x="16" y="40" font-size="12">looks after mandates,</text>
+    <text class="ai-leise" x="16" y="56" font-size="12">for information only</text>
+  </g>
+</svg>
