@@ -23,6 +23,10 @@ Every property has at least one building. The first one comes with the property 
 
 Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once.
 
+## Ownership
+
+In the tab **Ownership** of the property, **Add owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+
 ## Vacancy and occupancy
 
 From its creation until it is closed, every unit is occupied exactly once every day. As long as there are no leases, that is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting».

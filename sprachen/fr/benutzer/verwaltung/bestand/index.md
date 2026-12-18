@@ -23,6 +23,10 @@ Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble e
 
 Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position. Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois.
 
+## Propriété
+
+Dans l'onglet **Propriété** de l'immeuble, **Ajouter un propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Portefeuille › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+
 ## Vacance et occupation
 
 De sa création à sa suppression, chaque objet est occupé exactement une fois chaque jour. Tant qu'il n'y a pas de baux, c'est une **vacance** avec un motif : première location, rénovation, vacant, non louable ou usage propre. La première vacance commence avec l'immeuble (en brouillon) ou aujourd'hui ; son motif est «vacant», pour une construction neuve choisissez «première location».

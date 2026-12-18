@@ -23,6 +23,10 @@ Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende
 
 Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione. Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta.
 
+## Proprietà
+
+Nella scheda **Proprietà** dell'immobile, **Aggiungi proprietà** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Tutte le proprietà sono elencate in **Portafoglio › Proprietà**. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
+
 ## Sfitto e occupazione
 
 Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta ogni giorno. Finché non ci sono contratti di locazione, si tratta di uno **sfitto** con un motivo: prima locazione, ristrutturazione, sfitto, non affittabile o uso proprio. Il primo sfitto inizia con l'immobile (in bozza) oppure oggi; il motivo è «sfitto», per una nuova costruzione scelga «prima locazione».
