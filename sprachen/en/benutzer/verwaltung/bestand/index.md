@@ -12,6 +12,7 @@ A property has:
 - the **name**: if you leave it empty, atrion uses street and house number,
 - the **address**: street, house number, postcode and city; atrion adds municipality and canton from the locality register,
 - the **type** (residential, commercial, mixed, parking, building land) and the **EGRID** from the land register (CH and 12 digits),
+- the **analytic account**: atrion creates it with the property in the plan «Real estate» of the mandate company (code = number, name = number and name) and keeps number and name up to date; once it has bookings, the property stays in its mandate,
 - the **VAT option** with start and end, and the **market value** and **tax value**.
 
 A new property is in the status **Draft**. Status, archiving and end change only through the buttons, never directly in the field. A property is not deleted, it is archived.

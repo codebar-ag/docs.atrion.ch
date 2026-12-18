@@ -12,6 +12,7 @@ Un immobile comprende:
 - il **nome**: se resta vuoto, atrion usa via e numero civico,
 - l'**indirizzo**: via, numero civico, NPA e località; atrion completa comune e cantone dal registro delle località,
 - il **tipo** (abitazione, commercio, misto, parcheggio, terreno edificabile) e l'**EGRID** del registro fondiario (CH e 12 cifre),
+- il **conto analitico**: atrion lo crea con l'immobile nel piano «Immobili» della società del mandato (codice = numero, nome = numero e nome) e aggiorna numero e nome; quando ha registrazioni, l'immobile resta nel suo mandato,
 - l'**opzione IVA** con inizio e fine, oltre al **valore venale** e al **valore fiscale**.
 
 Un nuovo immobile è nello stato **Bozza**. Stato, archiviazione e fine cambiano solo tramite i pulsanti, mai direttamente nel campo. Un immobile non si elimina, si archivia.

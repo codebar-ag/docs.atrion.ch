@@ -12,6 +12,7 @@ Un immeuble comprend :
 - le **nom** : laissé vide, atrion reprend la rue et le numéro,
 - l'**adresse** : rue, numéro, NPA et localité ; atrion complète la commune et le canton à partir du répertoire des localités,
 - le **type** (habitation, commerce, mixte, stationnement, terrain à bâtir) et l'**EGRID** du registre foncier (CH et 12 chiffres),
+- le **compte analytique** : atrion le crée avec l'immeuble dans le plan « Immeubles » de la société du mandat (code = numéro, nom = numéro et nom) et suit le numéro et le nom ; dès qu'il a des écritures, l'immeuble reste dans son mandat,
 - l'**option TVA** avec début et fin, ainsi que la **valeur vénale** et la **valeur fiscale**.
 
 Un nouvel immeuble est au statut **Brouillon**. Le statut, l'archivage et la fin ne changent que par les boutons, jamais directement dans le champ. Un immeuble n'est pas supprimé, il est archivé.
