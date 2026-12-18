@@ -914,9 +914,8 @@ def mandat_anlegen(a):
         # die Demodaten haben feste Nummern, die der Nummernkreis nicht kennt: eine freie Nummer eintragen
         nummern = a.rpc("atrion.mandate", "search_read", [[], ["number"]], {"context": {"active_test": False}})
         p.locator("div[name=number] input").fill(str(max([int(m["number"]) for m in nummern if (m["number"] or "").isdigit()] + [4000]) + 1))
-        a.auswahl("legal_owner_contact_id", eigentuemer)
+        a.auswahl("legal_owner_contact_pick_id", eigentuemer)
     else:
-        p.locator("div[name=legal_owner_type] input[data-value=party], div[name=legal_owner_type] input[value=party]").first.click(); a.ruhe(600)
         a.auswahl("legal_owner_party_id", eigentuemer)
     a.bild("mandat-anlegen", 3, "rechtstraeger")
     if a.abschliessen():
@@ -936,32 +935,34 @@ def neuer_wohnbau(a):
 
 def frisches_mandat(a, bis=""):
     """Ein neues Mandat im Entwurf, bei Bedarf schon aktiv oder gekündigt, damit jeder Lauf gleich beginnt."""
-    einheit = a.rpc("atrion.management.unit", "search", [[["code", "=", "ZH"]]])[0]
     kontakt, _ = neuer_wohnbau(a)
+    # die Operationen nennen Datensätze mit UUIDs
+    uuid = a.rpc("res.partner", "read", [[kontakt], ["atrion_uuid"]])[0]["atrion_uuid"]
     n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}}) - 1
     m = a.rpc("atrion.operation", "execute", ["mandate.create", {
-        "number": str(3001 + n), "type": "rental", "management_unit": einheit, "date_start": time.strftime("%Y-01-01"),
-        "legal_owner": {"contact": {"id": kontakt}}}])
+        "number": str(3001 + n), "type": "rental", "management_unit": "ZH", "date_start": time.strftime("%Y-01-01"),
+        "legal_owner": {"contact": {"id": uuid}}}])
     if bis in ("aktiv", "gekuendigt"):
         a.rpc("atrion.operation", "execute", ["mandate.activate", {"id": m["id"]}])
     if bis == "gekuendigt":
         gestern = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
         a.rpc("atrion.operation", "execute", ["mandate.terminate", {
             "id": m["id"], "termination_date": gestern, "date_end": gestern, "termination_reason": "sale"}])
-    a.gehe(f"/odoo/atrion-mandates/{m['id']}", ".o_form_view .o_form_sheet")
+    mid = a.rpc("atrion.mandate", "search", [[["atrion_uuid", "=", m["id"]]]])[0]
+    a.gehe(f"/odoo/atrion-mandates/{mid}", ".o_form_view .o_form_sheet")
 
 
 def wohnbau_archivieren(a):
     """Mandate «Wohnbau … AG» aus früheren Läufen kündigen und archivieren, damit die Mandatsliste dem Seed entspricht."""
     gestern = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
     for m in a.rpc("atrion.mandate", "search_read", [[["legal_owner_partner_id.name", "=like", "Wohnbau % AG"]],
-                                                     ["state_code", "date_end"]]):
+                                                     ["state_code", "date_end", "atrion_uuid"]]):
         if m["state_code"] == "draft":
             a.rpc("atrion.mandate", "unlink", [[m["id"]]])
             continue
         if not m["date_end"]:
             a.rpc("atrion.operation", "execute", ["mandate.terminate", {
-                "id": m["id"], "termination_date": gestern, "date_end": gestern, "termination_reason": "sale"}])
+                "id": m["atrion_uuid"], "termination_date": gestern, "date_end": gestern, "termination_reason": "sale"}])
         a.rpc("atrion.mandate", "action_archive_mandate", [[m["id"]]])
 
 

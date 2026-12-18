@@ -597,10 +597,10 @@
     }
   },
   "mandat-aktivieren": {
-    "eingabe": "f56be5250dbaa7e49fd17d6803b3d193c11d43a501722a2189492fbb9bcf9a75",
+    "eingabe": "e4e33af224b3e8c6ff33ddeda784c0e7afbc9088495223ecf6822b1167aae8af",
     "screenshots": {
-      "01-entwurf.png": "cfcc0c1a6168c8fcc0a6a9a5fe76f9b81d8e485cd06e3bbff4d166e7825f3169",
-      "02-aktiv.png": "eae33dc8b9d2ef2c7e2ce983e08c5409e6ecae1b5abdae3e3803d2c636e18baa"
+      "01-entwurf.png": "7f2686ad3ac08889903490949fdb32f74d3fc75ea85434e526b92b62f1fb3cda",
+      "02-aktiv.png": "7dda4826fb252dfd7d6a42e06571ba3535ad7590935dc3581908c36ad67c4862"
     },
     "video": {
       "datei": "mandat-aktivieren.mp4",
@@ -613,11 +613,11 @@
     }
   },
   "mandat-anlegen": {
-    "eingabe": "e7f6f2a3586f3c95034f2cacff5b8e4d1b2163ae33dbef0e70b5b03b63a95e35",
+    "eingabe": "5fed5dda1c7f630df9a47e4f332400782c428f774f8c073cc930e3d4bb6f22d1",
     "screenshots": {
-      "01-neu.png": "10779bdfceeb3ffcc8623004560d09cc76ec55d4874d116e81ef08353f92b8ad",
-      "02-grunddaten.png": "79fc86f1c8705e4b5726a24a12bbe1a084771958ae44ecf893e7df1b5432fabb",
-      "03-rechtstraeger.png": "71dbec224d0f3f2e847eeb627238d16bac86ba2700923aa4a81242b9b6790ec9"
+      "01-neu.png": "6667ceb24410a256e43c6695ab247cb7a08f9b46e5dc5fb652b43d3ee09e0d4e",
+      "02-grunddaten.png": "8f669a75a745b907cd9e1ddf5f5d763cf2c180b4f7da41a9cf306228188207a5",
+      "03-rechtstraeger.png": "5de52a40d7a1c8eea6e52ed2ba10eaf881dacc66f757cf7bbc1152c90c657957"
     },
     "video": {
       "datei": "mandat-anlegen.mp4",
@@ -630,10 +630,10 @@
     }
   },
   "mandat-archivieren": {
-    "eingabe": "7badaf246a6cf601b9ab86d4e9f3fc41f15169e03ba78907eea0ed342bd47045",
+    "eingabe": "08c555817067bd524b5cee0b652bf8a5c0a86cc6e4e4449b32e3e006e420baa0",
     "screenshots": {
-      "01-gekuendigt.png": "8c69bc6d21a2df54ccc4925040a0408575baa6b60b7d75d7ed90afdbe2050369",
-      "02-archiviert.png": "f912d30be323b0b160beaa206866459db0a6028b64b4fc524b345f4b29af57b3"
+      "01-gekuendigt.png": "6d7bd9a82e24276f373ee93ebb341e5022c9c3fc5ddfea45d3906073fa41f303",
+      "02-archiviert.png": "1cb5a65ecf28ed2af993fe27fbf0dc2744dea5e03a089b3bc9c7ae13487eba1b"
     },
     "video": {
       "datei": "mandat-archivieren.mp4",
@@ -646,10 +646,10 @@
     }
   },
   "mandat-kuendigen": {
-    "eingabe": "8a3c5609f7b22e2da6ae9d825ebaebcdbe3544ad736a3679ec63b92b63168c27",
+    "eingabe": "bdc13ed92c45e12ca26dc151d7d985eb52725e1982391e37b03ec84611d8b261",
     "screenshots": {
-      "01-dialog.png": "5dcf60ff3fdfca2c42f84021ac2b8c2650de949b859cefb7f1a12bddcea13a1d",
-      "02-gekuendigt.png": "dff9247bfcc4ae13a9f93d2f95f4703b14df37682ba590efc4e50077229eabdf"
+      "01-dialog.png": "b8d935d69468a829778582fa44a6246a30bab4aebc66893ac0de40adb5c6282c",
+      "02-gekuendigt.png": "9bd37b5c6a6a8e3b933c9065c112ae4a8d41542945544ff3f09d8022d407de8e"
     },
     "video": {
       "datei": "mandat-kuendigen.mp4",
