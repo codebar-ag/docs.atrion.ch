@@ -15,6 +15,13 @@ Zu einer Liegenschaft gehören:
 - das **Analytikkonto**: atrion legt es mit der Liegenschaft im Plan «Liegenschaften» der Mandatsfirma an (Code = Nummer, Name = Nummer und Name) und führt Nummer und Name nach; hat es Buchungen, bleibt die Liegenschaft im Mandat,
 - die **Mehrwertsteuer-Option** mit Beginn und Ende sowie **Verkehrswert** und **Steuerwert**.
 
-Eine neue Liegenschaft ist im Status **Entwurf**. Status, Archivieren und Ende ändern sich nur über die Schaltflächen, nie direkt im Feld. Gelöscht wird eine Liegenschaft nicht, sie wird archiviert.
+Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führt sie mit den Schaltflächen weiter:
 
-Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create` und `property_update`.
+- **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
+- **Beenden**: letzter Tag der Verwaltung und Grund, zum Beispiel Verkauf oder Abbruch.
+- **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
+- **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.
+
+Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
+
+Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive`.

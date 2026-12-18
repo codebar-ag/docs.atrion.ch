@@ -15,6 +15,13 @@ Un immeuble comprend :
 - le **compte analytique** : atrion le crée avec l'immeuble dans le plan « Immeubles » de la société du mandat (code = numéro, nom = numéro et nom) et suit le numéro et le nom ; dès qu'il a des écritures, l'immeuble reste dans son mandat,
 - l'**option TVA** avec début et fin, ainsi que la **valeur vénale** et la **valeur fiscale**.
 
-Un nouvel immeuble est au statut **Brouillon**. Le statut, l'archivage et la fin ne changent que par les boutons, jamais directement dans le champ. Un immeuble n'est pas supprimé, il est archivé.
+Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create` et `property_update`.
+- **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
+- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition.
+- **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
+- **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
+
+Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Sinon, un immeuble n'est jamais supprimé mais archivé.
+
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive`.

@@ -15,6 +15,13 @@ A property has:
 - the **analytic account**: atrion creates it with the property in the plan «Real estate» of the mandate company (code = number, name = number and name) and keeps number and name up to date; once it has bookings, the property stays in its mandate,
 - the **VAT option** with start and end, and the **market value** and **tax value**.
 
-A new property is in the status **Draft**. Status, archiving and end change only through the buttons, never directly in the field. A property is not deleted, it is archived.
+A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
 
-The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create` and `property_update`.
+- **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
+- **End**: last day of the management and the reason, for example sale or demolition.
+- **Archive**: in draft or after the end; the analytic account becomes inactive.
+- **Delete mistake**: only in draft and without bookings, with the analytic account.
+
+From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
+
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive`.
