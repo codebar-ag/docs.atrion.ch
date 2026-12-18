@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_update (PATCH /units/{id}): Changes fields of a unit."
+description: "atrion API unit_update (PATCH /units/{id}): Modifica campi dell'oggetto."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_update (PATCH /units/{id}): Changes fields of a un
 
 `PATCH /api/atrion/v1/units/{id}`
 
-Changes fields of a unit. Fields left out stay as they are.
+Modifica campi dell'oggetto. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
@@ -30,21 +30,21 @@ Changes fields of a unit. Fields left out stay as they are.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `admin_number` | string |  | Administrative dwelling number (GWR). |
-| `ancillary_rooms` | string |  | Ancillary rooms, e.g. cellar 12. |
-| `area_m2` | number |  | Lettable area in m². |
-| `building` | Valore: id o codice |  | Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken. |
-| `ewid` | integer |  | Federal dwelling id (GWR), 1 to 999, unique in the building; only for unit types with EWID. |
-| `floor` | Valore: id o codice (`ug3`, `ug2`, `ug1`, `eg`, `og1`, `og2`, `og3`, `og4`, `og5`, `og6`, `og7`, `og8`, `og9`, `og10`, `og11`, `og12`, `og13`, `og14`, `og15`, `og16`, `og17`, `og18`, `og19`, `og20`, `og21`, `og22`, `og23`, `og24`, `og25`, `og26`, `og27`, `og28`, `og29`, `og30`, `dg`, `ag`) |  | Floor: id or code of atrion.master.floor, e.g. og2. |
-| `lease_name` | string |  | Name in the lease; default the name. |
-| `name` | string |  | Name; proposed from type, rooms, floor and position when left out. |
-| `number` | string |  | Unit number, unique in the property, e.g. 101; the next free number when left out. |
-| `oto_id` | string |  | Id of the fibre outlet (OTO). |
-| `physical_number` | string |  | Physical dwelling number (GWR). |
-| `position` | string |  | Position on the floor, e.g. left. |
-| `room_height` | number |  | Room height in m. |
-| `rooms` | number |  | Rooms in steps of 0.5, e.g. 3.5. |
-| `shared_use` | string |  | Shared use, e.g. garden. |
-| `type` | Valore: id o codice (`apartment`, `house`, `studio`, `office`, `retail`, `commercial`, `storage`, `hobby`, `ancillary`, `garage_space`, `garage`, `outdoor_parking`, `motorbike`, `other`) |  | Unit type: id or code of atrion.master.unit.type. |
-| `usage` | Valore: id o codice (`residential`, `commercial`, `mixed`) |  | Usage: id or code of atrion.master.unit.usage; default from the unit type. |
-| `value_quota` | number |  | Value quota in per mille (condominium). |
+| `admin_number` | string |  | Numero amministrativo dell'abitazione (REA). |
+| `ancillary_rooms` | string |  | Locali accessori, p. es. cantina 12. |
+| `area_m2` | number |  | Superficie locabile in m². |
+| `building` | Valore: id o codice |  | Edificio dell'oggetto: il suo id. Obbligatorio tranne per i tipi di oggetto all'aperto; se l'immobile ha esattamente un edificio, viene preso quello. |
+| `ewid` | integer |  | Identificatore federale dell'abitazione (REA), da 1 a 999, univoco nell'edificio; solo per tipi di oggetto con EWID. |
+| `floor` | Valore: id o codice (`ug3`, `ug2`, `ug1`, `eg`, `og1`, `og2`, `og3`, `og4`, `og5`, `og6`, `og7`, `og8`, `og9`, `og10`, `og11`, `og12`, `og13`, `og14`, `og15`, `og16`, `og17`, `og18`, `og19`, `og20`, `og21`, `og22`, `og23`, `og24`, `og25`, `og26`, `og27`, `og28`, `og29`, `og30`, `dg`, `ag`) |  | Piano: id o codice di atrion.master.floor, p. es. og2. |
+| `lease_name` | string |  | Nome nel contratto di locazione; per default il nome. |
+| `name` | string |  | Nome; se omesso, proposto da tipo, locali, piano e posizione. |
+| `number` | string |  | Numero dell'oggetto, univoco nell'immobile, p. es. 101; se omesso, il prossimo numero libero. |
+| `oto_id` | string |  | Id della presa in fibra ottica (OTO). |
+| `physical_number` | string |  | Numero fisico dell'abitazione (REA). |
+| `position` | string |  | Posizione sul piano, p. es. sinistra. |
+| `room_height` | number |  | Altezza del locale in m. |
+| `rooms` | number |  | Locali a passi di 0.5, p. es. 3.5. |
+| `shared_use` | string |  | Uso comune, p. es. giardino. |
+| `type` | Valore: id o codice (`apartment`, `house`, `studio`, `office`, `retail`, `commercial`, `storage`, `hobby`, `ancillary`, `garage_space`, `garage`, `outdoor_parking`, `motorbike`, `other`) |  | Tipo di oggetto: id o codice di atrion.master.unit.type. |
+| `usage` | Valore: id o codice (`residential`, `commercial`, `mixed`) |  | Uso: id o codice di atrion.master.unit.usage; per default dal tipo di oggetto. |
+| `value_quota` | number |  | Quota di valore in per mille (proprietà per piani). |

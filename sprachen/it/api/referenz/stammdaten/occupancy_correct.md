@@ -1,5 +1,5 @@
 ---
-description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a …"
+description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Corregge motivo, inizio, fine prevista o «disponibile dal» di uno sfitto registrato in modo …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Cor
 
 `POST /api/atrion/v1/occupancies/{id}/correct`
 
-Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a required note for its history. The occupancies stay without gaps.
+Corregge motivo, inizio, fine prevista o «disponibile dal» di uno sfitto registrato in modo errato, con una nota obbligatoria per il suo storico. Le occupazioni restano senza lacune.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,8 +29,8 @@ Corrects reason, start, planned end or available from of a vacancy captured wron
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `available_from` | date o null |  | Corrected available from; null removes it. |
-| `correction_note` | string | sì | Why the occupancy is corrected. |
-| `date_start` | date |  | Corrected first day; the previous occupancy ends the day before. |
-| `planned_end` | date o null |  | Corrected planned end; null removes it. |
-| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Corrected reason: id or code. |
+| `available_from` | date o null |  | «Disponibile dal» corretto; null lo rimuove. |
+| `correction_note` | string | sì | Perché l'occupazione viene corretta. |
+| `date_start` | date |  | Primo giorno corretto; l'occupazione precedente termina il giorno prima. |
+| `planned_end` | date o null |  | Fine prevista corretta; null la rimuove. |
+| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motivo corretto: id o codice. |

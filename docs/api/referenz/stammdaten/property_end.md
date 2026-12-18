@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_end (POST /properties/{id}/end): Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day."
+description: "atrion API property_end (POST /properties/{id}/end): Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: Ihre Belegung und ihr …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Ends a proper
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. Archive it afterwards. Only atrion Administrator.
+Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: Ihre Belegung und ihr Eigentum enden am selben Tag. Danach archivieren. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -29,5 +29,5 @@ Ends a property in draft or active on a day, with a reason: its occupancy and ow
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date` | date | ja | Last day of the management of the property. |
-| `reason` | string | ja | Why it ends, e.g. sale or demolition. |
+| `date` | date | ja | Letzter Tag der Verwaltung der Liegenschaft. |
+| `reason` | string | ja | Warum es endet, z. B. Verkauf oder Abbruch. |

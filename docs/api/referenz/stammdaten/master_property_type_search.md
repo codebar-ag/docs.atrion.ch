@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_property_type_search (GET /master_property_types): Searches master property types by filter, free text and sort."
+description: "atrion API master_property_type_search (GET /master_property_types): Sucht Liegenschaftsarten nach Filter, Freitext und Sortierung."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_property_type_search (GET /master_property_types
 
 `GET /api/atrion/v1/master_property_types`
 
-Searches master property types by filter, free text and sort. Returns one page and a cursor for the next.
+Sucht Liegenschaftsarten nach Filter, Freitext und Sortierung. Gibt eine Seite und einen Cursor für die nächste zurück.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,7 +21,7 @@ Searches master property types by filter, free text and sort. Returns one page a
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Free text, searched in the name of the property type. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen der Liegenschaftsart. |
 | `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |

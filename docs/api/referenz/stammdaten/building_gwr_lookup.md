@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID …"
+description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Sucht ein Gebäude im eidgenössischen Gebäude- und Wohnungsregister (GWR): nach seiner …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): 
 
 `POST /api/atrion/v1/buildings/{id}/gwr_lookup`
 
-Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID when set, else by street, number and postcode. With apply, one building found (or the egid chosen) gives EGID, year built and floors; otherwise the result waits on the check list of missing ids. When the GWR cannot be asked, nothing is changed.
+Sucht ein Gebäude im eidgenössischen Gebäude- und Wohnungsregister (GWR): nach seiner EGID, wenn gesetzt, sonst nach Strasse, Nummer und Postleitzahl. Mit apply liefert ein gefundenes Gebäude (oder die gewählte egid) EGID, Baujahr und Geschosse; sonst wartet das Ergebnis auf der Prüfliste der fehlenden Kennungen. Ist das GWR nicht erreichbar, wird nichts geändert.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -29,5 +29,5 @@ Looks a building up in the federal register of buildings and dwellings (GWR): by
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `apply` | boolean |  | Take EGID, year built and floors when exactly one building is found or egid is given. |
-| `egid` | integer |  | Look up this EGID instead of the building's own EGID or address, e.g. one of several found. |
+| `apply` | boolean |  | EGID, Baujahr und Geschosse übernehmen, wenn genau ein Gebäude gefunden oder egid angegeben ist. |
+| `egid` | integer |  | Diese EGID statt der eigenen EGID oder Adresse des Gebäudes suchen, z. B. eine von mehreren gefundenen. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID …"
+description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Recherche un bâtiment dans le registre fédéral des bâtiments et des logements (RegBL) : …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): 
 
 `POST /api/atrion/v1/buildings/{id}/gwr_lookup`
 
-Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID when set, else by street, number and postcode. With apply, one building found (or the egid chosen) gives EGID, year built and floors; otherwise the result waits on the check list of missing ids. When the GWR cannot be asked, nothing is changed.
+Recherche un bâtiment dans le registre fédéral des bâtiments et des logements (RegBL) : par son EGID s'il est défini, sinon par rue, numéro et NPA. Avec apply, un bâtiment trouvé (ou l'egid choisi) fournit EGID, année de construction et étages ; sinon le résultat attend sur la liste de contrôle des identifiants manquants. Si le RegBL ne peut pas être interrogé, rien n'est modifié.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,5 +29,5 @@ Looks a building up in the federal register of buildings and dwellings (GWR): by
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `apply` | boolean |  | Take EGID, year built and floors when exactly one building is found or egid is given. |
-| `egid` | integer |  | Look up this EGID instead of the building's own EGID or address, e.g. one of several found. |
+| `apply` | boolean |  | Reprendre EGID, année de construction et étages lorsqu'exactement un bâtiment est trouvé ou qu'egid est indiqué. |
+| `egid` | integer |  | Rechercher cet EGID au lieu de l'EGID ou de l'adresse du bâtiment, p. ex. l'un de plusieurs trouvés. |

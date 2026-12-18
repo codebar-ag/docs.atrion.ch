@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_search (GET /units): Searches units by filter, free text and sort."
+description: "atrion API unit_search (GET /units): Recherche les objets par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_search (GET /units): Searches units by filter, fre
 
 `GET /api/atrion/v1/units`
 
-Searches units by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les objets par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,10 +21,10 @@ Searches units by filter, free text and sort. Returns one page and a cursor for 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the unit. |
+| `text` | requête |  | Texte libre, recherché dans le nom de l'objet. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
-| `at` | requête |  | Key date: only units that exist on that day, e.g. the units on 31 December. |
+| `at` | requête |  | Date de référence : uniquement les objets existant ce jour, p. ex. les objets au 31 décembre. |
 
 **Filtres :** `filter[property]`, `filter[mandate]`, `filter[building]`, `filter[number]`, `filter[full_number]`, `filter[name]`, `filter[type]`, `filter[usage]`, `filter[floor]`, `filter[rooms]`, `filter[area_m2]`, `filter[ewid]`, `filter[oto_id]`, `filter[vacancy_reason]`, `filter[occupancy_state]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

@@ -1,5 +1,5 @@
 ---
-description: "atrion API gwr_dismiss (POST /op/gwr.dismiss): Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without …"
+description: "atrion API gwr_dismiss (POST /op/gwr.dismiss): Verwirft einen GWR-Vorschlag der Prüfliste, der nicht passt; das Gebäude oder Objekt bleibt ohne Vorschlag …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API gwr_dismiss (POST /op/gwr.dismiss): Dismisses a GWR pro
 
 `POST /api/atrion/v1/op/gwr.dismiss`
 
-Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without proposal until it is looked up again.
+Verwirft einen GWR-Vorschlag der Prüfliste, der nicht passt; das Gebäude oder Objekt bleibt ohne Vorschlag auf der Liste, bis es wieder gesucht wird.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -28,4 +28,4 @@ Dismisses a GWR proposal of the check list that does not fit; the building or un
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `proposal` | uuid | ja | Id of the proposal, from gwr.missing. |
+| `proposal` | uuid | ja | Id des Vorschlags, aus gwr.missing. |

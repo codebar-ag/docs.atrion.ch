@@ -1,5 +1,5 @@
 ---
-description: "atrion API ownership_read (GET /ownerships/{id}): Reads one ownership by its id with all fields the API shows."
+description: "atrion API ownership_read (GET /ownerships/{id}): Lit une propriété par son id, avec tous les champs que l'API affiche."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ownership_read (GET /ownerships/{id}): Reads one owners
 
 `GET /api/atrion/v1/ownerships/{id}`
 
-Reads one ownership by its id with all fields the API shows.
+Lit une propriété par son id, avec tous les champs que l'API affiche.
 
 | Propriété | Valeur |
 |---|---|

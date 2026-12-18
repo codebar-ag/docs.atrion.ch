@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_create (POST /buildings): Creates a building."
+description: "atrion API building_create (POST /buildings): Crea un edificio."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_create (POST /buildings): Creates a building."
 
 `POST /api/atrion/v1/buildings`
 
-Creates a building. With dry_run it only checks and returns all errors.
+Crea un edificio. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,23 +29,23 @@ Creates a building. With dry_run it only checks and returns all errors.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `city` | string |  | Place; from the property when left out, for Switzerland the official locality. |
-| `country` | Valore: id o codice |  | Country: id or ISO code; from the property when left out. |
-| `egid` | integer |  | Federal building id (GWR), 1 to 999 999 999; unique. |
-| `floors_above` | integer |  | Floors above ground. |
-| `floors_below` | integer |  | Floors below ground. |
-| `group` | string |  | Estate or block the building belongs to. |
-| `house_number` | string |  | House number; from the property when left out. |
+| `city` | string |  | Località; se omessa, quella dell'immobile, per la Svizzera la località ufficiale. |
+| `country` | Valore: id o codice |  | Paese: id o codice ISO; se omesso, quello dell'immobile. |
+| `egid` | integer |  | Identificatore federale dell'edificio (REA), da 1 a 999 999 999; univoco. |
+| `floors_above` | integer |  | Piani fuori terra. |
+| `floors_below` | integer |  | Piani interrati. |
+| `group` | string |  | Complesso o blocco a cui appartiene l'edificio. |
+| `house_number` | string |  | Numero civico; se omesso, quello dell'immobile. |
 | `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `insurance_value` | number |  | Building insurance value in the currency of the mandate. |
-| `insurance_value_date` | date |  | Day the insurance value applies from. |
-| `name` | string |  | Name of the building; «street number» when left out. |
-| `property` | Valore: id o codice | sì | Property the building belongs to: its id. Moves only while the property is in draft. |
-| `street` | string |  | Street; from the property when left out. |
+| `insurance_value` | number |  | Valore d'assicurazione dell'edificio nella valuta del mandato. |
+| `insurance_value_date` | date |  | Giorno dal quale vale il valore d'assicurazione. |
+| `name` | string |  | Nome dell'edificio; se omesso, «via numero». |
+| `property` | Valore: id o codice | sì | Immobile a cui appartiene l'edificio: il suo id. Cambia solo finché l'immobile è in bozza. |
+| `street` | string |  | Via; se omessa, quella dell'immobile. |
 | `volume_m3` | number |  | Volume in m³ (SIA 416). |
-| `year_built` | integer |  | Year built. |
-| `year_renovated` | integer |  | Year of the last renovation. |
-| `zip` | string |  | Postcode; from the property when left out. |
+| `year_built` | integer |  | Anno di costruzione. |
+| `year_renovated` | integer |  | Anno dell'ultima ristrutturazione. |
+| `zip` | string |  | NPA; se omesso, quello dell'immobile. |

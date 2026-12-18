@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_read (GET /buildings/{id}): Reads one building by its id with all fields the API shows."
+description: "atrion API building_read (GET /buildings/{id}): Legge un edificio tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_read (GET /buildings/{id}): Reads one building
 
 `GET /api/atrion/v1/buildings/{id}`
 
-Reads one building by its id with all fields the API shows.
+Legge un edificio tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|

@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_unit_type_search (GET /master_unit_types): Searches master unit types by filter, free text and sort."
+description: "atrion API master_unit_type_search (GET /master_unit_types): Sucht Objektarten nach Filter, Freitext und Sortierung."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_unit_type_search (GET /master_unit_types): Searc
 
 `GET /api/atrion/v1/master_unit_types`
 
-Searches master unit types by filter, free text and sort. Returns one page and a cursor for the next.
+Sucht Objektarten nach Filter, Freitext und Sortierung. Gibt eine Seite und einen Cursor für die nächste zurück.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,7 +21,7 @@ Searches master unit types by filter, free text and sort. Returns one page and a
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Free text, searched in the name of the unit type. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen der Objektart. |
 | `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |

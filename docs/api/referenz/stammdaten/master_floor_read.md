@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_floor_read (GET /master_floors/{id}): Reads one floor by its id with all fields the API shows."
+description: "atrion API master_floor_read (GET /master_floors/{id}): Liest ein Stockwerk über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_floor_read (GET /master_floors/{id}): Reads one 
 
 `GET /api/atrion/v1/master_floors/{id}`
 
-Reads one floor by its id with all fields the API shows.
+Liest ein Stockwerk über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|

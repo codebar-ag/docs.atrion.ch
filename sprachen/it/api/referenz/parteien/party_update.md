@@ -36,7 +36,7 @@ Modifica campi della parte. I campi omessi restano invariati.
 | `city` | string |  | Località |
 | `communications` | Elenco di object |  | L'elenco completo: le voci con id vengono modificate, quelle senza id aggiunte, quelle mancanti archiviate. |
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `decedent` | Valore: id o codice |  | For a community of heirs: the deceased person (contact); the community is named after them. |
+| `decedent` | Valore: id o codice |  | Per una comunione ereditaria: la persona defunta (contatto); la comunione prende il suo nome. |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |

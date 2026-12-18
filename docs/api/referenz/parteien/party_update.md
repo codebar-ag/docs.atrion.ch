@@ -36,7 +36,7 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 | `city` | string |  | Ort |
 | `communications` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
-| `decedent` | Wert: Id oder Code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
+| `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |

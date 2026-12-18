@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Closes a unit 
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed. Nothing is deleted. Only atrion Administrator.
+Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et son statut est supprimé. Rien n'est supprimé. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,5 +29,5 @@ Closes a unit from a day with a reason and archives it: its occupancy ends the d
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date` | date |  | First day the unit no longer exists, today or earlier; default today. Its occupancy ends the day before. |
-| `reason` | string | oui | Why, e.g. merged with 12/102. |
+| `date` | date |  | Premier jour où l'objet n'existe plus, aujourd'hui ou avant ; par défaut aujourd'hui. Son occupation se termine la veille. |
+| `reason` | string | oui | Pourquoi, p. ex. réuni avec 12/102. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_search (GET /buildings): Searches buildings by filter, free text and sort."
+description: "atrion API building_search (GET /buildings): Recherche les bâtiments par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_search (GET /buildings): Searches buildings by
 
 `GET /api/atrion/v1/buildings`
 
-Searches buildings by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les bâtiments par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,7 +21,7 @@ Searches buildings by filter, free text and sort. Returns one page and a cursor 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the building. |
+| `text` | requête |  | Texte libre, recherché dans le nom du bâtiment. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API gwr_take (POST /op/gwr.take): Takes a GWR proposal of the check list: for a building EGID, year built and floors as in building.gwr_lookup, for a …"
+description: "atrion API gwr_take (POST /op/gwr.take): Reprend une proposition RegBL de la liste de contrôle : pour un bâtiment l'EGID, l'année de construction et les …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API gwr_take (POST /op/gwr.take): Takes a GWR proposal of t
 
 `POST /api/atrion/v1/op/gwr.take`
 
-Takes a GWR proposal of the check list: for a building EGID, year built and floors as in building.gwr_lookup, for a unit the EWID and its empty dwelling numbers as in unit.gwr_suggest. Without choice the best candidate is taken.
+Reprend une proposition RegBL de la liste de contrôle : pour un bâtiment l'EGID, l'année de construction et les étages comme building.gwr_lookup, pour un objet l'EWID et ses numéros de logement vides comme unit.gwr_suggest. Sans choice, le meilleur candidat est repris.
 
 | Propriété | Valeur |
 |---|---|
@@ -28,5 +28,5 @@ Takes a GWR proposal of the check list: for a building EGID, year built and floo
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `choice` | integer |  | The EGID or EWID to take among the candidates; default the best one. |
-| `proposal` | uuid | oui | Id of the proposal, from gwr.missing. |
+| `choice` | integer |  | L'EGID ou l'EWID à reprendre parmi les candidats ; par défaut le meilleur. |
+| `proposal` | uuid | oui | Id de la proposition, issu de gwr.missing. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID …"
+description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): Cerca un edificio nel registro federale degli edifici e delle abitazioni (REA): tramite il …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_gwr_lookup (POST /buildings/{id}/gwr_lookup): 
 
 `POST /api/atrion/v1/buildings/{id}/gwr_lookup`
 
-Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID when set, else by street, number and postcode. With apply, one building found (or the egid chosen) gives EGID, year built and floors; otherwise the result waits on the check list of missing ids. When the GWR cannot be asked, nothing is changed.
+Cerca un edificio nel registro federale degli edifici e delle abitazioni (REA): tramite il suo EGID se impostato, altrimenti tramite via, numero e NPA. Con apply, un edificio trovato (o l'egid scelto) fornisce EGID, anno di costruzione e piani; altrimenti il risultato attende sulla lista di controllo degli identificativi mancanti. Se il REA non può essere interrogato, nulla viene modificato.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,5 +29,5 @@ Looks a building up in the federal register of buildings and dwellings (GWR): by
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `apply` | boolean |  | Take EGID, year built and floors when exactly one building is found or egid is given. |
-| `egid` | integer |  | Look up this EGID instead of the building's own EGID or address, e.g. one of several found. |
+| `apply` | boolean |  | Riprendere EGID, anno di costruzione e piani se viene trovato esattamente un edificio o se egid è indicato. |
+| `egid` | integer |  | Cercare questo EGID invece dell'EGID o dell'indirizzo dell'edificio, p. es. uno dei diversi trovati. |

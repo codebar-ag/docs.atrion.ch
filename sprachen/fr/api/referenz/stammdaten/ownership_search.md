@@ -1,5 +1,5 @@
 ---
-description: "atrion API ownership_search (GET /ownerships): Searches ownerships by filter, free text and sort."
+description: "atrion API ownership_search (GET /ownerships): Recherche les propriétés par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ownership_search (GET /ownerships): Searches ownerships
 
 `GET /api/atrion/v1/ownerships`
 
-Searches ownerships by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les propriétés par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,10 +21,10 @@ Searches ownerships by filter, free text and sort. Returns one page and a cursor
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the ownership. |
+| `text` | requête |  | Texte libre, recherché dans le nom de la propriété. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
-| `at` | requête |  | Key date: only ownership on that day, e.g. who owned the property on 1 January. |
+| `at` | requête |  | Date de référence : uniquement la propriété de ce jour, p. ex. à qui appartenait l'immeuble le 1er janvier. |
 
 **Filtres :** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

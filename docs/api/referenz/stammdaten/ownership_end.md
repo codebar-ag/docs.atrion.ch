@@ -1,5 +1,5 @@
 ---
-description: "atrion API ownership_end (POST /ownerships/{id}/end): Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor …"
+description: "atrion API ownership_end (POST /ownerships/{id}/end): Beendet ein Eigentum an einem Tag mit einem Grund, bei Verkauf oder Erbschaft, wahlweise mit dem …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ownership_end (POST /ownerships/{id}/end): Ends an owne
 
 `POST /api/atrion/v1/ownerships/{id}/end`
 
-Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day. It stays in the history.
+Beendet ein Eigentum an einem Tag mit einem Grund, bei Verkauf oder Erbschaft, wahlweise mit dem Nachfolger ab dem nächsten Tag. Es bleibt im Verlauf.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -29,11 +29,11 @@ Ends an ownership on a day with a reason, for a sale or an inheritance, optional
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date_end` | date | ja | Last day of the ownership. |
-| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) | ja | Why it ends: id or code, e.g. sale or death. |
-| `successor` | object |  | Buyer or heirs, owners from the day after date_end, in the same step. |
-| `successor.is_lessor` | boolean |  | Lessor; default as the ended ownership. |
-| `successor.owner` | object | ja | Who owns from the next day, given as for ownership.create. |
+| `date_end` | date | ja | Letzter Tag des Eigentums. |
+| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) | ja | Warum es endet: Id oder Code, z. B. Verkauf oder Tod. |
+| `successor` | object |  | Käufer oder Erben, Eigentümer ab dem Tag nach date_end, im selben Schritt. |
+| `successor.is_lessor` | boolean |  | Vermieter; Standard wie beim beendeten Eigentum. |
+| `successor.owner` | object | ja | Wer ab dem nächsten Tag Eigentümer ist, angegeben wie bei ownership.create. |
 | `successor.owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
 | `successor.owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
 | `successor.owner.contact.city` | string |  | Ort. |
@@ -56,4 +56,4 @@ Ends an ownership on a day with a reason, for a sale or an inheritance, optional
 | `successor.owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
 | `successor.owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `successor.owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
-| `successor.share` | number oder null |  | Share; default the ended share. |
+| `successor.share` | number oder null |  | Anteil; Standard der beendete Anteil. |

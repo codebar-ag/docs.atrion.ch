@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_activate (POST /properties/{id}/activate): Activates a property in draft: its mandate is active and its address complete."
+description: "atrion API property_activate (POST /properties/{id}/activate): Active un immeuble en brouillon : son mandat est actif et son adresse complète."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_activate (POST /properties/{id}/activate): Act
 
 `POST /api/atrion/v1/properties/{id}/activate`
 
-Activates a property in draft: its mandate is active and its address complete. Returns all missing data at once. Only atrion Administrator.
+Active un immeuble en brouillon : son mandat est actif et son adresse complète. Renvoie toutes les données manquantes en une fois. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

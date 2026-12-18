@@ -1,5 +1,5 @@
 ---
-description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a …"
+description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Korrigiert Grund, Beginn, geplantes Ende oder «verfügbar ab» eines falsch erfassten …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Cor
 
 `POST /api/atrion/v1/occupancies/{id}/correct`
 
-Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a required note for its history. The occupancies stay without gaps.
+Korrigiert Grund, Beginn, geplantes Ende oder «verfügbar ab» eines falsch erfassten Leerstands, mit einer Pflichtnotiz für seinen Verlauf. Die Belegungen bleiben lückenlos.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -29,8 +29,8 @@ Corrects reason, start, planned end or available from of a vacancy captured wron
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `available_from` | date oder null |  | Corrected available from; null removes it. |
-| `correction_note` | string | ja | Why the occupancy is corrected. |
-| `date_start` | date |  | Corrected first day; the previous occupancy ends the day before. |
-| `planned_end` | date oder null |  | Corrected planned end; null removes it. |
-| `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Corrected reason: id or code. |
+| `available_from` | date oder null |  | Korrigiertes «verfügbar ab»; null entfernt es. |
+| `correction_note` | string | ja | Warum die Belegung korrigiert wird. |
+| `date_start` | date |  | Korrigierter erster Tag; die vorherige Belegung endet am Vortag. |
+| `planned_end` | date oder null |  | Korrigiertes geplantes Ende; null entfernt es. |
+| `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Korrigierter Grund: Id oder Code. |

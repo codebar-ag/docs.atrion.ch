@@ -36,7 +36,7 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
-| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
+| `legal_owner` | object |  | À qui appartient l'immeuble, toujours une partie : exactement l'un de party (une personne, entreprise ou communauté) et contact, qui représente sa propre partie personne ou entreprise (trouvée ou créée). Une modification ultérieure est consignée dans l'historique. |
 | `legal_owner.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Créer même si un contact portant le même nom existe. |
 | `legal_owner.contact.city` | string |  | Localité. |
@@ -61,7 +61,7 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | `legal_owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
-| `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Modifiable uniquement en brouillon. |
+| `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Ne change qu'en brouillon. |
 | `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Pourquoi le mandat prend fin : id ou code de atrion.master.termination.reason ; à la création uniquement avec date_end. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) | oui | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |

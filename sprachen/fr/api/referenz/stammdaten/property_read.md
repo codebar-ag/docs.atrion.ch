@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_read (GET /properties/{id}): Reads one property by its id with all fields the API shows."
+description: "atrion API property_read (GET /properties/{id}): Lit un immeuble par son id, avec tous les champs que l'API affiche."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_read (GET /properties/{id}): Reads one propert
 
 `GET /api/atrion/v1/properties/{id}`
 
-Reads one property by its id with all fields the API shows.
+Lit un immeuble par son id, avec tous les champs que l'API affiche.
 
 | Propriété | Valeur |
 |---|---|

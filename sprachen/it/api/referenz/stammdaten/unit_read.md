@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_read (GET /units/{id}): Reads one unit by its id with all fields the API shows."
+description: "atrion API unit_read (GET /units/{id}): Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_read (GET /units/{id}): Reads one unit by its id w
 
 `GET /api/atrion/v1/units/{id}`
 
-Reads one unit by its id with all fields the API shows.
+Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|

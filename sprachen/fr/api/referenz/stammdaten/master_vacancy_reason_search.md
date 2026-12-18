@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reasons): Searches master vacancy reasons by filter, free text and sort."
+description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reasons): Recherche les motifs de vacance par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reaso
 
 `GET /api/atrion/v1/master_vacancy_reasons`
 
-Searches master vacancy reasons by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les motifs de vacance par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,7 +21,7 @@ Searches master vacancy reasons by filter, free text and sort. Returns one page 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the vacancy reason. |
+| `text` | requête |  | Texte libre, recherché dans le nom du motif de vacance. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |

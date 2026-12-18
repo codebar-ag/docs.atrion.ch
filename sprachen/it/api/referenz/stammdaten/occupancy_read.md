@@ -1,5 +1,5 @@
 ---
-description: "atrion API occupancy_read (GET /occupancies/{id}): Reads one occupancy by its id with all fields the API shows."
+description: "atrion API occupancy_read (GET /occupancies/{id}): Legge un'occupazione tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API occupancy_read (GET /occupancies/{id}): Reads one occup
 
 `GET /api/atrion/v1/occupancies/{id}`
 
-Reads one occupancy by its id with all fields the API shows.
+Legge un'occupazione tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|

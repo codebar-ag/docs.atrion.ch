@@ -32,7 +32,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 |---|---|---|---|
 | `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
-| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
+| `legal_owner` | object |  | À qui appartient l'immeuble, toujours une partie : exactement l'un de party (une personne, entreprise ou communauté) et contact, qui représente sa propre partie personne ou entreprise (trouvée ou créée). Une modification ultérieure est consignée dans l'historique. |
 | `legal_owner.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Créer même si un contact portant le même nom existe. |
 | `legal_owner.contact.city` | string |  | Localité. |
@@ -57,7 +57,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `legal_owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
-| `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Modifiable uniquement en brouillon. |
+| `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Ne change qu'en brouillon. |
 | `team` | Valeur : id ou code |  | Équipe qui s'occupe du mandat : id de atrion.team. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) |  | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
 | `vat_number` | string |  | Numéro TVA de la société du mandat. |

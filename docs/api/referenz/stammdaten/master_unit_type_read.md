@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_unit_type_read (GET /master_unit_types/{id}): Reads one unit type by its id with all fields the API shows."
+description: "atrion API master_unit_type_read (GET /master_unit_types/{id}): Liest eine Objektart über die Id, mit allen Feldern, die die API zeigt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_unit_type_read (GET /master_unit_types/{id}): Re
 
 `GET /api/atrion/v1/master_unit_types/{id}`
 
-Reads one unit type by its id with all fields the API shows.
+Liest eine Objektart über die Id, mit allen Feldern, die die API zeigt.
 
 | Eigenschaft | Wert |
 |---|---|

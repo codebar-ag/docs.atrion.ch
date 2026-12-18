@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_create (POST /properties): Creates a property."
+description: "atrion API property_create (POST /properties): Crea un immobile."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_create (POST /properties): Creates a property.
 
 `POST /api/atrion/v1/properties`
 
-Creates a property. With dry_run it only checks and returns all errors.
+Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,24 +29,24 @@ Creates a property. With dry_run it only checks and returns all errors.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `buildings` | Elenco di object |  | Buildings of the new property, each like building.create without property; address fields left out come from the property. Without buildings, one with the address of the property is created. |
-| `city` | string | sì | Place; for Switzerland the official locality of the postcode. |
-| `country` | Valore: id o codice |  | Country: id or ISO code; default Switzerland. |
+| `buildings` | Elenco di object |  | Edifici del nuovo immobile, ciascuno come building.create senza property; i campi d'indirizzo omessi vengono dall'immobile. Senza edifici, ne viene creato uno con l'indirizzo dell'immobile. |
+| `city` | string | sì | Località; per la Svizzera la località ufficiale del NPA. |
+| `country` | Valore: id o codice |  | Paese: id o codice ISO; per default la Svizzera. |
 | `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
-| `egrid` | string |  | Federal land register id of the plot (EGRID): CH and 12 digits; unique. |
+| `egrid` | string |  | Identificatore federale del fondo (EGRID): CH e 12 cifre; univoco. |
 | `house_number` | string |  | Numero civico. |
 | `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `mandate` | Valore: id o codice | sì | Mandate the property belongs to: its id. Changes only in draft. |
-| `market_value` | number |  | Market value in the currency of the mandate. |
-| `name` | string |  | Name of the property; «street number» when left out. |
-| `note` | string |  | Description (HTML). |
-| `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |
+| `mandate` | Valore: id o codice | sì | Mandato a cui appartiene l'immobile: il suo id. Cambia solo in bozza. |
+| `market_value` | number |  | Valore venale nella valuta del mandato. |
+| `name` | string |  | Nome dell'immobile; se omesso, «via numero». |
+| `note` | string |  | Descrizione (HTML). |
+| `number` | string |  | Numero dell'immobile, univoco nell'intera istanza, p. es. 12; se omesso, proposto dalla sequenza. Nessuna «/», che separa immobile e oggetto (12/101). |
 | `street` | string | sì | Via. |
-| `tax_value` | number |  | Tax value in the currency of the mandate. |
-| `type` | Valore: id o codice (`residential`, `commercial`, `mixed`, `parking`, `land`) | sì | Kind of property: id or code of atrion.master.property.type. |
-| `vat_option_end` | date |  | Opted for VAT until this day; empty while it lasts. |
-| `vat_option_start` | date |  | Opted for VAT from this day (art. 22 VAT Act). |
+| `tax_value` | number |  | Valore fiscale nella valuta del mandato. |
+| `type` | Valore: id o codice (`residential`, `commercial`, `mixed`, `parking`, `land`) | sì | Tipo di immobile: id o codice di atrion.master.property.type. |
+| `vat_option_end` | date |  | Opzione per l'IVA fino a questo giorno; vuoto finché dura. |
+| `vat_option_start` | date |  | Opzione per l'IVA da questo giorno (art. 22 LIVA). |
 | `zip` | string | sì | NPA. |

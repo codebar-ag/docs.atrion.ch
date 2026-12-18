@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_update (PATCH /properties/{id}): Changes fields of a property."
+description: "atrion API property_update (PATCH /properties/{id}): Ändert Felder der Liegenschaft."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Changes field
 
 `PATCH /api/atrion/v1/properties/{id}`
 
-Changes fields of a property. Fields left out stay as they are.
+Ändert Felder der Liegenschaft. Weggelassene Felder bleiben, wie sie sind.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -30,19 +30,19 @@ Changes fields of a property. Fields left out stay as they are.
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `city` | string |  | Place; for Switzerland the official locality of the postcode. |
-| `country` | Wert: Id oder Code |  | Country: id or ISO code; default Switzerland. |
+| `city` | string |  | Ort; für die Schweiz die amtliche Ortschaft der Postleitzahl. |
+| `country` | Wert: Id oder Code |  | Land: Id oder ISO-Code; Standard Schweiz. |
 | `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
-| `egrid` | string |  | Federal land register id of the plot (EGRID): CH and 12 digits; unique. |
+| `egrid` | string |  | Eidgenössischer Grundstücksidentifikator (EGRID): CH und 12 Ziffern; eindeutig. |
 | `house_number` | string |  | Hausnummer. |
-| `mandate` | Wert: Id oder Code |  | Mandate the property belongs to: its id. Changes only in draft. |
-| `market_value` | number |  | Market value in the currency of the mandate. |
-| `name` | string |  | Name of the property; «street number» when left out. |
-| `note` | string |  | Description (HTML). |
-| `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |
+| `mandate` | Wert: Id oder Code |  | Mandat, zu dem die Liegenschaft gehört: seine Id. Ändert nur im Entwurf. |
+| `market_value` | number |  | Verkehrswert in der Währung des Mandats. |
+| `name` | string |  | Name der Liegenschaft; fehlt er, «Strasse Nummer». |
+| `note` | string |  | Beschreibung (HTML). |
+| `number` | string |  | Liegenschaftsnummer, eindeutig in der ganzen Instanz, z. B. 12; fehlt sie, wird sie aus der Nummernfolge vorgeschlagen. Kein «/», das Liegenschaft und Objekt trennt (12/101). |
 | `street` | string |  | Strasse. |
-| `tax_value` | number |  | Tax value in the currency of the mandate. |
-| `type` | Wert: Id oder Code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Kind of property: id or code of atrion.master.property.type. |
-| `vat_option_end` | date |  | Opted for VAT until this day; empty while it lasts. |
-| `vat_option_start` | date |  | Opted for VAT from this day (art. 22 VAT Act). |
+| `tax_value` | number |  | Steuerwert in der Währung des Mandats. |
+| `type` | Wert: Id oder Code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Art der Liegenschaft: Id oder Code von atrion.master.property.type. |
+| `vat_option_end` | date |  | Für die MWST optiert bis zu diesem Tag; leer, solange sie dauert. |
+| `vat_option_start` | date |  | Für die MWST optiert ab diesem Tag (Art. 22 MWSTG). |
 | `zip` | string |  | PLZ. |

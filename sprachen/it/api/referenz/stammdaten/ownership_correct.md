@@ -1,5 +1,5 @@
 ---
-description: "atrion API ownership_correct (POST /ownerships/{id}/correct): Corrects share, dates, lessor or end reason of an ownership captured wrongly, with a required …"
+description: "atrion API ownership_correct (POST /ownerships/{id}/correct): Corregge quota, date, locatore o motivo di fine di una proprietà registrata in modo errato, …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ownership_correct (POST /ownerships/{id}/correct): Corr
 
 `POST /api/atrion/v1/ownerships/{id}/correct`
 
-Corrects share, dates, lessor or end reason of an ownership captured wrongly, with a required note. The rules of every day still hold. Only atrion Administrator.
+Corregge quota, date, locatore o motivo di fine di una proprietà registrata in modo errato, con una nota obbligatoria. Le regole di ogni giorno restano valide. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,9 +29,9 @@ Corrects share, dates, lessor or end reason of an ownership captured wrongly, wi
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `correction_note` | string | sì | Why it is corrected. |
+| `correction_note` | string | sì | Perché viene corretto. |
 | `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
 | `date_start` | date |  | Inizio corretto. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
-| `is_lessor` | boolean |  | Corrected lessor. |
+| `is_lessor` | boolean |  | Locatore corretto. |
 | `share` | number |  | Quota corretta. |

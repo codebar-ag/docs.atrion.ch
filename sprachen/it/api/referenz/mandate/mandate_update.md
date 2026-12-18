@@ -32,7 +32,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 |---|---|---|---|
 | `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
-| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
+| `legal_owner` | object |  | A chi appartiene l'immobile, sempre una parte: esattamente uno tra party (una persona, azienda o comunione) e contact, che rappresenta la propria parte persona o azienda (trovata o creata). Una modifica successiva è registrata nello storico. |
 | `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
 | `legal_owner.contact.city` | string |  | Località. |
@@ -57,7 +57,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
-| `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Modificabile solo in bozza. |
+| `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Cambia solo in bozza. |
 | `team` | Valore: id o codice |  | Team che segue il mandato: id di atrion.team. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `vat_number` | string |  | Numero IVA della società del mandato. |

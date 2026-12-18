@@ -1,5 +1,5 @@
 ---
-description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy): Changes the vacancy of a unit from a day: the vacancy of that day ends the day before …"
+description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy): Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy
 
 `POST /api/atrion/v1/units/{id}/split_vacancy`
 
-Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. Only vacancies; «let» comes from a lease, never by hand.
+Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif. Uniquement des vacances ; « loué » vient d'un bail, jamais à la main.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,8 +29,8 @@ Changes the vacancy of a unit from a day: the vacancy of that day ends the day b
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `available_from` | date |  | From when the unit can be let. |
-| `date_start` | date | oui | First day of the new vacancy; may lie in the future. |
-| `note` | string |  | Note on the new vacancy. |
-| `planned_end` | date |  | The new vacancy is planned until then, e.g. renovation until 30 June. |
-| `vacancy_reason` | Valeur : id ou code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | oui | Reason of the new vacancy: id or code, e.g. renovation. |
+| `available_from` | date |  | Date à partir de laquelle l'objet peut être loué. |
+| `date_start` | date | oui | Premier jour de la nouvelle vacance ; peut se situer dans le futur. |
+| `note` | string |  | Note sur la nouvelle vacance. |
+| `planned_end` | date |  | La nouvelle vacance est prévue jusque-là, p. ex. rénovation jusqu'au 30 juin. |
+| `vacancy_reason` | Valeur : id ou code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | oui | Motif de la nouvelle vacance : id ou code, p. ex. renovation. |

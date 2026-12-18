@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_archive (POST /properties/{id}/archive): Archives a property."
+description: "atrion API property_archive (POST /properties/{id}/archive): Archivia un immobile."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_archive (POST /properties/{id}/archive): Archi
 
 `POST /api/atrion/v1/properties/{id}/archive`
 
-Archives a property. It stays stored and can be restored; nothing is deleted.
+Archivia un immobile. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

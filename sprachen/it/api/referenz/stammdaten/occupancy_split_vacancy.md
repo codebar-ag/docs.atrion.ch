@@ -1,5 +1,5 @@
 ---
-description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy): Changes the vacancy of a unit from a day: the vacancy of that day ends the day before …"
+description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy): Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy
 
 `POST /api/atrion/v1/units/{id}/split_vacancy`
 
-Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. Only vacancies; «let» comes from a lease, never by hand.
+Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo. Solo sfitti; «locato» viene da un contratto di locazione, mai a mano.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,8 +29,8 @@ Changes the vacancy of a unit from a day: the vacancy of that day ends the day b
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `available_from` | date |  | From when the unit can be let. |
-| `date_start` | date | sì | First day of the new vacancy; may lie in the future. |
-| `note` | string |  | Note on the new vacancy. |
-| `planned_end` | date |  | The new vacancy is planned until then, e.g. renovation until 30 June. |
-| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | sì | Reason of the new vacancy: id or code, e.g. renovation. |
+| `available_from` | date |  | Da quando l'oggetto può essere locato. |
+| `date_start` | date | sì | Primo giorno del nuovo sfitto; può essere nel futuro. |
+| `note` | string |  | Nota sul nuovo sfitto. |
+| `planned_end` | date |  | Il nuovo sfitto è previsto fino ad allora, p. es. ristrutturazione fino al 30 giugno. |
+| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | sì | Motivo del nuovo sfitto: id o codice, p. es. renovation. |

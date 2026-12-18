@@ -38,7 +38,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `contact_id` | uuid |  | Für die Art Person oder Firma: der bestehende Kontakt. Ohne ihn wird aus name ein neuer Kontakt angelegt. |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `date_start` | date |  | Für Person oder Firma: Mitglied ab; Standard heute. |
-| `decedent` | Wert: Id oder Code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
+| `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
 | `import_date` | date-time |  | Partei importiert am |
@@ -47,7 +47,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
-| `name` | string |  | Name. Only for a new person or company without contact_id (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given. |
+| `name` | string |  | Name. Nur für eine neue Person oder Firma ohne contact_id (der Name des neuen Kontakts). Eine Person oder Firma trägt den Namen ihres Kontakts; der Name einer Gemeinschaft wird aus ihren aktuellen Mitgliedern und ihrer Art gebildet und kann nicht angegeben werden. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `po_box` | string |  | Nummer des Postfachs. |
 | `street` | string |  | Strassenname |

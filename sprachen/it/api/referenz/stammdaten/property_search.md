@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_search (GET /properties): Searches properties by filter, free text and sort."
+description: "atrion API property_search (GET /properties): Cerca gli immobili per filtro, testo libero e ordinamento."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_search (GET /properties): Searches properties 
 
 `GET /api/atrion/v1/properties`
 
-Searches properties by filter, free text and sort. Returns one page and a cursor for the next.
+Cerca gli immobili per filtro, testo libero e ordinamento. Restituisce una pagina e un cursore per la successiva.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,7 +21,7 @@ Searches properties by filter, free text and sort. Returns one page and a cursor
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the property. |
+| `text` | query |  | Testo libero, cercato nel nome dell'immobile. |
 | `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_property_type_read (GET /master_property_types/{id}): Reads one property type by its id with all fields the API shows."
+description: "atrion API master_property_type_read (GET /master_property_types/{id}): Legge un tipo di immobile tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_property_type_read (GET /master_property_types/{
 
 `GET /api/atrion/v1/master_property_types/{id}`
 
-Reads one property type by its id with all fields the API shows.
+Legge un tipo di immobile tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|

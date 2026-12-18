@@ -1,5 +1,5 @@
 ---
-description: "atrion API building_update (PATCH /buildings/{id}): Changes fields of a building."
+description: "atrion API building_update (PATCH /buildings/{id}): Modifie des champs du bâtiment."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API building_update (PATCH /buildings/{id}): Changes fields
 
 `PATCH /api/atrion/v1/buildings/{id}`
 
-Changes fields of a building. Fields left out stay as they are.
+Modifie des champs du bâtiment. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -30,19 +30,19 @@ Changes fields of a building. Fields left out stay as they are.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `city` | string |  | Place; from the property when left out, for Switzerland the official locality. |
-| `country` | Valeur : id ou code |  | Country: id or ISO code; from the property when left out. |
-| `egid` | integer |  | Federal building id (GWR), 1 to 999 999 999; unique. |
-| `floors_above` | integer |  | Floors above ground. |
-| `floors_below` | integer |  | Floors below ground. |
-| `group` | string |  | Estate or block the building belongs to. |
-| `house_number` | string |  | House number; from the property when left out. |
-| `insurance_value` | number |  | Building insurance value in the currency of the mandate. |
-| `insurance_value_date` | date |  | Day the insurance value applies from. |
-| `name` | string |  | Name of the building; «street number» when left out. |
-| `property` | Valeur : id ou code |  | Property the building belongs to: its id. Moves only while the property is in draft. |
-| `street` | string |  | Street; from the property when left out. |
-| `volume_m3` | number |  | Volume in m³ (SIA 416). |
-| `year_built` | integer |  | Year built. |
-| `year_renovated` | integer |  | Year of the last renovation. |
-| `zip` | string |  | Postcode; from the property when left out. |
+| `city` | string |  | Localité ; si elle est omise, celle de l'immeuble, pour la Suisse la localité officielle. |
+| `country` | Valeur : id ou code |  | Pays : id ou code ISO ; s'il est omis, celui de l'immeuble. |
+| `egid` | integer |  | Identificateur fédéral de bâtiment (RegBL), 1 à 999 999 999 ; unique. |
+| `floors_above` | integer |  | Étages hors sol. |
+| `floors_below` | integer |  | Étages en sous-sol. |
+| `group` | string |  | Lotissement ou ensemble auquel appartient le bâtiment. |
+| `house_number` | string |  | Numéro de maison ; s'il est omis, celui de l'immeuble. |
+| `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
+| `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
+| `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
+| `property` | Valeur : id ou code |  | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
+| `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |
+| `volume_m3` | number |  | Volume en m³ (SIA 416). |
+| `year_built` | integer |  | Année de construction. |
+| `year_renovated` | integer |  | Année de la dernière rénovation. |
+| `zip` | string |  | NPA ; s'il est omis, celui de l'immeuble. |

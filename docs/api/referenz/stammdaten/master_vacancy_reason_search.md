@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reasons): Searches master vacancy reasons by filter, free text and sort."
+description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reasons): Sucht Leerstandsgründe nach Filter, Freitext und Sortierung."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_vacancy_reason_search (GET /master_vacancy_reaso
 
 `GET /api/atrion/v1/master_vacancy_reasons`
 
-Searches master vacancy reasons by filter, free text and sort. Returns one page and a cursor for the next.
+Sucht Leerstandsgründe nach Filter, Freitext und Sortierung. Gibt eine Seite und einen Cursor für die nächste zurück.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,7 +21,7 @@ Searches master vacancy reasons by filter, free text and sort. Returns one page 
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Free text, searched in the name of the vacancy reason. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen des Leerstandsgrunds. |
 | `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |

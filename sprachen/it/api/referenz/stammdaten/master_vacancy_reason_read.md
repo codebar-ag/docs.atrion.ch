@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_vacancy_reason_read (GET /master_vacancy_reasons/{id}): Reads one vacancy reason by its id with all fields the API shows."
+description: "atrion API master_vacancy_reason_read (GET /master_vacancy_reasons/{id}): Legge un motivo di sfitto tramite il suo id, con tutti i campi che l'API mostra."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_vacancy_reason_read (GET /master_vacancy_reasons
 
 `GET /api/atrion/v1/master_vacancy_reasons/{id}`
 
-Reads one vacancy reason by its id with all fields the API shows.
+Legge un motivo di sfitto tramite il suo id, con tutti i campi che l'API mostra.
 
 | Proprietà | Valore |
 |---|---|

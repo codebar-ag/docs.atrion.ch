@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_gwr_suggest (POST /buildings/{id}/gwr_suggest): Proposes the EWID of the units of a building that have a type with EWID and none yet: the …"
+description: "atrion API unit_gwr_suggest (POST /buildings/{id}/gwr_suggest): Propose l'EWID des objets d'un bâtiment dont le type a un EWID et qui n'en ont pas encore : …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_gwr_suggest (POST /buildings/{id}/gwr_suggest): Pr
 
 `POST /api/atrion/v1/buildings/{id}/gwr_suggest`
 
-Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number. A pair that is the only best for both with a score of at least 0.9 is taken with apply (and the empty dwelling numbers with it); the others wait on the check list of missing ids. When the GWR cannot be asked, nothing is changed.
+Propose l'EWID des objets d'un bâtiment dont le type a un EWID et qui n'en ont pas encore : les logements du RegBL pour l'EGID du bâtiment sont comparés à chaque objet selon l'étage, les pièces, la surface (±5 %) et le numéro de logement. Une paire qui est la seule meilleure pour les deux avec un score d'au moins 0.9 est reprise avec apply (avec les numéros de logement vides) ; les autres attendent sur la liste de contrôle des identifiants manquants. Si le RegBL ne peut pas être interrogé, rien n'est modifié.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,4 +29,4 @@ Proposes the EWID of the units of a building that have a type with EWID and none
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `apply` | boolean |  | Take every EWID that matches clearly. |
+| `apply` | boolean |  | Reprendre chaque EWID qui correspond clairement. |

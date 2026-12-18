@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_create_many (POST /op/unit.create_many): Creates up to 500 units in one go, all or none, e.g."
+description: "atrion API unit_create_many (POST /op/unit.create_many): Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_create_many (POST /op/unit.create_many): Creates u
 
 `POST /api/atrion/v1/op/unit.create_many`
 
-Creates up to 500 units in one go, all or none, e.g. a new building with its apartments and parking spaces. Numbers left out continue per property.
+Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex. un nouveau bâtiment avec ses appartements et places de parc. Les numéros omis se suivent par immeuble.
 
 | Propriété | Valeur |
 |---|---|
@@ -28,4 +28,4 @@ Creates up to 500 units in one go, all or none, e.g. a new building with its apa
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `units` | Liste de object | oui | Up to 500 units, each as for unit.create. |
+| `units` | Liste de object | oui | Jusqu'à 500 objets, chacun comme pour unit.create. |

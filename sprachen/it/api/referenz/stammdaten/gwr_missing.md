@@ -1,5 +1,5 @@
 ---
-description: "atrion API gwr_missing (POST /op/gwr.missing): The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) …"
+description: "atrion API gwr_missing (POST /op/gwr.missing): La lista di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (quando il …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API gwr_missing (POST /op/gwr.missing): The check list of m
 
 `POST /api/atrion/v1/op/gwr.missing`
 
-The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest. Take a proposal with gwr.take, drop it with gwr.dismiss.
+La lista di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (quando il loro tipo ne ha uno) di immobili in bozza o attivi, ciascuno con la sua proposta aperta da building.gwr_lookup o unit.gwr_suggest. Riprendere una proposta con gwr.take, scartarla con gwr.dismiss.
 
 | Proprietà | Valore |
 |---|---|
@@ -28,7 +28,7 @@ The check list of missing GWR ids: buildings without EGID and units without EWID
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `kind` | string: `egid`, `ewid` |  | Only buildings (egid) or only units (ewid). |
-| `limit` | integer |  | At most this many entries. |
-| `mandate` | uuid |  | Only this mandate: its id. |
-| `offset` | integer |  | Skip this many entries. |
+| `kind` | string: `egid`, `ewid` |  | Solo edifici (egid) o solo oggetti (ewid). |
+| `limit` | integer |  | Al massimo questo numero di voci. |
+| `mandate` | uuid |  | Solo questo mandato: il suo id. |
+| `offset` | integer |  | Saltare questo numero di voci. |

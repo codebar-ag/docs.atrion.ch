@@ -1,5 +1,5 @@
 ---
-description: "atrion API ownership_create (POST /ownerships): Creates a ownership."
+description: "atrion API ownership_create (POST /ownerships): Crée une propriété."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ownership_create (POST /ownerships): Creates a ownershi
 
 `POST /api/atrion/v1/ownerships`
 
-Creates a ownership. With dry_run it only checks and returns all errors.
+Crée une propriété. Avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,14 +29,14 @@ Creates a ownership. With dry_run it only checks and returns all errors.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date_start` | date |  | Owner from; default today. |
+| `date_start` | date |  | Propriétaire dès ; par défaut aujourd'hui. |
 | `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `is_lessor` | boolean |  | Lessor in the leases; at most one owner on every day. |
+| `is_lessor` | boolean |  | Bailleur dans les baux ; au plus un propriétaire chaque jour. |
 | `note` | string |  | Remarque. |
-| `owner` | object | oui | Who owns: exactly one of party (an existing one by id or the data of a new person, company or community) and contact, which stands for its own person or company party (found or created). |
+| `owner` | object | oui | Qui est propriétaire : exactement l'un de party (une partie existante par son id ou les données d'une nouvelle personne, entreprise ou communauté) et contact, qui représente sa propre partie personne ou entreprise (trouvée ou créée). |
 | `owner.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `owner.contact.allow_duplicate` | boolean |  | Créer même si un contact portant le même nom existe. |
 | `owner.contact.city` | string |  | Localité. |
@@ -59,5 +59,5 @@ Creates a ownership. With dry_run it only checks and returns all errors.
 | `owner.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
 | `owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
-| `property` | Valeur : id ou code | oui | Property owned: its id. |
-| `share` | number | oui | Share as a fraction above 0 up to 1, e.g. 0.5; on every day the shares add up to at most 1. |
+| `property` | Valeur : id ou code | oui | Immeuble détenu : son id. |
+| `share` | number | oui | Part sous forme de fraction supérieure à 0 jusqu'à 1, p. ex. 0.5 ; chaque jour, la somme des parts est au plus 1. |

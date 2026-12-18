@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_unit_usage_search (GET /master_unit_usages): Searches master unit usages by filter, free text and sort."
+description: "atrion API master_unit_usage_search (GET /master_unit_usages): Recherche les utilisations par filtre, texte libre et tri."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_unit_usage_search (GET /master_unit_usages): Sea
 
 `GET /api/atrion/v1/master_unit_usages`
 
-Searches master unit usages by filter, free text and sort. Returns one page and a cursor for the next.
+Recherche les utilisations par filtre, texte libre et tri. Renvoie une page et un curseur pour la suivante.
 
 | Propriété | Valeur |
 |---|---|
@@ -21,7 +21,7 @@ Searches master unit usages by filter, free text and sort. Returns one page and 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Free text, searched in the name of the unit usage. |
+| `text` | requête |  | Texte libre, recherché dans le nom de l'utilisation. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
