@@ -1,0 +1,52 @@
+---
+description: "atrion API property_create (POST /properties): Creates a property."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# property_create
+
+`POST /api/atrion/v1/properties`
+
+Creates a property. With dry_run it only checks and returns all errors.
+
+| Property | Value |
+|---|---|
+| MCP tool | `property_create` |
+| Right | atrion User |
+| Type | writing |
+| Operation | `property.create` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+
+## Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `buildings` | List of object |  | Buildings of the new property, each like building.create without property; address fields left out come from the property. Without buildings, one with the address of the property is created. |
+| `city` | string | yes | Place; for Switzerland the official locality of the postcode. |
+| `country` | Value: id or code |  | Country: id or ISO code; default Switzerland. |
+| `date_start` | date |  | Start of management; default today. |
+| `egrid` | string |  | Federal land register id of the plot (EGRID): CH and 12 digits; unique. |
+| `house_number` | string |  | House number. |
+| `import_date` | date-time |  | Imported on |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `mandate` | Value: id or code | yes | Mandate the property belongs to: its id. Changes only in draft. |
+| `market_value` | number |  | Market value in the currency of the mandate. |
+| `name` | string |  | Name of the property; «street number» when left out. |
+| `note` | string |  | Description (HTML). |
+| `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |
+| `street` | string | yes | Street. |
+| `tax_value` | number |  | Tax value in the currency of the mandate. |
+| `type` | Value: id or code (`residential`, `commercial`, `mixed`, `parking`, `land`) | yes | Kind of property: id or code of atrion.master.property.type. |
+| `vat_option_end` | date |  | Opted for VAT until this day; empty while it lasts. |
+| `vat_option_start` | date |  | Opted for VAT from this day (art. 22 VAT Act). |
+| `zip` | string | yes | Postcode. |

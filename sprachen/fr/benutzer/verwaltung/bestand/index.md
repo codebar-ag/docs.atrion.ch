@@ -56,7 +56,7 @@ Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
-- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition.
+- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
 

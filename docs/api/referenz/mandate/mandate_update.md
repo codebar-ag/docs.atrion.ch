@@ -32,7 +32,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 |---|---|---|---|
 | `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
-| `legal_owner` | object |  | Wem die Liegenschaft gehört: genau eines von contact (eine Person oder Firma) und party (z. B. eine Eigentümergemeinschaft). Eine spätere Änderung wird im Verlauf festgehalten. |
+| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
 | `legal_owner.contact.city` | string |  | Ort. |
@@ -53,7 +53,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `legal_owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `legal_owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `legal_owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `legal_owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `legal_owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `legal_owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |

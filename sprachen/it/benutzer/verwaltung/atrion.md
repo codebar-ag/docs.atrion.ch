@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.0.1
-quelle: d1bb4e6
+quelle: bb0e763
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 

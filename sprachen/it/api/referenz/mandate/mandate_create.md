@@ -36,7 +36,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
-| `legal_owner` | object |  | A chi appartiene l'immobile: esattamente uno tra contact (una persona o un'azienda) e party (p. es. una comunione di proprietari). Una modifica successiva viene registrata nella cronologia. |
+| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
 | `legal_owner.contact.city` | string |  | Località. |
@@ -57,7 +57,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `legal_owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |
 | `legal_owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |

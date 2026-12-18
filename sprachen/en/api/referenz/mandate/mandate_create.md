@@ -36,7 +36,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `legal_owner` | object |  | Who owns the property: exactly one of contact (a person or company) and party (e.g. a community of owners). Changing it later is recorded in the history. |
+| `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | An existing contact (id) or the data of a new one. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
 | `legal_owner.contact.city` | string |  | Place. |
@@ -57,7 +57,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `legal_owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.party.members` | List of object |  | Members of a new community. |
 | `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of a new community: id or code. |
+| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `legal_owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |

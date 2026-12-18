@@ -1,0 +1,36 @@
+---
+description: "atrion API occupancy_correct (POST /occupancies/{id}/correct): Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# occupancy_correct
+
+`POST /api/atrion/v1/occupancies/{id}/correct`
+
+Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a required note for its history. The occupancies stay without gaps.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `occupancy_correct` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `occupancy.correct` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `available_from` | date o null |  | Corrected available from; null removes it. |
+| `correction_note` | string | sì | Why the occupancy is corrected. |
+| `date_start` | date |  | Corrected first day; the previous occupancy ends the day before. |
+| `planned_end` | date o null |  | Corrected planned end; null removes it. |
+| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Corrected reason: id or code. |

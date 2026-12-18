@@ -56,7 +56,7 @@ If the GWR does not answer, atrion changes nothing and tells you; answers are ke
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
-- **End**: last day of the management and the reason, for example sale or demolition.
+- **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed.
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.
 

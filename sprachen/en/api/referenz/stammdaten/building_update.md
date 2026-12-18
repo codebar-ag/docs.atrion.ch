@@ -1,0 +1,48 @@
+---
+description: "atrion API building_update (PATCH /buildings/{id}): Changes fields of a building."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# building_update
+
+`PATCH /api/atrion/v1/buildings/{id}`
+
+Changes fields of a building. Fields left out stay as they are.
+
+| Property | Value |
+|---|---|
+| MCP tool | `building_update` |
+| Right | atrion User |
+| Type | writing |
+| Operation | `building.update` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `id` | path | yes | Id of the record. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
+| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+
+## Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `city` | string |  | Place; from the property when left out, for Switzerland the official locality. |
+| `country` | Value: id or code |  | Country: id or ISO code; from the property when left out. |
+| `egid` | integer |  | Federal building id (GWR), 1 to 999 999 999; unique. |
+| `floors_above` | integer |  | Floors above ground. |
+| `floors_below` | integer |  | Floors below ground. |
+| `group` | string |  | Estate or block the building belongs to. |
+| `house_number` | string |  | House number; from the property when left out. |
+| `insurance_value` | number |  | Building insurance value in the currency of the mandate. |
+| `insurance_value_date` | date |  | Day the insurance value applies from. |
+| `name` | string |  | Name of the building; «street number» when left out. |
+| `property` | Value: id or code |  | Property the building belongs to: its id. Moves only while the property is in draft. |
+| `street` | string |  | Street; from the property when left out. |
+| `volume_m3` | number |  | Volume in m³ (SIA 416). |
+| `year_built` | integer |  | Year built. |
+| `year_renovated` | integer |  | Year of the last renovation. |
+| `zip` | string |  | Postcode; from the property when left out. |

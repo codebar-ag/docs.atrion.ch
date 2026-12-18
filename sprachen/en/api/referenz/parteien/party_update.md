@@ -36,13 +36,13 @@ Changes fields of a party. Fields left out stay as they are.
 | `city` | string |  | City |
 | `communications` | List of object |  | The complete list: entries with id change, without id are added, missing ones archived. |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `decedent` | Value: id or code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
-| `name` | string |  | Name; for a community composed from the members when left out. |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `po_box` | string |  | Number of the PO box. |
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
-| `subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
+| `subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
 | `zip` | string |  | Zip |

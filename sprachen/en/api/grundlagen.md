@@ -53,7 +53,7 @@ You search with `GET` on the list, for example `/mandates`:
 
 - **Dry run:** With `?dry_run=true` atrion checks everything and saves nothing. The response `{valid, errors}` names all errors at once.
 - **Idempotency:** With the header `Idempotency-Key`, the same call within 24 hours returns the stored response (`Idempotent-Replayed: true`). The same key with different input gives `409`.
-- **Batch:** `POST /batch` runs up to 500 operations in one call.
+- **Batch:** `POST /batch` runs up to 500 operations in one call. When an operation creates further records with it, such as the buildings of a property, its result lists their ids by import key under `nested`.
 - **Import:** An import run (`import_run_start`) groups all writes with the header `atrion-Import-Run`; `import_run_revert` undoes it. Import runs and import keys are reserved for atrion Administrator. The importer is an ordinary API client: the user of its key needs the **atrion Administrator** role, so that it can also create finished mandates and activate, terminate and archive mandates.
 
 ## Errors

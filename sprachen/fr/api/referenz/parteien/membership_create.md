@@ -36,5 +36,5 @@ Crée une affiliation. Avec dry_run, la requête vérifie seulement et renvoie t
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `party` | Valeur : id ou code | oui | Partie |
-| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
+| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
 | `share` | number |  | Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété. |
