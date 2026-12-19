@@ -8,7 +8,7 @@ Consulter les listes de sélection d'atrion, par exemple les types de mandat, le
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion User**, vous ne voyez que les **Registres**.
 
 ## Étapes
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 7b7a11a
+quelle: 97feef9
 description: "L'app atrion API : connecter en toute sécurité des programmes via REST et des assistants d'IA comme Claude ou ChatGPT via MCP à atrion."
 ---
 
@@ -22,7 +22,7 @@ Les deux voies passent par OAuth 2.0. Pour REST et MCP, atrion n'accepte pas de 
 
 ## Installation
 
-Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'installation. Ensuite, les apps **API** et **MCP** apparaissent sur la page d'accueil. Les deux sont construites de la même façon : **Vue d'ensemble** avec les boutons **Appels** et **Connexions**, les clients, **Applications connectées**, ce qui existe (**Points d'accès API** ou **Outils MCP**) et **Paramètres** avec les **Limites de requêtes**. Les appels et les connexions figurent dans le journal d'audit ; les boutons l'ouvrent déjà filtré.
+Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'installation. Ensuite, les apps **API** et **MCP** apparaissent sur la page d'accueil. Les deux sont construites de la même façon : **Vue d'ensemble** avec les boutons **Appels** et **Connexions**, les clients, **Applications connectées**, ce qui existe (**Points d'accès API** ou **Outils MCP**) et **Configuration** avec **Paramètres** et **Limites de requêtes**. Les appels et les connexions figurent dans le journal d'audit ; les boutons l'ouvrent déjà filtré.
 
 ## Fonctions
 
@@ -30,11 +30,11 @@ Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../
 |---|---|
 | [Créer un client API](einrichten/api-client-anlegen.md) | **API › Clients API** |
 | Consulter les points d'accès API | **API › Points d'accès API** |
-| [Limites de requêtes](einrichten/rate-limits.md) | **API › Paramètres › Limites de requêtes** et **MCP › Paramètres › Limites de requêtes** |
+| [Limites de requêtes](einrichten/rate-limits.md) | **API › Configuration › Limites de requêtes** et **MCP › Configuration › Limites de requêtes** |
 | [Retracer les appels API](einrichten/api-protokolle.md) | Boutons **Appels** et **Connexions** sur **API › Vue d'ensemble**, **Appels** dans le client API |
-| [Paramètres de l'API](einrichten/api-einstellungen.md) | **API › Paramètres › Paramètres** |
+| [Paramètres de l'API](einrichten/api-einstellungen.md) | **API › Configuration › Paramètres** |
 | [Connecter Claude à atrion](../mcp/einrichten/claude-verbinden.md) | dans Claude : **Paramètres › Connecteurs** |
-| [Paramètres MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Paramètres › Paramètres** |
+| [Paramètres MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Configuration › Paramètres** |
 | [Créer un client OAuth](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › Clients OAuth** |
 | [Connecter votre propre programme via MCP](../mcp/einrichten/mcp-schluessel.md) | **API › Clients API** |
 | [Applications connectées](../mcp/einrichten/verbundene-apps.md) | **MCP › Applications connectées** et **API › Applications connectées** |
@@ -47,15 +47,15 @@ Les détails techniques figurent dans la [documentation de l'API](grundlagen.md)
 
 ## Paramètres
 
-Sous **API › Paramètres › Paramètres** (API REST) :
+Sous **API › Configuration › Paramètres** (API REST) :
 
 | Paramètre | Signification |
 |---|---|
 | OpenAPI | La description de l'interface REST |
 | Jeton client credentials | Durée de validité du jeton d'un programme |
-| Limites de requêtes | Mène à la liste des limites, aussi sous **API › Paramètres › Limites de requêtes** |
+| Limites de requêtes | Mène à la liste des limites, aussi sous **API › Configuration › Limites de requêtes** |
 
-Sous **MCP › Paramètres › Paramètres** :
+Sous **MCP › Configuration › Paramètres** :
 
 | Paramètre | Signification |
 |---|---|

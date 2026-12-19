@@ -8,7 +8,7 @@ When setting up, check which selection lists atrion brings along and which ones 
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role may view. Only **atrion Administrator** may maintain.
+People with the **atrion Administrator** role. With the **atrion User** role you only see the **Registers** in the **Master data** app; you pick the values directly in the form.
 
 ## Steps
 

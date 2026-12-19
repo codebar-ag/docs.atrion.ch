@@ -28,3 +28,4 @@ People with the **atrion Administrator** role.
 
 - If something is missing, for example a complete address (street, postcode, town) of the legal owner, atrion shows a numbered list of everything still missing. Add it and click **Activate** again.
 - After activation, **Number** and **Mandate type** are fixed.
+- With the **atrion User** role you see **Ask for activation** instead of **Activate** on a draft. atrion then creates a to-do for the responsible person of the team if they are an atrion Administrator, otherwise for every atrion Administrator, and tells you whom it asked. A second request while the first is open adds nothing.

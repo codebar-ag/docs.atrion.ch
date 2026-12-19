@@ -8,7 +8,7 @@ Die Auswahllisten von atrion ansehen, zum Beispiel Mandatsarten, Rechtsformen od
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion User** oder **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator**. Mit der Rolle **atrion User** siehst du nur die **Register**.
 
 ## Schritte
 

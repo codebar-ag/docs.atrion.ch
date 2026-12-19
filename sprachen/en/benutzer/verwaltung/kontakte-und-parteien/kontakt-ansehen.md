@@ -27,4 +27,4 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - The history on the right shows every change to the contact, for example when it joined a party.
-- The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages.
+- The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages. If you open such a contact in the **Contacts** app, it shows «This contact is managed in atrion.» at the top with the button **Open in atrion**: it shows the same contact in the atrion form, with parties, roles and history.

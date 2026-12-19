@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion Administrator** e accesso alle impostazioni.
 
 ## Passaggi
 
-1. Apri **MCP › Impostazioni › Impostazioni**. L'**Indirizzo MCP** si trova sotto **Server MCP**. L'icona accanto lo copia. Sotto **OAuth** imposti per quanto tempo dura un consenso (**Consenso**, al massimo **Consenso più lungo**) e per quanto tempo vale un token di accesso. Salva.
+1. Apri **MCP › Configurazione › Impostazioni**. L'**Indirizzo MCP** si trova sotto **Server MCP**. L'icona accanto lo copia. Sotto **OAuth** imposti per quanto tempo dura un consenso (**Consenso**, al massimo **Consenso più lungo**) e per quanto tempo vale un token di accesso. Salva.
 
-    ![Apri MCP › Impostazioni](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
+    ![Apri MCP › Configurazione › Impostazioni](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250758?dnt=1&title=0&byline=0&portrait=0" title="Video: Impostazioni MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

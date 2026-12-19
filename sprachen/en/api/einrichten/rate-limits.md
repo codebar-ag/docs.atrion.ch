@@ -12,9 +12,9 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **API › Settings › Rate limits** (the same list is under **MCP › Settings › Rate limits**). Every row is a limit: for which interface, counted per person, API client or IP address, for reading or writing, how many requests are allowed and in which time window (in seconds). The **Active** switch turns it on or off.
+1. Open **API › Configuration › Rate limits** (the same list is under **MCP › Configuration › Rate limits**). Every row is a limit: for which interface, counted per person, API client or IP address, for reading or writing, how many requests are allowed and in which time window (in seconds). The **Active** switch turns it on or off.
 
-    ![Open API › Settings › Rate limits](../../assets/screenshots/rate-limits/01-liste.png)
+    ![Open API › Configuration › Rate limits](../../assets/screenshots/rate-limits/01-liste.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245921?dnt=1&title=0&byline=0&portrait=0" title="Video: Rate limits" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
