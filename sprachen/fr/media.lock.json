@@ -341,7 +341,7 @@
     },
     "vimeo": {
       "id": "1255249000",
-      "sha256": "61467beb74bbc58f9af91f32026f22a3a50e8b6501a3365ececd0d157398d671"
+      "sha256": "c37b760bf66c8efd55ebd9e22a83beb9b82d441ab421e405b8a4a171dfeecdd5"
     }
   },
   "darstellung": {
@@ -689,7 +689,7 @@
     },
     "vimeo": {
       "id": "1255248922",
-      "sha256": "40b1a9a2cac798370be12b2ec60b71e2dbb04eda67e16293deaa66495931b62d"
+      "sha256": "e567be21e881aee48cd4dbccbc4cc93a7e8116300185148fd72a9dc5606010ab"
     }
   },
   "mcp-protokolle": {
