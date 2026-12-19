@@ -330,18 +330,18 @@
     }
   },
   "claude-verbinden": {
-    "eingabe": "b1e02f5af4ba5af8985297b54862cb842c39db0de077541e11d5fe08dbef838f",
+    "eingabe": "0f93924482f534d9dd024cdd02d56f47518f6d9e8fd94f150d3f631932230584",
     "screenshots": {
       "01-zustimmung.png": "18bcf673276f9a3bfd27a4d2623dbfd2a491093f741afa2d19297716bed2ee00"
     },
     "video": {
       "datei": "claude-verbinden.mp4",
-      "sha256": "f5b9c941d642f8cc84ce6fff869104dd4f383098b4b6c96455dd9543a60d8aef",
-      "eingabe": "1f77d00c2553256d9af15527325b1d96625190cd633b6a6dba21f3855396374f"
+      "sha256": "bb1b2c00789ec6331d29233f42356531946d5eb1e58e6b6ffdf56ca216759984",
+      "eingabe": "0f93924482f534d9dd024cdd02d56f47518f6d9e8fd94f150d3f631932230584"
     },
     "vimeo": {
       "id": "1255251225",
-      "sha256": "f5b9c941d642f8cc84ce6fff869104dd4f383098b4b6c96455dd9543a60d8aef"
+      "sha256": "bb1b2c00789ec6331d29233f42356531946d5eb1e58e6b6ffdf56ca216759984"
     }
   },
   "darstellung": {
@@ -678,18 +678,18 @@
     }
   },
   "mcp-einstellungen": {
-    "eingabe": "08260c5cb6453a3f56abdb985cc59884f72c727bd4d1eeb4200232f9fed9faf1",
+    "eingabe": "c635f3fa2c46096003601ac9dbdc183cc3588fc6a773db1e2bbf29ec7848697b",
     "screenshots": {
       "01-einstellungen.png": "d8d6f4150c0b86263eb493d48f671435e6b3b8b3fc0f01869972847ed97a1903"
     },
     "video": {
       "datei": "mcp-einstellungen.mp4",
-      "sha256": "ed836e64eee292de5c35929e4ddc1c34d27d2338d77ce87a4a34b719bda031e3",
-      "eingabe": "764d7b3435d5b9efe761f83e8fa71b9ae7255613c62e8492b0d4e202d26f05c1"
+      "sha256": "792e9be8d1989fce3bb7b329d5fb0471cb81c0a78bd90c8f9fe4925c0f6646e0",
+      "eingabe": "c635f3fa2c46096003601ac9dbdc183cc3588fc6a773db1e2bbf29ec7848697b"
     },
     "vimeo": {
       "id": "1255245976",
-      "sha256": "ed836e64eee292de5c35929e4ddc1c34d27d2338d77ce87a4a34b719bda031e3"
+      "sha256": "792e9be8d1989fce3bb7b329d5fb0471cb81c0a78bd90c8f9fe4925c0f6646e0"
     }
   },
   "mcp-protokolle": {
