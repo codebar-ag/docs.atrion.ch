@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator** e accesso alle impostazioni.
 
 ## Passaggi
 
-1. Apri **API › Impostazioni**. Sotto **API REST** trovi il link alla descrizione **OpenAPI**, imposti sotto **Token per client credentials** per quanto tempo vale il token di un programma e apri i **Limiti di richieste**. Salva.
+1. Apri **API › Impostazioni › Impostazioni**. Sotto **API REST** trovi il link alla descrizione **OpenAPI**, imposti sotto **Token per client credentials** per quanto tempo vale il token di un programma e apri i **Limiti di richieste**. Salva.
 
     ![Apri API › Impostazioni](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 

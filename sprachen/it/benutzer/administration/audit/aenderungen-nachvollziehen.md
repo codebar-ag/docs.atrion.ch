@@ -1,10 +1,10 @@
 ---
-description: "Ricostruire le modifiche in atrion: vedere nel registro di audit persona, ora, record e valore precedente e nuovo."
+description: "Ricostruire le modifiche in atrion: nel log dell'audit persona, ora, canale, record, valore precedente e nuovo di ogni modifica."
 ---
 
 # Ricostruire le modifiche
 
-Vedere per ogni modifica chi ha modificato quale valore, quando e come.
+Vedere per ogni modifica chi ha cambiato quale valore, quando, come e per quale via, e consultare tutte le altre voci dell'audit.
 
 ## Chi può farlo
 
@@ -12,19 +12,17 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Passaggi
 
-1. Apri **Audit › Log › Modifiche**. Ogni riga è una modifica con ora, persona, record e tipo.
+1. Apri **Audit › Log**. L'elenco mostra tutte le voci degli ultimi 7 giorni in un unico elenco: **Modifiche**, **Eventi** come gli accessi, **Job** (esecuzioni di azioni pianificate) e **Accessi in lettura sensibili**. Ogni riga ha ora, tipo, testo, risultato, persona e **Canale**, per esempio l'interfaccia, l'API, MCP o un'azione pianificata. Con i filtri del campo di ricerca scegli i tipi, il canale, la gravità o il periodo, e raggruppi per tipo, persona, modello o giorno.
 
-    ![Apri Audit › Log › Modifiche](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Apri Audit › Log](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Apri una modifica. La scheda **Precedente/nuovo** mostra il valore precedente e quello nuovo di ogni campo. **Aprire il record** porta al record modificato, **Aprire la richiesta** alla richiesta in cui è avvenuta la modifica.
 
     ![Apri una modifica](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250887?dnt=1&title=0&byline=0&portrait=0" title="Video: Ricostruire le modifiche" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Note
 
-- Sotto **Log** trovi anche le **Richieste** (ogni chiamata), gli **Eventi** (accessi, eventi di sicurezza e aziendali), gli **Accessi in lettura sensibili** e il **Registro dei job** delle azioni pianificate.
-- Gli accessi in lettura vengono registrati senza valori dei campi. L'audit non registra mai segreti come le password.
+- All'inizio l'elenco nasconde le **Richieste** (ogni chiamata nell'interfaccia e tramite le interfacce), perché sono la maggior parte delle voci. Le aggiungi con il filtro **Richieste**.
+- Se qualcuno modifica un record più volte in un passaggio, c'è una sola modifica con il primo valore precedente e l'ultimo nuovo. Se la modifica è stata causata da un'altra operazione, per esempio la creazione di un'azienda, questa figura in **Attivato da**.
+- Le modifiche di un singolo record le vedi anche direttamente nella sua scheda [Cronologia](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md).
+- Gli accessi in lettura sono registrati senza valori dei campi. L'audit non memorizza mai segreti come le password.

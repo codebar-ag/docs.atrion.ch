@@ -8,7 +8,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 
 <div class="atrion-karten" markdown>
 [**Befunde bearbeiten** Befunde ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen.](befunde-bearbeiten.md)
-[**Prüfungen einstellen** Prüfungen ein- und ausschalten, ihr Intervall setzen und sofort prüfen.](pruefungen-einstellen.md)
+[**Prüfungen einstellen** Prüfungen ein- und ausschalten, ihr Intervall setzen und eine oder mehrere sofort prüfen.](pruefungen-einstellen.md)
 </div>
 
 ## Die Prüfungen

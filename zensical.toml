@@ -75,6 +75,7 @@ nav = [
         { "Änderungen verwerfen" = "benutzer/im-alltag/datensaetze-bearbeiten/aenderungen-verwerfen.md" },
         { "Datensatz duplizieren" = "benutzer/im-alltag/datensaetze-bearbeiten/duplizieren.md" },
         { "Mehrere Datensätze auswählen und bearbeiten" = "benutzer/im-alltag/datensaetze-bearbeiten/auswaehlen-und-massenbearbeitung.md" },
+        { "Verlauf ansehen" = "benutzer/im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md" },
         { "Archivieren, wiederherstellen und löschen" = "benutzer/im-alltag/datensaetze-bearbeiten/archivieren-und-loeschen.md" },
       ] },
       { "Daten austauschen" = [
@@ -155,7 +156,7 @@ nav = [
       { "Audit" = [
         "benutzer/administration/audit/index.md",
         { "Audit" = "benutzer/administration/audit/audit_trail.md" },
-        { "Audit-Dashboard" = "benutzer/administration/audit/audit-dashboard.md" },
+        { "Audit-Übersicht" = "benutzer/administration/audit/audit-dashboard.md" },
         { "Änderungen nachvollziehen" = "benutzer/administration/audit/aenderungen-nachvollziehen.md" },
         { "Audit-Auszug für eine Person" = "benutzer/administration/audit/audit-auszug-person.md" },
         { "Integrität prüfen" = "benutzer/administration/audit/integritaet-pruefen.md" },

@@ -8,7 +8,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 
 <div class="atrion-karten" markdown>
 [**Traiter les constats** Examiner les constats, reprendre une proposition ou écarter un constat.](befunde-bearbeiten.md)
-[**Régler les contrôles** Activer et désactiver les contrôles, fixer leur intervalle et contrôler tout de suite.](pruefungen-einstellen.md)
+[**Régler les contrôles** Activer et désactiver les contrôles, fixer leur intervalle et en contrôler un ou plusieurs tout de suite.](pruefungen-einstellen.md)
 </div>
 
 ## Les contrôles

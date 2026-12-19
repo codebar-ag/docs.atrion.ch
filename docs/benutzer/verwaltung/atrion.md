@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.1.0
-quelle: f797ace
+version: 20.0.2.2.0
+quelle: 7b7a11a
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -34,7 +34,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Mandat kündigen](mandate/mandat-kuendigen.md) | Knöpfe **Kündigen** und **Kündigung zurücknehmen** im Mandat |
 | [Mandat archivieren](mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
 | [Befunde der Datenprüfungen bearbeiten](../datenqualitaet/befunde-bearbeiten.md) | App **Datenqualität › Befunde** |
-| [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Datenqualität › Einstellungen › Prüfungen** (atrion Administrator) |
+| [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Datenqualität › Einstellungen › Prüfungen** (atrion Administrator), Knopf **Jetzt prüfen** für die ausgewählten Prüfungen |
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
 | [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
 | [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte** |
@@ -53,10 +53,13 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen |
 | [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** |
 | [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
-| [Postleitzahlen, Gemeinden und Bezirke](../stammdaten/l10n_ch_locality.md) | **Stammdaten › Register**, nur lesen |
+| [Postleitzahlen, Gemeinden, Bezirke und Strassen](../stammdaten/l10n_ch_locality.md) | **Stammdaten › Register**, nur lesen |
 | [Bankenstamm](../stammdaten/l10n_ch_bank_master.md) | **Stammdaten › Register › Bankenstamm**, nur lesen |
+| [Verlauf ansehen](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Reiter **Verlauf** in jedem Datensatz von atrion |
 
-Jeder Datensatz in atrion hat den Reiter **Verlauf** mit seinen Änderungen: wann, wer, über welchen Kanal, vorher und nachher. Änderungen erscheinen dort etwa eine Minute nach dem Speichern.
+Oben in jedem Formular führen Knöpfe zu dem, was dazugehört, zum Beispiel im Mandat zur Verwaltung, zur Eigentümerschaft, zu den Liegenschaften, Gebäuden, Objekten und leeren Objekten, in einer Partei zu ihren Kontakten, Liegenschaften und Mandaten und in einem Kontakt zu seinen Parteien und Liegenschaften. Jeder Knopf zeigt die Anzahl; gibt es nur einen Datensatz, öffnet er ihn direkt.
+
+Jeder Datensatz in atrion hat den Reiter **Verlauf** mit seinen Änderungen und Ereignissen aus dem [Audit](../administration/audit/audit_trail.md): wann, wer, über welchen Kanal, vorher und nachher. Änderungen erscheinen dort etwa eine Minute nach dem Speichern.
 
 Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 
@@ -77,8 +80,8 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Mandate, Parteien und Kontakte ansehen, anlegen und bearbeiten, Stammdaten ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, irrtümlich erfasste Parteien löschen, Verwaltungen und Stammdaten pflegen und die Apps **Berechtigungen**, **API** und **MCP** nutzen; sieht alle Mandate |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, irrtümlich erfasste Parteien löschen, Verwaltungen und Stammdaten pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentum**, **Leerstand**, **Fehlende GWR-Kennungen** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte bleiben ein gemeinsames Adressbuch; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 
-Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.
+Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Das Konto der Administration bekommt mit atrion auch **Audit: Administrieren**, damit es das ganze Audit mit Konfiguration sieht. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.

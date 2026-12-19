@@ -1,5 +1,5 @@
 ---
-description: "Die Integrität des atrion-Audits prüfen: Tagesanker ansehen und eine Prüfung von Hash-Kette, Zeitstempeln und Ablage starten."
+description: "Die Integrität des atrion-Audits prüfen: Tagesanker ansehen und eine Prüfung der Hash-Kette und der Zeitstempel starten."
 ---
 
 # Integrität prüfen
@@ -8,7 +8,7 @@ Nachweisen, dass das Audit-Protokoll seit seiner Aufzeichnung nicht verändert w
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an. Eine Prüfung starten dürfen Personen mit **Audit: Administrieren**.
+Personen mit dem Recht **Audit: Lesen**. Eine Prüfung starten dürfen Personen mit **Audit: Administrieren**. Das Konto der Administration hat beide Rechte von Anfang an.
 
 ## Schritte
 

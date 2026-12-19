@@ -8,7 +8,7 @@ Décider de ce que l'audit journalise et de ce qu'il ne journalise pas.
 
 ## Qui peut le faire
 
-Les personnes ayant le droit **Audit : Administration**.
+Les personnes ayant le droit **Audit : Administration**. Le compte d'administration l'a dès le départ.
 
 ## Étapes
 
@@ -23,4 +23,5 @@ Les personnes ayant le droit **Audit : Administration**.
 ## Remarques
 
 - Chaque modification de ces paramètres est elle-même journalisée comme événement critique.
-- Sous **Configuration**, vous trouvez aussi les **Règles**, la **File d'attente** et **Partitions et taille**.
+- Plus bas, vous définissez sous **3 Masquage des données sensibles** ce que l'audit rend méconnaissable, sous **4 Conservation et taille** combien de temps il conserve les entrées, et sous **5 Intégrité** le service d'horodatage.
+- Sous **Configuration**, vous trouvez aussi les **Règles** et la **File d'attente**. Les règles avec la source **Dans le code** sont fournies par atrion lui-même, par exemple pour les mots de passe et les clés ; elles sont verrouillées et ne peuvent être ni modifiées ni désactivées.

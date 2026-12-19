@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne die App API › API-Clients](../../assets/screenshots/api-client-anlegen/01-liste.png)
 
-2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, bis wann er **Gültig** ist und unter **OAuth-Scopes**, ob er **REST**, **MCP** oder **REST und MCP** nutzt. Speichere.
+2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, bis wann er gültig ist (**Client gültig bis**) und unter **OAuth-Scopes**, ob er **REST**, **MCP** oder **REST und MCP** nutzt. Speichere.
 
     ![Gib dem Client einen Namen, einen Kurznamen (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür ](../../assets/screenshots/api-client-anlegen/02-formular.png)
 
@@ -36,4 +36,4 @@ Personen mit der Rolle **atrion Administrator**.
 - Ein neues Client-Geheimnis ersetzt das alte sofort. atrion fragt deshalb vorher nach.
 - Für die Übernahme aus einem Altsystem legst du einen gewöhnlichen API-Client an. Der Importer darf, was sein Benutzer darf: Gib dem Benutzer des Clients die Rolle **atrion Administrator**, damit er Verwaltungen und Teams anlegen, Importläufe starten und Mandate in ihrem bisherigen Zustand übernehmen kann (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Der Importer prüft dieses Recht vor jedem Lauf.
 - Im atrion Importer trägst du den Wert **Zugang für Programme** ein.
-- Unter **API › Protokolle › Aufrufe** siehst du jede Anfrage des Clients.
+- Der Knopf **Aufrufe** oben im Client öffnet jede Anfrage des Clients im Audit-Protokoll, siehe [API-Aufrufe nachvollziehen](api-protokolle.md).

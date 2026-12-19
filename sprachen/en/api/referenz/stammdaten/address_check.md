@@ -8,7 +8,7 @@ description: "atrion API address_check (POST /op/address.check): Checks addresse
 
 `POST /api/atrion/v1/op/address.check`
 
-Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing.
+Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing. Refused (rule-violation) while the street directory of Swiss Post is not loaded.
 
 | Property | Value |
 |---|---|

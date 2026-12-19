@@ -1,10 +1,10 @@
 ---
-description: "Trace changes in atrion: in the audit log, see person, time, record and old and new value for every change."
+description: "Trace changes in atrion: in the audit log, see person, time, channel, record and old and new value for every change."
 ---
 
 # Tracing changes
 
-See for every change who changed which value, when and how.
+See for every change who changed which value, when, how and by which route, and search all other entries of the audit.
 
 ## Who can do this
 
@@ -12,19 +12,17 @@ People with the **Audit: Read** right. The administration account has it from th
 
 ## Steps
 
-1. Open **Audit › Logs › Changes**. Every row is a change with time, person, record and type.
+1. Open **Audit › Logs**. The list shows all entries of the last 7 days in one list: **Changes**, **Events** such as sign-ins, **Jobs** (runs of scheduled actions) and **Sensitive read access**. Every row has time, kind, text, result, person and **Channel**, for example the interface, the API, MCP or a scheduled action. With the filters in the search field you choose the kinds, the channel, the severity or the period, and you group by kind, person, model or day.
 
-    ![Open Audit › Logs › Changes](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Open Audit › Logs](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Open a change. The **Old/New** tab shows the old and the new value of every field. **Open record** takes you to the changed record, **Open request** to the request in which the change happened.
 
     ![Open a change](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251273?dnt=1&title=0&byline=0&portrait=0" title="Video: Tracing changes" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Notes
 
-- Under **Logs** you also find **Requests** (every call), **Events** (sign-ins, security and business events), **Sensitive read access** and the **Job log** of the scheduled actions.
+- The list hides the **Requests** (every call in the interface and over the interfaces) at first, as they are most of the entries. Add them with the **Requests** filter.
+- If someone changes a record several times in one step, there is one change with the first old and the last new value. If the change was caused by another action, for example by creating a company, that action is shown under **Triggered by**.
+- You also see the changes of a single record directly in its [History](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) tab.
 - Read access is logged without field values. The audit never stores secrets such as passwords.

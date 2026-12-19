@@ -1,0 +1,23 @@
+---
+description: "Consultare la cronologia di un record in atrion: ogni modifica con persona, canale, valore precedente e nuovo, e gli eventi."
+---
+
+# Consultare la cronologia
+
+Vedere chi ha modificato cosa in un record e quando, e cosa gli è successo.
+
+## Chi può farlo
+
+Tutte le persone che vedono il record. Vedi solo i campi che puoi leggere anche nel modulo. Tutti i record di atrion hanno la scheda **Cronologia**, per esempio mandati, contatti, parti, immobili e dati di base.
+
+## Passaggi
+
+1. Apri il record e scegli la scheda **Cronologia**. La modifica più recente è in alto. Ogni riga mostra quando e da chi è stato modificato qualcosa, tramite quale **Canale** (per esempio l'interfaccia, l'API o MCP), quale **Campo** con **Prima** e **Dopo**, e in **Attivato da** quale altra operazione ha causato la modifica. Anche eventi come l'attivazione di un mandato figurano nella cronologia.
+
+    ![Apri il record e scegli la scheda Cronologia](../../../assets/screenshots/verlauf-ansehen/01-verlauf.png)
+
+## Note
+
+- Una modifica compare nella cronologia circa un minuto dopo il salvataggio.
+- Se qualcuno modifica lo stesso record più volte in un passaggio, c'è una sola riga con il primo valore precedente e l'ultimo nuovo.
+- La cronologia proviene dall'[audit](../../administration/audit/audit_trail.md) e non può essere modificata. Chi ha il diritto **Audit: Lettura** trova tutte le voci in [Ricostruire le modifiche](../../administration/audit/aenderungen-nachvollziehen.md).

@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: bb0e763
+quelle: 7b7a11a
 description: "The atrion API app: connect programs over REST and AI assistants such as Claude or ChatGPT over MCP to atrion securely."
 ---
 
@@ -11,48 +11,51 @@ Connects other programs over REST and AI assistants such as Claude, ChatGPT or C
 
 ## Purpose
 
-Every function of atrion is also available as an interface: for an accounting system, an import from a legacy system or an AI assistant that searches mandates or creates contacts on your behalf. You decide who has access, what they see and how much they may ask, and you see every request in the log.
+Every function of atrion is also available as an interface: for an accounting system, an import from a legacy system or an AI assistant that searches mandates or creates contacts on your behalf. You decide who has access, what they see and how much they may ask, and you see every request in the audit log.
 
 | Way | For whom |
 |---|---|
-| **API client** with key | Programs that work on their own, for example a nightly export or an import |
-| **OAuth** | Apps such as Claude or ChatGPT that a person connects with their own login and that work with that person's rights |
+| **API client** with client ID and client secret | Programs that work on their own, for example a nightly export or an import. The program uses them to get a token itself (OAuth 2.0, client credentials). |
+| **Connected app** | Apps such as Claude or ChatGPT that a person connects with their own login and that work with that person's own rights (OAuth 2.0 with sign-in) |
+
+Both ways run over OAuth 2.0. atrion does not accept fixed keys that never expire for REST and MCP.
 
 ## Installation
 
-Search for *atrion API* under **Apps** and install it. It depends on [atrion](../benutzer/verwaltung/atrion.md). It is step 4 of the setup. Afterwards the **API** and **MCP** apps appear on the home page.
+Search for *atrion API* under **Apps** and install it. It depends on [atrion](../benutzer/verwaltung/atrion.md). It is step 4 of the setup. Afterwards the **API** and **MCP** apps appear on the home page. Both are built the same way: **Overview** with the **Calls** and **Connections** buttons, the clients, **Connected apps**, what is available (**API endpoints** or **MCP tools**) and **Settings** with the **Rate limits**. The calls and connections are in the audit log; the buttons open it already filtered.
 
 ## Features
 
 | Feature | Where |
 |---|---|
 | [Creating an API client](einrichten/api-client-anlegen.md) | **API › API clients** |
-| [Rate limits](einrichten/rate-limits.md) | **API › Rate limits** |
-| [Tracing REST requests](einrichten/api-protokolle.md) | **API › Logs › REST requests** |
-| [API settings](einrichten/api-einstellungen.md) | **API › Settings** |
+| Viewing API endpoints | **API › API endpoints** |
+| [Rate limits](einrichten/rate-limits.md) | **API › Settings › Rate limits** and **MCP › Settings › Rate limits** |
+| [Tracing API calls](einrichten/api-protokolle.md) | **Calls** and **Connections** buttons on **API › Overview**, **Calls** in the API client |
+| [API settings](einrichten/api-einstellungen.md) | **API › Settings › Settings** |
 | [Connecting Claude to atrion](../mcp/einrichten/claude-verbinden.md) | in Claude: **Settings › Connectors** |
-| [MCP settings](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Settings** |
+| [MCP settings](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Settings › Settings** |
 | [Creating an OAuth client](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth clients** |
-| [Generating an MCP key](../mcp/einrichten/mcp-schluessel.md) | **API › API clients** |
-| [Connected apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Connected apps** |
+| [Connecting your own program through MCP](../mcp/einrichten/mcp-schluessel.md) | **API › API clients** |
+| [Connected apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Connected apps** and **API › Connected apps** |
 | [MCP tools](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP tools** |
-| [Tracing MCP calls](../mcp/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP calls** |
+| [Tracing MCP calls](../mcp/einrichten/mcp-protokolle.md) | **Calls** and **Connections** buttons on **MCP › Overview** |
 
 Technical details are in the [API documentation](grundlagen.md) and the [MCP documentation](../mcp/mcp-server.md).
 
-**Import from a legacy system.** An API client with the **Import** tick takes over data from a legacy system. It may take over mandates in their previous state: create a mandate that has already ended directly as terminated, and activate, terminate and archive mandates. This only works through the import channel and only for an active import client, never through the normal interface or the user interface.
+**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, starts import runs and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes.
 
 ## Settings
 
-Under **API › Settings** (REST API):
+Under **API › Settings › Settings** (REST API):
 
 | Setting | Meaning |
 |---|---|
 | OpenAPI | The description of the REST interface |
 | Client credentials token | How long a program's token is valid |
-| Rate limits | Leads to the list of limits |
+| Rate limits | Leads to the list of limits, also under **API › Settings › Rate limits** |
 
-Under **MCP › Settings**:
+Under **MCP › Settings › Settings**:
 
 | Setting | Meaning |
 |---|---|
@@ -62,4 +65,6 @@ Under **MCP › Settings**:
 
 ## Access rights
 
-Only **atrion Administrator** sees the **API** and **MCP** apps. An API client only sees the mandates you release to it, and with **Read only** it cannot change anything. A connected app works with the rights of the person who connected it. atrion shows keys and secrets only once and stores them only encrypted.
+Only **atrion Administrator** sees the **API** and **MCP** apps. An API client only sees the mandates you release to it, and with **Read only** it cannot change anything. A connected app works with the rights of the person who connected it. atrion shows a client secret only once and stores it only encrypted. A new secret replaces the old one immediately. Deactivating a client deletes all its tokens.
+
+**atrion Administrator** sees the calls through REST and MCP and the connections in the audit log, even without the rights of the [audit](../benutzer/administration/audit/audit_trail.md); only people with **Audit: Read** see the rest of the audit.

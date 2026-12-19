@@ -9,7 +9,7 @@ description: "API in atrion einrichten: anderen Programmen wie einer Buchhaltung
 <div class="atrion-karten" markdown>
 [**API-Client anlegen** Einem Programm Zugang mit Client-ID und Client-Geheimnis geben.](api-client-anlegen.md)
 [**Rate-Limits** Begrenzen, wie viele Anfragen erlaubt sind.](rate-limits.md)
-[**API-Aufrufe nachvollziehen** Jeder Aufruf mit Client, Person, Status und Dauer, und jede Verbindung.](api-protokolle.md)
+[**API-Aufrufe nachvollziehen** Jeder Aufruf und jede Verbindung im Audit-Protokoll.](api-protokolle.md)
 [**API-Einstellungen** OpenAPI, Gültigkeit von Client-Tokens und Rate-Limits.](api-einstellungen.md)
 </div>
 

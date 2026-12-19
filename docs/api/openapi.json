@@ -165,15 +165,30 @@
    }
   },
   "securitySchemes": {
-   "bearer": {
-    "description": "API key of an API client or OAuth access token.",
-    "scheme": "bearer",
-    "type": "http"
+   "oauth2": {
+    "description": "OAuth 2.0 access token, sent as «Authorization: Bearer <token>». API keys are not accepted.",
+    "flows": {
+     "authorizationCode": {
+      "authorizationUrl": "/atrion/oauth/authorize",
+      "refreshUrl": "/atrion/oauth/token",
+      "scopes": {
+       "atrion": "REST API"
+      },
+      "tokenUrl": "/atrion/oauth/token"
+     },
+     "clientCredentials": {
+      "scopes": {
+       "atrion": "REST API"
+      },
+      "tokenUrl": "/atrion/oauth/token"
+     }
+    },
+    "type": "oauth2"
    }
   }
  },
  "info": {
-  "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: Bearer API key or OAuth token.",
+  "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1"
  },
@@ -871,7 +886,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches addresses by filter, free text and sort.",
@@ -1599,7 +1616,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a address.",
@@ -2090,7 +2109,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one address by its id with all fields the API shows.",
@@ -2783,7 +2804,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a address.",
@@ -3294,7 +3317,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a address.",
@@ -3570,7 +3595,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches atrion users by filter, free text and sort.",
@@ -3740,7 +3767,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one user by its id with all fields the API shows.",
@@ -3983,7 +4012,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a user.",
@@ -4577,7 +4608,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches banks by filter, free text and sort.",
@@ -5002,7 +5035,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one bank of the bank master by its id with all fields the API shows.",
@@ -5192,7 +5227,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Run up to 500 operations",
@@ -5931,7 +5968,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches buildings by filter, free text and sort.",
@@ -6629,7 +6668,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a building.",
@@ -7137,7 +7178,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one building by its id with all fields the API shows.",
@@ -7808,7 +7851,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a building.",
@@ -8336,7 +8381,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a building.",
@@ -9031,7 +9078,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID when set, else by street, number and postcode.",
@@ -9276,7 +9325,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number.",
@@ -11349,7 +11400,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches contacts by filter, free text and sort.",
@@ -14139,7 +14192,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a contact.",
@@ -15856,7 +15911,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one contact by its id with all fields the API shows.",
@@ -18612,7 +18669,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a contact.",
@@ -20349,7 +20408,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a contact.",
@@ -22135,7 +22196,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted.",
@@ -23969,7 +24032,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Moves a contact to a new main address from a date on.",
@@ -25706,7 +25771,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Updates a company from ZEFIX, the central business name index of the Swiss commercial registers: by its UID, else by its name when exactly one entry carries exactly that name.",
@@ -26103,7 +26170,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches import runs by filter, free text and sort.",
@@ -26363,7 +26432,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one import run by its id with all fields the API shows.",
@@ -26662,7 +26733,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Finishes a running import run and stores its report: counts per kind of data, no personal data.",
@@ -27037,7 +27110,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Deletes the records one import run created (memberships, mandates with their company, parties, settings, communications, bank accounts, addresses, contacts), in reverse load order.",
@@ -27456,7 +27531,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches management units by filter, free text and sort.",
@@ -27860,7 +27937,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a management unit.",
@@ -28142,7 +28221,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one management unit by its id with all fields the API shows.",
@@ -28519,7 +28600,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a management unit.",
@@ -28821,7 +28904,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a management unit.",
@@ -29747,7 +29832,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches mandates by filter, free text and sort.",
@@ -31021,7 +31108,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a mandate.",
@@ -31680,7 +31769,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one mandate by its id with all fields the API shows.",
@@ -32875,7 +32966,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a mandate.",
@@ -33554,7 +33647,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Activates a mandate in draft after checking its basic data (name, address, start).",
@@ -34233,7 +34328,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a mandate.",
@@ -34912,7 +35009,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Takes back a termination, or brings an archived mandate back to active.",
@@ -35664,7 +35763,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Terminates an active mandate: it stays active until date_end.",
@@ -35933,7 +36034,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master address types by filter, free text and sort.",
@@ -36083,7 +36186,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one address type by its id with all fields the API shows.",
@@ -36330,7 +36435,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master bank usages by filter, free text and sort.",
@@ -36467,7 +36574,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one bank account usage by its id with all fields the API shows.",
@@ -36714,7 +36823,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master communication types by filter, free text and sort.",
@@ -36851,7 +36962,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one communication type by its id with all fields the API shows.",
@@ -37212,7 +37325,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master community types by filter, free text and sort.",
@@ -37463,7 +37578,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one kind of community by its id with all fields the API shows.",
@@ -37732,7 +37849,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master floors by filter, free text and sort.",
@@ -37882,7 +38001,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one floor by its id with all fields the API shows.",
@@ -38151,7 +38272,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master genders by filter, free text and sort.",
@@ -38301,7 +38424,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one gender by its id with all fields the API shows.",
@@ -38638,7 +38763,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master industries by filter, free text and sort.",
@@ -38934,7 +39061,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a industry or occupation.",
@@ -39134,7 +39263,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one industry or occupation by its id with all fields the API shows.",
@@ -39402,7 +39533,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a industry or occupation.",
@@ -39622,7 +39755,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a industry or occupation.",
@@ -39891,7 +40026,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master legal forms by filter, free text and sort.",
@@ -40041,7 +40178,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one legal form by its id with all fields the API shows.",
@@ -40288,7 +40427,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master management scopes by filter, free text and sort.",
@@ -40425,7 +40566,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one kind of management by its id with all fields the API shows.",
@@ -40672,7 +40815,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master mandate states by filter, free text and sort.",
@@ -40809,7 +40954,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one mandate status by its id with all fields the API shows.",
@@ -41056,7 +41203,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master mandate types by filter, free text and sort.",
@@ -41193,7 +41342,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one mandate type by its id with all fields the API shows.",
@@ -41462,7 +41613,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master marital statuses by filter, free text and sort.",
@@ -41612,7 +41765,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one marital status by its id with all fields the API shows.",
@@ -41859,7 +42014,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master membership end reasons by filter, free text and sort.",
@@ -41996,7 +42153,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one membership end reason by its id with all fields the API shows.",
@@ -42243,7 +42402,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master membership roles by filter, free text and sort.",
@@ -42380,7 +42541,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one membership role by its id with all fields the API shows.",
@@ -42627,7 +42790,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master notification channels by filter, free text and sort.",
@@ -42764,7 +42929,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one notification channel by its id with all fields the API shows.",
@@ -43011,7 +43178,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master party types by filter, free text and sort.",
@@ -43148,7 +43317,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one party type by its id with all fields the API shows.",
@@ -43395,7 +43566,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master property types by filter, free text and sort.",
@@ -43532,7 +43705,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one property type by its id with all fields the API shows.",
@@ -43801,7 +43976,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master residence permits by filter, free text and sort.",
@@ -43951,7 +44128,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one residence permit by its id with all fields the API shows.",
@@ -44198,7 +44377,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master termination reasons by filter, free text and sort.",
@@ -44335,7 +44516,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one termination reason by its id with all fields the API shows.",
@@ -44640,7 +44823,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master unit types by filter, free text and sort.",
@@ -44835,7 +45020,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one unit type by its id with all fields the API shows.",
@@ -45082,7 +45269,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master unit usages by filter, free text and sort.",
@@ -45219,7 +45408,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one unit usage by its id with all fields the API shows.",
@@ -45491,7 +45682,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches master vacancy reasons by filter, free text and sort.",
@@ -45653,7 +45846,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one vacancy reason by its id with all fields the API shows.",
@@ -46154,7 +46349,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches memberships by filter, free text and sort.",
@@ -46641,7 +46838,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a membership.",
@@ -46972,7 +47171,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one membership by its id with all fields the API shows.",
@@ -47473,7 +47674,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Corrects dates, share or role of a membership afterwards, with a required note.",
@@ -47966,7 +48169,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Ends a membership on a date with a reason, optionally with a successor.",
@@ -48356,7 +48561,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches municipalities by filter, free text and sort.",
@@ -48618,7 +48825,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one municipality by its id with all fields the API shows.",
@@ -49220,7 +49429,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches occupancies by filter, free text and sort.",
@@ -49625,7 +49836,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one occupancy by its id with all fields the API shows.",
@@ -50143,7 +50356,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a required note for its history.",
@@ -50158,7 +50373,7 @@
   },
   "/op/address.check": {
    "post": {
-    "description": "Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing.",
+    "description": "Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing. Refused (rule-violation) while the street directory of Swiss Post is not loaded.",
     "operationId": "address_check",
     "parameters": [
      {
@@ -50417,7 +50632,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses.",
@@ -51295,7 +51512,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks.",
@@ -51527,7 +51746,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.",
@@ -51666,7 +51887,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Ends the takeover of the legacy data: once and irreversibly.",
@@ -51861,7 +52084,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Deletes all business data of atrion before go-live: memberships, mandates with their company, parties, contacts with addresses, communications and bank accounts, and the management units and industries the import brought.",
@@ -51979,7 +52204,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Tells whether atrion is live (data.go_live done), and since when; before it data can be reset.",
@@ -52091,7 +52318,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without proposal until it is looked up again.",
@@ -52316,7 +52545,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest.",
@@ -52460,7 +52691,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Takes a GWR proposal of the check list: for a building EGID, year built and floors as in building.gwr_lookup, for a unit the EWID and its empty dwelling numbers as in unit.gwr_suggest.",
@@ -52778,7 +53011,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Starts a run of the atrion importer and returns its id.",
@@ -52976,7 +53211,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag.",
@@ -53178,7 +53415,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Finds possible duplicates before creating: contacts by normalised name with postcode, date of birth or UID, and communities with the same members.",
@@ -54243,7 +54482,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates up to 500 units in one go, all or none, e.g.",
@@ -54539,7 +54780,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "The details of one ZEFIX entry by its UID, with the legal address.",
@@ -54837,7 +55080,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches ZEFIX, the central business name index of the Swiss commercial registers, by name or UID.",
@@ -55391,7 +55636,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches ownerships by filter, free text and sort.",
@@ -56181,7 +56428,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a ownership.",
@@ -56547,7 +56796,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one ownership by its id with all fields the API shows.",
@@ -57031,7 +57282,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Corrects share, dates, lessor or end reason of an ownership captured wrongly, with a required note.",
@@ -57823,7 +58076,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day.",
@@ -59290,7 +59545,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches parties by filter, free text and sort.",
@@ -61362,7 +61619,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a party.",
@@ -62598,7 +62857,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one party by its id with all fields the API shows.",
@@ -64495,7 +64756,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a party.",
@@ -65751,7 +66014,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a party.",
@@ -67104,7 +67369,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Moves a party to a new address from a date on.",
@@ -67661,7 +67928,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches postal codes by filter, free text and sort.",
@@ -68045,7 +68314,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one postal code by its id with all fields the API shows.",
@@ -68978,7 +69249,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches properties by filter, free text and sort.",
@@ -70001,7 +70274,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a property.",
@@ -70632,7 +70907,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one property by its id with all fields the API shows.",
@@ -71479,7 +71756,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a property.",
@@ -72130,7 +72409,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Activates a property in draft: its mandate is active and its address complete.",
@@ -72781,7 +73062,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a property.",
@@ -73458,7 +73741,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day.",
@@ -73737,7 +74022,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches streets by filter, free text and sort.",
@@ -73910,7 +74197,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one street of Swiss Post by its id with all fields the API shows.",
@@ -74410,7 +74699,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches teams by filter, free text and sort.",
@@ -74894,7 +75185,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a team.",
@@ -75239,7 +75532,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one team by its id with all fields the API shows.",
@@ -75696,7 +75991,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a team.",
@@ -76061,7 +76358,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Archives a team.",
@@ -76962,7 +77261,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Searches units by filter, free text and sort.",
@@ -78023,7 +78324,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Creates a unit.",
@@ -78660,7 +78963,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Reads one unit by its id with all fields the API shows.",
@@ -79642,7 +79947,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes fields of a unit.",
@@ -80325,7 +80632,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed.",
@@ -80830,7 +81139,9 @@
     },
     "security": [
      {
-      "bearer": []
+      "oauth2": [
+       "atrion"
+      ]
      }
     ],
     "summary": "Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts.",
@@ -80846,7 +81157,9 @@
  },
  "security": [
   {
-   "bearer": []
+   "oauth2": [
+    "atrion"
+   ]
   }
  ],
  "servers": [

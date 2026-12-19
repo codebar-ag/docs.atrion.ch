@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Données personnelles suisses : nom, sexe, naissance, lieu d'origine, état civil et autorisation de séjour avec codes officiels, et formule d'appel."
 ---
 
@@ -42,4 +42,4 @@ Aucun. Les listes sont livrées avec l'app et ne peuvent pas être modifiées.
 
 ## Droits
 
-Les dates de naissance et de décès, la nationalité, le lieu d'origine, l'état civil, l'employeur et l'autorisation de séjour sont des données personnelles sensibles. Seules les personnes du groupe **Données personnelles** les voient. Dans atrion, toutes les personnes avec le rôle **atrion User** ou **atrion Administrator** l'ont, dans Odoo toutes celles qui gèrent les contacts.
+Les dates de naissance et de décès, la nationalité, le lieu d'origine, l'état civil, l'employeur et l'autorisation de séjour sont des données personnelles sensibles. Seules les personnes du groupe **Données personnelles** les voient. Dans atrion, toutes les personnes avec le rôle **atrion User** ou **atrion Administrator** l'ont. En dehors d'atrion, l'administration attribue le groupe individuellement ; le droit de créer des contacts ne le comprend pas.

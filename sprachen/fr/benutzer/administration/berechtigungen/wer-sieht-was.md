@@ -24,7 +24,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Qui voit quoi sans utilisateur](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Tapez le nom de la personne dans la recherche. Sous **Utilisateur** apparaissent les personnes correspondantes ayant le rôle atrion User ou atrion Administrator. Cliquez sur la personne.
+2. Tapez le nom de la personne dans la recherche et appuyez sur Entrée, ou choisissez la ligne **Utilisateur** dans la liste sous la recherche. Avec la flèche devant, vous voyez les personnes correspondantes une à une et en choisissez une.
 
     ![Une personne dans la recherche](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,9 +40,9 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Les mandats vus par Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. La flèche à droite de la recherche ouvre les filtres. À côté de **Filtre** et **Gérance**, la personne choisie ajoute le filtre **Droit** avec **voit**, **gère, ne voit pas** et **ne voit pas**, chacun avec le nombre de mandats. Choisissez par exemple **gère, ne voit pas**.
+4. La flèche à droite de la recherche ouvre les filtres. À côté d'**Actif**, des types de mandat et des états, la personne choisie ajoute **Voit**, **Gère, ne voit pas** et **Ne voit pas**. Choisissez par exemple **Gère, ne voit pas**.
 
-    ![Le filtre Droit](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
+    ![Les filtres pour la personne choisie](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
 5. Il ne reste que les mandats que l'équipe de la personne gère sans qu'elle les voie. Si elle doit voir ces mandats, inscrivez-la dans la gérance, sous [Personnes d'une gérance](personen-einer-verwaltung.md) ou [Gérances et équipes d'une personne](verwaltungen-einer-person.md).
 

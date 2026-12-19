@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion Administrator** et un accès aux paramètr
 
 ## Étapes
 
-1. Ouvrez **MCP › Paramètres**. L'**Adresse MCP** se trouve sous **Serveur MCP**. L'icône à côté la copie. Sous **OAuth**, vous fixez combien de temps dure un consentement (**Consentement**, au maximum **Consentement le plus long**) et combien de temps un jeton d'accès est valable. Enregistrez.
+1. Ouvrez **MCP › Paramètres › Paramètres**. L'**Adresse MCP** se trouve sous **Serveur MCP**. L'icône à côté la copie. Sous **OAuth**, vous fixez combien de temps dure un consentement (**Consentement**, au maximum **Consentement le plus long**) et combien de temps un jeton d'accès est valable. Enregistrez.
 
     ![Ouvrez MCP › Paramètres](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 

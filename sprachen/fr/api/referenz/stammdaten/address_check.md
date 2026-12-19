@@ -8,7 +8,7 @@ description: "atrion API address_check (POST /op/address.check): Vérifie des ad
 
 `POST /api/atrion/v1/op/address.check`
 
-Vérifie des adresses dans le répertoire des rues de la Poste : NPA, rue et numéro, en tolérant les abréviations (Str., St.), les accents et les petites fautes de frappe, avec l'orthographe de la Poste. Ne modifie rien.
+Vérifie des adresses dans le répertoire des rues de la Poste : NPA, rue et numéro, en tolérant les abréviations (Str., St.), les accents et les petites fautes de frappe, avec l'orthographe de la Poste. Ne modifie rien. Refusé (rule-violation) tant que le répertoire des rues de la Poste n'est pas chargé.
 
 | Propriété | Valeur |
 |---|---|

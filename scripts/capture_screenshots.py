@@ -18,6 +18,12 @@ Ein neuer Screenshot ersetzt den alten nur, wenn er sich sichtbar unterscheidet.
 Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Instanz sollte nur fiktive
 Demodaten enthalten, denn die Bilder werden öffentlich.
 
+Befunde: Weil der Lauf jede dokumentierte Funktion durchklickt, prüft er nebenbei die Oberfläche und
+schreibt mit BEFUNDE=<datei.md> eine Liste dessen, was auffällt: Fehlerdialoge und rote Meldungen,
+JavaScript-Fehler, Serverantworten ab 500, Knöpfe und Beschriftungen, die in der Sprache des Laufs nicht
+übersetzt sind, und auf Deutsch die Anrede «Sie» statt «du». Die Liste gehört nicht ins Repo; was sie
+findet, ist eine Frage an core.atrion.ch (siehe .claude/skills/atrion-screenshots/SKILL.md).
+
 Videos (nicht im Repo, Upload mit scripts/upload_vimeo.py):
     python scripts/capture_screenshots.py --videos ../docs-videos [--all] [slug …]
 
@@ -80,6 +86,26 @@ def T(quelle, modul="*"):
     raise KeyError(f"Keine Übersetzung für «{quelle}» ({modul}, {SPRACHE['code']})")
 
 
+_ENGLISCH = set()
+
+
+def ui_englisch():
+    """Englische Quelltexte der Oberfläche, die in der Sprache des Laufs anders heissen: Steht einer davon
+    so auf dem Bildschirm, fehlt dort die Übersetzung. Kurze und allgemeine Wörter zählen nicht."""
+    if not _ENGLISCH:
+        T("Save") if SPRACHE["code"] != "en" else None  # lädt _UI
+        for quelle, text in _UI.get("*", {}).items():
+            if quelle != text and len(quelle) > 3 and re.search(r"[a-z]{3}", quelle) and quelle not in NAMEN:
+                _ENGLISCH.add(quelle)
+    return _ENGLISCH
+
+
+# Wörter, die in jeder Sprache gleich geschrieben werden oder Namen sind (kein Befund)
+NAMEN = {"Email", "E-Mail", "Name", "Status", "Team", "Teams", "Portfolio", "Audit", "Format", "Version", "Type", "Total",
+         "Notes", "Image", "Code", "Description", "Logo", "Domain", "Model", "Sequence", "Action", "Partner", "Tags", "Start",
+         "Mandate", "Mandates", "Filter", "Filters", "Details", "Info", "Login", "Admin", "Website", "Manual", "Online"}
+
+
 # Inhalte, die die Aufnahmen selbst eintippen, je Sprache (Deutsch ist der Schlüssel)
 INHALT = {
     "Hallo Jutta, bitte die Schlüsselliste bis Freitag ergänzen.": {
@@ -112,9 +138,11 @@ SEEDER = ROOT / "scripts" / "seed_docs_db.py"
 TOLERANZ = 0.003  # Anteil abweichender Pixel, unter dem ein Screenshot als unverändert gilt
 URL = os.environ["ATRION_URL"].rstrip("/")
 LOGIN = os.environ["ATRION_LOGIN"]
+# Die Datenbank im Link: Neben ihr liegt der gesicherte Stand (scripts/demo_db.py), sonst fragte Odoo nach der Datenbank
+ANMELDUNG = "/web/login?db=" + urllib.parse.quote(os.environ.get("ATRION_DB", "odoo_atrion_docs"))
 PASSWORT = os.environ["ATRION_PASSWORD"]
 BENUTZER = "/odoo/action-base.action_res_users"
-GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
+GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=credentials]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
 # Zweite Demoperson für Zwei-Faktor (gleiches Passwort, siehe scripts/seed_docs_db.py)
 JUTTA = os.environ.get("ATRION_LOGIN_2", "jutta.musterfrau@example.ch")
 
@@ -126,6 +154,8 @@ class Aufnahme:
         self.sitzung = None  # eine Anmeldung für alle Seiten, damit die Geräteliste kurz bleibt
         self.video_dir = video_dir
         self.bilder = {}  # slug -> {datei: neu|geändert|unverändert}
+        self.slug = None  # die Funktion, die gerade läuft, für die Befunde
+        self.befunde = {}  # (slug, art, text) -> Bild, auf dem es zuerst auffiel
 
     def kontext(self, anmelden, video=False):
         extra = {"record_video_dir": str(self.video_dir), "record_video_size": {"width": 1440, "height": 900}} if video else {}
@@ -155,6 +185,7 @@ class Aufnahme:
             self.page.context.close()
         ctx = self.kontext(anmelden, video=bool(self.video_dir))
         self.page = ctx.new_page()
+        self.beobachten(self.page)
         if anmelden:
             if self.sitzung:
                 self.page.goto(URL + "/odoo")
@@ -165,9 +196,58 @@ class Aufnahme:
                 self.sitzung = ctx.storage_state()
         return self.page
 
+    def befund(self, art, text, bild=""):
+        """Hält fest, was beim Durchklicken auffällt (nur mit BEFUNDE=<datei>)."""
+        text = " ".join(str(text).split())[:300]
+        self.befunde.setdefault((self.slug or "-", art, text), bild)
+
+    def beobachten(self, page):
+        """Fehler im Browser und auf dem Server, die keinen Screenshot brauchen, um aufzufallen."""
+        if not os.environ.get("BEFUNDE"):
+            return
+        page.on("pageerror", lambda e: self.befund("JavaScript-Fehler", e))
+        page.on("console", lambda m: m.type == "error" and self.befund("Konsole", m.text))
+        page.on("response", lambda r: r.status >= 500 and self.befund("Server", f"{r.status} {r.request.method} {r.url.replace(URL, '')}"))
+
+    def pruefen(self, bild):
+        """Liest vor jedem Screenshot die sichtbare Seite: Fehlermeldungen, nicht übersetzte Texte, «Sie»."""
+        if not os.environ.get("BEFUNDE"):
+            return
+        befund = self.page.evaluate("""() => {
+            const sichtbar = e => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);
+            const text = e => (e.innerText || '').trim();
+            const fehler = [...document.querySelectorAll('.o_error_dialog, .o_notification.border-danger, '
+                + '.o_notification .text-danger, .o_notification_manager .bg-danger, .alert-danger')]
+                .filter(sichtbar).map(text).filter(Boolean);
+            const etiketten = [...document.querySelectorAll('button, .btn, label, .o_form_label, th, .nav-link, '
+                + '.dropdown-item, .o_menu_sections a, .o_menu_sections button, .o_facet_value, .o_stat_text, '
+                + '.o_column_title, .o_horizontal_separator, .o_setting_box .o_form_label, h1, h2, h3, .modal-title, '
+                + '.o_last_breadcrumb_item, .o_group_name, .badge, .o_field_widget .o_input[placeholder]')]
+                .filter(sichtbar).map(e => text(e) || e.getAttribute('placeholder') || '').filter(t => t && t.length < 80);
+            const alles = document.body.innerText;
+            return {fehler, etiketten, alles};
+        }""")
+        for f in befund["fehler"]:
+            self.befund("Fehlermeldung", f, bild)
+        if SPRACHE["code"] != "en":
+            fremd = ui_englisch()
+            for e in set(befund["etiketten"]):
+                for teil in {e, *e.split("\n")}:
+                    teil = teil.strip()
+                    if teil in fremd:
+                        self.befund("Nicht übersetzt", teil, bild)
+            for satz in re.findall(r"\b\d+ (?:records?|items?|rows?|selected)\b", befund["alles"]):
+                self.befund("Nicht übersetzt", satz, bild)
+        if SPRACHE["code"] == "de":
+            for wort in set(re.findall(r"\w*ß\w*", befund["alles"])):
+                self.befund("ß statt ss (Schweizer Schreibweise)", wort, bild)
+            for satz in re.findall(r"[^.!?\n]*\b(?:Sie|Ihre?[mnrs]?|Ihnen)\b[^.!?\n]*[.!?]?", befund["alles"]):
+                if re.search(r"\b(?:Sie|Ihnen)\b", satz) and not re.search(r"\b(?:sie|ihr)\b", satz.split()[0] if satz.split() else ""):
+                    self.befund("Anrede «Sie» statt «du»", satz.strip(), bild)
+
     def anmelden(self, login=LOGIN, warte=".o_main_navbar"):
         p = self.page
-        p.goto(URL + "/web/login")
+        p.goto(URL + ANMELDUNG)
         p.fill("input[name=login]", login)
         p.fill("input[name=password]", PASSWORT)
         p.click("button[type=submit]")
@@ -197,6 +277,7 @@ class Aufnahme:
         ordner = ZIEL / slug
         ordner.mkdir(parents=True, exist_ok=True)
         datei = ordner / f"{nr:02d}-{name}.png"
+        self.pruefen(f"{slug}/{datei.name}")
         png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske)],
                                    mask_color="#0b1f3a", animations="disabled", caret="hide")
         status = "neu" if not datei.exists() else "geändert" if sichtbar_anders(datei.read_bytes(), png) else "unverändert"
@@ -414,7 +495,7 @@ def neues_codefenster():
 @seite
 def anmelden(a):
     p = a.neu(anmelden=False)
-    p.goto(URL + "/web/login"); a.ruhe()
+    p.goto(URL + ANMELDUNG); a.ruhe()
     a.bild("anmelden", 1, "anmeldeseite")
     p.fill("input[name=login]", LOGIN); p.fill("input[name=password]", PASSWORT)
     a.bild("anmelden", 2, "zugangsdaten")
@@ -435,7 +516,7 @@ def abmelden(a):
 @seite
 def passwort_zuruecksetzen(a):
     p = a.neu(anmelden=False)
-    p.goto(URL + "/web/login"); a.ruhe()
+    p.goto(URL + ANMELDUNG); a.ruhe()
     p.hover("a[href*='reset_password']")
     a.bild("passwort-zuruecksetzen", 1, "link")
     p.click("a[href*='reset_password']"); p.wait_for_selector("input[name=login]"); a.ruhe()
@@ -868,11 +949,14 @@ def uebersicht(a):
     a.app("atrion.menu_atrion_root")  # die App öffnet auf der Übersicht
     p.wait_for_selector(".o_atrion_map_tree", timeout=30000); a.ruhe(1200)
     a.bild("uebersicht", 1, "karte")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    such = p.locator(".o_atrion_map .o_control_panel .o_searchview")
+    p.locator(".o_atrion_map .o_cp_searchview .o_searchview_dropdown_toggler").click(); a.ruhe(800)
     a.bild("uebersicht", 2, "filter")
-    p.locator(".o_atrion_map_unit_option", has_text="Bewirtschaftung Zürich").click(); a.ruhe(600)
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(400)
-    p.locator(".o_atrion_map .o_searchview_input").fill("Muster"); a.ruhe(1000)
+    p.keyboard.press("Escape"); a.ruhe(400)
+    such.locator(".o_searchview_input").fill("Bewirtschaftung Zürich"); a.ruhe(800)
+    p.locator(".o_searchview_autocomplete .o-dropdown-item", has_text=T("Management unit", "atrion")).first.click(); a.ruhe(800)
+    such.locator(".o_searchview_input").fill("Muster"); a.ruhe(800)
+    such.locator(".o_searchview_input").press("Enter"); a.ruhe(1200)
     a.bild("uebersicht", 3, "suche")
     p.locator(".o_atrion_map_mandate[data-number='1001']").click()
     p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
@@ -1111,6 +1195,29 @@ def kontakt_ansehen(a):
         a.bild("kontakt-ansehen", 2, "parteien")
 
 
+def telefon_aendern(a):
+    """Eine fiktive Änderung durch Max Mustermann: die Telefonnummer von Muster Immobilien AG, von 10 auf 11.
+    Das Audit schreibt Änderungen über eine Warteschlange; die läuft hier sofort, damit sie auf dem Bild stehen."""
+    firma = a.rpc("res.partner", "search", [[["name", "=", "Muster Immobilien AG"]]], {"limit": 1})
+    a.rpc("res.partner", "write", [firma, {"phone": "+41 44 000 00 10"}])
+    a.rpc("res.partner", "write", [firma, {"phone": "+41 44 000 00 11"}])
+    cron = a.rpc("ir.model.data", "search_read", [[["module", "=", "audit_trail"], ["name", "=", "cron_queue"]], ["res_id"]])
+    a.rpc("ir.cron", "method_direct_trigger", [[cron[0]["res_id"]]])
+    a.ruhe(1500)
+
+
+@seite
+def verlauf_ansehen(a):
+    p = a.neu()
+    telefon_aendern(a)
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    p.locator(".o_data_row:has-text('Muster Immobilien AG') td.o_data_cell").nth(1).click()
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    p.locator(".o_notebook .nav-link", has_text=T("History", "atrion")).first.click(); a.ruhe(1500)
+    p.locator(".o_notebook .tab-pane.active table").last.scroll_into_view_if_needed(); a.ruhe(800)
+    a.bild("verlauf-ansehen", 1, "verlauf")
+
+
 @seite
 def firma_oder_person(a):
     p = a.neu()
@@ -1198,9 +1305,15 @@ def pruefungen_einstellen(a):
         gruppe.click(); a.ruhe(400)
     a.ruhe(600)
     a.bild("pruefungen-einstellen", 1, "liste")
+    for zeile in p.locator(".o_data_row").all()[:2]:
+        zeile.locator(".o_list_record_selector input").check(); a.ruhe(300)
+    a.ruhe(800)
+    a.bild("pruefungen-einstellen", 2, "auswahl")
+    for zeile in p.locator(".o_data_row").all()[:2]:
+        zeile.locator(".o_list_record_selector input").uncheck()
     pruefung = a.rpc("atrion.quality.check", "search", [[["code", "=", "duplicates"]]])[0]
     a.gehe(f"/odoo/atrion-data-checks/{pruefung}", ".o_form_view .o_form_sheet"); a.ruhe(1200)
-    a.bild("pruefungen-einstellen", 2, "pruefung")
+    a.bild("pruefungen-einstellen", 3, "pruefung")
 
 
 @seite
@@ -1261,7 +1374,7 @@ def api_client_anlegen(a):
     p.locator("div[name=purpose] textarea, div[name=purpose] input").first.fill(L("Exportiert Mandate und Kontakte in die Buchhaltung.")); a.ruhe(600)
     a.bild("api-client-anlegen", 2, "formular")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
-    p.locator("button[name=action_generate_key]").first.click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
+    p.locator("button[name=action_generate_oauth_secret]").first.click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
     a.bild("api-client-anlegen", 3, "schluessel")
     p.locator(".modal-footer button").first.click(); a.ruhe(800)
 
@@ -1301,25 +1414,65 @@ def rate_limits(a):
     p = a.neu()
     a.page.goto(URL + "/odoo"); a.ruhe(800)
     schnittstelle(a, "API")
-    a.menue("atrion_api.menu_atrion_rate_limits")
+    a.menue("atrion_api.menu_atrion_api_config", "atrion_api.menu_atrion_rate_limits")
     a.bild("rate-limits", 1, "liste")
+
+
+def schnittstellen_aufrufe(a):
+    """Fiktive Aufrufe des API-Clients «KI-Assistent» über REST und MCP, damit die Protokolle etwas zeigen:
+    Token holen, drei Listen und ein unbekanntes Mandat über REST, Anmeldung und eine Suche über MCP."""
+    ids = a.rpc("atrion.api.client", "search", [[["code", "=", "ki-assistent"]]], {"context": {"active_test": False}})
+    if not ids:
+        ids = [a.rpc("atrion.api.client", "create", [{"name": L("KI-Assistent"), "code": "ki-assistent", "all_mandates": True,
+                                                      "purpose": L("Eigener KI-Assistent für Auswertungen.")}])]
+    a.rpc("atrion.api.client", "write", [ids, {"active": True, "oauth_scopes": "atrion mcp"}])
+    aktion = a.rpc("atrion.api.client", "action_generate_oauth_secret", [ids])
+    zugang = a.rpc("atrion.oauth.secret.wizard", "read", [[aktion["res_id"]], ["identifier", "secret"]])[0]
+    ctx = a.browser.new_context()  # ohne die Sitzung der Aufnahme: nur das Token zählt
+    try:
+        antwort = ctx.request.post(URL + "/atrion/oauth/token", form={
+            "grant_type": "client_credentials", "client_id": zugang["identifier"], "client_secret": zugang["secret"],
+            "scope": "atrion mcp"})
+        kopf = {"Authorization": "Bearer " + antwort.json()["access_token"]}
+        for pfad in ("/mandates", "/contacts", "/parties", "/mandates/999999"):
+            ctx.request.get(URL + "/api/atrion/v1" + pfad, headers=kopf)
+        mcp = {**kopf, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+        for nr, (methode, params) in enumerate([
+                ("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "doku", "version": "1"}}),
+                ("tools/list", {}),
+                ("tools/call", {"name": "mandate_search", "arguments": {}})], 1):
+            ctx.request.post(URL + "/atrion/mcp", headers=mcp,
+                             data=json.dumps({"jsonrpc": "2.0", "id": nr, "method": methode, "params": params}))
+    finally:
+        ctx.close()
+    a.ruhe(1500)
+
+
+def protokoll_knopf(a, teil, knopf, slug, nr, name):
+    """Übersicht der App «API» oder «MCP», dann einer ihrer Knöpfe, der das Audit-Protokoll gefiltert öffnet."""
+    p = a.page
+    schnittstelle(a, teil)
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(800)
+    if nr == 1:
+        a.bild(slug, 1, "uebersicht")
+    p.locator(f".o_form_sheet button[name={knopf}]").first.click()
+    p.wait_for_selector(".o_list_view"); a.ruhe(1800)
+    a.bild(slug, nr + 1, name)
 
 
 @seite
 def api_protokolle(a):
-    p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "API")
-    a.menue("atrion_api.menu_atrion_api_logs")
-    a.bild("api-protokolle", 1, "menue")
-    p.locator(f".o-dropdown--menu >> text='{a.menuename('atrion_api.menu_atrion_api_log_rest')}'").first.click(); a.ruhe(1500)
-    a.bild("api-protokolle", 2, "rest")
+    a.neu()
+    schnittstellen_aufrufe(a)
+    protokoll_knopf(a, "API", "action_open_calls", "api-protokolle", 1, "aufrufe")
+    protokoll_knopf(a, "API", "action_open_connections", "api-protokolle", 2, "verbindungen")
 
 
 def einstellungen_der_app(a, teil):
     """Öffnet in der App «API» oder «MCP» den Menüpunkt Einstellungen."""
     schnittstelle(a, teil)
-    a.menue({"API": "atrion_api.menu_atrion_api_settings", "MCP": "atrion_api.menu_atrion_mcp_settings"}[teil])
+    a.menue(*{"API": ("atrion_api.menu_atrion_api_config", "atrion_api.menu_atrion_api_settings"),
+              "MCP": ("atrion_api.menu_atrion_mcp_config", "atrion_api.menu_atrion_mcp_settings")}[teil])
     a.page.wait_for_selector(".o_setting_container, .o_settings_container, .settings"); a.ruhe(1800)
 
 
@@ -1350,19 +1503,16 @@ def mcp_schluessel(a):
     a.menue("atrion_api.menu_atrion_api_clients")
     a.bild("mcp-schluessel", 1, "liste")
     a.gehe(f"/odoo/action-atrion_api.action_api_client/{ids[0]}", ".o_form_view .o_form_sheet"); a.ruhe(1000)
-    p.locator("button[name=action_generate_mcp_key]").first.click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
+    p.locator("button[name=action_generate_oauth_secret]").first.click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
     a.bild("mcp-schluessel", 2, "schluessel")
     p.locator(".modal-footer button").first.click(); a.ruhe(800)
 
 
 @seite
 def mcp_protokolle(a):
-    p = a.neu()
-    schnittstelle(a, "MCP")
-    a.menue("atrion_api.menu_atrion_mcp_logs")
-    a.bild("mcp-protokolle", 1, "menue")
-    p.locator(f".o-dropdown--menu >> text='{a.menuename('atrion_api.menu_atrion_api_log_mcp')}'").first.click(); a.ruhe(1500)
-    a.bild("mcp-protokolle", 2, "aufrufe")
+    a.neu()
+    schnittstellen_aufrufe(a)
+    protokoll_knopf(a, "MCP", "action_open_calls", "mcp-protokolle", 1, "aufrufe")
 
 
 @seite
@@ -1398,10 +1548,15 @@ def audit_dashboard(a):
 
 @seite
 def aenderungen_nachvollziehen(a):
-    p = a.neu(); audit_app(a)
-    a.menue("audit_trail.menu_audit_logs", "audit_trail.menu_audit_change")
+    p = a.neu()
+    # eine fiktive Änderung durch Max Mustermann, damit oben in der Liste eine Änderung steht
+    telefon_aendern(a)
+    audit_app(a)
+    a.menue("audit_trail.menu_audit_logs")
     a.bild("aenderungen-nachvollziehen", 1, "liste")
-    p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
+    p.locator(".o_data_row", has_text="Muster Immobilien AG").filter(
+        has=p.locator("td.o_data_cell", has_text=re.compile(r"^\s*write\s*$"))).first.locator("td.o_data_cell").nth(1).click()
+    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1500)
     a.bild("aenderungen-nachvollziehen", 2, "eintrag")
 
 
@@ -1460,17 +1615,18 @@ def wer_sieht_was(a):
     a.app("atrion.menu_permissions_root")  # die App öffnet auf Wer sieht was
     p.wait_for_selector(".o_atrion_map_empty", timeout=30000); a.ruhe(800)
     a.bild("wer-sieht-was", 1, "leer")
-    p.locator(".o_atrion_map .o_searchview_input").fill("Jutta"); a.ruhe(1000)
+    such = p.locator(".o_atrion_map .o_control_panel .o_searchview")
+    such.locator(".o_searchview_input").fill("Jutta"); a.ruhe(1000)
     a.bild("wer-sieht-was", 2, "person-suchen")
-    p.locator(".o_atrion_map_user", has_text="Jutta Musterfrau").click()
+    such.locator(".o_searchview_input").press("Enter")
     p.wait_for_selector(".o_atrion_map_tree", timeout=20000); a.ruhe(1200)
     # Bern ist zu, weil Jutta dort nichts sieht: aufklappen, damit die blassen Mandate zu sehen sind
     p.locator(".o_atrion_map_unit[data-code='BE'] .o_atrion_map_unit_head").click(); a.ruhe(800)
     a.bild("wer-sieht-was", 3, "karte")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
-    p.locator(".o_atrion_map_sight[data-sight='team']").click(); a.ruhe(800)
+    p.locator(".o_atrion_map .o_cp_searchview .o_searchview_dropdown_toggler").click(); a.ruhe(800)
     a.bild("wer-sieht-was", 4, "filter-recht")
-    p.locator(".o_atrion_map_toggle").click(); a.ruhe(800)
+    p.locator(".o-dropdown--menu").get_by_text(T("Looks after, does not see", "atrion"), exact=True).first.click(); a.ruhe(800)
+    p.mouse.click(700, 800); p.evaluate("document.activeElement && document.activeElement.blur()"); a.ruhe(800)
     a.bild("wer-sieht-was", 5, "gefiltert")
 
 
@@ -1647,6 +1803,7 @@ def screenshots(gewuenscht, alle):
                 continue
             print(slug)
             a.bilder = {}
+            a.slug = slug
             try:
                 fn(a)
             except Exception as e:  # weiter mit der nächsten Seite, Fehler am Ende melden
@@ -1674,7 +1831,27 @@ def screenshots(gewuenscht, alle):
             print(f"Funktion entfernt, Eintrag bleibt bis zum Aufräumen: {s}")
     lock_schreiben(lock)
     zusammenfassung("Screenshots", status)
+    befunde_schreiben(a.befunde, fehler)
     return fehler
+
+
+def befunde_schreiben(befunde, fehler):
+    """Schreibt die Befunde des Laufs als Markdown nach BEFUNDE, nach Art und Funktion geordnet."""
+    ziel = os.environ.get("BEFUNDE")
+    if not ziel:
+        return
+    zeilen = [f"# Befunde des Screenshot-Laufs ({SPRACHE['code']}, {time.strftime('%Y-%m-%d %H:%M')})", "",
+              f"Instanz {URL}, {len(befunde)} Befunde, {len(fehler)} Funktionen nicht durchgelaufen.", ""]
+    if fehler:
+        zeilen += ["## Abläufe, die nicht durchliefen", ""] + [f"- {f}" for f in fehler] + [""]
+    for art in sorted({k[1] for k in befunde}):
+        zeilen += [f"## {art}", "", "| Funktion | Text | Bild |", "|---|---|---|"]
+        for (slug, a, text), bild in sorted(befunde.items()):
+            if a == art:
+                zeilen.append(f"| {slug} | {text.replace('|', '/')} | {bild} |")
+        zeilen.append("")
+    pathlib.Path(ziel).write_text("\n".join(zeilen) + "\n", encoding="utf-8")
+    print(f"Befunde: {len(befunde)}, geschrieben nach {ziel}")
 
 
 if __name__ == "__main__":

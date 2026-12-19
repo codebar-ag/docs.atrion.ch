@@ -42,5 +42,5 @@ Die Doku ist in atrion selbst enthalten; der Server braucht dafür keinen Zugang
 ## Sicherheit
 
 - Anfragen aus dem Browser müssen von einer erlaubten Adresse kommen (Kopfzeile `Origin`). Weitere Adressen trägt der Betrieb kommagetrennt im Systemparameter `atrion_api.mcp_allowed_origins` ein.
-- Jeder Werkzeugaufruf steht im [MCP-Protokoll](einrichten/mcp-protokolle.md) und im Audit, mit Person, Client, Werkzeug und Ergebnis.
+- Jeder Werkzeugaufruf steht im Audit-Protokoll, mit Person, Client, Werkzeug und Ergebnis, siehe [MCP-Aufrufe nachvollziehen](einrichten/mcp-protokolle.md).
 - Rate-Limits gelten wie bei der REST-API.

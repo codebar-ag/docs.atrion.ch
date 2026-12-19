@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.13.0
-quelle: 98b52c1
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 
@@ -28,18 +28,18 @@ Nach jeder Aktualisierung verknüpft atrion auch bestehende Bankkonten, die noch
 
 Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert, die Vorprüfung zählt die App zu den nötigen Modulen. Die App selbst hängt nicht von atrion ab und lässt sich auch in einer anderen Odoo-Datenbank nutzen.
 
-Die App bringt den aktuellen Bankenstamm mit und lädt ihn bei der Installation: Eine neue oder zurückgesetzte Datenbank hat die Banken sofort, auch ohne Internet. Im Protokoll steht dieser Lauf mit dem Auslöser **Mitgeliefert**. Danach holt die Aktualisierung einmal im Monat den neusten Stand. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Geht das nicht, lädst du die Datei selbst hoch (siehe Einstellungen).
+Gleich nach der Installation lädt die App den Bankenstamm zum ersten Mal, danach einmal im Monat den neusten Stand. Dafür muss der Server `api.six-group.com` erreichen; das richtet dein Hosting-Partner ein. Bis zum ersten Laden meldet die Vorprüfung eine Warnung.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
 | Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Stammdaten › Register › Bankenstamm** |
-| Protokoll der Aktualisierungen, Aktualisierung von Hand starten, Datei hochladen | **Schweizer Register › Bankenstamm** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten | **Schweizer Register › Quellen › Bankenstamm** |
 | Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **Verwaltung › Kontakte › Kontakte**, Reiter **Bank** |
 | Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**) |
 
-Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. atrion zeigt unter **Stammdaten › Register** nur die Liste der Banken; aktualisiert wird ausschliesslich in **Schweizer Register**.
+Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. Sie hat zwei Menüs: **Quellen** mit den Aktualisierungen der **Ortschaften und Gemeinden** und des **Bankenstamms**, und **Einstellungen**. atrion zeigt unter **Stammdaten › Register** nur die Liste der Banken; aktualisiert wird ausschliesslich in **Schweizer Register**.
 
 Der Bankenstamm ist nur zum Lesen da: Ändern kann ihn nur die Aktualisierung. Verschwundene und fusionierte Banken werden archiviert, nie gelöscht. Angebundene Programme und KI-Assistenten lesen den Bankenstamm über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md); das Werkzeug `bank_lookup_iban` nennt zu einer IBAN die Bank und den Hinweis, ohne etwas zu speichern.
 
@@ -55,7 +55,7 @@ Unter **Einstellungen › Schweizer Register**, Block **Bankenstamm**:
 | **Jetzt aktualisieren** | Startet die Aktualisierung sofort |
 | **Aktualisierungen** | Das Protokoll aller Läufe mit neuen, geänderten, fusionierten und archivierten Banken |
 
-Für Server ohne Zugang zu SIX lädst du die Datei des Bankenstamms in der App **Schweizer Register** selbst hoch.
+Jede Änderung, die eine Aktualisierung am Bankenstamm macht, steht im [Audit](../administration/audit/audit_trail.md) mit dem Lauf, aus dem sie kommt.
 
 Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutlich weniger Banken enthält als die bisherige; so macht eine unvollständige Datei den Bankenstamm nicht leer.
 
@@ -64,4 +64,4 @@ Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutli
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Bankenstamm ansehen; die Bank folgt bei jedem Bankkonto, das er erfasst |
-| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen, eine Aktualisierung starten und eine Datei hochladen, und die Einstellungen ändern |
+| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen und eine Aktualisierung starten, und die Einstellungen ändern |

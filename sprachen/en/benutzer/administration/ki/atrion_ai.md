@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 98b52c1
+quelle: 7b7a11a
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the token usage of every AI call."
 ---
 
@@ -39,4 +39,4 @@ Under **AI › Settings** you set how long a delivered key is valid, how often a
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage. A program that uses AI needs an API key whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, status, duration and record, never the texts.

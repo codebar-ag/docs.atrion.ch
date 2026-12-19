@@ -38,8 +38,10 @@ atrion: mandate. Module `atrion, atrion_api`, inherits `atrion.import.mixin`, `a
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `atrion_map_sight` | selection |  | Right *(computed)* |
+| `atrion_map_user_id` | → `res.users` |  | User *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
+| `building_count` | integer |  | Number of buildings *(computed)* |
 | `company_id` | → `res.company` | yes | Company |
 | `date_end` | date |  | End of management |
 | `date_start` | date | yes | Start of management |
@@ -82,12 +84,13 @@ atrion: party. Module `atrion`, inherits `atrion.import.mixin`, `atrion.public.i
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `community_default_role_id` | → `atrion.master.membership.role` |  | Default role of the members: Role a new member gets unless another is given. *(computed)* |
 | `community_name_rule` | selection |  | Name rule: How atrion forms the name of a community of this kind from its current members. *(computed)* |
 | `community_type_id` | → `atrion.master.community.type` |  | Kind of community |
+| `contact_count` | integer |  | Number of contacts: The address contact and today's members. *(computed)* |
 | `decedent_id` | → `res.partner` |  | Deceased person: For a community of heirs: the person who left the estate. The community is named after this person. |
+| `mandate_count` | integer |  | Number of mandates: Mandates whose legal owner the party is. *(computed)* |
 | `member_ids` | ⇄ `res.partner` |  | Current members *(computed)* |
 | `membership_ids` | ⇇ `atrion.party.membership` |  | Memberships |
 | `number` | char |  | Number: Given from the sequence atrion.party.number when the party is created. |
@@ -97,6 +100,7 @@ atrion: party. Module `atrion`, inherits `atrion.import.mixin`, `atrion.public.i
 | `party_salutation` | char |  | Party salutation *(computed)* |
 | `party_type_code` | char |  | Type code: Fixed technical key; REST, MCP and the importer refer to the value by it. *(computed)* |
 | `party_type_id` | → `atrion.master.party.type` | yes | Type |
+| `property_count` | integer |  | Number of properties: Properties the party owns today. *(computed)* |
 
 
 ### atrion.party.membership
@@ -106,7 +110,6 @@ atrion: party membership. Module `atrion`, inherits `atrion.import.mixin`, `atri
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `contact_id` | → `res.partner` | yes | Member |
 | `correction_note` | text |  | Correction note |
@@ -130,15 +133,18 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `atrion_chosen_mandate` | boolean |  | In the chosen mandates: Belongs to a mandate ticked in the company switcher; with none ticked, every record. *(computed)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Communication |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `atrion_has_mandate` | boolean |  | Belongs to a mandate: Legal owner of a mandate, owner of one of its properties or member of such a party. *(computed)* |
 | `atrion_is_party_address` | boolean |  | Address of a community: The address contact of a community party; it is never a member itself. |
 | `atrion_managed` | boolean |  | atrion contact: Set by atrion when it uses this contact. atrion screens, REST and MCP show only these. |
 | `atrion_membership_ids` | ⇇ `atrion.party.membership` |  | Party memberships |
 | `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Merged contacts: Duplicates merged into this contact, with the import keys a later import run finds it by. |
 | `atrion_name_key` | char |  | Name for duplicate search |
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Notification channel: How letters and notices reach the contact. |
+| `atrion_party_count` | integer |  | Number of parties: Parties the contact is a member of today or whose address it is. *(computed)* |
 | `atrion_party_id` | → `atrion.party` |  | Party of this address *(computed)* |
+| `atrion_property_count` | integer |  | Number of properties: Properties its parties own today. *(computed)* |
 | `atrion_search_key` | char |  | Search key: Short name to find the contact quickly. |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `company_type` | selection |  | Company Type: Switch between a person and a company; the same as "Is a Company". *(computed)* |
@@ -191,7 +197,6 @@ atrion: communication. Module `atrion`, inherits `atrion.import.mixin`, `atrion.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `communication_type_code` | char |  | Type code: Fixed technical key; REST, MCP and the importer refer to the value by it. *(computed)* |
 | `communication_type_id` | → `atrion.master.communication.type` | yes | Type |
@@ -210,7 +215,6 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 |---|---|---|---|
 | `atrion_date_end` | date |  | Valid until |
 | `atrion_date_start` | date |  | Valid from |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_holder_address` | char |  | Holder address: Address of a different account holder. |
 | `atrion_note` | char |  | Note |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Usage |
@@ -231,7 +235,6 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_is_management_company` | boolean |  | Management company: The real estate management firm itself, as opposed to the companies of its mandates. |
 | `atrion_mandate_id` | → `atrion.mandate` |  | Mandate: Set for the company of a mandate. |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
@@ -239,31 +242,32 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 ### atrion.management.unit
 
-atrion: management unit. Module `atrion`, inherits `atrion.master.mixin`.
+atrion: management unit. Module `atrion`, inherits `atrion.master.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `code` | char | yes | Code: Fixed technical key; REST, MCP and the importer refer to the value by it. |
 | `locked` | boolean |  | Locked: Delivered with atrion and read-only: atrion relies on its codes. *(computed)* |
 | `management_company_id` | → `res.company` | yes | Management company |
+| `mandate_count` | integer |  | Number of mandates *(computed)* |
 | `name` | char | yes | Name |
 | `name_translations` | html |  | Translations: The name in every active language. *(computed)* |
 | `partner_id` | → `res.partner` |  | Address: Address and sender of letters from this unit. |
+| `property_count` | integer |  | Number of properties *(computed)* |
 | `sequence` | integer |  | Sequence |
 | `team_ids` | ⇄ `atrion.team` |  | Teams: The teams that work for this management unit. |
+| `unit_count` | integer |  | Number of units *(computed)* |
 | `user_ids` | ⇄ `res.users` |  | Users: atrion Users who see the mandates of this management unit. |
 
 
 ### atrion.team
 
-atrion: team. Module `atrion`, inherits `atrion.import.mixin`, `atrion.public.id.mixin`.
+atrion: team. Module `atrion`, inherits `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `clerk_user_id` | → `res.users` |  | Clerk |
 | `code` | char |  | Code: Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
@@ -284,7 +288,6 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_management_unit_ids` | ⇄ `atrion.management.unit` |  | Management units: An atrion User sees the mandates of these management units only. |
 | `atrion_team_ids` | ⇄ `atrion.team` |  | Teams: The teams the user is a member of. |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
@@ -300,7 +303,6 @@ atrion: import run. Module `atrion`, inherits `atrion.public.id.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `created_count` | integer |  | Created: Records created, all kinds together (report: created). |
 | `date_end` | datetime |  | Finished |
@@ -343,7 +345,6 @@ Common fields:
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `code` | char | yes | Code: Fixed technical key; REST, MCP and the importer refer to the value by it. |
 | `locked` | boolean |  | Locked: Delivered with atrion and read-only: atrion relies on its codes. *(computed)* |
 | `name` | char | yes | Name |
@@ -535,16 +536,13 @@ atrion: API client. Module `atrion_api`, inherits `atrion.history.mixin`, `mail.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `access` | selection | yes | Access: Read only: only operations that change nothing, with read-only keys. |
+| `access` | selection | yes | Access: Read only: only operations that change nothing, with read-only tokens. |
 | `active` | boolean |  | Active |
 | `all_mandates` | boolean |  | All mandates: All mandates, also the ones created later (onboarding and operation). |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `code` | char | yes | Short name: 3 to 32 characters: lowercase letters, digits and hyphens, e.g. abacus-export. |
-| `expires_at` | date | yes | Client valid until: At most one year ahead. Afterwards the client is deactivated and its keys deleted. |
+| `expires_at` | date | yes | Client valid until: At most one year ahead. Afterwards the client is deactivated and its tokens deleted. |
 | `expires_soon` | boolean |  | Expires Soon *(computed)* |
 | `expiry_reminded` | boolean |  | Expiry reminded |
-| `key_count` | integer |  | Active keys *(computed)* |
-| `key_ids` | ⇇ `atrion.api.client.key` |  | Keys |
 | `mandate_count` | integer |  | Number of mandates *(computed)* |
 | `mandate_ids` | ⇄ `atrion.mandate` |  | Mandates: The mandates the client may see. Empty: none. |
 | `oauth_client_id` | char |  | OAuth client ID *(computed)* |
@@ -555,18 +553,6 @@ atrion: API client. Module `atrion_api`, inherits `atrion.history.mixin`, `mail.
 | `user_id` | → `res.users` | yes | Technical user |
 
 
-### atrion.api.client.key
-
-atrion: key of an API client. Module `atrion_api`.
-
-| Field | Type | Required | Meaning |
-|---|---|---|---|
-| `client_id` | → `atrion.api.client` |  | API client |
-| `expiration_date` | datetime |  | Valid until |
-| `name` | char |  | Name |
-| `scope` | char |  | Scope |
-
-
 ### atrion.oauth.client
 
 atrion: OAuth client. Module `atrion_api`, inherits `atrion.history.mixin`.
@@ -575,7 +561,6 @@ atrion: OAuth client. Module `atrion_api`, inherits `atrion.history.mixin`.
 |---|---|---|---|
 | `active` | boolean |  | Active: Inactive: no new tokens. |
 | `api_client_id` | → `atrion.api.client` |  | API client |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `client_id` | char | yes | Client ID |
 | `client_uri` | char |  | Website |
 | `confidential` | boolean |  | With secret: The client authenticates with a secret (client_secret_post or client_secret_basic); without, it is a public client with PKCE. |
@@ -598,7 +583,6 @@ atrion: OAuth client template. Module `atrion_api`, inherits `atrion.history.mix
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `confidential` | boolean |  | With secret |
 | `name` | char | yes | Name |
 | `note` | text |  | Note |
@@ -614,7 +598,6 @@ atrion: connected app. Module `atrion_api`, inherits `atrion.history.mixin`.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `apikey_id` | integer |  | Access token |
-| `atrion_history_html` | html |  | History: The changes of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `client_id` | → `atrion.oauth.client` | yes | App |
 | `expires_at` | datetime | yes | Valid until |
 | `last_used_at` | datetime |  | Last renewal |
