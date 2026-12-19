@@ -330,14 +330,14 @@
     }
   },
   "claude-verbinden": {
-    "eingabe": "15af34839f60788d8ac00db47a19658b67e427b545d9d9852994d57831c09cc0",
+    "eingabe": "c15620776343c084ed743863ae3afeb7e09b6787f4776a5ef7c112ba1d1c809e",
     "screenshots": {
       "01-zustimmung.png": "65e875700952fbe1089643e58bf1b7bc7e278ffe11e7dd9c327c50a672778969"
     },
     "video": {
       "datei": "claude-verbinden.mp4",
-      "sha256": "1367cd107bf2f0e515fd4f44b928aa3903e019aba55650f1ad315871af049a67",
-      "eingabe": "42f19dbee742cbb8b6c7027cb6ae6ba5d6c15c2c565aa2de3e4391dc89f83b07"
+      "sha256": "2cc3af1337ac3f673ef5dcbf2d210fba39401e96910ab72857e49010bb27409d",
+      "eingabe": "c15620776343c084ed743863ae3afeb7e09b6787f4776a5ef7c112ba1d1c809e"
     },
     "vimeo": {
       "id": "1255167805",
@@ -678,14 +678,14 @@
     }
   },
   "mcp-einstellungen": {
-    "eingabe": "a13391b98ef376b5e61c2fbbfc2db5dca3289c8f2170fcabd0e052ca797d5f06",
+    "eingabe": "8f7c534d714d6fb821d77d4622b3f353e58a8d06dee6e5f5c3ab085bf06717da",
     "screenshots": {
       "01-einstellungen.png": "7ec14cf9f29fd09711508ab065ddf2786c3e909c0a5701e6b99452e4a01bb1a4"
     },
     "video": {
       "datei": "mcp-einstellungen.mp4",
-      "sha256": "5cfab092398f9e4199acfa500b95019f1f6f58e58e9caa42cff60803385875c6",
-      "eingabe": "fa9b3ab1fff2f294a36bfe34395bd233ae34f19860a38f3b06a0f729b66e003f"
+      "sha256": "15564b3def453c99ec32916e12f690952cf808ee899f95f13b2b6d72d33628f3",
+      "eingabe": "8f7c534d714d6fb821d77d4622b3f353e58a8d06dee6e5f5c3ab085bf06717da"
     },
     "vimeo": {
       "id": "1255167781",
