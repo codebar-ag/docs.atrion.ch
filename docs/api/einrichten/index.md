@@ -7,9 +7,9 @@ description: "API in atrion einrichten: anderen Programmen wie einer Buchhaltung
 Über die REST-API lesen und schreiben andere Programme in atrion, zum Beispiel eine Buchhaltung oder der Import aus einem Vorsystem. Sie sehen nur, was du freigibst.
 
 <div class="atrion-karten" markdown>
-[**API-Client anlegen** Einem Programm Zugang und einen Schlüssel geben.](api-client-anlegen.md)
+[**API-Client anlegen** Einem Programm Zugang mit Client-ID und Client-Geheimnis geben.](api-client-anlegen.md)
 [**Rate-Limits** Begrenzen, wie viele Anfragen erlaubt sind.](rate-limits.md)
-[**REST-Anfragen nachvollziehen** Jede Anfrage mit Client, Person, Status und Dauer.](api-protokolle.md)
+[**API-Aufrufe nachvollziehen** Jeder Aufruf mit Client, Person, Status und Dauer, und jede Verbindung.](api-protokolle.md)
 [**API-Einstellungen** OpenAPI, Gültigkeit von Client-Tokens und Rate-Limits.](api-einstellungen.md)
 </div>
 

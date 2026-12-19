@@ -1,5 +1,5 @@
 ---
-description: "Einen API-Client in atrion anlegen: Zugriff, Mandate und Gültigkeit festlegen und einen Schlüssel für REST oder MCP erzeugen."
+description: "Einen API-Client in atrion anlegen: Zugriff, Mandate und Gültigkeit festlegen und das Client-Geheimnis für OAuth 2.0 erzeugen."
 ---
 
 # API-Client anlegen
@@ -16,13 +16,13 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne die App API › API-Clients](../../assets/screenshots/api-client-anlegen/01-liste.png)
 
-2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, und bis wann er **Gültig** ist. Speichere.
+2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, bis wann er **Gültig** ist und unter **OAuth-Scopes**, ob er **REST**, **MCP** oder **REST und MCP** nutzt. Speichere.
 
     ![Gib dem Client einen Namen, einen Kurznamen (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür ](../../assets/screenshots/api-client-anlegen/02-formular.png)
 
-3. Klicke **Schlüssel erzeugen** (für REST) oder **MCP-Schlüssel erzeugen** (für KI-Assistenten). Kopiere den Schlüssel sofort und gib ihn sicher weiter: atrion zeigt ihn nur dieses eine Mal.
+3. Klicke **Client-Secret erzeugen**. Das Fenster zeigt die **Client-ID**, das **Client-Geheimnis** und **Zugang für Programme**, beides zusammen als ein Wert für Programme wie den atrion Importer. Kopiere das Geheimnis sofort und gib es sicher weiter: atrion zeigt es nur dieses eine Mal.
 
-    ![Klicke Schlüssel erzeugen (für REST) oder MCP-Schlüssel erzeugen (für KI-Assistenten)](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
+    ![Klicke Client-Secret erzeugen](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167524?dnt=1&title=0&byline=0&portrait=0" title="Video: API-Client anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
@@ -30,7 +30,10 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Ein Client ist höchstens ein Jahr gültig. 30 Tage vorher erinnert atrion die verantwortliche Person, danach deaktiviert es den Client und löscht seine Schlüssel.
-- Mit **Deaktivieren** sperrst du einen Client sofort, alle Schlüssel werden gelöscht.
+- Ein Client ist höchstens ein Jahr gültig. 30 Tage vorher erinnert atrion die verantwortliche Person, danach deaktiviert es den Client und löscht seine Tokens.
+- Mit **Deaktivieren** sperrst du einen Client sofort, alle Tokens werden gelöscht.
+- Das Programm holt sich mit Client-ID und Client-Geheimnis ein Token (OAuth 2.0, Client Credentials), siehe [Grundlagen](../grundlagen.md). Feste API-Schlüssel gibt es nicht mehr.
+- Ein neues Client-Geheimnis ersetzt das alte sofort. atrion fragt deshalb vorher nach.
 - Für die Übernahme aus einem Altsystem legst du einen gewöhnlichen API-Client an. Der Importer darf, was sein Benutzer darf: Gib dem Benutzer des Clients die Rolle **atrion Administrator**, damit er Verwaltungen und Teams anlegen, Importläufe starten und Mandate in ihrem bisherigen Zustand übernehmen kann (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Der Importer prüft dieses Recht vor jedem Lauf.
-- Unter **Aufrufe** siehst du jede Anfrage des Clients.
+- Im atrion Importer trägst du den Wert **Zugang für Programme** ein.
+- Unter **API › Protokolle › Aufrufe** siehst du jede Anfrage des Clients.
