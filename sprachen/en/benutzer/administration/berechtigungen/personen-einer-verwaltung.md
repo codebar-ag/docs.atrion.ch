@@ -26,6 +26,6 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- A person with the **atrion User** role then sees the mandates of these management units and the mandates they opened themselves, from their next page load. They see new mandates of a management unit straight away.
+- A person with the **atrion User** role then sees the mandates of these management units and the mandates in draft they opened themselves, from their next page load. They see new mandates of a management unit straight away.
 - **atrion Administrator** always sees all mandates, regardless of the management units.
 - You find the same assignment on the person under [Management units and teams of a person](verwaltungen-einer-person.md).

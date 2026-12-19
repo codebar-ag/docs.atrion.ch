@@ -8,7 +8,7 @@ Die Übersicht zeigt dir auf einen Blick, wie deine Verwaltung aufgebaut ist: di
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst hier dieselben Mandate wie in der Liste **Mandate**: als atrion User die Mandate deiner Verwaltungen und die, die du selbst eröffnet hast, als atrion Administrator alle.
+Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst hier dieselben Mandate wie in der Liste **Mandate**: als atrion User die Mandate deiner Verwaltungen und die, die du selbst eröffnet hast, solange sie im Entwurf sind, als atrion Administrator alle.
 
 ## Schritte
 

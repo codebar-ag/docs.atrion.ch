@@ -78,7 +78,7 @@ atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda prin
 
 | Ruolo | Può |
 |---|---|
-| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto |
+| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
 | **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

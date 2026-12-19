@@ -8,7 +8,7 @@ The overview shows at a glance how your management is organised: the management 
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your management units and those you opened yourself, as atrion Administrator all of them.
+People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your management units and those you opened yourself while they are in draft, as atrion Administrator all of them.
 
 ## Steps
 

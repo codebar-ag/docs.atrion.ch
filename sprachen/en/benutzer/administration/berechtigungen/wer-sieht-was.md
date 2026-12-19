@@ -12,7 +12,7 @@ Check which mandates a person sees and why, before you change their management u
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-A person sees the mandates of every management unit they are registered in, and the mandates they opened themselves. A **team** looks after mandates for information only: someone in the team who is not registered in the mandate's management unit does not see the mandate. atrion Administrator always sees all mandates.
+A person sees the mandates of every management unit they are registered in, and the mandates they opened themselves while these are in draft. Once a mandate is activated, only its management unit counts. A **team** looks after mandates for information only: someone in the team who is not registered in the mandate's management unit does not see the mandate. atrion Administrator always sees all mandates.
 
 ## Who can do this
 

@@ -26,7 +26,7 @@ Toute personne connectée. Claude peut ensuite faire exactement ce que vous pouv
 
 ## Remarques
 
-- Claude s'enregistre lui-même lors de la première connexion. Un administrateur n'a rien à préparer.
+- Claude s'enregistre lui-même lors de la première connexion. Un administrateur n'a rien à préparer, sauf si l'enregistrement des apps est limité ou désactivé, voir [Paramètres MCP](mcp-einstellungen.md). C'est pourquoi atrion affiche une app enregistrée elle-même comme « non vérifiée par votre administrateur ». Ne l'autorisez que si vous avez lancé la connexion vous-même et connaissez l'adresse de redirection.
 - Dans une organisation Claude, un administrateur ajoute généralement le connecteur pour tout le monde. Chaque personne se connecte ensuite avec son propre identifiant atrion.
 - Vous pouvez mettre fin vous-même à la connexion sous **Mon profil › Applications connectées**, un administrateur sous [Applications connectées](verbundene-apps.md).
 - ChatGPT, Copilot Studio et d'autres assistants avec MCP se connectent de la même façon via l'adresse MCP.

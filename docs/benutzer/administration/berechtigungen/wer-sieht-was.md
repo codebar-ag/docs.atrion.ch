@@ -12,7 +12,7 @@ Prüfen, welche Mandate eine Person sieht und warum, bevor du ihre Verwaltungen 
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Eine Person sieht die Mandate jeder Verwaltung, in der sie eingetragen ist, und die Mandate, die sie selbst eröffnet hat. Ein **Team** betreut Mandate nur zur Information: Wer im Team ist, aber nicht in der Verwaltung des Mandats eingetragen, sieht das Mandat nicht. atrion Administrator sieht immer alle Mandate.
+Eine Person sieht die Mandate jeder Verwaltung, in der sie eingetragen ist, und die Mandate, die sie selbst eröffnet hat, solange diese im Entwurf sind. Sobald ein Mandat aktiviert ist, zählt nur noch seine Verwaltung. Ein **Team** betreut Mandate nur zur Information: Wer im Team ist, aber nicht in der Verwaltung des Mandats eingetragen, sieht das Mandat nicht. atrion Administrator sieht immer alle Mandate.
 
 ## Wer darf das
 
