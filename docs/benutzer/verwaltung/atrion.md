@@ -79,7 +79,7 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten |
+| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
 | **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, irrtümlich erfasste Parteien löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentum** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte bleiben ein gemeinsames Adressbuch; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.

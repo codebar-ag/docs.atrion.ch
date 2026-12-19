@@ -8,7 +8,7 @@ La vue d'ensemble montre d'un coup d'œil comment votre gérance est organisée 
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous voyez ici les mêmes mandats que dans la liste **Mandats** : comme atrion User les mandats de vos gérances et ceux que vous avez ouverts vous-même, comme atrion Administrator tous.
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous voyez ici les mêmes mandats que dans la liste **Mandats** : comme atrion User les mandats de vos gérances et ceux que vous avez ouverts vous-même tant qu'ils sont en brouillon, comme atrion Administrator tous.
 
 ## Étapes
 

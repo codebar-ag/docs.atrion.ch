@@ -12,7 +12,7 @@ Vérifier quels mandats une personne voit et pourquoi, avant de modifier ses gé
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Une personne voit les mandats de chaque gérance où elle est inscrite, ainsi que les mandats qu'elle a ouverts elle-même. Une **équipe** gère des mandats à titre d'information seulement : qui fait partie de l'équipe sans être inscrit dans la gérance du mandat ne voit pas le mandat. atrion Administrator voit toujours tous les mandats.
+Une personne voit les mandats de chaque gérance où elle est inscrite, ainsi que les mandats qu'elle a ouverts elle-même tant qu'ils sont en brouillon. Dès qu'un mandat est activé, seule sa gérance compte. Une **équipe** gère des mandats à titre d'information seulement : qui fait partie de l'équipe sans être inscrit dans la gérance du mandat ne voit pas le mandat. atrion Administrator voit toujours tous les mandats.
 
 ## Qui peut le faire
 

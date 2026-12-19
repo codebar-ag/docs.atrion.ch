@@ -78,7 +78,7 @@ atrion skips numbers already in use. The company that manages is the main compan
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened |
+| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
 | **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

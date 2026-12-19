@@ -12,7 +12,7 @@ Verificare quali mandati vede una persona e perché, prima di cambiare le sue am
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Una persona vede i mandati di ogni amministrazione in cui è registrata e i mandati che ha aperto personalmente. Un **team** segue i mandati solo a titolo informativo: chi è nel team ma non è registrato nell'amministrazione del mandato non vede il mandato. atrion Administrator vede sempre tutti i mandati.
+Una persona vede i mandati di ogni amministrazione in cui è registrata e i mandati che ha aperto personalmente finché sono in bozza. Appena un mandato è attivato, conta solo la sua amministrazione. Un **team** segue i mandati solo a titolo informativo: chi è nel team ma non è registrato nell'amministrazione del mandato non vede il mandato. atrion Administrator vede sempre tutti i mandati.
 
 ## Chi può farlo
 
