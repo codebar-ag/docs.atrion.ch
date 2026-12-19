@@ -99,6 +99,6 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**unit_create** `POST /units` Crée un objet.](unit_create.md)
 [**unit_read** `GET /units/{id}` Lit un objet par son id, avec tous les champs que l'API affiche.](unit_read.md)
 [**unit_update** `PATCH /units/{id}` Modifie des champs de l'objet.](unit_update.md)
-[**unit_archive** `POST /units/{id}/archive` Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et son statut est supprimé.](unit_archive.md)
+[**unit_archive** `POST /units/{id}/archive` Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut est terminé.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif.](occupancy_split_vacancy.md)
 </div>

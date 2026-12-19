@@ -99,6 +99,6 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**unit_create** `POST /units` Crea un oggetto.](unit_create.md)
 [**unit_read** `GET /units/{id}` Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra.](unit_read.md)
 [**unit_update** `PATCH /units/{id}` Modifica campi dell'oggetto.](unit_update.md)
-[**unit_archive** `POST /units/{id}/archive` Sopprime un oggetto da un giorno con un motivo e lo archivia: la sua occupazione termina il giorno prima e il suo stato è soppresso.](unit_archive.md)
+[**unit_archive** `POST /units/{id}/archive` Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il giorno prima e il suo stato è terminato.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo.](occupancy_split_vacancy.md)
 </div>

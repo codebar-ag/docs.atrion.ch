@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Closes a unit 
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed. Nothing is deleted. Only atrion Administrator.
+Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended. Nothing is deleted. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

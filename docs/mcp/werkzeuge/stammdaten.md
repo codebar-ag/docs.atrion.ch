@@ -54,7 +54,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 | `street_read` | lesend | atrion User | Liest eine Strasse der Post über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lesend | atrion User | Sucht Strassen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | schreibend | atrion User | Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
-| `unit_archive` | schreibend | atrion Administrator | Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und sein Status ist aufgehoben. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
+| `unit_archive` | schreibend | atrion Administrator | Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
 | `unit_create` | schreibend | atrion User | Legt ein Objekt an. ([REST](../../api/referenz/stammdaten/unit_create.md)) |
 | `unit_create_many` | schreibend | atrion User | Legt bis zu 500 Objekte auf einmal an, alle oder keines, z. B. ([REST](../../api/referenz/stammdaten/unit_create_many.md)) |
 | `unit_read` | lesend | atrion User | Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/unit_read.md)) |

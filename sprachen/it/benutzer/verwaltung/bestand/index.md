@@ -37,9 +37,9 @@ Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta
 
 - **Modifica sfitto** sull'oggetto: da una data con un nuovo motivo, eventualmente previsto fino al e libero dal, per esempio «dal 1° aprile ristrutturazione fino al 30 giugno». Lo sfitto in corso termina il giorno prima; la data può essere nel futuro.
 - **Correggi** sull'occupazione: motivo, inizio, previsto fino al e libero dal di un inserimento errato, con una nota per la cronologia. L'occupazione precedente segue il nuovo inizio, non si crea nessun vuoto.
-- **Archiviare** (atrion Administrator): nella finestra **Sopprimi oggetto**, da una data, oggi o prima, con un motivo; confermi di nuovo con **Archiviare**. L'occupazione termina il giorno prima; l'oggetto è poi «soppresso» e archiviato.
+- **Archiviare** (atrion Administrator): nella finestra **Archivia oggetto**, da una data, oggi o prima, con un motivo; confermi di nuovo con **Archiviare**. L'occupazione termina il giorno prima; l'oggetto è poi «terminato» e archiviato. Il motivo figura nell'oggetto sotto **Motivo della fine**.
 
-Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo la soppressione «soppresso»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno.
+Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», in seguito «affittato», «disdetto», «contratto in corso», dopo l'archiviazione «terminato»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno, e i suoi oggetti sono «terminati» dal giorno seguente, anche prima di essere archiviati. Il filtro **Terminato** li mostra.
 
 ## REA
 

@@ -37,9 +37,9 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 
 - **Leerstand ändern** im Objekt: ab einem Datum mit neuem Grund, optional befristet bis und frei ab, zum Beispiel «ab 1.4. Umbau bis 30.6.». Der laufende Leerstand endet am Vortag; das Datum darf in der Zukunft liegen.
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.
-- **Archivieren** (atrion Administrator): im Dialog **Objekt archivieren** ab einem Datum, heute oder früher, mit Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet am Vortag, das Objekt ist danach «aufgehoben» und archiviert.
+- **Archivieren** (atrion Administrator): im Dialog **Objekt archivieren** ab einem Datum, heute oder früher, mit Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet am Vortag, das Objekt ist danach «beendet» und archiviert. Der Grund steht im Objekt unter **Grund des Endes**.
 
-Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Aufheben «aufgehoben»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag.
+Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», später «vermietet», «gekündigt», «MV unterwegs», nach dem Archivieren «beendet»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag, und ihre Objekte sind ab dem nächsten Tag «beendet», auch bevor sie archiviert sind. Der Filter **Beendet** zeigt sie.
 
 ## GWR
 

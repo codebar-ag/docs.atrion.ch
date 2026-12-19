@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Sopprime un oggetto da un giorno con un motivo e lo archivia: la sua occupazione termina il giorno prima …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il giorno prima e il suo …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Sopprime un og
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Sopprime un oggetto da un giorno con un motivo e lo archivia: la sua occupazione termina il giorno prima e il suo stato è soppresso. Nulla viene eliminato. Solo atrion Administrator.
+Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il giorno prima e il suo stato è terminato. Nulla viene eliminato. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
