@@ -42,6 +42,7 @@ import os
 import pathlib
 import re
 import urllib.parse
+import urllib.request
 import shutil
 import struct
 import subprocess
@@ -1517,15 +1518,19 @@ def mcp_protokolle(a):
 
 @seite
 def claude_verbinden(a):
-    """Die Zustimmungsseite, die Claude beim Verbinden öffnet (nur ansehen, nicht zustimmen)."""
+    """Die Zustimmungsseite, die Claude beim Verbinden öffnet (nur ansehen, nicht zustimmen). Claude
+    registriert sich wie im Alltag selbst (dynamische Registrierung), darum zeigt die Seite den Hinweis
+    «nicht von deiner Administration geprüft»."""
     p = a.neu()
-    ids = a.rpc("atrion.oauth.client", "search_read", [[["name", "=", "Claude"]]], {"fields": ["client_id"]})
+    ids = a.rpc("atrion.oauth.client", "search_read",
+                [[["name", "=", "Claude"], ["registration_type", "=", "registered"]]], {"fields": ["client_id"]})
     if not ids:
-        vorlage = a.rpc("atrion.oauth.client.template", "search_read", [[["name", "ilike", "Claude"]]],
-                        {"fields": ["redirect_uris", "scopes", "confidential"], "limit": 1})[0]
-        neu = a.rpc("atrion.oauth.client", "create", [{"name": "Claude", "redirect_uris": vorlage["redirect_uris"],
-                                                       "scopes": vorlage["scopes"], "confidential": False}])
-        ids = a.rpc("atrion.oauth.client", "read", [[neu], ["client_id"]])
+        anfrage = urllib.request.Request(
+            URL + "/atrion/oauth/register", method="POST", headers={"Content-Type": "application/json"},
+            data=json.dumps({"client_name": "Claude", "token_endpoint_auth_method": "none",
+                             "redirect_uris": ["https://claude.ai/api/mcp/auth_callback"]}).encode())
+        with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+            ids = [{"client_id": json.load(antwort)["client_id"]}]
     query = urllib.parse.urlencode({
         "response_type": "code", "client_id": ids[0]["client_id"], "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
         "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoe2OwvFrEMTJguCQaoeKPfXzJ6PZGNwh3nKl4",

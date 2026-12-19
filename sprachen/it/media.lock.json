@@ -330,9 +330,9 @@
     }
   },
   "claude-verbinden": {
-    "eingabe": "15cc7c462d395fe0109a74ed56a55e6ba32f37d7a26e7036b0cca1f0592a5cb0",
+    "eingabe": "e776c5b108945c2acc54f16ed4039ccebdcfb5e012691483183ddf0d46343a20",
     "screenshots": {
-      "01-zustimmung.png": "aec26d9d82990e41b017146a2ef4778d0f5c9244915a84c6015c59c73f681e60"
+      "01-zustimmung.png": "95e2800307d264e6b9cbdf88c2df4ef729e874c2f0dbc138e2e7835ea5582ec8"
     },
     "video": {
       "datei": "claude-verbinden.mp4",
@@ -678,9 +678,9 @@
     }
   },
   "mcp-einstellungen": {
-    "eingabe": "f48ee87cf411bd3d32891b0a1e172f77e2c983db05e516f7f3e816d5d3cd9637",
+    "eingabe": "989a56158c1f3782d57fd1cdd410ff5c7920cf9b292b53f6c8b4b3843c75cd15",
     "screenshots": {
-      "01-einstellungen.png": "342ce7cb4bb385aea32a2af4ea872ad76aba5670b82ec3a3582f1256af4d95b8"
+      "01-einstellungen.png": "0a7efafd42eb307e07aa45784ae00cc489df62bc7bd3c06e066435fb4859d7db"
     },
     "video": {
       "datei": "mcp-einstellungen.mp4",
