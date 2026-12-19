@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: bb0e763
+quelle: b900676
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -15,28 +15,31 @@ Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhalt
 
 | Weg | Für wen |
 |---|---|
-| **API-Client** mit Schlüssel | Programme, die selbständig arbeiten, zum Beispiel ein nächtlicher Export oder ein Import |
-| **OAuth** | Apps wie Claude oder ChatGPT, mit denen sich eine Person mit ihrem eigenen Login verbindet und mit ihren eigenen Rechten arbeitet |
+| **API-Client** mit Client-ID und Client-Geheimnis | Programme, die selbständig arbeiten, zum Beispiel ein nächtlicher Export oder ein Import. Das Programm holt sich damit selbst ein Token (OAuth 2.0, Client Credentials). |
+| **Verbundene App** | Apps wie Claude oder ChatGPT, mit denen sich eine Person mit ihrem eigenen Login verbindet und mit ihren eigenen Rechten arbeitet (OAuth 2.0 mit Anmeldung) |
+
+Beide Wege laufen über OAuth 2.0. Feste Schlüssel, die nie ablaufen, nimmt atrion für REST und MCP nicht an.
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**), **Protokolle** mit **Aufrufe** und **Verbindungen** und **Einstellungen** mit den **Rate-Limits**.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
 | [API-Client anlegen](einrichten/api-client-anlegen.md) | **API › API-Clients** |
-| [Rate-Limits](einrichten/rate-limits.md) | **API › Rate-Limits** |
-| [REST-Anfragen nachvollziehen](einrichten/api-protokolle.md) | **API › Logs › REST-Anfragen** |
-| [API-Einstellungen](einrichten/api-einstellungen.md) | **API › Einstellungen** |
+| API-Endpunkte ansehen | **API › API-Endpunkte** |
+| [Rate-Limits](einrichten/rate-limits.md) | **API › Einstellungen › Rate-Limits** und **MCP › Einstellungen › Rate-Limits** |
+| [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md) | **API › Protokolle › Aufrufe** und **Verbindungen** |
+| [API-Einstellungen](einrichten/api-einstellungen.md) | **API › Einstellungen › Einstellungen** |
 | [Claude mit atrion verbinden](../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
-| [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen** |
+| [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen › Einstellungen** |
 | [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
-| [MCP-Schlüssel erzeugen](../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
-| [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** |
+| [Eigenes Programm über MCP verbinden](../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
+| [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** und **API › Verbundene Apps** |
 | [MCP-Werkzeuge](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | **MCP › Logs › MCP-Aufrufe** |
+| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | **MCP › Protokolle › Aufrufe** und **Verbindungen** |
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
@@ -44,15 +47,15 @@ Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP
 
 ## Einstellungen
 
-Unter **API › Einstellungen** (REST-API):
+Unter **API › Einstellungen › Einstellungen** (REST-API):
 
 | Einstellung | Bedeutung |
 |---|---|
 | OpenAPI | Die Beschreibung der REST-Schnittstelle |
 | Token für Client Credentials | Wie lange ein Token eines Programms gültig ist |
-| Rate-Limits | Führt zur Liste der Grenzen |
+| Rate-Limits | Führt zur Liste der Grenzen, auch unter **API › Einstellungen › Rate-Limits** |
 
-Unter **MCP › Einstellungen**:
+Unter **MCP › Einstellungen › Einstellungen**:
 
 | Einstellung | Bedeutung |
 |---|---|
@@ -62,4 +65,4 @@ Unter **MCP › Einstellungen**:
 
 ## Rechte
 
-Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Schlüssel und Geheimnisse zeigt atrion nur einmal an und speichert sie nur verschlüsselt.
+Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Ein Client-Geheimnis zeigt atrion nur einmal an und speichert es nur verschlüsselt. Ein neues Geheimnis ersetzt das alte sofort. Wer einen Client deaktiviert, löscht damit alle seine Tokens.

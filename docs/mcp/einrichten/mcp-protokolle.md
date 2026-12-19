@@ -12,13 +12,13 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **MCP › Logs**.
+1. Öffne **MCP › Protokolle**.
 
-    ![Öffne MCP › Logs](../../assets/screenshots/mcp-protokolle/01-menue.png)
+    ![Öffne MCP › Protokolle](../../assets/screenshots/mcp-protokolle/01-menue.png)
 
-2. Wähle **MCP-Aufrufe**. Die Liste zeigt die letzten 7 Tage mit Zeitstempel, Client, Person, Aufruf (das Werkzeug), Ergebnis und Dauer. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
+2. Wähle **Aufrufe**. Die Liste zeigt die letzten 7 Tage mit Zeitstempel, Client, Person, Aufruf (das Werkzeug), Ergebnis und Dauer. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
 
-    ![Wähle MCP-Aufrufe](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
+    ![Wähle Aufrufe](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167734?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP-Aufrufe nachvollziehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
@@ -27,5 +27,5 @@ Personen mit der Rolle **atrion Administrator**.
 ## Hinweise
 
 - Entferne den Filter **Letzte 7 Tage**, um ältere Aufrufe zu sehen.
-- Die Logs enthalten keine Schlüssel und keine Inhalte der Aufrufe.
+- Die Protokolle enthalten keine Tokens und keine Inhalte der Aufrufe.
 - Unter **Verbindungen** siehst du, wann sich ein Assistent angemeldet hat.

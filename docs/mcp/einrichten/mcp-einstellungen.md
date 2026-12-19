@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion Administrator** und Zugriff auf die Einstellunge
 
 ## Schritte
 
-1. Öffne **MCP › Einstellungen**. Unter **MCP-Server** steht die **MCP-Adresse**. Mit dem Symbol daneben kopierst du sie. Unter **OAuth** legst du fest, wie lange eine Zustimmung gilt (**Zustimmung**, höchstens **Längste Zustimmung**) und wie lange ein Zugriffstoken gültig ist. Speichere.
+1. Öffne **MCP › Einstellungen › Einstellungen**. Unter **MCP-Server** steht die **MCP-Adresse**. Mit dem Symbol daneben kopierst du sie. Unter **OAuth** legst du fest, wie lange eine Zustimmung gilt (**Zustimmung**, höchstens **Längste Zustimmung**) und wie lange ein Zugriffstoken gültig ist. Speichere.
 
     ![Öffne MCP › Einstellungen](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 
