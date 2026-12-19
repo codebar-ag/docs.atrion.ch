@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.1.0
-quelle: 98b52c1
+version: 20.0.2.2.0
+quelle: 7b7a11a
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -34,7 +34,7 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Terminating a mandate](mandate/mandat-kuendigen.md) | **Terminate** and **Take back termination** buttons in the mandate |
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
 | [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app |
-| [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Settings › Checks** (atrion Administrator) |
+| [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Settings › Checks** (atrion Administrator), **Check now** button for the selected checks |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts** |
 | [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, tabs **Communication** and **Addresses** |
@@ -52,8 +52,13 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists |
 | [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** |
 | [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
-| [Postcodes, municipalities and districts](../stammdaten/l10n_ch_locality.md) | **Master data › Registers**, read only |
+| [Postcodes, municipalities, districts and streets](../stammdaten/l10n_ch_locality.md) | **Master data › Registers**, read only |
 | [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Master data › Registers › Bank master**, read only |
+| [Viewing the history](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | **History** tab in every atrion record |
+
+At the top of every form, buttons lead to what belongs to it, for example in a mandate to the management, the ownership, the properties, buildings, units and vacant units, in a party to its contacts, properties and mandates and in a contact to its parties and properties. Every button shows the number; if there is only one record, it opens it directly.
+
+Every record in atrion has the **History** tab with its changes and events from the [audit](../administration/audit/audit_trail.md): when, who, through which channel, before and after. Changes appear there about one minute after saving.
 
 Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
 
@@ -74,6 +79,6 @@ atrion skips numbers already in use. The company that manages is the main compan
 | Role | May |
 |---|---|
 | **atrion User** | View, create and edit mandates, parties and contacts, view master data; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships, maintain management units and master data and use the **Permissions**, **API** and **MCP** apps; sees all mandates |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
-You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. Personal details such as date of birth or nationality are only visible to people with the corresponding right.
+You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Dati personali svizzeri: nome, sesso, nascita, luogo di attinenza, stato civile e permesso per stranieri con codici ufficiali, e appellativo."
 ---
 
@@ -42,4 +42,4 @@ Nessuna. Gli elenchi sono forniti con l'app e non si possono modificare.
 
 ## Diritti
 
-Data di nascita e di decesso, nazionalità, luogo di attinenza, stato civile, datore di lavoro e permesso per stranieri sono dati personali sensibili. Li vede solo chi ha il gruppo **Dati personali**. In atrion lo hanno tutti con il ruolo **atrion User** o **atrion Administrator**, in Odoo tutti quelli che gestiscono i contatti.
+Data di nascita e di decesso, nazionalità, luogo di attinenza, stato civile, datore di lavoro e permesso per stranieri sono dati personali sensibili. Li vede solo chi ha il gruppo **Dati personali**. In atrion lo hanno tutti con il ruolo **atrion User** o **atrion Administrator**. Al di fuori di atrion l'amministrazione assegna il gruppo singolarmente; il diritto di creare contatti non lo comprende.

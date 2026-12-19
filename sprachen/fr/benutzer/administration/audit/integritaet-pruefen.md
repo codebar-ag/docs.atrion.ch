@@ -1,5 +1,5 @@
 ---
-description: "Contrôler l'intégrité de l'audit d'atrion : consulter les ancrages quotidiens et lancer un contrôle de la chaîne de hachage, des horodatages et du stockage."
+description: "Contrôler l'intégrité de l'audit d'atrion : consulter les ancrages quotidiens et lancer un contrôle de la chaîne de hachage et des horodatages."
 ---
 
 # Contrôler l'intégrité
@@ -8,7 +8,7 @@ Prouver que le journal d'audit n'a pas été modifié depuis son enregistrement.
 
 ## Qui peut le faire
 
-Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a dès le départ. Les personnes ayant **Audit : Administration** peuvent lancer un contrôle.
+Les personnes ayant le droit **Audit : Lecture**. Les personnes ayant **Audit : Administration** peuvent lancer un contrôle. Le compte d'administration a les deux droits dès le départ.
 
 ## Étapes
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 98b52c1
+quelle: 7b7a11a
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und den Token-Verbrauch jedes KI-Aufrufs nachvollziehen."
 ---
 
@@ -39,4 +39,4 @@ Unter **KI › Einstellungen** legst du fest, wie lange ein abgerufener Schlüss
 
 ## Rechte
 
-Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch. Ein Programm, das KI nutzt, braucht einen API-Client, dessen Benutzer:in **atrion Administrator** ist und schreiben darf: damit holt es den Schlüssel des Providers und meldet seine Tokens. Den Schlüssel selbst zeigt atrion nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Status, Dauer und Datensatz heraus, nie die Texte.
+Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch. Ein Programm, das KI nutzt, braucht einen API-Client, dessen Benutzer **atrion Administrator** ist und schreiben darf: damit holt es den Schlüssel des Providers und meldet seine Tokens. Den Schlüssel selbst zeigt atrion nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Status, Dauer und Datensatz heraus, nie die Texte.

@@ -1,32 +1,33 @@
 ---
-description: "I log dell'interfaccia di atrion: richieste REST con ora, client, persona, chiamata, stato, risultato e durata."
+description: "Ricostruire le chiamate all'API REST di atrion: ogni richiesta e ogni connessione OAuth nel log dell'audit, con client, persona e risultato."
 ---
 
-# Ricostruire le richieste REST
+# Ricostruire le chiamate API
 
-Vedere quali programmi hanno inviato quali richieste ad atrion tramite l'API REST.
+Vedere quali programmi hanno inviato quali richieste ad atrion tramite l'API REST e quando hanno ottenuto un token.
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion Administrator**.
+Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo le chiamate tramite REST e MCP e le connessioni, non il resto dell'audit.
 
 ## Passaggi
 
-1. Apri **API › Log**. Scegli **Richieste REST**.
+1. Apri l'app **API**. In fondo alla **Panoramica** ci sono i pulsanti **Chiamate** e **Connessioni**.
 
-    ![Apri API › Log](../../assets/screenshots/api-protokolle/01-menue.png)
+    ![Apri l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. L'elenco mostra gli ultimi 7 giorni con marca temporale, client, persona, chiamata, stato, risultato e durata. Il campo di ricerca restringe ulteriormente.
+2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate REST** degli ultimi 7 giorni: data e ora, indirizzo, risultato, persona e canale. Gli errori sono in rosso. Con il campo di ricerca restringi ulteriormente.
 
-    ![L'elenco mostra gli ultimi 7 giorni con marca temporale, client, persona, chiamata, stato, risultato e durata](../../assets/screenshots/api-protokolle/02-rest.png)
+    ![Fai clic su Chiamate](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250719?dnt=1&title=0&byline=0&portrait=0" title="Video: Ricostruire le richieste REST" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+3. Nella panoramica fai clic su **Connessioni**. L'elenco mostra gli ultimi 30 giorni: quando un programma ha ottenuto un token, quando un client è stato creato o modificato e quando una persona ha collegato o scollegato un'app.
+
+    ![Fai clic su Connessioni](../../assets/screenshots/api-protokolle/03-verbindungen.png)
 
 ## Note
 
-- Rimuovi il filtro **Ultimi 7 giorni** per vedere richieste più vecchie.
-- I log non contengono chiavi né contenuti delle richieste.
-- Le chiamate degli assistenti di IA si trovano in [Ricostruire le chiamate MCP](../../mcp/einrichten/mcp-protokolle.md).
-- Cosa hanno fatto le persone nell'interfaccia lo mostra l'[audit](../../benutzer/administration/audit/audit-dashboard.md).
+- Rimuovi il filtro **Ultimi 7 giorni** o **Ultimi 30 giorni** per vedere le voci più vecchie.
+- Le chiamate di un singolo programma si aprono con il pulsante **Chiamate** in alto nel suo [client API](api-client-anlegen.md).
+- I log non contengono token né contenuti delle richieste.
+- Le chiamate degli assistenti IA si trovano in [Ricostruire le chiamate MCP](../../mcp/einrichten/mcp-protokolle.md).
+- L'elenco fa parte dell'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Chi ha il diritto **Audit: Lettura** vi trova anche, in **Audit › Log**, cosa hanno fatto le persone nell'interfaccia.

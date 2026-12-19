@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_company
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Swiss company data: UID with check digit, commercial register number and the official legal forms."
 ---
 

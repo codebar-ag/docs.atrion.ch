@@ -1,5 +1,5 @@
 ---
-description: "The atrion MCP server: connect AI assistants such as Claude to atrion, authentication through OAuth or MCP key, tools and security."
+description: "The atrion MCP server: connect AI assistants such as Claude to atrion, authentication through OAuth 2.0, tools and security."
 ---
 
 # MCP server
@@ -17,14 +17,16 @@ The MCP server runs at `/atrion/mcp` on the address of your instance, for exampl
 
 ## Authentication
 
-- **OAuth (recommended):** An assistant such as Claude signs in by itself. It finds the server through `/.well-known/oauth-protected-resource/atrion/mcp`, registers itself if needed and sends the person to sign in to atrion. There they confirm how long access should last. Granted access is listed under [Connected apps](einrichten/verbundene-apps.md) and can be revoked there.
-- **MCP key:** For your own programs, an administrator generates a key with scope `mcp` on the API client and sends it as `Authorization: Bearer <key>`, see [Generating an MCP key](einrichten/mcp-schluessel.md).
+atrion only accepts tokens from its own OAuth 2.0 server, with the scope `mcp`.
 
-Without a key or with a wrong one, the server responds with `401` and a `WWW-Authenticate` hint pointing to the sign-in.
+- **With a person signing in:** An assistant such as Claude signs in by itself. It finds the server through `/.well-known/oauth-protected-resource/atrion/mcp`, registers itself if needed and sends the person to sign in to atrion. There they confirm how long access should last. Granted access is listed under [Connected apps](einrichten/verbundene-apps.md) and can be revoked there.
+- **Own programs without a person:** An administrator generates a client secret on the API client. The program uses it to get a token with scope `mcp` through client credentials and sends it as `Authorization: Bearer <token>`, see [Connecting your own program through MCP](einrichten/mcp-schluessel.md).
+
+Without a token or with a wrong one, the server responds with `401` and a `WWW-Authenticate` hint pointing to the sign-in.
 
 ## Tools
 
-Every [operation of the API](../api/referenz/index.md) is a tool with the same name and the same input fields, for example `mandate_search` or `membership_create`. `tools/list` only shows what the person may do; a "read only" key only shows reading tools. Writing tools know `dry_run` to only check first. Searches return 50 entries per page with a cursor for the next one.
+Every [operation of the API](../api/referenz/index.md) is a tool with the same name and the same input fields, for example `mandate_search` or `membership_create`. `tools/list` only shows what the person may do; a "read only" client only sees reading tools. Writing tools know `dry_run` to only check first. Searches return 50 entries per page with a cursor for the next one.
 
 ## Knowledge of atrion
 
@@ -40,5 +42,5 @@ The documentation is part of atrion itself; the server needs no internet access 
 ## Security
 
 - Requests from the browser must come from an allowed address (header `Origin`). Operations enters further addresses, separated by commas, in the system parameter `atrion_api.mcp_allowed_origins`.
-- Every tool call is in the [MCP log](einrichten/mcp-protokolle.md) and in the audit, with person, client, tool and result.
+- Every tool call is in the audit log, with person, client, tool and result, see [Tracing MCP calls](einrichten/mcp-protokolle.md).
 - Rate limits apply as for the REST API.

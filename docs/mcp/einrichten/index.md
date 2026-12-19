@@ -13,7 +13,7 @@ description: "MCP in atrion einrichten: KI-Assistenten wie Claude oder ChatGPT v
 [**Eigenes Programm über MCP verbinden** Einem eigenen Programm Zugang über OAuth 2.0 geben.](mcp-schluessel.md)
 [**Verbundene Apps** Sehen, wer welche App verbunden hat, und widerrufen.](verbundene-apps.md)
 [**MCP-Werkzeuge** Die Werkzeuge für KI-Assistenten ansehen.](mcp-werkzeuge.md)
-[**MCP-Aufrufe nachvollziehen** Jeder Werkzeugaufruf mit Person, Client und Ergebnis.](mcp-protokolle.md)
+[**MCP-Aufrufe nachvollziehen** Jeder Aufruf eines KI-Assistenten im Audit-Protokoll.](mcp-protokolle.md)
 </div>
 
 Wie der MCP-Server funktioniert, steht unter [MCP-Server](../mcp-server.md).

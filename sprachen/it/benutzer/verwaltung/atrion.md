@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.1.0
-quelle: 98b52c1
+version: 20.0.2.2.0
+quelle: 7b7a11a
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -34,7 +34,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Disdire un mandato](mandate/mandat-kuendigen.md) | Pulsanti **Disdire** e **Revocare la disdetta** nel mandato |
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
 | [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati** |
-| [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Impostazioni › Controlli** (atrion Administrator) |
+| [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Impostazioni › Controlli** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti** |
 | [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, schede **Comunicazione** e **Indirizzi** |
@@ -52,8 +52,13 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi |
 | [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti** |
 | [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Dati di base ›** elenco **› Nuovo** |
-| [Numeri postali, comuni e distretti](../stammdaten/l10n_ch_locality.md) | **Dati di base › Registri**, sola lettura |
+| [Numeri postali, comuni, distretti e vie](../stammdaten/l10n_ch_locality.md) | **Dati di base › Registri**, sola lettura |
 | [Anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md) | **Dati di base › Registri › Anagrafica bancaria**, sola lettura |
+| [Consultare la cronologia](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Scheda **Cronologia** in ogni record di atrion |
+
+In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio nel mandato all'amministrazione, alla proprietà, agli immobili, edifici, oggetti e oggetti sfitti, in una parte ai suoi contatti, immobili e mandati e in un contatto alle sue parti e ai suoi immobili. Ogni pulsante mostra il numero; se c'è un solo record, lo apre direttamente.
+
+Ogni record di atrion ha la scheda **Cronologia** con le sue modifiche ed eventi dall'[audit](../administration/audit/audit_trail.md): quando, chi, tramite quale canale, prima e dopo. Le modifiche vi compaiono circa un minuto dopo il salvataggio.
 
 Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di IA possono farlo allo stesso modo tramite l'[API atrion](../../api/atrion_api.md), con le stesse regole e gli stessi diritti.
 
@@ -74,6 +79,6 @@ atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda prin
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare, creare e modificare mandati, parti e contatti, consultare i dati di base; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base e usare le app **Autorizzazioni**, **API** e **MCP**; vede tutti i mandati |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
-Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.
+Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

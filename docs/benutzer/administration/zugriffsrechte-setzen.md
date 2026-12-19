@@ -24,5 +24,5 @@ Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 - Die Änderungen gelten ab dem nächsten Seitenaufruf der Person.
 - Für atrion wählst du im Bereich **atrion** **atrion User** (arbeitet mit Mandaten, Parteien und Kontakten) oder **atrion Administrator** (darf zusätzlich Mandate aktivieren, kündigen und archivieren, Mitgliedschaften korrigieren, Verwaltungen und Stammdaten pflegen und die Apps **Berechtigungen**, **API** und **MCP** nutzen). Ein atrion User sieht nur die Mandate der Verwaltungen, für die er arbeitet; das legst du unter [Berechtigungen](berechtigungen/index.md) fest.
-- Für das Audit gibt es eigene Rechte: **Audit: Lesen** (Dashboard, Protokoll, Berichte) und **Audit: Administrieren** (zusätzlich Einstellungen, Regeln, Integritätsprüfung und Export). Sie sind nicht Teil von **atrion Administrator**.
+- Für das Audit gibt es eigene Rechte: **Audit: Lesen** (Übersicht, Protokolle, Berichte) und **Audit: Administrieren** (zusätzlich Einstellungen, Regeln, Integritätsprüfung und Export). Sie sind nicht Teil von **atrion Administrator**; das Konto der Administration hat **Audit: Administrieren** von Anfang an.
 - Weitere Rechtebereiche erscheinen, sobald zusätzliche Apps installiert sind.

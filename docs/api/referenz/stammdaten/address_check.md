@@ -8,7 +8,7 @@ description: "atrion API address_check (POST /op/address.check): Prüft Adressen
 
 `POST /api/atrion/v1/op/address.check`
 
-Prüft Adressen gegen das Strassenverzeichnis der Post: PLZ, Strasse und Hausnummer, tolerant gegenüber Abkürzungen (Str., St.), Akzenten und kleinen Tippfehlern, mit der Schreibweise der Post. Ändert nichts.
+Prüft Adressen gegen das Strassenverzeichnis der Post: PLZ, Strasse und Hausnummer, tolerant gegenüber Abkürzungen (Str., St.), Akzenten und kleinen Tippfehlern, mit der Schreibweise der Post. Ändert nichts. Abgelehnt (rule-violation), solange das Strassenverzeichnis der Post nicht geladen ist.
 
 | Eigenschaft | Wert |
 |---|---|

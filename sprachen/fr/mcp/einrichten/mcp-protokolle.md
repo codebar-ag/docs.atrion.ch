@@ -1,31 +1,28 @@
 ---
-description: "Retracer les appels MCP dans atrion : quel assistant d'IA a appelé quel outil pour quelle personne, avec résultat et durée."
+description: "Retracer les appels MCP dans atrion : quel assistant IA a accédé à atrion pour quelle personne, dans le journal d'audit avec le résultat."
 ---
 
 # Retracer les appels MCP
 
-Voir quels outils les assistants d'IA ont appelés dans atrion, pour qui et avec quel résultat.
+Voir quels assistants IA ont accédé à atrion via MCP, pour qui et avec quel résultat.
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion Administrator**.
+Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, elles ne voient que les appels via REST et MCP et les connexions, pas le reste de l'audit.
 
 ## Étapes
 
-1. Ouvrez **MCP › Journaux**.
+1. Ouvre l'app **MCP**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
 
-    ![Ouvrez MCP › Journaux](../../assets/screenshots/mcp-protokolle/01-menue.png)
+    ![Ouvre l'app MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
-2. Choisissez **Appels MCP**. La liste montre les 7 derniers jours avec horodatage, client, personne, appel (l'outil), résultat et durée. Les erreurs sont en rouge. Le champ de recherche affine encore.
+2. Clique sur **Appels**. atrion ouvre le journal d'audit avec les **Appels MCP** des 7 derniers jours : horodatage, résultat, personne et canal. Les erreurs sont en rouge. Le champ de recherche permet d'affiner.
 
-    ![Choisissez Appels MCP](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248973?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Retracer les appels MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Clique sur Appels](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
 ## Remarques
 
-- Retirez le filtre **7 derniers jours** pour voir des appels plus anciens.
-- Les journaux ne contiennent ni clés ni contenus d'appels.
-- Sous **Connexions**, vous voyez quand un assistant s'est connecté.
+- Retire le filtre **7 derniers jours** pour voir les appels plus anciens.
+- **Connexions** montre quand un assistant s'est connecté, quand une personne a connecté ou déconnecté une app et quand un programme a obtenu un jeton.
+- L'outil utilisé par un appel apparaît dans les colonnes **Client** et **Opération**, que tu ajoutes avec l'icône à droite de l'en-tête de la liste.
+- Les journaux ne contiennent ni jetons ni contenu des appels.

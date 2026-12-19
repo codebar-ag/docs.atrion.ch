@@ -8,7 +8,7 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 
 <div class="atrion-karten" markdown>
 [**Gestire i risultati** Guardare i risultati, applicare una proposta o scartare un risultato.](befunde-bearbeiten.md)
-[**Impostare i controlli** Attivare e disattivare i controlli, impostarne l'intervallo e controllare subito.](pruefungen-einstellen.md)
+[**Impostare i controlli** Attivare e disattivare i controlli, impostarne l'intervallo e controllarne subito uno o più.](pruefungen-einstellen.md)
 </div>
 
 ## I controlli

@@ -16,11 +16,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
     ![La vue d'ensemble avec les gérances et les mandats](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. Le filtre **Actif** est déjà posé dans la recherche : vous voyez les mandats gérés aujourd'hui, c'est-à-dire les brouillons, les mandats actifs et ceux résiliés pour une date ultérieure. La flèche à droite de la recherche ouvre les filtres : sous **Filtre** les types de mandat et **Actif**, sous **Gérance** chaque gérance, chacun avec le nombre de ses mandats.
+2. Le filtre **Actif** est déjà posé dans la recherche : vous voyez les mandats gérés aujourd'hui, c'est-à-dire les brouillons, les mandats actifs et ceux résiliés pour une date ultérieure. La flèche à droite de la recherche ouvre les filtres : **Actif**, les types de mandat et les états **Brouillon** et **Résilié**. Sous **Favoris**, vous enregistrez une recherche dont vous avez souvent besoin.
 
     ![Les filtres de la vue d'ensemble](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Choisissez par exemple la gérance **ZH · Bewirtschaftung Zürich** et tapez un nom dans la recherche. La recherche porte sur le numéro, le nom, le lieu et le type du mandat et sur le code et le nom de sa gérance. Chaque filtre apparaît comme un champ à part dans la recherche ; retirez-le avec **×**.
+3. Tapez dans la recherche, par exemple *Bewirtschaftung Zürich*, et choisissez la ligne **Gérance** dans la liste sous la recherche pour n'afficher qu'une gérance. Si vous tapez un nom et appuyez sur Entrée, atrion cherche sous **Mandat** dans le numéro, le nom, le lieu et le type du mandat et dans le code et le nom de sa gérance. De même, vous cherchez par **Type de mandat**, **Équipe** ou **Adresse du titulaire**. Chaque recherche apparaît comme un champ à part dans la recherche ; retirez-la avec **×**.
 
     ![Filtré par gérance et par nom](../../assets/screenshots/uebersicht/03-suche.png)
 
@@ -31,10 +31,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 5. **↗** ouvre le formulaire, ici à côté de l'immeuble **101 · Seestrasse 12**. Le même symbole figure sur chaque carte de mandat et dans la ligne de chaque gérance.
 
     ![Le formulaire de l'immeuble](../../assets/screenshots/uebersicht/05-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256538600?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Vue d'ensemble" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Remarques
 

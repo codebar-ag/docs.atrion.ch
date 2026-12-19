@@ -166,6 +166,10 @@
   - komponente:web.CogMenu
   screenshots: assets/screenshots/duplizieren
   vimeo: "1255243342"
+- funktion: arbeiten-mit-atrion.verlauf-ansehen
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/verlauf-ansehen
+  modul: atrion
+  screenshots: assets/screenshots/verlauf-ansehen
 - funktion: arbeiten-mit-atrion.archivieren-und-loeschen
   seite: benutzer/im-alltag/datensaetze-bearbeiten/archivieren-und-loeschen
   sichten:
@@ -293,7 +297,6 @@
   - atrion.view_quality_check_list
   - atrion.view_quality_check_form
   screenshots: assets/screenshots/pruefungen-einstellen
-  vimeo: "1256545379"
 - funktion: modul.atrion_ai
   seite: benutzer/administration/ki/atrion_ai
   modul: atrion_ai
@@ -327,7 +330,6 @@
   sichten:
   - komponente:atrion.map
   screenshots: assets/screenshots/uebersicht
-  vimeo: "1256535354"
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
   modul: atrion
@@ -484,9 +486,8 @@
   seite: api/einrichten/api-protokolle
   modul: atrion_api
   sichten:
-  - atrion_api.api_request_view_list
+  - atrion_api.view_api_overview_form
   screenshots: assets/screenshots/api-protokolle
-  vimeo: "1255167683"
 - funktion: api.api-einstellungen
   seite: api/einrichten/api-einstellungen
   modul: atrion_api
@@ -519,9 +520,8 @@
   seite: mcp/einrichten/mcp-protokolle
   modul: atrion_api
   sichten:
-  - atrion_api.api_request_view_list
+  - atrion_api.view_mcp_overview_form
   screenshots: assets/screenshots/mcp-protokolle
-  vimeo: "1255167734"
 - funktion: audit.audit-dashboard
   seite: benutzer/administration/audit/audit-dashboard
   modul: audit_trail
@@ -531,10 +531,9 @@
   seite: benutzer/administration/audit/aenderungen-nachvollziehen
   modul: audit_trail
   sichten:
-  - audit_trail.audit_change_view_list
+  - audit_trail.audit_entry_view_list
   - audit_trail.audit_change_view_form
   screenshots: assets/screenshots/aenderungen-nachvollziehen
-  vimeo: "1255160102"
 - funktion: audit.audit-auszug-person
   seite: benutzer/administration/audit/audit-auszug-person
   modul: audit_trail

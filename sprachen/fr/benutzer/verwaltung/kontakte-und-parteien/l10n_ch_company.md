@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_company
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Données d'entreprise suisses : IDE avec chiffre de contrôle, numéro du registre du commerce et formes juridiques officielles."
 ---
 

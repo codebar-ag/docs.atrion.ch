@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Schweizer Personendaten: Name, Geschlecht, Geburtsdatum, Heimatort, Zivilstand und Ausländerausweis mit amtlichen Codes, dazu die Anrede."
 ---
 
@@ -42,4 +42,4 @@ Keine. Die Listen kommen mit der App und lassen sich nicht ändern.
 
 ## Rechte
 
-Geburts- und Todesdatum, Nationalität, Heimatort, Zivilstand, Arbeitgeber und Ausländerausweis sind heikle Personendaten. Sie sieht nur, wer die Gruppe **Personendaten** hat. In atrion haben sie alle mit der Rolle **atrion Benutzer** oder **atrion Administrator**, in Odoo alle, die Kontakte verwalten.
+Geburts- und Todesdatum, Nationalität, Heimatort, Zivilstand, Arbeitgeber und Ausländerausweis sind heikle Personendaten. Sie sieht nur, wer die Gruppe **Personendaten** hat. In atrion haben sie alle mit der Rolle **atrion Benutzer** oder **atrion Administrator**. Ausserhalb von atrion vergibt die Administration die Gruppe einzeln; das Recht, Kontakte anzulegen, enthält sie nicht.

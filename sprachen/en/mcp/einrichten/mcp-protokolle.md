@@ -1,31 +1,28 @@
 ---
-description: "Trace MCP calls in atrion: which AI assistant called which tool for which person, with result and duration."
+description: "Trace MCP calls in atrion: which AI assistant accessed atrion for which person, in the audit log with the result."
 ---
 
 # Tracing MCP calls
 
-See which tools AI assistants called in atrion, for whom and with which result.
+See which AI assistants accessed atrion over MCP, for whom and with which result.
 
 ## Who can do this
 
-People with the **atrion Administrator** role.
+People with the **atrion Administrator** role. In the audit log they only see the calls over REST and MCP and the connections, not the rest of the audit.
 
 ## Steps
 
-1. Open **MCP › Logs**.
+1. Open the **MCP** app. At the bottom of the **Overview** are the **Calls** and **Connections** buttons.
 
-    ![Open MCP › Logs](../../assets/screenshots/mcp-protokolle/01-menue.png)
+    ![Open the MCP app](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
-2. Choose **MCP calls**. The list shows the last 7 days with timestamp, client, person, call (the tool), result and duration. Errors are red. The search field narrows it down further.
+2. Click **Calls**. atrion opens the audit log with the **MCP calls** of the last 7 days: timestamp, result, person and channel. Errors are red. The search field narrows it down further.
 
-    ![Choose MCP calls](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255246019?dnt=1&title=0&byline=0&portrait=0" title="Video: Tracing MCP calls" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Click Calls](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
 ## Notes
 
 - Remove the **Last 7 days** filter to see older calls.
-- The logs contain no keys and no call contents.
-- Under **Connections** you see when an assistant signed in.
+- **Connections** shows when an assistant signed in, when a person connected or disconnected an app and when a program fetched a token.
+- Which tool a call used is shown in the **Client** and **Operation** columns, which you add with the icon at the right of the list header.
+- The logs contain no tokens and no call contents.

@@ -8,7 +8,7 @@ description: "atrion API address_check (POST /op/address.check): Verifica indiri
 
 `POST /api/atrion/v1/op/address.check`
 
-Verifica indirizzi nell'elenco delle vie della Posta: NPA, via e numero civico, tollerando abbreviazioni (Str., St.), accenti e piccoli errori di battitura, con la grafia della Posta. Non modifica nulla.
+Verifica indirizzi nell'elenco delle vie della Posta: NPA, via e numero civico, tollerando abbreviazioni (Str., St.), accenti e piccoli errori di battitura, con la grafia della Posta. Non modifica nulla. Rifiutato (rule-violation) finché l'elenco delle vie della Posta non è caricato.
 
 | Proprietà | Valore |
 |---|---|

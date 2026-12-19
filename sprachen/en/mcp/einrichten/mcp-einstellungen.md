@@ -12,7 +12,7 @@ People with the **atrion Administrator** role and access to the settings.
 
 ## Steps
 
-1. Open **MCP › Settings**. The **MCP address** is under **MCP server**. The icon next to it copies it. Under **OAuth** you set how long a consent lasts (**Consent**, at most **Longest consent**) and how long an access token is valid. Save.
+1. Open **MCP › Settings › Settings**. The **MCP address** is under **MCP server**. The icon next to it copies it. Under **OAuth** you set how long a consent lasts (**Consent**, at most **Longest consent**) and how long an access token is valid. Save.
 
     ![Open MCP › Settings](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 

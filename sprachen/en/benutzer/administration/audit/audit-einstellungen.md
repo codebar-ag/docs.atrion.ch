@@ -8,7 +8,7 @@ Decide what the audit logs and what it does not.
 
 ## Who can do this
 
-People with the **Audit: Administrator** right.
+People with the **Audit: Administrator** right. The administration account has it from the start.
 
 ## Steps
 
@@ -23,4 +23,5 @@ People with the **Audit: Administrator** right.
 ## Notes
 
 - Every change to these settings is itself logged as a critical event.
-- Under **Configuration** you also find **Rules**, the **Queue** and **Partitions and size**.
+- Further down you set under **3 Masking of sensitive data** what the audit makes unrecognisable, under **4 Retention and size** how long it keeps entries, and under **5 Integrity** the timestamp service.
+- Under **Configuration** you also find the **Rules** and the **Queue**. The rules with the source **In the code** come with atrion itself, for example for passwords and keys; they are locked and can neither be changed nor switched off.

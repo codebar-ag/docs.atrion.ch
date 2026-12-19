@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: db0f072
+quelle: 7b7a11a
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -11,7 +11,7 @@ Bindet andere Programme über REST und KI-Assistenten wie Claude, ChatGPT oder C
 
 ## Zweck
 
-Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhaltung, einen Import aus einem Altsystem oder einen KI-Assistenten, der in deinem Namen Mandate sucht oder Kontakte anlegt. Du bestimmst, wer Zugang hat, was er sieht und wie viel er fragen darf, und siehst jede Anfrage im Log.
+Jede Funktion von atrion steht auch als Schnittstelle bereit: für eine Buchhaltung, einen Import aus einem Altsystem oder einen KI-Assistenten, der in deinem Namen Mandate sucht oder Kontakte anlegt. Du bestimmst, wer Zugang hat, was er sieht und wie viel er fragen darf, und siehst jede Anfrage im Audit-Protokoll.
 
 | Weg | Für wen |
 |---|---|
@@ -22,7 +22,7 @@ Beide Wege laufen über OAuth 2.0. Feste Schlüssel, die nie ablaufen, nimmt atr
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**), **Protokolle** mit **Aufrufe** und **Verbindungen** und **Einstellungen** mit den **Rate-Limits**.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht** mit den Knöpfen **Aufrufe** und **Verbindungen**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**) und **Einstellungen** mit den **Rate-Limits**. Die Aufrufe und Verbindungen stehen im Audit-Protokoll; die Knöpfe öffnen es schon gefiltert.
 
 ## Funktionen
 
@@ -31,7 +31,7 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../
 | [API-Client anlegen](einrichten/api-client-anlegen.md) | **API › API-Clients** |
 | API-Endpunkte ansehen | **API › API-Endpunkte** |
 | [Rate-Limits](einrichten/rate-limits.md) | **API › Einstellungen › Rate-Limits** und **MCP › Einstellungen › Rate-Limits** |
-| [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md) | **API › Protokolle › Aufrufe** und **Verbindungen** |
+| [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **API › Übersicht**, **Aufrufe** im API-Client |
 | [API-Einstellungen](einrichten/api-einstellungen.md) | **API › Einstellungen › Einstellungen** |
 | [Claude mit atrion verbinden](../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
 | [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Einstellungen › Einstellungen** |
@@ -39,11 +39,11 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../
 | [Eigenes Programm über MCP verbinden](../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
 | [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** und **API › Verbundene Apps** |
 | [MCP-Werkzeuge](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | **MCP › Protokolle › Aufrufe** und **Verbindungen** |
+| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **MCP › Übersicht** |
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
-**Import aus einem Altsystem.** Ein API-Client mit dem Häkchen **Import** übernimmt Daten aus einem Altsystem. Er darf Mandate in ihrem bisherigen Zustand übernehmen: ein bereits beendetes Mandat direkt als gekündigt anlegen und Mandate aktivieren, kündigen und archivieren. Das geht nur über den Import-Weg und nur für einen aktiven Import-Client, nie über die normale Schnittstelle oder die Oberfläche.
+**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, startet Importläufe und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen.
 
 ## Einstellungen
 
@@ -66,3 +66,5 @@ Unter **MCP › Einstellungen › Einstellungen**:
 ## Rechte
 
 Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Ein Client-Geheimnis zeigt atrion nur einmal an und speichert es nur verschlüsselt. Ein neues Geheimnis ersetzt das alte sofort. Wer einen Client deaktiviert, löscht damit alle seine Tokens.
+
+**atrion Administrator** sieht im Audit-Protokoll die Aufrufe über REST und MCP und die Verbindungen, auch ohne die Rechte des [Audits](../benutzer/administration/audit/audit_trail.md); den Rest des Audits sieht nur, wer **Audit: Lesen** hat.

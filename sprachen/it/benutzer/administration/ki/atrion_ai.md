@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.0.0
-quelle: 98b52c1
+quelle: 7b7a11a
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire il consumo di token di ogni chiamata."
 ---
 
@@ -39,4 +39,4 @@ Sotto **IA › Impostazioni** stabilisci per quanto tempo una chiave consegnata 
 
 ## Diritti
 
-L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token. Un programma che usa l'IA ha bisogno di una chiave API il cui utente è **atrion Administrator** e può scrivere: con essa ottiene la chiave del provider e comunica i suoi token. atrion non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, stato, durata e record, mai i testi.
+L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token. Un programma che usa l'IA ha bisogno di un client API il cui utente è **atrion Administrator** e può scrivere: con esso ottiene la chiave del provider e comunica i suoi token. atrion non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, stato, durata e record, mai i testi.

@@ -86,4 +86,4 @@ Jede Antwort trägt die Kopfzeilen `RateLimit-Policy` und `RateLimit` mit verble
 
 ## Protokoll
 
-Jeder Aufruf steht im REST-Protokoll und im Audit, mit Client, Operation, Dauer und Ergebnis, siehe [API-Protokoll](einrichten/api-protokolle.md).
+Jeder Aufruf steht im Audit-Protokoll, mit Client, Operation, Dauer und Ergebnis, siehe [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md).

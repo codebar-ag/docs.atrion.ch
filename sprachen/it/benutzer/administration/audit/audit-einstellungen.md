@@ -8,7 +8,7 @@ Decidere cosa registra l'audit e cosa no.
 
 ## Chi può farlo
 
-Le persone con il diritto **Audit: Amministrazione**.
+Le persone con il diritto **Audit: Amministrazione**. L'account di amministrazione lo ha fin dall'inizio.
 
 ## Passaggi
 
@@ -23,4 +23,5 @@ Le persone con il diritto **Audit: Amministrazione**.
 ## Note
 
 - Ogni modifica di queste impostazioni viene a sua volta registrata come evento critico.
-- Sotto **Configurazione** trovi anche le **Regole**, la **Coda** e **Partizioni e dimensione**.
+- Più in basso stabilisci sotto **3 Mascheramento dei dati sensibili** cosa l'audit rende irriconoscibile, sotto **4 Conservazione e dimensione** per quanto tempo conserva le voci e sotto **5 Integrità** il servizio di marca temporale.
+- Sotto **Configurazione** trovi anche le **Regole** e la **Coda**. Le regole con l'origine **Nel codice** sono fornite da atrion stesso, ad esempio per password e chiavi; sono bloccate e non si possono né modificare né disattivare.

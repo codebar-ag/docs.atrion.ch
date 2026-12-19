@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion Administrator** et un accès aux paramètr
 
 ## Étapes
 
-1. Ouvrez **API › Paramètres**. Sous **API REST**, vous trouvez le lien vers la description **OpenAPI**, fixez sous **Jeton client credentials** combien de temps le jeton d'un programme est valable et ouvrez les **Limites de requêtes**. Enregistrez.
+1. Ouvrez **API › Paramètres › Paramètres**. Sous **API REST**, vous trouvez le lien vers la description **OpenAPI**, fixez sous **Jeton client credentials** combien de temps le jeton d'un programme est valable et ouvrez les **Limites de requêtes**. Enregistrez.
 
     ![Ouvrez API › Paramètres](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 

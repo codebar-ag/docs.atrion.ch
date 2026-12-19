@@ -8,7 +8,7 @@ atrion checks your data in the background, for example addresses against the str
 
 <div class="atrion-karten" markdown>
 [**Working on findings** Look at findings, apply a proposal or dismiss a finding.](befunde-bearbeiten.md)
-[**Setting up the checks** Switch checks on and off, set their interval and check right away.](pruefungen-einstellen.md)
+[**Setting up the checks** Switch checks on and off, set their interval and check one or more right away.](pruefungen-einstellen.md)
 </div>
 
 ## The checks

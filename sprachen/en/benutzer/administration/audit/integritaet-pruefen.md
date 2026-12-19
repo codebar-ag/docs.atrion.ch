@@ -1,5 +1,5 @@
 ---
-description: "Check the integrity of the atrion audit: view daily anchors and start a check of hash chain, timestamps and storage."
+description: "Check the integrity of the atrion audit: view daily anchors and start a check of the hash chain and the timestamps."
 ---
 
 # Checking integrity
@@ -8,7 +8,7 @@ Prove that the audit log has not been changed since it was recorded.
 
 ## Who can do this
 
-People with the **Audit: Read** right. The administration account has it from the start. People with **Audit: Administrator** may start a check.
+People with the **Audit: Read** right. People with **Audit: Administrator** may start a check. The administration account has both rights from the start.
 
 ## Steps
 

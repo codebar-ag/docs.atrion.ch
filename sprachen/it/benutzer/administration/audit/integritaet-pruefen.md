@@ -1,5 +1,5 @@
 ---
-description: "Verificare l'integrità dell'audit di atrion: consultare gli ancoraggi giornalieri e avviare una verifica di catena di hash, marche temporali e archiviazione."
+description: "Verificare l'integrità dell'audit di atrion: consultare gli ancoraggi giornalieri e avviare una verifica della catena di hash e delle marche temporali."
 ---
 
 # Verificare l'integrità
@@ -8,7 +8,7 @@ Dimostrare che il registro di audit non è stato modificato dalla sua registrazi
 
 ## Chi può farlo
 
-Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha fin dall'inizio. Le persone con **Audit: Amministrazione** possono avviare una verifica.
+Le persone con il diritto **Audit: Lettura**. Le persone con **Audit: Amministrazione** possono avviare una verifica. L'account di amministrazione ha entrambi i diritti fin dall'inizio.
 
 ## Passaggi
 

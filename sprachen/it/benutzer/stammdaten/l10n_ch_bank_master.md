@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.13.0
-quelle: 98b52c1
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Anagrafica bancaria: tutte le banche svizzere dall'anagrafica bancaria di SIX in atrion, aggiornata ogni mese; la banca deriva dall'IBAN."
 ---
 
@@ -28,18 +28,18 @@ Dopo ogni aggiornamento atrion collega anche i conti bancari esistenti che non h
 
 Installata automaticamente con [atrion](../verwaltung/atrion.md); la verifica preliminare conta l'app tra i moduli necessari. L'app stessa non dipende da atrion e si può usare anche in un'altra banca dati Odoo.
 
-L'app include l'anagrafica bancaria attuale e la carica durante l'installazione: un database nuovo o reimpostato dispone subito delle banche, anche senza Internet. Il protocollo mostra questa esecuzione con l'attivazione **Fornito con il modulo**. In seguito l'aggiornamento recupera lo stato più recente una volta al mese. Per questo il server deve raggiungere `api.six-group.com`; se ne occupa il tuo partner di hosting. Se non è possibile, carica tu stesso il file (vedi Impostazioni).
+Subito dopo l'installazione l'app carica l'anagrafica bancaria per la prima volta, poi lo stato più recente una volta al mese. Per questo il server deve raggiungere `api.six-group.com`; se ne occupa il tuo partner di hosting. Fino al primo caricamento la verifica preliminare mostra un avviso.
 
 ## Funzioni
 
 | Funzione | Dove |
 |---|---|
 | Consultare e cercare le banche per IID, nome o BIC, con fusioni, sede principale e conti bancari | **Dati di base › Registri › Anagrafica bancaria** |
-| Protocollo degli aggiornamenti, avviare un aggiornamento a mano, caricare un file | **Registri svizzeri › Anagrafica bancaria** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano | **Registri svizzeri › Fonti › Anagrafica bancaria** |
 | Banca dall'IBAN, con avviso | Conto bancario di un contatto in **Amministrazione › Contatti › Contatti**, scheda **Banca** |
 | Trovare i conti bancari con banca fusa, non valida o sconosciuta e i QR-IBAN | Filtri nell'elenco Odoo dei conti bancari (**Contatti › Configurazione › Conti bancari**) |
 
-Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. atrion elenca soltanto le banche sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
+Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. Ha due menu: **Fonti** con gli aggiornamenti di **Località e comuni** e dell'**Anagrafica bancaria**, e **Impostazioni**. atrion elenca soltanto le banche sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
 
 L'anagrafica bancaria è di sola lettura: solo l'aggiornamento la modifica. Le banche che scompaiono o si fondono vengono archiviate, mai eliminate. I programmi collegati e gli assistenti IA leggono l'anagrafica tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md); lo strumento `bank_lookup_iban` indica la banca e l'avviso per un IBAN senza salvare nulla.
 
@@ -55,7 +55,7 @@ In **Impostazioni › Registri svizzeri**, blocco **Anagrafica bancaria**:
 | **Aggiorna ora** | Avvia subito l'aggiornamento |
 | **Aggiornamenti** | Il protocollo di tutte le esecuzioni con le banche nuove, modificate, fuse e archiviate |
 
-Per server senza accesso a SIX carica tu stesso il file dell'anagrafica nell'app **Registri svizzeri**.
+Ogni modifica che un aggiornamento apporta all'anagrafica bancaria è nell'[audit](../administration/audit/audit_trail.md), con l'esecuzione da cui proviene.
 Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene molte meno banche del precedente; così un file incompleto non svuota mai l'anagrafica.
 
 ## Diritti
@@ -63,4 +63,4 @@ Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare l'anagrafica bancaria; la banca viene compilata su ogni conto bancario registrato |
-| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti, avviare un aggiornamento e caricare un file, e modificare le impostazioni |
+| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti e avviare un aggiornamento, e modificare le impostazioni |

@@ -24,7 +24,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Wer sieht was ohne Benutzer](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Tippe den Namen der Person in die Suche. Unter **Benutzer** erscheinen die passenden Personen mit der Rolle atrion User oder atrion Administrator. Klicke auf die Person.
+2. Tippe den Namen der Person in die Suche und drücke die Eingabetaste, oder wähle **Suchen Benutzer für: …**. Mit dem Pfeil davor siehst du die passenden Personen einzeln und wählst eine davon.
 
     ![Eine Person in der Suche](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,9 +40,9 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Die Mandate aus Sicht von Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. Mit dem Pfeil rechts in der Suche öffnest du die Filter. Neben **Filter** und **Verwaltung** gibt es für die gesetzte Person den Filter **Recht** mit **sieht**, **betreut, sieht nicht** und **sieht nicht**, jeweils mit der Zahl der Mandate. Wähle zum Beispiel **betreut, sieht nicht**.
+4. Mit dem Pfeil rechts in der Suche öffnest du die Filter. Neben **Aktiv**, den Mandatsarten und den Zuständen gibt es für die gesetzte Person **Sieht**, **Betreut, sieht nicht** und **Sieht nicht**. Wähle zum Beispiel **Betreut, sieht nicht**.
 
-    ![Der Filter Recht](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
+    ![Die Filter für die gesetzte Person](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
 5. Jetzt bleiben nur die Mandate, die das Team der Person betreut, ohne dass sie sie sieht. Soll sie diese Mandate sehen, trägst du sie in die Verwaltung ein, unter [Personen einer Verwaltung](personen-einer-verwaltung.md) oder [Verwaltungen und Teams einer Person](verwaltungen-einer-person.md).
 

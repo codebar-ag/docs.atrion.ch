@@ -1,5 +1,5 @@
 ---
-description: "L'API REST di atrion: URL di base, autenticazione con chiave API o OAuth, versioni, ricerca, prova a vuoto, idempotenza, errori e limiti di richieste."
+description: "L'API REST di atrion: URL di base, autenticazione con OAuth 2.0, versioni, ricerca, prova a vuoto, idempotenza, errori e limiti di richieste."
 ---
 
 # Principi
@@ -18,18 +18,28 @@ Ogni istanza fornisce la descrizione leggibile dalle macchine (OpenAPI 3.1) sott
 
 ## Autenticazione
 
-Ogni chiamata porta una chiave nell'intestazione:
+atrion accetta solo token di accesso emessi dal proprio server OAuth 2.0. Ogni chiamata porta il token nell'intestazione:
 
 ```http
-Authorization: Bearer <chiave>
+Authorization: Bearer <token>
 ```
 
-Esistono due tipi di chiavi:
+atrion stesso è il server OAuth: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, metadati sotto `/.well-known/oauth-authorization-server`. Un token per l'API REST ha l'ambito `atrion`, uno per MCP l'ambito `mcp`. Ci sono due modi per ottenere un token:
 
-- **Chiave API di un client API** per programmi senza una persona, ad esempio un'interfaccia verso la contabilità. Un amministratore crea il client e genera la chiave, vedi [Creare un client API](einrichten/api-client-anlegen.md). Il client decide quali mandati e quali operazioni vede la chiave.
-- **Token OAuth** per programmi che lavorano per conto di una persona. atrion stesso è il server OAuth 2.1 con PKCE: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, metadati sotto `/.well-known/oauth-authorization-server`. Crei il client in [Creare un client OAuth](../mcp/einrichten/oauth-client-anlegen.md). Un token per l'API REST ha l'ambito `atrion`.
+- **Client credentials** per programmi senza persona, per esempio un'interfaccia con la contabilità. Un amministratore crea il client API e genera il suo segreto del client, vedi [Creare un client API](einrichten/api-client-anlegen.md). Con esso il programma ottiene un token e ne ottiene uno nuovo quando scade:
 
-Una chiave non vede mai più di quanto possa vedere la persona o il client. Un'operazione per **atrion Administrator** funziona solo con una chiave il cui utente ha questo ruolo.
+    ```http
+    POST /atrion/oauth/token
+    Authorization: Basic base64(<client-id>:<client-secret>)
+    Content-Type: application/x-www-form-urlencoded
+
+    grant_type=client_credentials
+    ```
+
+    Il client stabilisce quali mandati e quali operazioni vede il token.
+- **Authorization code con PKCE** per programmi che lavorano per conto di una persona. La persona accede ad atrion e dà il suo consenso. Il client lo crei sotto [Creare un client OAuth](../mcp/einrichten/oauth-client-anlegen.md).
+
+Un token non vede mai più di quanto possano la persona o il client. Un'operazione per **atrion Administrator** funziona solo con un token il cui utente ha questo ruolo. atrion non accetta chiavi API fisse, nemmeno quelle che qualcuno ha generato a mano in Odoo. La descrizione OpenAPI indica entrambi i modi come `oauth2`.
 
 ## Versioni
 
@@ -54,7 +64,7 @@ Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
 - **Prova a vuoto:** con `?dry_run=true` atrion verifica tutto e non salva nulla. La risposta `{valid, errors}` indica tutti gli errori in una volta.
 - **Idempotenza:** con l'intestazione `Idempotency-Key`, la stessa chiamata entro 24 ore restituisce la risposta salvata (`Idempotent-Replayed: true`). La stessa chiave con altri input dà `409`.
 - **Gruppo:** `POST /batch` esegue fino a 500 operazioni in una sola chiamata. Se un'operazione crea altri record, per esempio gli edifici di un immobile, il suo risultato indica i loro ID per chiave d'importazione sotto `nested`.
-- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Le esecuzioni di importazione e le chiavi di importazione sono riservate ad atrion Administrator. L'importatore è un normale client API: l'utente della sua chiave ha bisogno del ruolo **atrion Administrator**, così da poter anche creare mandati conclusi e attivare, disdire e archiviare mandati.
+- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Le esecuzioni di importazione e le chiavi di importazione sono riservate ad atrion Administrator. L'importatore è un normale client API: il suo utente ha bisogno del ruolo **atrion Administrator**, così da poter anche creare mandati conclusi e attivare, disdire e archiviare mandati.
 
 ## Errori
 
@@ -63,7 +73,7 @@ Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `ti
 | Stato | Significato |
 |---|---|
 | 400 | La richiesta è malformata, ad esempio non è JSON. |
-| 401 | Nessuna chiave, chiave non valida o scaduta. |
+| 401 | Nessun token, token non valido o scaduto. Un programma con client credentials ne ottiene allora uno nuovo. |
 | 403 | L'utente o il client non può eseguire l'operazione. |
 | 404 | L'operazione o il record non esiste o non è visibile. |
 | 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata. |
@@ -76,4 +86,4 @@ Ogni risposta porta le intestazioni `RateLimit-Policy` e `RateLimit` con le rich
 
 ## Registro
 
-Ogni chiamata compare nel log REST e nell'audit, con client, operazione, durata e risultato, vedi [Ricostruire le richieste REST](einrichten/api-protokolle.md).
+Ogni chiamata compare nel log dell'audit, con client, operazione, durata e risultato, vedi [Ricostruire le chiamate API](einrichten/api-protokolle.md).
