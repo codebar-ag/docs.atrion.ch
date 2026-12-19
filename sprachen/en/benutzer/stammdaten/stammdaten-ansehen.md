@@ -8,7 +8,7 @@ View the selection lists of atrion, for example mandate types, legal forms or ro
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role.
+People with the **atrion Administrator** role. With the **atrion User** role you only see the **Registers**.
 
 ## Steps
 

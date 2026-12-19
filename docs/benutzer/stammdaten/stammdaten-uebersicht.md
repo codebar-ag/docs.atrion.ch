@@ -8,7 +8,7 @@ Beim Einrichten prüfen, welche Auswahllisten atrion mitbringt und welche du fü
 
 ## Wer darf das
 
-Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrator**. Pflegen darf nur **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion User** sehen in der App **Stammdaten** nur die **Register**; die Auswahllisten brauchen sie nicht, sie wählen die Werte direkt im Formular.
 
 ## Schritte
 

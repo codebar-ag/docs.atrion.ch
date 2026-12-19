@@ -6,7 +6,7 @@ description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato co
 
 Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società. Se lì non hai scelto alcun mandato ma solo la società di amministrazione, vedi gli immobili di tutti i tuoi mandati.
 
-Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
+Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. Immobili, edifici e oggetti si mostrano come elenco o come schede; sul telefono si aprono come schede con numero, nome, indirizzo e le cifre principali. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
 
 Un immobile comprende:
 
@@ -19,11 +19,11 @@ Un immobile comprende:
 
 ## Edifici
 
-Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un edificio ha nome, indirizzo, l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
+Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un nuovo edificio nella scheda **Edifici** riprende l'indirizzo dell'immobile; cambi solo ciò che è diverso, per esempio il numero civico. Un edificio ha nome, indirizzo, l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
 
 ## Oggetti
 
-Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione. Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta.
+Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione. Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta. Se il REA conosce le abitazioni di un edificio, **Creare gli oggetti dal REA** le crea tutte in una volta (vedi [REA](#rea)).
 
 ## Proprietà
 
@@ -47,6 +47,7 @@ Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale de
 
 - **Cerca nel REA** nell'edificio: atrion cerca l'edificio tramite l'indirizzo (o tramite l'EGID, se già inserito) e mostra i risultati, il migliore per primo. Con **Riprendere** in una riga, atrion imposta EGID, anno di costruzione e piani; ciò che il REA non conosce resta com'è.
 - **Proporre gli EWID** nell'edificio, appena ha un EGID: atrion confronta le abitazioni del REA con gli oggetti senza EWID, per piano, locali, superficie, numero dell'abitazione e posizione (sinistra, destra, centro). Se un'attribuzione è chiara, atrion riprende subito l'EWID e ti dice quanti oggetti ne hanno ricevuto uno. Gli altri attendono nella lista di controllo.
+- **Creare gli oggetti dal REA** nell'edificio, appena ha un EGID e l'immobile è in bozza o attivo: atrion crea un appartamento per ogni abitazione che il REA conosce per l'edificio e che non è ancora un oggetto, con EWID, piano, locali, superficie e numeri dell'abitazione. Numero e nome li assegna come per ogni nuovo oggetto. Controlla poi tipo di oggetto, nome e denominazione nel contratto, per esempio per un monolocale. Un secondo clic non crea nulla due volte.
 - Gli edifici senza EGID li trovi in **Patrimonio immobiliare › Edifici** con il filtro **Senza EGID**, gli oggetti senza EWID in **Patrimonio immobiliare › Oggetti** con il filtro **Senza EWID**. I programmi collegati leggono l'intera lista di controllo con la proposta migliore per voce tramite `gwr_missing` e riprendono o scartano le proposte con `gwr_take` e `gwr_dismiss`. Un EWID nel frattempo già assegnato nell'edificio non viene ripreso una seconda volta. L'app [Qualità dei dati](../../datenqualitaet/index.md) li cerca regolarmente nel REA e li elenca con una proposta come risultati del controllo **Identificativi REA mancanti**; altri controlli confrontano edifici, oggetti ed EGRID con il REA.
 
 Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
@@ -56,6 +57,7 @@ Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restan
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
+- **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per la persona responsabile del team, se è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
 - **Terminare**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare registrazione errata**: solo in bozza e senza registrazioni, con il conto analitico.

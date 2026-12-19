@@ -29,5 +29,8 @@ Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e
 - Se un'esecuzione successiva non trova più il problema, il risultato è **Risolto**. Se il problema torna, il risultato torna attivo.
 - Un risultato scartato resta scartato, anche se il controllo continua a trovare il problema. **Riattivare** lo ripristina.
 - **Applica** c'è solo quando il controllo ha una proposta, per esempio la grafia della Posta, un IDI da ZEFIX o un EGID dal REA. atrion la applica con la stessa funzione che useresti a mano e registra la modifica nella cronologia.
+- Per gestire più risultati insieme, selezionali nell'elenco e fai clic in alto su **Applica** o **Scartare**. atrion indica quanti ne ha applicati o scartati; i risultati senza proposta restano aperti.
+- In un risultato **Applica** è evidenziato se c'è una proposta, altrimenti **Apri il record**.
+- L'elenco si apre con il filtro **I miei mandati**: i risultati dei mandati di cui sei responsabile, collaboratore o membro del team, e i risultati senza mandato. Toglilo con **×** per vedere tutto.
 - I filtri **Attivo**, **Scartato** e **Risolto** e le categorie restringono l'elenco. In **Raggruppa per** trovi **Categoria**, **Controllo**, **Problema** e **Mandato**.
 - Gli identificativi REA mancanti di edifici e oggetti compaiono qui come risultati del controllo **Identificativi REA mancanti**.

@@ -8,7 +8,7 @@ Durante la configurazione, verifica quali elenchi di selezione porta atrion e qu
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion User** o **atrion Administrator** possono consultare. Solo **atrion Administrator** può aggiornare.
+Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** nell'app **Dati di base** vedi solo i **Registri**; scegli i valori direttamente nel modulo.
 
 ## Passaggi
 

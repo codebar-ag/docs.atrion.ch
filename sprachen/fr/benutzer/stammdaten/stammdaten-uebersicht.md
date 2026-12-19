@@ -8,7 +8,7 @@ Lors de la mise en place, vérifiez quelles listes de sélection atrion apporte 
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion User** ou **atrion Administrator** peuvent consulter. Seul **atrion Administrator** peut tenir à jour.
+Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion User**, vous ne voyez dans l'app **Données de base** que les **Registres** ; vous choisissez les valeurs directement dans le formulaire.
 
 ## Étapes
 

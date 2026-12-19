@@ -6,7 +6,7 @@ description: "The portfolio in atrion: the properties of a mandate with number, 
 
 In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right. If you chose no mandate there but only the management company, you see the properties of all your mandates.
 
-Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. The interface has no company switcher; filter with `mandate` there.
+Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. Properties, buildings and units show as a list or as cards; on a phone they open as cards with number, name, address and the key figures. The interface has no company switcher; filter with `mandate` there.
 
 A property has:
 
@@ -19,11 +19,11 @@ A property has:
 
 ## Buildings
 
-Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A building has a name, an address, the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
+Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A new building in the tab **Buildings** takes the address of the property; you only change what differs, such as the house number. A building has a name, an address, the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
 
 ## Units
 
-Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once.
+Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once. If the GWR knows the dwellings of a building, **Create units from the GWR** creates them all at once (see [GWR](#gwr)).
 
 ## Ownership
 
@@ -47,6 +47,7 @@ Take the EGID of the buildings and the EWID of the dwellings from the federal re
 
 - **Look up in the GWR** in the building: atrion searches the building by its address (or by its EGID, if already set) and shows the hits, best first. With **Take** in a row, atrion sets EGID, year built and floors; what the GWR does not know stays as it is.
 - **Propose EWIDs** in the building, once it has an EGID: atrion compares the dwellings in the GWR with the units without EWID, by floor, rooms, area, dwelling number and position (left, right, middle). If a match is clear, atrion takes the EWID right away and tells you how many units got one. The others wait on the check list.
+- **Create units from the GWR** in the building, once it has an EGID and the property is in draft or active: atrion creates an apartment for every dwelling the GWR lists for the building that is not a unit yet, with EWID, floor, rooms, area and the dwelling numbers. Number and name come as for any new unit. Check unit type, name and name in the lease afterwards, for example for a studio. A second click creates nothing twice.
 - You find buildings without EGID under **Portfolio › Buildings** with the filter **Without EGID**, and units without EWID under **Portfolio › Units** with the filter **Without EWID**. Connected programs read the whole checklist with the best proposal per entry through `gwr_missing` and take or dismiss proposals with `gwr_take` and `gwr_dismiss`. An EWID that has meanwhile been given in the building is not taken a second time. The [Data Checks](../../datenqualitaet/index.md) app looks them up in the GWR regularly and lists them with a proposal as findings of the check **Missing GWR ids**; further checks compare buildings, units and EGRID with the GWR.
 
 If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
@@ -56,6 +57,7 @@ If the GWR does not answer, atrion changes nothing and tells you; answers are ke
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
+- **Ask for activation** (atrion User): you ask for the activation. atrion creates a to-do for the responsible person of the team if they are an atrion Administrator, otherwise for every atrion Administrator. While the request is open, no second one is added.
 - **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed.
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.

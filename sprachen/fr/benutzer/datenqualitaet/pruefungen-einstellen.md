@@ -12,9 +12,9 @@ Les personnes avec le rôle **atrion Administrator**. Les **atrion User** voient
 
 ## Étapes
 
-1. Ouvrez **Qualité des données › Paramètres › Contrôles**. Le tableau montre chaque contrôle avec catégorie, source, intervalle, dernière exécution et nombre de constats actifs. L'interrupteur **Actif** active ou désactive un contrôle directement dans le tableau.
+1. Ouvrez **Qualité des données › Configuration › Contrôles**. Le tableau montre chaque contrôle avec catégorie, source, intervalle, dernière exécution et nombre de constats actifs. L'interrupteur **Actif** active ou désactive un contrôle directement dans le tableau.
 
-    ![Ouvrez Qualité des données › Paramètres › Contrôles](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
+    ![Ouvrez Qualité des données › Configuration › Contrôles](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 
 2. Pour lancer des contrôles tout de suite, sélectionnez-les avec les cases à gauche et cliquez en haut sur **Contrôler maintenant**. Ils tournent en arrière-plan, même ceux qui sont désactivés ; leurs constats apparaissent dès qu'ils sont terminés.
 

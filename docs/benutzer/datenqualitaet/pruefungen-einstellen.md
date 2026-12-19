@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**. **atrion User** sehen die Prüf
 
 ## Schritte
 
-1. Öffne **Datenqualität › Einstellungen › Prüfungen**. Die Tabelle zeigt jede Prüfung mit Kategorie, Quelle, Intervall, letztem Lauf und der Zahl der aktiven Befunde. Mit dem Schalter **Aktiv** schaltest du eine Prüfung direkt in der Tabelle ein oder aus.
+1. Öffne **Datenqualität › Konfiguration › Prüfungen**. Die Tabelle zeigt jede Prüfung mit Kategorie, Quelle, Intervall, letztem Lauf und der Zahl der aktiven Befunde. Mit dem Schalter **Aktiv** schaltest du eine Prüfung direkt in der Tabelle ein oder aus.
 
-    ![Öffne Datenqualität › Einstellungen › Prüfungen](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
+    ![Öffne Datenqualität › Konfiguration › Prüfungen](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 
 2. Um Prüfungen sofort laufen zu lassen, wähle sie mit den Kästchen links aus und klicke oben **Jetzt prüfen**. Sie laufen im Hintergrund, auch ausgeschaltete; ihre Befunde erscheinen, sobald sie fertig sind.
 

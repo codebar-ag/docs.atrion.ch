@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.2.0
-quelle: 7b7a11a
+version: 20.0.2.4.0
+quelle: 97feef9
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -30,13 +30,13 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Vue d'ensemble](uebersicht.md) | **Gérance › Vue d'ensemble**, la page d'accueil de l'app |
 | [Trouver des mandats](mandate/mandate-finden.md) | **Gérance › Mandats › Mandats** |
 | [Créer un mandat](mandate/mandat-anlegen.md) | **Gérance › Mandats › Mandats › Nouveau** |
-| [Activer un mandat](mandate/mandat-aktivieren.md) | Bouton **Activer** dans le mandat |
+| [Activer un mandat](mandate/mandat-aktivieren.md) | Bouton **Activer** dans le mandat ; pour atrion User **Demander l'activation** |
 | [Résilier un mandat](mandate/mandat-kuendigen.md) | Boutons **Résilier** et **Révoquer la résiliation** dans le mandat |
 | [Archiver un mandat](mandate/mandat-archivieren.md) | Boutons **Archiver** et **Réactiver** dans le mandat |
-| [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats** |
-| [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Paramètres › Contrôles** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
+| [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats**, **Reprendre** et **Écarter** aussi pour plusieurs constats sélectionnés |
+| [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Configuration › Contrôles** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
-| [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** |
+| [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** ; depuis l'app **Contacts** avec **Ouvrir dans atrion** |
 | [Tenir un contact à jour](kontakte-und-parteien/kontakt-pflegen.md) | **Gérance › Contacts › Contacts**, onglets **Communication** et **Adresses** |
 | [Saisir une partie](kontakte-und-parteien/partei-anlegen.md) | **Gérance › Contacts › Parties › Nouveau** |
 | [Consulter les parties](kontakte-und-parteien/parteien.md) | **Gérance › Contacts › Parties** |
@@ -49,8 +49,8 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
 | [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Gérance › Mandats › Gérances**, onglet **Utilisateurs** |
 | [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
-| [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes |
-| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties** |
+| [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes (atrion Administrator) |
+| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties** (atrion Administrator) |
 | [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
 | [Numéros postaux, communes, districts et rues](../stammdaten/l10n_ch_locality.md) | **Données de base › Registres**, en lecture seule |
 | [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Données de base › Registres › Répertoire des banques**, en lecture seule |
@@ -78,7 +78,7 @@ atrion saute les numéros déjà attribués. L'entreprise qui gère est l'entrep
 
 | Rôle | Peut |
 |---|---|
-| **atrion User** | Consulter, créer et modifier des mandats, des parties et des contacts, consulter les données de base ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts |
+| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts |
 | **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Avec atrion, le compte de l'administration reçoit aussi **Audit : Administration**, afin de voir tout l'audit avec sa configuration. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

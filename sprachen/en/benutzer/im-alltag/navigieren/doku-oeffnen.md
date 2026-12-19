@@ -22,5 +22,6 @@ Everyone who is signed in.
 
 ## Notes
 
+- The documentation opens in your language: German, English, French or Italian, as set in your personal preferences.
 - When you hover over the icon, the hint "atrion documentation" appears.
 - Every guide here shows pictures of the current atrion interface.

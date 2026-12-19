@@ -22,5 +22,6 @@ Tutte le persone che hanno effettuato l'accesso.
 
 ## Note
 
+- La documentazione si apre nella tua lingua: tedesco, inglese, francese o italiano, secondo le tue preferenze personali.
 - Quando passi con il mouse sull'icona compare l'indicazione «Documentazione atrion».
 - Ogni guida qui mostra immagini dell'interfaccia attuale di atrion.

@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 7b7a11a
+quelle: 97feef9
 description: "L'app atrion API: collegare in modo sicuro ad atrion programmi tramite REST e assistenti di IA come Claude o ChatGPT tramite MCP."
 ---
 
@@ -22,7 +22,7 @@ Entrambe le vie passano da OAuth 2.0. Per REST e MCP atrion non accetta chiavi f
 
 ## Installazione
 
-Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/verwaltung/atrion.md). È il passo 4 della configurazione. Poi sulla pagina iniziale compaiono le app **API** e **MCP**. Entrambe sono strutturate allo stesso modo: **Panoramica** con i pulsanti **Chiamate** e **Connessioni**, i client, **App collegate**, ciò che è disponibile (**Endpoint API** o **Strumenti MCP**) e **Impostazioni** con i **Limiti di richieste**. Le chiamate e le connessioni sono nel log dell'audit; i pulsanti lo aprono già filtrato.
+Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/verwaltung/atrion.md). È il passo 4 della configurazione. Poi sulla pagina iniziale compaiono le app **API** e **MCP**. Entrambe sono strutturate allo stesso modo: **Panoramica** con i pulsanti **Chiamate** e **Connessioni**, i client, **App collegate**, ciò che è disponibile (**Endpoint API** o **Strumenti MCP**) e **Configurazione** con **Impostazioni** e **Limiti di richieste**. Le chiamate e le connessioni sono nel log dell'audit; i pulsanti lo aprono già filtrato.
 
 ## Funzioni
 
@@ -30,11 +30,11 @@ Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/v
 |---|---|
 | [Creare un client API](einrichten/api-client-anlegen.md) | **API › Client API** |
 | Consultare gli endpoint API | **API › Endpoint API** |
-| [Limiti di richieste](einrichten/rate-limits.md) | **API › Impostazioni › Limiti di richieste** e **MCP › Impostazioni › Limiti di richieste** |
+| [Limiti di richieste](einrichten/rate-limits.md) | **API › Configurazione › Limiti di richieste** e **MCP › Configurazione › Limiti di richieste** |
 | [Ricostruire le chiamate API](einrichten/api-protokolle.md) | Pulsanti **Chiamate** e **Connessioni** su **API › Panoramica**, **Chiamate** nel client API |
-| [Impostazioni dell'API](einrichten/api-einstellungen.md) | **API › Impostazioni › Impostazioni** |
+| [Impostazioni dell'API](einrichten/api-einstellungen.md) | **API › Configurazione › Impostazioni** |
 | [Collegare Claude ad atrion](../mcp/einrichten/claude-verbinden.md) | in Claude: **Impostazioni › Connettori** |
-| [Impostazioni MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Impostazioni › Impostazioni** |
+| [Impostazioni MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Configurazione › Impostazioni** |
 | [Creare un client OAuth](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › Client OAuth** |
 | [Collegare il tuo programma tramite MCP](../mcp/einrichten/mcp-schluessel.md) | **API › Client API** |
 | [App collegate](../mcp/einrichten/verbundene-apps.md) | **MCP › App collegate** e **API › App collegate** |
@@ -47,15 +47,15 @@ I dettagli tecnici sono nella [documentazione dell'API](grundlagen.md) e nella [
 
 ## Impostazioni
 
-Sotto **API › Impostazioni › Impostazioni** (API REST):
+Sotto **API › Configurazione › Impostazioni** (API REST):
 
 | Impostazione | Significato |
 |---|---|
 | OpenAPI | La descrizione dell'interfaccia REST |
 | Token per client credentials | Per quanto tempo vale il token di un programma |
-| Limiti di richieste | Porta all'elenco dei limiti, anche sotto **API › Impostazioni › Limiti di richieste** |
+| Limiti di richieste | Porta all'elenco dei limiti, anche sotto **API › Configurazione › Limiti di richieste** |
 
-Sotto **MCP › Impostazioni › Impostazioni**:
+Sotto **MCP › Configurazione › Impostazioni**:
 
 | Impostazione | Significato |
 |---|---|
