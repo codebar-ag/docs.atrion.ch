@@ -99,6 +99,6 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**unit_create** `POST /units` Legt ein Objekt an.](unit_create.md)
 [**unit_read** `GET /units/{id}` Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt.](unit_read.md)
 [**unit_update** `PATCH /units/{id}` Ändert Felder des Objekts.](unit_update.md)
-[**unit_archive** `POST /units/{id}/archive` Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und sein Status ist aufgehoben.](unit_archive.md)
+[**unit_archive** `POST /units/{id}/archive` Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt.](occupancy_split_vacancy.md)
 </div>

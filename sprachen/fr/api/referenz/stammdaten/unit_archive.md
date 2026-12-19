@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Supprime un ob
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et son statut est supprimé. Rien n'est supprimé. Uniquement atrion Administrator.
+Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut est terminé. Rien n'est supprimé. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

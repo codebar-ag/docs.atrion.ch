@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Hebt ein Objek
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und sein Status ist aufgehoben. Nichts wird gelöscht. Nur atrion Administrator.
+Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet. Nichts wird gelöscht. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

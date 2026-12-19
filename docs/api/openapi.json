@@ -53955,7 +53955,7 @@
               "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
               "title": "Building"
              },
-             "closure_reason": {
+             "end_reason": {
               "anyOf": [
                {
                 "type": "string"
@@ -53964,8 +53964,8 @@
                 "type": "null"
                }
               ],
-              "description": "Why the unit was closed (unit.archive).",
-              "title": "Closure reason"
+              "description": "Why the unit ended (unit.archive).",
+              "title": "End reason"
              },
              "ewid": {
               "anyOf": [
@@ -54163,11 +54163,11 @@
                  "let",
                  "notice",
                  "pending",
-                 "closed"
+                 "ended"
                 ],
                 "type": "string",
                 "x-atrion-labels": {
-                 "closed": "Closed",
+                 "ended": "Ended",
                  "let": "Let",
                  "notice": "Notice given",
                  "pending": "Lease on its way",
@@ -54178,7 +54178,7 @@
                 "type": "null"
                }
               ],
-              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
               "title": "Status"
              },
              "oto_id": {
@@ -54437,7 +54437,7 @@
              "vacancy_reason",
              "occupancy_state",
              "vacant_since",
-             "closure_reason",
+             "end_reason",
              "active",
              "import_source",
              "import_internal_key",
@@ -76716,7 +76716,7 @@
               "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
               "title": "Building"
              },
-             "closure_reason": {
+             "end_reason": {
               "anyOf": [
                {
                 "type": "string"
@@ -76725,8 +76725,8 @@
                 "type": "null"
                }
               ],
-              "description": "Why the unit was closed (unit.archive).",
-              "title": "Closure reason"
+              "description": "Why the unit ended (unit.archive).",
+              "title": "End reason"
              },
              "ewid": {
               "anyOf": [
@@ -76924,11 +76924,11 @@
                  "let",
                  "notice",
                  "pending",
-                 "closed"
+                 "ended"
                 ],
                 "type": "string",
                 "x-atrion-labels": {
-                 "closed": "Closed",
+                 "ended": "Ended",
                  "let": "Let",
                  "notice": "Notice given",
                  "pending": "Lease on its way",
@@ -76939,7 +76939,7 @@
                 "type": "null"
                }
               ],
-              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
               "title": "Status"
              },
              "oto_id": {
@@ -77198,7 +77198,7 @@
              "vacancy_reason",
              "occupancy_state",
              "vacant_since",
-             "closure_reason",
+             "end_reason",
              "active",
              "import_source",
              "import_internal_key",
@@ -77805,7 +77805,7 @@
            "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
            "title": "Building"
           },
-          "closure_reason": {
+          "end_reason": {
            "anyOf": [
             {
              "type": "string"
@@ -77814,8 +77814,8 @@
              "type": "null"
             }
            ],
-           "description": "Why the unit was closed (unit.archive).",
-           "title": "Closure reason"
+           "description": "Why the unit ended (unit.archive).",
+           "title": "End reason"
           },
           "ewid": {
            "anyOf": [
@@ -78013,11 +78013,11 @@
               "let",
               "notice",
               "pending",
-              "closed"
+              "ended"
              ],
              "type": "string",
              "x-atrion-labels": {
-              "closed": "Closed",
+              "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
               "pending": "Lease on its way",
@@ -78028,7 +78028,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -78287,7 +78287,7 @@
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",
-          "closure_reason",
+          "end_reason",
           "active",
           "import_source",
           "import_internal_key",
@@ -78444,7 +78444,7 @@
            "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
            "title": "Building"
           },
-          "closure_reason": {
+          "end_reason": {
            "anyOf": [
             {
              "type": "string"
@@ -78453,8 +78453,8 @@
              "type": "null"
             }
            ],
-           "description": "Why the unit was closed (unit.archive).",
-           "title": "Closure reason"
+           "description": "Why the unit ended (unit.archive).",
+           "title": "End reason"
           },
           "ewid": {
            "anyOf": [
@@ -78652,11 +78652,11 @@
               "let",
               "notice",
               "pending",
-              "closed"
+              "ended"
              ],
              "type": "string",
              "x-atrion-labels": {
-              "closed": "Closed",
+              "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
               "pending": "Lease on its way",
@@ -78667,7 +78667,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -78926,7 +78926,7 @@
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",
-          "closure_reason",
+          "end_reason",
           "active",
           "import_source",
           "import_internal_key",
@@ -79423,7 +79423,7 @@
              "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
              "title": "Building"
             },
-            "closure_reason": {
+            "end_reason": {
              "anyOf": [
               {
                "type": "string"
@@ -79432,8 +79432,8 @@
                "type": "null"
               }
              ],
-             "description": "Why the unit was closed (unit.archive).",
-             "title": "Closure reason"
+             "description": "Why the unit ended (unit.archive).",
+             "title": "End reason"
             },
             "ewid": {
              "anyOf": [
@@ -79631,11 +79631,11 @@
                 "let",
                 "notice",
                 "pending",
-                "closed"
+                "ended"
                ],
                "type": "string",
                "x-atrion-labels": {
-                "closed": "Closed",
+                "ended": "Ended",
                 "let": "Let",
                 "notice": "Notice given",
                 "pending": "Lease on its way",
@@ -79646,7 +79646,7 @@
                "type": "null"
               }
              ],
-             "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+             "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
              "title": "Status"
             },
             "oto_id": {
@@ -79905,7 +79905,7 @@
             "vacancy_reason",
             "occupancy_state",
             "vacant_since",
-            "closure_reason",
+            "end_reason",
             "active",
             "import_source",
             "import_internal_key",
@@ -79964,7 +79964,7 @@
   },
   "/units/{id}/archive": {
    "post": {
-    "description": "Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed. Nothing is deleted. Only atrion Administrator.",
+    "description": "Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended. Nothing is deleted. Only atrion Administrator.",
     "operationId": "unit_archive",
     "parameters": [
      {
@@ -80113,7 +80113,7 @@
            "description": "Building of the unit: its id. Required except for outdoor unit types; when the property has exactly one building, it is taken.",
            "title": "Building"
           },
-          "closure_reason": {
+          "end_reason": {
            "anyOf": [
             {
              "type": "string"
@@ -80122,8 +80122,8 @@
              "type": "null"
             }
            ],
-           "description": "Why the unit was closed (unit.archive).",
-           "title": "Closure reason"
+           "description": "Why the unit ended (unit.archive).",
+           "title": "End reason"
           },
           "ewid": {
            "anyOf": [
@@ -80321,11 +80321,11 @@
               "let",
               "notice",
               "pending",
-              "closed"
+              "ended"
              ],
              "type": "string",
              "x-atrion-labels": {
-              "closed": "Closed",
+              "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
               "pending": "Lease on its way",
@@ -80336,7 +80336,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or closed.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -80595,7 +80595,7 @@
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",
-          "closure_reason",
+          "end_reason",
           "active",
           "import_source",
           "import_internal_key",
@@ -80637,7 +80637,7 @@
       ]
      }
     ],
-    "summary": "Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed.",
+    "summary": "Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended.",
     "tags": [
      "unit"
     ],

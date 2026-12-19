@@ -54,7 +54,7 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 | `street_read` | lecture | atrion User | Lit une rue de la Poste par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lecture | atrion User | Recherche des rues par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | écriture | atrion User | Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
-| `unit_archive` | écriture | atrion Administrator | Supprime un objet à partir d'un jour avec un motif et l'archive : son occupation se termine la veille et son statut est supprimé. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
+| `unit_archive` | écriture | atrion Administrator | Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut est terminé. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
 | `unit_create` | écriture | atrion User | Crée un objet. ([REST](../../api/referenz/stammdaten/unit_create.md)) |
 | `unit_create_many` | écriture | atrion User | Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex. ([REST](../../api/referenz/stammdaten/unit_create_many.md)) |
 | `unit_read` | lecture | atrion User | Lit un objet par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
