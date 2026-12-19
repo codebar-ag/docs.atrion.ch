@@ -37,6 +37,7 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
 | `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden atrion-Instanz auf |
+| `scripts/demo_db.py` | Baut die Demodatenbank auf, sichert ihren Stand und setzt sie vor jedem Lauf zurück |
 | `scripts/upload_vimeo.py` | Lädt geänderte Videos auf Vimeo und bettet sie ein |
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
@@ -107,6 +108,15 @@ python scripts/capture_screenshots.py filtern      # eine Seite gezielt neu
 ```
 
 Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Zugangsdaten nur über Umgebungsvariablen, nie ins Repo.
+
+Jeder Lauf ändert die Demodatenbank. Damit alle Läufe und alle Sprachen dieselben Daten zeigen, startet jeder Lauf vom selben gesicherten Stand:
+
+```bash
+python scripts/demo_db.py aufbauen        # einmal: Datenbank neu, Module, seed_docs_db.py, Stand sichern
+python scripts/demo_db.py zuruecksetzen   # vor jedem Lauf und vor jeder Sprache
+```
+
+Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleich mit: Mit `BEFUNDE=/tmp/befunde.md` schreibt er Fehlermeldungen, JavaScript- und Serverfehler, nicht übersetzte Texte, die Anrede «Sie» und «ß» in eine Liste. Wie man die Liste und die Bilder auswertet, steht im Skill `.claude/skills/atrion-screenshots/SKILL.md`.
 
 ### Nur Geändertes neu aufnehmen
 
