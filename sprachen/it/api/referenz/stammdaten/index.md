@@ -115,4 +115,9 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**unit_update** `PATCH /units/{id}` Modifica campi dell'oggetto.](unit_update.md)
 [**unit_archive** `POST /units/{id}/archive` Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il giorno prima e il suo stato è terminato.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo.](occupancy_split_vacancy.md)
+[**unit_ownership_search** `GET /unit_ownerships` Cerca i proprietari degli oggetti per filtro, testo libero e ordinamento.](unit_ownership_search.md)
+[**unit_ownership_create** `POST /unit_ownerships` Crea un proprietario di un oggetto.](unit_ownership_create.md)
+[**unit_ownership_read** `GET /unit_ownerships/{id}` Legge un proprietario di un oggetto tramite il suo id, con tutti i campi che l'API mostra.](unit_ownership_read.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria.](unit_ownership_correct.md)
+[**unit_ownership_end** `POST /unit_ownerships/{id}/end` Cambia il proprietario di un oggetto in proprietà per piani: termina la proprietà in un giorno con un motivo, eventualmente con il successore dal giorno seguente.](unit_ownership_end.md)
 </div>

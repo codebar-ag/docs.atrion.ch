@@ -60,3 +60,8 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 | `unit_read` | lecture | atrion User | Lit un objet par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | lecture | atrion User | Recherche les objets par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | écriture | atrion User | Modifie des champs de l'objet. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | écriture | atrion Administrator | Corrige la part, les dates ou le motif de fin d'une propriété d'objet saisie de façon erronée, avec une note obligatoire. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | écriture | atrion User | Crée un propriétaire d'un objet. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | écriture | atrion User | Change le propriétaire d'un objet en propriété par étages : termine la propriété à une date avec un motif, éventuellement avec le successeur dès le lendemain. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | lecture | atrion User | Lit un propriétaire d'un objet par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | lecture | atrion User | Recherche les propriétaires des objets par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

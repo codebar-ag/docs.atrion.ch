@@ -115,4 +115,9 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**unit_update** `PATCH /units/{id}` Ändert Felder des Objekts.](unit_update.md)
 [**unit_archive** `POST /units/{id}/archive` Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt.](occupancy_split_vacancy.md)
+[**unit_ownership_search** `GET /unit_ownerships` Sucht Eigentümer der Objekte nach Filter, Freitext und Sortierung.](unit_ownership_search.md)
+[**unit_ownership_create** `POST /unit_ownerships` Legt einen Eigentümer eines Objekts an.](unit_ownership_create.md)
+[**unit_ownership_read** `GET /unit_ownerships/{id}` Liest einen Eigentümer eines Objekts über die Id, mit allen Feldern, die die API zeigt.](unit_ownership_read.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums an einem Objekt, mit einer Pflichtnotiz.](unit_ownership_correct.md)
+[**unit_ownership_end** `POST /unit_ownerships/{id}/end` Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentum an einem Tag mit einem Grund, optional mit der Nachfolge ab dem Folgetag.](unit_ownership_end.md)
 </div>

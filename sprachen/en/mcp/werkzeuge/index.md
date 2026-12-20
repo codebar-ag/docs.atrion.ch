@@ -5,12 +5,12 @@ description: "All atrion MCP tools by area, generated from the OpenAPI descripti
 
 # MCP tools
 
-atrion offers 103 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
+atrion offers 108 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
 
 <div class="atrion-karten" markdown>
 [**Mandates** 8 tools. Create, search and change mandates and take them through their life cycle.](mandate.md)
 [**Parties and memberships** 12 tools. Parties (person, company, community) and their members with role and share.](parteien.md)
 [**Contacts, addresses and relations** 19 tools. People and companies with their further addresses and the relations between them, for example a deputyship.](kontakte.md)
 [**Management units, teams and users** 13 tools. Management units, teams and which people work for which management unit (Permissions app).](berechtigungen.md)
-[**Master data** 51 tools. The selection lists. Locked lists are only available for reading through REST.](stammdaten.md)
+[**Master data** 56 tools. The selection lists. Locked lists are only available for reading through REST.](stammdaten.md)
 </div>

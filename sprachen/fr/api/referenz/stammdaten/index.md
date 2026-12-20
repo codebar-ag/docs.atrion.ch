@@ -115,4 +115,9 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**unit_update** `PATCH /units/{id}` Modifie des champs de l'objet.](unit_update.md)
 [**unit_archive** `POST /units/{id}/archive` Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut est terminé.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif.](occupancy_split_vacancy.md)
+[**unit_ownership_search** `GET /unit_ownerships` Recherche les propriétaires des objets par filtre, texte libre et tri.](unit_ownership_search.md)
+[**unit_ownership_create** `POST /unit_ownerships` Crée un propriétaire d'un objet.](unit_ownership_create.md)
+[**unit_ownership_read** `GET /unit_ownerships/{id}` Lit un propriétaire d'un objet par son id, avec tous les champs que l'API affiche.](unit_ownership_read.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrige la part, les dates ou le motif de fin d'une propriété d'objet saisie de façon erronée, avec une note obligatoire.](unit_ownership_correct.md)
+[**unit_ownership_end** `POST /unit_ownerships/{id}/end` Change le propriétaire d'un objet en propriété par étages : termine la propriété à une date avec un motif, éventuellement avec le successeur dès le lendemain.](unit_ownership_end.md)
 </div>

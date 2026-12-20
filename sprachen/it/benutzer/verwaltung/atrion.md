@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: df5c0f8
+quelle: 5a95c28
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -49,6 +49,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
 | [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto |
 | [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanziamento** dell'immobile, solo a titolo informativo |
+| [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › Patrimonio immobiliare › Proprietari degli oggetti** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
@@ -87,6 +88,6 @@ atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda prin
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze, cancellare ipoteche e sovrascritture di chiavi registrate per errore, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze e proprietari di oggetti, cancellare ipoteche e sovrascritture di chiavi registrate per errore, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

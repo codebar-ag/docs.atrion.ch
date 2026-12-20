@@ -52,6 +52,26 @@ Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come pro
 
 Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
+## Proprietà per piani
+
+Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la comunione dei comproprietari per piani possiede l'immobile e ogni oggetto ha inoltre i propri proprietari. La quota di valore resta sull'oggetto (scheda **Chiavi**); insieme le quote di valore di un immobile sommano a 1000 ‰.
+
+**Nell'oggetto**, scheda **Proprietari**:
+
+- **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota**, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per un dodicesimo. In ogni giorno le quote di un oggetto sommano al massimo a 100 %.
+- **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
+- **Correggi** (atrion Administrator): quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
+
+I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **Patrimonio immobiliare › Proprietari degli oggetti**, con i filtri **Valido oggi** e **Ci abita**.
+
+**Nell'immobile**, scheda **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
+
+**I membri della comunione dei comproprietari per piani** non li gestisci a mano: derivano dai proprietari degli oggetti. Chi possiede un oggetto diventa membro quel giorno; chi non ne possiede più nessuno esce, con il motivo vendita. La parte indica da dove vengono i suoi membri e atrion rifiuta le modifiche manuali.
+
+- Quando l'immobile termina, terminano anche i proprietari dei suoi oggetti. Quando un oggetto viene archiviato, i suoi proprietari terminano il giorno prima.
+- Una parte che possiede un oggetto non si può archiviare.
+- Tramite l'interfaccia: `unit_ownership_search` (con `at` per la data di riferimento), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (con successore) e `unit_ownership_correct` (atrion Administrator).
+
 ## Finanziamento
 
 Nella scheda **Finanziamento** dell'immobile registri le sue ipoteche, solo a titolo informativo: atrion non contabilizza nulla. Ogni ipoteca è una riga con **Mutuante** (una parte, per esempio la banca), **Tipo** (ipoteca a tasso fisso, ipoteca variabile o ipoteca SARON), **Importo**, **Tasso d’interesse (%)**, **Dal** e **Fino al**, oltre a **Termine di disdetta (mesi)**, **Pegno immobiliare** e **Osservazione**. Sotto l'elenco trovi la somma degli importi e **Ipoteche oggi**: la somma delle ipoteche in corso oggi.

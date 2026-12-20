@@ -115,4 +115,9 @@ The selection lists. Locked lists are only available for reading through REST.
 [**unit_update** `PATCH /units/{id}` Changes fields of a unit.](unit_update.md)
 [**unit_archive** `POST /units/{id}/archive` Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts.](occupancy_split_vacancy.md)
+[**unit_ownership_search** `GET /unit_ownerships` Searches unit ownerships by filter, free text and sort.](unit_ownership_search.md)
+[**unit_ownership_create** `POST /unit_ownerships` Creates a owner of a unit.](unit_ownership_create.md)
+[**unit_ownership_read** `GET /unit_ownerships/{id}` Reads one owner of a unit by its id with all fields the API shows.](unit_ownership_read.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note.](unit_ownership_correct.md)
+[**unit_ownership_end** `POST /unit_ownerships/{id}/end` Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day.](unit_ownership_end.md)
 </div>

@@ -158,6 +158,9 @@ BEGRIFFE = {
     "allocation key": {"de": ("einen Verteilschlüssel", "des Verteilschlüssels", "Verteilschlüssel", "Verteilschlüssel"),
                        "fr": ("une clé de répartition", "de la clé de répartition", "clé de répartition", "les clés de répartition"),
                        "it": ("una chiave di ripartizione", "della chiave di ripartizione", "chiave di ripartizione", "le chiavi di ripartizione")},
+    "owner of a unit": {"de": ("einen Eigentümer eines Objekts", "des Eigentümers eines Objekts", "Eigentümer eines Objekts", "Eigentümer der Objekte"),
+                        "fr": ("un propriétaire d'un objet", "du propriétaire d'un objet", "propriétaire d'un objet", "les propriétaires des objets"),
+                        "it": ("un proprietario di un oggetto", "del proprietario di un oggetto", "proprietario di un oggetto", "i proprietari degli oggetti")},
 }
 # Mehrzahl in "Searches … by filter" → Begriff
 MEHRZAHL = {
@@ -181,6 +184,7 @@ MEHRZAHL = {
     "master unit types": "unit type", "master unit usages": "unit usage", "master vacancy reasons": "vacancy reason",
     "master mortgage types": "kind of mortgage",
     "master allocation keys": "allocation key",
+    "unit ownerships": "owner of a unit",
 }
 _B = "|".join(sorted((re.escape(b) for b in BEGRIFFE), key=len, reverse=True))
 _M = "|".join(sorted((re.escape(b) for b in MEHRZAHL), key=len, reverse=True))

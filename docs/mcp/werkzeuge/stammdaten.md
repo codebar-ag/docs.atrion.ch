@@ -60,3 +60,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 | `unit_read` | lesend | atrion User | Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | lesend | atrion User | Sucht Objekte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | schreibend | atrion User | Ändert Felder des Objekts. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | schreibend | atrion Administrator | Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums an einem Objekt, mit einer Pflichtnotiz. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | schreibend | atrion User | Legt einen Eigentümer eines Objekts an. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | schreibend | atrion User | Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentum an einem Tag mit einem Grund, optional mit der Nachfolge ab dem Folgetag. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | lesend | atrion User | Liest einen Eigentümer eines Objekts über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | lesend | atrion User | Sucht Eigentümer der Objekte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

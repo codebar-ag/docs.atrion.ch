@@ -52,6 +52,26 @@ Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie co
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
+## Propriété par étages
+
+Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**, la communauté des propriétaires par étages possède l'immeuble et chaque objet a en plus ses propres propriétaires. La quote-part reste sur l'objet (onglet **Clés**) ; ensemble, les quotes-parts d'un immeuble totalisent 1000 ‰.
+
+**Dans l'objet**, onglet **Propriétaires** :
+
+- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %.
+- **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
+- **Corriger** (atrion Administrator) : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
+
+Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **Parc immobilier › Propriétaires des objets**, avec les filtres **Valable aujourd'hui** et **Y habite**.
+
+**Dans l'immeuble**, onglet **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
+
+**Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
+
+- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin la veille.
+- Une partie qui possède un objet ne peut pas être archivée.
+- Via l'interface : `unit_ownership_search` (avec `at` pour la date de référence), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (avec successeur) et `unit_ownership_correct` (atrion Administrator).
+
 ## Financement
 
 Dans l'onglet **Financement** de l'immeuble, vous saisissez ses hypothèques, à titre d'information seulement : atrion ne comptabilise rien. Chaque hypothèque est une ligne avec **Prêteur** (une partie, par exemple la banque), **Type** (hypothèque à taux fixe, hypothèque variable ou hypothèque SARON), **Montant**, **Taux d’intérêt (%)**, **Dès** et **Jusqu'au**, ainsi que **Délai de résiliation (mois)**, **Gage immobilier** et **Remarque**. Sous la liste figurent le total des montants et **Hypothèques aujourd’hui** : le total des hypothèques en cours aujourd'hui.

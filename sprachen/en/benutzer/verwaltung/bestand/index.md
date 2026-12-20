@@ -52,6 +52,26 @@ In the tab **Ownership structure** of the property, **Add party as owner** recor
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
+## Condominium
+
+If the property belongs to a mandate of the type **Condominium**, the community of condominium owners owns the property, and each unit also has owners of its own. The value quota stays on the unit (**Keys** tab); together the value quotas of a property add up to 1000 ‰.
+
+**In the unit**, **Owners** tab:
+
+- **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %.
+- **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
+- **Correct** (atrion Administrator): share and dates of an entry captured by mistake, with a **Correction note** for the history.
+
+Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Portfolio › Owners of the units**, with the filters **Valid today** and **Lives there**.
+
+**In the property**, **Condominium units** tab: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
+
+**The members of the community of condominium owners** are not maintained by hand: they follow from the owners of the units. Whoever owns a unit becomes a member on that day; whoever no longer owns one leaves, with the reason sale. The party says where its members come from, and atrion refuses changes by hand.
+
+- When the property ends, the owners of its units end too. When a unit is archived, its owners end the day before.
+- A party that owns a unit cannot be archived.
+- Through the interface: `unit_ownership_search` (with `at` for the reference date), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (with successor) and `unit_ownership_correct` (atrion Administrator).
+
 ## Financing
 
 In the **Financing** tab of the property you record its mortgages, for information only: atrion books nothing. Each mortgage is a line with **Lender** (a party, for example the bank), **Kind** (fixed-rate mortgage, variable mortgage or SARON mortgage), **Amount**, **Interest rate (%)**, **From** and **Until**, plus **Notice period (months)**, **Collateral** and **Note**. Below the list you see the total of the amounts and **Mortgages today**: the total of the mortgages running today.
