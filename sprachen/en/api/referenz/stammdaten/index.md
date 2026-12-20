@@ -55,6 +55,8 @@ The selection lists. Locked lists are only available for reading through REST.
 [**master_membership_end_reason_read** `GET /master_membership_end_reasons/{id}` Reads one membership end reason by its id with all fields the API shows.](master_membership_end_reason_read.md)
 [**master_membership_role_search** `GET /master_membership_roles` Searches master membership roles by filter, free text and sort.](master_membership_role_search.md)
 [**master_membership_role_read** `GET /master_membership_roles/{id}` Reads one membership role by its id with all fields the API shows.](master_membership_role_read.md)
+[**master_mortgage_type_search** `GET /master_mortgage_types` Searches master mortgage types by filter, free text and sort.](master_mortgage_type_search.md)
+[**master_mortgage_type_read** `GET /master_mortgage_types/{id}` Reads one kind of mortgage by its id with all fields the API shows.](master_mortgage_type_read.md)
 [**master_notification_channel_search** `GET /master_notification_channels` Searches master notification channels by filter, free text and sort.](master_notification_channel_search.md)
 [**master_notification_channel_read** `GET /master_notification_channels/{id}` Reads one notification channel by its id with all fields the API shows.](master_notification_channel_read.md)
 [**master_ownership_form_search** `GET /master_ownership_forms` Searches master ownership forms by filter, free text and sort.](master_ownership_form_search.md)

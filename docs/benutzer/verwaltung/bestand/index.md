@@ -38,6 +38,16 @@ Im Reiter **Eigentumsverhältnisse** der Liegenschaft erfasst du mit **Partei al
 
 Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
 
+## Finanzierung
+
+Im Reiter **Finanzierung** der Liegenschaft hältst du ihre Hypotheken fest, nur zur Information: atrion bucht dabei nichts. Jede Hypothek ist eine Zeile mit **Geldgeber** (eine Partei, zum Beispiel die Bank), **Art** (Festhypothek, variable Hypothek oder SARON-Hypothek), **Betrag**, **Zinssatz (%)**, **Ab** und **Bis**, dazu **Kündigungsfrist (Monate)**, **Grundpfand** und **Bemerkung**. Unter der Liste steht die Summe der Beträge, daneben **Hypotheken heute**: die Summe der Hypotheken, die heute laufen.
+
+- Eine zurückbezahlte oder abgelöste Hypothek bekommt ein Datum **Bis**. Sie bleibt grau in der Liste, so bleibt der Verlauf erhalten.
+- Der Betrag muss grösser als 0 sein, der Zinssatz liegt zwischen -5 und 25 %, die Kündigungsfrist ist nicht negativ, und **Bis** liegt nicht vor **Ab**. Ohne Kündigungsfrist bleibt das Feld leer.
+- Hypotheken erfassen und ändern darfst du als atrion User, solange die Liegenschaft im Entwurf oder aktiv ist. Eine Fehlerfassung löscht nur ein atrion Administrator. Du siehst nur die Hypotheken der Mandate, die du sehen darfst.
+- Zins und Amortisation kommen später mit der Buchhaltung.
+- Über die Schnittstelle: `property_update` mit `mortgages`. Einträge mit `id` ändern eine Hypothek, Einträge ohne `id` kommen dazu; die Schnittstelle löscht keine Hypothek. Die Arten liest du mit `master_mortgage_type_search`.
+
 ## Leerstand und Belegung
 
 Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. Solange es keine Mietverträge gibt, ist das ein **Leerstand** mit Grund: Erstvermietung, Umbau, Leerstand, nicht vermietbar oder Eigennutzung. Beim Anlegen beginnt der erste Leerstand am Beginn der Liegenschaft (im Entwurf) oder heute; der Grund ist «Leerstand», bei einem Neubau wählst du «Erstvermietung».

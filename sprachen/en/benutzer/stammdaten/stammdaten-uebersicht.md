@@ -50,6 +50,7 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Portfolio | Forms of ownership | Sole ownership, co-ownership, condominium and more | no |
 | Portfolio | Kinds of ancillary rooms | Cellar compartment, attic compartment and more | no |
 | Portfolio | Kinds of external numbers | Meter reading, electricity, gas, water, fibre (OTO) | no |
+| Portfolio | Kinds of mortgages | Fixed-rate mortgage, variable mortgage, SARON mortgage; for the **Financing** tab of the property | no |
 | Portfolio | Property types | Residential, commercial, mixed and more | no |
 | Portfolio | Shared facilities | Laundry room, bicycle cellar, garden and more | no |
 | Portfolio | Unit types | Apartment, office, parking space and more | no |

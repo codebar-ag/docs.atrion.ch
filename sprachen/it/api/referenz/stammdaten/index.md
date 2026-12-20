@@ -55,6 +55,8 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**master_membership_end_reason_read** `GET /master_membership_end_reasons/{id}` Legge un motivo della fine dell'appartenenza tramite il suo id, con tutti i campi che l'API mostra.](master_membership_end_reason_read.md)
 [**master_membership_role_search** `GET /master_membership_roles` Cerca i ruoli nelle parti per filtro, testo libero e ordinamento.](master_membership_role_search.md)
 [**master_membership_role_read** `GET /master_membership_roles/{id}` Legge un ruolo nella parte tramite il suo id, con tutti i campi che l'API mostra.](master_membership_role_read.md)
+[**master_mortgage_type_search** `GET /master_mortgage_types` Cerca i tipi di ipoteche per filtro, testo libero e ordinamento.](master_mortgage_type_search.md)
+[**master_mortgage_type_read** `GET /master_mortgage_types/{id}` Legge un tipo di ipoteca tramite il suo id, con tutti i campi che l'API mostra.](master_mortgage_type_read.md)
 [**master_notification_channel_search** `GET /master_notification_channels` Cerca i canali di notifica per filtro, testo libero e ordinamento.](master_notification_channel_search.md)
 [**master_notification_channel_read** `GET /master_notification_channels/{id}` Legge un canale di notifica tramite il suo id, con tutti i campi che l'API mostra.](master_notification_channel_read.md)
 [**master_ownership_form_search** `GET /master_ownership_forms` Cerca le forme di proprietà per filtro, testo libero e ordinamento.](master_ownership_form_search.md)

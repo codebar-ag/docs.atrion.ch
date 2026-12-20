@@ -38,6 +38,16 @@ In the tab **Ownership structure** of the property, **Add party as owner** recor
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
+## Financing
+
+In the **Financing** tab of the property you record its mortgages, for information only: atrion books nothing. Each mortgage is a line with **Lender** (a party, for example the bank), **Kind** (fixed-rate mortgage, variable mortgage or SARON mortgage), **Amount**, **Interest rate (%)**, **From** and **Until**, plus **Notice period (months)**, **Collateral** and **Note**. Below the list you see the total of the amounts and **Mortgages today**: the total of the mortgages running today.
+
+- A mortgage that is repaid or replaced gets an **Until** date. It stays in the list in grey, so the history is kept.
+- The amount must be greater than 0, the interest rate lies between -5 and 25 %, the notice period is not negative, and **Until** is not before **From**. Without a notice period the field stays empty.
+- As an atrion User you add and change mortgages while the property is in draft or active. Only an atrion Administrator deletes one captured by mistake. You only see the mortgages of the mandates you may see.
+- Interest and amortisation come later with accounting.
+- Through the interface: `property_update` with `mortgages`. Entries with `id` change a mortgage, entries without `id` are added; the interface never deletes a mortgage. You read the kinds with `master_mortgage_type_search`.
+
 ## Vacancy and occupancy
 
 From its creation until it is closed, every unit is occupied exactly once every day. As long as there are no leases, that is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting».

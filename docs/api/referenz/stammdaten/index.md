@@ -55,6 +55,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**master_membership_end_reason_read** `GET /master_membership_end_reasons/{id}` Liest einen Grund für das Ende einer Mitgliedschaft über die Id, mit allen Feldern, die die API zeigt.](master_membership_end_reason_read.md)
 [**master_membership_role_search** `GET /master_membership_roles` Sucht Rollen in Parteien nach Filter, Freitext und Sortierung.](master_membership_role_search.md)
 [**master_membership_role_read** `GET /master_membership_roles/{id}` Liest eine Rolle in der Partei über die Id, mit allen Feldern, die die API zeigt.](master_membership_role_read.md)
+[**master_mortgage_type_search** `GET /master_mortgage_types` Sucht Arten von Hypotheken nach Filter, Freitext und Sortierung.](master_mortgage_type_search.md)
+[**master_mortgage_type_read** `GET /master_mortgage_types/{id}` Liest eine Art von Hypothek über die Id, mit allen Feldern, die die API zeigt.](master_mortgage_type_read.md)
 [**master_notification_channel_search** `GET /master_notification_channels` Sucht Zustellwege nach Filter, Freitext und Sortierung.](master_notification_channel_search.md)
 [**master_notification_channel_read** `GET /master_notification_channels/{id}` Liest einen Zustellweg über die Id, mit allen Feldern, die die API zeigt.](master_notification_channel_read.md)
 [**master_ownership_form_search** `GET /master_ownership_forms` Sucht Eigentumsformen nach Filter, Freitext und Sortierung.](master_ownership_form_search.md)

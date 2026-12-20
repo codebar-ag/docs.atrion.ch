@@ -53,6 +53,7 @@ Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion Us
 | Parc immobilier | Types d'immeuble | Habitation, commerce, mixte et plus | non |
 | Parc immobilier | Types d'objet | Appartement, bureau, place de parc et plus | non |
 | Parc immobilier | Types de numéros externes | Relevé, électricité, gaz, eau, fibre optique (OTO) | non |
+| Parc immobilier | Types d’hypothèques | Hypothèque à taux fixe, hypothèque variable, hypothèque SARON ; pour l'onglet **Financement** de l'immeuble | non |
 | Parc immobilier | Usage commun | Buanderie, local à vélos, jardin et plus | non |
 | Parc immobilier | Utilisations | À quoi sert un objet | non |
 

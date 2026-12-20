@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 8626afc
+quelle: 82dc362
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -47,6 +47,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Numéros externes** de l'objet |
+| [Hypothèques d'un immeuble](bestand/index.md#financement) | Onglet **Financement** de l'immeuble, à titre d'information |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, filtres **Sans EGID** et **Sans EWID** dans le **Parc immobilier** |
 | [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
 | [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Autorisations › Qui voit quoi**, la page d'accueil de l'app |
@@ -85,6 +86,6 @@ atrion saute les numéros déjà attribués. L'entreprise qui gère est l'entrep
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations, supprimer des hypothèques saisies par erreur, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Avec atrion, le compte de l'administration reçoit aussi **Audit : Administration**, afin de voir tout l'audit avec sa configuration. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

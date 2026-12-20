@@ -38,6 +38,16 @@ Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come pro
 
 Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
+## Finanziamento
+
+Nella scheda **Finanziamento** dell'immobile registri le sue ipoteche, solo a titolo informativo: atrion non contabilizza nulla. Ogni ipoteca è una riga con **Mutuante** (una parte, per esempio la banca), **Tipo** (ipoteca a tasso fisso, ipoteca variabile o ipoteca SARON), **Importo**, **Tasso d’interesse (%)**, **Dal** e **Fino al**, oltre a **Termine di disdetta (mesi)**, **Pegno immobiliare** e **Osservazione**. Sotto l'elenco trovi la somma degli importi e **Ipoteche oggi**: la somma delle ipoteche in corso oggi.
+
+- Un'ipoteca rimborsata o sostituita riceve una data **Fino al**. Resta in grigio nell'elenco, così lo storico rimane.
+- L'importo deve essere maggiore di 0, il tasso d'interesse è compreso tra -5 e 25 %, il termine di disdetta non è negativo e **Fino al** non precede **Dal**. Senza termine di disdetta il campo resta vuoto.
+- Come atrion User registri e modifichi le ipoteche finché l'immobile è in bozza o attivo. Solo un atrion Administrator cancella una registrazione errata. Vedi solo le ipoteche dei mandati che puoi vedere.
+- Interessi e ammortamento arriveranno più tardi con la contabilità.
+- Tramite l'interfaccia: `property_update` con `mortgages`. Le voci con `id` modificano un'ipoteca, quelle senza `id` vengono aggiunte; l'interfaccia non cancella alcuna ipoteca. I tipi li leggi con `master_mortgage_type_search`.
+
 ## Sfitto e occupazione
 
 Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta ogni giorno. Finché non ci sono contratti di locazione, si tratta di uno **sfitto** con un motivo: prima locazione, ristrutturazione, sfitto, non affittabile o uso proprio. Il primo sfitto inizia con l'immobile (in bozza) oppure oggi; il motivo è «sfitto», per una nuova costruzione scegli «prima locazione».

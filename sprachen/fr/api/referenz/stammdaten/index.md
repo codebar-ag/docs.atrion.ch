@@ -55,6 +55,8 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**master_membership_end_reason_read** `GET /master_membership_end_reasons/{id}` Lit un motif de fin d'affiliation par son id, avec tous les champs que l'API affiche.](master_membership_end_reason_read.md)
 [**master_membership_role_search** `GET /master_membership_roles` Recherche les rôles dans les parties par filtre, texte libre et tri.](master_membership_role_search.md)
 [**master_membership_role_read** `GET /master_membership_roles/{id}` Lit un rôle dans la partie par son id, avec tous les champs que l'API affiche.](master_membership_role_read.md)
+[**master_mortgage_type_search** `GET /master_mortgage_types` Recherche les types d'hypothèques par filtre, texte libre et tri.](master_mortgage_type_search.md)
+[**master_mortgage_type_read** `GET /master_mortgage_types/{id}` Lit un type d'hypothèque par son id, avec tous les champs que l'API affiche.](master_mortgage_type_read.md)
 [**master_notification_channel_search** `GET /master_notification_channels` Recherche les canaux de notification par filtre, texte libre et tri.](master_notification_channel_search.md)
 [**master_notification_channel_read** `GET /master_notification_channels/{id}` Lit un canal de notification par son id, avec tous les champs que l'API affiche.](master_notification_channel_read.md)
 [**master_ownership_form_search** `GET /master_ownership_forms` Recherche les formes de propriété par filtre, texte libre et tri.](master_ownership_form_search.md)

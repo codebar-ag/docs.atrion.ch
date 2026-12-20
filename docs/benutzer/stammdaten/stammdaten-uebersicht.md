@@ -47,6 +47,7 @@ Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion
 | Parteien | Parteiarten | Person, Firma oder Gemeinschaft | nein |
 | Parteien | Rollen in der Partei | Rolle eines Mitglieds, zum Beispiel Erbe oder Vertreter | nein |
 | Portfolio | Arten externer Nummern | Ablesung, Strom, Gas, Wasser, Glasfaser (OTO) | nein |
+| Portfolio | Arten von Hypotheken | Festhypothek, variable Hypothek, SARON-Hypothek; für den Reiter **Finanzierung** der Liegenschaft | nein |
 | Portfolio | Arten von Nebenräumen | Kellerabteil, Estrichabteil und weitere | nein |
 | Portfolio | Eigentumsformen | Alleineigentum, Miteigentum, Stockwerkeigentum und weitere | nein |
 | Portfolio | Geschosse | Geschoss eines Objekts | nein |

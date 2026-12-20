@@ -40828,6 +40828,394 @@
         "x-atrion-version": 1
       }
     },
+    "/master_mortgage_types": {
+      "get": {
+        "description": "Searches master mortgage types by filter, free text and sort. Returns one page and a cursor for the next.",
+        "operationId": "master_mortgage_type_search",
+        "parameters": [
+          {
+            "description": "Version of the operation; default the latest. The answer names the version used.",
+            "in": "header",
+            "name": "atrion-Version",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on code; other operators as filter[code][<operator>]: =, in. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[code]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[name]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[active]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Free text, searched in the name of the kind of mortgage.",
+            "in": "query",
+            "name": "text",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Field to sort by; a leading minus sorts descending.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "id",
+              "enum": [
+                "code",
+                "-code",
+                "name",
+                "-name",
+                "sequence",
+                "-sequence",
+                "id",
+                "-id"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+                "-code": "-code",
+                "-id": "-id",
+                "-name": "-name",
+                "-sequence": "-sequence",
+                "code": "code",
+                "id": "id",
+                "name": "name",
+                "sequence": "sequence"
+              }
+            }
+          },
+          {
+            "description": "Entries per page, at most 200.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page, to get the next one.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 500,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "description": "The kind of mortgage entries found.",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "active": {
+                            "description": "Active",
+                            "title": "Active",
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+                            "title": "Code"
+                          },
+                          "id": {
+                            "description": "Id of the kind of mortgage.",
+                            "minimum": 1,
+                            "title": "ID",
+                            "type": "integer"
+                          },
+                          "locked": {
+                            "description": "Delivered with atrion and read-only.",
+                            "title": "Locked",
+                            "type": "boolean"
+                          },
+                          "name": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Name",
+                            "title": "Name"
+                          },
+                          "sequence": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Sequence",
+                            "title": "Sequence"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "sequence",
+                          "active",
+                          "locked"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "next_cursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Cursor of the next page, null on the last.",
+                      "title": "Next cursor"
+                    },
+                    "total": {
+                      "description": "Number of entries matching, over all pages.",
+                      "title": "Total",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "atrion"
+            ]
+          }
+        ],
+        "summary": "Searches master mortgage types by filter, free text and sort.",
+        "tags": [
+          "master_mortgage_type"
+        ],
+        "x-atrion-group": "atrion_base.group_user",
+        "x-atrion-operation": "master_mortgage_type.search",
+        "x-atrion-read-only": true,
+        "x-atrion-version": 1
+      }
+    },
+    "/master_mortgage_types/{id}": {
+      "get": {
+        "description": "Reads one kind of mortgage by its id with all fields the API shows.",
+        "operationId": "master_mortgage_type_read",
+        "parameters": [
+          {
+            "description": "Version of the operation; default the latest. The answer names the version used.",
+            "in": "header",
+            "name": "atrion-Version",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Id of the record.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "active": {
+                      "description": "Active",
+                      "title": "Active",
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+                      "title": "Code"
+                    },
+                    "id": {
+                      "description": "Id of the kind of mortgage.",
+                      "minimum": 1,
+                      "title": "ID",
+                      "type": "integer"
+                    },
+                    "locked": {
+                      "description": "Delivered with atrion and read-only.",
+                      "title": "Locked",
+                      "type": "boolean"
+                    },
+                    "name": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Name",
+                      "title": "Name"
+                    },
+                    "sequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Sequence",
+                      "title": "Sequence"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "sequence",
+                    "active",
+                    "locked"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "atrion"
+            ]
+          }
+        ],
+        "summary": "Reads one kind of mortgage by its id with all fields the API shows.",
+        "tags": [
+          "master_mortgage_type"
+        ],
+        "x-atrion-group": "atrion_base.group_user",
+        "x-atrion-operation": "master_mortgage_type.read",
+        "x-atrion-read-only": true,
+        "x-atrion-version": 1
+      }
+    },
     "/master_notification_channels": {
       "get": {
         "description": "Searches master notification channels by filter, free text and sort. Returns one page and a cursor for the next.",
@@ -67889,6 +68277,138 @@
                             "description": "Market value in the currency of the mandate.",
                             "title": "Market value"
                           },
+                          "mortgages": {
+                            "description": "Mortgages of the property, running and ended.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "A mortgage on the property, information only: nothing is booked.",
+                              "properties": {
+                                "amount": {
+                                  "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "collateral": {
+                                  "anyOf": [
+                                    {
+                                      "maxLength": 200,
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Mortgage note or other security in the land register."
+                                },
+                                "date_end": {
+                                  "anyOf": [
+                                    {
+                                      "format": "date",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "End of the term; null without fixed term."
+                                },
+                                "date_start": {
+                                  "description": "Start of the mortgage; required for a new mortgage.",
+                                  "format": "date",
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "description": "Id of an existing mortgage to change; leave out for a new one.",
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                "interest_rate": {
+                                  "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                                  "maximum": 25,
+                                  "minimum": -5,
+                                  "type": "number"
+                                },
+                                "lender": {
+                                  "additionalProperties": false,
+                                  "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                                  "properties": {
+                                    "id": {
+                                      "description": "Id of the linked record.",
+                                      "format": "uuid",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "Display name of the linked record.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.party"
+                                },
+                                "note": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Note."
+                                },
+                                "notice_months": {
+                                  "anyOf": [
+                                    {
+                                      "minimum": 0,
+                                      "type": "integer"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Notice period in months, without fixed term."
+                                },
+                                "type": {
+                                  "additionalProperties": false,
+                                  "description": "Kind of mortgage.",
+                                  "properties": {
+                                    "code": {
+                                      "description": "Fixed code of the value.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "description": "Id of the value.",
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "description": "Label of the value.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "code",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.master.mortgage.type"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "lender",
+                                "type",
+                                "amount",
+                                "date_start"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
                           "municipality": {
                             "anyOf": [
                               {
@@ -68171,7 +68691,8 @@
                           "note",
                           "import_source",
                           "import_internal_key",
-                          "import_reference"
+                          "import_reference",
+                          "mortgages"
                         ],
                         "type": "object"
                       },
@@ -68527,6 +69048,131 @@
                     "description": "Market value in the currency of the mandate.",
                     "title": "Market value",
                     "type": "number"
+                  },
+                  "mortgages": {
+                    "description": "Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end.",
+                    "items": {
+                      "additionalProperties": false,
+                      "description": "A mortgage on the property, information only: nothing is booked.",
+                      "properties": {
+                        "amount": {
+                          "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        "collateral": {
+                          "anyOf": [
+                            {
+                              "maxLength": 200,
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Mortgage note or other security in the land register."
+                        },
+                        "date_end": {
+                          "anyOf": [
+                            {
+                              "format": "date",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "End of the term; null without fixed term."
+                        },
+                        "date_start": {
+                          "description": "Start of the mortgage; required for a new mortgage.",
+                          "format": "date",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Id of an existing mortgage to change; leave out for a new one.",
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        "interest_rate": {
+                          "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                          "maximum": 25,
+                          "minimum": -5,
+                          "type": "number"
+                        },
+                        "lender": {
+                          "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                          "format": "uuid",
+                          "type": "string",
+                          "x-atrion-resource": "atrion.party"
+                        },
+                        "note": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Note."
+                        },
+                        "notice_months": {
+                          "anyOf": [
+                            {
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Notice period in months, without fixed term."
+                        },
+                        "type": {
+                          "anyOf": [
+                            {
+                              "description": "Id of the value.",
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            {
+                              "description": "Code of the value.",
+                              "enum": [
+                                "fixed",
+                                "variable",
+                                "saron"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "description": "A value as the API shows it; only id counts.",
+                              "properties": {
+                                "id": {
+                                  "description": "Id of the value.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "type": "object"
+                            }
+                          ],
+                          "description": "Kind: id or code of atrion.master.mortgage.type (fixed, variable, saron); required for a new mortgage.",
+                          "x-atrion-labels": {
+                            "fixed": "Fixed-rate mortgage",
+                            "saron": "SARON mortgage",
+                            "variable": "Variable mortgage"
+                          },
+                          "x-atrion-resource": "atrion.master.mortgage.type"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
                   },
                   "name": {
                     "description": "Name of the property; «street number» when left out.",
@@ -69011,6 +69657,138 @@
                       "description": "Market value in the currency of the mandate.",
                       "title": "Market value"
                     },
+                    "mortgages": {
+                      "description": "Mortgages of the property, running and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A mortgage on the property, information only: nothing is booked.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "collateral": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Mortgage note or other security in the land register."
+                          },
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "End of the term; null without fixed term."
+                          },
+                          "date_start": {
+                            "description": "Start of the mortgage; required for a new mortgage.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing mortgage to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "interest_rate": {
+                            "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                            "maximum": 25,
+                            "minimum": -5,
+                            "type": "number"
+                          },
+                          "lender": {
+                            "additionalProperties": false,
+                            "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                            "properties": {
+                              "id": {
+                                "description": "Id of the linked record.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Display name of the linked record.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.party"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Note."
+                          },
+                          "notice_months": {
+                            "anyOf": [
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Notice period in months, without fixed term."
+                          },
+                          "type": {
+                            "additionalProperties": false,
+                            "description": "Kind of mortgage.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.mortgage.type"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "lender",
+                          "type",
+                          "amount",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "municipality": {
                       "anyOf": [
                         {
@@ -69293,7 +70071,8 @@
                     "note",
                     "import_source",
                     "import_internal_key",
-                    "import_reference"
+                    "import_reference",
+                    "mortgages"
                   ],
                   "type": "object"
                 }
@@ -69683,6 +70462,138 @@
                       "description": "Market value in the currency of the mandate.",
                       "title": "Market value"
                     },
+                    "mortgages": {
+                      "description": "Mortgages of the property, running and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A mortgage on the property, information only: nothing is booked.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "collateral": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Mortgage note or other security in the land register."
+                          },
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "End of the term; null without fixed term."
+                          },
+                          "date_start": {
+                            "description": "Start of the mortgage; required for a new mortgage.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing mortgage to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "interest_rate": {
+                            "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                            "maximum": 25,
+                            "minimum": -5,
+                            "type": "number"
+                          },
+                          "lender": {
+                            "additionalProperties": false,
+                            "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                            "properties": {
+                              "id": {
+                                "description": "Id of the linked record.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Display name of the linked record.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.party"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Note."
+                          },
+                          "notice_months": {
+                            "anyOf": [
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Notice period in months, without fixed term."
+                          },
+                          "type": {
+                            "additionalProperties": false,
+                            "description": "Kind of mortgage.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.mortgage.type"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "lender",
+                          "type",
+                          "amount",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "municipality": {
                       "anyOf": [
                         {
@@ -69965,7 +70876,8 @@
                     "note",
                     "import_source",
                     "import_internal_key",
-                    "import_reference"
+                    "import_reference",
+                    "mortgages"
                   ],
                   "type": "object"
                 }
@@ -70161,6 +71073,131 @@
                     "description": "Market value in the currency of the mandate.",
                     "title": "Market value",
                     "type": "number"
+                  },
+                  "mortgages": {
+                    "description": "Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end.",
+                    "items": {
+                      "additionalProperties": false,
+                      "description": "A mortgage on the property, information only: nothing is booked.",
+                      "properties": {
+                        "amount": {
+                          "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        "collateral": {
+                          "anyOf": [
+                            {
+                              "maxLength": 200,
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Mortgage note or other security in the land register."
+                        },
+                        "date_end": {
+                          "anyOf": [
+                            {
+                              "format": "date",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "End of the term; null without fixed term."
+                        },
+                        "date_start": {
+                          "description": "Start of the mortgage; required for a new mortgage.",
+                          "format": "date",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Id of an existing mortgage to change; leave out for a new one.",
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        "interest_rate": {
+                          "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                          "maximum": 25,
+                          "minimum": -5,
+                          "type": "number"
+                        },
+                        "lender": {
+                          "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                          "format": "uuid",
+                          "type": "string",
+                          "x-atrion-resource": "atrion.party"
+                        },
+                        "note": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Note."
+                        },
+                        "notice_months": {
+                          "anyOf": [
+                            {
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Notice period in months, without fixed term."
+                        },
+                        "type": {
+                          "anyOf": [
+                            {
+                              "description": "Id of the value.",
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            {
+                              "description": "Code of the value.",
+                              "enum": [
+                                "fixed",
+                                "variable",
+                                "saron"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "description": "A value as the API shows it; only id counts.",
+                              "properties": {
+                                "id": {
+                                  "description": "Id of the value.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "type": "object"
+                            }
+                          ],
+                          "description": "Kind: id or code of atrion.master.mortgage.type (fixed, variable, saron); required for a new mortgage.",
+                          "x-atrion-labels": {
+                            "fixed": "Fixed-rate mortgage",
+                            "saron": "SARON mortgage",
+                            "variable": "Variable mortgage"
+                          },
+                          "x-atrion-resource": "atrion.master.mortgage.type"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
                   },
                   "name": {
                     "description": "Name of the property; «street number» when left out.",
@@ -70630,6 +71667,138 @@
                           "description": "Market value in the currency of the mandate.",
                           "title": "Market value"
                         },
+                        "mortgages": {
+                          "description": "Mortgages of the property, running and ended.",
+                          "items": {
+                            "additionalProperties": false,
+                            "description": "A mortgage on the property, information only: nothing is booked.",
+                            "properties": {
+                              "amount": {
+                                "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "collateral": {
+                                "anyOf": [
+                                  {
+                                    "maxLength": 200,
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Mortgage note or other security in the land register."
+                              },
+                              "date_end": {
+                                "anyOf": [
+                                  {
+                                    "format": "date",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "End of the term; null without fixed term."
+                              },
+                              "date_start": {
+                                "description": "Start of the mortgage; required for a new mortgage.",
+                                "format": "date",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of an existing mortgage to change; leave out for a new one.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "interest_rate": {
+                                "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                                "maximum": 25,
+                                "minimum": -5,
+                                "type": "number"
+                              },
+                              "lender": {
+                                "additionalProperties": false,
+                                "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                                "properties": {
+                                  "id": {
+                                    "description": "Id of the linked record.",
+                                    "format": "uuid",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "Display name of the linked record.",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "type": "object",
+                                "x-atrion-resource": "atrion.party"
+                              },
+                              "note": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Note."
+                              },
+                              "notice_months": {
+                                "anyOf": [
+                                  {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Notice period in months, without fixed term."
+                              },
+                              "type": {
+                                "additionalProperties": false,
+                                "description": "Kind of mortgage.",
+                                "properties": {
+                                  "code": {
+                                    "description": "Fixed code of the value.",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "description": "Id of the value.",
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "description": "Label of the value.",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "code",
+                                  "name"
+                                ],
+                                "type": "object",
+                                "x-atrion-resource": "atrion.master.mortgage.type"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "lender",
+                              "type",
+                              "amount",
+                              "date_start"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "municipality": {
                           "anyOf": [
                             {
@@ -70912,7 +72081,8 @@
                         "note",
                         "import_source",
                         "import_internal_key",
-                        "import_reference"
+                        "import_reference",
+                        "mortgages"
                       ],
                       "type": "object"
                     },
@@ -71317,6 +72487,138 @@
                       "description": "Market value in the currency of the mandate.",
                       "title": "Market value"
                     },
+                    "mortgages": {
+                      "description": "Mortgages of the property, running and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A mortgage on the property, information only: nothing is booked.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "collateral": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Mortgage note or other security in the land register."
+                          },
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "End of the term; null without fixed term."
+                          },
+                          "date_start": {
+                            "description": "Start of the mortgage; required for a new mortgage.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing mortgage to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "interest_rate": {
+                            "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                            "maximum": 25,
+                            "minimum": -5,
+                            "type": "number"
+                          },
+                          "lender": {
+                            "additionalProperties": false,
+                            "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                            "properties": {
+                              "id": {
+                                "description": "Id of the linked record.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Display name of the linked record.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.party"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Note."
+                          },
+                          "notice_months": {
+                            "anyOf": [
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Notice period in months, without fixed term."
+                          },
+                          "type": {
+                            "additionalProperties": false,
+                            "description": "Kind of mortgage.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.mortgage.type"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "lender",
+                          "type",
+                          "amount",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "municipality": {
                       "anyOf": [
                         {
@@ -71599,7 +72901,8 @@
                     "note",
                     "import_source",
                     "import_internal_key",
-                    "import_reference"
+                    "import_reference",
+                    "mortgages"
                   ],
                   "type": "object"
                 }
@@ -71999,6 +73302,138 @@
                       "description": "Market value in the currency of the mandate.",
                       "title": "Market value"
                     },
+                    "mortgages": {
+                      "description": "Mortgages of the property, running and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A mortgage on the property, information only: nothing is booked.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "collateral": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Mortgage note or other security in the land register."
+                          },
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "End of the term; null without fixed term."
+                          },
+                          "date_start": {
+                            "description": "Start of the mortgage; required for a new mortgage.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing mortgage to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "interest_rate": {
+                            "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                            "maximum": 25,
+                            "minimum": -5,
+                            "type": "number"
+                          },
+                          "lender": {
+                            "additionalProperties": false,
+                            "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                            "properties": {
+                              "id": {
+                                "description": "Id of the linked record.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Display name of the linked record.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.party"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Note."
+                          },
+                          "notice_months": {
+                            "anyOf": [
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Notice period in months, without fixed term."
+                          },
+                          "type": {
+                            "additionalProperties": false,
+                            "description": "Kind of mortgage.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.mortgage.type"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "lender",
+                          "type",
+                          "amount",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "municipality": {
                       "anyOf": [
                         {
@@ -72281,7 +73716,8 @@
                     "note",
                     "import_source",
                     "import_internal_key",
-                    "import_reference"
+                    "import_reference",
+                    "mortgages"
                   ],
                   "type": "object"
                 }
@@ -72707,6 +74143,138 @@
                       "description": "Market value in the currency of the mandate.",
                       "title": "Market value"
                     },
+                    "mortgages": {
+                      "description": "Mortgages of the property, running and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A mortgage on the property, information only: nothing is booked.",
+                        "properties": {
+                          "amount": {
+                            "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "collateral": {
+                            "anyOf": [
+                              {
+                                "maxLength": 200,
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Mortgage note or other security in the land register."
+                          },
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "End of the term; null without fixed term."
+                          },
+                          "date_start": {
+                            "description": "Start of the mortgage; required for a new mortgage.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing mortgage to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "interest_rate": {
+                            "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+                            "maximum": 25,
+                            "minimum": -5,
+                            "type": "number"
+                          },
+                          "lender": {
+                            "additionalProperties": false,
+                            "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+                            "properties": {
+                              "id": {
+                                "description": "Id of the linked record.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "name": {
+                                "description": "Display name of the linked record.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.party"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Note."
+                          },
+                          "notice_months": {
+                            "anyOf": [
+                              {
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Notice period in months, without fixed term."
+                          },
+                          "type": {
+                            "additionalProperties": false,
+                            "description": "Kind of mortgage.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.mortgage.type"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "lender",
+                          "type",
+                          "amount",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "municipality": {
                       "anyOf": [
                         {
@@ -72989,7 +74557,8 @@
                     "note",
                     "import_source",
                     "import_internal_key",
-                    "import_reference"
+                    "import_reference",
+                    "mortgages"
                   ],
                   "type": "object"
                 }

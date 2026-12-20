@@ -38,6 +38,16 @@ Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie co
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
+## Financement
+
+Dans l'onglet **Financement** de l'immeuble, vous saisissez ses hypothèques, à titre d'information seulement : atrion ne comptabilise rien. Chaque hypothèque est une ligne avec **Prêteur** (une partie, par exemple la banque), **Type** (hypothèque à taux fixe, hypothèque variable ou hypothèque SARON), **Montant**, **Taux d’intérêt (%)**, **Dès** et **Jusqu'au**, ainsi que **Délai de résiliation (mois)**, **Gage immobilier** et **Remarque**. Sous la liste figurent le total des montants et **Hypothèques aujourd’hui** : le total des hypothèques en cours aujourd'hui.
+
+- Une hypothèque remboursée ou remplacée reçoit une date **Jusqu'au**. Elle reste grisée dans la liste, l'historique est ainsi conservé.
+- Le montant doit être supérieur à 0, le taux d'intérêt se situe entre -5 et 25 %, le délai de résiliation n'est pas négatif et **Jusqu'au** n'est pas antérieur à **Dès**. Sans délai de résiliation, le champ reste vide.
+- En tant qu'atrion User, vous saisissez et modifiez des hypothèques tant que l'immeuble est en brouillon ou actif. Seul un atrion Administrator supprime une saisie erronée. Vous ne voyez que les hypothèques des mandats que vous avez le droit de voir.
+- Les intérêts et l'amortissement viendront plus tard avec la comptabilité.
+- Via l'interface : `property_update` avec `mortgages`. Les entrées avec `id` modifient une hypothèque, celles sans `id` sont ajoutées ; l'interface ne supprime aucune hypothèque. Vous lisez les types avec `master_mortgage_type_search`.
+
 ## Vacance et occupation
 
 De sa création à sa suppression, chaque objet est occupé exactement une fois chaque jour. Tant qu'il n'y a pas de baux, c'est une **vacance** avec un motif : première location, rénovation, vacant, non louable ou usage propre. La première vacance commence avec l'immeuble (en brouillon) ou aujourd'hui ; son motif est «vacant», pour une construction neuve choisissez «première location».

@@ -40,6 +40,7 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `mandate` | Valeur : id ou code |  | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
 | `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
+| `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |
 | `name` | string |  | Nom de l'immeuble ; s'il est omis, « rue numéro ». |
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
