@@ -25,6 +25,13 @@ Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit de
 
 Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Portfolio › Objekte**. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Kennt das GWR die Wohnungen eines Gebäudes, legst du sie mit **Objekte aus dem GWR anlegen** auf einmal an (siehe [GWR](#gwr)). Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an.
 
+Was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt geben, führst du in eigenen Reitern des Objekts:
+
+<div class="atrion-karten" markdown>
+[**Objekt für den Mietvertrag** Bezeichnung, Nebenräume, Mitbenützung und Notiz für den Mietvertrag.](objekt-mietvertrag.md)
+[**Externe Nummern** Nummern der Ablesefirma, für Strom, Gas, Wasser und die Glasfaserdose (OTO).](externe-nummern.md)
+</div>
+
 ## Eigentum
 
 Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Eigentum hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Alle Eigentumsverhältnisse siehst du unter **Portfolio › Eigentum**. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.

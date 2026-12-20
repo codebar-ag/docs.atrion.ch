@@ -109,6 +109,13 @@ NAMEN = {"Email", "E-Mail", "Name", "Status", "Team", "Teams", "Portfolio", "Aud
 
 # Inhalte, die die Aufnahmen selbst eintippen, je Sprache (Deutsch ist der Schlüssel)
 INHALT = {
+    "Bewirtschafterin": {"en": "Property manager", "fr": "Gérante", "it": "Amministratrice"},
+    "Buchhaltung": {"en": "Accounting", "fr": "Comptabilité", "it": "Contabilità"},
+    "Entscheid KESB vom 12.02.2027": {"en": "KESB decision of 12.02.2027", "fr": "Décision APEA du 12.02.2027",
+                                      "it": "Decisione ARP del 12.02.2027"},
+    "Parkplatz auf dem Vorplatz nach Absprache": {"en": "Parking on the forecourt by arrangement",
+                                                  "fr": "Place sur le parvis sur entente",
+                                                  "it": "Posteggio sul piazzale previo accordo"},
     "Hallo Jutta, bitte die Schlüsselliste bis Freitag ergänzen.": {
         "en": "Hi Jutta, please complete the key list by Friday.",
         "fr": "Bonjour Jutta, merci de compléter la liste des clés d'ici vendredi.",
@@ -1194,6 +1201,130 @@ def kontakt_ansehen(a):
     if reiter.count():
         reiter.first.click(); a.ruhe(800)
         a.bild("kontakt-ansehen", 2, "parteien")
+
+
+def xmlid_id(a, xmlid):
+    modul, name = xmlid.split(".")
+    return a.rpc("ir.model.data", "search_read", [[["module", "=", modul], ["name", "=", name]], ["res_id"]])[0]["res_id"]
+
+
+def ein_kontakt(a, name, **werte):
+    """Einen fiktiven Kontakt finden oder anlegen, in der Sprache des Laufs; gibt seine id zurück."""
+    ids = a.rpc("res.partner", "search", [[["name", "=", name], ["atrion_managed", "=", True]]], {"limit": 1})
+    if ids:
+        return ids[0]
+    if "parent_id" not in werte:  # eine Ansprechperson übernimmt Adresse und Land der Firma
+        werte = {"country_id": xmlid_id(a, "base.ch"), **werte}
+    return a.rpc("res.partner", "create", [{"name": name, "atrion_managed": True, "lang": SPRACHE["odoo"], **werte}])
+
+
+def reiter(a, name):
+    """Einen Reiter im Formular öffnen und so scrollen, dass er oben steht."""
+    a.page.locator(f".o_notebook .nav-link[name={name}]").click(); a.ruhe(600)
+    a.page.locator(".o_notebook").first.evaluate("e => e.scrollIntoView({block: 'start'})"); a.ruhe(600)
+
+
+@seite
+def ansprechpersonen(a):
+    p = a.neu()
+    pk = ein_kontakt(a, "Pensionskasse Beispiel")
+    ein_kontakt(a, "Anna Beispiel", l10n_ch_first_name="Anna", l10n_ch_last_name="Beispiel", parent_id=pk, type="contact",
+                l10n_ch_gender_id=xmlid_id(a, "l10n_ch_person.gender_female"),
+                function=L("Bewirtschafterin"), phone="+41 31 000 02 01", email="anna.beispiel@example.ch")
+    a.gehe(f"/odoo/atrion-contacts/{pk}", ".o_form_view .o_form_sheet")
+    reiter(a, "contact_persons")
+    a.bild("ansprechpersonen", 1, "reiter")
+    p.locator("button[name=action_atrion_add_contact_person]").click()
+    p.wait_for_selector(".o_form_view .o_form_sheet div[name=l10n_ch_first_name] input"); a.ruhe(1200)
+    p.locator("div[name=l10n_ch_first_name] input").fill("Nora")
+    p.locator("div[name=l10n_ch_last_name] input").fill("Beispiel")
+    p.locator("div[name=function] input").fill(L("Buchhaltung")); a.ruhe(600)
+    p.locator(".o_notebook").first.evaluate("e => e.scrollIntoView({block: 'start'})"); a.ruhe(600)
+    a.bild("ansprechpersonen", 2, "neue-person")
+    p.locator(".o_form_button_save").click(); a.ruhe(1500)
+    a.gehe(f"/odoo/atrion-contacts/{pk}", ".o_form_view .o_form_sheet")
+    reiter(a, "contact_persons")
+    a.bild("ansprechpersonen", 3, "liste")
+
+
+@seite
+def beziehungen(a):
+    p = a.neu()
+    hans = ein_kontakt(a, "Hans Beispiel", l10n_ch_first_name="Hans", l10n_ch_last_name="Beispiel",
+                       l10n_ch_gender_id=xmlid_id(a, "l10n_ch_person.gender_male"),
+                       street_name="Seestrasse", street_number="12", zip="8002", city="Zürich")
+    a.gehe(f"/odoo/atrion-contacts/{hans}", ".o_form_view .o_form_sheet")
+    reiter(a, "relations")
+    a.bild("beziehungen", 1, "reiter")
+    p.locator("button[name=action_atrion_add_relation]").click()
+    dialog = p.locator(".modal-content").last
+    dialog.wait_for(); a.ruhe(1000)
+    art = a.datenname("atrion.master_relation_type_deputy")
+    dialog.locator("div[name=relation_type_id] input").fill(art[:8])
+    p.locator(".o-autocomplete--dropdown-menu li", has_text=art).first.click(); a.ruhe(600)
+    dialog.locator("div[name=related_contact_id] input").fill("Lea Muster")
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Lea Muster").first.click(); a.ruhe(600)
+    dialog.locator("div[name=reference] input").fill(L("Entscheid KESB vom 12.02.2027")); a.ruhe(800)
+    a.bild("beziehungen", 2, "dialog")
+    dialog.locator("button[name=action_confirm]").click(); a.ruhe(1500)
+    a.gehe(f"/odoo/atrion-contacts/{hans}", ".o_form_view .o_form_sheet")
+    reiter(a, "relations")
+    a.bild("beziehungen", 3, "liste")
+
+
+def eine_wohnung(a):
+    """Die erste Wohnung der Liegenschaft 101 aus den Demodaten."""
+    return a.rpc("atrion.unit", "search", [[["property_id.number", "=", "101"], ["unit_type_id.code", "=", "apartment"]]],
+                 {"limit": 1, "order": "id"})[0]
+
+
+@seite
+def objekt_mietvertrag(a):
+    p = a.neu()
+    a.gehe(f"/odoo/atrion-units/{eine_wohnung(a)}", ".o_form_view .o_form_sheet")
+    reiter(a, "lease")
+    a.bild("objekt-mietvertrag", 1, "reiter")
+    raeume = p.locator("div[name=ancillary_room_ids]")
+    raeume.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
+    zeile = raeume.locator(".o_selected_row")
+    keller = a.datenname("atrion.master_ancillary_room_type_cellar")
+    zeile.locator("div[name=room_type_id] input").fill(keller[:5])
+    p.locator(".o-autocomplete--dropdown-menu li", has_text=keller).first.click(); a.ruhe(400)
+    zeile.locator("div[name=number] input").fill("K 05")
+    zeile.locator("div[name=area_m2] input").fill("6"); a.ruhe(800)
+    a.bild("objekt-mietvertrag", 2, "nebenraum")
+    for xmlid in ("atrion.master_shared_facility_laundry", "atrion.master_shared_facility_bicycle"):
+        p.locator("div[name=shared_facility_ids] .form-check", has_text=a.datenname(xmlid)).locator("input").check()
+    p.locator("div[name=lease_note] textarea").fill(L("Parkplatz auf dem Vorplatz nach Absprache")); a.ruhe(800)
+    a.bild("objekt-mietvertrag", 3, "mitbenuetzung")
+    p.locator(".o_form_button_save").click(); a.ruhe(1500)
+
+
+@seite
+def externe_nummern(a):
+    p = a.neu()
+    wohnung = eine_wohnung(a)
+    ablesung = a.rpc("ir.model.data", "search_read", [[["module", "=", "atrion"], ["name", "=", "master_external_number_kind_reading"]],
+                                                      ["res_id"]])[0]["res_id"]
+    if not a.rpc("atrion.unit.external.number", "search", [[["unit_id", "=", wohnung]]]):
+        a.rpc("atrion.unit.external.number", "create", [{"unit_id": wohnung, "kind_id": ablesung, "number": "A-100200",
+                                                          "date_start": "2024-01-01"}])
+    a.gehe(f"/odoo/atrion-units/{wohnung}", ".o_form_view .o_form_sheet")
+    reiter(a, "external_numbers")
+    a.bild("externe-nummern", 1, "reiter")
+    nummern = p.locator("div[name=external_number_ids]")
+    nummern.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
+    zeile = nummern.locator(".o_selected_row")
+    zeile.locator("div[name=provider_id] input").fill("Muster Immobilien")
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Muster Immobilien AG").first.click(); a.ruhe(400)
+    art = a.datenname("atrion.master_external_number_kind_reading")
+    zeile.locator("div[name=kind_id] input").fill(art[:5])
+    p.locator(".o-autocomplete--dropdown-menu li", has_text=art).first.click(); a.ruhe(400)
+    zeile.locator("div[name=number] input").fill("B-300400")
+    zeile.locator("div[name=date_start] input").fill(a.datumsformat().replace("%d", "01").replace("%m", "01").replace("%Y", "2027"))
+    zeile.locator("div[name=date_start] input").press("Enter"); a.ruhe(600)
+    p.locator(".o_form_button_save").click(); a.ruhe(1800)
+    a.bild("externe-nummern", 2, "zeile")
 
 
 def telefon_aendern(a):

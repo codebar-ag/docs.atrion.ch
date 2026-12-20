@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.4.0
-quelle: 97feef9
+version: 20.0.2.5.0
+quelle: d12e9c4
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -38,11 +38,15 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
 | [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, schede **Comunicazione** e **Indirizzi** |
+| [Persone di contatto di un'azienda](kontakte-und-parteien/ansprechpersonen.md) | Scheda **Persone di contatto** di un'azienda, pulsante **Aggiungi persona di contatto** |
+| [Relazioni tra contatti](kontakte-und-parteien/beziehungen.md) | Scheda **Relazioni** di un contatto, pulsanti **Aggiungi relazione**, **Termina** e **Correggi** |
 | [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **Amministrazione › Contatti › Parti › Nuovo** |
 | [Consultare le parti](kontakte-und-parteien/parteien.md) | **Amministrazione › Contatti › Parti** |
 | [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione › Mandati › Amministrazioni** |
 | [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione › Mandati › Amministrazioni › Nuovo** |
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
+| [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
+| [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |

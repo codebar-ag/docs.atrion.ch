@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.4.0
-quelle: 97feef9
+version: 20.0.2.5.0
+quelle: d12e9c4
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -38,11 +38,15 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
 | [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, tabs **Communication** and **Addresses** |
+| [Contact persons of a company](kontakte-und-parteien/ansprechpersonen.md) | **Contact persons** tab of a company, button **Add contact person** |
+| [Relations between contacts](kontakte-und-parteien/beziehungen.md) | **Relations** tab of a contact, buttons **Add relation**, **End** and **Correct** |
 | [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **Management › Contacts › Parties › New** |
 | [Viewing parties](kontakte-und-parteien/parteien.md) | **Management › Contacts › Parties** |
 | [Management units](organisation/verwaltungen.md) | **Management › Mandates › Management units** |
 | [Creating a management unit](organisation/verwaltung-anlegen.md) | **Management › Mandates › Management units › New** |
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
+| [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
+| [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
 | [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |

@@ -108,12 +108,16 @@ nav = [
       ] },
       { "Portfolio" = [
         "benutzer/verwaltung/bestand/index.md",
+        { "Objekt für den Mietvertrag" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
+        { "Externe Nummern eines Objekts" = "benutzer/verwaltung/bestand/externe-nummern.md" },
       ] },
       { "Kontakte und Parteien" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Kontakt anlegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
         { "Kontakt pflegen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
         { "Kontakt ansehen" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Ansprechpersonen einer Firma" = "benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen.md" },
+        { "Beziehungen zwischen Kontakten" = "benutzer/verwaltung/kontakte-und-parteien/beziehungen.md" },
         { "Partei erfassen" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Parteien ansehen" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Firma oder Person wählen" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },

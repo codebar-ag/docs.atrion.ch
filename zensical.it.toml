@@ -111,12 +111,16 @@ nav = [
       ] },
       { "Patrimonio immobiliare" = [
         "benutzer/verwaltung/bestand/index.md",
+        { "Oggetto per il contratto di locazione" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
+        { "Numeri esterni di un oggetto" = "benutzer/verwaltung/bestand/externe-nummern.md" },
       ] },
       { "Contatti e parti" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Creare un contatto" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
         { "Aggiornare un contatto" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
         { "Consultare un contatto" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Persone di contatto di un'azienda" = "benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen.md" },
+        { "Relazioni tra contatti" = "benutzer/verwaltung/kontakte-und-parteien/beziehungen.md" },
         { "Registrare una parte" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Consultare le parti" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Azienda o persona" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },

@@ -390,6 +390,31 @@
   - atrion.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-pflegen
   vimeo: "1255159930"
+- funktion: kontakte-und-parteien.ansprechpersonen
+  seite: benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen
+  modul: atrion
+  sichten:
+  - atrion.view_atrion_contact_form
+  screenshots: assets/screenshots/ansprechpersonen
+- funktion: kontakte-und-parteien.beziehungen
+  seite: benutzer/verwaltung/kontakte-und-parteien/beziehungen
+  modul: atrion
+  sichten:
+  - atrion.view_atrion_contact_form
+  - atrion.view_contact_relation_wizard_form
+  screenshots: assets/screenshots/beziehungen
+- funktion: bestand.objekt-mietvertrag
+  seite: benutzer/verwaltung/bestand/objekt-mietvertrag
+  modul: atrion
+  sichten:
+  - atrion.view_unit_form
+  screenshots: assets/screenshots/objekt-mietvertrag
+- funktion: bestand.externe-nummern
+  seite: benutzer/verwaltung/bestand/externe-nummern
+  modul: atrion
+  sichten:
+  - atrion.view_unit_form
+  screenshots: assets/screenshots/externe-nummern
 - funktion: kontakte-und-parteien.partei-anlegen
   seite: benutzer/verwaltung/kontakte-und-parteien/partei-anlegen
   modul: atrion
