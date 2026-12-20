@@ -25,6 +25,13 @@ Every property has at least one building. The first one comes with the property 
 
 Units are apartments, offices, shops, parking spaces and anything else that is let. You find them in the tab **Units** of the property and under **Portfolio › Units**. atrion proposes the next free number in the property; together with the property number the unit is called for example **12/101**. The search also finds it as «12-101» or «12 101». atrion builds the name from type, rooms, floor and position, such as «3.5-room apartment, 2nd floor left» or «Parking space in a garage 14». If the property has exactly one building, it is filled in; only outdoor units like an outdoor parking space need none. The usage comes from the unit type; the EWID from the GWR exists only for apartments, detached houses and studios. A building with active units cannot be archived. Over the interface, `unit_create_many` creates up to 500 units at once. If the GWR knows the dwellings of a building, **Create units from the GWR** creates them all at once (see [GWR](#gwr)).
 
+What the lease names besides the unit, and which numbers others give the unit, you keep in tabs of their own in the unit:
+
+<div class="atrion-karten" markdown>
+[**Unit for the lease** Name in the lease, ancillary rooms, shared use and note for the lease.](objekt-mietvertrag.md)
+[**External numbers** Numbers of the meter reading company, for electricity, gas, water and the fibre outlet (OTO).](externe-nummern.md)
+</div>
+
 ## Ownership
 
 In the tab **Ownership** of the property, **Add owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.

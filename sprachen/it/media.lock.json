@@ -117,6 +117,14 @@
       "sha256": "8b30f63c2bb4ea64ecf079187131f02f54c51bfb74f8b93630c7bcb10e91e645"
     }
   },
+  "ansprechpersonen": {
+    "eingabe": "2e24e95f91ad3dc7ed620637ebade38fe6dbcede947532194ea824db1485a02b",
+    "screenshots": {
+      "01-reiter.png": "f645e5e2959cba4dce0449c95156edac18d90127318c17b60bca8b54ecdcc3be",
+      "02-neue-person.png": "e28535121e321911c9910bfd0effb7aa3410a7d6031e7fa4b7bbeca09c13058d",
+      "03-liste.png": "97d54d6c78aab01c6fa36d85edde53054b63904ee7b5e6b56aa48246eecd2d56"
+    }
+  },
   "api-client-anlegen": {
     "eingabe": "a05c4ebc1b615b6ba6a9ad247dbbedddeb0b7a2985c5f98066baa723b3291cb2",
     "screenshots": {
@@ -313,6 +321,14 @@
       "sha256": "3b407ae81dfa12fab44b8dde269152601c718e591b4aacb378a0f81942f6c5f1"
     }
   },
+  "beziehungen": {
+    "eingabe": "448a1a5c134b3cb1e3817aaaa3f2525efda300865b3e661708b19c69ccaea548",
+    "screenshots": {
+      "01-reiter.png": "a2c82c020ab2ef34ae97df6b6574e4c09310ebc713f0ec5a9da97ffb4fc9dbf0",
+      "02-dialog.png": "18ab6b719bff269dee1c61302683a49a0360809a8ef025fbfdbeea6e270ec13e",
+      "03-liste.png": "a451419f8992a3b15f37b6e29cb6ee4f61ef26024deada50b87ca35cfb4fa06b"
+    }
+  },
   "chatter": {
     "eingabe": "180148c1f7add6eded4fa8d651fbb2cff820ac0acc0f1282289910a68fa3db7b",
     "screenshots": {
@@ -435,6 +451,13 @@
     "vimeo": {
       "id": "1255249953",
       "sha256": "eca61d627d5a2ffbc680d347d36c71dd50f78cd18cd62bc52e08dc3941b9d93d"
+    }
+  },
+  "externe-nummern": {
+    "eingabe": "b1dd8982e54d01bb767a494d0963ec30226a6a1464e0e5cd38b3da821cde25e4",
+    "screenshots": {
+      "01-reiter.png": "7c6398a586e69ad031a5616192ad0eeaf960a303d54c85f1bd0d62704da78b3b",
+      "02-zeile.png": "9e28ed2091c2ffa3176b15ef1ab48e8989a97d45cffa7fdb71e91706a9bbe241"
     }
   },
   "favoriten": {
@@ -744,6 +767,14 @@
     "vimeo": {
       "id": "1255250628",
       "sha256": "bbe8196f68f2d485ba3b1c13a9231392a819993612af5b870e5e11d407acbc72"
+    }
+  },
+  "objekt-mietvertrag": {
+    "eingabe": "4263b105eac2d9f6fffb30b8910863e8ea1024f484d2bccc04f9e6553f64b512",
+    "screenshots": {
+      "01-reiter.png": "a131fe417cf4976d47e85b4d282bc784ce3ccc394b22f75deab62e0be870ab95",
+      "02-nebenraum.png": "c79f64fd29fa7b9610c6c01be93586eb1c5ad64e68b625be5c65cafaf1f41014",
+      "03-mitbenuetzung.png": "1fa6fd2511192d72f0314a3b3ff8b8131d759ade3ec6808b2b26e5992ae08b39"
     }
   },
   "partei-anlegen": {

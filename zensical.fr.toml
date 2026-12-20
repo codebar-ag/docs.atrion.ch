@@ -111,12 +111,16 @@ nav = [
       ] },
       { "Parc immobilier" = [
         "benutzer/verwaltung/bestand/index.md",
+        { "Objet pour le bail" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
+        { "Numéros externes d'un objet" = "benutzer/verwaltung/bestand/externe-nummern.md" },
       ] },
       { "Contacts et parties" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Créer un contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
         { "Tenir un contact à jour" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
         { "Consulter un contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Personnes de contact d'une entreprise" = "benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen.md" },
+        { "Relations entre contacts" = "benutzer/verwaltung/kontakte-und-parteien/beziehungen.md" },
         { "Saisir une partie" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Consulter les parties" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Entreprise ou personne" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },

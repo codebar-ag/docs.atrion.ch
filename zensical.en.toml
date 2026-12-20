@@ -111,12 +111,16 @@ nav = [
       ] },
       { "Portfolio" = [
         "benutzer/verwaltung/bestand/index.md",
+        { "Unit for the lease" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
+        { "External numbers of a unit" = "benutzer/verwaltung/bestand/externe-nummern.md" },
       ] },
       { "Contacts and parties" = [
         "benutzer/verwaltung/kontakte-und-parteien/index.md",
         { "Creating a contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen.md" },
         { "Maintaining a contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen.md" },
         { "Viewing a contact" = "benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen.md" },
+        { "Contact persons of a company" = "benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen.md" },
+        { "Relations between contacts" = "benutzer/verwaltung/kontakte-und-parteien/beziehungen.md" },
         { "Recording a party" = "benutzer/verwaltung/kontakte-und-parteien/partei-anlegen.md" },
         { "Viewing parties" = "benutzer/verwaltung/kontakte-und-parteien/parteien.md" },
         { "Company or person" = "benutzer/verwaltung/kontakte-und-parteien/firma-oder-person.md" },
