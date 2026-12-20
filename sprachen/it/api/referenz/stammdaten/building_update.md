@@ -23,7 +23,6 @@ Modifica campi dell'edificio. I campi omessi restano invariati.
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -37,6 +36,10 @@ Modifica campi dell'edificio. I campi omessi restano invariati.
 | `floors_below` | integer |  | Piani interrati. |
 | `group` | string |  | Complesso o blocco a cui appartiene l'edificio. |
 | `house_number` | string |  | Numero civico; se omesso, quello dell'immobile. |
+| `house_number_suffix` | string |  | Complemento del numero civico, p. es. a in 12a; se omesso, quello dell'immobile. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `insurance_value` | number |  | Valore d'assicurazione dell'edificio nella valuta del mandato. |
 | `insurance_value_date` | date |  | Giorno dal quale vale il valore d'assicurazione. |
 | `name` | string |  | Nome dell'edificio; se omesso, «via numero». |

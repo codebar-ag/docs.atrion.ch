@@ -22,7 +22,6 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -44,12 +43,12 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `date_of_birth` | date |  | Data di nascita |
 | `date_of_death` | date |  | Data di decesso |
+| `email` | string |  | Indirizzo e-mail principale, salvato in minuscolo; gli altri in communications. |
 | `employer` | string |  | Datore di lavoro |
 | `first_name` | string |  | Nome |
 | `gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
-| `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave d'importazione interna |
 | `import_reference` | string |  | Numero precedente |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
@@ -66,6 +65,7 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `note` | string |  | Note |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `occupation` | string |  | Posizione lavorativa |
+| `phone` | string |  | Numero di telefono principale, salvato in E.164 (secondo il paese del contatto); gli altri in communications. |
 | `place_of_origin` | string |  | Per i cittadini svizzeri; più luoghi separati da virgola, il cantone di attinenza si riferisce al primo. |
 | `po_box` | string |  | Numero della casella postale. |
 | `residence_permit` | Valore: id o codice (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Permesso per stranieri |
@@ -75,4 +75,5 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `street2` | string |  | Indirizzo 2 |
 | `tags` | Elenco di Valore: id o codice |  | Etichette |
 | `vat_number` | string |  | È possibile utilizzare '/' per indicare che il cliente non possiede un codice fiscale. |
+| `website` | string |  | Sito web principale; gli altri in communications. |
 | `zip` | string |  | NPA |

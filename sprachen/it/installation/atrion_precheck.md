@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
 version: 20.0.1.0.0
-quelle: 7b7a11a
+quelle: 8626afc
 description: "App Verifica preliminare atrion: verifica se un database Odoo ha tutto ciò di cui atrion ha bisogno e mostra cosa manca ancora."
 ---
 
@@ -22,8 +22,8 @@ Verifica tra l'altro:
 | Ambito | Cosa viene verificato |
 |---|---|
 | Odoo | Versione ed edizione |
-| Moduli | Tutti i moduli Odoo di cui atrion ha bisogno, compresi [Località e comuni](../benutzer/stammdaten/l10n_ch_locality.md) e l'[anagrafica bancaria](../benutzer/stammdaten/l10n_ch_bank_master.md) |
-| Database | Versione, estensione pgvector per le funzioni di IA e diritti per il registro delle modifiche |
+| Moduli | Tutti i moduli Odoo di cui atrion e i suoi ambiti (base, dati di base, contatti e parti, mandati, patrimonio immobiliare, qualità dei dati) hanno bisogno, compresi [Località e comuni](../benutzer/stammdaten/l10n_ch_locality.md) l'[anagrafica bancaria](../benutzer/stammdaten/l10n_ch_bank_master.md) e i registri per ZEFIX e il REA |
+| Database | Versione, estensione pgvector per le funzioni di IA e diritti per il registro delle modifiche: in esercizio Odoo lavora con un proprio ruolo di database che può solo leggere il registro e aggiungervi voci; solo il ruolo per gli aggiornamenti può gestirlo. Se il ruolo di esercizio può modificare il registro, o c'è un solo ruolo per tutto, è un avviso |
 | Documenti PDF | Se lettere e fatture QR possono essere create |
 | Localizzazione | Tedesco, francese, italiano e inglese; azienda in Svizzera con franchi svizzeri; se numeri postali, comuni e anagrafica bancaria sono caricati e hanno al massimo 45 giorni (altrimenti un avviso) |
 | Sicurezza | Accesso a due fattori obbligatorio, registrazione solo su invito, gestione dei database disattivata (`list_db`), amministratore predefinito archiviato, nessun alias di posta aperto a tutti. Qui ci sono solo avvisi; non fermano mai l'installazione |

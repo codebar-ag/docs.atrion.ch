@@ -28,7 +28,7 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 | Edifici e oggetti | **Edifici** | EGID sconosciuto o demolito, indirizzo, anno di costruzione o piani diversi. | REA |
 | Edifici e oggetti | **Oggetti** | Locali o superficie diversi dall'abitazione nel REA. | REA |
 | Edifici e oggetti | **EGRID** | EGRID dell'immobile mancante o diverso dalla misurazione ufficiale. | REA |
-| Contatti | **Telefono ed e-mail** | Numeri e indirizzi non validi, o non nel formato che atrion usa. | |
+| Contatti | **Telefono ed e-mail** | Numeri e indirizzi non validi, in alto nel contatto come sotto **Altri recapiti**, o non nel formato che atrion usa. | |
 | Contatti | **Persone** | Persone decedute ancora membri o proprietari, permessi di dimora scaduti. | |
 | Contatti | **Possibili doppioni** | Contatti con lo stesso nome e lo stesso indirizzo. | |
 

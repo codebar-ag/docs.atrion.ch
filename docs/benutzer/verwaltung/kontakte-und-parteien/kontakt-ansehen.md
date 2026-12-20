@@ -1,10 +1,10 @@
 ---
-description: "Einen Kontakt in atrion öffnen: Adresse, Kommunikation, Adressen, Bankkonten und Mitgliedschaften in Parteien auf einen Blick."
+description: "Einen Kontakt in atrion öffnen: Adresse, Telefon, E-Mail, Adressen, Bankkonten und Mitgliedschaften in Parteien auf einen Blick."
 ---
 
 # Kontakt ansehen
 
-Alles zu einem Kontakt auf einer Seite sehen: Adresse, Kommunikation, Bank und in welchen Parteien er Mitglied ist.
+Alles zu einem Kontakt auf einer Seite sehen: Adresse, Telefon und E-Mail, Bank und in welchen Parteien er Mitglied ist.
 
 ## Wer darf das
 
@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Verwaltung › Kontakte › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail und Telefon.
+1. Öffne **Verwaltung › Kontakte › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail, Telefon und Website. Weitere Nummern stehen im Reiter **Weitere Kommunikation**.
 
     ![Öffne Verwaltung › Kontakte › Kontakte und klicke auf den Kontakt](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 

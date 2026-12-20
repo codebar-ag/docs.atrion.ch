@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Alcuni elenchi sono bloccati perché atrion calcola con i loro valori, ad esempio **Stati del mandato** o **Tipi di parte**. Puoi solo consultarli.
+- Alcuni elenchi sono bloccati perché atrion calcola con i loro valori, ad esempio **Tipi di parte** o **Tipi di mandato**. Puoi solo consultarli.
 - Le importazioni e le interfacce hanno bisogno del **Codice**. Non modificarlo più quando altri programmi lo usano.
 - Archivia un valore che non ti serve più invece di eliminarlo. I dati esistenti lo mantengono.

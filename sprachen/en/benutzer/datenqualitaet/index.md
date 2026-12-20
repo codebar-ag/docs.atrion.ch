@@ -28,7 +28,7 @@ atrion checks your data in the background, for example addresses against the str
 | Buildings and units | **Buildings** | EGID unknown or demolished, address, year built or floors different. | GWR |
 | Buildings and units | **Units** | Rooms or area different from the dwelling in the GWR. | GWR |
 | Buildings and units | **EGRID** | EGRID of the property missing or different from the official cadastral survey. | GWR |
-| Contacts | **Phone and email** | Invalid numbers and addresses, or not in the format atrion uses. | |
+| Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
 | Contacts | **Possible duplicates** | Contacts with the same name and the same address. | |
 

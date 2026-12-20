@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 97feef9
+quelle: 8626afc
 description: "L'app atrion API: collegare in modo sicuro ad atrion programmi tramite REST e assistenti di IA come Claude o ChatGPT tramite MCP."
 ---
 
@@ -43,7 +43,7 @@ Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/v
 
 I dettagli tecnici sono nella [documentazione dell'API](grundlagen.md) e nella [documentazione MCP](../mcp/mcp-server.md).
 
-**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, avvia importazioni e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Una prova a vuoto dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche.
+**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Una prova a vuoto dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. Ciò che l'importatore ha creato resta come ogni altro record: annullare un'intera esecuzione in una volta o eliminare tutti i dati non è possibile tramite l'interfaccia.
 
 ## Impostazioni
 

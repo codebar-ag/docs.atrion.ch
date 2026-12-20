@@ -91,13 +91,13 @@ Mit dem lokalen Docker-Setup von core.atrion.ch geht es auch ohne eigenen Odoo-C
 
 ```bash
 docker exec core-docs-odoo-1 odoo -d odoo_atrion_docs --without-demo=all --load-language=de_CH,en_GB,fr_CH,it_IT \
-  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_permissions,atrion_api,atrion_feedback,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
+  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,atrion_feedback,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
   --stop-after-init --no-http --http-port 8099
 ```
 
-`account_peppol` und `account_iso20022` gleich mitinstallieren: Odoo installiert sie sonst beim ersten neuen Mandat (eigene Firma) nach, und das scheitert mitten in der Operation.
+`atrion` installiert seine sechs Bereichsmodule `atrion_base`, `atrion_master_data`, `atrion_parties`, `atrion_mandates`, `atrion_properties` und `atrion_quality` mit. `account_peppol` und `account_iso20022` gleich mitinstallieren: Odoo installiert sie sonst beim ersten neuen Mandat (eigene Firma) nach, und das scheitert mitten in der Operation.
 
-`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungen, Teams (mit atrion_permissions), Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungen, Teams, Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
 
 ```bash
 pip install playwright pyyaml pillow   # Chromium: playwright install chromium

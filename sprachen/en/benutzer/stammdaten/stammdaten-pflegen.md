@@ -26,6 +26,6 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- Some lists are locked because atrion calculates with their values, for example **Mandate statuses** or **Party types**. There you can only view.
+- Some lists are locked because atrion calculates with their values, for example **Party types** or **Mandate types**. There you can only view.
 - Imports and interfaces need the **Code**. Do not change it once other programs use it.
 - Archive a value you no longer need instead of deleting it. Existing data keeps it.

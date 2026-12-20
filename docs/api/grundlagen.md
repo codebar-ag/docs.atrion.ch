@@ -47,9 +47,9 @@ Jede Operation hat eine Version. Ohne Angabe gilt die neueste. Mit der Kopfzeile
 
 ## IDs
 
-REST und MCP nennen jeden Datensatz mit einer UUID, zum Beispiel `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Das gilt für Kontakte, Adressen, Kommunikationen, Bankkonten, Parteien, Mitgliedschaften, Mandate, Teams, Benutzer, Firmen, Importläufe und die KI-Anbieter, -Verwendungen und -Nutzungen: in Pfaden, Feldern, Verweisen, Filtern, Ergebnissen des Sammelaufrufs, `candidates` eines möglichen Duplikats und der Kopfzeile `atrion-Import-Run`. Eine Zahl an dieser Stelle lehnt atrion ab (`422`). Die Werte der Stammdatenlisten, Verwaltungseinheiten, Länder und Schweizer Register behalten ihre Nummer.
+REST und MCP nennen jeden Datensatz mit einer UUID, zum Beispiel `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Das gilt für Kontakte, Adressen, Kommunikationen, Bankkonten, Parteien, Mitgliedschaften, Beziehungen, Mandate, Liegenschaften, Gebäude, Objekte, Teams, Benutzer, Firmen und die KI-Anbieter, -Verwendungen und -Nutzungen: in Pfaden, Feldern, Verweisen, Filtern, Ergebnissen des Sammelaufrufs und `candidates` eines möglichen Duplikats. Eine Zahl an dieser Stelle lehnt atrion ab (`422`). Die Werte der Stammdatenlisten, Verwaltungseinheiten, Länder und Schweizer Register behalten ihre Nummer.
 
-Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben dieselbe Antwort. So verrät eine ID weder, wie viele Datensätze es gibt, noch welche es gibt. Die Weboberfläche zeigt in ihren Adressen weiterhin die Nummern von Odoo; einen Importlauf öffnest du dort mit `/atrion/import_runs/<uuid>`.
+Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben dieselbe Antwort. So verrät eine ID weder, wie viele Datensätze es gibt, noch welche es gibt. Die Weboberfläche zeigt in ihren Adressen weiterhin die Nummern von Odoo.
 
 ## Suchen und blättern
 
@@ -63,8 +63,10 @@ Suchen geht mit `GET` auf die Liste, zum Beispiel `/mandates`:
 
 - **Probelauf:** Mit `?dry_run=true` prüft atrion alles und speichert nichts. Die Antwort `{valid, errors}` nennt alle Fehler auf einmal.
 - **Idempotenz:** Mit der Kopfzeile `Idempotency-Key` gibt derselbe Aufruf innerhalb von 24 Stunden die gespeicherte Antwort zurück (`Idempotent-Replayed: true`). Derselbe Schlüssel mit anderer Eingabe ergibt `409`.
-- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Legt eine Operation weitere Datensätze mit an, zum Beispiel die Gebäude einer Liegenschaft, nennt das Ergebnis unter `nested` deren IDs zu ihren Importkennungen.
-- **Import:** Ein Importlauf (`import_run_start`) fasst alle Schreibvorgänge mit der Kopfzeile `atrion-Import-Run` zusammen; `import_run_revert` macht ihn rückgängig. Importläufe und Importkennungen sind atrion Administrator vorbehalten. Der Importer ist ein gewöhnlicher API-Client: Sein Benutzer braucht die Rolle **atrion Administrator**, damit er auch beendete Mandate anlegen und Mandate aktivieren, kündigen und archivieren kann.
+- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Jeder Eintrag kommt als `{ref, status, id, output, problem}` zurück: `output` ist, was der Endpunkt der Operation selbst zurückgibt, zum Beispiel mit den IDs der Gebäude, die ein `property.create` mit angelegt hat.
+- **Probelauf über mehrere Sammelaufrufe:** Teilst du einen Probelauf auf mehrere Sammelaufrufe mit `dry_run` auf, gib jedem dasselbe `dry_run_session` mit (ein Schlüssel mit 1 bis 64 Zeichen, nur zusammen mit `dry_run`). Ein späterer Sammelaufruf erkennt dann einen Kontakt, den ein früherer angelegt hätte, als `possible-duplicate`, wie es der echte Lauf täte. atrion vergisst die Sitzung einen Tag nach ihrem letzten Sammelaufruf.
+- **Daten aus einem Vorsystem:** Jeder fachliche Datensatz hat die drei Felder `import_source`, `import_internal_key` und `import_reference`. Nur atrion Administrator setzt sie beim Anlegen und Ändern; sie stehen in der Ausgabe und lassen sich mit `=` und `in` filtern. Quelle und interner Schlüssel zusammen gibt es nur einmal: Ein zweites Anlegen mit demselben Schlüssel ergibt `409`. atrion sucht nie selbst über diese Felder; wer einen bestehenden Datensatz ändern will, findet ihn mit dem Filter und ändert ihn über seine ID. Ein Listeneintrag (Kommunikation, Bankkonto) wird nur geändert, wenn er seine `id` mitbringt, ohne `id` ist er neu.
+- **Der atrion Importer** ist ein gewöhnlicher API-Client. Sein Benutzer braucht die Rolle **atrion Administrator**, damit er Importkennungen setzen, auch beendete Mandate anlegen und Mandate aktivieren, kündigen und archivieren kann. Importläufe, die sich als Ganzes rückgängig machen lassen, und ein Löschen aller Geschäftsdaten über die API gibt es nicht. Kein API-Client wird Follower der Datensätze, die er anlegt.
 
 ## Fehler
 
@@ -76,8 +78,8 @@ Fehler kommen als `application/problem+json` (RFC 9457) mit `status`, `title`, `
 | 401 | Kein, ein ungültiges oder ein abgelaufenes Token. Ein Programm mit Client Credentials holt dann ein neues. |
 | 403 | Benutzer oder Client dürfen die Operation nicht ausführen. |
 | 404 | Operation oder Datensatz gibt es nicht oder sind nicht sichtbar. |
-| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key`. |
-| 422 | Eingabe oder Geschäftsregel verletzt. |
+| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key` oder ein Datensatz mit derselben Importkennung. |
+| 422 | Eingabe oder Geschäftsregel verletzt. Eine Geschäftsregel kommt als `rule-violation` mit allen Gründen in `errors`, zum Beispiel alles, was das Archivieren eines Kontakts verhindert. |
 | 429 | Zu viele Anfragen, siehe `Retry-After`. |
 
 ## Rate-Limits

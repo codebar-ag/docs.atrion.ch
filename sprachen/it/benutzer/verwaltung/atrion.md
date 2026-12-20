@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.5.0
-quelle: 99e401d
+version: 20.0.3.0.0
+quelle: 8626afc
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -17,11 +17,11 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 |---|---|
 | **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti, proprietà), **Contatti** (contatti e parti) e **Impostazioni** |
 | **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
-| **Dati di base** | Gli elenchi di selezione per contatti, mandati e parti, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
+| **Dati di base** | Gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
 ## Installazione
 
-Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve prima essere tutta verde: atrion la controlla da sé durante l'installazione e non si installa finché un punto è rosso. È il passaggio 3 dell'installazione e richiede tra l'altro l'[audit](../administration/audit/audit_trail.md), [Azienda o persona](kontakte-und-parteien/partner_company_manual.md), le app svizzere per i [dati personali](kontakte-und-parteien/l10n_ch_person.md), i [dati aziendali](kontakte-und-parteien/l10n_ch_company.md), gli [indirizzi](kontakte-und-parteien/l10n_ch_address.md), [Località e comuni](../stammdaten/l10n_ch_locality.md) e l'[anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md).
+Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti come moduli propri e li installa tutti: base (amministrazioni, team, diritti), dati di base, contatti e parti, mandati, patrimonio immobiliare e qualità dei dati. Installi solo atrion. La verifica preliminare deve prima essere tutta verde: atrion la controlla da sé durante l'installazione e non si installa finché un punto è rosso. È il passaggio 3 dell'installazione e richiede tra l'altro l'[audit](../administration/audit/audit_trail.md), [Azienda o persona](kontakte-und-parteien/partner_company_manual.md), le app svizzere per i [dati personali](kontakte-und-parteien/l10n_ch_person.md), i [dati aziendali](kontakte-und-parteien/l10n_ch_company.md), gli [indirizzi](kontakte-und-parteien/l10n_ch_address.md), [Località e comuni](../stammdaten/l10n_ch_locality.md) e l'[anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md), oltre ai registri svizzeri per le aziende da ZEFIX e gli edifici dal REA.
 
 ## Funzioni
 
@@ -37,7 +37,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione › Controlli** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
-| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, schede **Comunicazione** e **Indirizzi** |
+| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, campi **E-mail**, **Telefono** e **Sito web**, schede **Altri recapiti** e **Indirizzi** |
 | [Persone di contatto di un'azienda](kontakte-und-parteien/ansprechpersonen.md) | Scheda **Persone di contatto** di un'azienda, pulsante **Aggiungi persona di contatto** |
 | [Relazioni tra contatti](kontakte-und-parteien/beziehungen.md) | Scheda **Relazioni** di un contatto, pulsanti **Aggiungi relazione**, **Termina** e **Correggi** |
 | [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **Amministrazione › Contatti › Parti › Nuovo** |
@@ -54,7 +54,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 | [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Utenti** |
 | [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |
 | [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi (atrion Administrator) |
-| [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti** (atrion Administrator) |
+| [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti, Patrimonio immobiliare** (atrion Administrator) |
 | [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Dati di base ›** elenco **› Nuovo** |
 | [Numeri postali, comuni, distretti e vie](../stammdaten/l10n_ch_locality.md) | **Dati di base › Registri**, sola lettura |
 | [Anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md) | **Dati di base › Registri › Anagrafica bancaria**, sola lettura |
@@ -63,6 +63,8 @@ Cerca *atrion* sotto **Applicazioni** e installala. La verifica preliminare deve
 In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio nel mandato all'amministrazione, alla proprietà, agli immobili, edifici, oggetti e oggetti sfitti, in una parte ai suoi contatti, immobili e mandati e in un contatto alle sue parti e ai suoi immobili. Ogni pulsante mostra il numero; se c'è un solo record, lo apre direttamente.
 
 Ogni record di atrion ha la scheda **Cronologia** con le sue modifiche ed eventi dall'[audit](../administration/audit/audit_trail.md): quando, chi, tramite quale canale, prima e dopo. Le modifiche vi compaiono circa un minuto dopo il salvataggio.
+
+Contatti, parti, mandati, immobili, edifici e oggetti non vengono mai eliminati, solo archiviati; solo una registrazione errata si può eliminare. Se qualcosa impedisce l'archiviazione, atrion indica tutti i motivi in una volta in un elenco numerato, anche con il pulsante **Archivia** sotto **Azioni** in un elenco e tramite l'interfaccia.
 
 Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di IA possono farlo allo stesso modo tramite l'[API atrion](../../api/atrion_api.md), con le stesse regole e gli stessi diritti.
 

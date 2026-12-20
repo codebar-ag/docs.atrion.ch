@@ -1,11 +1,11 @@
 ---
-description: "atrion API reference: Contacts and addresses. Every operation on a page of its own."
+description: "atrion API reference: Contacts, addresses and relations. Every operation on a page of its own."
 ---
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# Contacts and addresses
+# Contacts, addresses and relations
 
-People and companies with their further addresses.
+People and companies with their further addresses and the relations between them, for example a deputyship.
 
 <div class="atrion-karten" markdown>
 [**contact_search** `GET /contacts` Searches contacts by filter, free text and sort.](contact_search.md)
@@ -21,4 +21,10 @@ People and companies with their further addresses.
 [**address_read** `GET /addresses/{id}` Reads one address by its id with all fields the API shows.](address_read.md)
 [**address_update** `PATCH /addresses/{id}` Changes fields of a address.](address_update.md)
 [**address_archive** `POST /addresses/{id}/archive` Archives a address.](address_archive.md)
+[**relation_search** `GET /relations` Searches relations by filter, free text and sort.](relation_search.md)
+[**relation_create** `POST /relations` Creates a relation.](relation_create.md)
+[**relation_read** `GET /relations/{id}` Reads one relation by its id with all fields the API shows.](relation_read.md)
+[**relation_update** `PATCH /relations/{id}` Changes fields of a relation.](relation_update.md)
+[**relation_correct** `POST /relations/{id}/correct` Corrects kind or dates of a relation afterwards, with a required note.](relation_correct.md)
+[**relation_end** `POST /relations/{id}/end` Ends a relation on a date with a reason.](relation_end.md)
 </div>

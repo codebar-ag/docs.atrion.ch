@@ -38,11 +38,11 @@ SEITEN = [
         "en": ("Parties and memberships", "Parties (person, company, community) and their members with role and share."),
         "fr": ("Parties et affiliations", "Parties (personne, entreprise, communauté) et leurs membres avec rôle et part."),
         "it": ("Parti e appartenenze", "Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.")}),
-    ("kontakte", ["contact", "address"], {
-        "de": ("Kontakte und Adressen", "Personen und Firmen mit ihren weiteren Adressen."),
-        "en": ("Contacts and addresses", "People and companies with their further addresses."),
-        "fr": ("Contacts et adresses", "Personnes et entreprises avec leurs autres adresses."),
-        "it": ("Contatti e indirizzi", "Persone e aziende con i loro ulteriori indirizzi.")}),
+    ("kontakte", ["contact", "address", "relation"], {
+        "de": ("Kontakte, Adressen und Beziehungen", "Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihnen, zum Beispiel einer Beistandschaft."),
+        "en": ("Contacts, addresses and relations", "People and companies with their further addresses and the relations between them, for example a deputyship."),
+        "fr": ("Contacts, adresses et relations", "Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle."),
+        "it": ("Contatti, indirizzi e relazioni", "Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.")}),
     ("berechtigungen", ["management_unit", "team", "atrion_user"], {
         "de": ("Verwaltungen, Teams und Benutzer",
                "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen)."),
@@ -52,11 +52,11 @@ SEITEN = [
                "Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations)."),
         "it": ("Amministrazioni, team e utenti",
                "Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).")}),
-    ("import", ["import_run", "batch", "foundation"], {
-        "de": ("Import", "Importläufe für die Übernahme aus einem Vorsystem und Sammelaufrufe."),
-        "en": ("Import", "Import runs for migrating from a previous system, and batch calls."),
-        "fr": ("Import", "Imports pour la reprise depuis un ancien système et appels groupés."),
-        "it": ("Importazione", "Importazioni per la migrazione da un sistema precedente e chiamate cumulative.")}),
+    ("import", ["batch"], {
+        "de": ("Import", "Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
+        "en": ("Import", "Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),
+        "fr": ("Import", "Appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai."),
+        "it": ("Importazione", "Chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.")}),
     ("stammdaten", None, {
         "de": ("Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen."),
         "en": ("Master data", "The selection lists. Locked lists are only available for reading through REST."),
@@ -156,7 +156,7 @@ TEXT = {
                       "i campi si trovano nel [riferimento API](../../api/referenz/index.md). Uno strumento è visibile solo a chi ne ha il diritto. "
                       "Con una chiave «sola lettura» compaiono solo gli strumenti di lettura."},
 }
-ROLLE = {"atrion.group_user": "atrion User", "atrion.group_admin": "atrion Administrator"}
+ROLLE = {"atrion_base.group_user": "atrion User", "atrion_base.group_admin": "atrion Administrator"}
 t = TEXT["de"]  # Texte der Sprache, die gerade erzeugt wird (seiten() setzt sie)
 
 

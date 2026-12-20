@@ -23,7 +23,6 @@ Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vort
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 
@@ -31,3 +30,4 @@ Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vort
 |---|---|---|---|
 | `date` | date |  | Erster Tag, an dem das Objekt nicht mehr besteht, heute oder früher; Standard heute. Seine Belegung endet am Vortag. |
 | `reason` | string | ja | Warum, z. B. mit 12/102 zusammengelegt. |
+| `successors` | Liste von uuid |  | Objekte derselben Liegenschaft, die es ersetzen: das Objekt, in das es zusammengelegt wurde, oder die Objekte, in die es aufgeteilt wurde. |

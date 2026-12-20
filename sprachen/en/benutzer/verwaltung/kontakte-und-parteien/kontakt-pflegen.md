@@ -1,5 +1,5 @@
 ---
-description: "Maintain a contact in atrion: add phone and email in the Communication tab, record addresses with a validity period."
+description: "Maintain a contact in atrion: change phone, email and website, add further numbers, record addresses with a validity period."
 ---
 
 # Maintaining a contact
@@ -12,13 +12,13 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open the contact under **Management › Contacts › Contacts**. You change name, address, language and notification channel directly in the form.
+1. Open the contact under **Management › Contacts › Contacts**. You change name, address, language, notification channel and the main **Email**, **Phone** and **Website** directly in the form.
 
     ![Open the contact under Management › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. In the **Communication** tab, click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
+2. Further numbers and addresses, for example a second mobile number or a fax, go in the **Further communication** tab: click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
 
-    ![Add a line in the Communication tab](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+    ![Add a line in the Further communication tab](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
 3. In the **Addresses** tab you record further addresses, for example for correspondence or invoices, each with **Valid from** and **Valid until**.
 
@@ -30,7 +30,8 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- The first number and the first email address of each type appear at the top of the form as **Phone** and **Email**. **Default** decides which one applies.
+- **Email**, **Phone** and **Website** at the top of the form are the contact's main details. The other apps see the same values, for example **Contacts** or the dialog for an email. atrion puts the phone number into international format and writes the email address in lower case, as for the further entries.
+- When you merge two contacts, phone, email and website of the other contact are kept as entries under **Further communication**.
 - Switch a number that is no longer valid to inactive instead of deleting it. It stays grey in the list.
 - Every change is shown in the chatter on the right and in the audit.
 - You archive a contact you no longer need. That works only once it is no longer the legal owner of a mandate that is not archived and no longer a member of an active party. Otherwise atrion shows all reasons at once when you click **Archive**.

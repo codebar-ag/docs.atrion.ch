@@ -23,7 +23,6 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -31,6 +30,9 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `legal_owner` | object |  | Wem die Liegenschaft gehört, immer eine Partei: genau eines von party (eine Person, Firma oder Gemeinschaft) und contact, der für seine eigene Personen- oder Firmenpartei steht (gefunden oder angelegt). Eine spätere Änderung wird im Verlauf festgehalten. |
 | `legal_owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |

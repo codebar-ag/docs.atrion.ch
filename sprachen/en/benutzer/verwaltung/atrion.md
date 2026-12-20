@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.5.0
-quelle: 99e401d
+version: 20.0.3.0.0
+quelle: 8626afc
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -17,11 +17,11 @@ With atrion you take the mandates of your management company from draft to archi
 |---|---|
 | **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units, ownership), **Contacts** (contacts and parties) and **Settings** |
 | **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
-| **Master data** | The selection lists for contacts, mandates and parties, in alphabetical order, and under **Registers** the official Swiss directories |
+| **Master data** | The selection lists for contacts, mandates, parties and the portfolio, in alphabetical order, and under **Registers** the official Swiss directories |
 
 ## Installation
 
-Search for *atrion* under **Apps** and install it. The pre-check must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the setup and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md).
+Search for *atrion* under **Apps** and install it. atrion brings its areas as modules of their own and installs them all: foundation (management units, teams, rights), master data, contacts and parties, mandates, portfolio and data checks. You only install atrion. The pre-check must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the setup and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md), plus the Swiss registers for companies from ZEFIX and buildings from the GWR.
 
 ## Features
 
@@ -37,7 +37,7 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration › Checks** (atrion Administrator), **Check now** button for the selected checks |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
-| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, tabs **Communication** and **Addresses** |
+| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, fields **Email**, **Phone** and **Website**, tabs **Further communication** and **Addresses** |
 | [Contact persons of a company](kontakte-und-parteien/ansprechpersonen.md) | **Contact persons** tab of a company, button **Add contact person** |
 | [Relations between contacts](kontakte-und-parteien/beziehungen.md) | **Relations** tab of a contact, buttons **Add relation**, **End** and **Correct** |
 | [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **Management › Contacts › Parties › New** |
@@ -54,7 +54,7 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 | [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Management › Mandates › Management units**, **Users** tab |
 | [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists (atrion Administrator) |
-| [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties** (atrion Administrator) |
+| [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties, Portfolio** (atrion Administrator) |
 | [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
 | [Postcodes, municipalities, districts and streets](../stammdaten/l10n_ch_locality.md) | **Master data › Registers**, read only |
 | [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Master data › Registers › Bank master**, read only |
@@ -63,6 +63,8 @@ Search for *atrion* under **Apps** and install it. The pre-check must be entirel
 At the top of every form, buttons lead to what belongs to it, for example in a mandate to the management, the ownership, the properties, buildings, units and vacant units, in a party to its contacts, properties and mandates and in a contact to its parties and properties. Every button shows the number; if there is only one record, it opens it directly.
 
 Every record in atrion has the **History** tab with its changes and events from the [audit](../administration/audit/audit_trail.md): when, who, through which channel, before and after. Changes appear there about one minute after saving.
+
+Contacts, parties, mandates, properties, buildings and units are never deleted, only archived; only a mistake can be deleted. If something stands in the way of archiving, atrion names all reasons at once in a numbered list, also with the **Archive** button under **Actions** in a list and through the interface.
 
 Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
 

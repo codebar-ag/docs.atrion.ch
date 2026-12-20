@@ -22,7 +22,6 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -39,7 +38,6 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `date_start` | date |  | Gültig ab |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
-| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Interne Importkennung |
 | `import_reference` | string |  | Alte Nummer |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |

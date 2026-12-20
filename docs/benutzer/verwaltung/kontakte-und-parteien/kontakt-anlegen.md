@@ -27,6 +27,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 ## Hinweise
 
 - Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.
-- Telefon und E-Mail erfasst du im Reiter **Kommunikation**, weitere Adressen (Rechnung, Korrespondenz) im Reiter **Adressen**, Bankverbindungen im Reiter **Bank**.
+- **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern im Reiter **Weitere Kommunikation**, weitere Adressen (Rechnung, Korrespondenz) im Reiter **Adressen**, Bankverbindungen im Reiter **Bank**.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.

@@ -954,7 +954,7 @@ def uebersicht(a):
     """Verwaltung › Übersicht: Verwaltungen mit ihren Mandaten, Suche und Filter, Liegenschaften im Dialog."""
     p = a.neu()
     demodaten_aufraeumen(a)
-    a.app("atrion.menu_atrion_root")  # die App öffnet auf der Übersicht
+    a.app("atrion_base.menu_atrion_root")  # die App öffnet auf der Übersicht
     p.wait_for_selector(".o_atrion_map_tree", timeout=30000); a.ruhe(1200)
     a.bild("uebersicht", 1, "karte")
     such = p.locator(".o_atrion_map .o_control_panel .o_searchview")
@@ -1181,7 +1181,7 @@ def kontakt_pflegen(a):
     p.locator(".o_notebook .nav-link[name=communication]").click(); a.ruhe(600)
     p.locator("div[name=atrion_communication_ids]").locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
     zeile = p.locator("div[name=atrion_communication_ids] .o_selected_row")
-    zeile.locator("div[name=communication_type_id] input").fill(a.datenname("atrion.master_communication_type_mobile")[:4])
+    zeile.locator("div[name=communication_type_id] input").fill(a.datenname("atrion_master_data.master_communication_type_mobile")[:4])
     p.locator(".o-autocomplete--dropdown-menu li").first.click(); a.ruhe(400)
     zeile.locator("div[name=value] input").fill("+41 79 000 00 12"); a.ruhe(600)
     a.bild("kontakt-pflegen", 2, "kommunikation")
@@ -1259,7 +1259,7 @@ def beziehungen(a):
     p.locator("button[name=action_atrion_add_relation]").click()
     dialog = p.locator(".modal-content").last
     dialog.wait_for(); a.ruhe(1000)
-    art = a.datenname("atrion.master_relation_type_deputy")
+    art = a.datenname("atrion_master_data.master_relation_type_deputy")
     dialog.locator("div[name=relation_type_id] input").fill(art[:8])
     p.locator(".o-autocomplete--dropdown-menu li", has_text=art).first.click(); a.ruhe(600)
     dialog.locator("div[name=related_contact_id] input").fill("Lea Muster")
@@ -1287,7 +1287,7 @@ def objekt_mietvertrag(a):
     raeume = p.locator("div[name=ancillary_room_ids]")
     raeume.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
     zeile = raeume.locator(".o_selected_row")
-    keller = a.datenname("atrion.master_ancillary_room_type_cellar")
+    keller = a.datenname("atrion_master_data.master_ancillary_room_type_cellar")
     zeile.locator("div[name=room_type_id] input").fill(keller[:5])
     p.locator(".o-autocomplete--dropdown-menu li", has_text=keller).first.click(); a.ruhe(400)
     zeile.locator("div[name=number] input").fill("K 05")
@@ -1300,7 +1300,7 @@ def objekt_mietvertrag(a):
             break
     a.ruhe(400)
     a.bild("objekt-mietvertrag", 2, "nebenraum")
-    for xmlid in ("atrion.master_shared_facility_laundry", "atrion.master_shared_facility_bicycle"):
+    for xmlid in ("atrion_master_data.master_shared_facility_laundry", "atrion_master_data.master_shared_facility_bicycle"):
         p.locator("div[name=shared_facility_ids] .form-check", has_text=a.datenname(xmlid)).locator("input").check()
     p.locator("div[name=lease_note] textarea").fill(L("Parkplatz auf dem Vorplatz nach Absprache")); a.ruhe(800)
     a.bild("objekt-mietvertrag", 3, "mitbenuetzung")
@@ -1311,7 +1311,7 @@ def objekt_mietvertrag(a):
 def externe_nummern(a):
     p = a.neu()
     wohnung = eine_wohnung(a)
-    ablesung = a.rpc("ir.model.data", "search_read", [[["module", "=", "atrion"], ["name", "=", "master_external_number_kind_reading"]],
+    ablesung = a.rpc("ir.model.data", "search_read", [[["module", "=", "atrion_master_data"], ["name", "=", "master_external_number_kind_reading"]],
                                                       ["res_id"]])[0]["res_id"]
     if not a.rpc("atrion.unit.external.number", "search", [[["unit_id", "=", wohnung]]]):
         a.rpc("atrion.unit.external.number", "create", [{"unit_id": wohnung, "kind_id": ablesung, "number": "A-100200",
@@ -1324,7 +1324,7 @@ def externe_nummern(a):
     zeile = nummern.locator(".o_selected_row")
     zeile.locator("div[name=provider_id] input").fill("Muster Immobilien")
     p.locator(".o-autocomplete--dropdown-menu li", has_text="Muster Immobilien AG").first.click(); a.ruhe(400)
-    art = a.datenname("atrion.master_external_number_kind_reading")
+    art = a.datenname("atrion_master_data.master_external_number_kind_reading")
     zeile.locator("div[name=kind_id] input").fill(art[:5])
     p.locator(".o-autocomplete--dropdown-menu li", has_text=art).first.click(); a.ruhe(400)
     zeile.locator("div[name=number] input").fill("B-300400")
@@ -1374,7 +1374,7 @@ def verwaltungen(a):
     p = a.neu()
     demodaten_aufraeumen(a)
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management")
+    a.menue("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management")
     a.bild("verwaltungen", 1, "liste")
     p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
     a.bild("verwaltungen", 2, "eintrag")
@@ -1405,7 +1405,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
 @seite
 def verwaltung_anlegen(a):
     a.neu()
-    organisation_neu(a, "atrion.management.unit", ("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
+    organisation_neu(a, "atrion.management.unit", ("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
 # Datenqualität
@@ -1427,7 +1427,7 @@ def befunde_bearbeiten(a):
     p = a.neu()
     befunde_vorbereiten(a)
     a.gehe("/odoo/atrion-findings", ".o_list_view")
-    a.menue("atrion.menu_quality_findings")
+    a.menue("atrion_quality.menu_quality_findings")
     p.locator(".o_group_header", has_text=T("Contacts", "atrion")).first.click(); a.ruhe(800)
     a.bild("befunde-bearbeiten", 1, "liste")
     befund = a.rpc("atrion.quality.finding", "search", [[["check_id.code", "=", "duplicates"], ["state", "=", "open"]]], {"limit": 1})[0]
@@ -1439,7 +1439,7 @@ def befunde_bearbeiten(a):
 def pruefungen_einstellen(a):
     p = a.neu()
     a.gehe("/odoo/atrion-data-checks", ".o_list_view")
-    a.menue("atrion.menu_quality_settings", "atrion.menu_quality_checks")
+    a.menue("atrion_quality.menu_quality_settings", "atrion_quality.menu_quality_checks")
     for gruppe in p.locator(".o_group_header").all():
         gruppe.click(); a.ruhe(400)
     a.ruhe(600)
@@ -1460,9 +1460,9 @@ def stammdaten_uebersicht(a):
     p = a.neu()
     a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
     for nr, (bereich, liste, name) in enumerate([
-            ("atrion.menu_master_contacts", "atrion.menu_master_communication_type", "kontakte"),
-            ("atrion.menu_master_mandates", "atrion.menu_master_termination_reason", "mandate"),
-            ("atrion.menu_master_parties", "atrion.menu_master_membership_role", "parteien")], 1):
+            ("atrion_master_data.menu_master_contacts", "atrion_master_data.menu_master_communication_type", "kontakte"),
+            ("atrion_master_data.menu_master_mandates", "atrion_master_data.menu_master_termination_reason", "mandate"),
+            ("atrion_master_data.menu_master_parties", "atrion_master_data.menu_master_membership_role", "parteien")], 1):
         a.menue(bereich, liste)
         a.bild("stammdaten-uebersicht", nr, name)
 
@@ -1473,9 +1473,9 @@ def stammdaten_uebersicht(a):
 def stammdaten_ansehen(a):
     p = a.neu()
     a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
-    p.locator(f".o_menu_sections >> text='{a.menuename('atrion.menu_master_mandates')}'").first.click(); a.ruhe(600)
+    p.locator(f".o_menu_sections >> text='{a.menuename('atrion_master_data.menu_master_mandates')}'").first.click(); a.ruhe(600)
     a.bild("stammdaten-ansehen", 1, "menue")
-    p.locator(f".o-dropdown--menu >> text='{a.menuename('atrion.menu_master_mandate_type')}'").first.click(); a.ruhe(1500)
+    p.locator(f".o-dropdown--menu >> text='{a.menuename('atrion_master_data.menu_master_mandate_type')}'").first.click(); a.ruhe(1500)
     a.bild("stammdaten-ansehen", 2, "liste")
 
 
@@ -1755,7 +1755,7 @@ def team_anlegen(a):
 def wer_sieht_was(a):
     """Berechtigungen › Wer sieht was: eine Person in die Suche setzen und lesen, welche Mandate sie sieht."""
     p = a.neu()
-    a.app("atrion.menu_permissions_root")  # die App öffnet auf Wer sieht was
+    a.app("atrion_base.menu_permissions_root")  # die App öffnet auf Wer sieht was
     p.wait_for_selector(".o_atrion_map_empty", timeout=30000); a.ruhe(800)
     a.bild("wer-sieht-was", 1, "leer")
     such = p.locator(".o_atrion_map .o_control_panel .o_searchview")
@@ -1777,7 +1777,7 @@ def wer_sieht_was(a):
 def personen_einer_verwaltung(a):
     p = a.neu()
     a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("atrion.menu_atrion_mandates_top", "atrion.menu_atrion_management")
+    a.menue("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management")
     a.bild("personen-einer-verwaltung", 1, "liste")
     p.locator(".o_data_row:has-text('Bewirtschaftung Zürich') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)

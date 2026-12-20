@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.5.0
-quelle: 99e401d
+version: 20.0.3.0.0
+quelle: 8626afc
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -17,11 +17,11 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 |---|---|
 | **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets, propriété), **Contacts** (contacts et parties) et **Paramètres** |
 | **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
-| **Données de base** | Les listes de sélection pour les contacts, les mandats et les parties, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
+| **Données de base** | Les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
 
-Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md).
+Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines comme modules à part et les installe tous : base (gérances, équipes, droits), données de base, contacts et parties, mandats, parc immobilier et qualité des données. Vous n'installez qu'atrion. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md), ainsi que des registres suisses pour les entreprises de ZEFIX et les bâtiments du RegBL.
 
 ## Fonctions
 
@@ -37,7 +37,7 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Configuration › Contrôles** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
 | [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** ; depuis l'app **Contacts** avec **Ouvrir dans atrion** |
-| [Tenir un contact à jour](kontakte-und-parteien/kontakt-pflegen.md) | **Gérance › Contacts › Contacts**, onglets **Communication** et **Adresses** |
+| [Tenir un contact à jour](kontakte-und-parteien/kontakt-pflegen.md) | **Gérance › Contacts › Contacts**, champs **E-mail**, **Téléphone** et **Site web**, onglets **Autres moyens de communication** et **Adresses** |
 | [Personnes de contact d'une entreprise](kontakte-und-parteien/ansprechpersonen.md) | Onglet **Personnes de contact** d'une entreprise, bouton **Ajouter une personne de contact** |
 | [Relations entre contacts](kontakte-und-parteien/beziehungen.md) | Onglet **Relations** d'un contact, boutons **Ajouter une relation**, **Terminer** et **Corriger** |
 | [Saisir une partie](kontakte-und-parteien/partei-anlegen.md) | **Gérance › Contacts › Parties › Nouveau** |
@@ -54,7 +54,7 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 | [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Gérance › Mandats › Gérances**, onglet **Utilisateurs** |
 | [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
 | [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes (atrion Administrator) |
-| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties** (atrion Administrator) |
+| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties, Parc immobilier** (atrion Administrator) |
 | [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
 | [Numéros postaux, communes, districts et rues](../stammdaten/l10n_ch_locality.md) | **Données de base › Registres**, en lecture seule |
 | [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Données de base › Registres › Répertoire des banques**, en lecture seule |
@@ -63,6 +63,8 @@ Cherchez *atrion* sous **Apps** et installez-la. Le contrôle préalable doit d'
 En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par exemple dans un mandat à la gérance, aux propriétaires, aux immeubles, bâtiments, objets et objets vacants, dans une partie à ses contacts, immeubles et mandats, et dans un contact à ses parties et immeubles. Chaque bouton indique le nombre ; s'il n'y a qu'un seul enregistrement, il l'ouvre directement.
 
 Chaque enregistrement d'atrion a l'onglet **Historique** avec ses modifications et événements issus de l'[audit](../administration/audit/audit_trail.md) : quand, qui, par quel canal, avant et après. Les modifications y apparaissent environ une minute après l'enregistrement.
+
+Les contacts, parties, mandats, immeubles, bâtiments et objets ne sont jamais supprimés, seulement archivés ; seule une saisie erronée peut être supprimée. Si quelque chose empêche l'archivage, atrion indique tous les motifs en une fois dans une liste numérotée, aussi avec le bouton **Archiver** sous **Actions** dans une liste et via l'interface.
 
 Tout ce que vous faites dans l'interface, les programmes connectés et les assistants d'IA peuvent le faire de la même façon via l'[API atrion](../../api/atrion_api.md), avec les mêmes règles et les mêmes droits.
 

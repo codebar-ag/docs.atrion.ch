@@ -26,7 +26,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Note
 
-- Una persona di contatto è un contatto a sé, con indirizzo, comunicazione e cronologia. Lì aggiorni telefono ed e-mail come per ogni contatto (vedi [Aggiornare un contatto](kontakt-pflegen.md)).
+- Una persona di contatto è un contatto a sé, con indirizzo, telefono, e-mail e cronologia. Lì aggiorni telefono ed e-mail come per ogni contatto (vedi [Aggiornare un contatto](kontakt-pflegen.md)).
 - Una persona di contatto archiviata resta in grigio nell'elenco, così vedi chi era responsabile prima.
-- Azionisti e proprietari di un'azienda non vengono registrati qui. A chi appartiene un immobile è indicato nella scheda **Proprietà** (vedi [Patrimonio immobiliare](../bestand/index.md)).
+- Azionisti e proprietari di un'azienda non vengono registrati qui. A chi appartiene un immobile è indicato nella scheda **Rapporti di proprietà** dell'immobile (vedi [Patrimonio immobiliare](../bestand/index.md)).
 - Tramite l'interfaccia crei una persona di contatto con `contact_create` e l'azienda sotto `company`.

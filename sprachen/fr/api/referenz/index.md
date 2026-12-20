@@ -10,8 +10,8 @@ Toutes les opérations de l'API REST, par domaine. Chaque opération existe auss
 <div class="atrion-karten" markdown>
 [**Mandats** Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate/index.md)
 [**Parties et affiliations** Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien/index.md)
-[**Contacts et adresses** Personnes et entreprises avec leurs autres adresses.](kontakte/index.md)
+[**Contacts, adresses et relations** Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte/index.md)
 [**Gérances, équipes et utilisateurs** Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen/index.md)
-[**Import** Imports pour la reprise depuis un ancien système et appels groupés.](import/index.md)
+[**Import** Appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai.](import/index.md)
 [**Données de base** Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten/index.md)
 </div>

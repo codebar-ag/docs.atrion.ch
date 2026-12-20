@@ -47,9 +47,9 @@ Ogni operazione ha una versione. Senza indicazione vale la più recente. Con l'i
 
 ## ID
 
-REST e MCP indicano ogni record con un UUID, per esempio `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Vale per contatti, indirizzi, comunicazioni, conti bancari, parti, appartenenze, mandati, team, utenti, società, esecuzioni di importazione e i fornitori, gli utilizzi e i consumi di IA: nei percorsi, campi, riferimenti, filtri, risultati della chiamata cumulativa, `candidates` di un possibile duplicato e nell'intestazione `atrion-Import-Run`. Un numero in quel punto viene rifiutato (`422`). I valori delle liste di dati di base, unità di gestione, paesi e registri svizzeri mantengono il loro numero.
+REST e MCP indicano ogni record con un UUID, per esempio `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Vale per contatti, indirizzi, comunicazioni, conti bancari, parti, appartenenze, relazioni, mandati, immobili, edifici, oggetti, team, utenti, società e i fornitori, gli utilizzi e i consumi di IA: nei percorsi, campi, riferimenti, filtri, risultati della chiamata cumulativa e `candidates` di un possibile duplicato. Un numero in quel punto viene rifiutato (`422`). I valori delle liste di dati di base, unità di gestione, paesi e registri svizzeri mantengono il loro numero.
 
-Un record che non puoi vedere e uno che non esiste danno la stessa risposta. Un ID non rivela quindi né quanti record ci sono né quali esistono. L'interfaccia web continua a mostrare i numeri di Odoo nei suoi indirizzi; lì apri un'esecuzione di importazione con `/atrion/import_runs/<uuid>`.
+Un record che non puoi vedere e uno che non esiste danno la stessa risposta. Un ID non rivela quindi né quanti record ci sono né quali esistono. L'interfaccia web continua a mostrare i numeri di Odoo nei suoi indirizzi.
 
 ## Cercare e sfogliare
 
@@ -63,8 +63,10 @@ Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
 
 - **Prova a vuoto:** con `?dry_run=true` atrion verifica tutto e non salva nulla. La risposta `{valid, errors}` indica tutti gli errori in una volta.
 - **Idempotenza:** con l'intestazione `Idempotency-Key`, la stessa chiamata entro 24 ore restituisce la risposta salvata (`Idempotent-Replayed: true`). La stessa chiave con altri input dà `409`.
-- **Gruppo:** `POST /batch` esegue fino a 500 operazioni in una sola chiamata. Se un'operazione crea altri record, per esempio gli edifici di un immobile, il suo risultato indica i loro ID per chiave d'importazione sotto `nested`.
-- **Importazione:** un'esecuzione di importazione (`import_run_start`) raggruppa tutte le scritture con l'intestazione `atrion-Import-Run`; `import_run_revert` la annulla. Le esecuzioni di importazione e le chiavi di importazione sono riservate ad atrion Administrator. L'importatore è un normale client API: il suo utente ha bisogno del ruolo **atrion Administrator**, così da poter anche creare mandati conclusi e attivare, disdire e archiviare mandati.
+- **Gruppo:** `POST /batch` esegue fino a 500 operazioni in una sola chiamata. Ogni voce torna come `{ref, status, id, output, problem}`: `output` è ciò che restituisce l'endpoint dell'operazione stessa, per esempio con gli ID degli edifici che un `property.create` ha creato insieme all'immobile.
+- **Prova su più gruppi:** se suddividi una prova (`dry_run`) su più gruppi, dai a ciascuno lo stesso `dry_run_session` (una chiave da 1 a 64 caratteri, solo insieme a `dry_run`). Un gruppo successivo rifiuta allora come `possible-duplicate` un contatto che uno precedente avrebbe creato, come farebbe l'esecuzione reale. atrion dimentica la sessione un giorno dopo il suo ultimo gruppo.
+- **Dati da un sistema precedente:** ogni record aziendale ha i tre campi `import_source`, `import_internal_key` e `import_reference`. Solo atrion Administrator li imposta alla creazione e alla modifica; compaiono nell'output e si filtrano con `=` e `in`. Fonte e chiave interna insieme esistono una sola volta: creare un secondo record con la stessa chiave dà `409`. atrion non cerca mai da sé tramite questi campi; per modificare un record esistente, trovalo con il filtro e modificalo tramite il suo ID. Una voce di elenco (comunicazione, conto bancario) viene modificata solo se porta il suo `id`; senza `id` è nuova.
+- **L'importatore di atrion** è un normale client API. Il suo utente ha bisogno del ruolo **atrion Administrator** per poter impostare le chiavi d'importazione, creare anche mandati conclusi e attivare, disdire e archiviare mandati. Non ci sono esecuzioni di importazione annullabili in blocco né un modo per eliminare tutti i dati aziendali tramite l'API. Nessun client API diventa follower dei record che crea.
 
 ## Errori
 
@@ -76,8 +78,8 @@ Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `ti
 | 401 | Nessun token, token non valido o scaduto. Un programma con client credentials ne ottiene allora uno nuovo. |
 | 403 | L'utente o il client non può eseguire l'operazione. |
 | 404 | L'operazione o il record non esiste o non è visibile. |
-| 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata. |
-| 422 | Input o regola aziendale violati. |
+| 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata o un record con la stessa chiave d'importazione. |
+| 422 | Input o regola aziendale violati. Una regola aziendale arriva come `rule-violation` con tutti i motivi in `errors`, per esempio tutto ciò che impedisce di archiviare un contatto. |
 | 429 | Troppe richieste, vedi `Retry-After`. |
 
 ## Limiti di richieste

@@ -22,7 +22,6 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -31,7 +30,6 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 |---|---|---|---|
 | `date_end` | date |  | Ende der Verwaltung. Beim Anlegen angegeben, beginnt das Mandat als gekündigt: Es bleibt bis dahin aktiv, und ein vergangenes Datum macht es sofort archivierbar. Braucht termination_reason; nur atrion Administrator. Später nur über mandate.terminate. |
 | `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
-| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |

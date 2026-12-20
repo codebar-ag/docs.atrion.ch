@@ -23,7 +23,6 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -37,6 +36,10 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 | `floors_below` | integer |  | Geschosse unter Boden. |
 | `group` | string |  | Überbauung oder Block, zu dem das Gebäude gehört. |
 | `house_number` | string |  | Hausnummer; fehlt sie, von der Liegenschaft. |
+| `house_number_suffix` | string |  | Hausnummerzusatz, z. B. a in 12a; fehlt er, von der Liegenschaft. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
 | `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
 | `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |

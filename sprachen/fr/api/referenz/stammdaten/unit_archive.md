@@ -23,7 +23,6 @@ Archive un objet à partir d'un jour avec un motif : son occupation se termine l
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 
 ## Entrée
 
@@ -31,3 +30,4 @@ Archive un objet à partir d'un jour avec un motif : son occupation se termine l
 |---|---|---|---|
 | `date` | date |  | Premier jour où l'objet n'existe plus, aujourd'hui ou avant ; par défaut aujourd'hui. Son occupation se termine la veille. |
 | `reason` | string | oui | Pourquoi, p. ex. réuni avec 12/102. |
+| `successors` | Liste de uuid |  | Objets du même immeuble qui le remplacent : l'objet auquel il a été réuni, ou les objets en lesquels il a été divisé. |

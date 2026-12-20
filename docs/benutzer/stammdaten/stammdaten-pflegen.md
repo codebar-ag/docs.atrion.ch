@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Einige Listen sind gesperrt, weil atrion mit ihren Werten rechnet, zum Beispiel **Mandatsstatus** oder **Parteiarten**. Dort kannst du nur ansehen.
+- Einige Listen sind gesperrt, weil atrion mit ihren Werten rechnet, zum Beispiel **Parteiarten** oder **Mandatsarten**. Dort kannst du nur ansehen.
 - Den **Code** brauchen Importe und Schnittstellen. Ändere ihn nicht, wenn andere Programme ihn schon verwenden.
 - Einen Wert, den du nicht mehr brauchst, archivierst du, statt ihn zu löschen. Bestehende Daten behalten ihn.

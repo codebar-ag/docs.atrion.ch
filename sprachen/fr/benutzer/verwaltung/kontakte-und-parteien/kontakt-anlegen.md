@@ -27,6 +27,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - atrion compose la formule d'appel, par exemple « Chère Nina », à partir du genre, du titre et du nom.
-- Vous saisissez téléphone et e-mail dans l'onglet **Communication**, les autres adresses (facture, correspondance) dans l'onglet **Adresses**, les coordonnées bancaires dans l'onglet **Banque**.
+- Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros dans l'onglet **Autres moyens de communication**, les autres adresses (facture, correspondance) dans l'onglet **Adresses**, les coordonnées bancaires dans l'onglet **Banque**.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.

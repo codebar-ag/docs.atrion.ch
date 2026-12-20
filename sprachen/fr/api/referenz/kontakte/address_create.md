@@ -22,7 +22,6 @@ Crée une adresse. Avec dry_run, la requête vérifie seulement et renvoie toute
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -39,7 +38,6 @@ Crée une adresse. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `date_start` | date |  | Valable dès |
 | `house_number` | string |  | Maison |
 | `house_number_suffix` | string |  | Par exemple a dans 12a. |
-| `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé d'import interne |
 | `import_reference` | string |  | Ancien numéro |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |

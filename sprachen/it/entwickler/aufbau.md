@@ -1,5 +1,5 @@
 ---
-description: "Come atrion si basa su Odoo: moduli propri, un'azienda Odoo per mandato, contatti in res.partner, ruoli, operazioni per interfaccia, REST e MCP."
+description: "Come atrion si basa su Odoo: un modulo per ambito, un'azienda Odoo per mandato, contatti in res.partner, ruoli, operazioni per interfaccia, REST e MCP."
 ---
 
 # atrion e Odoo
@@ -36,9 +36,17 @@ flowchart TB
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Dati personali, dati aziendali e indirizzi svizzeri con i codici ufficiali; senza logica atrion, per ogni istanza Odoo svizzera. | `contacts` |
 | `l10n_ch_locality` | Numeri postali ufficiali (swisstopo), comuni e distretti (UST), confrontati ogni mese; località, cantone e comune seguono il numero postale. Indipendente da atrion. | Odoo |
 | `l10n_ch_bank_master` | Anagrafica bancaria di SIX, confrontata ogni mese; la banca di un conto bancario deriva dall'IBAN. Indipendente da atrion. | Odoo |
-| `atrion` | Mandati, parti, contatti, dati di base, team e chi vede quali mandati, operazioni. | i moduli sopra, `contacts`, `l10n_ch` |
+| `atrion_base` | Ruoli, amministrazioni, team, il mandato con la sua azienda e chi lo vede, le operazioni e le sessioni di prova. | `audit_trail`, `atrion_precheck`, `l10n_ch_person`, `mail`, `l10n_ch` |
+| `atrion_master_data` | Gli elenchi di selezione (dati di base) e i registri svizzeri. | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_zefix` |
+| `atrion_parties` | Contatti, parti, appartenenze e relazioni. | `atrion_master_data`, `partner_company_manual`, `phone_validation`, `base_address_extended` |
+| `atrion_mandates` | Titolare, dati di base, disdetta, modulo, finestre di dialogo e operazioni dei mandati. | `atrion_parties` |
+| `atrion_properties` | Immobili, edifici, oggetti, proprietà, occupazione, REA e la panoramica. | `atrion_mandates`, `analytic`, `l10n_ch_gwr` |
+| `atrion_quality` | I controlli dei dati in background e i loro risultati. | `atrion_properties` |
+| `atrion` | Meta-modulo: installa i sei moduli di ambito sopra. Le istanze continuano a installare `atrion`. | i sei moduli di ambito |
 | `atrion_api` | REST, OAuth e MCP per le operazioni. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Aspetto, e feedback dall'interfaccia. | Odoo |
+
+Ogni modulo di ambito dipende solo dal precedente e non conosce nessun modello di un ambito successivo. I nomi tecnici portano quindi il loro ambito: ID XML come `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` o `atrion_mandates.view_mandate_form`, import Python come `odoo.addons.atrion_base.operations`. I modelli mantengono i loro nomi (`atrion.mandate`, `atrion.party` …).
 
 Tutti i moduli con le loro dipendenze sono elencati in [App](apps.md); la pagina di ogni app si trova nel suo ambito.
 
@@ -56,7 +64,7 @@ Una **parte** (`atrion.party`) è ciò che è titolare in un mandato: una person
 
 ## Ruoli
 
-atrion ha due ruoli come gruppi Odoo: **atrion User** (`atrion.group_user`) e **atrion Administrator** (`atrion.group_admin`). Ogni operazione indica il ruolo di cui ha bisogno. I diritti propri di Odoo (liste di accesso, regole aziendali) valgono in aggiunta.
+atrion ha due ruoli come gruppi Odoo: **atrion User** (`atrion_base.group_user`) e **atrion Administrator** (`atrion_base.group_admin`). Ogni operazione indica il ruolo di cui ha bisogno. I diritti propri di Odoo (liste di accesso, regole aziendali) valgono in aggiunta.
 
 ## Operazioni
 
@@ -70,4 +78,4 @@ Il [riferimento REST](../api/referenz/index.md) e gli [strumenti MCP](../mcp/wer
 
 ## Importazione
 
-I dati di un sistema precedente arrivano tramite l'API in un'esecuzione di importazione (`atrion.import.run`). Ogni modello aziendale porta chiavi di importazione (`import_source`, `import_internal_key`, `import_reference`) affinché un record resti collegato alla sua origine. I dettagli sono nel [modello di dati](datenmodell.md).
+I dati di un sistema precedente arrivano tramite l'API dall'importatore di atrion, un normale client API. Ogni modello aziendale porta chiavi di importazione (`import_source`, `import_internal_key`, `import_reference`) affinché un record resti collegato alla sua origine; atrion stesso non cerca mai tramite esse. Una sessione di prova (`dry_run_session`) tiene insieme una prova in più gruppi. atrion non ha esecuzioni di importazione annullabili né un azzeramento di tutti i dati aziendali. I dettagli sono nelle [basi dell'API](../api/grundlagen.md) e nel [modello di dati](datenmodell.md).

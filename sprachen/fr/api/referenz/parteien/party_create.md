@@ -22,7 +22,6 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -39,9 +38,9 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `date_start` | date |  | Pour une personne ou une entreprise : membre depuis ; par défaut aujourd'hui. |
 | `decedent` | Valeur : id ou code |  | Pour une communauté héréditaire : la personne décédée (contact) ; la communauté porte son nom. |
+| `email` | string |  | Adresse e-mail principale du contact d'adresse, enregistrée en minuscules ; les autres dans communications. |
 | `house_number` | string |  | Maison |
 | `house_number_suffix` | string |  | Par exemple a dans 12a. |
-| `import_date` | date-time |  | Partie importée le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
@@ -49,9 +48,11 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `name` | string |  | Nom. Uniquement pour une nouvelle personne ou entreprise sans contact_id (le nom du nouveau contact). Une personne ou entreprise porte le nom de son contact ; le nom d'une communauté est formé de ses membres actuels et de son type et ne peut pas être indiqué. |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
+| `phone` | string |  | Numéro de téléphone principal du contact d'adresse, enregistré en E.164 ; les autres dans communications. |
 | `po_box` | string |  | Numéro de la case postale. |
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
 | `subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type de communauté : id ou code de atrion.master.community.type ; uniquement pour le type communauté. |
 | `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |
+| `website` | string |  | Site web principal du contact d'adresse ; les autres dans communications. |
 | `zip` | string |  | NPA |

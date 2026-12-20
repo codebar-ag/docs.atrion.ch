@@ -22,7 +22,6 @@ Creates a contact. With dry_run it only checks and returns all errors.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -44,12 +43,12 @@ Creates a contact. With dry_run it only checks and returns all errors.
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `date_of_birth` | date |  | Date of birth |
 | `date_of_death` | date |  | Date of death |
+| `email` | string |  | Main email address, stored in lower case; further ones in communications. |
 | `employer` | string |  | Employer |
 | `first_name` | string |  | First name |
 | `gender` | Value: id or code (`male`, `female`, `other`) |  | Gender |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
-| `import_date` | date-time |  | Imported on |
 | `import_internal_key` | string |  | Internal import key |
 | `import_reference` | string |  | Import reference |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Import source |
@@ -66,6 +65,7 @@ Creates a contact. With dry_run it only checks and returns all errors.
 | `note` | string |  | Notes |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `occupation` | string |  | Job Position |
+| `phone` | string |  | Main phone number, stored as E.164 (by the country of the contact); further ones in communications. |
 | `place_of_origin` | string |  | Of Swiss citizens; several separated by commas, the canton of origin belongs to the first. |
 | `po_box` | string |  | Number of the PO box. |
 | `residence_permit` | Value: id or code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Residence permit |
@@ -75,4 +75,5 @@ Creates a contact. With dry_run it only checks and returns all errors.
 | `street2` | string |  | Street2 |
 | `tags` | List of Value: id or code |  | Tags |
 | `vat_number` | string |  | You can use '/' to indicate that the customer has no Tax ID. |
+| `website` | string |  | Main website; further ones in communications. |
 | `zip` | string |  | Zip |

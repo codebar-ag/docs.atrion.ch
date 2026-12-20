@@ -103,7 +103,7 @@ if not chat.message_ids:
         body="Hallo Max, die Nebenkostenabrechnung ist bereit zur Durchsicht.",
         message_type="comment", subtype_xmlid="mail.mt_comment")
 
-# atrion-Daten (nur wenn das Modul atrion installiert ist): Verwaltungen, Teams (mit atrion_permissions),
+# atrion-Daten (nur wenn das Modul atrion installiert ist): Verwaltungen, Teams,
 # Kontakte, Parteien und Mandate in allen Status. Alles fiktiv; ein zweiter Lauf legt nichts doppelt an.
 if "atrion.mandate" in env:
     from datetime import date, timedelta
@@ -116,11 +116,11 @@ if "atrion.mandate" in env:
 
     einheiten = {c: wert("atrion.management.unit", c, n) for c, n in
                  [("ZH", "Bewirtschaftung Zürich"), ("BE", "Bewirtschaftung Bern"), ("STW", "Stockwerkeigentum")]}
-    # Jutta und Max bewirtschaften die Verwaltungen (mit atrion_permissions)
+    # Jutta und Max bewirtschaften die Verwaltungen
     for user, einheit in [(admin, "ZH"), (leute["Jutta Musterfrau"], "ZH"), (leute["Eva Schneider"], "BE")]:
         if "user_ids" in einheiten[einheit]._fields:
             einheiten[einheit].user_ids = [(4, user.id)]
-    # Teams (mit atrion_permissions): wer ein Mandat betreut
+    # Teams: wer ein Mandat betreut
     teams = {}
     if "atrion.team" in env:
         Team = env["atrion.team"].with_context(active_test=False)
@@ -135,7 +135,7 @@ if "atrion.mandate" in env:
                 "management_unit_ids": [(6, 0, einheiten[einheit].ids)]})
             teams[code] = team
     # Rechte: Max ist atrion Administrator, Jutta atrion User
-    leute["Jutta Musterfrau"].group_ids = [(4, env.ref("atrion.group_user").id)]
+    leute["Jutta Musterfrau"].group_ids = [(4, env.ref("atrion_base.group_user").id)]
     # Max sieht im Audit auch Konfiguration, Integritätsprüfung und Export
     admin.group_ids = [(4, env.ref("audit_trail.group_audit_admin").id)]
 

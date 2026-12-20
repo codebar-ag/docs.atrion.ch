@@ -23,7 +23,6 @@ Modifica campi del mandato. I campi omessi restano invariati.
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -31,6 +30,9 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `legal_owner` | object |  | A chi appartiene l'immobile, sempre una parte: esattamente uno tra party (una persona, azienda o comunione) e contact, che rappresenta la propria parte persona o azienda (trovata o creata). Una modifica successiva è registrata nello storico. |
 | `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
