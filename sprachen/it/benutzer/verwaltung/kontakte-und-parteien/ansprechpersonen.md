@@ -1,5 +1,5 @@
 ---
-description: "Persone di contatto di un'azienda in atrion: chi lavora per l'azienda, con posizione, telefono ed e-mail nella scheda Persone di contatto."
+description: "Persone di contatto di un'azienda in atrion: chi lavora per l'azienda, con professione, telefono ed e-mail nella scheda Persone di contatto."
 ---
 
 # Persone di contatto di un'azienda
@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri l'azienda sotto **Amministrazione › Contatti › Contatti** e scegli la scheda **Persone di contatto**. Compare solo per le aziende e mostra ogni persona con posizione, telefono ed e-mail.
+1. Apri l'azienda sotto **Amministrazione › Contatti › Contatti** e scegli la scheda **Persone di contatto**. Compare solo per le aziende e mostra ogni persona con professione, telefono ed e-mail.
 
     ![Scheda Persone di contatto di un'azienda](../../../assets/screenshots/ansprechpersonen/01-reiter.png)
 
@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Nuova persona di contatto con professione](../../../assets/screenshots/ansprechpersonen/02-neue-person.png)
 
-3. Tornando all'azienda, la persona compare nella scheda **Persone di contatto**, la sua professione nella colonna **Posizione lavorativa**. Un clic sul nome la apre.
+3. Tornando all'azienda, la persona compare nella scheda **Persone di contatto**, la sua professione nella colonna **Professione**. Un clic sul nome la apre.
 
     ![La persona di contatto nell'elenco dell'azienda](../../../assets/screenshots/ansprechpersonen/03-liste.png)
 

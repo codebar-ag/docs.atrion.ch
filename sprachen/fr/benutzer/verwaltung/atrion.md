@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.2.5.0
-quelle: d12e9c4
+quelle: 99e401d
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 

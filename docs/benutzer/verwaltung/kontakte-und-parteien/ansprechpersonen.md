@@ -1,5 +1,5 @@
 ---
-description: "Ansprechpersonen einer Firma in atrion: wer für die Firma arbeitet, mit Stelle, Telefon und E-Mail im Reiter Ansprechpersonen."
+description: "Ansprechpersonen einer Firma in atrion: wer für die Firma arbeitet, mit Beruf, Telefon und E-Mail im Reiter Ansprechpersonen."
 ---
 
 # Ansprechpersonen einer Firma
@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne die Firma unter **Verwaltung › Kontakte › Kontakte** und wähle den Reiter **Ansprechpersonen**. Er erscheint nur bei Firmen und zeigt jede Person mit Stelle, Telefon und E-Mail.
+1. Öffne die Firma unter **Verwaltung › Kontakte › Kontakte** und wähle den Reiter **Ansprechpersonen**. Er erscheint nur bei Firmen und zeigt jede Person mit Beruf, Telefon und E-Mail.
 
     ![Reiter Ansprechpersonen einer Firma](../../../assets/screenshots/ansprechpersonen/01-reiter.png)
 
@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Neue Ansprechperson mit Beruf](../../../assets/screenshots/ansprechpersonen/02-neue-person.png)
 
-3. Zurück in der Firma steht die Person im Reiter **Ansprechpersonen**, ihr Beruf in der Spalte **Stelle**. Ein Klick auf den Namen öffnet sie.
+3. Zurück in der Firma steht die Person im Reiter **Ansprechpersonen**, ihr Beruf in der Spalte **Beruf**. Ein Klick auf den Namen öffnet sie.
 
     ![Die Ansprechperson in der Liste der Firma](../../../assets/screenshots/ansprechpersonen/03-liste.png)
 
