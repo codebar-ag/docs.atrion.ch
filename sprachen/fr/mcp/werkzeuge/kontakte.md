@@ -1,11 +1,11 @@
 ---
-description: "Outils MCP d'atrion pour Contacts et adresses : chaque outil avec type, droit et lien vers l'opération REST."
+description: "Outils MCP d'atrion pour Contacts, adresses et relations : chaque outil avec type, droit et lien vers l'opération REST."
 ---
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# Contacts et adresses
+# Contacts, adresses et relations
 
-Personnes et entreprises avec leurs autres adresses. Les champs d'entrée figurent sur la page REST liée.
+Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle. Les champs d'entrée figurent sur la page REST liée.
 
 | Outil | Type | Droit | Ce qu'il fait |
 |---|---|---|---|
@@ -22,3 +22,9 @@ Personnes et entreprises avec leurs autres adresses. Les champs d'entrée figure
 | `address_read` | lecture | atrion User | Lit une adresse par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/address_read.md)) |
 | `address_search` | lecture | atrion User | Recherche les adresses par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/address_search.md)) |
 | `address_update` | écriture | atrion User | Modifie des champs de l'adresse. ([REST](../../api/referenz/kontakte/address_update.md)) |
+| `relation_correct` | écriture | atrion Administrator | Corrige après coup le type ou les dates d'une relation, avec une note obligatoire. ([REST](../../api/referenz/kontakte/relation_correct.md)) |
+| `relation_create` | écriture | atrion User | Crée une relation. ([REST](../../api/referenz/kontakte/relation_create.md)) |
+| `relation_end` | écriture | atrion User | Met fin à une relation à une date, avec un motif. ([REST](../../api/referenz/kontakte/relation_end.md)) |
+| `relation_read` | lecture | atrion User | Lit une relation par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/relation_read.md)) |
+| `relation_search` | lecture | atrion User | Recherche les relations par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/relation_search.md)) |
+| `relation_update` | écriture | atrion User | Modifie des champs de la relation. ([REST](../../api/referenz/kontakte/relation_update.md)) |

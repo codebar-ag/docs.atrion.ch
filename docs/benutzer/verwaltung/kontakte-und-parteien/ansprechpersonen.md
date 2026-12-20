@@ -26,7 +26,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
-- Eine Ansprechperson ist ein eigener Kontakt mit Adresse, Kommunikation und Verlauf. Telefon und E-Mail pflegst du dort wie bei jedem Kontakt (siehe [Kontakt pflegen](kontakt-pflegen.md)).
+- Eine Ansprechperson ist ein eigener Kontakt mit Adresse, Telefon, E-Mail und Verlauf. Telefon und E-Mail pflegst du dort wie bei jedem Kontakt (siehe [Kontakt pflegen](kontakt-pflegen.md)).
 - Eine archivierte Ansprechperson bleibt grau in der Liste, damit du siehst, wer früher zuständig war.
-- Aktionäre und Eigentümer einer Firma werden hier nicht erfasst. Wem eine Liegenschaft gehört, steht im Reiter **Eigentum** (siehe [Portfolio](../bestand/index.md#eigentum)).
+- Aktionäre und Eigentümer einer Firma werden hier nicht erfasst. Wem eine Liegenschaft gehört, steht in der Liegenschaft im Reiter **Eigentumsverhältnisse** (siehe [Portfolio](../bestand/index.md#eigentum)).
 - Über die Schnittstelle legst du eine Ansprechperson mit `contact_create` und der Firma unter `company` an.

@@ -22,7 +22,6 @@ Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -32,7 +31,6 @@ Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `clerk_user` | Valore: id o codice |  | Addetto |
 | `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
 | `email` | string |  | E-mail |
-| `import_date` | date-time |  | Importato il |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |

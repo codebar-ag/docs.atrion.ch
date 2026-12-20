@@ -47,9 +47,9 @@ Every operation has a version. Without one, the newest applies. With the header 
 
 ## IDs
 
-REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, mandates, teams, users, companies, import runs and the AI providers, uses and usages: in paths, fields, references, filters, batch results, the `candidates` of a possible duplicate and the header `atrion-Import-Run`. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
+REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, relations, mandates, properties, buildings, units, teams, users, companies and the AI providers, uses and usages: in paths, fields, references, filters, batch results and the `candidates` of a possible duplicate. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
 
-A record you may not see and one that does not exist give the same answer. An ID thus tells neither how many records there are nor which ones exist. The web interface keeps showing Odoo's numbers in its addresses; you open an import run there with `/atrion/import_runs/<uuid>`.
+A record you may not see and one that does not exist give the same answer. An ID thus tells neither how many records there are nor which ones exist. The web interface keeps showing Odoo's numbers in its addresses.
 
 ## Searching and paging
 
@@ -63,8 +63,10 @@ You search with `GET` on the list, for example `/mandates`:
 
 - **Dry run:** With `?dry_run=true` atrion checks everything and saves nothing. The response `{valid, errors}` names all errors at once.
 - **Idempotency:** With the header `Idempotency-Key`, the same call within 24 hours returns the stored response (`Idempotent-Replayed: true`). The same key with different input gives `409`.
-- **Batch:** `POST /batch` runs up to 500 operations in one call. When an operation creates further records with it, such as the buildings of a property, its result lists their ids by import key under `nested`.
-- **Import:** An import run (`import_run_start`) groups all writes with the header `atrion-Import-Run`; `import_run_revert` undoes it. Import runs and import keys are reserved for atrion Administrator. The importer is an ordinary API client: its user needs the **atrion Administrator** role, so that it can also create finished mandates and activate, terminate and archive mandates.
+- **Batch:** `POST /batch` runs up to 500 operations in one call. Each entry comes back as `{ref, status, id, output, problem}`: `output` is what the operation's own endpoint returns, for example with the ids of the buildings a `property.create` created with it.
+- **Dry run over several batches:** If you split a dry run over several batches with `dry_run`, give each the same `dry_run_session` (a key of 1 to 64 characters, only together with `dry_run`). A later batch then refuses a contact an earlier one would have created as `possible-duplicate`, as the real run would. atrion forgets the session a day after its last batch.
+- **Data from a previous system:** Every business record has the three fields `import_source`, `import_internal_key` and `import_reference`. Only atrion Administrator sets them on create and update; they are in the output and can be filtered with `=` and `in`. Source and internal key together exist only once: creating a second record with the same key gives `409`. atrion never searches by these fields itself; to change an existing record, find it with the filter and change it by its ID. A list entry (communication, bank account) is only changed when it carries its `id`; without `id` it is new.
+- **The atrion importer** is an ordinary API client. Its user needs the **atrion Administrator** role so that it can set import keys, also create finished mandates and activate, terminate and archive mandates. There are no import runs that can be undone as a whole, and no way to delete all business data through the API. No API client becomes a follower of the records it creates.
 
 ## Errors
 
@@ -76,8 +78,8 @@ Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `de
 | 401 | No token, an invalid token or an expired token. A program with client credentials then gets a new one. |
 | 403 | The user or client may not run the operation. |
 | 404 | The operation or record does not exist or is not visible. |
-| 409 | Conflict, for example a reused `Idempotency-Key`. |
-| 422 | Input or business rule violated. |
+| 409 | Conflict, for example a reused `Idempotency-Key` or a record with the same import key. |
+| 422 | Input or business rule violated. A business rule comes as `rule-violation` with all reasons in `errors`, for example everything that keeps a contact from being archived. |
 | 429 | Too many requests, see `Retry-After`. |
 
 ## Rate limits

@@ -23,7 +23,6 @@ description: "atrion API address_update (PATCH /addresses/{id}): Ändert Felder 
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -39,6 +38,9 @@ description: "atrion API address_update (PATCH /addresses/{id}): Ändert Felder 
 | `date_start` | date |  | Gültig ab |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
+| `import_internal_key` | string |  | Interne Importkennung |
+| `import_reference` | string |  | Alte Nummer |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
 | `name` | string |  | Name des Empfängers, falls abweichend. |
 | `po_box` | string |  | Nummer des Postfachs. |
 | `reported_date` | date |  | Wann die Adressänderung gemeldet wurde. |

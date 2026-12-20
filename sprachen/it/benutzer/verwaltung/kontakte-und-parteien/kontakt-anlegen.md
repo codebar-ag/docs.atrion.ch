@@ -27,6 +27,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 ## Note
 
 - atrion compone la formula di saluto, ad esempio «Gentile Nina», da genere, titolo e nome.
-- Registri telefono ed e-mail nella scheda **Comunicazione**, altri indirizzi (fattura, corrispondenza) nella scheda **Indirizzi**, le coordinate bancarie nella scheda **Banca**.
+- Inserisci **E-mail**, **Telefono** e **Sito web** direttamente nel modulo, altri numeri nella scheda **Altri recapiti**, altri indirizzi (fattura, corrispondenza) nella scheda **Indirizzi**, le coordinate bancarie nella scheda **Banca**.
 - Data di nascita, nazionalità e altri dati personali sono visibili solo alle persone con il diritto corrispondente.
 - atrion assegna il numero di contatto (ad esempio K-10028) al salvataggio.

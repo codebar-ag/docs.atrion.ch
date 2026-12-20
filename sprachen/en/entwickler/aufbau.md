@@ -1,5 +1,5 @@
 ---
-description: "How atrion builds on Odoo: its own modules, one Odoo company per mandate, contacts in res.partner, roles, operations for UI, REST and MCP."
+description: "How atrion builds on Odoo: one module per area, one Odoo company per mandate, contacts in res.partner, roles, operations for UI, REST and MCP."
 ---
 
 # atrion and Odoo
@@ -36,9 +36,17 @@ flowchart TB
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Swiss personal data, company data and addresses with the official codes; without atrion logic, for any Swiss Odoo instance. | `contacts` |
 | `l10n_ch_locality` | Official postcodes (swisstopo), municipalities and districts (FSO), compared every month; locality, canton and municipality follow the postcode. Independent of atrion. | Odoo |
 | `l10n_ch_bank_master` | SIX bank master, compared every month; the bank of a bank account follows from the IBAN. Independent of atrion. | Odoo |
-| `atrion` | Mandates, parties, contacts, master data, teams and who sees which mandates, operations. | the modules above, `contacts`, `l10n_ch` |
+| `atrion_base` | Roles, management units, teams, the mandate with its company and who sees it, the operations and the dry-run sessions. | `audit_trail`, `atrion_precheck`, `l10n_ch_person`, `mail`, `l10n_ch` |
+| `atrion_master_data` | The selection lists (master data) and the Swiss registers. | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_zefix` |
+| `atrion_parties` | Contacts, parties, memberships and relations. | `atrion_master_data`, `partner_company_manual`, `phone_validation`, `base_address_extended` |
+| `atrion_mandates` | Legal owner, master data, termination, form, dialogs and operations of mandates. | `atrion_parties` |
+| `atrion_properties` | Properties, buildings, units, ownership, occupancy, GWR and the overview. | `atrion_mandates`, `analytic`, `l10n_ch_gwr` |
+| `atrion_quality` | The data checks in the background and their findings. | `atrion_properties` |
+| `atrion` | Meta module: installs the six area modules above. Instances keep installing `atrion`. | the six area modules |
 | `atrion_api` | REST, OAuth and MCP for the operations. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Look and feel, and feedback from the interface. | Odoo |
+
+Each area module depends only on the one before it and knows no model of a later area. The technical names therefore carry their area: XML ids such as `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` or `atrion_mandates.view_mandate_form`, Python imports such as `odoo.addons.atrion_base.operations`. The models keep their names (`atrion.mandate`, `atrion.party` …).
 
 All modules with their dependencies are listed under [Apps](apps.md); the page of every app is in its area.
 
@@ -56,7 +64,7 @@ A **party** (`atrion.party`) is what is the legal owner in a mandate: a person, 
 
 ## Roles
 
-atrion has two roles as Odoo groups: **atrion User** (`atrion.group_user`) and **atrion Administrator** (`atrion.group_admin`). Every operation names the role it needs. Odoo's own rights (access lists, company rules) apply in addition.
+atrion has two roles as Odoo groups: **atrion User** (`atrion_base.group_user`) and **atrion Administrator** (`atrion_base.group_admin`). Every operation names the role it needs. Odoo's own rights (access lists, company rules) apply in addition.
 
 ## Operations
 
@@ -70,4 +78,4 @@ The [REST reference](../api/referenz/index.md) and the [MCP tools](../mcp/werkze
 
 ## Import
 
-Data from a previous system comes through the API in an import run (`atrion.import.run`). Every business model carries import keys (`import_source`, `import_internal_key`, `import_reference`) so that a record stays linked to its origin. Details are in the [data model](datenmodell.md).
+Data from a previous system comes through the API from the atrion importer, an ordinary API client. Every business model carries import keys (`import_source`, `import_internal_key`, `import_reference`) so that a record stays linked to its origin; atrion itself never searches by them. A dry-run session (`dry_run_session`) holds a test run in several batches together. atrion has no import runs that can be undone and no reset of all business data. Details are in the [API basics](../api/grundlagen.md) and the [data model](datenmodell.md).

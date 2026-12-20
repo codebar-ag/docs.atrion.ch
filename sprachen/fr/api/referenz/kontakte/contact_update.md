@@ -23,7 +23,6 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -44,11 +43,15 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `date_of_birth` | date |  | Date de naissance |
 | `date_of_death` | date |  | Date de décès |
+| `email` | string |  | Adresse e-mail principale, enregistrée en minuscules ; les autres dans communications. |
 | `employer` | string |  | Employeur |
 | `first_name` | string |  | Prénom |
 | `gender` | Valeur : id ou code (`male`, `female`, `other`) |  | Sexe |
 | `house_number` | string |  | Maison |
 | `house_number_suffix` | string |  | Par exemple a dans 12a. |
+| `import_internal_key` | string |  | Clé d'import interne |
+| `import_reference` | string |  | Ancien numéro |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
 | `industry` | Valeur : id ou code |  | Branche ou profession : id ou code de res.partner.industry (données de base). |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `last_name` | string |  | Nom |
@@ -61,6 +64,7 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `note` | string |  | Notes |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `occupation` | string |  | Poste |
+| `phone` | string |  | Numéro de téléphone principal, enregistré en E.164 (selon le pays du contact) ; les autres dans communications. |
 | `place_of_origin` | string |  | Pour les citoyens suisses ; plusieurs séparés par des virgules, le canton d'origine se rapporte au premier. |
 | `po_box` | string |  | Numéro de la case postale. |
 | `residence_permit` | Valeur : id ou code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Autorisation de séjour |
@@ -70,4 +74,5 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `street2` | string |  | Rue 2 |
 | `tags` | Liste de Valeur : id ou code |  | Étiquettes |
 | `vat_number` | string |  | Vous pouvez utiliser '/' pour indiquer que le client ne possède pas de numéro d'identification fiscale. |
+| `website` | string |  | Site web principal ; les autres dans communications. |
 | `zip` | string |  | NPA |

@@ -1,7 +1,7 @@
 ---
 modul: atrion
-version: 20.0.2.5.0
-quelle: 99e401d
+version: 20.0.3.0.0
+quelle: 8626afc
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -17,11 +17,11 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 |---|---|
 | **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte, Eigentum), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
 | **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
-| **Stammdaten** | Die Auswahllisten für Kontakte, Mandate und Parteien, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
+| **Stammdaten** | Die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
 
-Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfung ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der Einrichtung und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md), die Schweizer Apps für [Personendaten](kontakte-und-parteien/l10n_ch_person.md), [Firmendaten](kontakte-und-parteien/l10n_ch_company.md), [Adressen](kontakte-und-parteien/l10n_ch_address.md), [Ortschaften und Gemeinden](../stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../stammdaten/l10n_ch_bank_master.md).
+Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereiche als eigene Module mit und installiert sie alle: Grundlage (Verwaltungen, Teams, Rechte), Stammdaten, Kontakte und Parteien, Mandate, Portfolio und Datenqualität. Du installierst nur atrion. Vorher muss die Vorprüfung ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der Einrichtung und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md), die Schweizer Apps für [Personendaten](kontakte-und-parteien/l10n_ch_person.md), [Firmendaten](kontakte-und-parteien/l10n_ch_company.md), [Adressen](kontakte-und-parteien/l10n_ch_address.md), [Ortschaften und Gemeinden](../stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../stammdaten/l10n_ch_bank_master.md), dazu die Schweizer Register für Firmen aus ZEFIX und Gebäude aus dem GWR.
 
 ## Funktionen
 
@@ -38,7 +38,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
 | [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
 | [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte**; aus der App **Kontakte** mit **In atrion öffnen** |
-| [Kontakt pflegen](kontakte-und-parteien/kontakt-pflegen.md) | **Verwaltung › Kontakte › Kontakte**, Reiter **Kommunikation** und **Adressen** |
+| [Kontakt pflegen](kontakte-und-parteien/kontakt-pflegen.md) | **Verwaltung › Kontakte › Kontakte**, Felder **E-Mail**, **Telefon** und **Website**, Reiter **Weitere Kommunikation** und **Adressen** |
 | [Ansprechpersonen einer Firma](kontakte-und-parteien/ansprechpersonen.md) | Reiter **Ansprechpersonen** einer Firma, Knopf **Ansprechperson hinzufügen** |
 | [Beziehungen zwischen Kontakten](kontakte-und-parteien/beziehungen.md) | Reiter **Beziehungen** eines Kontakts, Knöpfe **Beziehung hinzufügen**, **Beenden** und **Korrigieren** |
 | [Partei erfassen](kontakte-und-parteien/partei-anlegen.md) | **Verwaltung › Kontakte › Parteien › Neu** |
@@ -55,7 +55,7 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 | [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Benutzer** |
 | [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen (atrion Administrator) |
-| [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien** (atrion Administrator) |
+| [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien, Portfolio** (atrion Administrator) |
 | [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
 | [Postleitzahlen, Gemeinden, Bezirke und Strassen](../stammdaten/l10n_ch_locality.md) | **Stammdaten › Register**, nur lesen |
 | [Bankenstamm](../stammdaten/l10n_ch_bank_master.md) | **Stammdaten › Register › Bankenstamm**, nur lesen |
@@ -64,6 +64,8 @@ Unter **Apps** nach *atrion* suchen und installieren. Vorher muss die Vorprüfun
 Oben in jedem Formular führen Knöpfe zu dem, was dazugehört, zum Beispiel im Mandat zur Verwaltung, zur Eigentümerschaft, zu den Liegenschaften, Gebäuden, Objekten und leeren Objekten, in einer Partei zu ihren Kontakten, Liegenschaften und Mandaten und in einem Kontakt zu seinen Parteien und Liegenschaften. Jeder Knopf zeigt die Anzahl; gibt es nur einen Datensatz, öffnet er ihn direkt.
 
 Jeder Datensatz in atrion hat den Reiter **Verlauf** mit seinen Änderungen und Ereignissen aus dem [Audit](../administration/audit/audit_trail.md): wann, wer, über welchen Kanal, vorher und nachher. Änderungen erscheinen dort etwa eine Minute nach dem Speichern.
+
+Kontakte, Parteien, Mandate, Liegenschaften, Gebäude und Objekte werden nie gelöscht, nur archiviert; einzig eine Fehlerfassung lässt sich löschen. Spricht etwas gegen das Archivieren, nennt atrion alle Gründe auf einmal in einer nummerierten Liste, auch beim Knopf **Archivieren** unter **Aktionen** in einer Liste und über die Schnittstelle.
 
 Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
 version: 20.0.1.0.0
-quelle: 7b7a11a
+quelle: 8626afc
 description: "atrion Pre-check app: checks whether an Odoo database has everything atrion needs and shows what is still missing."
 ---
 
@@ -22,8 +22,8 @@ Among other things, it checks:
 | Area | What is checked |
 |---|---|
 | Odoo | Version and edition |
-| Modules | All Odoo modules atrion needs, including [Localities and municipalities](../benutzer/stammdaten/l10n_ch_locality.md) and the [bank master](../benutzer/stammdaten/l10n_ch_bank_master.md) |
-| Database | Version, the pgvector extension for the AI features and rights for the change log |
+| Modules | All Odoo modules atrion and its areas (foundation, master data, contacts and parties, mandates, portfolio, data checks) need, including [Localities and municipalities](../benutzer/stammdaten/l10n_ch_locality.md) the [bank master](../benutzer/stammdaten/l10n_ch_bank_master.md) and the registers for ZEFIX and the GWR |
+| Database | Version, the pgvector extension for the AI features and the rights for the change log: in operation Odoo works with a database role of its own that may only read the log and add to it; only the role for updates may manage it. If the role in operation can change the log, or there is only one role for everything, that is a warning |
 | PDF documents | Whether letters and QR bills can be created |
 | Localisation | German, French, Italian and English; company in Switzerland with Swiss francs; whether postcodes, municipalities and the bank master are loaded and at most 45 days old (otherwise a warning) |
 | Security | Two-factor sign-in required, sign-up by invitation only, database manager off (`list_db`), default administrator archived, no mail alias open to everyone. Only warnings here; they never stop the installation |

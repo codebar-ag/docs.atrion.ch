@@ -22,7 +22,6 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -31,7 +30,6 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 |---|---|---|---|
 | `date_end` | date |  | Fin de la gérance. Indiquée à la création, le mandat commence comme résilié : il reste actif jusque-là, et une date passée le rend immédiatement archivable. Nécessite termination_reason ; uniquement atrion Administrator. Par la suite uniquement via mandate.terminate. |
 | `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
-| `import_date` | date-time |  | Importé le |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |

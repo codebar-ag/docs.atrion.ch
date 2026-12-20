@@ -23,7 +23,6 @@ Modifica campi dell'indirizzo. I campi omessi restano invariati.
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -39,6 +38,9 @@ Modifica campi dell'indirizzo. I campi omessi restano invariati.
 | `date_start` | date |  | Valido dal |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
+| `import_internal_key` | string |  | Chiave d'importazione interna |
+| `import_reference` | string |  | Numero precedente |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
 | `name` | string |  | Nome del destinatario se diverso. |
 | `po_box` | string |  | Numero della casella postale. |
 | `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |

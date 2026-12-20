@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 97feef9
+quelle: 8626afc
 description: "The atrion API app: connect programs over REST and AI assistants such as Claude or ChatGPT over MCP to atrion securely."
 ---
 
@@ -43,7 +43,7 @@ Search for *atrion API* under **Apps** and install it. It depends on [atrion](..
 
 Technical details are in the [API documentation](grundlagen.md) and the [MCP documentation](../mcp/mcp-server.md).
 
-**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, starts import runs and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes.
+**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, records for every record where it comes from, and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes. What the importer created stays like any other record: undoing a whole run at once or deleting all data is not possible through the interface.
 
 ## Settings
 

@@ -22,7 +22,6 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -44,12 +43,12 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `date_of_birth` | date |  | Geburtsdatum |
 | `date_of_death` | date |  | Todesdatum |
+| `email` | string |  | Haupt-E-Mail-Adresse, in Kleinbuchstaben gespeichert; weitere unter communications. |
 | `employer` | string |  | Arbeitgeber |
 | `first_name` | string |  | Vorname |
 | `gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
-| `import_date` | date-time |  | Importiert am |
 | `import_internal_key` | string |  | Interne Importkennung |
 | `import_reference` | string |  | Alte Nummer |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
@@ -66,6 +65,7 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `note` | string |  | Notizen |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `occupation` | string |  | Stelle |
+| `phone` | string |  | Haupttelefonnummer, als E.164 gespeichert (nach dem Land des Kontakts); weitere unter communications. |
 | `place_of_origin` | string |  | Bei Schweizer Bürgerinnen und Bürgern; mehrere durch Komma getrennt, der Heimatkanton gehört zum ersten. |
 | `po_box` | string |  | Nummer des Postfachs. |
 | `residence_permit` | Wert: Id oder Code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Ausländerausweis |
@@ -75,4 +75,5 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `street2` | string |  | Strasse2 |
 | `tags` | Liste von Wert: Id oder Code |  | Schlagwörter |
 | `vat_number` | string |  | Sie können „/“ verwenden, um anzugeben, dass der Kunde keine USt-IdNr. hat. |
+| `website` | string |  | Hauptwebsite; weitere unter communications. |
 | `zip` | string |  | PLZ |

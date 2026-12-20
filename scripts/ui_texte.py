@@ -62,7 +62,9 @@ def sprache(ordner, code):
 
 # Module, deren Texte capture_screenshots.py auch einzeln braucht (Knöpfe und Menüs des Web-Clients)
 EINZELN = {"web", "base", "mail", "base_setup", "base_import", "auth_totp", "auth_passkey", "auth_signup",
-           "web_enterprise", "contacts", "atrion", "atrion_api", "atrion_permissions", "audit_trail"}
+           "web_enterprise", "contacts", "atrion", "atrion_api", "audit_trail"}
+# Die Bereichsmodule von atrion (core #289): ihre Texte stehen zusammen unter "atrion", wie vor der Aufteilung
+BEREICHE = {"atrion_base", "atrion_master_data", "atrion_parties", "atrion_mandates", "atrion_properties", "atrion_quality"}
 woerter = {code: collections.defaultdict(collections.Counter) for code in DATEIEN}
 einzeln = {code: collections.defaultdict(dict) for code in DATEIEN}
 for rang, wurzel in enumerate(WURZELN):
@@ -75,5 +77,7 @@ for rang, wurzel in enumerate(WURZELN):
                 woerter[code][quelle][text] += gewicht
             if modul in EINZELN:
                 einzeln[code][modul] = texte
+            if modul in BEREICHE:
+                einzeln[code].setdefault("atrion", {}).update(texte)
 json.dump({code: {"*": {q: z.most_common(1)[0][0] for q, z in w.items()}, **einzeln[code]}
            for code, w in woerter.items()}, sys.stdout, ensure_ascii=False)

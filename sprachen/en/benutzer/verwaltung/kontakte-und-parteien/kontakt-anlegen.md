@@ -27,6 +27,6 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - atrion builds the salutation, for example "Dear Nina", from gender, title and name.
-- You record phone and email in the **Communication** tab, further addresses (invoice, correspondence) in the **Addresses** tab, bank details in the **Bank** tab.
+- You enter **Email**, **Phone** and **Website** directly in the form, further numbers in the **Further communication** tab, further addresses (invoice, correspondence) in the **Addresses** tab, bank details in the **Bank** tab.
 - Date of birth, nationality and other personal details are only visible to people with the corresponding right.
 - atrion assigns the contact number (for example K-10028) when saving.

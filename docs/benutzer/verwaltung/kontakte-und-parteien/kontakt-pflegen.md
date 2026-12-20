@@ -1,5 +1,5 @@
 ---
-description: "Einen Kontakt in atrion pflegen: Telefon und E-Mail im Reiter Kommunikation ergänzen, Adressen mit Gültigkeit erfassen."
+description: "Einen Kontakt in atrion pflegen: Telefon, E-Mail und Website ändern, weitere Nummern ergänzen, Adressen mit Gültigkeit erfassen."
 ---
 
 # Kontakt pflegen
@@ -12,13 +12,13 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne den Kontakt unter **Verwaltung › Kontakte › Kontakte**. Name, Adresse, Sprache und Zustellweg änderst du direkt im Formular.
+1. Öffne den Kontakt unter **Verwaltung › Kontakte › Kontakte**. Name, Adresse, Sprache, Zustellweg und die Hauptangaben **E-Mail**, **Telefon** und **Website** änderst du direkt im Formular.
 
     ![Öffne den Kontakt unter Verwaltung › Kontakte › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Im Reiter **Kommunikation** klickst du **Zeile hinzufügen**, wählst die **Art** (zum Beispiel Mobile) und trägst die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
+2. Weitere Nummern und Adressen, zum Beispiel eine zweite Mobilnummer oder ein Fax, erfasst du im Reiter **Weitere Kommunikation**: Klicke **Zeile hinzufügen**, wähle die **Art** (zum Beispiel Mobile) und trage die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
 
-    ![Im Reiter Kommunikation eine Zeile hinzufügen](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+    ![Im Reiter Weitere Kommunikation eine Zeile hinzufügen](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
 3. Im Reiter **Adressen** erfasst du weitere Adressen, zum Beispiel für Korrespondenz oder Rechnungen, jeweils mit **Gültig ab** und **Gültig bis**.
 
@@ -30,7 +30,8 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
-- Die erste Nummer und die erste E-Mail-Adresse jeder Art erscheinen oben im Formular als **Telefon** und **E-Mail**. Mit **Standard** legst du fest, welche gilt.
+- **E-Mail**, **Telefon** und **Website** oben im Formular sind die Hauptangaben des Kontakts. Die anderen Apps sehen dieselben Werte, zum Beispiel **Kontakte** oder der Dialog für eine E-Mail. atrion bringt die Telefonnummer ins internationale Format und schreibt die E-Mail-Adresse klein, wie bei den weiteren Einträgen.
+- Führst du zwei Kontakte zusammen, bleiben Telefon, E-Mail und Website des anderen Kontakts als Einträge unter **Weitere Kommunikation** erhalten.
 - Eine Nummer, die nicht mehr gilt, schaltest du auf inaktiv, statt sie zu löschen. Sie bleibt grau in der Liste.
 - Jede Änderung steht im Chatter rechts und im Audit.
 - Einen Kontakt, den du nicht mehr brauchst, archivierst du. Das geht erst, wenn er nicht mehr Rechtsträger eines Mandats ist, das nicht archiviert ist, und nicht mehr Mitglied einer aktiven Partei. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.

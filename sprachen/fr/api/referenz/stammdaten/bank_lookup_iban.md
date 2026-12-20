@@ -22,7 +22,6 @@ Trouve la banque d'un IBAN suisse ou liechtensteinois dans le répertoire des ba
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 
 ## Entrée
 

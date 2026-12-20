@@ -38,13 +38,23 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Contacts | Notification channels | How letters and invoices arrive, for example by post | no |
 | Contacts | Residence permits | Permit of a person without Swiss citizenship | no |
 | Mandates | Kinds of management | Full or partial management | no |
-| Mandates | Mandate statuses | Draft, Active, Terminated, Archived | no |
 | Mandates | Mandate types | Rental property, condominium and more | no |
 | Mandates | Termination reasons | Why a mandate ends | no |
 | Parties | Kinds of community | Married couple, community of heirs and more | no |
+| Parties | Kinds of relation | Deputyship, power of attorney, marriage and further relations between contacts | no |
 | Parties | Membership end reasons | Why a membership ends | no |
 | Parties | Membership roles | Role of a member, for example heir or representative | no |
 | Parties | Party types | Person, company or community | no |
+| Parties | Relation end reasons | Why a relation ends | no |
+| Portfolio | Floors | Floor of a unit | no |
+| Portfolio | Forms of ownership | Sole ownership, co-ownership, condominium and more | no |
+| Portfolio | Kinds of ancillary rooms | Cellar compartment, attic compartment and more | no |
+| Portfolio | Kinds of external numbers | Meter reading, electricity, gas, water, fibre (OTO) | no |
+| Portfolio | Property types | Residential, commercial, mixed and more | no |
+| Portfolio | Shared facilities | Laundry room, bicycle cellar, garden and more | no |
+| Portfolio | Unit types | Apartment, office, parking space and more | no |
+| Portfolio | Unit usages | What a unit is used for | no |
+| Portfolio | Vacancy reasons | Why a unit is vacant | no |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245731?dnt=1&title=0&byline=0&portrait=0" title="Video: Master data at a glance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

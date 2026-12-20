@@ -31,7 +31,8 @@ STAND = DB + "_stand"
 URL = E.get("ATRION_URL", "http://localhost:8070").rstrip("/")
 ABLAGE = "/var/lib/odoo/filestore"
 SEEDER = pathlib.Path(__file__).resolve().parent / "seed_docs_db.py"
-# Dieselben Module wie die Instanz; account_peppol und account_iso20022 gleich mit (siehe README)
+# Dieselben Module wie die Instanz; atrion bringt seine sechs Bereichsmodule (atrion_base bis atrion_quality) mit,
+# account_peppol und account_iso20022 gleich mit (siehe README)
 MODULE = ("atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,atrion_feedback,atrion_theme,"
           "accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022")
 

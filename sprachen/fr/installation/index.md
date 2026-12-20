@@ -16,7 +16,7 @@ Quatre étapes font d'une base de données Odoo une installation atrion. Chaque 
 |---|---|---|
 | 1 Contrôle préalable | Installez l'app [Contrôle préalable atrion](atrion_precheck.md) et ouvrez le [contrôle préalable](vorpruefung.md) sur la page d'accueil. | Vous voyez ce dont atrion a encore besoin. |
 | 2 Modules manquants | Installez les modules que nomme le rapport, l'[audit](../benutzer/administration/audit/audit_trail.md) en premier. | Le rapport est entièrement vert. |
-| 3 atrion | Installez l'app [atrion](../benutzer/verwaltung/atrion.md). | atrion et Données de base apparaissent sur la page d'accueil, et vous pouvez saisir les premiers mandats. |
+| 3 atrion | Installez l'app [atrion](../benutzer/verwaltung/atrion.md). Elle apporte ses domaines comme modules à part : base, données de base, contacts et parties, mandats, parc immobilier et qualité des données. | **Gérance**, **Qualité des données**, **Données de base** et **Autorisations** apparaissent sur la page d'accueil, et vous pouvez saisir les premiers mandats. |
 | 4 API et MCP | Installez l'app [atrion API](../api/atrion_api.md). | API et MCP apparaissent sur la page d'accueil. D'autres programmes et des assistants d'IA peuvent travailler avec atrion. |
 
 Les quatre apps sont disponibles. Le [contrôle préalable](vorpruefung.md) vous guide pas à pas ; un guide avec images pour l'installation de chacune des autres apps suivra ici.

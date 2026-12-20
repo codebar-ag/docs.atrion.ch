@@ -1,11 +1,11 @@
 ---
-description: "Riferimento dell'API di atrion: Contatti e indirizzi. Ogni operazione su una pagina propria."
+description: "Riferimento dell'API di atrion: Contatti, indirizzi e relazioni. Ogni operazione su una pagina propria."
 ---
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# Contatti e indirizzi
+# Contatti, indirizzi e relazioni
 
-Persone e aziende con i loro ulteriori indirizzi.
+Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.
 
 <div class="atrion-karten" markdown>
 [**contact_search** `GET /contacts` Cerca i contatti per filtro, testo libero e ordinamento.](contact_search.md)
@@ -21,4 +21,10 @@ Persone e aziende con i loro ulteriori indirizzi.
 [**address_read** `GET /addresses/{id}` Legge un indirizzo tramite il suo id, con tutti i campi che l'API mostra.](address_read.md)
 [**address_update** `PATCH /addresses/{id}` Modifica campi dell'indirizzo.](address_update.md)
 [**address_archive** `POST /addresses/{id}/archive` Archivia un indirizzo.](address_archive.md)
+[**relation_search** `GET /relations` Cerca le relazioni per filtro, testo libero e ordinamento.](relation_search.md)
+[**relation_create** `POST /relations` Crea una relazione.](relation_create.md)
+[**relation_read** `GET /relations/{id}` Legge una relazione tramite il suo id, con tutti i campi che l'API mostra.](relation_read.md)
+[**relation_update** `PATCH /relations/{id}` Modifica campi della relazione.](relation_update.md)
+[**relation_correct** `POST /relations/{id}/correct` Corregge a posteriori il tipo o le date di una relazione, con una nota obbligatoria.](relation_correct.md)
+[**relation_end** `POST /relations/{id}/end` Termina una relazione a una data, con un motivo.](relation_end.md)
 </div>

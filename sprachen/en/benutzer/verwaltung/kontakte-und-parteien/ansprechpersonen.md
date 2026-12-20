@@ -26,7 +26,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- A contact person is a contact of their own with address, communication and history. You maintain phone and email there like for any contact (see [Maintaining a contact](kontakt-pflegen.md)).
+- A contact person is a contact of their own with address, phone, email and history. You maintain phone and email there like for any contact (see [Maintaining a contact](kontakt-pflegen.md)).
 - An archived contact person stays in the list in grey, so you can see who was responsible before.
-- Shareholders and owners of a company are not recorded here. Who owns a property is in the **Ownership** tab (see [Portfolio](../bestand/index.md#ownership)).
+- Shareholders and owners of a company are not recorded here. Who owns a property is in the **Ownership structure** tab of the property (see [Portfolio](../bestand/index.md#ownership)).
 - Through the interface you create a contact person with `contact_create` and the company under `company`.

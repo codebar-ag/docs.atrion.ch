@@ -23,7 +23,6 @@ Changes fields of a address. Fields left out stay as they are.
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -39,6 +38,9 @@ Changes fields of a address. Fields left out stay as they are.
 | `date_start` | date |  | Valid from |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
+| `import_internal_key` | string |  | Internal import key |
+| `import_reference` | string |  | Import reference |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Import source |
 | `name` | string |  | Recipient name if different. |
 | `po_box` | string |  | Number of the PO box. |
 | `reported_date` | date |  | When the change of address was reported. |

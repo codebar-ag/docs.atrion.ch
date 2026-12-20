@@ -1,10 +1,10 @@
 ---
-description: "Ouvrir un contact dans atrion : adresse, communication, adresses, comptes bancaires et affiliations à des parties en un coup d'œil."
+description: "Ouvrir un contact dans atrion : adresse, téléphone, e-mail, adresses, comptes bancaires et affiliations à des parties en un coup d'œil."
 ---
 
 # Consulter un contact
 
-Voir tout sur un contact sur une seule page : adresse, communication, banque et les parties dont il est membre.
+Voir tout sur un contact sur une seule page : adresse, téléphone et e-mail, banque et les parties dont il est membre.
 
 ## Qui peut le faire
 
@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail et téléphone à droite.
+1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail, téléphone et site web à droite. Les autres numéros figurent dans l'onglet **Autres moyens de communication**.
 
     ![Ouvrez Gérance › Contacts › Contacts et cliquez sur le contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 

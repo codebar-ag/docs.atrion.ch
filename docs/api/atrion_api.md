@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.1.0.0
-quelle: 97feef9
+quelle: 8626afc
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -43,7 +43,7 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
-**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, startet Importläufe und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen.
+**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, hält bei jedem Datensatz fest, woher er stammt, und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen. Was der Importer angelegt hat, bleibt wie jeder andere Datensatz: Einen ganzen Lauf auf einmal zurücknehmen oder alle Daten löschen kann man über die Schnittstelle nicht.
 
 ## Einstellungen
 

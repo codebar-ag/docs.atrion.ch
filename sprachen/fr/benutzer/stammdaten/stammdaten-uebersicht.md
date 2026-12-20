@@ -38,13 +38,23 @@ Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion Us
 | Contacts | Canaux de notification | Comment arrivent lettres et factures, par exemple par la poste | non |
 | Contacts | Autorisations de séjour | Autorisation d'une personne sans nationalité suisse | non |
 | Mandats | Types de gérance | Gérance complète ou partielle | non |
-| Mandats | Statuts de mandat | Brouillon, Actif, Résilié, Archivé | non |
 | Mandats | Types de mandat | Immeuble locatif, PPE et plus | non |
 | Mandats | Motifs de résiliation | Pourquoi un mandat prend fin | non |
 | Parties | Types de communauté | Couple marié, hoirie et plus | non |
 | Parties | Motifs de fin | Pourquoi une affiliation prend fin | non |
 | Parties | Rôles dans les parties | Rôle d'un membre, par exemple héritier ou représentant | non |
 | Parties | Types de partie | Personne, entreprise ou communauté | non |
+| Parties | Types de relation | Curatelle, procuration, mariage et autres relations entre contacts | non |
+| Parties | Motifs de fin de relation | Pourquoi une relation prend fin | non |
+| Parc immobilier | Étages | Étage d'un objet | non |
+| Parc immobilier | Formes de propriété | Propriété individuelle, copropriété, PPE et plus | non |
+| Parc immobilier | Motifs de vacance | Pourquoi un objet est vacant | non |
+| Parc immobilier | Types d'annexes | Cave, galetas et plus | non |
+| Parc immobilier | Types d'immeuble | Habitation, commerce, mixte et plus | non |
+| Parc immobilier | Types d'objet | Appartement, bureau, place de parc et plus | non |
+| Parc immobilier | Types de numéros externes | Relevé, électricité, gaz, eau, fibre optique (OTO) | non |
+| Parc immobilier | Usage commun | Buanderie, local à vélos, jardin et plus | non |
+| Parc immobilier | Utilisations | À quoi sert un objet | non |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248631?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Données de base en un coup d'œil" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

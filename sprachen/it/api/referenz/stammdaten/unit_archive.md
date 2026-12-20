@@ -23,7 +23,6 @@ Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il gi
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
 | `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
-| `atrion-Import-Run` | intestazione |  | Id di un'esecuzione di importazione in corso (import_run.start) di questo utente: la scrittura appartiene all'esecuzione (audit, import_run.revert). Per l'importatore atrion. |
 
 ## Input
 
@@ -31,3 +30,4 @@ Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il gi
 |---|---|---|---|
 | `date` | date |  | Primo giorno in cui l'oggetto non esiste più, oggi o prima; per default oggi. La sua occupazione termina il giorno prima. |
 | `reason` | string | sì | Perché, p. es. unito con 12/102. |
+| `successors` | Elenco di uuid |  | Oggetti dello stesso immobile che lo sostituiscono: l'oggetto in cui è stato unito, o gli oggetti in cui è stato suddiviso. |
