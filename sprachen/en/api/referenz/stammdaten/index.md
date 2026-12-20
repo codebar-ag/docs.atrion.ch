@@ -19,6 +19,8 @@ The selection lists. Locked lists are only available for reading through REST.
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number.](unit_gwr_suggest.md)
 [**master_address_type_search** `GET /master_address_types` Searches master address types by filter, free text and sort.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Reads one address type by its id with all fields the API shows.](master_address_type_read.md)
+[**master_allocation_key_search** `GET /master_allocation_keys` Searches master allocation keys by filter, free text and sort.](master_allocation_key_search.md)
+[**master_allocation_key_read** `GET /master_allocation_keys/{id}` Reads one allocation key by its id with all fields the API shows.](master_allocation_key_read.md)
 [**master_ancillary_room_type_search** `GET /master_ancillary_room_types` Searches master ancillary room types by filter, free text and sort.](master_ancillary_room_type_search.md)
 [**master_ancillary_room_type_read** `GET /master_ancillary_room_types/{id}` Reads one kind of ancillary room by its id with all fields the API shows.](master_ancillary_room_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Searches master bank usages by filter, free text and sort.](master_bank_usage_search.md)

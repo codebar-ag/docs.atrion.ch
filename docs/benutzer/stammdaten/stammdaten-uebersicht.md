@@ -56,6 +56,7 @@ Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion
 | Portfolio | Mitbenützung | Waschküche, Velokeller, Garten und weitere | nein |
 | Portfolio | Nutzungen | Wofür ein Objekt genutzt wird | nein |
 | Portfolio | Objektarten | Wohnung, Büro, Parkplatz und weitere | nein |
+| Portfolio | Verteilschlüssel | Fläche und Wertquote; nach welchem Anteil ein Objekt die Kosten seiner Liegenschaft trägt | nein |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

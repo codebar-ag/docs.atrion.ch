@@ -46,6 +46,7 @@ Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion Us
 | Parties | Types de partie | Personne, entreprise ou communauté | non |
 | Parties | Types de relation | Curatelle, procuration, mariage et autres relations entre contacts | non |
 | Parties | Motifs de fin de relation | Pourquoi une relation prend fin | non |
+| Parc immobilier | Clés de répartition | Surface et quote-part ; la part des frais de l'immeuble que supporte un objet | non |
 | Parc immobilier | Étages | Étage d'un objet | non |
 | Parc immobilier | Formes de propriété | Propriété individuelle, copropriété, PPE et plus | non |
 | Parc immobilier | Motifs de vacance | Pourquoi un objet est vacant | non |

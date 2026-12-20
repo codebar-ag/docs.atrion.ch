@@ -19,6 +19,8 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Propone l'EWID degli oggetti di un edificio il cui tipo ha un EWID e che non ne hanno ancora uno: le abitazioni del REA per l'EGID dell'edificio sono confrontate con ogni oggetto per piano, locali, superficie (±5 %) e numero dell'abitazione.](unit_gwr_suggest.md)
 [**master_address_type_search** `GET /master_address_types` Cerca i tipi di indirizzo per filtro, testo libero e ordinamento.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Legge un tipo di indirizzo tramite il suo id, con tutti i campi che l'API mostra.](master_address_type_read.md)
+[**master_allocation_key_search** `GET /master_allocation_keys` Cerca le chiavi di ripartizione per filtro, testo libero e ordinamento.](master_allocation_key_search.md)
+[**master_allocation_key_read** `GET /master_allocation_keys/{id}` Legge una chiave di ripartizione tramite il suo id, con tutti i campi che l'API mostra.](master_allocation_key_read.md)
 [**master_ancillary_room_type_search** `GET /master_ancillary_room_types` Cerca i tipi di locali accessori per filtro, testo libero e ordinamento.](master_ancillary_room_type_search.md)
 [**master_ancillary_room_type_read** `GET /master_ancillary_room_types/{id}` Legge un tipo di locale accessorio tramite il suo id, con tutti i campi che l'API mostra.](master_ancillary_room_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Cerca gli usi del conto bancario per filtro, testo libero e ordinamento.](master_bank_usage_search.md)

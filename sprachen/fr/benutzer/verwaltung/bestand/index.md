@@ -32,6 +32,20 @@ Ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à
 [**Numéros externes** Numéros de l'entreprise de relevé, pour l'électricité, le gaz, l'eau et la prise de fibre optique (OTO).](externe-nummern.md)
 </div>
 
+## Clés
+
+L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon.
+
+Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes.
+
+Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **Dérogations** une ligne avec **Clé**, **Valeur**, **Dès**, **Jusqu'au** et **Motif**.
+
+- Une nouvelle dérogation de la même clé termine celle en cours la veille. Lorsqu'une dérogation prend fin, la valeur par défaut s'applique à nouveau. L'historique est conservé.
+- Une valeur n'est jamais négative et **Jusqu'au** n'est pas antérieur à **Dès**.
+- Une dérogation n'est pas supprimée, elle reçoit une date **Jusqu'au**. Seul un atrion Administrator supprime une saisie erronée.
+- Les clés de répartition se trouvent sous **Données de base › Parc immobilier › Clés de répartition**. La liste est verrouillée ; d'autres clés, par exemple pour la TV, le chauffage ou l'ascenseur, suivront.
+- Via l'interface : `unit_read` renvoie avec `allocation_keys` chaque clé avec sa valeur aujourd'hui, sa valeur par défaut et l'indication d'une dérogation. Avec `key_overrides` sur `unit_create`, `unit_create_many` et `unit_update`, vous saisissez des dérogations ; les entrées avec `id` en modifient une, l'interface n'en supprime aucune. Vous lisez les clés avec `master_allocation_key_search`.
+
 ## Propriété
 
 Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Parc immobilier › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.

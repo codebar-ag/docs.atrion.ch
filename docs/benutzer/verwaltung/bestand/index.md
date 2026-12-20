@@ -32,6 +32,20 @@ Was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt
 [**Externe Nummern** Nummern der Ablesefirma, für Strom, Gas, Wasser und die Glasfaserdose (OTO).](externe-nummern.md)
 </div>
 
+## Schlüssel
+
+Der Reiter **Schlüssel** im Objekt zeigt, mit welchem Anteil das Objekt die Kosten seiner Liegenschaft trägt. atrion bringt zwei Verteilschlüssel mit: **Fläche** und **Wertquote**. Jeder Schlüssel übernimmt seinen Wert aus dem Objekt: die Fläche erfasst du einmal unter **Lage und Grösse**, die **Wertquote** steht oben im Reiter **Schlüssel** (bisher im Reiter **Weiteres**, den es nicht mehr gibt). Die Wertquote änderst du dort, solange die Liegenschaft im Entwurf ist.
+
+Die Tabelle zeigt je Schlüssel, woher sein Wert kommt (**Vorgabe aus**), den **Wert heute** und unter **Übersteuert**, seit wann eine Übersteuerung gilt. Übersteuerte Zeilen sind gelb.
+
+Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übersteuerungen** eine Zeile mit **Schlüssel**, **Wert**, **Ab**, **Bis** und **Grund**.
+
+- Eine neue Übersteuerung desselben Schlüssels beendet die laufende am Vortag. Endet eine Übersteuerung, gilt wieder die Vorgabe. Der Verlauf bleibt erhalten.
+- Ein Wert ist nie negativ, und **Bis** liegt nicht vor **Ab**.
+- Eine Übersteuerung wird nicht gelöscht, sondern bekommt ein Datum **Bis**. Eine Fehlerfassung löscht nur ein atrion Administrator.
+- Die Verteilschlüssel siehst du unter **Stammdaten › Portfolio › Verteilschlüssel**. Die Liste ist gesperrt; weitere Schlüssel, zum Beispiel für TV, Heizung oder Lift, kommen später dazu.
+- Über die Schnittstelle: `unit_read` gibt mit `allocation_keys` jeden Schlüssel mit Wert heute, Vorgabe und ob er übersteuert ist. Mit `key_overrides` an `unit_create`, `unit_create_many` und `unit_update` erfasst du Übersteuerungen; Einträge mit `id` ändern eine, die Schnittstelle löscht keine. Die Schlüssel liest du mit `master_allocation_key_search`.
+
 ## Eigentum
 
 Im Reiter **Eigentumsverhältnisse** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Alle Eigentumsverhältnisse siehst du unter **Portfolio › Eigentum**. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.

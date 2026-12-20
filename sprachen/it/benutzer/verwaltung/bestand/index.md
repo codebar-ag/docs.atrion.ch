@@ -32,6 +32,20 @@ Ciò che il contratto nomina oltre all'oggetto, e i numeri che altri danno all'o
 [**Numeri esterni** Numeri della ditta di lettura, per elettricità, gas, acqua e la presa in fibra ottica (OTO).](externe-nummern.md)
 </div>
 
+## Chiavi
+
+La scheda **Chiavi** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi** (prima nella scheda **Altro**, che non esiste più). Modifichi la quota di valore lì finché l'immobile è in bozza.
+
+La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle.
+
+Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto **Sovrascritture** una riga con **Chiave**, **Valore**, **Dal**, **Fino al** e **Motivo**.
+
+- Una nuova sovrascrittura della stessa chiave termina quella in corso il giorno prima. Quando una sovrascrittura termina, vale di nuovo il valore predefinito. Lo storico rimane.
+- Un valore non è mai negativo e **Fino al** non precede **Dal**.
+- Una sovrascrittura non viene cancellata, riceve una data **Fino al**. Solo un atrion Administrator cancella una registrazione errata.
+- Le chiavi di ripartizione si trovano in **Dati di base › Patrimonio immobiliare › Chiavi di ripartizione**. L'elenco è bloccato; altre chiavi, per esempio per TV, riscaldamento o ascensore, seguiranno.
+- Tramite l'interfaccia: `unit_read` restituisce con `allocation_keys` ogni chiave con il valore di oggi, il predefinito e se è sovrascritta. Con `key_overrides` su `unit_create`, `unit_create_many` e `unit_update` registri le sovrascritture; le voci con `id` ne modificano una, l'interfaccia non ne cancella nessuna. Le chiavi le leggi con `master_allocation_key_search`.
+
 ## Proprietà
 
 Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Tutte le proprietà sono elencate in **Patrimonio immobiliare › Proprietà**. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.

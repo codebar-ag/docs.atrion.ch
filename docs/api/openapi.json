@@ -34166,6 +34166,394 @@
         "x-atrion-version": 1
       }
     },
+    "/master_allocation_keys": {
+      "get": {
+        "description": "Searches master allocation keys by filter, free text and sort. Returns one page and a cursor for the next.",
+        "operationId": "master_allocation_key_search",
+        "parameters": [
+          {
+            "description": "Version of the operation; default the latest. The answer names the version used.",
+            "in": "header",
+            "name": "atrion-Version",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on code; other operators as filter[code][<operator>]: =, in. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[code]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter on name; other operators as filter[name][<operator>]: =, ilike. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[name]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter on active; other operators as filter[active][<operator>]: =. Several values for 'in' separated by commas.",
+            "in": "query",
+            "name": "filter[active]",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Free text, searched in the name of the allocation key.",
+            "in": "query",
+            "name": "text",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Field to sort by; a leading minus sorts descending.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "id",
+              "enum": [
+                "code",
+                "-code",
+                "name",
+                "-name",
+                "sequence",
+                "-sequence",
+                "id",
+                "-id"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+                "-code": "-code",
+                "-id": "-id",
+                "-name": "-name",
+                "-sequence": "-sequence",
+                "code": "code",
+                "id": "id",
+                "name": "name",
+                "sequence": "sequence"
+              }
+            }
+          },
+          {
+            "description": "Entries per page, at most 200.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page, to get the next one.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 500,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "description": "The allocation key entries found.",
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "active": {
+                            "description": "Active",
+                            "title": "Active",
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+                            "title": "Code"
+                          },
+                          "id": {
+                            "description": "Id of the allocation key.",
+                            "minimum": 1,
+                            "title": "ID",
+                            "type": "integer"
+                          },
+                          "locked": {
+                            "description": "Delivered with atrion and read-only.",
+                            "title": "Locked",
+                            "type": "boolean"
+                          },
+                          "name": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Name",
+                            "title": "Name"
+                          },
+                          "sequence": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Sequence",
+                            "title": "Sequence"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "name",
+                          "sequence",
+                          "active",
+                          "locked"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "next_cursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Cursor of the next page, null on the last.",
+                      "title": "Next cursor"
+                    },
+                    "total": {
+                      "description": "Number of entries matching, over all pages.",
+                      "title": "Total",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "atrion"
+            ]
+          }
+        ],
+        "summary": "Searches master allocation keys by filter, free text and sort.",
+        "tags": [
+          "master_allocation_key"
+        ],
+        "x-atrion-group": "atrion_base.group_user",
+        "x-atrion-operation": "master_allocation_key.search",
+        "x-atrion-read-only": true,
+        "x-atrion-version": 1
+      }
+    },
+    "/master_allocation_keys/{id}": {
+      "get": {
+        "description": "Reads one allocation key by its id with all fields the API shows.",
+        "operationId": "master_allocation_key_read",
+        "parameters": [
+          {
+            "description": "Version of the operation; default the latest. The answer names the version used.",
+            "in": "header",
+            "name": "atrion-Version",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Id of the record.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "active": {
+                      "description": "Active",
+                      "title": "Active",
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+                      "title": "Code"
+                    },
+                    "id": {
+                      "description": "Id of the allocation key.",
+                      "minimum": 1,
+                      "title": "ID",
+                      "type": "integer"
+                    },
+                    "locked": {
+                      "description": "Delivered with atrion and read-only.",
+                      "title": "Locked",
+                      "type": "boolean"
+                    },
+                    "name": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Name",
+                      "title": "Name"
+                    },
+                    "sequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Sequence",
+                      "title": "Sequence"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "code",
+                    "name",
+                    "sequence",
+                    "active",
+                    "locked"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "atrion"
+            ]
+          }
+        ],
+        "summary": "Reads one allocation key by its id with all fields the API shows.",
+        "tags": [
+          "master_allocation_key"
+        ],
+        "x-atrion-group": "atrion_base.group_user",
+        "x-atrion-operation": "master_allocation_key.read",
+        "x-atrion-read-only": true,
+        "x-atrion-version": 1
+      }
+    },
     "/master_ancillary_room_types": {
       "get": {
         "description": "Searches master ancillary room types by filter, free text and sort. Returns one page and a cursor for the next.",
@@ -53014,6 +53402,93 @@
                             "rimo_r5": "Rimo R5"
                           }
                         },
+                        "key_overrides": {
+                          "description": "Overrides to add or change: with id changed, without id added. A new override ends the open one of the same key the day before; none is removed.",
+                          "items": {
+                            "additionalProperties": false,
+                            "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                            "properties": {
+                              "date_end": {
+                                "anyOf": [
+                                  {
+                                    "format": "date",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Holds until; null while it holds. Afterwards the default holds again."
+                              },
+                              "date_start": {
+                                "description": "Holds from; default today.",
+                                "format": "date",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of an existing override to change; leave out for a new one.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "key": {
+                                "anyOf": [
+                                  {
+                                    "description": "Id of the value.",
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "description": "Code of the value.",
+                                    "enum": [
+                                      "area",
+                                      "value_quota"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  {
+                                    "description": "A value as the API shows it; only id counts.",
+                                    "properties": {
+                                      "id": {
+                                        "description": "Id of the value.",
+                                        "minimum": 1,
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "id"
+                                    ],
+                                    "type": "object"
+                                  }
+                                ],
+                                "description": "Key: id or code of atrion.master.allocation.key, e.g. area; required for a new override.",
+                                "x-atrion-labels": {
+                                  "area": "Area",
+                                  "value_quota": "Value quota"
+                                },
+                                "x-atrion-resource": "atrion.master.allocation.key"
+                              },
+                              "note": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Why the value differs from the default."
+                              },
+                              "value": {
+                                "description": "Value of the unit for the key; required for a new one.",
+                                "minimum": 0,
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "maxItems": 50,
+                          "type": "array"
+                        },
                         "lease_name": {
                           "description": "Name in the lease; default the name.",
                           "title": "Name in the lease",
@@ -53319,6 +53794,60 @@
                             ],
                             "description": "Administrative dwelling number (GWR).",
                             "title": "Administrative dwelling number"
+                          },
+                          "allocation_keys": {
+                            "description": "Every allocation key with the value of the unit today.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "An allocation key of the unit with its value today.",
+                              "properties": {
+                                "default_value": {
+                                  "description": "Value from the unit's own field, e.g. its area.",
+                                  "type": "number"
+                                },
+                                "key": {
+                                  "additionalProperties": false,
+                                  "description": "Allocation key.",
+                                  "properties": {
+                                    "code": {
+                                      "description": "Fixed code of the value.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "description": "Id of the value.",
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "description": "Label of the value.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "code",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.master.allocation.key"
+                                },
+                                "overridden": {
+                                  "description": "An override holds today.",
+                                  "type": "boolean"
+                                },
+                                "value": {
+                                  "description": "Value today: the override of today, else the default.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "value",
+                                "default_value",
+                                "overridden"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "ancillary_rooms": {
                             "description": "Ancillary rooms the tenant uses alone.",
@@ -53675,6 +54204,86 @@
                             ],
                             "description": "Legacy system this record was imported from.",
                             "title": "Import source"
+                          },
+                          "key_overrides": {
+                            "description": "Overrides of allocation keys, current and ended.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                              "properties": {
+                                "date_end": {
+                                  "anyOf": [
+                                    {
+                                      "format": "date",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Holds until; null while it holds. Afterwards the default holds again."
+                                },
+                                "date_start": {
+                                  "description": "Holds from; default today.",
+                                  "format": "date",
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "description": "Id of an existing override to change; leave out for a new one.",
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                "key": {
+                                  "additionalProperties": false,
+                                  "description": "Allocation key.",
+                                  "properties": {
+                                    "code": {
+                                      "description": "Fixed code of the value.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "description": "Id of the value.",
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "description": "Label of the value.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "code",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.master.allocation.key"
+                                },
+                                "note": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Why the value differs from the default."
+                                },
+                                "value": {
+                                  "description": "Value of the unit for the key; required for a new one.",
+                                  "minimum": 0,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "key",
+                                "value",
+                                "date_start"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "lease_name": {
                             "anyOf": [
@@ -54109,7 +54718,9 @@
                           "import_reference",
                           "shared_use",
                           "ancillary_rooms",
-                          "external_numbers"
+                          "external_numbers",
+                          "allocation_keys",
+                          "key_overrides"
                         ],
                         "type": "object"
                       },
@@ -80586,6 +81197,60 @@
                             "description": "Administrative dwelling number (GWR).",
                             "title": "Administrative dwelling number"
                           },
+                          "allocation_keys": {
+                            "description": "Every allocation key with the value of the unit today.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "An allocation key of the unit with its value today.",
+                              "properties": {
+                                "default_value": {
+                                  "description": "Value from the unit's own field, e.g. its area.",
+                                  "type": "number"
+                                },
+                                "key": {
+                                  "additionalProperties": false,
+                                  "description": "Allocation key.",
+                                  "properties": {
+                                    "code": {
+                                      "description": "Fixed code of the value.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "description": "Id of the value.",
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "description": "Label of the value.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "code",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.master.allocation.key"
+                                },
+                                "overridden": {
+                                  "description": "An override holds today.",
+                                  "type": "boolean"
+                                },
+                                "value": {
+                                  "description": "Value today: the override of today, else the default.",
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "value",
+                                "default_value",
+                                "overridden"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
                           "ancillary_rooms": {
                             "description": "Ancillary rooms the tenant uses alone.",
                             "items": {
@@ -80941,6 +81606,86 @@
                             ],
                             "description": "Legacy system this record was imported from.",
                             "title": "Import source"
+                          },
+                          "key_overrides": {
+                            "description": "Overrides of allocation keys, current and ended.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                              "properties": {
+                                "date_end": {
+                                  "anyOf": [
+                                    {
+                                      "format": "date",
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Holds until; null while it holds. Afterwards the default holds again."
+                                },
+                                "date_start": {
+                                  "description": "Holds from; default today.",
+                                  "format": "date",
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "description": "Id of an existing override to change; leave out for a new one.",
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                "key": {
+                                  "additionalProperties": false,
+                                  "description": "Allocation key.",
+                                  "properties": {
+                                    "code": {
+                                      "description": "Fixed code of the value.",
+                                      "type": "string"
+                                    },
+                                    "id": {
+                                      "description": "Id of the value.",
+                                      "type": "integer"
+                                    },
+                                    "name": {
+                                      "description": "Label of the value.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "code",
+                                    "name"
+                                  ],
+                                  "type": "object",
+                                  "x-atrion-resource": "atrion.master.allocation.key"
+                                },
+                                "note": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Why the value differs from the default."
+                                },
+                                "value": {
+                                  "description": "Value of the unit for the key; required for a new one.",
+                                  "minimum": 0,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "key",
+                                "value",
+                                "date_start"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "lease_name": {
                             "anyOf": [
@@ -81375,7 +82120,9 @@
                           "import_reference",
                           "shared_use",
                           "ancillary_rooms",
-                          "external_numbers"
+                          "external_numbers",
+                          "allocation_keys",
+                          "key_overrides"
                         ],
                         "type": "object"
                       },
@@ -81844,6 +82591,93 @@
                       "rimo_r5": "Rimo R5"
                     }
                   },
+                  "key_overrides": {
+                    "description": "Overrides to add or change: with id changed, without id added. A new override ends the open one of the same key the day before; none is removed.",
+                    "items": {
+                      "additionalProperties": false,
+                      "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                      "properties": {
+                        "date_end": {
+                          "anyOf": [
+                            {
+                              "format": "date",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Holds until; null while it holds. Afterwards the default holds again."
+                        },
+                        "date_start": {
+                          "description": "Holds from; default today.",
+                          "format": "date",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Id of an existing override to change; leave out for a new one.",
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        "key": {
+                          "anyOf": [
+                            {
+                              "description": "Id of the value.",
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            {
+                              "description": "Code of the value.",
+                              "enum": [
+                                "area",
+                                "value_quota"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "description": "A value as the API shows it; only id counts.",
+                              "properties": {
+                                "id": {
+                                  "description": "Id of the value.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "type": "object"
+                            }
+                          ],
+                          "description": "Key: id or code of atrion.master.allocation.key, e.g. area; required for a new override.",
+                          "x-atrion-labels": {
+                            "area": "Area",
+                            "value_quota": "Value quota"
+                          },
+                          "x-atrion-resource": "atrion.master.allocation.key"
+                        },
+                        "note": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Why the value differs from the default."
+                        },
+                        "value": {
+                          "description": "Value of the unit for the key; required for a new one.",
+                          "minimum": 0,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  },
                   "lease_name": {
                     "description": "Name in the lease; default the name.",
                     "title": "Name in the lease",
@@ -82146,6 +82980,60 @@
                       "description": "Administrative dwelling number (GWR).",
                       "title": "Administrative dwelling number"
                     },
+                    "allocation_keys": {
+                      "description": "Every allocation key with the value of the unit today.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "An allocation key of the unit with its value today.",
+                        "properties": {
+                          "default_value": {
+                            "description": "Value from the unit's own field, e.g. its area.",
+                            "type": "number"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "overridden": {
+                            "description": "An override holds today.",
+                            "type": "boolean"
+                          },
+                          "value": {
+                            "description": "Value today: the override of today, else the default.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value",
+                          "default_value",
+                          "overridden"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "ancillary_rooms": {
                       "description": "Ancillary rooms the tenant uses alone.",
                       "items": {
@@ -82501,6 +83389,86 @@
                       ],
                       "description": "Legacy system this record was imported from.",
                       "title": "Import source"
+                    },
+                    "key_overrides": {
+                      "description": "Overrides of allocation keys, current and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                        "properties": {
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Holds until; null while it holds. Afterwards the default holds again."
+                          },
+                          "date_start": {
+                            "description": "Holds from; default today.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing override to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Why the value differs from the default."
+                          },
+                          "value": {
+                            "description": "Value of the unit for the key; required for a new one.",
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "key",
+                          "value",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "lease_name": {
                       "anyOf": [
@@ -82935,7 +83903,9 @@
                     "import_reference",
                     "shared_use",
                     "ancillary_rooms",
-                    "external_numbers"
+                    "external_numbers",
+                    "allocation_keys",
+                    "key_overrides"
                   ],
                   "type": "object"
                 }
@@ -83033,6 +84003,60 @@
                       "description": "Administrative dwelling number (GWR).",
                       "title": "Administrative dwelling number"
                     },
+                    "allocation_keys": {
+                      "description": "Every allocation key with the value of the unit today.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "An allocation key of the unit with its value today.",
+                        "properties": {
+                          "default_value": {
+                            "description": "Value from the unit's own field, e.g. its area.",
+                            "type": "number"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "overridden": {
+                            "description": "An override holds today.",
+                            "type": "boolean"
+                          },
+                          "value": {
+                            "description": "Value today: the override of today, else the default.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value",
+                          "default_value",
+                          "overridden"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "ancillary_rooms": {
                       "description": "Ancillary rooms the tenant uses alone.",
                       "items": {
@@ -83388,6 +84412,86 @@
                       ],
                       "description": "Legacy system this record was imported from.",
                       "title": "Import source"
+                    },
+                    "key_overrides": {
+                      "description": "Overrides of allocation keys, current and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                        "properties": {
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Holds until; null while it holds. Afterwards the default holds again."
+                          },
+                          "date_start": {
+                            "description": "Holds from; default today.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing override to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Why the value differs from the default."
+                          },
+                          "value": {
+                            "description": "Value of the unit for the key; required for a new one.",
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "key",
+                          "value",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "lease_name": {
                       "anyOf": [
@@ -83822,7 +84926,9 @@
                     "import_reference",
                     "shared_use",
                     "ancillary_rooms",
-                    "external_numbers"
+                    "external_numbers",
+                    "allocation_keys",
+                    "key_overrides"
                   ],
                   "type": "object"
                 }
@@ -84275,6 +85381,93 @@
                       "rimo_r5": "Rimo R5"
                     }
                   },
+                  "key_overrides": {
+                    "description": "Overrides to add or change: with id changed, without id added. A new override ends the open one of the same key the day before; none is removed.",
+                    "items": {
+                      "additionalProperties": false,
+                      "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                      "properties": {
+                        "date_end": {
+                          "anyOf": [
+                            {
+                              "format": "date",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Holds until; null while it holds. Afterwards the default holds again."
+                        },
+                        "date_start": {
+                          "description": "Holds from; default today.",
+                          "format": "date",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Id of an existing override to change; leave out for a new one.",
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        "key": {
+                          "anyOf": [
+                            {
+                              "description": "Id of the value.",
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            {
+                              "description": "Code of the value.",
+                              "enum": [
+                                "area",
+                                "value_quota"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "description": "A value as the API shows it; only id counts.",
+                              "properties": {
+                                "id": {
+                                  "description": "Id of the value.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "type": "object"
+                            }
+                          ],
+                          "description": "Key: id or code of atrion.master.allocation.key, e.g. area; required for a new override.",
+                          "x-atrion-labels": {
+                            "area": "Area",
+                            "value_quota": "Value quota"
+                          },
+                          "x-atrion-resource": "atrion.master.allocation.key"
+                        },
+                        "note": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Why the value differs from the default."
+                        },
+                        "value": {
+                          "description": "Value of the unit for the key; required for a new one.",
+                          "minimum": 0,
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  },
                   "lease_name": {
                     "description": "Name in the lease; default the name.",
                     "title": "Name in the lease",
@@ -84513,6 +85706,60 @@
                           ],
                           "description": "Administrative dwelling number (GWR).",
                           "title": "Administrative dwelling number"
+                        },
+                        "allocation_keys": {
+                          "description": "Every allocation key with the value of the unit today.",
+                          "items": {
+                            "additionalProperties": false,
+                            "description": "An allocation key of the unit with its value today.",
+                            "properties": {
+                              "default_value": {
+                                "description": "Value from the unit's own field, e.g. its area.",
+                                "type": "number"
+                              },
+                              "key": {
+                                "additionalProperties": false,
+                                "description": "Allocation key.",
+                                "properties": {
+                                  "code": {
+                                    "description": "Fixed code of the value.",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "description": "Id of the value.",
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "description": "Label of the value.",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "code",
+                                  "name"
+                                ],
+                                "type": "object",
+                                "x-atrion-resource": "atrion.master.allocation.key"
+                              },
+                              "overridden": {
+                                "description": "An override holds today.",
+                                "type": "boolean"
+                              },
+                              "value": {
+                                "description": "Value today: the override of today, else the default.",
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "value",
+                              "default_value",
+                              "overridden"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
                         },
                         "ancillary_rooms": {
                           "description": "Ancillary rooms the tenant uses alone.",
@@ -84869,6 +86116,86 @@
                           ],
                           "description": "Legacy system this record was imported from.",
                           "title": "Import source"
+                        },
+                        "key_overrides": {
+                          "description": "Overrides of allocation keys, current and ended.",
+                          "items": {
+                            "additionalProperties": false,
+                            "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                            "properties": {
+                              "date_end": {
+                                "anyOf": [
+                                  {
+                                    "format": "date",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Holds until; null while it holds. Afterwards the default holds again."
+                              },
+                              "date_start": {
+                                "description": "Holds from; default today.",
+                                "format": "date",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of an existing override to change; leave out for a new one.",
+                                "format": "uuid",
+                                "type": "string"
+                              },
+                              "key": {
+                                "additionalProperties": false,
+                                "description": "Allocation key.",
+                                "properties": {
+                                  "code": {
+                                    "description": "Fixed code of the value.",
+                                    "type": "string"
+                                  },
+                                  "id": {
+                                    "description": "Id of the value.",
+                                    "type": "integer"
+                                  },
+                                  "name": {
+                                    "description": "Label of the value.",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "code",
+                                  "name"
+                                ],
+                                "type": "object",
+                                "x-atrion-resource": "atrion.master.allocation.key"
+                              },
+                              "note": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ],
+                                "description": "Why the value differs from the default."
+                              },
+                              "value": {
+                                "description": "Value of the unit for the key; required for a new one.",
+                                "minimum": 0,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "key",
+                              "value",
+                              "date_start"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
                         },
                         "lease_name": {
                           "anyOf": [
@@ -85303,7 +86630,9 @@
                         "import_reference",
                         "shared_use",
                         "ancillary_rooms",
-                        "external_numbers"
+                        "external_numbers",
+                        "allocation_keys",
+                        "key_overrides"
                       ],
                       "type": "object"
                     },
@@ -85452,6 +86781,60 @@
                       ],
                       "description": "Administrative dwelling number (GWR).",
                       "title": "Administrative dwelling number"
+                    },
+                    "allocation_keys": {
+                      "description": "Every allocation key with the value of the unit today.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "An allocation key of the unit with its value today.",
+                        "properties": {
+                          "default_value": {
+                            "description": "Value from the unit's own field, e.g. its area.",
+                            "type": "number"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "overridden": {
+                            "description": "An override holds today.",
+                            "type": "boolean"
+                          },
+                          "value": {
+                            "description": "Value today: the override of today, else the default.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value",
+                          "default_value",
+                          "overridden"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "ancillary_rooms": {
                       "description": "Ancillary rooms the tenant uses alone.",
@@ -85808,6 +87191,86 @@
                       ],
                       "description": "Legacy system this record was imported from.",
                       "title": "Import source"
+                    },
+                    "key_overrides": {
+                      "description": "Overrides of allocation keys, current and ended.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A value of an allocation key that replaces the default of the unit for a period.",
+                        "properties": {
+                          "date_end": {
+                            "anyOf": [
+                              {
+                                "format": "date",
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Holds until; null while it holds. Afterwards the default holds again."
+                          },
+                          "date_start": {
+                            "description": "Holds from; default today.",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "id": {
+                            "description": "Id of an existing override to change; leave out for a new one.",
+                            "format": "uuid",
+                            "type": "string"
+                          },
+                          "key": {
+                            "additionalProperties": false,
+                            "description": "Allocation key.",
+                            "properties": {
+                              "code": {
+                                "description": "Fixed code of the value.",
+                                "type": "string"
+                              },
+                              "id": {
+                                "description": "Id of the value.",
+                                "type": "integer"
+                              },
+                              "name": {
+                                "description": "Label of the value.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "name"
+                            ],
+                            "type": "object",
+                            "x-atrion-resource": "atrion.master.allocation.key"
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Why the value differs from the default."
+                          },
+                          "value": {
+                            "description": "Value of the unit for the key; required for a new one.",
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "key",
+                          "value",
+                          "date_start"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "lease_name": {
                       "anyOf": [
@@ -86242,7 +87705,9 @@
                     "import_reference",
                     "shared_use",
                     "ancillary_rooms",
-                    "external_numbers"
+                    "external_numbers",
+                    "allocation_keys",
+                    "key_overrides"
                   ],
                   "type": "object"
                 }

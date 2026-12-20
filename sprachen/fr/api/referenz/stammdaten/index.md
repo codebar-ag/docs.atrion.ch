@@ -19,6 +19,8 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Propose l'EWID des objets d'un bâtiment dont le type a un EWID et qui n'en ont pas encore : les logements du RegBL pour l'EGID du bâtiment sont comparés à chaque objet selon l'étage, les pièces, la surface (±5 %) et le numéro de logement.](unit_gwr_suggest.md)
 [**master_address_type_search** `GET /master_address_types` Recherche les types d'adresse par filtre, texte libre et tri.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Lit un type d'adresse par son id, avec tous les champs que l'API affiche.](master_address_type_read.md)
+[**master_allocation_key_search** `GET /master_allocation_keys` Recherche les clés de répartition par filtre, texte libre et tri.](master_allocation_key_search.md)
+[**master_allocation_key_read** `GET /master_allocation_keys/{id}` Lit une clé de répartition par son id, avec tous les champs que l'API affiche.](master_allocation_key_read.md)
 [**master_ancillary_room_type_search** `GET /master_ancillary_room_types` Recherche les types de locaux annexes par filtre, texte libre et tri.](master_ancillary_room_type_search.md)
 [**master_ancillary_room_type_read** `GET /master_ancillary_room_types/{id}` Lit un type de local annexe par son id, avec tous les champs que l'API affiche.](master_ancillary_room_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Recherche les usages de compte bancaire par filtre, texte libre et tri.](master_bank_usage_search.md)

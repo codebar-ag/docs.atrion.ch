@@ -32,6 +32,20 @@ What the lease names besides the unit, and which numbers others give the unit, y
 [**External numbers** Numbers of the meter reading company, for electricity, gas, water and the fibre outlet (OTO).](externe-nummern.md)
 </div>
 
+## Keys
+
+The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft.
+
+The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow.
+
+If the share of a unit must differ from the default, add a line under **Overrides** with **Key**, **Value**, **From**, **Until** and **Reason**.
+
+- A new override of the same key ends the running one the day before. When an override ends, the default applies again. The history is kept.
+- A value is never negative, and **Until** is not before **From**.
+- An override is not deleted; it gets an **Until** date. Only an atrion Administrator deletes one captured by mistake.
+- You find the allocation keys under **Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
+- Through the interface: `unit_read` returns with `allocation_keys` each key with its value today, its default and whether it is overridden. With `key_overrides` on `unit_create`, `unit_create_many` and `unit_update` you record overrides; entries with `id` change one, the interface never deletes one. You read the keys with `master_allocation_key_search`.
+
 ## Ownership
 
 In the tab **Ownership structure** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.

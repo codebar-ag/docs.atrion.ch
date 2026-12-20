@@ -39,6 +39,7 @@ Modifica campi dell'oggetto. I campi omessi restano invariati.
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `key_overrides` | Elenco di object |  | Sovrascritture da aggiungere o modificare: con id modificata, senza id aggiunta. Una nuova sovrascrittura termina il giorno prima quella aperta della stessa chiave; nessuna viene rimossa. |
 | `lease_name` | string |  | Nome nel contratto di locazione; per default il nome. |
 | `lease_note` | string |  | Cos'altro indica il contratto di locazione. |
 | `name` | string |  | Nome; se omesso, proposto da tipo, locali, piano e posizione. |

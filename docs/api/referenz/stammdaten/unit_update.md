@@ -39,6 +39,7 @@ description: "atrion API unit_update (PATCH /units/{id}): Ändert Felder des Obj
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `key_overrides` | Liste von object |  | Übersteuerungen, die dazukommen oder sich ändern: mit id geändert, ohne id neu. Eine neue Übersteuerung beendet die offene desselben Schlüssels am Vortag; keine wird entfernt. |
 | `lease_name` | string |  | Name im Mietvertrag; Standard der Name. |
 | `lease_note` | string |  | Was der Mietvertrag sonst noch nennt. |
 | `name` | string |  | Name; fehlt er, wird er aus Art, Zimmern, Stockwerk und Lage vorgeschlagen. |

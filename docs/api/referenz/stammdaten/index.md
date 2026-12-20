@@ -19,6 +19,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Schlägt die EWID der Objekte eines Gebäudes vor, deren Art eine EWID hat und die noch keine haben: Die Wohnungen des GWR zur EGID des Gebäudes werden mit jedem Objekt nach Stockwerk, Zimmern, Fläche (±5 %) und Wohnungsnummer verglichen.](unit_gwr_suggest.md)
 [**master_address_type_search** `GET /master_address_types` Sucht Adressarten nach Filter, Freitext und Sortierung.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Liest eine Adressart über die Id, mit allen Feldern, die die API zeigt.](master_address_type_read.md)
+[**master_allocation_key_search** `GET /master_allocation_keys` Sucht Verteilschlüssel nach Filter, Freitext und Sortierung.](master_allocation_key_search.md)
+[**master_allocation_key_read** `GET /master_allocation_keys/{id}` Liest einen Verteilschlüssel über die Id, mit allen Feldern, die die API zeigt.](master_allocation_key_read.md)
 [**master_ancillary_room_type_search** `GET /master_ancillary_room_types` Sucht Arten von Nebenräumen nach Filter, Freitext und Sortierung.](master_ancillary_room_type_search.md)
 [**master_ancillary_room_type_read** `GET /master_ancillary_room_types/{id}` Liest eine Art von Nebenraum über die Id, mit allen Feldern, die die API zeigt.](master_ancillary_room_type_read.md)
 [**master_bank_usage_search** `GET /master_bank_usages` Sucht Kontoverwendungen nach Filter, Freitext und Sortierung.](master_bank_usage_search.md)
