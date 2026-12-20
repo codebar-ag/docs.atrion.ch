@@ -142,6 +142,10 @@
             "description": "Request id in the audit.",
             "type": "string"
           },
+          "reason": {
+            "description": "ai-not-configured only: why the AI use is not ready, its not_ready_reason (e.g. provider_key_refused).",
+            "type": "string"
+          },
           "status": {
             "description": "HTTP status.",
             "type": "integer"

@@ -79,7 +79,7 @@ Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `de
 | 401 | No token, an invalid token or an expired token. A program with client credentials then gets a new one. |
 | 403 | The user or client may not run the operation. |
 | 404 | The operation or record does not exist or is not visible. |
-| 409 | Conflict, for example a reused `Idempotency-Key` or a record with the same import key. |
+| 409 | Conflict, for example a reused `Idempotency-Key` or a record with the same import key. For `ai_use.credentials`, `ai-not-configured` means that the AI use is not ready: `reason` gives the reason (`not_ready_reason`, for example `provider_key_refused` for a refused or expired key, `provider_unreachable` only when the provider cannot be reached), and `detail` says in the caller's language what to do in atrion. No key is delivered then. |
 | 422 | Input or business rule violated. A business rule comes as `rule-violation` with all reasons in `errors`, for example everything that keeps a contact from being archived. |
 | 429 | Too many requests, see `Retry-After`. |
 

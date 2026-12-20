@@ -79,7 +79,7 @@ Fehler kommen als `application/problem+json` (RFC 9457) mit `status`, `title`, `
 | 401 | Kein, ein ungültiges oder ein abgelaufenes Token. Ein Programm mit Client Credentials holt dann ein neues. |
 | 403 | Benutzer oder Client dürfen die Operation nicht ausführen. |
 | 404 | Operation oder Datensatz gibt es nicht oder sind nicht sichtbar. |
-| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key` oder ein Datensatz mit derselben Importkennung. |
+| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key` oder ein Datensatz mit derselben Importkennung. Bei `ai_use.credentials` heisst `ai-not-configured`, dass die KI-Verwendung nicht bereit ist: `reason` nennt den Grund (`not_ready_reason`, zum Beispiel `provider_key_refused` für einen abgelehnten oder abgelaufenen Schlüssel, `provider_unreachable` nur, wenn der Provider nicht erreichbar ist), `detail` sagt in der Sprache des Aufrufers, was in atrion zu tun ist. Einen Schlüssel gibt es dann nicht. |
 | 422 | Eingabe oder Geschäftsregel verletzt. Eine Geschäftsregel kommt als `rule-violation` mit allen Gründen in `errors`, zum Beispiel alles, was das Archivieren eines Kontakts verhindert. |
 | 429 | Zu viele Anfragen, siehe `Retry-After`. |
 

@@ -79,7 +79,7 @@ Les erreurs arrivent en `application/problem+json` (RFC 9457) avec `status`, `ti
 | 401 | Pas de jeton, jeton invalide ou expiré. Un programme avec client credentials en obtient alors un nouveau. |
 | 403 | L'utilisateur ou le client ne peut pas exécuter l'opération. |
 | 404 | L'opération ou l'enregistrement n'existe pas ou n'est pas visible. |
-| 409 | Conflit, par exemple une `Idempotency-Key` réutilisée ou un enregistrement avec la même clé d'import. |
+| 409 | Conflit, par exemple une `Idempotency-Key` réutilisée ou un enregistrement avec la même clé d'import. Pour `ai_use.credentials`, `ai-not-configured` signifie que l'utilisation d'IA n'est pas prête : `reason` donne le motif (`not_ready_reason`, par exemple `provider_key_refused` pour une clé refusée ou expirée, `provider_unreachable` seulement si le fournisseur est injoignable) et `detail` indique dans la langue de l'appelant ce qu'il faut faire dans atrion. Aucune clé n'est alors remise. |
 | 422 | Entrée ou règle métier violée. Une règle métier arrive comme `rule-violation` avec tous les motifs dans `errors`, par exemple tout ce qui empêche d'archiver un contact. |
 | 429 | Trop de requêtes, voir `Retry-After`. |
 

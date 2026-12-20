@@ -79,7 +79,7 @@ Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `ti
 | 401 | Nessun token, token non valido o scaduto. Un programma con client credentials ne ottiene allora uno nuovo. |
 | 403 | L'utente o il client non può eseguire l'operazione. |
 | 404 | L'operazione o il record non esiste o non è visibile. |
-| 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata o un record con la stessa chiave d'importazione. |
+| 409 | Conflitto, ad esempio una `Idempotency-Key` riutilizzata o un record con la stessa chiave d'importazione. Per `ai_use.credentials`, `ai-not-configured` significa che l'utilizzo di IA non è pronto: `reason` indica il motivo (`not_ready_reason`, per esempio `provider_key_refused` per una chiave rifiutata o scaduta, `provider_unreachable` solo se il provider non è raggiungibile) e `detail` dice nella lingua del chiamante cosa fare in atrion. In tal caso non viene consegnata alcuna chiave. |
 | 422 | Input o regola aziendale violati. Una regola aziendale arriva come `rule-violation` con tutti i motivi in `errors`, per esempio tutto ciò che impedisce di archiviare un contatto. |
 | 429 | Troppe richieste, vedi `Retry-After`. |
 
