@@ -22,5 +22,6 @@ Toute personne connectée.
 
 ## Remarques
 
+- La documentation s'ouvre dans votre langue : allemand, anglais, français ou italien, selon vos préférences personnelles.
 - Lorsque vous passez la souris sur l'icône, l'indication « Documentation atrion » apparaît.
 - Chaque guide ici montre des images de l'interface actuelle d'atrion.

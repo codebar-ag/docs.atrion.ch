@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Una persona con il ruolo **atrion User** vede poi i mandati di queste amministrazioni e i mandati che ha aperto personalmente, dal suo prossimo caricamento della pagina. Vede subito i nuovi mandati di un'amministrazione.
+- Una persona con il ruolo **atrion User** vede poi i mandati di queste amministrazioni e i mandati in bozza che ha aperto personalmente, dal suo prossimo caricamento della pagina. Vede subito i nuovi mandati di un'amministrazione.
 - **atrion Administrator** vede sempre tutti i mandati, indipendentemente dalle amministrazioni.
 - Trovi la stessa assegnazione sulla persona in [Amministrazioni e team di una persona](verwaltungen-einer-person.md).

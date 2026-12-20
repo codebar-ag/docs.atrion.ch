@@ -12,7 +12,7 @@ Check which mandates a person sees and why, before you change their management u
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-A person sees the mandates of every management unit they are registered in, and the mandates they opened themselves. A **team** looks after mandates for information only: someone in the team who is not registered in the mandate's management unit does not see the mandate. atrion Administrator always sees all mandates.
+A person sees the mandates of every management unit they are registered in, and the mandates they opened themselves while these are in draft. Once a mandate is activated, only its management unit counts. A **team** looks after mandates for information only: someone in the team who is not registered in the mandate's management unit does not see the mandate. atrion Administrator always sees all mandates.
 
 ## Who can do this
 
@@ -24,7 +24,7 @@ People with the **atrion Administrator** role.
 
     ![Who sees what without a user](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Type the person's name into the search. Under **User** the matching people with the atrion User or atrion Administrator role appear. Click the person.
+2. Type the person's name into the search and press Enter, or choose the **User** entry in the list below the search. With the arrow in front of it you see the matching people one by one and pick one of them.
 
     ![A person in the search](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,9 +40,9 @@ People with the **atrion Administrator** role.
 
     ![The mandates as Jutta Musterfrau sees them](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. The arrow on the right of the search opens the filters. Next to **Filter** and **Management unit**, the person you set adds the filter **Right** with **sees**, **looks after, does not see** and **does not see**, each with the number of mandates. Choose for example **looks after, does not see**.
+4. The arrow on the right of the search opens the filters. Next to **Active**, the mandate types and the states, the person you set adds **Sees**, **Looks after, does not see** and **Does not see**. Choose for example **Looks after, does not see**.
 
-    ![The Right filter](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
+    ![The filters for the person set](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
 5. Only the mandates the person's team looks after without them seeing them remain. If they should see these mandates, register them in the management unit, under [People of a management unit](personen-einer-verwaltung.md) or [Management units and teams of a person](verwaltungen-einer-person.md).
 

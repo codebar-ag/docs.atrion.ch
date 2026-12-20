@@ -33,4 +33,5 @@ If the top says "This instance is ready for atrion.", all items are green and yo
 - A yellow or red area, when opened, shows what is missing and who takes care of it. Some items can only be fixed by your hosting partner.
 - The pre-check installs missing modules in the right order, the audit first, so that every further installation is logged.
 - atrion itself only installs once no item is red any more.
+- If an area cannot be checked, for example because a right is missing, it shows an error with the reason. The pre-check still carries on with the other areas.
 - Right after installation the pre-check shows a warning until postcodes, municipalities and the bank master are loaded for the first time. This happens by itself shortly afterwards; more under [Localities and municipalities](../benutzer/stammdaten/l10n_ch_locality.md) and [Bank master](../benutzer/stammdaten/l10n_ch_bank_master.md).

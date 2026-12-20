@@ -166,6 +166,10 @@
   - komponente:web.CogMenu
   screenshots: assets/screenshots/duplizieren
   vimeo: "1255243342"
+- funktion: arbeiten-mit-atrion.verlauf-ansehen
+  seite: benutzer/im-alltag/datensaetze-bearbeiten/verlauf-ansehen
+  modul: atrion
+  screenshots: assets/screenshots/verlauf-ansehen
 - funktion: arbeiten-mit-atrion.archivieren-und-loeschen
   seite: benutzer/im-alltag/datensaetze-bearbeiten/archivieren-und-loeschen
   sichten:
@@ -249,24 +253,24 @@
   seite: benutzer/administration/berechtigungen/team-anlegen
   modul: atrion
   sichten:
-  - atrion.view_team_list
-  - atrion.view_team_form
+  - atrion_base.view_team_list
+  - atrion_base.view_team_form
   screenshots: assets/screenshots/team-anlegen
   vimeo: "1255243661"
 - funktion: berechtigungen.personen-einer-verwaltung
   seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
   modul: atrion
   sichten:
-  - atrion.view_management_unit_list
-  - atrion.view_management_unit_form
+  - atrion_base.view_management_unit_list
+  - atrion_base.view_management_unit_form
   screenshots: assets/screenshots/personen-einer-verwaltung
   vimeo: "1255243711"
 - funktion: berechtigungen.verwaltungen-einer-person
   seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
   modul: atrion
   sichten:
-  - atrion.view_users_atrion_list
-  - atrion.view_users_atrion_form
+  - atrion_base.view_users_atrion_list
+  - atrion_base.view_users_atrion_form
   screenshots: assets/screenshots/verwaltungen-einer-person
   vimeo: "1255243748"
 - funktion: modul.atrion_precheck
@@ -282,18 +286,17 @@
   seite: benutzer/datenqualitaet/befunde-bearbeiten
   modul: atrion
   sichten:
-  - atrion.view_quality_finding_list
-  - atrion.view_quality_finding_form
+  - atrion_quality.view_quality_finding_list
+  - atrion_quality.view_quality_finding_form
   screenshots: assets/screenshots/befunde-bearbeiten
   vimeo: "1256545347"
 - funktion: datenqualitaet.pruefungen-einstellen
   seite: benutzer/datenqualitaet/pruefungen-einstellen
   modul: atrion
   sichten:
-  - atrion.view_quality_check_list
-  - atrion.view_quality_check_form
+  - atrion_quality.view_quality_check_list
+  - atrion_quality.view_quality_check_form
   screenshots: assets/screenshots/pruefungen-einstellen
-  vimeo: "1256545379"
 - funktion: modul.atrion_ai
   seite: benutzer/administration/ki/atrion_ai
   modul: atrion_ai
@@ -327,80 +330,104 @@
   sichten:
   - komponente:atrion.map
   screenshots: assets/screenshots/uebersicht
-  vimeo: "1256535354"
 - funktion: mandate.mandate-finden
   seite: benutzer/verwaltung/mandate/mandate-finden
   modul: atrion
   sichten:
-  - atrion.view_mandate_list
-  - atrion.view_mandate_search
+  - atrion_mandates.view_mandate_list
+  - atrion_mandates.view_mandate_search
   screenshots: assets/screenshots/mandate-finden
   vimeo: "1255159786"
 - funktion: mandate.mandat-anlegen
   seite: benutzer/verwaltung/mandate/mandat-anlegen
   modul: atrion
   sichten:
-  - atrion.view_mandate_form
+  - atrion_mandates.view_mandate_form
   screenshots: assets/screenshots/mandat-anlegen
   vimeo: "1255159820"
 - funktion: mandate.mandat-aktivieren
   seite: benutzer/verwaltung/mandate/mandat-aktivieren
   modul: atrion
   sichten:
-  - atrion.view_mandate_form
+  - atrion_mandates.view_mandate_form
   screenshots: assets/screenshots/mandat-aktivieren
   vimeo: "1255159841"
 - funktion: mandate.mandat-kuendigen
   seite: benutzer/verwaltung/mandate/mandat-kuendigen
   modul: atrion
   sichten:
-  - atrion.view_mandate_form
-  - atrion.view_mandate_terminate_wizard_form
+  - atrion_mandates.view_mandate_form
+  - atrion_mandates.view_mandate_terminate_wizard_form
   screenshots: assets/screenshots/mandat-kuendigen
   vimeo: "1255159866"
 - funktion: mandate.mandat-archivieren
   seite: benutzer/verwaltung/mandate/mandat-archivieren
   modul: atrion
   sichten:
-  - atrion.view_mandate_form
+  - atrion_mandates.view_mandate_form
   screenshots: assets/screenshots/mandat-archivieren
   vimeo: "1255159881"
 - funktion: kontakte-und-parteien.parteien
   seite: benutzer/verwaltung/kontakte-und-parteien/parteien
   modul: atrion
   sichten:
-  - atrion.view_party_list
-  - atrion.view_party_form
+  - atrion_parties.view_party_list
+  - atrion_parties.view_party_form
   screenshots: assets/screenshots/parteien
   vimeo: "1255159993"
 - funktion: kontakte-und-parteien.kontakt-anlegen
   seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-anlegen
   modul: atrion
   sichten:
-  - atrion.view_atrion_contact_list
-  - atrion.view_atrion_contact_form
+  - atrion_parties.view_atrion_contact_list
+  - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-anlegen
   vimeo: "1255159901"
 - funktion: kontakte-und-parteien.kontakt-pflegen
   seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen
   modul: atrion
   sichten:
-  - atrion.view_atrion_contact_form
+  - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-pflegen
   vimeo: "1255159930"
+- funktion: kontakte-und-parteien.ansprechpersonen
+  seite: benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen
+  modul: atrion
+  sichten:
+  - atrion_parties.view_atrion_contact_form
+  screenshots: assets/screenshots/ansprechpersonen
+- funktion: kontakte-und-parteien.beziehungen
+  seite: benutzer/verwaltung/kontakte-und-parteien/beziehungen
+  modul: atrion
+  sichten:
+  - atrion_parties.view_atrion_contact_form
+  - atrion_parties.view_contact_relation_wizard_form
+  screenshots: assets/screenshots/beziehungen
+- funktion: bestand.objekt-mietvertrag
+  seite: benutzer/verwaltung/bestand/objekt-mietvertrag
+  modul: atrion
+  sichten:
+  - atrion_properties.view_unit_form
+  screenshots: assets/screenshots/objekt-mietvertrag
+- funktion: bestand.externe-nummern
+  seite: benutzer/verwaltung/bestand/externe-nummern
+  modul: atrion
+  sichten:
+  - atrion_properties.view_unit_form
+  screenshots: assets/screenshots/externe-nummern
 - funktion: kontakte-und-parteien.partei-anlegen
   seite: benutzer/verwaltung/kontakte-und-parteien/partei-anlegen
   modul: atrion
   sichten:
-  - atrion.view_party_list
-  - atrion.view_party_form
+  - atrion_parties.view_party_list
+  - atrion_parties.view_party_form
   screenshots: assets/screenshots/partei-anlegen
   vimeo: "1255159970"
 - funktion: kontakte-und-parteien.kontakt-ansehen
   seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-ansehen
   modul: atrion
   sichten:
-  - atrion.view_atrion_contact_form
+  - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-ansehen
   vimeo: "1255159950"
 - funktion: kontakte-und-parteien.firma-oder-person
@@ -414,35 +441,35 @@
   seite: benutzer/verwaltung/organisation/verwaltungen
   modul: atrion
   sichten:
-  - atrion.view_management_unit_list
+  - atrion_base.view_management_unit_list
   screenshots: assets/screenshots/verwaltungen
   vimeo: "1255160243"
 - funktion: organisation.verwaltung-anlegen
   seite: benutzer/verwaltung/organisation/verwaltung-anlegen
   modul: atrion
   sichten:
-  - atrion.view_management_unit_list
+  - atrion_base.view_management_unit_list
   screenshots: assets/screenshots/verwaltung-anlegen
   vimeo: "1255160269"
 - funktion: stammdaten.stammdaten-uebersicht
   seite: benutzer/stammdaten/stammdaten-uebersicht
   modul: atrion
   sichten:
-  - atrion.view_master_communication_type_list
+  - atrion_master_data.view_master_communication_type_list
   screenshots: assets/screenshots/stammdaten-uebersicht
   vimeo: "1255160220"
 - funktion: stammdaten.stammdaten-ansehen
   seite: benutzer/stammdaten/stammdaten-ansehen
   modul: atrion
   sichten:
-  - atrion.view_master_mandate_type_list
+  - atrion_master_data.view_master_mandate_type_list
   screenshots: assets/screenshots/stammdaten-ansehen
   vimeo: "1255160022"
 - funktion: stammdaten.stammdaten-pflegen
   seite: benutzer/stammdaten/stammdaten-pflegen
   modul: atrion
   sichten:
-  - atrion.view_master_mandate_type_list
+  - atrion_master_data.view_master_mandate_type_list
   screenshots: assets/screenshots/stammdaten-pflegen
   vimeo: "1255160046"
 - funktion: api.api-client-anlegen
@@ -484,9 +511,8 @@
   seite: api/einrichten/api-protokolle
   modul: atrion_api
   sichten:
-  - atrion_api.api_request_view_list
+  - atrion_api.view_api_overview_form
   screenshots: assets/screenshots/api-protokolle
-  vimeo: "1255167683"
 - funktion: api.api-einstellungen
   seite: api/einrichten/api-einstellungen
   modul: atrion_api
@@ -519,9 +545,8 @@
   seite: mcp/einrichten/mcp-protokolle
   modul: atrion_api
   sichten:
-  - atrion_api.api_request_view_list
+  - atrion_api.view_mcp_overview_form
   screenshots: assets/screenshots/mcp-protokolle
-  vimeo: "1255167734"
 - funktion: audit.audit-dashboard
   seite: benutzer/administration/audit/audit-dashboard
   modul: audit_trail
@@ -531,10 +556,9 @@
   seite: benutzer/administration/audit/aenderungen-nachvollziehen
   modul: audit_trail
   sichten:
-  - audit_trail.audit_change_view_list
+  - audit_trail.audit_entry_view_list
   - audit_trail.audit_change_view_form
   screenshots: assets/screenshots/aenderungen-nachvollziehen
-  vimeo: "1255160102"
 - funktion: audit.audit-auszug-person
   seite: benutzer/administration/audit/audit-auszug-person
   modul: audit_trail

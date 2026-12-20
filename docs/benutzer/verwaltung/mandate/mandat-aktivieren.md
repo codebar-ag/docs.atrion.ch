@@ -28,3 +28,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Fehlt etwas, zum Beispiel eine vollständige Adresse (Strasse, PLZ, Ort) des Rechtsträgers, zeigt atrion eine nummerierte Liste mit allem, was noch fehlt. Ergänze es und klicke erneut **Aktivieren**.
 - Nach der Aktivierung sind **Nummer** und **Mandatsart** fest.
+- Als **atrion User** siehst du im Entwurf statt **Aktivieren** die Schaltfläche **Aktivierung anfragen**. atrion legt dann eine Aufgabe für die verantwortliche Person des Teams an, wenn sie atrion Administrator ist, sonst für alle atrion Administratoren, und meldet, wen es gefragt hat. Eine zweite Anfrage, solange die erste offen ist, legt nichts Neues an.

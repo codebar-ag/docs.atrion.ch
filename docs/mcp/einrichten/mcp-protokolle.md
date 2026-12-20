@@ -1,31 +1,28 @@
 ---
-description: "MCP-Aufrufe in atrion nachvollziehen: welcher KI-Assistent welches Werkzeug für welche Person aufgerufen hat, mit Ergebnis und Dauer."
+description: "MCP-Aufrufe in atrion nachvollziehen: welcher KI-Assistent für welche Person zugegriffen hat, im Audit-Protokoll mit Ergebnis."
 ---
 
 # MCP-Aufrufe nachvollziehen
 
-Sehen, welche Werkzeuge KI-Assistenten in atrion aufgerufen haben, für wen und mit welchem Ergebnis.
+Sehen, welche KI-Assistenten über MCP auf atrion zugegriffen haben, für wen und mit welchem Ergebnis.
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nur die Aufrufe über REST und MCP und die Verbindungen, nicht den Rest des Audits.
 
 ## Schritte
 
-1. Öffne **MCP › Logs**.
+1. Öffne die App **MCP**. Unten auf der **Übersicht** stehen die Knöpfe **Aufrufe** und **Verbindungen**.
 
-    ![Öffne MCP › Logs](../../assets/screenshots/mcp-protokolle/01-menue.png)
+    ![Öffne die App MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
-2. Wähle **MCP-Aufrufe**. Die Liste zeigt die letzten 7 Tage mit Zeitstempel, Client, Person, Aufruf (das Werkzeug), Ergebnis und Dauer. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
+2. Klicke **Aufrufe**. atrion öffnet das Audit-Protokoll mit den **MCP-Aufrufen** der letzten 7 Tage: Zeitstempel, Ergebnis, Person und Kanal. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
 
-    ![Wähle MCP-Aufrufe](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167734?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP-Aufrufe nachvollziehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Klicke Aufrufe](../../assets/screenshots/mcp-protokolle/02-aufrufe.png)
 
 ## Hinweise
 
 - Entferne den Filter **Letzte 7 Tage**, um ältere Aufrufe zu sehen.
-- Die Logs enthalten keine Schlüssel und keine Inhalte der Aufrufe.
-- Unter **Verbindungen** siehst du, wann sich ein Assistent angemeldet hat.
+- **Verbindungen** zeigt, wann sich ein Assistent angemeldet hat, wann eine Person eine App verbunden oder getrennt hat und wann ein Programm ein Token geholt hat.
+- Welches Werkzeug ein Aufruf nutzte, siehst du mit den Spalten **Client** und **Operation**, die du über das Symbol rechts in der Kopfzeile der Liste einblendest.
+- Die Protokolle enthalten keine Tokens und keine Inhalte der Aufrufe.

@@ -37,6 +37,7 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
 | `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden atrion-Instanz auf |
+| `scripts/demo_db.py` | Baut die Demodatenbank auf, sichert ihren Stand und setzt sie vor jedem Lauf zurück |
 | `scripts/upload_vimeo.py` | Lädt geänderte Videos auf Vimeo und bettet sie ein |
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
@@ -90,13 +91,13 @@ Mit dem lokalen Docker-Setup von core.atrion.ch geht es auch ohne eigenen Odoo-C
 
 ```bash
 docker exec core-docs-odoo-1 odoo -d odoo_atrion_docs --without-demo=all --load-language=de_CH,en_GB,fr_CH,it_IT \
-  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_permissions,atrion_api,atrion_feedback,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
+  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,atrion_feedback,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
   --stop-after-init --no-http --http-port 8099
 ```
 
-`account_peppol` und `account_iso20022` gleich mitinstallieren: Odoo installiert sie sonst beim ersten neuen Mandat (eigene Firma) nach, und das scheitert mitten in der Operation.
+`atrion` installiert seine sechs Bereichsmodule `atrion_base`, `atrion_master_data`, `atrion_parties`, `atrion_mandates`, `atrion_properties` und `atrion_quality` mit. `account_peppol` und `account_iso20022` gleich mitinstallieren: Odoo installiert sie sonst beim ersten neuen Mandat (eigene Firma) nach, und das scheitert mitten in der Operation.
 
-`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungen, Teams (mit atrion_permissions), Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungen, Teams, Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
 
 ```bash
 pip install playwright pyyaml pillow   # Chromium: playwright install chromium
@@ -107,6 +108,15 @@ python scripts/capture_screenshots.py filtern      # eine Seite gezielt neu
 ```
 
 Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Zugangsdaten nur über Umgebungsvariablen, nie ins Repo.
+
+Jeder Lauf ändert die Demodatenbank. Damit alle Läufe und alle Sprachen dieselben Daten zeigen, startet jeder Lauf vom selben gesicherten Stand:
+
+```bash
+python scripts/demo_db.py aufbauen        # einmal: Datenbank neu, Module, seed_docs_db.py, Stand sichern
+python scripts/demo_db.py zuruecksetzen   # vor jedem Lauf und vor jeder Sprache
+```
+
+Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleich mit: Mit `BEFUNDE=/tmp/befunde.md` schreibt er Fehlermeldungen, JavaScript- und Serverfehler, nicht übersetzte Texte, die Anrede «Sie» und «ß» in eine Liste. Wie man die Liste und die Bilder auswertet, steht im Skill `.claude/skills/atrion-screenshots/SKILL.md`.
 
 ### Nur Geändertes neu aufnehmen
 

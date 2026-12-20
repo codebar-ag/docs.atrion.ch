@@ -23,7 +23,6 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -35,11 +34,17 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
 | `egrid` | string |  | Identificateur fédéral de l'immeuble au registre foncier (EGRID) : CH et 12 chiffres ; unique. |
 | `house_number` | string |  | Numéro de maison. |
+| `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `mandate` | Valeur : id ou code |  | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
 | `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
+| `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |
 | `name` | string |  | Nom de l'immeuble ; s'il est omis, « rue numéro ». |
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
+| `ownership_form` | Valeur : id ou code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Forme de propriété selon le CC : id ou code de atrion.master.ownership.form (sole, co, joint, condominium, building_right). Si elle est omise, atrion la propose d'après les propriétaires actuels et le type de mandat ; null la fait proposer à nouveau. |
 | `street` | string |  | Rue. |
 | `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
 | `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Type d'immeuble : id ou code de atrion.master.property.type. |

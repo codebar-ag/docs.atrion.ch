@@ -22,5 +22,6 @@ Alle angemeldeten Personen.
 
 ## Hinweise
 
+- Die Dokumentation öffnet sich in deiner Sprache: Deutsch, Englisch, Französisch oder Italienisch, je nach Sprache in deinen persönlichen Einstellungen.
 - Fährst du mit der Maus über das Symbol, erscheint der Hinweis «atrion Dokumentation».
 - Jede Anleitung hier zeigt Bilder aus der aktuellen Oberfläche von atrion.

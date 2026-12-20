@@ -26,7 +26,7 @@ Everyone who is signed in. Claude may then do exactly what you may do in atrion.
 
 ## Notes
 
-- Claude registers itself the first time it connects. An administrator does not need to prepare anything.
+- Claude registers itself the first time it connects. An administrator does not need to prepare anything, unless the registration of apps is limited or off, see [MCP settings](mcp-einstellungen.md). This is why atrion shows a self-registered app as «not verified by your administrator». Only allow it if you started the connection yourself and know the redirect address.
 - In a Claude organisation, an administrator usually adds the connector for everyone. Each person then connects with their own atrion login.
 - You can end the connection yourself under **My profile › Connected apps**, an administrator under [Connected apps](verbundene-apps.md).
 - ChatGPT, Copilot Studio and other assistants with MCP connect the same way through the MCP address.

@@ -22,7 +22,6 @@ Sucht in ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister, nach Na
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 

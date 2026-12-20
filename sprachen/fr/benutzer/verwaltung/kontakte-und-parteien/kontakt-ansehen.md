@@ -1,10 +1,10 @@
 ---
-description: "Ouvrir un contact dans atrion : adresse, communication, adresses, comptes bancaires et affiliations à des parties en un coup d'œil."
+description: "Ouvrir un contact dans atrion : adresse, téléphone, e-mail, adresses, comptes bancaires et affiliations à des parties en un coup d'œil."
 ---
 
 # Consulter un contact
 
-Voir tout sur un contact sur une seule page : adresse, communication, banque et les parties dont il est membre.
+Voir tout sur un contact sur une seule page : adresse, téléphone et e-mail, banque et les parties dont il est membre.
 
 ## Qui peut le faire
 
@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail et téléphone à droite.
+1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail, téléphone et site web à droite. Les autres numéros figurent dans l'onglet **Autres moyens de communication**.
 
     ![Ouvrez Gérance › Contacts › Contacts et cliquez sur le contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
@@ -27,4 +27,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - L'historique à droite montre chaque modification du contact, par exemple quand il a rejoint une partie.
-- Les contacts d'atrion sont les mêmes que ceux de l'app **Contacts**. Dans atrion, vous ne voyez que ceux qu'atrion gère.
+- Les contacts d'atrion sont les mêmes que ceux de l'app **Contacts**. Dans atrion, vous ne voyez que ceux qu'atrion gère. Si vous ouvrez un tel contact dans l'app **Contacts**, il affiche en haut « Ce contact est géré dans atrion. » avec le bouton **Ouvrir dans atrion** : il montre le même contact dans le formulaire d'atrion, avec parties, rôles et historique.

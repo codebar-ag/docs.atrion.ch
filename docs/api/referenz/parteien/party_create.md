@@ -22,7 +22,6 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -39,9 +38,9 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `date_start` | date |  | Für Person oder Firma: Mitglied ab; Standard heute. |
 | `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
+| `email` | string |  | Haupt-E-Mail-Adresse des Adresskontakts, in Kleinbuchstaben gespeichert; weitere unter communications. |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
-| `import_date` | date-time |  | Partei importiert am |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
@@ -49,9 +48,11 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `name` | string |  | Name. Nur für eine neue Person oder Firma ohne contact_id (der Name des neuen Kontakts). Eine Person oder Firma trägt den Namen ihres Kontakts; der Name einer Gemeinschaft wird aus ihren aktuellen Mitgliedern und ihrer Art gebildet und kann nicht angegeben werden. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
+| `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
 | `po_box` | string |  | Nummer des Postfachs. |
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |
 | `subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
 | `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Parteiart: Id oder Code von atrion.master.party.type. |
+| `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
 | `zip` | string |  | PLZ |

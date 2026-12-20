@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.13.0
-quelle: 98b52c1
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 
@@ -28,18 +28,18 @@ Après chaque mise à jour, atrion relie aussi les comptes bancaires existants q
 
 Installée automatiquement avec [atrion](../verwaltung/atrion.md) ; le contrôle préalable compte l'app parmi les modules nécessaires. L'app elle-même ne dépend pas d'atrion et peut aussi être utilisée dans une autre base de données Odoo.
 
-L'application est livrée avec le répertoire des banques actuel et le charge lors de l'installation : une base de données nouvelle ou réinitialisée dispose immédiatement des banques, même sans Internet. Le journal affiche cette exécution avec le déclencheur **Fourni avec le module**. Ensuite, la mise à jour récupère l'état le plus récent une fois par mois. Pour cela, le serveur doit pouvoir joindre `api.six-group.com` ; votre partenaire d'hébergement s'en charge. Si ce n'est pas possible, téléversez vous-même le fichier (voir Paramètres).
+Juste après l'installation, l'application charge le répertoire des banques pour la première fois, puis l'état le plus récent une fois par mois. Pour cela, le serveur doit pouvoir joindre `api.six-group.com` ; votre partenaire d'hébergement s'en charge. Jusqu'au premier chargement, le contrôle préalable affiche un avertissement.
 
 ## Fonctions
 
 | Fonction | Où |
 |---|---|
 | Consulter et rechercher les banques par IID, nom ou BIC, avec fusions, siège principal et comptes bancaires | **Données de base › Registres › Répertoire des banques** |
-| Journal des mises à jour, lancer une mise à jour à la main, téléverser un fichier | **Registres suisses › Répertoire des banques** |
+| Journal des mises à jour, lancer une mise à jour à la main | **Registres suisses › Sources › Répertoire des banques** |
 | Banque à partir de l'IBAN, avec avis | Compte bancaire d'un contact dans **Gérance › Contacts › Contacts**, onglet **Banque** |
 | Trouver les comptes bancaires avec une banque fusionnée, non valable ou inconnue et les QR-IBAN | Filtres dans la liste Odoo des comptes bancaires (**Contacts › Configuration › Comptes bancaires**) |
 
-Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. atrion ne fait que lister les banques sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
+Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. Elle a deux menus : **Sources**, avec les mises à jour des **Localités et communes** et du **Répertoire des banques**, et **Paramètres**. atrion ne fait que lister les banques sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
 Le répertoire des banques est en lecture seule : seule la mise à jour le modifie. Les banques qui disparaissent ou fusionnent sont archivées, jamais supprimées. Les programmes connectés et les assistants d'IA lisent le répertoire via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md) ; l'outil `bank_lookup_iban` indique la banque et l'avis pour un IBAN sans rien enregistrer.
 
@@ -55,7 +55,7 @@ Sous **Paramètres › Registres suisses**, bloc **Répertoire des banques** :
 | **Mettre à jour maintenant** | Lance la mise à jour immédiatement |
 | **Mises à jour** | Le journal de toutes les exécutions avec les banques nouvelles, modifiées, fusionnées et archivées |
 
-Pour les serveurs sans accès à SIX, téléversez vous-même le fichier du répertoire dans l'app **Registres suisses**.
+Chaque modification qu'une mise à jour apporte au répertoire des banques figure dans l'[audit](../administration/audit/audit_trail.md), avec l'exécution dont elle provient.
 Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient nettement moins de banques que le précédent ; un fichier incomplet ne vide donc jamais le répertoire.
 
 ## Droits
@@ -63,4 +63,4 @@ Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter le répertoire des banques ; la banque est remplie sur chaque compte bancaire saisi |
-| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour, lancer une mise à jour et téléverser un fichier, et modifier les paramètres |
+| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour et lancer une mise à jour, et modifier les paramètres |

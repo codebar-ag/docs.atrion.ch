@@ -1,10 +1,10 @@
 ---
-description: "Aprire un contatto in atrion: indirizzo, comunicazione, indirizzi, conti bancari e appartenenze a parti in sintesi."
+description: "Aprire un contatto in atrion: indirizzo, telefono, e-mail, indirizzi, conti bancari e appartenenze a parti in sintesi."
 ---
 
 # Consultare un contatto
 
-Vedere tutto su un contatto in una pagina: indirizzo, comunicazione, banca e le parti di cui è membro.
+Vedere tutto su un contatto in una pagina: indirizzo, telefono ed e-mail, banca e le parti di cui è membro.
 
 ## Chi può farlo
 
@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; termine di ricerca, lingua, canale di notifica, e-mail e telefono a destra.
+1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; termine di ricerca, lingua, canale di notifica, e-mail, telefono e sito web a destra. Altri numeri sono nella scheda **Altri recapiti**.
 
     ![Apri Amministrazione › Contatti › Contatti e fai clic sul contatto](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
@@ -27,4 +27,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 ## Note
 
 - La cronologia a destra mostra ogni modifica del contatto, ad esempio quando è entrato in una parte.
-- I contatti di atrion sono gli stessi dell'app **Contatti**. In atrion vedi solo quelli gestiti da atrion.
+- I contatti di atrion sono gli stessi dell'app **Contatti**. In atrion vedi solo quelli gestiti da atrion. Se apri un tale contatto nell'app **Contatti**, in alto compare «Questo contatto è gestito in atrion.» con il pulsante **Apri in atrion**: mostra lo stesso contatto nel modulo di atrion, con parti, ruoli e cronologia.

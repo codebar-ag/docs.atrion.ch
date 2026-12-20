@@ -33,4 +33,5 @@ Steht oben «Diese Instanz ist bereit für atrion.», sind alle Punkte grün und
 - Ein gelber oder roter Bereich zeigt aufgeklappt, was fehlt und wer es erledigt. Einige Punkte kann nur dein Hosting-Partner beheben.
 - Fehlende Module installiert die Vorprüfung in der richtigen Reihenfolge, zuerst das Audit, damit jede weitere Installation protokolliert ist.
 - atrion selbst installiert sich erst, wenn kein Punkt mehr rot ist.
+- Kann ein Bereich nicht geprüft werden, zum Beispiel weil ein Recht fehlt, zeigt er einen Fehler mit dem Grund. Die Vorprüfung macht trotzdem mit den übrigen Bereichen weiter.
 - Direkt nach der Installation meldet die Vorprüfung eine Warnung, bis Postleitzahlen, Gemeinden und Bankenstamm zum ersten Mal geladen sind. Das geschieht von selbst kurz danach; mehr unter [Ortschaften und Gemeinden](../benutzer/stammdaten/l10n_ch_locality.md) und [Bankenstamm](../benutzer/stammdaten/l10n_ch_bank_master.md).

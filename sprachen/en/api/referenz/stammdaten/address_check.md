@@ -8,7 +8,7 @@ description: "atrion API address_check (POST /op/address.check): Checks addresse
 
 `POST /api/atrion/v1/op/address.check`
 
-Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing.
+Checks addresses against the street directory of Swiss Post: postcode, street and house number, tolerant of abbreviations (Str., St.), accents and small typos, with the spelling Swiss Post uses. Changes nothing. Refused (rule-violation) while the street directory of Swiss Post is not loaded.
 
 | Property | Value |
 |---|---|
@@ -22,7 +22,6 @@ Checks addresses against the street directory of Swiss Post: postcode, street an
 | Name | In | Required | Description |
 |---|---|---|---|
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 
 ## Input
 

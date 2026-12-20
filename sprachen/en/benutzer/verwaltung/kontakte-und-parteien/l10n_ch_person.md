@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.0.0
-quelle: 2901575
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Swiss personal data: name, gender, date of birth, place of origin, marital status and residence permit with official codes, plus salutation."
 ---
 
@@ -42,4 +42,4 @@ None. The lists come with the app and cannot be changed.
 
 ## Access rights
 
-Date of birth and death, nationality, place of origin, marital status, employer and residence permit are sensitive personal data. Only those with the group **Personal data** see them. In atrion everyone with the role **atrion User** or **atrion Administrator** has it, in Odoo everyone who manages contacts.
+Date of birth and death, nationality, place of origin, marital status, employer and residence permit are sensitive personal data. Only those with the group **Personal data** see them. In atrion everyone with the role **atrion User** or **atrion Administrator** has it. Outside atrion the administration grants the group individually; the right to create contacts does not include it.

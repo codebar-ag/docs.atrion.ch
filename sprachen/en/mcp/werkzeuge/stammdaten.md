@@ -54,9 +54,14 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `street_read` | reading | atrion User | Reads one street of Swiss Post by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | reading | atrion User | Searches streets by filter, free text and sort. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | writing | atrion User | Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
-| `unit_archive` | writing | atrion Administrator | Closes a unit from a day with a reason and archives it: its occupancy ends the day before and its status is closed. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
+| `unit_archive` | writing | atrion Administrator | Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
 | `unit_create` | writing | atrion User | Creates a unit. ([REST](../../api/referenz/stammdaten/unit_create.md)) |
 | `unit_create_many` | writing | atrion User | Creates up to 500 units in one go, all or none, e.g. ([REST](../../api/referenz/stammdaten/unit_create_many.md)) |
 | `unit_read` | reading | atrion User | Reads one unit by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | reading | atrion User | Searches units by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | writing | atrion User | Changes fields of a unit. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | writing | atrion Administrator | Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | writing | atrion User | Creates a owner of a unit. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | writing | atrion User | Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | reading | atrion User | Reads one owner of a unit by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | reading | atrion User | Searches unit ownerships by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

@@ -1,0 +1,35 @@
+---
+description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/correct): Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# unit_ownership_correct
+
+`POST /api/atrion/v1/unit_ownerships/{id}/correct`
+
+Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria. Le regole di ogni giorno restano valide. Solo atrion Administrator.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `unit_ownership_correct` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `unit_ownership.correct` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `correction_note` | string | sì | Perché viene corretto. |
+| `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
+| `date_start` | date |  | Inizio corretto. |
+| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
+| `share` | number |  | Quota corretta. |

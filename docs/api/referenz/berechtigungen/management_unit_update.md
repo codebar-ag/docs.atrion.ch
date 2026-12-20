@@ -23,7 +23,6 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -32,6 +31,9 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 |---|---|---|---|
 | `address_contact` | Wert: Id oder Code |  | Adresse und Absender der Briefe dieser Verwaltung. |
 | `code` | string |  | Fester technischer Schlüssel; fehlt er, bekommt die Verwaltung die nächste freie Nummer (Startwert in den Einstellungen). |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Reihenfolge |
 | `teams` | Liste von Wert: Id oder Code |  | Die Teams, die für diese Verwaltung arbeiten. |

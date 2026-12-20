@@ -28,3 +28,4 @@ Le persone con il ruolo **atrion Administrator**.
 
 - Se manca qualcosa, ad esempio un indirizzo completo (via, NPA, località) del titolare, atrion mostra un elenco numerato di tutto ciò che manca. Completa e fai di nuovo clic su **Attivare**.
 - Dopo l'attivazione **Numero** e **Tipo di mandato** sono fissati.
+- Con il ruolo **atrion User** su una bozza vedi **Richiedi l'attivazione** al posto di **Attivare**. atrion crea allora un'attività per la persona responsabile del team, se è atrion Administrator, altrimenti per tutti gli atrion Administrator, e ti dice a chi l'ha chiesto. Una seconda richiesta mentre la prima è aperta non aggiunge nulla.

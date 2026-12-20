@@ -23,7 +23,6 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -37,6 +36,10 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 | `floors_below` | integer |  | Étages en sous-sol. |
 | `group` | string |  | Lotissement ou ensemble auquel appartient le bâtiment. |
 | `house_number` | string |  | Numéro de maison ; s'il est omis, celui de l'immeuble. |
+| `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a ; s'il est omis, celui de l'immeuble. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
 | `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
 | `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |

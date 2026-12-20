@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
-version: 20.0.1.0.0
-quelle: bb0e763
+version: 20.0.2.0.0
+quelle: a41c528
 description: "L'app atrion API: collegare in modo sicuro ad atrion programmi tramite REST e assistenti di IA come Claude o ChatGPT tramite MCP."
 ---
 
@@ -11,55 +11,60 @@ Collega ad atrion altri programmi tramite REST e assistenti di IA come Claude, C
 
 ## Scopo
 
-Ogni funzione di atrion esiste anche come interfaccia: per una contabilità, un'importazione da un sistema precedente o un assistente di IA che cerca mandati o crea contatti per te. Decidi tu chi ha accesso, cosa vede e quante richieste può fare, e vedi ogni richiesta nel registro.
+Ogni funzione di atrion è disponibile anche come interfaccia: per una contabilità, un'importazione da un sistema precedente o un assistente di IA che cerca mandati o crea contatti per tuo conto. Decidi tu chi ha accesso, cosa vede e quante richieste può fare, e vedi ogni richiesta nel log dell'audit.
 
 | Via | Per chi |
 |---|---|
-| **Client API** con chiave | Programmi che lavorano da soli, ad esempio un'esportazione notturna o un'importazione |
-| **OAuth** | App come Claude o ChatGPT che una persona collega con il proprio accesso e che lavorano con i diritti di questa persona |
+| **Client API** con ID client e segreto del client | Programmi che lavorano da soli, ad esempio un'esportazione notturna o un'importazione. Con essi il programma ottiene da sé un token (OAuth 2.0, client credentials). |
+| **App collegata** | App come Claude o ChatGPT che una persona collega con il proprio accesso e che lavorano con i suoi diritti (OAuth 2.0 con accesso) |
+
+Entrambe le vie passano da OAuth 2.0. Per REST e MCP atrion non accetta chiavi fisse che non scadono mai.
 
 ## Installazione
 
-Cerca *atrion API* sotto **Applicazioni** e installala. Dipende da [atrion](../benutzer/verwaltung/atrion.md). È il passaggio 4 dell'installazione. Poi le app **API** e **MCP** compaiono sulla pagina iniziale.
+Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/verwaltung/atrion.md). È il passo 4 della configurazione. Poi sulla pagina iniziale compaiono le app **API** e **MCP**. Entrambe sono strutturate allo stesso modo: **Panoramica** con i pulsanti **Chiamate** e **Connessioni**, i client, **App collegate**, ciò che è disponibile (**Endpoint API** o **Strumenti MCP**) e **Configurazione** con **Impostazioni** e **Limiti di richieste**. Le chiamate e le connessioni sono nel log dell'audit; i pulsanti lo aprono già filtrato.
 
 ## Funzioni
 
 | Funzione | Dove |
 |---|---|
 | [Creare un client API](einrichten/api-client-anlegen.md) | **API › Client API** |
-| [Limiti di richieste](einrichten/rate-limits.md) | **API › Limiti di richieste** |
-| [Ricostruire le richieste REST](einrichten/api-protokolle.md) | **API › Log › Richieste REST** |
-| [Impostazioni dell'API](einrichten/api-einstellungen.md) | **API › Impostazioni** |
+| Consultare gli endpoint API | **API › Endpoint API** |
+| [Limiti di richieste](einrichten/rate-limits.md) | **API › Configurazione › Limiti di richieste** e **MCP › Configurazione › Limiti di richieste** |
+| [Ricostruire le chiamate API](einrichten/api-protokolle.md) | Pulsanti **Chiamate** e **Connessioni** su **API › Panoramica**, **Chiamate** nel client API |
+| [Impostazioni dell'API](einrichten/api-einstellungen.md) | **API › Configurazione › Impostazioni** |
 | [Collegare Claude ad atrion](../mcp/einrichten/claude-verbinden.md) | in Claude: **Impostazioni › Connettori** |
-| [Impostazioni MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Impostazioni** |
+| [Impostazioni MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Configurazione › Impostazioni** |
 | [Creare un client OAuth](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › Client OAuth** |
-| [Generare una chiave MCP](../mcp/einrichten/mcp-schluessel.md) | **API › Client API** |
-| [App collegate](../mcp/einrichten/verbundene-apps.md) | **MCP › App collegate** |
+| [Collegare il tuo programma tramite MCP](../mcp/einrichten/mcp-schluessel.md) | **API › Client API** |
+| [App collegate](../mcp/einrichten/verbundene-apps.md) | **MCP › App collegate** e **API › App collegate** |
 | [Strumenti MCP](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › Strumenti MCP** |
-| [Ricostruire le chiamate MCP](../mcp/einrichten/mcp-protokolle.md) | **MCP › Log › Chiamate MCP** |
+| [Ricostruire le chiamate MCP](../mcp/einrichten/mcp-protokolle.md) | Pulsanti **Chiamate** e **Connessioni** su **MCP › Panoramica** |
 
-I dettagli tecnici si trovano nella [documentazione dell'API](grundlagen.md) e nella [documentazione MCP](../mcp/mcp-server.md).
+I dettagli tecnici sono nella [documentazione dell'API](grundlagen.md) e nella [documentazione MCP](../mcp/mcp-server.md).
 
-**Importazione da un sistema precedente.** Un client API con la casella **Importazione** selezionata riprende i dati da un sistema precedente. Può riprendere i mandati nel loro stato precedente: creare direttamente come disdetto un mandato già concluso, e attivare, disdire e archiviare mandati. Funziona solo tramite il canale di importazione e solo per un client di importazione attivo, mai tramite l'interfaccia normale o l'interfaccia utente.
+**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Una prova a vuoto dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. Ciò che l'importatore ha creato resta come ogni altro record: annullare un'intera esecuzione in una volta o eliminare tutti i dati non è possibile tramite l'interfaccia.
 
 ## Impostazioni
 
-Sotto **API › Impostazioni** (API REST):
+Sotto **API › Configurazione › Impostazioni** (API REST):
 
 | Impostazione | Significato |
 |---|---|
 | OpenAPI | La descrizione dell'interfaccia REST |
-| Token per client credentials | Per quanto tempo è valido il token di un programma |
-| Limiti di richieste | Porta all'elenco dei limiti |
+| Token per client credentials | Per quanto tempo vale il token di un programma |
+| Limiti di richieste | Porta all'elenco dei limiti, anche sotto **API › Configurazione › Limiti di richieste** |
 
-Sotto **MCP › Impostazioni**:
+Sotto **MCP › Configurazione › Impostazioni**:
 
 | Impostazione | Significato |
 |---|---|
 | Indirizzo MCP | L'indirizzo che inserisci come connettore in Claude, ChatGPT o Copilot Studio |
 | Consenso, Consenso più lungo | Per quanto tempo un'app collegata può lavorare senza un nuovo consenso |
-| Token di accesso | Per quanto tempo è valido un token; l'app lo rinnova da sé |
+| Token di accesso | Per quanto tempo vale un token; l'app lo rinnova da sé |
 
 ## Diritti
 
-Solo **atrion Administrator** vede le app **API** e **MCP**. Un client API vede solo i mandati che gli rilasci e, con **Sola lettura**, non può modificare nulla. Un'app collegata lavora con i diritti della persona che l'ha collegata. atrion mostra chiavi e segreti una sola volta e li salva solo cifrati.
+Solo **atrion Administrator** vede le app **API** e **MCP**. Un client API vede solo i mandati che gli rilasci e, con **Sola lettura**, non può modificare nulla. Un'app collegata lavora con i diritti della persona che l'ha collegata. atrion mostra un segreto del client una sola volta e lo salva solo cifrato. Un nuovo segreto sostituisce subito quello vecchio. Chi disattiva un client elimina tutti i suoi token.
+
+**atrion Administrator** vede nel log dell'audit le chiamate tramite REST e MCP e le connessioni, anche senza i diritti dell'[audit](../benutzer/administration/audit/audit_trail.md); il resto dell'audit lo vede solo chi ha **Audit: Lettura**.

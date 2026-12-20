@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.0.0
-quelle: 98b52c1
+version: 20.0.1.1.0
+quelle: a41c528
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre la consommation de jetons de chaque appel."
 ---
 
@@ -19,6 +19,8 @@ atrion n'interroge lui-même aucune IA. Les programmes appellent le fournisseur 
 
 Sous **Apps**, recherchez *atrion AI* et installez-la. Elle dépend de `atrion` et `atrion_api`. Avant d'enregistrer la première clé, votre partenaire d'hébergement doit définir la clé de serveur qui chiffre les clés ; sans elle, atrion n'enregistre aucune clé.
 
+Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expiré, sous **IA › Fournisseurs**. Si votre partenaire d'hébergement installe l'instance, il la définit plutôt via la valeur d'installation `ATRION_OPEN_AI_SECRET_KEY`, puis exécute `odoo atrion_setup` ; une deuxième exécution ne modifie que ce qui diffère. Cela nécessite aussi la clé serveur `ATRION_AI_SECRET_KEY`.
+
 ## Fonctions
 
 | Fonction | Où |
@@ -33,10 +35,20 @@ Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilis
 
 Sous **IA › Utilisations**, vous choisissez le **Modèle** dans la liste du fournisseur dès que son contrôle a lu les modèles ; la liste ne montre que les modèles du type qui convient. Un modèle que la liste ne montre pas se saisit sous **Autre modèle**. Sans liste, le modèle est un champ libre. Si vous le laissez vide, atrion affiche comme indication le modèle qui s'applique à la place, par exemple «(du fournisseur)». La colonne **Modèle utilisé** montre quel modèle est réellement pris. Si le fournisseur ne propose pas le modèle choisi, l'utilisation n'est pas prête, avec le motif **Modèle non proposé par le fournisseur**.
 
+Si une utilisation n'est pas prête, la colonne **Pourquoi pas prête** sous **IA › Utilisations** en donne le motif. Pour le fournisseur, atrion distingue trois cas :
+
+| Motif | Ce qui se passe | Ce que vous faites |
+|---|---|---|
+| **Le fournisseur refuse sa clé** | Le fournisseur répond mais n'accepte pas la clé, par exemple parce qu'elle a expiré. Le fournisseur affiche **Clé refusée**. | Définir une nouvelle clé sous **IA › Fournisseurs** et vérifier le fournisseur. |
+| **Fournisseur pas encore vérifié** | Le fournisseur n'a jamais été vérifié. | Vérifier le fournisseur sous **IA › Fournisseurs**. |
+| **Fournisseur injoignable** | atrion n'atteint pas le fournisseur. | Vérifier l'adresse du fournisseur sous **IA › Fournisseurs**. |
+
+Si une utilisation n'a pas de fournisseur propre et qu'aucun ne fonctionne, elle affiche le motif du premier fournisseur actif qui peut recevoir ses données. **Pas de fournisseur** signifie qu'aucun fournisseur n'est actif. Un programme comme l'importateur atrion ne reçoit pas de clé pour une utilisation qui n'est pas prête, mais le motif et une phrase indiquant quoi faire dans atrion, dans sa langue.
+
 ## Paramètres
 
 Sous **IA › Paramètres**, vous définissez combien de temps une clé remise est valable, combien de fois une personne peut la lire par heure, après combien de lectures en dix minutes l'administration est avertie et, sous **Consommation de jetons**, pendant combien de jours la question, la réponse et l'erreur d'un appel sont conservées (30 par défaut). Avec **Compteurs seulement**, atrion ne conserve aucun texte, seulement les jetons, la durée et le statut.
 
 ## Droits
 
-L'app appartient à **atrion Administrator**. Seules ces personnes la voient, saisissent des fournisseurs, définissent des clés, choisissent les utilisations et voient la consommation de jetons. Un programme qui utilise l'IA a besoin d'une clé API dont l'utilisateur est **atrion Administrator** et peut écrire : avec elle, il obtient la clé du fournisseur et annonce ses jetons. atrion n'affiche jamais la clé elle-même, seulement ses quatre derniers caractères. Personne ne peut modifier ou supprimer la consommation de jetons ; seul atrion vide question, réponse et erreur après le délai fixé. Par les interfaces (REST, MCP), atrion ne donne que les nombres, le statut, la durée et l'enregistrement, jamais les textes.
+L'app appartient à **atrion Administrator**. Seules ces personnes la voient, saisissent des fournisseurs, définissent des clés, choisissent les utilisations et voient la consommation de jetons. Un programme qui utilise l'IA a besoin d'un client API dont l'utilisateur est **atrion Administrator** et peut écrire : avec lui, il obtient la clé du fournisseur et annonce ses jetons. atrion n'affiche jamais la clé elle-même, seulement ses quatre derniers caractères. Personne ne peut modifier ou supprimer la consommation de jetons ; seul atrion vide question, réponse et erreur après le délai fixé. Par les interfaces (REST, MCP), atrion ne donne que les nombres, le statut, la durée et l'enregistrement, jamais les textes.

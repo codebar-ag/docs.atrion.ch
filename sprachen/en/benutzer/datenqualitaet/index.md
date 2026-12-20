@@ -8,7 +8,7 @@ atrion checks your data in the background, for example addresses against the str
 
 <div class="atrion-karten" markdown>
 [**Working on findings** Look at findings, apply a proposal or dismiss a finding.](befunde-bearbeiten.md)
-[**Setting up the checks** Switch checks on and off, set their interval and check right away.](pruefungen-einstellen.md)
+[**Setting up the checks** Switch checks on and off, set their interval and check one or more right away.](pruefungen-einstellen.md)
 </div>
 
 ## The checks
@@ -28,7 +28,8 @@ atrion checks your data in the background, for example addresses against the str
 | Buildings and units | **Buildings** | EGID unknown or demolished, address, year built or floors different. | GWR |
 | Buildings and units | **Units** | Rooms or area different from the dwelling in the GWR. | GWR |
 | Buildings and units | **EGRID** | EGRID of the property missing or different from the official cadastral survey. | GWR |
-| Contacts | **Phone and email** | Invalid numbers and addresses, or not in the format atrion uses. | |
+| Buildings and units | **Value quotas** | Condominium properties whose value quotas of the units do not add up to 1000 ‰. | |
+| Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
 | Contacts | **Possible duplicates** | Contacts with the same name and the same address. | |
 

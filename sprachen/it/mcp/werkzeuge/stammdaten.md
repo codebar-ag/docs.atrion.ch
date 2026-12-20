@@ -54,9 +54,14 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 | `street_read` | lettura | atrion User | Legge una via della Posta tramite l'id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lettura | atrion User | Cerca vie per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | scrittura | atrion User | Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
-| `unit_archive` | scrittura | atrion Administrator | Sopprime un oggetto da un giorno con un motivo e lo archivia: la sua occupazione termina il giorno prima e il suo stato è soppresso. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
+| `unit_archive` | scrittura | atrion Administrator | Archivia un oggetto da un giorno con un motivo: la sua occupazione termina il giorno prima e il suo stato è terminato. ([REST](../../api/referenz/stammdaten/unit_archive.md)) |
 | `unit_create` | scrittura | atrion User | Crea un oggetto. ([REST](../../api/referenz/stammdaten/unit_create.md)) |
 | `unit_create_many` | scrittura | atrion User | Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es. ([REST](../../api/referenz/stammdaten/unit_create_many.md)) |
 | `unit_read` | lettura | atrion User | Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | lettura | atrion User | Cerca gli oggetti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | scrittura | atrion User | Modifica campi dell'oggetto. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | scrittura | atrion Administrator | Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | scrittura | atrion User | Crea un proprietario di un oggetto. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | scrittura | atrion User | Cambia il proprietario di un oggetto in proprietà per piani: termina la proprietà in un giorno con un motivo, eventualmente con il successore dal giorno seguente. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | lettura | atrion User | Legge un proprietario di un oggetto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | lettura | atrion User | Cerca i proprietari degli oggetti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

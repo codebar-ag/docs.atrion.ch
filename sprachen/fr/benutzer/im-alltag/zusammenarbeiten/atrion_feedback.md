@@ -1,7 +1,7 @@
 ---
 modul: atrion_feedback
-version: 20.0.1.0.0
-quelle: 2181594
+version: 20.0.1.0.1
+quelle: a41c528
 description: "App atrion Feedback : signaler un problème ou un souhait directement depuis atrion, avec un message et une image de la page."
 ---
 

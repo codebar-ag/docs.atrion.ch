@@ -1,10 +1,10 @@
 ---
-description: "Open a contact in atrion: address, communication, addresses, bank accounts and memberships in parties at a glance."
+description: "Open a contact in atrion: address, phone, email, addresses, bank accounts and memberships in parties at a glance."
 ---
 
 # Viewing a contact
 
-See everything about a contact on one page: address, communication, bank and the parties it is a member of.
+See everything about a contact on one page: address, phone and email, bank and the parties it is a member of.
 
 ## Who can do this
 
@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Management › Contacts › Contacts** and click the contact. Number, salutation and address are at the top; search key, language, notification channel, email and phone on the right.
+1. Open **Management › Contacts › Contacts** and click the contact. Number, salutation and address are at the top; search key, language, notification channel, email, phone and website on the right. Further numbers are in the **Further communication** tab.
 
     ![Open Management › Contacts › Contacts and click the contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
@@ -27,4 +27,4 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - The history on the right shows every change to the contact, for example when it joined a party.
-- The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages.
+- The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages. If you open such a contact in the **Contacts** app, it shows «This contact is managed in atrion.» at the top with the button **Open in atrion**: it shows the same contact in the atrion form, with parties, roles and history.

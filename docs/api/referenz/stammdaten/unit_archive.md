@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_archive (POST /units/{id}/archive): Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und …"
+description: "atrion API unit_archive (POST /units/{id}/archive): Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Hebt ein Objek
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegung endet am Vortag, und sein Status ist aufgehoben. Nichts wird gelöscht. Nur atrion Administrator.
+Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet. Nichts wird gelöscht. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -23,7 +23,6 @@ Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegu
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 
@@ -31,3 +30,4 @@ Hebt ein Objekt ab einem Tag mit einem Grund auf und archiviert es: Seine Belegu
 |---|---|---|---|
 | `date` | date |  | Erster Tag, an dem das Objekt nicht mehr besteht, heute oder früher; Standard heute. Seine Belegung endet am Vortag. |
 | `reason` | string | ja | Warum, z. B. mit 12/102 zusammengelegt. |
+| `successors` | Liste von uuid |  | Objekte derselben Liegenschaft, die es ersetzen: das Objekt, in das es zusammengelegt wurde, oder die Objekte, in die es aufgeteilt wurde. |

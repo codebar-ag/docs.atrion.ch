@@ -8,7 +8,7 @@ Die Auswahllisten von atrion ansehen, zum Beispiel Mandatsarten, Rechtsformen od
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion User** oder **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator**. Mit der Rolle **atrion User** siehst du nur die **Register**.
 
 ## Schritte
 
@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
-- Die Listen im Überblick: **Kontakte** mit Adressarten, Ausländerausweisen, Branchen und Berufen, Geschlechtern, Kommunikationsarten, Rechtsformen, Verwendungen von Bankkonten, Zivilständen und Zustellwegen; **Mandate** mit Kündigungsgründen, Mandatsarten, Mandatsstatus und Verwaltungsarten; **Parteien** mit Arten der Gemeinschaft, Gründen für das Ende, Parteiarten und Rollen in der Partei.
+- Die Listen im Überblick: **Kontakte** mit Adressarten, Ausländerausweisen, Branchen und Berufen, Geschlechtern, Kommunikationsarten, Rechtsformen, Verwendungen von Bankkonten, Zivilständen und Zustellwegen; **Mandate** mit Kündigungsgründen, Mandatsarten und Verwaltungsarten; **Parteien** mit Arten der Gemeinschaft, Beziehungsarten, Gründen für das Ende einer Mitgliedschaft oder Beziehung, Parteiarten und Rollen in der Partei; **Portfolio** mit den Listen für Liegenschaften und Objekte, zum Beispiel Objektarten, Geschosse, Eigentumsformen und Mitbenützung.
 - Jeder Wert hat einen Namen in Deutsch, Französisch, Italienisch und Englisch. atrion zeigt ihn in der Sprache der Person, die gerade arbeitet.
 - Die Verwaltungen findest du in der App **Verwaltung** unter **Mandate › Verwaltungen**.

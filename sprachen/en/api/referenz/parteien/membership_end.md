@@ -23,7 +23,6 @@ Ends a membership on a date with a reason, optionally with a successor. The memb
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 
 ## Input
 
@@ -31,7 +30,7 @@ Ends a membership on a date with a reason, optionally with a successor. The memb
 |---|---|---|---|
 | `date_end` | date | yes | Last day of the membership. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) | yes | Why it ends: id or code of atrion.master.membership.end.reason. |
-| `successor` | object |  | Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: a community has at least two members, a person or company one. |
+| `successor` | object |  | Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: every party keeps at least one member, a community as many as its kind asks for. |
 | `successor.contact_id` | uuid | yes | Id of the contact who takes over. |
 | `successor.role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Role: id or code; default the role of the ended membership. |
 | `successor.share` | number or null |  | Share 0 to 1. |

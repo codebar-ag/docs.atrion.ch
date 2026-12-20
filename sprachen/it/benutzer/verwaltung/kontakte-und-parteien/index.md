@@ -10,6 +10,8 @@ Un **contatto** è una persona o un'azienda. Una **parte** riunisce contatti, ad
 [**Creare un contatto** Registrare una persona o un'azienda con indirizzo.](kontakt-anlegen.md)
 [**Aggiornare un contatto** Aggiungere telefono, e-mail e altri indirizzi.](kontakt-pflegen.md)
 [**Consultare un contatto** Indirizzo, comunicazione, banca e parti di un contatto.](kontakt-ansehen.md)
+[**Persone di contatto** Chi lavora per un'azienda, con posizione, telefono ed e-mail.](ansprechpersonen.md)
+[**Relazioni** Curatela, procura, matrimonio: chi rappresenta chi e a chi va la posta.](beziehungen.md)
 [**Registrare una parte** Creare una comunione, ad esempio una comunione ereditaria.](partei-anlegen.md)
 [**Consultare le parti** Membri di una parte con ruolo e quota.](parteien.md)
 [**Azienda o persona** Gestire un contatto come azienda, anche senza numero IVA.](firma-oder-person.md)

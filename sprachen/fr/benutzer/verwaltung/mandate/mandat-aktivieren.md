@@ -28,3 +28,4 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 - S'il manque quelque chose, par exemple une adresse complète (rue, NPA, localité) du titulaire, atrion affiche une liste numérotée de tout ce qui manque encore. Complétez et cliquez de nouveau sur **Activer**.
 - Après l'activation, le **Numéro** et le **Type de mandat** sont fixés.
+- Avec le rôle **atrion User**, vous voyez **Demander l'activation** au lieu d'**Activer** sur un brouillon. atrion crée alors une tâche pour la personne responsable de l'équipe si elle est atrion Administrator, sinon pour tous les atrion Administrator, et vous indique qui il a sollicité. Une deuxième demande tant que la première est ouverte n'ajoute rien.

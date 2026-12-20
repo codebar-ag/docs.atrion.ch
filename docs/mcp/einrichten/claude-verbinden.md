@@ -24,7 +24,7 @@ Alle angemeldeten Personen. Claude darf danach genau das, was du in atrion darfs
 
 ## Hinweise
 
-- Claude registriert sich beim ersten Verbinden selbst. Ein Administrator muss nichts vorbereiten.
+- Claude registriert sich beim ersten Verbinden selbst. Ein Administrator muss nichts vorbereiten, ausser die Registrierung von Apps ist eingeschränkt oder aus, siehe [MCP-Einstellungen](mcp-einstellungen.md). atrion zeigt eine selbst registrierte App deshalb als «nicht von deiner Administration geprüft» an. Lass sie nur zu, wenn du die Verbindung selbst gestartet hast und die Rückleitungsadresse kennst.
 - In einer Claude-Organisation fügt meist eine Administratorin den Connector für alle hinzu. Jede Person verbindet sich danach mit ihrem eigenen atrion-Login.
 - Beenden kannst du die Verbindung selbst unter **Mein Profil › Verbundene Apps**, ein Administrator unter [Verbundene Apps](verbundene-apps.md).
 - ChatGPT, Copilot Studio und andere Assistenten mit MCP verbinden sich auf dieselbe Weise über die MCP-Adresse.

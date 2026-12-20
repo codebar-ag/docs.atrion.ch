@@ -21,12 +21,11 @@ Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
-| `atrion-Import-Run` | en-tête |  | Id d'une exécution d'import en cours (import_run.start) de cet utilisateur : l'écriture appartient à l'exécution (audit, import_run.revert). Pour l'importateur atrion. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `dry_run_session` | string |  | Uniquement avec dry_run : la même clé dans chaque lot d'un même essai. Un lot ultérieur reconnaît alors comme doublons les contacts qu'un lot précédent aurait créés. |
 | `entries` | Liste de object | oui |  |
-| `import_run` | uuid |  | Id d'une exécution d'import en cours : chaque entrée en fait partie. Comme l'en-tête atrion-Import-Run. |

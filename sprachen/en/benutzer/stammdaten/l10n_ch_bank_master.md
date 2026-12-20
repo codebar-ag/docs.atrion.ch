@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.13.0
-quelle: 98b52c1
+version: 20.0.1.18.0
+quelle: 7b7a11a
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 
@@ -28,18 +28,18 @@ After every update atrion also links existing bank accounts that have no bank ye
 
 Installed automatically with [atrion](../verwaltung/atrion.md); the pre-check counts the app among the required modules. The app itself does not depend on atrion and can be used in any other Odoo database too.
 
-The app comes with the current bank master and loads it at installation: a new or reset database has the banks right away, even without internet. The log shows this run with the trigger **Delivered**. After that, the update fetches the newest state once a month. For this the server must reach `api.six-group.com`; your hosting partner sets this up. If that is not possible, upload the file yourself (see Settings).
+Right after installation the app loads the bank master for the first time, then the newest state once a month. For this the server must reach `api.six-group.com`; your hosting partner sets this up. Until the first load, the pre-check shows a warning.
 
 ## Features
 
 | Feature | Where |
 |---|---|
 | View and search banks by IID, name or BIC, with mergers, headquarters and bank accounts | **Master data › Registers › Bank master** |
-| Log of the updates, start an update by hand, upload a file | **Swiss registers › Bank master** |
+| Log of the updates, start an update by hand | **Swiss registers › Sources › Bank master** |
 | Bank from the IBAN, with notice | Bank account of a contact in **Management › Contacts › Contacts**, tab **Bank** |
 | Find bank accounts with a merged, invalid or unknown bank and QR-IBANs | Filters in the Odoo list of bank accounts (**Contacts › Configuration › Bank Accounts**) |
 
-Only Settings administrators see the app **Swiss registers** on the home screen. atrion only lists the banks under **Master data › Registers**; updating happens in **Swiss registers** only.
+Only Settings administrators see the app **Swiss registers** on the home screen. It has two menus: **Sources** with the updates of **Localities and municipalities** and of the **Bank master**, and **Settings**. atrion only lists the banks under **Master data › Registers**; updating happens in **Swiss registers** only.
 
 The bank master is read only: only the update changes it. Banks that disappear or merge are archived, never deleted. Connected programs and AI assistants read the bank master through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md); the tool `bank_lookup_iban` gives the bank and the notice for an IBAN without saving anything.
 
@@ -55,7 +55,7 @@ Under **Settings › Swiss registers**, block **Bank master**:
 | **Update now** | Starts the update right away |
 | **Updates** | The log of all runs with new, changed, merged and archived banks |
 
-For servers without access to SIX, upload the bank master file yourself in the **Swiss registers** app.
+Every change an update makes to the bank master is in the [audit](../administration/audit/audit_trail.md), with the run it comes from.
 An update stops without changing anything if the new file holds clearly fewer banks than the previous one; an incomplete file therefore never empties the bank master.
 
 ## Access rights
@@ -63,4 +63,4 @@ An update stops without changing anything if the new file holds clearly fewer ba
 | Role | May |
 |---|---|
 | **atrion User** | View the bank master; the bank is filled in on every bank account they enter |
-| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates, start an update and upload a file, and change the settings |
+| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates and start an update, and change the settings |

@@ -23,7 +23,6 @@ Changes fields of a party. Fields left out stay as they are.
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -37,12 +36,18 @@ Changes fields of a party. Fields left out stay as they are.
 | `communications` | List of object |  | The complete list: entries with id change, without id are added, missing ones archived. |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `decedent` | Value: id or code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
+| `email` | string |  | Main email address of the address contact, stored in lower case; further ones in communications. |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
+| `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |
 | `po_box` | string |  | Number of the PO box. |
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
 | `subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
+| `website` | string |  | Main website of the address contact; further ones in communications. |
 | `zip` | string |  | Zip |

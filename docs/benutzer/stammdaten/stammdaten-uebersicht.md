@@ -8,7 +8,7 @@ Beim Einrichten prüfen, welche Auswahllisten atrion mitbringt und welche du fü
 
 ## Wer darf das
 
-Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrator**. Pflegen darf nur **atrion Administrator**.
+Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion User** sehen in der App **Stammdaten** nur die **Register**; die Auswahllisten brauchen sie nicht, sie wählen die Werte direkt im Formular.
 
 ## Schritte
 
@@ -39,12 +39,24 @@ Ansehen dürfen Personen mit der Rolle **atrion User** oder **atrion Administrat
 | Kontakte | Zustellwege | Wie Briefe und Rechnungen ankommen, zum Beispiel Post | nein |
 | Mandate | Kündigungsgründe | Warum ein Mandat endet | nein |
 | Mandate | Mandatsarten | Mietliegenschaft, Stockwerkeigentum und weitere | nein |
-| Mandate | Mandatsstatus | Entwurf, Aktiv, Gekündigt, Archiviert | nein |
 | Mandate | Verwaltungsarten | Gesamt- oder Teilverwaltung | nein |
 | Parteien | Arten der Gemeinschaft | Ehepaar, Erbengemeinschaft und weitere | nein |
+| Parteien | Beziehungsarten | Beistandschaft, Vollmacht, Ehe und weitere Beziehungen zwischen Kontakten | nein |
 | Parteien | Gründe für das Ende | Warum eine Mitgliedschaft endet | nein |
+| Parteien | Gründe für das Ende einer Beziehung | Warum eine Beziehung endet | nein |
 | Parteien | Parteiarten | Person, Firma oder Gemeinschaft | nein |
 | Parteien | Rollen in der Partei | Rolle eines Mitglieds, zum Beispiel Erbe oder Vertreter | nein |
+| Portfolio | Arten externer Nummern | Ablesung, Strom, Gas, Wasser, Glasfaser (OTO) | nein |
+| Portfolio | Arten von Hypotheken | Festhypothek, variable Hypothek, SARON-Hypothek; für den Reiter **Finanzierung** der Liegenschaft | nein |
+| Portfolio | Arten von Nebenräumen | Kellerabteil, Estrichabteil und weitere | nein |
+| Portfolio | Eigentumsformen | Alleineigentum, Miteigentum, Stockwerkeigentum und weitere | nein |
+| Portfolio | Geschosse | Geschoss eines Objekts | nein |
+| Portfolio | Leerstandsgründe | Warum ein Objekt leer steht | nein |
+| Portfolio | Liegenschaftsarten | Wohnen, Gewerbe, gemischt und weitere | nein |
+| Portfolio | Mitbenützung | Waschküche, Velokeller, Garten und weitere | nein |
+| Portfolio | Nutzungen | Wofür ein Objekt genutzt wird | nein |
+| Portfolio | Objektarten | Wohnung, Büro, Parkplatz und weitere | nein |
+| Portfolio | Verteilschlüssel | Fläche und Wertquote; nach welchem Anteil ein Objekt die Kosten seiner Liegenschaft trägt | nein |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

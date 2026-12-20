@@ -1,10 +1,10 @@
 ---
-description: "Änderungen in atrion nachvollziehen: im Audit-Protokoll für jede Änderung Person, Zeit, Datensatz und alten und neuen Wert sehen."
+description: "Änderungen in atrion nachvollziehen: im Audit-Protokoll für jede Änderung Person, Zeit, Kanal, Datensatz und alten und neuen Wert sehen."
 ---
 
 # Änderungen nachvollziehen
 
-Für jede Änderung sehen, wer wann welchen Wert wie geändert hat.
+Für jede Änderung sehen, wer wann über welchen Weg welchen Wert wie geändert hat, und alle anderen Einträge des Audits durchsuchen.
 
 ## Wer darf das
 
@@ -12,19 +12,17 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
 ## Schritte
 
-1. Öffne **Audit › Protokolle › Änderungen**. Jede Zeile ist eine Änderung mit Zeit, Person, Datensatz und Art.
+1. Öffne **Audit › Protokolle**. Die Liste zeigt alle Einträge der letzten 7 Tage in einer Liste: **Änderungen**, **Ereignisse** wie Anmeldungen, **Jobs** (Läufe geplanter Aktionen) und **Sensible Lesezugriffe**. Jede Zeile hat Zeit, Art, Text, Ergebnis, Person und **Kanal**, zum Beispiel die Oberfläche, die API, MCP oder eine geplante Aktion. Mit den Filtern im Suchfeld wählst du die Arten, den Kanal, die Schwere oder den Zeitraum, und du gruppierst nach Art, Person, Modell oder Tag.
 
-    ![Öffne Audit › Protokolle › Änderungen](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Öffne Audit › Protokolle](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
-2. Öffne eine Änderung. Im Reiter **Alt/Neu** steht für jedes Feld der alte und der neue Wert. Mit **Datensatz öffnen** springst du zum geänderten Datensatz, mit **Request öffnen** zur Anfrage, in der die Änderung geschah.
+2. Öffne eine Änderung. Im Reiter **Alt/Neu** steht für jedes Feld der alte und der neue Wert. Mit **Datensatz öffnen** springst du zum geänderten Datensatz, mit **Anfrage öffnen** zur Anfrage, in der die Änderung geschah.
 
     ![Öffne eine Änderung](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160102?dnt=1&title=0&byline=0&portrait=0" title="Video: Änderungen nachvollziehen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Hinweise
 
-- Unter **Protokolle** findest du ausserdem **Requests** (jeder Aufruf), **Ereignisse** (Anmeldungen, Sicherheits- und Geschäftsereignisse), **Sensible Lesezugriffe** und das **Joblog** der geplanten Aktionen.
+- Die **Anfragen** (jeder Aufruf in der Oberfläche und über die Schnittstellen) blendet die Liste am Anfang aus, weil sie die meisten Einträge sind. Du nimmst sie mit dem Filter **Anfragen** dazu.
+- Ändert jemand einen Datensatz in einem Schritt mehrmals, steht eine Änderung mit dem ersten alten und dem letzten neuen Wert da. Wurde die Änderung durch einen anderen Vorgang ausgelöst, zum Beispiel durch das Anlegen einer Firma, steht dieser unter **Ausgelöst von**.
+- Die Änderungen eines einzelnen Datensatzes siehst du auch direkt in seinem Reiter [Verlauf](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md).
 - Lesezugriffe werden ohne Feldwerte protokolliert. Geheimnisse wie Passwörter speichert das Audit nie.

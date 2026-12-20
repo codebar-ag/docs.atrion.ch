@@ -10,8 +10,8 @@ All operations of the REST API, by area. Every operation is also available as an
 <div class="atrion-karten" markdown>
 [**Mandates** Create, search and change mandates and take them through their life cycle.](mandate/index.md)
 [**Parties and memberships** Parties (person, company, community) and their members with role and share.](parteien/index.md)
-[**Contacts and addresses** People and companies with their further addresses.](kontakte/index.md)
+[**Contacts, addresses and relations** People and companies with their further addresses and the relations between them, for example a deputyship.](kontakte/index.md)
 [**Management units, teams and users** Management units, teams and which people work for which management unit (Permissions app).](berechtigungen/index.md)
-[**Import** Import runs for migrating from a previous system, and batch calls.](import/index.md)
+[**Import** Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run.](import/index.md)
 [**Master data** The selection lists. Locked lists are only available for reading through REST.](stammdaten/index.md)
 </div>

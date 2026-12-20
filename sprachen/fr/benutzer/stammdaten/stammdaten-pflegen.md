@@ -26,6 +26,6 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Certaines listes sont verrouillées parce qu'atrion calcule avec leurs valeurs, par exemple **Statuts de mandat** ou **Types de partie**. Vous ne pouvez que les consulter.
+- Certaines listes sont verrouillées parce qu'atrion calcule avec leurs valeurs, par exemple **Types de partie** ou **Types de mandat**. Vous ne pouvez que les consulter.
 - Les imports et les interfaces ont besoin du **Code**. Ne le modifiez plus dès que d'autres programmes l'utilisent.
 - Archivez une valeur dont vous n'avez plus besoin au lieu de la supprimer. Les données existantes la conservent.

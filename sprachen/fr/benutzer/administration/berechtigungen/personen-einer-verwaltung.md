@@ -26,6 +26,6 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Une personne ayant le rôle **atrion User** voit alors les mandats de ces gérances et les mandats qu'elle a ouverts elle-même, dès son prochain chargement de page. Elle voit immédiatement les nouveaux mandats d'une gérance.
+- Une personne ayant le rôle **atrion User** voit alors les mandats de ces gérances et les mandats en brouillon qu'elle a ouverts elle-même, dès son prochain chargement de page. Elle voit immédiatement les nouveaux mandats d'une gérance.
 - **atrion Administrator** voit toujours tous les mandats, quelles que soient les gérances.
 - Vous trouvez la même attribution sur la personne sous [Gérances et équipes d'une personne](verwaltungen-einer-person.md).

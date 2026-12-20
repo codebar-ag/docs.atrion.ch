@@ -12,7 +12,7 @@ Verificare quali mandati vede una persona e perché, prima di cambiare le sue am
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Una persona vede i mandati di ogni amministrazione in cui è registrata e i mandati che ha aperto personalmente. Un **team** segue i mandati solo a titolo informativo: chi è nel team ma non è registrato nell'amministrazione del mandato non vede il mandato. atrion Administrator vede sempre tutti i mandati.
+Una persona vede i mandati di ogni amministrazione in cui è registrata e i mandati che ha aperto personalmente finché sono in bozza. Appena un mandato è attivato, conta solo la sua amministrazione. Un **team** segue i mandati solo a titolo informativo: chi è nel team ma non è registrato nell'amministrazione del mandato non vede il mandato. atrion Administrator vede sempre tutti i mandati.
 
 ## Chi può farlo
 
@@ -24,7 +24,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Chi vede cosa senza utente](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
-2. Digita il nome della persona nella ricerca. Sotto **Utente** compaiono le persone corrispondenti con il ruolo atrion User o atrion Administrator. Clicca sulla persona.
+2. Digita il nome della persona nella ricerca e premi Invio, oppure scegli la riga **Utente** nell'elenco sotto la ricerca. Con la freccia davanti vedi le persone corrispondenti una per una e ne scegli una.
 
     ![Una persona nella ricerca](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
@@ -40,9 +40,9 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![I mandati visti da Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-4. La freccia a destra nella ricerca apre i filtri. Accanto a **Filtro** e **Amministrazione**, la persona impostata aggiunge il filtro **Diritto** con **vede**, **segue, non vede** e **non vede**, ognuno con il numero dei mandati. Scegli per esempio **segue, non vede**.
+4. La freccia a destra nella ricerca apre i filtri. Accanto ad **Attivo**, ai tipi di mandato e agli stati, la persona impostata aggiunge **Vede**, **Segue, non vede** e **Non vede**. Scegli per esempio **Segue, non vede**.
 
-    ![Il filtro Diritto](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
+    ![I filtri per la persona impostata](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
 
 5. Restano solo i mandati che il team della persona segue senza che lei li veda. Se deve vedere questi mandati, registrala nell'amministrazione, in [Persone di un'amministrazione](personen-einer-verwaltung.md) o [Amministrazioni e team di una persona](verwaltungen-einer-person.md).
 

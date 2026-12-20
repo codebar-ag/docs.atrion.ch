@@ -22,7 +22,6 @@ Creates a address. With dry_run it only checks and returns all errors.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -39,7 +38,6 @@ Creates a address. With dry_run it only checks and returns all errors.
 | `date_start` | date |  | Valid from |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
-| `import_date` | date-time |  | Imported on |
 | `import_internal_key` | string |  | Internal import key |
 | `import_reference` | string |  | Import reference |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Import source |

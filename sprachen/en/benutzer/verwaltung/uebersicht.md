@@ -8,7 +8,7 @@ The overview shows at a glance how your management is organised: the management 
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your management units and those you opened yourself, as atrion Administrator all of them.
+People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your management units and those you opened yourself while they are in draft, as atrion Administrator all of them.
 
 ## Steps
 
@@ -16,11 +16,11 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
     ![The overview with management units and mandates](../../assets/screenshots/uebersicht/01-karte.png)
 
-2. The **Active** filter is already set in the search: you see the mandates that are managed today, that is drafts, active ones and those terminated as of a later date. The arrow on the right of the search opens the filters: under **Filter** the mandate types and **Active**, under **Management unit** each management unit, each with the number of its mandates.
+2. The **Active** filter is already set in the search: you see the mandates that are managed today, that is drafts, active ones and those terminated as of a later date. The arrow on the right of the search opens the filters: **Active**, the mandate types and the states **Draft** and **Terminated**. Under **Favorites** you save a search you need often.
 
     ![The filters of the overview](../../assets/screenshots/uebersicht/02-filter.png)
 
-3. Choose for example the management unit **ZH · Bewirtschaftung Zürich** and type a name into the search. The search looks at number, name, place and type of the mandate and at code and name of its management unit. Each filter appears as a field of its own in the search; remove it with **×**.
+3. Type into the search, for example *Bewirtschaftung Zürich*, and choose the **Management unit** entry in the list below the search to show only one management unit. If you type a name and press Enter, atrion searches under **Mandate** in number, name, place and type of the mandate and in code and name of its management unit. In the same way you search by **Mandate type**, **Team** or **Owner address**. Each search appears as a field of its own in the search; remove it with **×**.
 
     ![Filtered by management unit and name](../../assets/screenshots/uebersicht/03-suche.png)
 
@@ -31,10 +31,6 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 5. **↗** opens the form, here next to the property **101 · Seestrasse 12**. The same symbol is on every mandate card and in the row of every management unit.
 
     ![The form of the property](../../assets/screenshots/uebersicht/05-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256536819?dnt=1&title=0&byline=0&portrait=0" title="Video: Overview" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 

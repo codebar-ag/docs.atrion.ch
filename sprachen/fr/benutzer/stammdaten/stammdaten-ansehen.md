@@ -8,7 +8,7 @@ Consulter les listes de sélection d'atrion, par exemple les types de mandat, le
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
+Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion User**, vous ne voyez que les **Registres**.
 
 ## Étapes
 
@@ -26,6 +26,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Remarques
 
-- Les listes en un coup d'œil : **Contacts** avec types d'adresse, utilisations des comptes bancaires, types de communication, sexes, branches et professions, formes juridiques, états civils, canaux de notification et autorisations de séjour ; **Mandats** avec types de gérance, statuts de mandat, types de mandat et motifs de résiliation ; **Parties** avec types de communauté, motifs de fin, rôles dans les parties et types de partie.
+- Les listes en un coup d'œil : **Contacts** avec types d'adresse, utilisations des comptes bancaires, types de communication, sexes, branches et professions, formes juridiques, états civils, canaux de notification et autorisations de séjour ; **Mandats** avec types de gérance, types de mandat et motifs de résiliation ; **Parties** avec types de communauté, types de relation, motifs de fin d'affiliation ou de relation, rôles dans les parties et types de partie ; **Parc immobilier** avec les listes pour les immeubles et les objets, par exemple types d'objet, étages, formes de propriété et usage commun.
 - Chaque valeur a un nom en allemand, français, italien et anglais. atrion l'affiche dans la langue de la personne qui travaille.
 - Vous trouvez les gérances dans l'app **Gérance** sous **Mandats › Gérances**.

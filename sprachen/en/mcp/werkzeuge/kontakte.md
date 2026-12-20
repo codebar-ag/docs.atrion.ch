@@ -1,11 +1,11 @@
 ---
-description: "atrion MCP tools for Contacts and addresses: every tool with type, right and link to the REST operation."
+description: "atrion MCP tools for Contacts, addresses and relations: every tool with type, right and link to the REST operation."
 ---
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
 
-# Contacts and addresses
+# Contacts, addresses and relations
 
-People and companies with their further addresses. The input fields are on the linked REST page.
+People and companies with their further addresses and the relations between them, for example a deputyship. The input fields are on the linked REST page.
 
 | Tool | Type | Right | What it does |
 |---|---|---|---|
@@ -22,3 +22,9 @@ People and companies with their further addresses. The input fields are on the l
 | `address_read` | reading | atrion User | Reads one address by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/address_read.md)) |
 | `address_search` | reading | atrion User | Searches addresses by filter, free text and sort. ([REST](../../api/referenz/kontakte/address_search.md)) |
 | `address_update` | writing | atrion User | Changes fields of a address. ([REST](../../api/referenz/kontakte/address_update.md)) |
+| `relation_correct` | writing | atrion Administrator | Corrects kind or dates of a relation afterwards, with a required note. ([REST](../../api/referenz/kontakte/relation_correct.md)) |
+| `relation_create` | writing | atrion User | Creates a relation. ([REST](../../api/referenz/kontakte/relation_create.md)) |
+| `relation_end` | writing | atrion User | Ends a relation on a date with a reason. ([REST](../../api/referenz/kontakte/relation_end.md)) |
+| `relation_read` | reading | atrion User | Reads one relation by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/relation_read.md)) |
+| `relation_search` | reading | atrion User | Searches relations by filter, free text and sort. ([REST](../../api/referenz/kontakte/relation_search.md)) |
+| `relation_update` | writing | atrion User | Changes fields of a relation. ([REST](../../api/referenz/kontakte/relation_update.md)) |

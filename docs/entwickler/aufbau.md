@@ -1,5 +1,5 @@
 ---
-description: "Wie atrion auf Odoo aufbaut: eigene Module, eine Odoo-Firma je Mandat, Kontakte in res.partner, Rollen, Operationen für Oberfläche, REST und MCP."
+description: "Wie atrion auf Odoo aufbaut: Module je Bereich, eine Odoo-Firma je Mandat, Kontakte in res.partner, Rollen, Operationen für Oberfläche, REST und MCP."
 ---
 
 # atrion und Odoo
@@ -36,9 +36,17 @@ flowchart TB
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Schweizer Personendaten, Firmendaten und Adressen mit den amtlichen Codes; ohne atrion-Logik, für jede Schweizer Odoo-Instanz. | `contacts` |
 | `l10n_ch_locality` | Amtliche Postleitzahlen (swisstopo), Gemeinden und Bezirke (BFS), monatlich abgeglichen; Ort, Kanton und Gemeinde folgen der Postleitzahl. Ohne Bezug zu atrion. | Odoo |
 | `l10n_ch_bank_master` | Bankenstamm von SIX, monatlich abgeglichen; die Bank eines Bankkontos folgt aus der IBAN. Ohne Bezug zu atrion. | Odoo |
-| `atrion` | Mandate, Parteien, Kontakte, Stammdaten, Teams und wer welche Mandate sieht, Operationen. | die Module oben, `contacts`, `l10n_ch` |
+| `atrion_base` | Rollen, Verwaltungen, Teams, das Mandat mit seiner Firma und wer es sieht, die Operationen und die Probelauf-Sitzungen. | `audit_trail`, `atrion_precheck`, `l10n_ch_person`, `mail`, `l10n_ch` |
+| `atrion_master_data` | Die Auswahllisten (Stammdaten) und die Schweizer Register. | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_zefix` |
+| `atrion_parties` | Kontakte, Parteien, Mitgliedschaften und Beziehungen. | `atrion_master_data`, `partner_company_manual`, `phone_validation`, `base_address_extended` |
+| `atrion_mandates` | Rechtsträger, Stammdaten, Kündigung, Formular, Dialoge und Operationen der Mandate. | `atrion_parties` |
+| `atrion_properties` | Liegenschaften, Gebäude, Objekte, Eigentum, Belegung, GWR und die Übersicht. | `atrion_mandates`, `analytic`, `l10n_ch_gwr` |
+| `atrion_quality` | Die Datenprüfungen im Hintergrund und ihre Befunde. | `atrion_properties` |
+| `atrion` | Meta-Modul: installiert die sechs Bereichsmodule oben. Instanzen installieren weiter `atrion`. | die sechs Bereichsmodule |
 | `atrion_api` | REST, OAuth und MCP für die Operationen. | `atrion` |
 | `atrion_theme`, `atrion_feedback` | Erscheinungsbild und Rückmeldungen aus der Oberfläche. | Odoo |
+
+Jedes Bereichsmodul hängt nur vom vorherigen ab und kennt keine Modelle eines späteren Bereichs. Die technischen Namen tragen deshalb ihren Bereich: XML-IDs wie `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` oder `atrion_mandates.view_mandate_form`, Python-Importe wie `odoo.addons.atrion_base.operations`. Die Modelle behalten ihre Namen (`atrion.mandate`, `atrion.party` …).
 
 Alle Module mit Abhängigkeiten stehen unter [Apps](apps.md); die Seite jeder App steht bei ihrem Bereich.
 
@@ -56,7 +64,7 @@ Eine **Partei** (`atrion.party`) ist das, was in einem Mandat Rechtsträger ist:
 
 ## Rollen
 
-atrion hat zwei Rollen als Odoo-Gruppen: **atrion User** (`atrion.group_user`) und **atrion Administrator** (`atrion.group_admin`). Jede Operation nennt die Rolle, die sie braucht. Odoos eigene Rechte (Zugriffslisten, Firmenregeln) gelten zusätzlich.
+atrion hat zwei Rollen als Odoo-Gruppen: **atrion User** (`atrion_base.group_user`) und **atrion Administrator** (`atrion_base.group_admin`). Jede Operation nennt die Rolle, die sie braucht. Odoos eigene Rechte (Zugriffslisten, Firmenregeln) gelten zusätzlich.
 
 ## Operationen
 
@@ -70,4 +78,4 @@ Daraus entstehen automatisch die [REST-Referenz](../api/referenz/index.md) und d
 
 ## Import
 
-Daten aus einem Vorsystem kommen über die API in einem Importlauf (`atrion.import.run`). Jedes fachliche Modell trägt Importschlüssel (`import_source`, `import_internal_key`, `import_reference`), damit ein Datensatz seinem Ursprung zugeordnet bleibt. Details stehen im [Datenmodell](datenmodell.md).
+Daten aus einem Vorsystem bringt der atrion Importer über die API, als gewöhnlicher API-Client. Jedes fachliche Modell trägt Importkennungen (`import_source`, `import_internal_key`, `import_reference`), damit ein Datensatz seinem Ursprung zugeordnet bleibt; atrion selbst sucht nie über sie. Einen Testlauf in mehreren Sammelaufrufen hält eine Probelauf-Sitzung (`dry_run_session`) zusammen. Importläufe, die sich zurücknehmen lassen, und ein Zurücksetzen aller Geschäftsdaten gibt es in atrion nicht. Details stehen in den [Grundlagen der API](../api/grundlagen.md#schreiben) und im [Datenmodell](datenmodell.md).

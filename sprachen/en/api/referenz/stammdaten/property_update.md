@@ -23,7 +23,6 @@ Changes fields of a property. Fields left out stay as they are.
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -35,11 +34,17 @@ Changes fields of a property. Fields left out stay as they are.
 | `date_start` | date |  | Start of management; default today. |
 | `egrid` | string |  | Federal land register id of the plot (EGRID): CH and 12 digits; unique. |
 | `house_number` | string |  | House number. |
+| `house_number_suffix` | string |  | Suffix of the house number, e.g. a in 12a. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `mandate` | Value: id or code |  | Mandate the property belongs to: its id. Changes only in draft. |
 | `market_value` | number |  | Market value in the currency of the mandate. |
+| `mortgages` | List of object |  | Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end. |
 | `name` | string |  | Name of the property; «street number» when left out. |
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |
+| `ownership_form` | Value: id or code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Form of ownership of the ZGB: id or code of atrion.master.ownership.form (sole, co, joint, condominium, building_right). Proposed from today's owners and the mandate type when left out; set to null to have it proposed again. |
 | `street` | string |  | Street. |
 | `tax_value` | number |  | Tax value in the currency of the mandate. |
 | `type` | Value: id or code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Kind of property: id or code of atrion.master.property.type. |

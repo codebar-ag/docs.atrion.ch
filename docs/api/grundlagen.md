@@ -1,5 +1,5 @@
 ---
-description: "Die REST-API von atrion: Basis-URL, Anmeldung mit API-Schlüssel oder OAuth, Versionen, Suche, Probelauf, Idempotenz, Fehler und Rate-Limits."
+description: "Die REST-API von atrion: Basis-URL, Anmeldung mit OAuth 2.0, Versionen, Suche, Probelauf, Idempotenz, Fehler und Rate-Limits."
 ---
 
 # Grundlagen
@@ -18,18 +18,28 @@ Die maschinenlesbare Beschreibung (OpenAPI 3.1) liefert jede Instanz unter `/api
 
 ## Anmelden
 
-Jeder Aufruf trägt einen Schlüssel in der Kopfzeile:
+atrion nimmt nur Zugriffstokens an, die sein eigener OAuth-2.0-Server ausgestellt hat. Jeder Aufruf trägt das Token in der Kopfzeile:
 
 ```http
-Authorization: Bearer <schlüssel>
+Authorization: Bearer <token>
 ```
 
-Es gibt zwei Arten von Schlüsseln:
+atrion ist selbst der OAuth-Server: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, Metadaten unter `/.well-known/oauth-authorization-server`. Ein Token für die REST-API hat den Scope `atrion`, eines für MCP den Scope `mcp`. Es gibt zwei Wege zu einem Token:
 
-- **API-Schlüssel eines API-Clients** für Programme ohne Person, zum Beispiel eine Schnittstelle zur Buchhaltung. Ein Administrator legt den Client an und erzeugt den Schlüssel, siehe [API-Client anlegen](einrichten/api-client-anlegen.md). Der Client bestimmt, welche Mandate und Operationen der Schlüssel sieht.
-- **OAuth-Token** für Programme, die im Namen einer Person arbeiten. atrion ist selbst der OAuth-2.1-Server mit PKCE: `/atrion/oauth/authorize`, `/atrion/oauth/token`, `/atrion/oauth/revoke`, Metadaten unter `/.well-known/oauth-authorization-server`. Den Client legst du unter [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) an. Ein Token für die REST-API hat den Scope `atrion`.
+- **Client Credentials** für Programme ohne Person, zum Beispiel eine Schnittstelle zur Buchhaltung. Ein Administrator legt den API-Client an und erzeugt sein Client-Geheimnis, siehe [API-Client anlegen](einrichten/api-client-anlegen.md). Das Programm holt sich damit ein Token und holt ein neues, wenn es abläuft:
 
-Ein Schlüssel sieht nie mehr, als die Person oder der Client darf. Eine Operation für **atrion Administrator** geht nur mit einem Schlüssel, dessen Benutzer diese Rolle hat.
+    ```http
+    POST /atrion/oauth/token
+    Authorization: Basic base64(<client-id>:<client-geheimnis>)
+    Content-Type: application/x-www-form-urlencoded
+
+    grant_type=client_credentials
+    ```
+
+    Der Client bestimmt, welche Mandate und Operationen das Token sieht.
+- **Authorization Code mit PKCE** für Programme, die im Namen einer Person arbeiten. Die Person meldet sich in atrion an und stimmt zu. Den Client legst du unter [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) an.
+
+Ein Token sieht nie mehr, als die Person oder der Client darf. Eine Operation für **atrion Administrator** geht nur mit einem Token, dessen Benutzer diese Rolle hat. Feste API-Schlüssel nimmt atrion nicht an, auch keine, die jemand in Odoo von Hand erzeugt hat. Die OpenAPI-Beschreibung nennt beide Wege als `oauth2`.
 
 ## Versionen
 
@@ -37,9 +47,9 @@ Jede Operation hat eine Version. Ohne Angabe gilt die neueste. Mit der Kopfzeile
 
 ## IDs
 
-REST und MCP nennen jeden Datensatz mit einer UUID, zum Beispiel `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Das gilt für Kontakte, Adressen, Kommunikationen, Bankkonten, Parteien, Mitgliedschaften, Mandate, Teams, Benutzer, Firmen, Importläufe und die KI-Anbieter, -Verwendungen und -Nutzungen: in Pfaden, Feldern, Verweisen, Filtern, Ergebnissen des Sammelaufrufs, `candidates` eines möglichen Duplikats und der Kopfzeile `atrion-Import-Run`. Eine Zahl an dieser Stelle lehnt atrion ab (`422`). Die Werte der Stammdatenlisten, Verwaltungseinheiten, Länder und Schweizer Register behalten ihre Nummer.
+REST und MCP nennen jeden Datensatz mit einer UUID, zum Beispiel `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Das gilt für Kontakte, Adressen, Kommunikationen, Bankkonten, Parteien, Mitgliedschaften, Beziehungen, Mandate, Liegenschaften, Gebäude, Objekte, Teams, Benutzer, Firmen und die KI-Anbieter, -Verwendungen und -Nutzungen: in Pfaden, Feldern, Verweisen, Filtern, Ergebnissen des Sammelaufrufs und `candidates` eines möglichen Duplikats. Eine Zahl an dieser Stelle lehnt atrion ab (`422`). Die Werte der Stammdatenlisten, Verwaltungseinheiten, Länder und Schweizer Register behalten ihre Nummer.
 
-Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben dieselbe Antwort. So verrät eine ID weder, wie viele Datensätze es gibt, noch welche es gibt. Die Weboberfläche zeigt in ihren Adressen weiterhin die Nummern von Odoo; einen Importlauf öffnest du dort mit `/atrion/import_runs/<uuid>`.
+Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben dieselbe Antwort. So verrät eine ID weder, wie viele Datensätze es gibt, noch welche es gibt. Die Weboberfläche zeigt in ihren Adressen weiterhin die Nummern von Odoo.
 
 ## Suchen und blättern
 
@@ -53,8 +63,11 @@ Suchen geht mit `GET` auf die Liste, zum Beispiel `/mandates`:
 
 - **Probelauf:** Mit `?dry_run=true` prüft atrion alles und speichert nichts. Die Antwort `{valid, errors}` nennt alle Fehler auf einmal.
 - **Idempotenz:** Mit der Kopfzeile `Idempotency-Key` gibt derselbe Aufruf innerhalb von 24 Stunden die gespeicherte Antwort zurück (`Idempotent-Replayed: true`). Derselbe Schlüssel mit anderer Eingabe ergibt `409`.
-- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Legt eine Operation weitere Datensätze mit an, zum Beispiel die Gebäude einer Liegenschaft, nennt das Ergebnis unter `nested` deren IDs zu ihren Importkennungen.
-- **Import:** Ein Importlauf (`import_run_start`) fasst alle Schreibvorgänge mit der Kopfzeile `atrion-Import-Run` zusammen; `import_run_revert` macht ihn rückgängig. Importläufe und Importkennungen sind atrion Administrator vorbehalten. Der Importer ist ein gewöhnlicher API-Client: Der Benutzer seines Schlüssels braucht die Rolle **atrion Administrator**, damit er auch beendete Mandate anlegen und Mandate aktivieren, kündigen und archivieren kann.
+- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Jeder Eintrag kommt als `{ref, status, id, output, problem}` zurück: `output` ist, was der Endpunkt der Operation selbst zurückgibt, zum Beispiel mit den IDs der Gebäude, die ein `property.create` mit angelegt hat.
+- **Verweise im Sammelaufruf:** Ein Eintrag kann auf einen früheren, erfolgreichen Eintrag verweisen. `{"$ref": "<ref>"}` wird zu dessen ID. `{"$ref": "<ref>", "pointer": "/buildings/0/id"}` wird zu dem Wert, auf den der JSON Pointer (RFC 6901, mit `~0` und `~1`, Indizes ohne führende Nullen) in dessen `output` zeigt, zum Beispiel ein Gebäude, das ein `property.create` mit angelegt hat: `{"ref": "u1", "operation": "unit.create", "input": {"property": {"$ref": "p1"}, "building": {"$ref": "p1", "pointer": "/buildings/0/id"}}}`. Das geht auch im Probelauf. Zeigt der Pointer ins Leere oder ist er keiner, schlägt der Eintrag mit `unresolved-reference` fehl, wie bei einem unbekannten Verweis, und der Fehler nennt das Feld. Die Gebäude einer Liegenschaft stehen in der Ausgabe in der Reihenfolge, in der sie angelegt wurden; nach `property.create` ist das die Reihenfolge der Eingabe.
+- **Probelauf über mehrere Sammelaufrufe:** Teilst du einen Probelauf auf mehrere Sammelaufrufe mit `dry_run` auf, gib jedem dasselbe `dry_run_session` mit (ein Schlüssel mit 1 bis 64 Zeichen, nur zusammen mit `dry_run`). Ein späterer Sammelaufruf erkennt dann einen Kontakt, den ein früherer angelegt hätte, als `possible-duplicate`, wie es der echte Lauf täte. atrion vergisst die Sitzung einen Tag nach ihrem letzten Sammelaufruf.
+- **Daten aus einem Vorsystem:** Jeder fachliche Datensatz hat die drei Felder `import_source`, `import_internal_key` und `import_reference`. Nur atrion Administrator setzt sie beim Anlegen und Ändern; sie stehen in der Ausgabe und lassen sich mit `=` und `in` filtern. Quelle und interner Schlüssel zusammen gibt es nur einmal: Ein zweites Anlegen mit demselben Schlüssel ergibt `409`. atrion sucht nie selbst über diese Felder; wer einen bestehenden Datensatz ändern will, findet ihn mit dem Filter und ändert ihn über seine ID. Ein Listeneintrag (Kommunikation, Bankkonto) wird nur geändert, wenn er seine `id` mitbringt, ohne `id` ist er neu.
+- **Der atrion Importer** ist ein gewöhnlicher API-Client. Sein Benutzer braucht die Rolle **atrion Administrator**, damit er Importkennungen setzen, auch beendete Mandate anlegen und Mandate aktivieren, kündigen und archivieren kann. Importläufe, die sich als Ganzes rückgängig machen lassen, und ein Löschen aller Geschäftsdaten über die API gibt es nicht. Kein API-Client wird Follower der Datensätze, die er anlegt.
 
 ## Fehler
 
@@ -63,11 +76,11 @@ Fehler kommen als `application/problem+json` (RFC 9457) mit `status`, `title`, `
 | Status | Bedeutung |
 |---|---|
 | 400 | Die Anfrage ist fehlerhaft, zum Beispiel kein JSON. |
-| 401 | Kein, ein ungültiger oder ein abgelaufener Schlüssel. |
+| 401 | Kein, ein ungültiges oder ein abgelaufenes Token. Ein Programm mit Client Credentials holt dann ein neues. |
 | 403 | Benutzer oder Client dürfen die Operation nicht ausführen. |
 | 404 | Operation oder Datensatz gibt es nicht oder sind nicht sichtbar. |
-| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key`. |
-| 422 | Eingabe oder Geschäftsregel verletzt. |
+| 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key` oder ein Datensatz mit derselben Importkennung. Bei `ai_use.credentials` heisst `ai-not-configured`, dass die KI-Verwendung nicht bereit ist: `reason` nennt den Grund (`not_ready_reason`, zum Beispiel `provider_key_refused` für einen abgelehnten oder abgelaufenen Schlüssel, `provider_unreachable` nur, wenn der Provider nicht erreichbar ist), `detail` sagt in der Sprache des Aufrufers, was in atrion zu tun ist. Einen Schlüssel gibt es dann nicht. |
+| 422 | Eingabe oder Geschäftsregel verletzt. Eine Geschäftsregel kommt als `rule-violation` mit allen Gründen in `errors`, zum Beispiel alles, was das Archivieren eines Kontakts verhindert. |
 | 429 | Zu viele Anfragen, siehe `Retry-After`. |
 
 ## Rate-Limits
@@ -76,4 +89,4 @@ Jede Antwort trägt die Kopfzeilen `RateLimit-Policy` und `RateLimit` mit verble
 
 ## Protokoll
 
-Jeder Aufruf steht im REST-Protokoll und im Audit, mit Client, Operation, Dauer und Ergebnis, siehe [API-Protokoll](einrichten/api-protokolle.md).
+Jeder Aufruf steht im Audit-Protokoll, mit Client, Operation, Dauer und Ergebnis, siehe [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md).

@@ -21,12 +21,11 @@ The entries run in order, each in its own savepoint: a failed entry does not sto
 | Name | In | Required | Description |
 |---|---|---|---|
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `dry_run_session` | string |  | Only with dry_run: the same key in every batch of one test run. A later batch then finds as duplicates the contacts an earlier one would have created. |
 | `entries` | List of object | yes |  |
-| `import_run` | uuid |  | Id of a running import run: every entry belongs to it. Same as header atrion-Import-Run. |

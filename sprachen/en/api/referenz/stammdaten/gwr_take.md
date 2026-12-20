@@ -22,7 +22,6 @@ Takes a GWR proposal of the check list: for a building EGID, year built and floo
 | Name | In | Required | Description |
 |---|---|---|---|
 | `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
-| `atrion-Import-Run` | header |  | Id of a running import run (import_run.start) of this user: the write belongs to the run (audit, import_run.revert). For the atrion importer. |
 
 ## Input
 

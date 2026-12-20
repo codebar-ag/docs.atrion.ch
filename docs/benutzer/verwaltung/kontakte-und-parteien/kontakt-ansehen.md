@@ -1,10 +1,10 @@
 ---
-description: "Einen Kontakt in atrion öffnen: Adresse, Kommunikation, Adressen, Bankkonten und Mitgliedschaften in Parteien auf einen Blick."
+description: "Einen Kontakt in atrion öffnen: Adresse, Telefon, E-Mail, Adressen, Bankkonten und Mitgliedschaften in Parteien auf einen Blick."
 ---
 
 # Kontakt ansehen
 
-Alles zu einem Kontakt auf einer Seite sehen: Adresse, Kommunikation, Bank und in welchen Parteien er Mitglied ist.
+Alles zu einem Kontakt auf einer Seite sehen: Adresse, Telefon und E-Mail, Bank und in welchen Parteien er Mitglied ist.
 
 ## Wer darf das
 
@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Verwaltung › Kontakte › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail und Telefon.
+1. Öffne **Verwaltung › Kontakte › Kontakte** und klicke auf den Kontakt. Oben stehen Nummer, Anrede und Adresse, rechts Suchbegriff, Sprache, Zustellweg, E-Mail, Telefon und Website. Weitere Nummern stehen im Reiter **Weitere Kommunikation**.
 
     ![Öffne Verwaltung › Kontakte › Kontakte und klicke auf den Kontakt](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
@@ -27,4 +27,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 ## Hinweise
 
 - Rechts im Verlauf steht jede Änderung am Kontakt, zum Beispiel wann er einer Partei beigetreten ist.
-- Die Kontakte von atrion sind dieselben wie in der App **Kontakte**. In atrion siehst du nur die, die atrion verwaltet.
+- Die Kontakte von atrion sind dieselben wie in der App **Kontakte**. In atrion siehst du nur die, die atrion verwaltet. Öffnest du einen solchen Kontakt in der App **Kontakte**, steht oben «Dieser Kontakt wird in atrion verwaltet.» mit dem Knopf **In atrion öffnen**: Er zeigt denselben Kontakt im Formular von atrion, mit Parteien, Rollen und Verlauf.
+- Die Liste **Kontakte** öffnet sich mit dem Filter **Gewählte Mandate**: Sie zeigt die Kontakte der Mandate, die du oben rechts im Firmenwechsler gewählt hast. Zu einem Mandat gehört ein Kontakt, wenn er sein Rechtsträger ist, eine seiner Liegenschaften besitzt (Eigentum, das nicht beendet ist) oder heute Mitglied einer solchen Partei ist. Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Kontakte. Nimmst du ihn in der Suche mit **×** weg, siehst du wieder alle.
+- Die Kontakte sind ein gemeinsames Adressbuch für alle Mandate. Der Filter grenzt nur die Liste ein, er nimmt dir keine Kontakte weg. Mit dem Filter **Ohne Mandat** findest du die Kontakte, die zu keinem Mandat gehören.

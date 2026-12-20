@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Eine Person mit der Rolle **atrion User** sieht danach die Mandate dieser Verwaltungen und die Mandate, die sie selbst eröffnet hat, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.
+- Eine Person mit der Rolle **atrion User** sieht danach die Mandate dieser Verwaltungen und die Mandate im Entwurf, die sie selbst eröffnet hat, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.
 - **atrion Administrator** sieht immer alle Mandate, unabhängig von den Verwaltungen.
 - Dieselbe Zuordnung findest du auch bei der Person unter [Verwaltungen und Teams einer Person](verwaltungen-einer-person.md).

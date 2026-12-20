@@ -8,7 +8,7 @@ Durante la configurazione, verifica quali elenchi di selezione porta atrion e qu
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion User** o **atrion Administrator** possono consultare. Solo **atrion Administrator** può aggiornare.
+Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** nell'app **Dati di base** vedi solo i **Registri**; scegli i valori direttamente nel modulo.
 
 ## Passaggi
 
@@ -38,13 +38,25 @@ Le persone con il ruolo **atrion User** o **atrion Administrator** possono consu
 | Contatti | Canali di notifica | Come arrivano lettere e fatture, ad esempio per posta | no |
 | Contatti | Permessi per stranieri | Permesso di una persona senza cittadinanza svizzera | no |
 | Mandati | Tipi di amministrazione | Amministrazione completa o parziale | no |
-| Mandati | Stati del mandato | Bozza, Attivo, Disdetto, Archiviato | no |
 | Mandati | Tipi di mandato | Immobile locativo, proprietà per piani e altro | no |
 | Mandati | Motivi della disdetta | Perché un mandato termina | no |
 | Parti | Tipi di comunione | Coppia sposata, comunione ereditaria e altro | no |
 | Parti | Motivi della fine | Perché un'appartenenza termina | no |
 | Parti | Ruoli nelle parti | Ruolo di un membro, ad esempio erede o rappresentante | no |
 | Parti | Tipi di parte | Persona, azienda o comunione | no |
+| Parti | Tipi di relazione | Curatela, procura, matrimonio e altre relazioni tra contatti | no |
+| Parti | Motivi di fine relazione | Perché una relazione termina | no |
+| Patrimonio immobiliare | Chiavi di ripartizione | Superficie e quota di valore; la quota dei costi dell'immobile che sostiene un oggetto | no |
+| Patrimonio immobiliare | Forme di proprietà | Proprietà esclusiva, comproprietà, proprietà per piani e altro | no |
+| Patrimonio immobiliare | Motivi di sfitto | Perché un oggetto è sfitto | no |
+| Patrimonio immobiliare | Piani | Piano di un oggetto | no |
+| Patrimonio immobiliare | Tipi di immobile | Abitativo, commerciale, misto e altro | no |
+| Patrimonio immobiliare | Tipi di ipoteche | Ipoteca a tasso fisso, ipoteca variabile, ipoteca SARON; per la scheda **Finanziamento** dell'immobile | no |
+| Patrimonio immobiliare | Tipi di locali accessori | Cantina, solaio e altro | no |
+| Patrimonio immobiliare | Tipi di numeri esterni | Lettura, elettricità, gas, acqua, fibra ottica (OTO) | no |
+| Patrimonio immobiliare | Tipi di oggetto | Appartamento, ufficio, posteggio e altro | no |
+| Patrimonio immobiliare | Uso comune | Lavanderia, locale biciclette, giardino e altro | no |
+| Patrimonio immobiliare | Utilizzi | A cosa serve un oggetto | no |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250518?dnt=1&title=0&byline=0&portrait=0" title="Video: Dati di base in sintesi" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

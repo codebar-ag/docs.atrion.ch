@@ -8,7 +8,7 @@ Tramite l'API REST altri programmi leggono e scrivono in atrion, ad esempio una 
 
 <div class="atrion-karten" markdown>
 [**App atrion API** Cosa fa l'app, installazione, impostazioni e diritti di accesso.](atrion_api.md)
-[**Configurare l'API** Creare client in atrion, generare chiavi e fissare limiti.](einrichten/index.md)
+[**Configurare l'API** Creare client in atrion, generare il segreto del client e fissare limiti.](einrichten/index.md)
 [**Principi** Autenticazione, versioni, ricerca, prova a vuoto, errori e limiti di richieste.](grundlagen.md)
 [**Esploratore dell'API** Tutte le operazioni in modo interattivo, con esempi di codice in curl, Python, JavaScript e PHP.](explorer/index.html)
 [**Riferimento** Tutte le operazioni con percorso, diritto e campi di input.](referenz/index.md)

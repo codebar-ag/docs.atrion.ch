@@ -21,12 +21,11 @@ Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlg
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `dry_run_session` | string |  | Nur mit dry_run: derselbe Schlüssel in jedem Sammelaufruf eines Testlaufs. Ein späterer Sammelaufruf erkennt dann die Kontakte als Dubletten, die ein früherer angelegt hätte. |
 | `entries` | Liste von object | ja |  |
-| `import_run` | uuid |  | Id eines laufenden Importlaufs: Jeder Eintrag gehört dazu. Wie der Header atrion-Import-Run. |

@@ -23,7 +23,6 @@ Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer 
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
 | `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
-| `atrion-Import-Run` | Kopfzeile |  | Id eines laufenden Importlaufs (import_run.start) dieses Benutzers: Das Schreiben gehört zum Lauf (Audit, import_run.revert). Für den atrion Importer. |
 
 ## Eingabe
 
@@ -31,7 +30,7 @@ Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer 
 |---|---|---|---|
 | `date_end` | date | ja | Letzter Tag der Mitgliedschaft. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) | ja | Warum sie endet: Id oder Code von atrion.master.membership.end.reason. |
-| `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: eine Gemeinschaft hat mindestens zwei Mitglieder, eine Person oder Firma eines. |
+| `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: jede Partei behält mindestens ein Mitglied, eine Gemeinschaft so viele, wie ihre Art verlangt. |
 | `successor.contact_id` | uuid | ja | Id des Kontakts, der übernimmt. |
 | `successor.role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rolle: Id oder Code; Standard ist die Rolle der beendeten Mitgliedschaft. |
 | `successor.share` | number oder null |  | Anteil 0 bis 1. |

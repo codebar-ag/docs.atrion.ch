@@ -8,7 +8,7 @@ View the selection lists of atrion, for example mandate types, legal forms or ro
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role.
+People with the **atrion Administrator** role. With the **atrion User** role you only see the **Registers**.
 
 ## Steps
 
@@ -26,6 +26,6 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- The lists at a glance: **Contacts** with address types, bank account usages, communication types, genders, industries and occupations, legal forms, marital statuses, notification channels and residence permits; **Mandates** with kinds of management, mandate statuses, mandate types and termination reasons; **Parties** with kinds of community, membership end reasons, membership roles and party types.
+- The lists at a glance: **Contacts** with address types, bank account usages, communication types, genders, industries and occupations, legal forms, marital statuses, notification channels and residence permits; **Mandates** with kinds of management, mandate types and termination reasons; **Parties** with kinds of community, kinds of relation, membership and relation end reasons, membership roles and party types; **Portfolio** with the lists for properties and units, for example unit types, floors, forms of ownership and shared facilities.
 - Every value has a name in German, French, Italian and English. atrion shows it in the language of the person who is working.
 - You find the management units in the **Management** app under **Mandates › Management units**.

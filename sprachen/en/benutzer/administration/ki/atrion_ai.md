@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.0.0
-quelle: 98b52c1
+version: 20.0.1.1.0
+quelle: a41c528
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the token usage of every AI call."
 ---
 
@@ -19,6 +19,8 @@ atrion asks no AI itself. The programs call the provider themselves and report t
 
 Under **Apps**, search for *atrion AI* and install it. It depends on `atrion` and `atrion_api`. Before you store the first key, your hosting partner must set the server key used to encrypt the keys; without it atrion stores no key.
 
+You set a new OpenAI key, for example when the old one has expired, under **AI › Providers**. If your hosting partner sets up the instance, they set it instead through the setup value `ATRION_OPEN_AI_SECRET_KEY` and then run `odoo atrion_setup`; a second run only changes what differs. This also needs the server key `ATRION_AI_SECRET_KEY`.
+
 ## Features
 
 | Feature | Where |
@@ -33,10 +35,20 @@ In **Token usage** you group by provider, model, use, user, source, status or mo
 
 Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
 
+If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells three cases apart:
+
+| Reason | What is wrong | What you do |
+|---|---|---|
+| **Provider refuses its key** | The provider answers but does not accept the key, for example because it has expired. The provider shows **Key refused**. | Set a new key under **AI › Providers** and check the provider. |
+| **Provider not checked yet** | The provider has never been checked. | Check the provider under **AI › Providers**. |
+| **Provider not reachable** | atrion cannot reach the provider. | Check the provider's address under **AI › Providers**. |
+
+If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no key for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language.
+
 ## Settings
 
 Under **AI › Settings** you set how long a delivered key is valid, how often a person may read it per hour, after how many reads in ten minutes the administration is warned and, under **Token usage**, for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status.
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage. A program that uses AI needs an API key whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, status, duration and record, never the texts.

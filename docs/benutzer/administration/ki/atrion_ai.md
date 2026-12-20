@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.0.0
-quelle: 98b52c1
+version: 20.0.1.1.0
+quelle: a41c528
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und den Token-Verbrauch jedes KI-Aufrufs nachvollziehen."
 ---
 
@@ -19,6 +19,8 @@ atrion fragt selbst keine KI. Die Programme rufen den Provider selbst auf und me
 
 Unter **Apps** nach *atrion AI* suchen und installieren. Hängt an `atrion` und `atrion_api`. Bevor du den ersten Schlüssel hinterlegst, muss dein Hosting-Partner den Serverschlüssel für die Verschlüsselung der Schlüssel setzen; ohne ihn lässt atrion keinen Schlüssel speichern.
 
+Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt du unter **KI › Provider**. Richtet dein Hosting-Partner die Instanz ein, setzt er ihn stattdessen über den Einrichtungswert `ATRION_OPEN_AI_SECRET_KEY` und führt danach `odoo atrion_setup` aus; ein zweiter Lauf ändert nur, was abweicht. Auch dafür braucht es den Serverschlüssel `ATRION_AI_SECRET_KEY`.
+
 ## Funktionen
 
 | Funktion | Wo |
@@ -33,10 +35,20 @@ Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer
 
 Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Providers, sobald seine Prüfung die Modelle gelesen hat; die Liste zeigt nur Modelle der passenden Art. Ein Modell, das die Liste nicht zeigt, trägst du unter **Anderes Modell** ein. Ohne Liste ist das Modell ein freies Feld. Lässt du es leer, zeigt atrion als Platzhalter das Modell, das stattdessen gilt, zum Beispiel «(vom Provider)». Die Spalte **Verwendetes Modell** zeigt, welches Modell tatsächlich genommen wird. Bietet der Provider das gewählte Modell nicht an, ist die Verwendung nicht bereit, mit dem Grund **Modell vom Provider nicht angeboten**.
 
+Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion drei Fälle:
+
+| Grund | Was los ist | Was du tust |
+|---|---|---|
+| **Provider lehnt seinen Schlüssel ab** | Der Provider antwortet, nimmt den Schlüssel aber nicht an, zum Beispiel weil er abgelaufen ist. Der Provider steht auf **Schlüssel abgelehnt**. | Unter **KI › Provider** einen neuen Schlüssel setzen und den Provider prüfen. |
+| **Provider noch nicht geprüft** | Der Provider wurde nie geprüft. | Unter **KI › Provider** den Provider prüfen. |
+| **Provider nicht erreichbar** | atrion erreicht den Provider nicht. | Unter **KI › Provider** die Adresse des Providers prüfen. |
+
+Hat eine Verwendung keinen eigenen Provider und funktioniert keiner, zeigt sie den Grund des ersten aktiven Providers, der ihre Daten bekommen darf. **Kein Provider** heisst, dass kein Provider aktiv ist. Ein Programm wie der atrion Importer bekommt für eine Verwendung, die nicht bereit ist, keinen Schlüssel, sondern den Grund und einen Satz, was in atrion zu tun ist, in seiner Sprache.
+
 ## Einstellungen
 
 Unter **KI › Einstellungen** legst du fest, wie lange ein abgerufener Schlüssel gültig ist, wie oft eine Person ihn je Stunde abrufen darf, ab wie vielen Abrufen in zehn Minuten die Administration gewarnt wird und, unter **Token-Verbrauch**, wie viele Tage Anfrage, Antwort und Fehler eines Aufrufs aufbewahrt werden (Standard 30). Mit **Nur Zählungen** speichert atrion gar keine Texte, nur Tokens, Dauer und Status.
 
 ## Rechte
 
-Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch. Ein Programm, das KI nutzt, braucht einen API-Schlüssel, dessen Benutzer:in **atrion Administrator** ist und schreiben darf: damit holt es den Schlüssel des Providers und meldet seine Tokens. Den Schlüssel selbst zeigt atrion nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Status, Dauer und Datensatz heraus, nie die Texte.
+Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch. Ein Programm, das KI nutzt, braucht einen API-Client, dessen Benutzer **atrion Administrator** ist und schreiben darf: damit holt es den Schlüssel des Providers und meldet seine Tokens. Den Schlüssel selbst zeigt atrion nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Status, Dauer und Datensatz heraus, nie die Texte.

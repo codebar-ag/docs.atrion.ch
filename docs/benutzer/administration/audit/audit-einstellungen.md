@@ -8,7 +8,7 @@ Festlegen, was das Audit protokolliert und was nicht.
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Administrieren**.
+Personen mit dem Recht **Audit: Administrieren**. Das Konto der Administration hat es von Anfang an.
 
 ## Schritte
 
@@ -23,4 +23,5 @@ Personen mit dem Recht **Audit: Administrieren**.
 ## Hinweise
 
 - Jede Änderung dieser Einstellungen wird selbst als kritisches Ereignis protokolliert.
-- Unter **Konfiguration** findest du ausserdem **Regeln**, die **Warteschlange** und **Partitionen und Grösse**.
+- Weiter unten legst du unter **3 Maskierung sensibler Daten** fest, was das Audit unkenntlich macht, unter **4 Aufbewahrung und Grösse**, wie lange es Einträge aufbewahrt, und unter **5 Integrität** den Zeitstempeldienst.
+- Unter **Konfiguration** findest du ausserdem die **Regeln** und die **Warteschlange**. Die Regeln mit der Quelle **Im Code** bringt atrion selbst mit, zum Beispiel für Passwörter und Schlüssel; sie sind gesperrt und lassen sich weder ändern noch ausschalten.

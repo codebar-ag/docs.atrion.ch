@@ -24,5 +24,5 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
 - Les modifications s'appliquent dès le prochain chargement de page de la personne.
 - Pour atrion, choisissez dans le domaine **atrion** **atrion User** (travaille avec les mandats, les parties et les contacts) ou **atrion Administrator** (peut en plus activer, résilier et archiver des mandats, corriger des affiliations, tenir à jour les gérances et les données de base et utiliser les apps **Autorisations**, **API** et **MCP**). Un atrion User ne voit que les mandats des gérances pour lesquelles il travaille ; vous le définissez sous [Autorisations](berechtigungen/index.md).
-- L'audit a ses propres droits : **Audit : Lecture** (tableau de bord, journal, rapports) et **Audit : Administration** (en plus paramètres, règles, contrôle d'intégrité et export). Ils ne font pas partie d'**atrion Administrator**.
+- L'audit a ses propres droits : **Audit : Lecture** (vue d'ensemble, journaux, rapports) et **Audit : Administration** (en plus paramètres, règles, contrôle d'intégrité et export). Ils ne font pas partie d'**atrion Administrator** ; le compte de l'administration a **Audit : Administration** dès le départ.
 - D'autres domaines de droits apparaissent dès que d'autres apps sont installées.

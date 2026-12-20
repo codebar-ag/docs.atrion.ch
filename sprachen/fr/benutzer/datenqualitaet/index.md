@@ -8,7 +8,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 
 <div class="atrion-karten" markdown>
 [**Traiter les constats** Examiner les constats, reprendre une proposition ou écarter un constat.](befunde-bearbeiten.md)
-[**Régler les contrôles** Activer et désactiver les contrôles, fixer leur intervalle et contrôler tout de suite.](pruefungen-einstellen.md)
+[**Régler les contrôles** Activer et désactiver les contrôles, fixer leur intervalle et en contrôler un ou plusieurs tout de suite.](pruefungen-einstellen.md)
 </div>
 
 ## Les contrôles
@@ -28,7 +28,8 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Bâtiments et objets | **Bâtiments** | EGID inconnu ou démoli, adresse, année de construction ou étages différents. | RegBL |
 | Bâtiments et objets | **Objets** | Pièces ou surface différentes du logement dans le RegBL. | RegBL |
 | Bâtiments et objets | **EGRID** | EGRID de l'immeuble manquant ou différent de la mensuration officielle. | RegBL |
-| Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, ou pas au format qu'atrion utilise. | |
+| Bâtiments et objets | **Quotes-parts** | Immeubles en PPE dont les quotes-parts des objets ne totalisent pas 1000 ‰. | |
+| Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |
 | Contacts | **Doublons possibles** | Contacts avec le même nom et la même adresse. | |
 
