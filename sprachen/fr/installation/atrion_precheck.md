@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
-version: 20.0.1.0.0
-quelle: 8626afc
+version: 20.0.1.1.0
+quelle: a41c528
 description: "App Contrôle préalable atrion : vérifie si une base de données Odoo a tout ce dont atrion a besoin et montre ce qui manque encore."
 ---
 
