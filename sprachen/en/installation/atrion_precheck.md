@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
-version: 20.0.1.0.0
-quelle: 8626afc
+version: 20.0.1.1.0
+quelle: a41c528
 description: "atrion Pre-check app: checks whether an Odoo database has everything atrion needs and shows what is still missing."
 ---
 

@@ -39,6 +39,7 @@ Modifie des champs de l'objet. Les champs omis restent inchangés.
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `key_overrides` | Liste de object |  | Dérogations à ajouter ou à modifier : avec id modifiée, sans id ajoutée. Une nouvelle dérogation termine la veille celle en cours de la même clé ; aucune n'est supprimée. |
 | `lease_name` | string |  | Nom dans le bail ; par défaut le nom. |
 | `lease_note` | string |  | Ce que le bail mentionne encore. |
 | `name` | string |  | Nom ; s'il est omis, proposé à partir du type, des pièces, de l'étage et de la position. |

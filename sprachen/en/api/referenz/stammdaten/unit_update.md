@@ -39,6 +39,7 @@ Changes fields of a unit. Fields left out stay as they are.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `key_overrides` | List of object |  | Overrides to add or change: with id changed, without id added. A new override ends the open one of the same key the day before; none is removed. |
 | `lease_name` | string |  | Name in the lease; default the name. |
 | `lease_note` | string |  | What else the lease names. |
 | `name` | string |  | Name; proposed from type, rooms, floor and position when left out. |

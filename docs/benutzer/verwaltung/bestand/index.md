@@ -32,11 +32,55 @@ Was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt
 [**Externe Nummern** Nummern der Ablesefirma, für Strom, Gas, Wasser und die Glasfaserdose (OTO).](externe-nummern.md)
 </div>
 
+## Schlüssel
+
+Der Reiter **Schlüssel** im Objekt zeigt, mit welchem Anteil das Objekt die Kosten seiner Liegenschaft trägt. atrion bringt zwei Verteilschlüssel mit: **Fläche** und **Wertquote**. Jeder Schlüssel übernimmt seinen Wert aus dem Objekt: die Fläche erfasst du einmal unter **Lage und Grösse**, die **Wertquote** steht oben im Reiter **Schlüssel** (bisher im Reiter **Weiteres**, den es nicht mehr gibt). Die Wertquote änderst du dort, solange die Liegenschaft im Entwurf ist.
+
+Die Tabelle zeigt je Schlüssel, woher sein Wert kommt (**Vorgabe aus**), den **Wert heute** und unter **Übersteuert**, seit wann eine Übersteuerung gilt. Übersteuerte Zeilen sind gelb.
+
+Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übersteuerungen** eine Zeile mit **Schlüssel**, **Wert**, **Ab**, **Bis** und **Grund**.
+
+- Eine neue Übersteuerung desselben Schlüssels beendet die laufende am Vortag. Endet eine Übersteuerung, gilt wieder die Vorgabe. Der Verlauf bleibt erhalten.
+- Ein Wert ist nie negativ, und **Bis** liegt nicht vor **Ab**.
+- Eine Übersteuerung wird nicht gelöscht, sondern bekommt ein Datum **Bis**. Eine Fehlerfassung löscht nur ein atrion Administrator.
+- Die Verteilschlüssel siehst du unter **Stammdaten › Portfolio › Verteilschlüssel**. Die Liste ist gesperrt; weitere Schlüssel, zum Beispiel für TV, Heizung oder Lift, kommen später dazu.
+- Über die Schnittstelle: `unit_read` gibt mit `allocation_keys` jeden Schlüssel mit Wert heute, Vorgabe und ob er übersteuert ist. Mit `key_overrides` an `unit_create`, `unit_create_many` und `unit_update` erfasst du Übersteuerungen; Einträge mit `id` ändern eine, die Schnittstelle löscht keine. Die Schlüssel liest du mit `master_allocation_key_search`.
+
 ## Eigentum
 
 Im Reiter **Eigentumsverhältnisse** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Alle Eigentumsverhältnisse siehst du unter **Portfolio › Eigentum**. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
 
 Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
+
+## Stockwerkeigentum
+
+Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt die Stockwerkeigentümergemeinschaft die Liegenschaft, und jedes Objekt hat zusätzlich eigene Eigentümer. Die Wertquote bleibt am Objekt (Reiter **Schlüssel**); zusammen ergeben die Wertquoten einer Liegenschaft 1000 ‰.
+
+**Im Objekt**, Reiter **Eigentümer**:
+
+- **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil**, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu einem Zwölftel. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %.
+- **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
+- **Korrigieren** (atrion Administrator): Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
+
+Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, die als Fehlerfassung gelöscht wird. Alle Eigentümer findest du unter **Portfolio › Eigentümer der Objekte**, mit den Filtern **Heute gültig** und **Wohnt selbst**.
+
+**In der Liegenschaft**, Reiter **Stockwerkeinheiten**: Die Hausansicht zeigt die Geschosse von oben nach unten, je Objekt die Eigentümer und die Wertquote; ein Objekt ohne Eigentümer ist markiert. Darunter steht eine Tabelle mit Eigentümer, seit wann, Adresse und Nutzung. Die Schaltfläche **Wertquoten** oben zeigt die Summe der Wertquoten der aktiven Objekte; ergibt sie nicht 1000 ‰, ist sie gelb und heisst **⚠ Wertquoten**. Die Prüfung **Wertquoten** in der App [Datenqualität](../../datenqualitaet/index.md) findet solche Liegenschaften jede Woche.
+
+**Die Mitglieder der Stockwerkeigentümergemeinschaft** pflegst du nicht von Hand: Sie ergeben sich aus den Eigentümern der Objekte. Wer ein Objekt besitzt, wird an diesem Tag Mitglied; wer keines mehr besitzt, scheidet aus, mit dem Grund Verkauf. In der Partei steht, woher die Mitglieder kommen, und atrion lehnt Änderungen von Hand ab.
+
+- Endet die Liegenschaft, enden auch die Eigentümer ihrer Objekte. Wird ein Objekt archiviert, enden seine Eigentümer am Vortag.
+- Eine Partei, die ein Objekt besitzt, lässt sich nicht archivieren.
+- Über die Schnittstelle: `unit_ownership_search` (mit `at` für den Stichtag), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (mit Nachfolge) und `unit_ownership_correct` (atrion Administrator).
+
+## Finanzierung
+
+Im Reiter **Finanzierung** der Liegenschaft hältst du ihre Hypotheken fest, nur zur Information: atrion bucht dabei nichts. Jede Hypothek ist eine Zeile mit **Geldgeber** (eine Partei, zum Beispiel die Bank), **Art** (Festhypothek, variable Hypothek oder SARON-Hypothek), **Betrag**, **Zinssatz (%)**, **Ab** und **Bis**, dazu **Kündigungsfrist (Monate)**, **Grundpfand** und **Bemerkung**. Unter der Liste steht die Summe der Beträge, daneben **Hypotheken heute**: die Summe der Hypotheken, die heute laufen.
+
+- Eine zurückbezahlte oder abgelöste Hypothek bekommt ein Datum **Bis**. Sie bleibt grau in der Liste, so bleibt der Verlauf erhalten.
+- Der Betrag muss grösser als 0 sein, der Zinssatz liegt zwischen -5 und 25 %, die Kündigungsfrist ist nicht negativ, und **Bis** liegt nicht vor **Ab**. Ohne Kündigungsfrist bleibt das Feld leer.
+- Hypotheken erfassen und ändern darfst du als atrion User, solange die Liegenschaft im Entwurf oder aktiv ist. Eine Fehlerfassung löscht nur ein atrion Administrator. Du siehst nur die Hypotheken der Mandate, die du sehen darfst.
+- Zins und Amortisation kommen später mit der Buchhaltung.
+- Über die Schnittstelle: `property_update` mit `mortgages`. Einträge mit `id` ändern eine Hypothek, Einträge ohne `id` kommen dazu; die Schnittstelle löscht keine Hypothek. Die Arten liest du mit `master_mortgage_type_search`.
 
 ## Leerstand und Belegung
 

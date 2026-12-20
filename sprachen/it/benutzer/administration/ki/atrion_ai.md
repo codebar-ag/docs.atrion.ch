@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.0.0
-quelle: 7b7a11a
+version: 20.0.1.1.0
+quelle: a41c528
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire il consumo di token di ogni chiamata."
 ---
 
@@ -19,6 +19,8 @@ atrion non interroga alcuna IA. I programmi chiamano il provider da soli e dopo 
 
 Sotto **App**, cerca *atrion AI* e installala. Dipende da `atrion` e `atrion_api`. Prima di salvare la prima chiave, il tuo partner di hosting deve impostare la chiave del server che cifra le chiavi; senza di essa atrion non salva alcuna chiave.
 
+Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in **IA › Provider**. Se è il tuo partner di hosting a configurare l'istanza, la imposta invece tramite il valore di configurazione `ATRION_OPEN_AI_SECRET_KEY` e poi esegue `odoo atrion_setup`; una seconda esecuzione modifica solo ciò che differisce. Anche per questo serve la chiave del server `ATRION_AI_SECRET_KEY`.
+
 ## Funzioni
 
 | Funzione | Dove |
@@ -32,6 +34,16 @@ Sotto **App**, cerca *atrion AI* e installala. Dipende da `atrion` e `atrion_api
 In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra i totali dei token di input e di output e la durata media. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
 
 In **IA › Utilizzi** scegli il **Modello** dall'elenco del fornitore non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal fornitore)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il fornitore non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal fornitore**.
+
+Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue tre casi:
+
+| Motivo | Cosa succede | Cosa fai |
+|---|---|---|
+| **Il provider rifiuta la sua chiave** | Il provider risponde ma non accetta la chiave, per esempio perché è scaduta. Il provider mostra **Chiave rifiutata**. | Impostare una nuova chiave in **IA › Provider** e verificare il provider. |
+| **Provider non ancora verificato** | Il provider non è mai stato verificato. | Verificare il provider in **IA › Provider**. |
+| **Fornitore non raggiungibile** | atrion non raggiunge il provider. | Verificare l'indirizzo del provider in **IA › Provider**. |
+
+Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun fornitore** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna chiave per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua.
 
 ## Impostazioni
 

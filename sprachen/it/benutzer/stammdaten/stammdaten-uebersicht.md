@@ -46,10 +46,12 @@ Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** n
 | Parti | Tipi di parte | Persona, azienda o comunione | no |
 | Parti | Tipi di relazione | Curatela, procura, matrimonio e altre relazioni tra contatti | no |
 | Parti | Motivi di fine relazione | Perché una relazione termina | no |
+| Patrimonio immobiliare | Chiavi di ripartizione | Superficie e quota di valore; la quota dei costi dell'immobile che sostiene un oggetto | no |
 | Patrimonio immobiliare | Forme di proprietà | Proprietà esclusiva, comproprietà, proprietà per piani e altro | no |
 | Patrimonio immobiliare | Motivi di sfitto | Perché un oggetto è sfitto | no |
 | Patrimonio immobiliare | Piani | Piano di un oggetto | no |
 | Patrimonio immobiliare | Tipi di immobile | Abitativo, commerciale, misto e altro | no |
+| Patrimonio immobiliare | Tipi di ipoteche | Ipoteca a tasso fisso, ipoteca variabile, ipoteca SARON; per la scheda **Finanziamento** dell'immobile | no |
 | Patrimonio immobiliare | Tipi di locali accessori | Cantina, solaio e altro | no |
 | Patrimonio immobiliare | Tipi di numeri esterni | Lettura, elettricità, gas, acqua, fibra ottica (OTO) | no |
 | Patrimonio immobiliare | Tipi di oggetto | Appartamento, ufficio, posteggio e altro | no |

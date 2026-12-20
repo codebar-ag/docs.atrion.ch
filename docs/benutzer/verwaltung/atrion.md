@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 8626afc
+quelle: a41c528
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -48,6 +48,9 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
 | [Objekt für den Mietvertrag](bestand/objekt-mietvertrag.md) | Reiter **Mietvertrag** im Objekt: Bezeichnung, Nebenräume, Mitbenützung, Notiz |
 | [Externe Nummern eines Objekts](bestand/externe-nummern.md) | Reiter **Externe Nummern** im Objekt |
+| [Verteilschlüssel eines Objekts: Fläche, Wertquote, Übersteuerungen](bestand/index.md#schlussel) | Reiter **Schlüssel** im Objekt |
+| [Hypotheken einer Liegenschaft](bestand/index.md#finanzierung) | Reiter **Finanzierung** in der Liegenschaft, nur zur Information |
+| [Stockwerkeigentum: Eigentümer der Objekte, Hausansicht, Wertquoten](bestand/index.md#stockwerkeigentum) | Reiter **Eigentümer** im Objekt, Reiter **Stockwerkeinheiten** und Schaltfläche **Wertquoten** in der Liegenschaft, **Verwaltung › Portfolio › Eigentümer der Objekte** |
 | [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen**, **EWID vorschlagen** und **Objekte aus dem GWR anlegen** im Gebäude, Filter **Ohne EGID** und **Ohne EWID** im **Portfolio** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
 | [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
@@ -86,7 +89,7 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, irrtümlich erfasste Parteien löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Eigentümer von Objekten korrigieren, irrtümlich erfasste Parteien, Hypotheken und Übersteuerungen von Schlüsseln löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentum** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte bleiben ein gemeinsames Adressbuch; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 

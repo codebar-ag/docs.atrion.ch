@@ -60,3 +60,8 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `unit_read` | reading | atrion User | Reads one unit by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | reading | atrion User | Searches units by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | writing | atrion User | Changes fields of a unit. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | writing | atrion Administrator | Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | writing | atrion User | Creates a owner of a unit. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | writing | atrion User | Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | reading | atrion User | Reads one owner of a unit by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | reading | atrion User | Searches unit ownerships by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

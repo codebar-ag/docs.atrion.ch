@@ -28,6 +28,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Gebäude und Objekte | **Gebäude** | EGID unbekannt oder abgebrochen, Adresse, Baujahr oder Geschosse anders. | GWR |
 | Gebäude und Objekte | **Objekte** | Zimmer oder Fläche anders als die Wohnung im GWR. | GWR |
 | Gebäude und Objekte | **EGRID** | EGRID der Liegenschaft fehlt oder weicht von der amtlichen Vermessung ab. | GWR |
+| Gebäude und Objekte | **Wertquoten** | Liegenschaften im Stockwerkeigentum, deren Wertquoten der Objekte nicht 1000 ‰ ergeben. | |
 | Kontakte | **Telefon und E-Mail** | Ungültige Nummern und Adressen, oben im Kontakt wie unter **Weitere Kommunikation**, oder nicht im Format, das atrion verwendet. | |
 | Kontakte | **Personen** | Verstorbene, die noch Mitglied oder Eigentümer sind, abgelaufene Aufenthaltsbewilligungen. | |
 | Kontakte | **Mögliche Dubletten** | Kontakte mit gleichem Namen und gleicher Adresse. | |

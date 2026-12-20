@@ -32,11 +32,55 @@ What the lease names besides the unit, and which numbers others give the unit, y
 [**External numbers** Numbers of the meter reading company, for electricity, gas, water and the fibre outlet (OTO).](externe-nummern.md)
 </div>
 
+## Keys
+
+The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft.
+
+The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow.
+
+If the share of a unit must differ from the default, add a line under **Overrides** with **Key**, **Value**, **From**, **Until** and **Reason**.
+
+- A new override of the same key ends the running one the day before. When an override ends, the default applies again. The history is kept.
+- A value is never negative, and **Until** is not before **From**.
+- An override is not deleted; it gets an **Until** date. Only an atrion Administrator deletes one captured by mistake.
+- You find the allocation keys under **Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
+- Through the interface: `unit_read` returns with `allocation_keys` each key with its value today, its default and whether it is overridden. With `key_overrides` on `unit_create`, `unit_create_many` and `unit_update` you record overrides; entries with `id` change one, the interface never deletes one. You read the keys with `master_allocation_key_search`.
+
 ## Ownership
 
 In the tab **Ownership structure** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
+
+## Condominium
+
+If the property belongs to a mandate of the type **Condominium**, the community of condominium owners owns the property, and each unit also has owners of its own. The value quota stays on the unit (**Keys** tab); together the value quotas of a property add up to 1000 ‰.
+
+**In the unit**, **Owners** tab:
+
+- **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %.
+- **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
+- **Correct** (atrion Administrator): share and dates of an entry captured by mistake, with a **Correction note** for the history.
+
+Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Portfolio › Owners of the units**, with the filters **Valid today** and **Lives there**.
+
+**In the property**, **Condominium units** tab: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
+
+**The members of the community of condominium owners** are not maintained by hand: they follow from the owners of the units. Whoever owns a unit becomes a member on that day; whoever no longer owns one leaves, with the reason sale. The party says where its members come from, and atrion refuses changes by hand.
+
+- When the property ends, the owners of its units end too. When a unit is archived, its owners end the day before.
+- A party that owns a unit cannot be archived.
+- Through the interface: `unit_ownership_search` (with `at` for the reference date), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (with successor) and `unit_ownership_correct` (atrion Administrator).
+
+## Financing
+
+In the **Financing** tab of the property you record its mortgages, for information only: atrion books nothing. Each mortgage is a line with **Lender** (a party, for example the bank), **Kind** (fixed-rate mortgage, variable mortgage or SARON mortgage), **Amount**, **Interest rate (%)**, **From** and **Until**, plus **Notice period (months)**, **Collateral** and **Note**. Below the list you see the total of the amounts and **Mortgages today**: the total of the mortgages running today.
+
+- A mortgage that is repaid or replaced gets an **Until** date. It stays in the list in grey, so the history is kept.
+- The amount must be greater than 0, the interest rate lies between -5 and 25 %, the notice period is not negative, and **Until** is not before **From**. Without a notice period the field stays empty.
+- As an atrion User you add and change mortgages while the property is in draft or active. Only an atrion Administrator deletes one captured by mistake. You only see the mortgages of the mandates you may see.
+- Interest and amortisation come later with accounting.
+- Through the interface: `property_update` with `mortgages`. Entries with `id` change a mortgage, entries without `id` are added; the interface never deletes a mortgage. You read the kinds with `master_mortgage_type_search`.
 
 ## Vacancy and occupancy
 

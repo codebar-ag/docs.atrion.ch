@@ -40,6 +40,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Ändert Felde
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `mandate` | Wert: Id oder Code |  | Mandat, zu dem die Liegenschaft gehört: seine Id. Ändert nur im Entwurf. |
 | `market_value` | number |  | Verkehrswert in der Währung des Mandats. |
+| `mortgages` | Liste von object |  | Hypotheken, die dazukommen oder sich ändern: mit id geändert, ohne id neu; keine wird entfernt, eine zurückbezahlte Hypothek bekommt date_end. |
 | `name` | string |  | Name der Liegenschaft; fehlt er, «Strasse Nummer». |
 | `note` | string |  | Beschreibung (HTML). |
 | `number` | string |  | Liegenschaftsnummer, eindeutig in der ganzen Instanz, z. B. 12; fehlt sie, wird sie aus der Nummernfolge vorgeschlagen. Kein «/», das Liegenschaft und Objekt trennt (12/101). |

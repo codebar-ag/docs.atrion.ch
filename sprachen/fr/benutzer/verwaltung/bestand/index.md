@@ -32,11 +32,55 @@ Ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à
 [**Numéros externes** Numéros de l'entreprise de relevé, pour l'électricité, le gaz, l'eau et la prise de fibre optique (OTO).](externe-nummern.md)
 </div>
 
+## Clés
+
+L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon.
+
+Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes.
+
+Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **Dérogations** une ligne avec **Clé**, **Valeur**, **Dès**, **Jusqu'au** et **Motif**.
+
+- Une nouvelle dérogation de la même clé termine celle en cours la veille. Lorsqu'une dérogation prend fin, la valeur par défaut s'applique à nouveau. L'historique est conservé.
+- Une valeur n'est jamais négative et **Jusqu'au** n'est pas antérieur à **Dès**.
+- Une dérogation n'est pas supprimée, elle reçoit une date **Jusqu'au**. Seul un atrion Administrator supprime une saisie erronée.
+- Les clés de répartition se trouvent sous **Données de base › Parc immobilier › Clés de répartition**. La liste est verrouillée ; d'autres clés, par exemple pour la TV, le chauffage ou l'ascenseur, suivront.
+- Via l'interface : `unit_read` renvoie avec `allocation_keys` chaque clé avec sa valeur aujourd'hui, sa valeur par défaut et l'indication d'une dérogation. Avec `key_overrides` sur `unit_create`, `unit_create_many` et `unit_update`, vous saisissez des dérogations ; les entrées avec `id` en modifient une, l'interface n'en supprime aucune. Vous lisez les clés avec `master_allocation_key_search`.
+
 ## Propriété
 
 Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Parc immobilier › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
+
+## Propriété par étages
+
+Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**, la communauté des propriétaires par étages possède l'immeuble et chaque objet a en plus ses propres propriétaires. La quote-part reste sur l'objet (onglet **Clés**) ; ensemble, les quotes-parts d'un immeuble totalisent 1000 ‰.
+
+**Dans l'objet**, onglet **Propriétaires** :
+
+- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %.
+- **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
+- **Corriger** (atrion Administrator) : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
+
+Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **Parc immobilier › Propriétaires des objets**, avec les filtres **Valable aujourd'hui** et **Y habite**.
+
+**Dans l'immeuble**, onglet **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
+
+**Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
+
+- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin la veille.
+- Une partie qui possède un objet ne peut pas être archivée.
+- Via l'interface : `unit_ownership_search` (avec `at` pour la date de référence), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (avec successeur) et `unit_ownership_correct` (atrion Administrator).
+
+## Financement
+
+Dans l'onglet **Financement** de l'immeuble, vous saisissez ses hypothèques, à titre d'information seulement : atrion ne comptabilise rien. Chaque hypothèque est une ligne avec **Prêteur** (une partie, par exemple la banque), **Type** (hypothèque à taux fixe, hypothèque variable ou hypothèque SARON), **Montant**, **Taux d’intérêt (%)**, **Dès** et **Jusqu'au**, ainsi que **Délai de résiliation (mois)**, **Gage immobilier** et **Remarque**. Sous la liste figurent le total des montants et **Hypothèques aujourd’hui** : le total des hypothèques en cours aujourd'hui.
+
+- Une hypothèque remboursée ou remplacée reçoit une date **Jusqu'au**. Elle reste grisée dans la liste, l'historique est ainsi conservé.
+- Le montant doit être supérieur à 0, le taux d'intérêt se situe entre -5 et 25 %, le délai de résiliation n'est pas négatif et **Jusqu'au** n'est pas antérieur à **Dès**. Sans délai de résiliation, le champ reste vide.
+- En tant qu'atrion User, vous saisissez et modifiez des hypothèques tant que l'immeuble est en brouillon ou actif. Seul un atrion Administrator supprime une saisie erronée. Vous ne voyez que les hypothèques des mandats que vous avez le droit de voir.
+- Les intérêts et l'amortissement viendront plus tard avec la comptabilité.
+- Via l'interface : `property_update` avec `mortgages`. Les entrées avec `id` modifient une hypothèque, celles sans `id` sont ajoutées ; l'interface ne supprime aucune hypothèque. Vous lisez les types avec `master_mortgage_type_search`.
 
 ## Vacance et occupation
 

@@ -40,6 +40,7 @@ Modifica campi dell'immobile. I campi omessi restano invariati.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `mandate` | Valore: id o codice |  | Mandato a cui appartiene l'immobile: il suo id. Cambia solo in bozza. |
 | `market_value` | number |  | Valore venale nella valuta del mandato. |
+| `mortgages` | Elenco di object |  | Ipoteche da aggiungere o modificare: con id modificata, senza id aggiunta; nessuna viene rimossa, un'ipoteca rimborsata riceve date_end. |
 | `name` | string |  | Nome dell'immobile; se omesso, «via numero». |
 | `note` | string |  | Descrizione (HTML). |
 | `number` | string |  | Numero dell'immobile, univoco nell'intera istanza, p. es. 12; se omesso, proposto dalla sequenza. Nessuna «/», che separa immobile e oggetto (12/101). |

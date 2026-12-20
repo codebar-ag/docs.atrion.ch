@@ -40,6 +40,7 @@ Changes fields of a property. Fields left out stay as they are.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `mandate` | Value: id or code |  | Mandate the property belongs to: its id. Changes only in draft. |
 | `market_value` | number |  | Market value in the currency of the mandate. |
+| `mortgages` | List of object |  | Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end. |
 | `name` | string |  | Name of the property; «street number» when left out. |
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |

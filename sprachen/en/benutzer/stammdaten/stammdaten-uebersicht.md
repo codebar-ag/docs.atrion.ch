@@ -46,10 +46,12 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Parties | Membership roles | Role of a member, for example heir or representative | no |
 | Parties | Party types | Person, company or community | no |
 | Parties | Relation end reasons | Why a relation ends | no |
+| Portfolio | Allocation keys | Area and value quota; the share by which a unit carries the costs of its property | no |
 | Portfolio | Floors | Floor of a unit | no |
 | Portfolio | Forms of ownership | Sole ownership, co-ownership, condominium and more | no |
 | Portfolio | Kinds of ancillary rooms | Cellar compartment, attic compartment and more | no |
 | Portfolio | Kinds of external numbers | Meter reading, electricity, gas, water, fibre (OTO) | no |
+| Portfolio | Kinds of mortgages | Fixed-rate mortgage, variable mortgage, SARON mortgage; for the **Financing** tab of the property | no |
 | Portfolio | Property types | Residential, commercial, mixed and more | no |
 | Portfolio | Shared facilities | Laundry room, bicycle cellar, garden and more | no |
 | Portfolio | Unit types | Apartment, office, parking space and more | no |

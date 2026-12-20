@@ -60,3 +60,8 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 | `unit_read` | lettura | atrion User | Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/unit_read.md)) |
 | `unit_search` | lettura | atrion User | Cerca gli oggetti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | scrittura | atrion User | Modifica campi dell'oggetto. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
+| `unit_ownership_correct` | scrittura | atrion Administrator | Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
+| `unit_ownership_create` | scrittura | atrion User | Crea un proprietario di un oggetto. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_end` | scrittura | atrion User | Cambia il proprietario di un oggetto in proprietà per piani: termina la proprietà in un giorno con un motivo, eventualmente con il successore dal giorno seguente. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
+| `unit_ownership_read` | lettura | atrion User | Legge un proprietario di un oggetto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
+| `unit_ownership_search` | lettura | atrion User | Cerca i proprietari degli oggetti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |
