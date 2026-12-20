@@ -1,5 +1,5 @@
 ---
-description: "Contact persons of a company in atrion: who works for the company, with job position, phone and email in the Contact persons tab."
+description: "Contact persons of a company in atrion: who works for the company, with occupation, phone and email in the Contact persons tab."
 ---
 
 # Contact persons of a company
@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open the company under **Management › Contacts › Contacts** and choose the **Contact persons** tab. It appears for companies only and shows each person with job position, phone and email.
+1. Open the company under **Management › Contacts › Contacts** and choose the **Contact persons** tab. It appears for companies only and shows each person with occupation, phone and email.
 
     ![Contact persons tab of a company](../../../assets/screenshots/ansprechpersonen/01-reiter.png)
 
@@ -20,7 +20,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![New contact person with occupation](../../../assets/screenshots/ansprechpersonen/02-neue-person.png)
 
-3. Back in the company, the person is listed in the **Contact persons** tab, their occupation in the **Job Position** column. A click on the name opens them.
+3. Back in the company, the person is listed in the **Contact persons** tab, their occupation in the **Occupation** column. A click on the name opens them.
 
     ![The contact person in the company's list](../../../assets/screenshots/ansprechpersonen/03-liste.png)
 

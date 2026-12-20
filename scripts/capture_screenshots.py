@@ -1291,7 +1291,14 @@ def objekt_mietvertrag(a):
     zeile.locator("div[name=room_type_id] input").fill(keller[:5])
     p.locator(".o-autocomplete--dropdown-menu li", has_text=keller).first.click(); a.ruhe(400)
     zeile.locator("div[name=number] input").fill("K 05")
-    zeile.locator("div[name=area_m2] input").fill("6"); a.ruhe(800)
+    flaeche = zeile.locator("div[name=area_m2] input")
+    for _ in range(3):  # Odoo setzt 0.00 mitunter erst nach der Eingabe; dann noch einmal
+        a.ruhe(400)
+        flaeche.fill("6")
+        a.ruhe(400)
+        if flaeche.input_value() == "6":
+            break
+    a.ruhe(400)
     a.bild("objekt-mietvertrag", 2, "nebenraum")
     for xmlid in ("atrion.master_shared_facility_laundry", "atrion.master_shared_facility_bicycle"):
         p.locator("div[name=shared_facility_ids] .form-check", has_text=a.datenname(xmlid)).locator("input").check()

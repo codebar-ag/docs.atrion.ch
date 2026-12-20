@@ -1,5 +1,5 @@
 ---
-description: "Personnes de contact d'une entreprise dans atrion : qui travaille pour elle, avec poste, téléphone et e-mail dans l'onglet Personnes de contact."
+description: "Personnes de contact d'une entreprise dans atrion : qui travaille pour elle, avec profession, téléphone et e-mail dans l'onglet Personnes de contact."
 ---
 
 # Personnes de contact d'une entreprise
@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez l'entreprise sous **Gérance › Contacts › Contacts** et choisissez l'onglet **Personnes de contact**. Il n'apparaît que pour les entreprises et montre chaque personne avec poste, téléphone et e-mail.
+1. Ouvrez l'entreprise sous **Gérance › Contacts › Contacts** et choisissez l'onglet **Personnes de contact**. Il n'apparaît que pour les entreprises et montre chaque personne avec profession, téléphone et e-mail.
 
     ![Onglet Personnes de contact d'une entreprise](../../../assets/screenshots/ansprechpersonen/01-reiter.png)
 
@@ -20,7 +20,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Nouvelle personne de contact avec profession](../../../assets/screenshots/ansprechpersonen/02-neue-person.png)
 
-3. De retour dans l'entreprise, la personne figure dans l'onglet **Personnes de contact**, sa profession dans la colonne **Poste**. Un clic sur le nom l'ouvre.
+3. De retour dans l'entreprise, la personne figure dans l'onglet **Personnes de contact**, sa profession dans la colonne **Profession**. Un clic sur le nom l'ouvre.
 
     ![La personne de contact dans la liste de l'entreprise](../../../assets/screenshots/ansprechpersonen/03-liste.png)
 
