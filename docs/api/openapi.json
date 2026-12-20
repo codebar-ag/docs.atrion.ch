@@ -5003,7 +5003,7 @@
                     "items": {
                       "properties": {
                         "input": {
-                          "description": "Input of the operation. {\"$ref\": \"<ref>\"} anywhere becomes the id of an earlier entry.",
+                          "description": "Input of the operation. {\"$ref\": \"<ref>\"} anywhere becomes the id of an earlier, successful entry; {\"$ref\": \"<ref>\", \"pointer\": \"<pointer>\"} becomes the value at that JSON Pointer (RFC 6901) in its output, e.g. {\"$ref\": \"p1\", \"pointer\": \"/buildings/0/id\"} the first building the property.create p1 made. A reference that does not resolve fails the entry with unresolved-reference, naming the field.",
                           "type": "object"
                         },
                         "operation": {
@@ -68613,7 +68613,7 @@
                             "title": "Analytic account"
                           },
                           "buildings": {
-                            "description": "Active buildings of the property.",
+                            "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                             "items": {
                               "additionalProperties": false,
                               "properties": {
@@ -69993,7 +69993,7 @@
                       "title": "Analytic account"
                     },
                     "buildings": {
-                      "description": "Active buildings of the property.",
+                      "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -70798,7 +70798,7 @@
                       "title": "Analytic account"
                     },
                     "buildings": {
-                      "description": "Active buildings of the property.",
+                      "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -72003,7 +72003,7 @@
                           "title": "Analytic account"
                         },
                         "buildings": {
-                          "description": "Active buildings of the property.",
+                          "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                           "items": {
                             "additionalProperties": false,
                             "properties": {
@@ -72823,7 +72823,7 @@
                       "title": "Analytic account"
                     },
                     "buildings": {
-                      "description": "Active buildings of the property.",
+                      "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -73638,7 +73638,7 @@
                       "title": "Analytic account"
                     },
                     "buildings": {
-                      "description": "Active buildings of the property.",
+                      "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -74479,7 +74479,7 @@
                       "title": "Analytic account"
                     },
                     "buildings": {
-                      "description": "Active buildings of the property.",
+                      "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
