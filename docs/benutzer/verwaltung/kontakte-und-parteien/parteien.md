@@ -26,7 +26,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
-- Die Liste **Parteien** öffnet sich mit dem Filter **Gewählte Mandate**: Sie zeigt die Parteien der Mandate, die du oben rechts im Firmenwechsler gewählt hast: die Parteien, die Rechtsträger eines dieser Mandate sind oder eine seiner Liegenschaften besitzen (Eigentum, das nicht beendet ist). Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Parteien. Nimmst du ihn in der Suche mit **×** weg, siehst du alle Parteien.
+- Die Liste **Parteien** zeigt alle Parteien. Mit dem Filter **Gewählte Mandate** zeigt sie nur die Parteien der Mandate, die du oben rechts im Firmenwechsler gewählt hast: die Parteien, die Rechtsträger eines dieser Mandate sind oder eine seiner Liegenschaften oder eines ihrer Objekte im Stockwerkeigentum besitzen (Eigentum, das nicht beendet ist). Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Parteien.
 - Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.
 - Den Namen und die Anrede einer Gemeinschaft setzt atrion aus ihren Mitgliedern zusammen, zum Beispiel «Sehr geehrte Frau und Sehr geehrter Herr Beispiel».
 - Die Rolle erscheint nach dem Geschlecht des Mitglieds, zum Beispiel **Eigentümerin** oder **Eigentümer**, ohne Angabe in der neutralen Form.

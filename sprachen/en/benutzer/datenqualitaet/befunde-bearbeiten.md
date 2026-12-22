@@ -31,6 +31,6 @@ People with the role **atrion User**. They see the findings of their chosen mand
 - **Apply** is only there when the check has a proposal, for example the spelling of Swiss Post, a UID from ZEFIX or an EGID from the GWR. atrion applies it with the same function you would run by hand and records the change in the history.
 - To handle several findings at once, tick them in the list and click **Apply** or **Dismiss** at the top. atrion tells you how many it applied or dismissed; findings without a proposal stay open.
 - In a finding, **Apply** is highlighted when there is a proposal, otherwise **Go to record**.
-- The list opens with the filter **My mandates**: the findings of the mandates in whose team you are responsible, clerk or member, and the findings without a mandate. Remove it with **×** to see all.
+- The list opens with the filter **My mandates**: the findings of the mandates in whose team you are responsible, clerk or member, the findings of mandates without a team and the findings without a mandate. Remove it with **×** to see all.
 - The filters **Active**, **Dismissed** and **Done** and the categories narrow the list. Under **Group By** you find **Category**, **Check**, **Problem** and **Mandate**.
 - The missing GWR ids of buildings and units appear here as findings of the check **Missing GWR ids**.
