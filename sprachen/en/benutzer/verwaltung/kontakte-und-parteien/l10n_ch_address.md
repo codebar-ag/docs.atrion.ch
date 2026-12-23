@@ -30,7 +30,7 @@ What the app brings:
 - **Address fields:** house number suffix (12a), c/o, PO box with or without number.
 - **Address block** by the rules of Swiss Post: name, name addition, c/o, street, PO box on the second-to-last line, postcode and town, the country for addresses abroad. The word for the PO box follows the language of the contact (Postfach, Case postale, Casella postale). If the block has more than six lines, atrion shows a warning. With **Address block by hand** the block stays as you type it.
 - **Address types:** correspondence, invoice, delivery, payout and other. Odoo finds invoice and delivery addresses as usual.
-- **Validity:** every address has a valid from and a valid until. Addresses of the same type never overlap. If there is no valid invoice address, the correspondence address applies, otherwise the main address.
+- **Validity:** every address has a valid from and a valid until. Correspondence and payout addresses of a contact never overlap; it can have any number of invoice, delivery and other addresses. If there is no valid invoice address, the correspondence address applies, otherwise the main address.
 - **Move:** the new address applies from a date on, the old one is kept as an ended address.
 
 ## Settings
