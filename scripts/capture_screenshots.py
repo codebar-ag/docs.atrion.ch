@@ -150,7 +150,7 @@ LOGIN = os.environ["ATRION_LOGIN"]
 ANMELDUNG = "/web/login?db=" + urllib.parse.quote(os.environ.get("ATRION_DB", "odoo_atrion_docs"))
 PASSWORT = os.environ["ATRION_PASSWORD"]
 BENUTZER = "/odoo/action-base.action_res_users"
-GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=credentials]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
+GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
 # Zweite Demoperson für Zwei-Faktor (gleiches Passwort, siehe scripts/seed_docs_db.py)
 JUTTA = os.environ.get("ATRION_LOGIN_2", "jutta.musterfrau@example.ch")
 
