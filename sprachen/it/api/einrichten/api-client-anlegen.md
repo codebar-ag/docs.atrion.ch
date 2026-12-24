@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Dai al client un nome, un nome breve e una descrizione e scegli accesso, mandati e ambiti](../../assets/screenshots/api-client-anlegen/02-formular.png)
 
-3. Fai clic su **Genera segreto client**. La finestra mostra l'**ID client**, il **Segreto del client** e l'**Accesso per i programmi**, entrambi insieme come un unico valore per programmi come l'importatore di atrion. Copia subito il segreto e trasmettilo in modo sicuro: atrion lo mostra solo questa volta.
+3. Fai clic su **Genera segreto client**. La finestra mostra l'**ID client** e il **Segreto del client**. Copia subito il segreto e trasmettilo in modo sicuro: atrion lo mostra solo questa volta.
 
     ![Fai clic su Genera segreto client](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
@@ -35,5 +35,5 @@ Le persone con il ruolo **atrion Administrator**.
 - Il programma ottiene un token con l'ID client e il segreto del client (OAuth 2.0, client credentials), vedi [Principi](../grundlagen.md). Le chiavi API fisse non esistono più.
 - Un nuovo segreto del client sostituisce subito quello vecchio. Per questo atrion chiede prima conferma.
 - Per riprendere i dati da un sistema precedente crei un normale client API. L'importatore può fare ciò che può fare il suo utente: dai all'utente del client il ruolo **atrion Administrator**, affinché possa creare amministrazioni e team, avviare importazioni e riprendere i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). L'importatore verifica questo diritto prima di ogni importazione.
-- Nell'importatore di atrion inserisci il valore **Accesso per i programmi**.
+- Nell'importatore di atrion inserisci entrambi i valori nel passaggio della destinazione: ID client e segreto del client.
 - Il pulsante **Chiamate** in alto nel client apre ogni richiesta del client nel log dell'audit, vedi [Ricostruire le chiamate API](api-protokolle.md).

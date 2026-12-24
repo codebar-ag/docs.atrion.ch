@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Gib dem Client einen Namen, einen Kurznamen (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür ](../../assets/screenshots/api-client-anlegen/02-formular.png)
 
-3. Klicke **Client-Secret erzeugen**. Das Fenster zeigt die **Client-ID**, das **Client-Geheimnis** und **Zugang für Programme**, beides zusammen als ein Wert für Programme wie den atrion Importer. Kopiere das Geheimnis sofort und gib es sicher weiter: atrion zeigt es nur dieses eine Mal.
+3. Klicke **Client-Secret erzeugen**. Das Fenster zeigt die **Client-ID** und das **Client-Geheimnis**. Kopiere das Geheimnis sofort und gib es sicher weiter: atrion zeigt es nur dieses eine Mal.
 
     ![Klicke Client-Secret erzeugen](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
 
@@ -35,5 +35,5 @@ Personen mit der Rolle **atrion Administrator**.
 - Das Programm holt sich mit Client-ID und Client-Geheimnis ein Token (OAuth 2.0, Client Credentials), siehe [Grundlagen](../grundlagen.md). Feste API-Schlüssel gibt es nicht mehr.
 - Ein neues Client-Geheimnis ersetzt das alte sofort. atrion fragt deshalb vorher nach.
 - Für die Übernahme aus einem Altsystem legst du einen gewöhnlichen API-Client an. Der Importer darf, was sein Benutzer darf: Gib dem Benutzer des Clients die Rolle **atrion Administrator**, damit er Verwaltungen und Teams anlegen, Importläufe starten und Mandate in ihrem bisherigen Zustand übernehmen kann (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Der Importer prüft dieses Recht vor jedem Lauf.
-- Im atrion Importer trägst du den Wert **Zugang für Programme** ein.
+- Im atrion Importer trägst du im Schritt **Ziel** beide Werte ein: Client-ID und Client-Geheimnis.
 - Der Knopf **Aufrufe** oben im Client öffnet jede Anfrage des Clients im Audit-Protokoll, siehe [API-Aufrufe nachvollziehen](api-protokolle.md).
