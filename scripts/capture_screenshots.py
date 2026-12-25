@@ -319,12 +319,21 @@ class Aufnahme:
         return self.rpc("ir.ui.menu", "read", [[rid], ["name"]], {"context": {"lang": SPRACHE["odoo"]}})[0]["name"]
 
     def menue(self, *pfad):
-        """Klickt sich durch das App-Menü oben, zum Beispiel menue("atrion_api.menu_atrion_mcp_logs", …)."""
+        """Wählt einen Bereich oben in der Leiste und danach die Menüpunkte in der Seitenleiste, zum Beispiel
+        menue("atrion_base.menu_administration_interfaces", "atrion_api.menu_atrion_mcp", "atrion_api.menu_atrion_mcp_tools")."""
         for i, xmlid in enumerate(pfad):
-            name = self.menuename(xmlid)
-            sel = ".o_menu_sections" if i == 0 else ".o-dropdown--menu"
-            self.page.locator(f"{sel} >> text='{name}'").first.click()
-            self.ruhe(500 if i < len(pfad) - 1 else 1500)
+            if i:
+                self.page.locator(f".o_atrion_sidebar [data-menu-xmlid='{xmlid}']").first.click()
+            else:
+                self.page.locator(f".o_menu_sections [data-menu-xmlid='{xmlid}']").first.click()
+            self.ruhe(1500)
+        self.page.mouse.move(720, 890)  # kein Hinweistext der Seitenleiste auf dem Bild
+        self.ruhe(300)
+
+    def administration(self, *pfad):
+        """Öffnet die App «Administration» und darin einen Menüpunkt."""
+        self.app("atrion_base.menu_administration_root")
+        self.menue(*pfad)
 
     def app(self, xmlid):
         """Öffnet eine App auf der Startseite über ihren technischen Namen."""
@@ -1048,8 +1057,8 @@ def wohnbau_archivieren(a):
     """Mandate «Wohnbau … AG» aus früheren Läufen kündigen und archivieren, damit die Mandatsliste dem Seed entspricht."""
     gestern = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
     for m in a.rpc("atrion.mandate", "search_read", [[["legal_owner_partner_id.name", "=like", "Wohnbau % AG"]],
-                                                     ["state_code", "date_end", "atrion_uuid"]]):
-        if m["state_code"] == "draft":
+                                                     ["state", "date_end", "atrion_uuid"]]):
+        if m["state"] == "draft":
             a.rpc("atrion.mandate", "unlink", [[m["id"]]])
             continue
         if not m["date_end"]:
@@ -1301,7 +1310,10 @@ def objekt_mietvertrag(a):
     a.ruhe(400)
     a.bild("objekt-mietvertrag", 2, "nebenraum")
     for xmlid in ("atrion_master_data.master_shared_facility_laundry", "atrion_master_data.master_shared_facility_bicycle"):
-        p.locator("div[name=shared_facility_ids] .form-check", has_text=a.datenname(xmlid)).locator("input").check()
+        haken = p.locator("div[name=shared_facility_ids] .form-check", has_text=a.datenname(xmlid)).locator("input")
+        haken.click(); a.ruhe(600)
+        if not haken.is_checked():  # der erste Klick schliesst mitunter nur die Zeile des Nebenraums ab
+            haken.check()
     p.locator("div[name=lease_note] textarea").fill(L("Parkplatz auf dem Vorplatz nach Absprache")); a.ruhe(800)
     a.bild("objekt-mietvertrag", 3, "mitbenuetzung")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
@@ -1360,11 +1372,10 @@ def verlauf_ansehen(a):
 @seite
 def firma_oder_person(a):
     p = a.neu()
-    a.gehe("/odoo/contacts", ".o_kanban_view, .o_list_view")
-    p.locator(".o_control_panel .o-kanban-button-new, .o_control_panel .o_list_button_add").first.click()
-    p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
-    p.locator("div[name=name] input, .oe_title input").first.fill("Verein Beispiel")
-    p.keyboard.press("Escape"); p.mouse.click(700, 650); a.ruhe(800)
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    p.locator("div[name=is_company] input").check(); a.ruhe(800)
+    p.locator("div[name=name] :is(textarea, input)").first.fill("Verein Beispiel"); a.ruhe(800)
     a.bild("firma-oder-person", 1, "schalter")
     a.verwerfen()
 
@@ -1373,8 +1384,7 @@ def firma_oder_person(a):
 def verwaltungen(a):
     p = a.neu()
     demodaten_aufraeumen(a)
-    a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management")
+    a.administration("atrion_base.menu_administration_access", "atrion_base.menu_atrion_management")
     a.bild("verwaltungen", 1, "liste")
     p.locator(".o_data_row td.o_data_cell").nth(1).click(); a.ruhe(1500)
     a.bild("verwaltungen", 2, "eintrag")
@@ -1387,11 +1397,10 @@ def organisation_neu(a, modell, menue, slug, name, code):
         alt = a.rpc(modell, "search", [[["code", "=", code]]], {"context": {"active_test": False}})
         if alt:
             a.rpc(modell, "write", [alt, {"code": f"{code}-alt-{int(time.time())}", "active": False}])
-    a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue(*menue)
+    a.administration(*menue)
     p.locator(".o_list_button_add").click(); a.ruhe(1200)
     a.bild(slug, 1, "neu")
-    p.locator("div[name=name] input").first.fill(L(name))
+    p.locator("div[name=name] :is(textarea, input)").first.fill(L(name))
     p.locator("div[name=code] input").first.fill(code); a.ruhe(600)
     a.bild(slug, 2, "formular")
     if p.locator(".o_form_button_cancel").count():
@@ -1405,7 +1414,7 @@ def organisation_neu(a, modell, menue, slug, name, code):
 @seite
 def verwaltung_anlegen(a):
     a.neu()
-    organisation_neu(a, "atrion.management.unit", ("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
+    organisation_neu(a, "atrion.management.unit", ("atrion_base.menu_administration_access", "atrion_base.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
 # Datenqualität
@@ -1427,7 +1436,7 @@ def befunde_bearbeiten(a):
     p = a.neu()
     befunde_vorbereiten(a)
     a.gehe("/odoo/atrion-findings", ".o_list_view")
-    a.menue("atrion_quality.menu_quality_findings")
+    a.menue("atrion_properties.menu_atrion_portfolio", "atrion_quality.menu_atrion_data_quality")
     p.locator(".o_group_header", has_text=T("Contacts", "atrion")).first.click(); a.ruhe(800)
     a.bild("befunde-bearbeiten", 1, "liste")
     befund = a.rpc("atrion.quality.finding", "search", [[["check_id.code", "=", "duplicates"], ["state", "=", "open"]]], {"limit": 1})[0]
@@ -1438,8 +1447,7 @@ def befunde_bearbeiten(a):
 @seite
 def pruefungen_einstellen(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-data-checks", ".o_list_view")
-    a.menue("atrion_quality.menu_quality_settings", "atrion_quality.menu_quality_checks")
+    a.administration("atrion_base.menu_administration_monitoring", "atrion_quality.menu_quality_checks")
     for gruppe in p.locator(".o_group_header").all():
         gruppe.click(); a.ruhe(400)
     a.ruhe(600)
@@ -1458,12 +1466,12 @@ def pruefungen_einstellen(a):
 @seite
 def stammdaten_uebersicht(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
+    a.app("atrion_base.menu_administration_root")
     for nr, (bereich, liste, name) in enumerate([
             ("atrion_master_data.menu_master_contacts", "atrion_master_data.menu_master_communication_type", "kontakte"),
             ("atrion_master_data.menu_master_mandates", "atrion_master_data.menu_master_termination_reason", "mandate"),
             ("atrion_master_data.menu_master_parties", "atrion_master_data.menu_master_membership_role", "parteien")], 1):
-        a.menue(bereich, liste)
+        a.menue("atrion_master_data.menu_atrion_master_data", bereich, liste)
         a.bild("stammdaten-uebersicht", nr, name)
 
 
@@ -1472,10 +1480,10 @@ def stammdaten_uebersicht(a):
 @seite
 def stammdaten_ansehen(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-master-address-type", ".o_list_view")
-    p.locator(f".o_menu_sections >> text='{a.menuename('atrion_master_data.menu_master_mandates')}'").first.click(); a.ruhe(600)
+    a.administration("atrion_master_data.menu_atrion_master_data", "atrion_master_data.menu_master_mandates")
     a.bild("stammdaten-ansehen", 1, "menue")
-    p.locator(f".o-dropdown--menu >> text='{a.menuename('atrion_master_data.menu_master_mandate_type')}'").first.click(); a.ruhe(1500)
+    a.menue("atrion_master_data.menu_atrion_master_data", "atrion_master_data.menu_master_mandates",
+            "atrion_master_data.menu_master_mandate_type")
     a.bild("stammdaten-ansehen", 2, "liste")
 
 
@@ -1491,9 +1499,10 @@ def stammdaten_pflegen(a):
 
 # API & MCP
 
-def schnittstelle(a, teil):
-    """Öffnet die App «API» oder «MCP»."""
-    a.app({"API": "atrion_api.menu_atrion_api", "MCP": "atrion_api.menu_atrion_mcp"}[teil])
+def schnittstelle(a, teil, *seite):
+    """Öffnet unter Administration › Schnittstellen den Bereich «API» oder «MCP» und darin eine Seite."""
+    a.administration("atrion_base.menu_administration_interfaces",
+                     {"API": "atrion_api.menu_atrion_api", "MCP": "atrion_api.menu_atrion_mcp"}[teil], *seite)
 
 
 @seite
@@ -1502,12 +1511,10 @@ def api_client_anlegen(a):
     alt = a.rpc("atrion.api.client", "search", [[["code", "=", "buchhaltung-export"]]], {"context": {"active_test": False}})
     for i, nr in enumerate(alt):
         a.rpc("atrion.api.client", "write", [[nr], {"name": L("Buchhaltung Export") + " (alt)", "code": f"alt-{int(time.time())}-{i}"}])
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "API")
-    a.menue("atrion_api.menu_atrion_api_clients")
+    schnittstelle(a, "API", "atrion_api.menu_atrion_api_clients")
     a.bild("api-client-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
-    p.locator("div[name=name] input").fill(L("Buchhaltung Export"))
+    p.locator("div[name=name] :is(textarea, input)").first.fill(L("Buchhaltung Export"))
     p.locator("div[name=code] input").fill("buchhaltung-export")
     p.locator("div[name=all_mandates] input").check()
     p.locator("div[name=purpose] textarea, div[name=purpose] input").first.fill(L("Exportiert Mandate und Kontakte in die Buchhaltung.")); a.ruhe(600)
@@ -1521,9 +1528,7 @@ def api_client_anlegen(a):
 @seite
 def oauth_client_anlegen(a):
     p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "MCP")
-    a.menue("atrion_api.menu_atrion_oauth_clients")
+    schnittstelle(a, "MCP", "atrion_api.menu_atrion_oauth_clients")
     a.bild("oauth-client-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("oauth-client-anlegen", 2, "formular")
@@ -1533,27 +1538,21 @@ def oauth_client_anlegen(a):
 @seite
 def verbundene_apps(a):
     p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "MCP")
-    a.menue("atrion_api.menu_atrion_oauth_grants")
+    schnittstelle(a, "MCP", "atrion_api.menu_atrion_oauth_grants")
     a.bild("verbundene-apps", 1, "liste")
 
 
 @seite
 def mcp_werkzeuge(a):
     p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "MCP")
-    a.menue("atrion_api.menu_atrion_mcp_tools")
+    schnittstelle(a, "MCP", "atrion_api.menu_atrion_mcp_tools")
     a.bild("mcp-werkzeuge", 1, "liste")
 
 
 @seite
 def rate_limits(a):
     p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    schnittstelle(a, "API")
-    a.menue("atrion_api.menu_atrion_api_config", "atrion_api.menu_atrion_rate_limits")
+    schnittstelle(a, "API", "atrion_api.menu_atrion_rate_limits")
     a.bild("rate-limits", 1, "liste")
 
 
@@ -1588,7 +1587,7 @@ def schnittstellen_aufrufe(a):
 
 
 def protokoll_knopf(a, teil, knopf, slug, nr, name):
-    """Übersicht der App «API» oder «MCP», dann einer ihrer Knöpfe, der das Audit-Protokoll gefiltert öffnet."""
+    """Übersicht des Bereichs «API» oder «MCP», dann einer ihrer Knöpfe, der das Audit-Protokoll gefiltert öffnet."""
     p = a.page
     schnittstelle(a, teil)
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(800)
@@ -1608,10 +1607,8 @@ def api_protokolle(a):
 
 
 def einstellungen_der_app(a, teil):
-    """Öffnet in der App «API» oder «MCP» den Menüpunkt Einstellungen."""
-    schnittstelle(a, teil)
-    a.menue(*{"API": ("atrion_api.menu_atrion_api_config", "atrion_api.menu_atrion_api_settings"),
-              "MCP": ("atrion_api.menu_atrion_mcp_config", "atrion_api.menu_atrion_mcp_settings")}[teil])
+    """Öffnet im Bereich «API» oder «MCP» den Menüpunkt Einstellungen."""
+    schnittstelle(a, teil, {"API": "atrion_api.menu_atrion_api_settings", "MCP": "atrion_api.menu_atrion_mcp_settings"}[teil])
     a.page.wait_for_selector(".o_setting_container, .o_settings_container, .settings"); a.ruhe(1800)
 
 
@@ -1638,11 +1635,13 @@ def mcp_schluessel(a):
                                                       "purpose": L("Eigener KI-Assistent für Auswertungen.")}])]
     a.rpc("atrion.api.client", "write", [ids, {"active": True, "name": L("KI-Assistent"),
                                                "purpose": L("Eigener KI-Assistent für Auswertungen.")}])
-    schnittstelle(a, "API")
-    a.menue("atrion_api.menu_atrion_api_clients")
+    schnittstelle(a, "API", "atrion_api.menu_atrion_api_clients")
     a.bild("mcp-schluessel", 1, "liste")
     a.gehe(f"/odoo/action-atrion_api.action_api_client/{ids[0]}", ".o_form_view .o_form_sheet"); a.ruhe(1000)
     p.locator("button[name=action_generate_oauth_secret]").first.click(); p.wait_for_selector(".modal-content"); a.ruhe(1500)
+    if not p.locator(".modal-content .o_form_view").count():  # es gibt schon ein Secret: atrion fragt zuerst nach
+        p.locator(".modal-footer button.btn-primary").first.click()
+        p.wait_for_selector(".modal-content .o_form_view"); a.ruhe(1500)
     a.bild("mcp-schluessel", 2, "schluessel")
     p.locator(".modal-footer button").first.click(); a.ruhe(800)
 
@@ -1679,13 +1678,14 @@ def claude_verbinden(a):
 
 # Audit
 
-def audit_app(a):
-    a.app("audit_trail.menu_audit_root")
+def audit(a, *seite):
+    """Öffnet Administration › Überwachung › Audit und darin eine Seite."""
+    a.administration("atrion_base.menu_administration_monitoring", "audit_trail.menu_audit_root", *seite)
 
 
 @seite
 def audit_dashboard(a):
-    a.neu(); audit_app(a)
+    a.neu(); audit(a)
     a.bild("audit-dashboard", 1, "dashboard")
 
 
@@ -1694,35 +1694,30 @@ def aenderungen_nachvollziehen(a):
     p = a.neu()
     # eine fiktive Änderung durch Max Mustermann, damit oben in der Liste eine Änderung steht
     telefon_aendern(a)
-    audit_app(a)
-    a.menue("audit_trail.menu_audit_logs")
+    audit(a, "audit_trail.menu_audit_logs")
     a.bild("aenderungen-nachvollziehen", 1, "liste")
-    p.locator(".o_data_row", has_text="Muster Immobilien AG").filter(
-        has=p.locator("td.o_data_cell", has_text=re.compile(r"^\s*write\s*$"))).first.locator("td.o_data_cell").nth(1).click()
+    p.locator(".o_data_row", has_text="Muster Immobilien AG").first.locator("td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1500)
     a.bild("aenderungen-nachvollziehen", 2, "eintrag")
 
 
 @seite
 def audit_auszug_person(a):
-    p = a.neu(); audit_app(a)
-    a.menue("audit_trail.menu_audit_reports", "audit_trail.menu_audit_extract")
+    p = a.neu(); audit(a, "audit_trail.menu_audit_extract")
     a.bild("audit-auszug-person", 1, "dialog")
 
 
 @seite
 def integritaet_pruefen(a):
-    p = a.neu(); audit_app(a)
-    a.menue("audit_trail.menu_audit_integrity", "audit_trail.menu_audit_anchor")
+    p = a.neu(); audit(a, "audit_trail.menu_audit_anchor")
     a.bild("integritaet-pruefen", 1, "tagesanker")
-    a.menue("audit_trail.menu_audit_integrity", "audit_trail.menu_audit_check_wizard")
+    audit(a, "audit_trail.menu_audit_check_wizard")
     a.bild("integritaet-pruefen", 2, "dialog")
 
 
 @seite
 def audit_einstellungen(a):
-    p = a.neu(); audit_app(a)
-    a.menue("audit_trail.menu_audit_configuration", "audit_trail.menu_audit_settings")
+    p = a.neu(); audit(a, "audit_trail.menu_audit_settings")
     a.bild("audit-einstellungen", 1, "einstellungen")
 
 
@@ -1740,7 +1735,7 @@ def team_anlegen(a):
     a.gehe("/odoo/atrion-teams", ".o_list_view")
     a.bild("team-anlegen", 1, "liste")
     p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
-    p.locator("div[name=name] input").first.fill("Team Basel")
+    p.locator("div[name=name] :is(textarea, input)").first.fill("Team Basel")
     p.locator("div[name=code] input").first.fill("BS")
     p.locator("div[name=phone] input").first.fill("+41 61 000 10 40")
     p.locator("div[name=email] input").first.fill("bs@project-atrion.example.ch")
@@ -1753,9 +1748,9 @@ def team_anlegen(a):
 
 @seite
 def wer_sieht_was(a):
-    """Berechtigungen › Wer sieht was: eine Person in die Suche setzen und lesen, welche Mandate sie sieht."""
+    """Administration › Zugriff › Wer sieht was: eine Person in die Suche setzen und lesen, welche Mandate sie sieht."""
     p = a.neu()
-    a.app("atrion_base.menu_permissions_root")  # die App öffnet auf Wer sieht was
+    a.administration("atrion_base.menu_administration_access", "atrion_properties.menu_permissions_who_sees_what")
     p.wait_for_selector(".o_atrion_map_empty", timeout=30000); a.ruhe(800)
     a.bild("wer-sieht-was", 1, "leer")
     such = p.locator(".o_atrion_map .o_control_panel .o_searchview")
@@ -1776,8 +1771,7 @@ def wer_sieht_was(a):
 @seite
 def personen_einer_verwaltung(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-mandates", ".o_list_view")
-    a.menue("atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management")
+    a.administration("atrion_base.menu_administration_access", "atrion_base.menu_atrion_management")
     a.bild("personen-einer-verwaltung", 1, "liste")
     p.locator(".o_data_row:has-text('Bewirtschaftung Zürich') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)
@@ -1798,11 +1792,23 @@ def verwaltungen_einer_person(a):
 
 @seite
 def vorpruefung(a):
+    """Die Vorprüfung läuft vor atrion und steht dann als eigene App auf der Startseite. Mit atrion liegt sie unter
+    Administration › Überwachung, darum für die Aufnahme kurz zurück auf die Startseite."""
     p = a.neu()
-    a.page.goto(URL + "/odoo"); a.ruhe(800)
-    a.bild("vorpruefung", 1, "startseite")
-    p.locator(".o_app[data-menu-xmlid='atrion_precheck.menu_precheck_root']").first.click(); a.ruhe(2500)
-    a.bild("vorpruefung", 2, "bericht")
+    menue = a.rpc("ir.model.data", "search_read", [[["module", "=", "atrion_precheck"], ["name", "=", "menu_precheck_root"]], ["res_id"]])[0]["res_id"]
+    vorher = a.rpc("ir.ui.menu", "read", [[menue], ["parent_id", "web_icon"]])[0]
+    a.rpc("ir.ui.menu", "write", [[menue], {"parent_id": False, "web_icon": "atrion_precheck,static/description/icon.png"}])
+    try:
+        p.goto(URL + "/odoo"); a.ruhe(800)
+        a.bild("vorpruefung", 1, "startseite")
+        p.locator(".o_app[data-menu-xmlid='atrion_precheck.menu_precheck_root']").first.click(); a.ruhe(2500)
+        try:  # der Bericht ist fertig, wenn der Fortschritt weg ist
+            p.locator(".progress").first.wait_for(state="hidden", timeout=60000); a.ruhe(800)
+        except Exception:
+            pass
+        a.bild("vorpruefung", 2, "bericht")
+    finally:
+        a.rpc("ir.ui.menu", "write", [[menue], {"parent_id": vorher["parent_id"][0], "web_icon": vorher["web_icon"]}])
 
 
 @seite

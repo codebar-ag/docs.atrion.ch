@@ -4,7 +4,7 @@ description: "The organisation of your company in atrion: the management units t
 
 # Organisation
 
-The **management units** reflect how your company is structured, for example by branch. You find them in the **Management** app under **Mandates › Management units**.
+The **management units** reflect how your company is structured, for example by branch. You find them under **Administration › Access › Management units**.
 
 ## How it fits together
 

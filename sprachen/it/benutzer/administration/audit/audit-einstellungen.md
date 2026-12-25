@@ -12,13 +12,9 @@ Le persone con il diritto **Audit: Amministrazione**. L'account di amministrazio
 
 ## Passaggi
 
-1. Apri **Audit › Configurazione › Impostazioni**. Sotto **1 Che cosa viene registrato** scegli modifiche, accessi, l'ambito nell'interfaccia, chiamate tramite **API e MCP**, esecuzioni cron e accessi in lettura sensibili. Sotto **2 Che cosa è escluso** escludi singoli ambiti. Fai clic su **Salva**.
+1. Apri **Amministrazione di sistema › Monitoraggio › Audit › Configurazione › Impostazioni**. Sotto **1 Che cosa viene registrato** scegli modifiche, accessi, l'ambito nell'interfaccia, chiamate tramite **API e MCP**, esecuzioni cron e accessi in lettura sensibili. Sotto **2 Che cosa è escluso** escludi singoli ambiti. Fai clic su **Salva**.
 
-    ![Apri Audit › Configurazione › Impostazioni](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250934?dnt=1&title=0&byline=0&portrait=0" title="Video: Configurare l'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Apri Amministrazione di sistema › Monitoraggio › Audit › Configurazione › Impostazioni](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
 ## Note
 

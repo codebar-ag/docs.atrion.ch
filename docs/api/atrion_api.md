@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.0
-quelle: a41c528
+quelle: 04a4eee
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -22,24 +22,24 @@ Beide Wege laufen über OAuth 2.0. Feste Schlüssel, die nie ablaufen, nimmt atr
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht** mit den Knöpfen **Aufrufe** und **Verbindungen**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**) und **Konfiguration** mit **Einstellungen** und **Rate-Limits**. Die Aufrufe und Verbindungen stehen im Audit-Protokoll; die Knöpfe öffnen es schon gefiltert.
+Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach stehen unter **Administration › Schnittstellen** die Bereiche **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht** mit den Knöpfen **Aufrufe** und **Verbindungen**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**), **Einstellungen** und **Rate-Limits**. Die Aufrufe und Verbindungen stehen im Audit-Protokoll; die Knöpfe öffnen es schon gefiltert.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [API-Client anlegen](einrichten/api-client-anlegen.md) | **API › API-Clients** |
-| API-Endpunkte ansehen | **API › API-Endpunkte** |
-| [Rate-Limits](einrichten/rate-limits.md) | **API › Konfiguration › Rate-Limits** und **MCP › Konfiguration › Rate-Limits** |
-| [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **API › Übersicht**, **Aufrufe** im API-Client |
-| [API-Einstellungen](einrichten/api-einstellungen.md) | **API › Konfiguration › Einstellungen** |
+| [API-Client anlegen](einrichten/api-client-anlegen.md) | **Administration › Schnittstellen › API › API-Clients** |
+| API-Endpunkte ansehen | **Administration › Schnittstellen › API › API-Endpunkte** |
+| [Rate-Limits](einrichten/rate-limits.md) | **Administration › Schnittstellen › API › Rate-Limits** und **Administration › Schnittstellen › MCP › Rate-Limits** |
+| [API-Aufrufe nachvollziehen](einrichten/api-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **Administration › Schnittstellen › API › Übersicht**, **Aufrufe** im API-Client |
+| [API-Einstellungen](einrichten/api-einstellungen.md) | **Administration › Schnittstellen › API › Einstellungen** |
 | [Claude mit atrion verbinden](../mcp/einrichten/claude-verbinden.md) | in Claude: **Einstellungen › Connectors** |
-| [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Konfiguration › Einstellungen** |
-| [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › OAuth-Clients** |
-| [Eigenes Programm über MCP verbinden](../mcp/einrichten/mcp-schluessel.md) | **API › API-Clients** |
-| [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **MCP › Verbundene Apps** und **API › Verbundene Apps** |
-| [MCP-Werkzeuge](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › MCP-Werkzeuge** |
-| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **MCP › Übersicht** |
+| [MCP-Einstellungen](../mcp/einrichten/mcp-einstellungen.md) | **Administration › Schnittstellen › MCP › Einstellungen** |
+| [OAuth-Client anlegen](../mcp/einrichten/oauth-client-anlegen.md) | **Administration › Schnittstellen › MCP › OAuth-Clients** |
+| [Eigenes Programm über MCP verbinden](../mcp/einrichten/mcp-schluessel.md) | **Administration › Schnittstellen › API › API-Clients** |
+| [Verbundene Apps](../mcp/einrichten/verbundene-apps.md) | **Administration › Schnittstellen › MCP › Verbundene Apps** und **Administration › Schnittstellen › API › Verbundene Apps** |
+| [MCP-Werkzeuge](../mcp/einrichten/mcp-werkzeuge.md) | **Administration › Schnittstellen › MCP › MCP-Werkzeuge** |
+| [MCP-Aufrufe nachvollziehen](../mcp/einrichten/mcp-protokolle.md) | Knöpfe **Aufrufe** und **Verbindungen** auf **Administration › Schnittstellen › MCP › Übersicht** |
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
@@ -47,15 +47,15 @@ Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP
 
 ## Einstellungen
 
-Unter **API › Konfiguration › Einstellungen** (REST-API):
+Unter **Administration › Schnittstellen › API › Einstellungen** (REST-API):
 
 | Einstellung | Bedeutung |
 |---|---|
 | OpenAPI | Die Beschreibung der REST-Schnittstelle |
 | Token für Client Credentials | Wie lange ein Token eines Programms gültig ist |
-| Rate-Limits | Führt zur Liste der Grenzen, auch unter **API › Konfiguration › Rate-Limits** |
+| Rate-Limits | Führt zur Liste der Grenzen, auch unter **Administration › Schnittstellen › API › Rate-Limits** |
 
-Unter **MCP › Konfiguration › Einstellungen**:
+Unter **Administration › Schnittstellen › MCP › Einstellungen**:
 
 | Einstellung | Bedeutung |
 |---|---|
@@ -65,6 +65,6 @@ Unter **MCP › Konfiguration › Einstellungen**:
 
 ## Rechte
 
-Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Ein Client-Geheimnis zeigt atrion nur einmal an und speichert es nur verschlüsselt. Ein neues Geheimnis ersetzt das alte sofort. Wer einen Client deaktiviert, löscht damit alle seine Tokens.
+Die Bereiche **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Ein Client-Geheimnis zeigt atrion nur einmal an und speichert es nur verschlüsselt. Ein neues Geheimnis ersetzt das alte sofort. Wer einen Client deaktiviert, löscht damit alle seine Tokens.
 
 **atrion Administrator** sieht im Audit-Protokoll die Aufrufe über REST und MCP und die Verbindungen, auch ohne die Rechte des [Audits](../benutzer/administration/audit/audit_trail.md); den Rest des Audits sieht nur, wer **Audit: Lesen** hat.

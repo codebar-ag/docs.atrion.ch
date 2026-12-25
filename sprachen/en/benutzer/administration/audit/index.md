@@ -4,7 +4,7 @@ description: "The Audit app in atrion: trace who viewed and changed what, create
 
 # Audit
 
-The **Audit** app records, unchangeably, who viewed, did and changed what in atrion.
+The **Audit** under **Administration › Monitoring** records, unchangeably, who viewed, did and changed what in atrion.
 
 <div class="atrion-karten" markdown>
 [**Audit app** What the app does, installation, settings and access rights.](audit_trail.md)

@@ -12,9 +12,9 @@ People with the **atrion Administrator** role. In the audit log they only see th
 
 ## Steps
 
-1. Open the **MCP** app. At the bottom of the **Overview** are the **Calls** and **Connections** buttons.
+1. Open **Administration › Interfaces › MCP**. At the bottom of the **Overview** are the **Calls** and **Connections** buttons.
 
-    ![Open the MCP app](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
+    ![Open Administration › Interfaces › MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
 2. Click **Calls**. atrion opens the audit log with the **MCP calls** of the last 7 days: timestamp, result, person and channel. Errors are red. The search field narrows it down further.
 

@@ -12,17 +12,13 @@ Le persone con il diritto **Audit: Lettura**. Le persone con **Audit: Amministra
 
 ## Passaggi
 
-1. Apri **Audit › Integrità › Ancoraggio giornaliero**. Per ogni giorno c'è un ancoraggio con il numero di voci, il servizio di marca temporale e lo stato. Il primo ancoraggio viene creato la notte dopo l'installazione.
+1. Apri **Amministrazione di sistema › Monitoraggio › Audit › Integrità › Ancoraggio giornaliero**. Per ogni giorno c'è un ancoraggio con il numero di voci, il servizio di marca temporale e lo stato. Il primo ancoraggio viene creato la notte dopo l'installazione.
 
-    ![Apri Audit › Integrità › Ancoraggio giornaliero](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
+    ![Apri Amministrazione di sistema › Monitoraggio › Audit › Integrità › Ancoraggio giornaliero](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
 
 2. Apri **Integrità › Verificare l'integrità**, scegli il periodo e le tabelle e fai clic su **Avviare la verifica**. Trovi il risultato sotto **Integrità › Verifiche**, con un rapporto di verifica in PDF.
 
     ![Apri Integrità › Verificare l'integrità e fai clic su Avviare la verifica](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250920?dnt=1&title=0&byline=0&portrait=0" title="Video: Verificare l'integrità" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

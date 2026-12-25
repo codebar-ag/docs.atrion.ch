@@ -12,16 +12,12 @@ Everyone who may edit contacts.
 
 ## Steps
 
-1. In the **Contacts** app, open a contact or click **New**. At the top, choose **Person** or **Company**, for example **Company** for an association without a VAT number.
+1. Under **Management › Contacts › Contacts**, open a contact or click **New**. Switch on **Company** at the top, for example for an association without a VAT number. Without the switch, the contact is a person.
 
-    ![In the Contacts app, open a contact or click New](../../../assets/screenshots/firma-oder-person/01-schalter.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245625?dnt=1&title=0&byline=0&portrait=0" title="Video: Company or person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![The switch Company at the top of the contact](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
 ## Notes
 
 - If you enter a VAT number, the contact automatically becomes a company.
-- In **Management › Contacts › Contacts** the same switch is called **Company**.
+- In the contact form of the other apps, for example in Accounting, you choose **Person** or **Company** at the top.
 - During an import you can also state whether a contact is a company.

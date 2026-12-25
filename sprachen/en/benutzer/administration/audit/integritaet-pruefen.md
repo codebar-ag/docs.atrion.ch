@@ -12,17 +12,13 @@ People with the **Audit: Read** right. People with **Audit: Administrator** may 
 
 ## Steps
 
-1. Open **Audit › Integrity › Daily anchor**. For every day there is an anchor with the number of entries, the timestamp service and the status. The first anchor is created in the night after installation.
+1. Open **Administration › Monitoring › Audit › Integrity › Daily anchor**. For every day there is an anchor with the number of entries, the timestamp service and the status. The first anchor is created in the night after installation.
 
-    ![Open Audit › Integrity › Daily anchor](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
+    ![Open Administration › Monitoring › Audit › Integrity › Daily anchor](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
 
 2. Open **Integrity › Check integrity**, choose the period and the tables and click **Start check**. You find the result under **Integrity › Checks**, with a check report as PDF.
 
     ![Open Integrity › Check integrity, choose the period and the tables and click Start check](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251323?dnt=1&title=0&byline=0&portrait=0" title="Video: Checking integrity" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 

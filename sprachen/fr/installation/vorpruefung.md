@@ -12,7 +12,7 @@ L'app **Contrôle préalable atrion** est installée (cherchez *Contrôle préal
 
 ## Étapes
 
-1. Ouvrez l'app **Contrôle préalable** (icône sombre) sur la page d'accueil.
+1. Ouvrez l'app **Contrôle préalable** (icône sombre) sur la page d'accueil. Si atrion est déjà installé, ouvrez **Administration › Surveillance › Contrôle préalable**.
 
     ![Ouvrez l'app Contrôle préalable (icône sombre) sur la page d'accueil](../assets/screenshots/vorpruefung/01-startseite.png)
 
@@ -23,10 +23,6 @@ L'app **Contrôle préalable atrion** est installée (cherchez *Contrôle préal
 ## Résultat
 
 Si en haut figure « Cette instance est prête pour atrion. », tous les points sont verts et vous pouvez installer les modules manquants, puis atrion.
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249221?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Contrôle préalable" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Remarques
 

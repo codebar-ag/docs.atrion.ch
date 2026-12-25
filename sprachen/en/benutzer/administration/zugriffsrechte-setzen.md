@@ -23,6 +23,6 @@ Only the administration, that is people with the **Administrator** role.
 ## Notes
 
 - The changes apply from the person's next page load.
-- For atrion, choose **atrion User** (works with mandates, parties and contacts) or **atrion Administrator** (may also activate, terminate and archive mandates, correct memberships, maintain management units and master data and use the **Permissions**, **API** and **MCP** apps) in the **atrion** area. An atrion User only sees the mandates of the management units they work for; you set this under [Permissions](berechtigungen/index.md).
+- For atrion, choose **atrion User** (works with mandates, parties and contacts) or **atrion Administrator** (may also activate, terminate and archive mandates, correct memberships, maintain management units and master data and use the **Administration** app with **Access**, **API** and **MCP**) in the **atrion** area. An atrion User only sees the mandates of the management units they work for; you set this under [Permissions](berechtigungen/index.md).
 - The audit has its own rights: **Audit: Read** (overview, logs, reports) and **Audit: Administrator** (in addition settings, rules, integrity check and export). They are not part of **atrion Administrator**; the administration account has **Audit: Administrator** from the start.
 - Further areas of rights appear as soon as additional apps are installed.

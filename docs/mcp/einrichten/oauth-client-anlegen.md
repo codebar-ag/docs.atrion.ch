@@ -12,17 +12,13 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **MCP › OAuth-Clients**. Die Liste zeigt alle Apps, die sich verbinden dürfen. Klicke **Neu**.
+1. Öffne **Administration › Schnittstellen › MCP › OAuth-Clients**. Die Liste zeigt alle Apps, die sich verbinden dürfen. Klicke **Neu**.
 
-    ![Öffne MCP › OAuth-Clients](../../assets/screenshots/oauth-client-anlegen/01-liste.png)
+    ![Öffne Administration › Schnittstellen › MCP › OAuth-Clients](../../assets/screenshots/oauth-client-anlegen/01-liste.png)
 
 2. Gib den **Namen** der App ein, zum Beispiel Claude, wähle eine **Vorlage** oder trage die **Rückleitungsadressen** der App ein, und wähle die **Scopes**. Mit **Mit Geheimnis** erhält die App zusätzlich ein Geheimnis, das atrion einmal anzeigt.
 
     ![Gib den Namen der App ein, zum Beispiel Claude, wähle eine Vorlage oder trage die Rückleitungsadressen der App](../../assets/screenshots/oauth-client-anlegen/02-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167559?dnt=1&title=0&byline=0&portrait=0" title="Video: OAuth-Client anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 

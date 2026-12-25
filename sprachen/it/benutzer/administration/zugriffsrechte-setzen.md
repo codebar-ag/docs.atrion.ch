@@ -23,6 +23,6 @@ Solo l'amministrazione, cioè le persone con il ruolo **Amministratore**.
 ## Note
 
 - Le modifiche valgono dal prossimo caricamento della pagina della persona.
-- Per atrion scegli nell'ambito **atrion** **atrion User** (lavora con mandati, parti e contatti) o **atrion Administrator** (può inoltre attivare, disdire e archiviare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base e usare le app **Autorizzazioni**, **API** e **MCP**). Un atrion User vede solo i mandati delle amministrazioni per cui lavora; lo imposti sotto [Autorizzazioni](berechtigungen/index.md).
+- Per atrion scegli nell'ambito **atrion** **atrion User** (lavora con mandati, parti e contatti) o **atrion Administrator** (può inoltre attivare, disdire e archiviare mandati, correggere appartenenze, aggiornare amministrazioni e dati di base e usare l'app **Amministrazione di sistema** con **Accesso**, **API** e **MCP**). Un atrion User vede solo i mandati delle amministrazioni per cui lavora; lo imposti sotto [Autorizzazioni](berechtigungen/index.md).
 - L'audit ha diritti propri: **Audit: Lettura** (panoramica, log, rapporti) e **Audit: Amministrazione** (inoltre impostazioni, regole, verifica dell'integrità ed esportazione). Non fanno parte di **atrion Administrator**; l'account dell'amministrazione ha **Audit: Amministrazione** fin dall'inizio.
 - Altri ambiti di diritti compaiono appena vengono installate altre app.

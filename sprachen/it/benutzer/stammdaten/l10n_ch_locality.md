@@ -33,14 +33,14 @@ Subito dopo l'installazione l'app carica i numeri postali e i comuni per la prim
 
 | Funzione | Dove |
 |---|---|
-| Consultare e cercare i numeri postali per numero, località, comune o cantone | **Dati di base › Registri › Numeri postali** |
-| Consultare i comuni con distretto, cantone, località e fusioni | **Dati di base › Registri › Comuni** |
-| Consultare i distretti | **Dati di base › Registri › Distretti** |
-| Consultare e cercare le vie della Posta per nome, numero postale, località o cantone; una via si apre con i suoi numeri civici | **Dati di base › Registri › Vie** |
-| Protocollo degli aggiornamenti, avviare un aggiornamento a mano | **Registri svizzeri › Fonti › Località e comuni** |
+| Consultare e cercare i numeri postali per numero, località, comune o cantone | **Amministrazione di sistema › Dati di base › Registri › Numeri postali** |
+| Consultare i comuni con distretto, cantone, località e fusioni | **Amministrazione di sistema › Dati di base › Registri › Comuni** |
+| Consultare i distretti | **Amministrazione di sistema › Dati di base › Registri › Distretti** |
+| Consultare e cercare le vie della Posta per nome, numero postale, località o cantone; una via si apre con i suoi numeri civici | **Amministrazione di sistema › Dati di base › Registri › Vie** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano | **Amministrazione di sistema › Dati di base › Registri › Fonti › Località e comuni** |
 | Località, cantone e comune dal numero postale | Indirizzo di un contatto in **Amministrazione › Contatti › Contatti** |
 
-Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. Ha due menu: **Fonti** con gli aggiornamenti di **Località e comuni** e dell'**Anagrafica bancaria**, e **Impostazioni**. atrion elenca soltanto i registri sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
+Con atrion tutto si trova sotto **Amministrazione di sistema › Dati di base › Registri**: i registri e, solo per gli amministratori delle impostazioni, **Fonti** con gli aggiornamenti di **Località e comuni** e dell'**Anagrafica bancaria**, e le **Impostazioni**. Senza atrion, **Registri svizzeri** è un'app a sé sulla pagina iniziale.
 
 Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che scompaiono vengono archiviate, mai eliminate, così i vecchi indirizzi mantengono il loro riferimento. I programmi collegati e gli assistenti IA leggono numeri postali e comuni tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md).
 
@@ -64,4 +64,4 @@ Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare numeri postali, comuni, distretti e vie |
-| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti e avviare un aggiornamento, e modificare le impostazioni |
+| **Amministratore delle impostazioni** | Inoltre, sotto **Fonti**, consultare il protocollo degli aggiornamenti e avviare un aggiornamento, e modificare le impostazioni |

@@ -30,13 +30,13 @@ Among other things, it checks:
 
 ## Installation
 
-Search for *atrion Pre-check* under **Apps** and install it. The app works on every Odoo database of version 20. Afterwards the **Pre-check** app with the dark atrion icon is on the home page.
+Search for *atrion Pre-check* under **Apps** and install it. The app works on every Odoo database of version 20. Afterwards the **Pre-check** app with the dark atrion icon is on the home page. Once atrion is installed, it is under **Administration › Monitoring › Pre-check**.
 
 ## Features
 
 | Feature | Where |
 |---|---|
-| [Viewing the report](vorpruefung.md) | **Pre-check** app on the home page |
+| [Viewing the report](vorpruefung.md) | **Pre-check** app on the home page; with atrion **Administration › Monitoring › Pre-check** |
 | Checking again after a change | **Run again** button in the report |
 | Installing missing modules | **Install missing modules** button in the report; the audit always comes first |
 
@@ -46,4 +46,4 @@ None.
 
 ## Access rights
 
-Only the administration sees the **Pre-check** app. It is hidden for everyone else.
+Only the administration sees the **Pre-check**. It is hidden for everyone else.

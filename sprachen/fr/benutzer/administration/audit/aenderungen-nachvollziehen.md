@@ -12,9 +12,9 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
 ## Étapes
 
-1. Ouvre **Audit › Journaux**. La liste montre toutes les entrées des 7 derniers jours en une seule liste : **Modifications**, **Événements** comme les connexions, **Tâches** (exécutions d'actions planifiées) et **Accès en lecture sensibles**. Chaque ligne indique l'heure, le type, le texte, le résultat, la personne et le **Canal**, par exemple l'interface, l'API, MCP ou une action planifiée. Avec les filtres du champ de recherche, tu choisis les types, le canal, la gravité ou la période, et tu regroupes par type, personne, modèle ou jour.
+1. Ouvre **Administration › Surveillance › Audit › Journaux**. La liste montre toutes les entrées des 7 derniers jours en une seule liste : **Modifications**, **Événements** comme les connexions, **Tâches** (exécutions d'actions planifiées) et **Accès en lecture sensibles**. Chaque ligne indique l'heure, le type, le texte, le résultat, la personne et le **Canal**, par exemple l'interface, l'API, MCP ou une action planifiée. Avec les filtres du champ de recherche, tu choisis les types, le canal, la gravité ou la période, et tu regroupes par type, personne, modèle ou jour.
 
-    ![Ouvre Audit › Journaux](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Ouvre Administration › Surveillance › Audit › Journaux](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Ouvre une modification. L'onglet **Ancien/nouveau** montre l'ancienne et la nouvelle valeur de chaque champ. **Ouvrir l'enregistrement** mène à l'enregistrement modifié, **Ouvrir la requête** à la requête dans laquelle la modification a eu lieu.
 

@@ -5,7 +5,7 @@ description: "Strumenti MCP di atrion per Amministrazioni, team e utenti: ogni s
 
 # Amministrazioni, team e utenti
 
-Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni). I campi di input si trovano sulla pagina REST collegata.
+Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso). I campi di input si trovano sulla pagina REST collegata.
 
 | Strumento | Tipo | Diritto | Cosa fa |
 |---|---|---|---|

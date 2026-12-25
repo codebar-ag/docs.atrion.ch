@@ -8,21 +8,21 @@ When setting up, check which selection lists atrion brings along and which ones 
 
 ## Who can do this
 
-People with the **atrion Administrator** role. With the **atrion User** role you only see the **Registers** in the **Master data** app; you pick the values directly in the form.
+People with the **atrion Administrator** role. With the **atrion User** role you do not need the lists; you pick the values directly in the form.
 
 ## Steps
 
-1. Open the **Master data** app and choose **Contacts › Communication types**. The lists for contacts decide what you choose for people and companies.
+1. Open **Administration › Master data** and choose **Contacts › Communication types**. The lists for contacts decide what you choose for people and companies.
 
-    ![Master data › Contacts › Communication types](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+    ![Administration › Master data › Contacts › Communication types](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
 
 2. Under **Mandates**, for example **Termination reasons**, are the lists for mandates.
 
-    ![Master data › Mandates › Termination reasons](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+    ![Administration › Master data › Mandates › Termination reasons](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
 
 3. Under **Parties**, for example **Membership roles**, are the lists for communities and their members.
 
-    ![Master data › Parties › Membership roles](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+    ![Administration › Master data › Parties › Membership roles](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
 
 ## All lists
 
@@ -57,10 +57,6 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Portfolio | Unit types | Apartment, office, parking space and more | no |
 | Portfolio | Unit usages | What a unit is used for | no |
 | Portfolio | Vacancy reasons | Why a unit is vacant | no |
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245731?dnt=1&title=0&byline=0&portrait=0" title="Video: Master data at a glance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 

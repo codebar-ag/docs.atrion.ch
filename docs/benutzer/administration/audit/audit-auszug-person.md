@@ -12,13 +12,9 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
 ## Schritte
 
-1. Öffne **Audit › Berichte › Audit-Auszug Person**. Wähle, ob du eine Person mit Login (**Benutzer:in**) oder einen Kontakt (**Partner**) auswertest, den Zeitraum, die **Inhalte** (Änderungen, Ereignisse, Requests, Angesehen) und das **Format**. Gib eine **Begründung** ein, zum Beispiel ein Auskunftsbegehren nach Art. 25 revDSG, und klicke **Erstellen**.
+1. Öffne **Administration › Überwachung › Audit › Berichte › Audit-Auszug Person**. Wähle, ob du eine Person mit Login (**Benutzer:in**) oder einen Kontakt (**Partner**) auswertest, den Zeitraum, die **Inhalte** (Änderungen, Ereignisse, Requests, Angesehen) und das **Format**. Gib eine **Begründung** ein, zum Beispiel ein Auskunftsbegehren nach Art. 25 revDSG, und klicke **Erstellen**.
 
-    ![Öffne Audit › Berichte › Audit-Auszug Person](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160114?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit-Auszug für eine Person" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Öffne Administration › Überwachung › Audit › Berichte › Audit-Auszug Person](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
 ## Hinweise
 

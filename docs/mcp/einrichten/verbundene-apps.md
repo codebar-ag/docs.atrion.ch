@@ -12,13 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **MCP › Verbundene Apps**. Die Liste zeigt jede Verbindung mit App, Person, Scopes, Datum der Verbindung, Gültigkeit und letzter Erneuerung. Der Filter **Nicht widerrufen** ist gesetzt.
+1. Öffne **Administration › Schnittstellen › MCP › Verbundene Apps**. Die Liste zeigt jede Verbindung mit App, Person, Scopes, Datum der Verbindung, Gültigkeit und letzter Erneuerung. Der Filter **Nicht widerrufen** ist gesetzt.
 
-    ![Öffne MCP › Verbundene Apps](../../assets/screenshots/verbundene-apps/01-liste.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167599?dnt=1&title=0&byline=0&portrait=0" title="Video: Verbundene Apps" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Öffne Administration › Schnittstellen › MCP › Verbundene Apps](../../assets/screenshots/verbundene-apps/01-liste.png)
 
 ## Hinweise
 

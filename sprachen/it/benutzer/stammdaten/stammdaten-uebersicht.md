@@ -8,21 +8,21 @@ Durante la configurazione, verifica quali elenchi di selezione porta atrion e qu
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** nell'app **Dati di base** vedi solo i **Registri**; scegli i valori direttamente nel modulo.
+Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** non hai bisogno degli elenchi; scegli i valori direttamente nel modulo.
 
 ## Passaggi
 
-1. Apri l'app **Dati di base** e scegli **Contatti › Tipi di comunicazione**. Gli elenchi per i contatti definiscono cosa scegli per persone e aziende.
+1. Apri **Amministrazione di sistema › Dati di base** e scegli **Contatti › Tipi di comunicazione**. Gli elenchi per i contatti definiscono cosa scegli per persone e aziende.
 
-    ![Dati di base › Contatti › Tipi di comunicazione](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+    ![Amministrazione di sistema › Dati di base › Contatti › Tipi di comunicazione](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
 
 2. Sotto **Mandati**, ad esempio **Motivi della disdetta**, si trovano gli elenchi per i mandati.
 
-    ![Dati di base › Mandati › Motivi della disdetta](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+    ![Amministrazione di sistema › Dati di base › Mandati › Motivi della disdetta](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
 
 3. Sotto **Parti**, ad esempio **Ruoli nelle parti**, si trovano gli elenchi per le comunioni e i loro membri.
 
-    ![Dati di base › Parti › Ruoli nelle parti](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+    ![Amministrazione di sistema › Dati di base › Parti › Ruoli nelle parti](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
 
 ## Tutti gli elenchi
 
@@ -57,10 +57,6 @@ Le persone con il ruolo **atrion Administrator**. Con il ruolo **atrion User** n
 | Patrimonio immobiliare | Tipi di oggetto | Appartamento, ufficio, posteggio e altro | no |
 | Patrimonio immobiliare | Uso comune | Lavanderia, locale biciclette, giardino e altro | no |
 | Patrimonio immobiliare | Utilizzi | A cosa serve un oggetto | no |
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250518?dnt=1&title=0&byline=0&portrait=0" title="Video: Dati di base in sintesi" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

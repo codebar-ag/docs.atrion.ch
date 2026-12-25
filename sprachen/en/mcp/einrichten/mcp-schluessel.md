@@ -12,17 +12,13 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **API › API clients** and open the client that should get access, or create a new one, see [Creating an API client](../../api/einrichten/api-client-anlegen.md). Under **OAuth scopes** choose **MCP** or **REST and MCP**.
+1. Open **Administration › Interfaces › API › API clients** and open the client that should get access, or create a new one, see [Creating an API client](../../api/einrichten/api-client-anlegen.md). Under **OAuth scopes** choose **MCP** or **REST and MCP**.
 
-    ![Open API › API clients](../../assets/screenshots/mcp-schluessel/01-liste.png)
+    ![Open Administration › Interfaces › API › API clients](../../assets/screenshots/mcp-schluessel/01-liste.png)
 
 2. Click **Generate client secret**. Copy the **Client ID** and **Client secret** right away and pass them on securely: atrion shows the secret only this once.
 
     ![Click Generate client secret](../../assets/screenshots/mcp-schluessel/02-schluessel.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245996?dnt=1&title=0&byline=0&portrait=0" title="Video: Generating an MCP key" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 

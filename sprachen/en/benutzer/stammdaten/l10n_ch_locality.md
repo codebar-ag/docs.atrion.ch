@@ -33,14 +33,14 @@ Right after installation the app loads the postcodes and municipalities for the 
 
 | Feature | Where |
 |---|---|
-| View and search postcodes by postcode, locality, municipality or canton | **Master data › Registers › Postcodes** |
-| View municipalities with district, canton, localities and mergers | **Master data › Registers › Municipalities** |
-| View districts | **Master data › Registers › Districts** |
-| View and search the streets of Swiss Post by name, postcode, locality or canton; a street opens with its house numbers | **Master data › Registers › Streets** |
-| Log of the updates, start an update by hand | **Swiss registers › Sources › Localities and municipalities** |
+| View and search postcodes by postcode, locality, municipality or canton | **Administration › Master data › Registers › Postcodes** |
+| View municipalities with district, canton, localities and mergers | **Administration › Master data › Registers › Municipalities** |
+| View districts | **Administration › Master data › Registers › Districts** |
+| View and search the streets of Swiss Post by name, postcode, locality or canton; a street opens with its house numbers | **Administration › Master data › Registers › Streets** |
+| Log of the updates, start an update by hand | **Administration › Master data › Registers › Sources › Localities and municipalities** |
 | Locality, canton and municipality from the postcode | Address of a contact in **Management › Contacts › Contacts** |
 
-Only Settings administrators see the app **Swiss registers** on the home screen. It has two menus: **Sources** with the updates of **Localities and municipalities** and of the **Bank master**, and **Settings**. atrion only lists the registers under **Master data › Registers**; updating happens in **Swiss registers** only.
+With atrion, everything is under **Administration › Master data › Registers**: the registers and, for Settings administrators only, **Sources** with the updates of **Localities and municipalities** and of the **Bank master**, and the **Settings**. Without atrion, **Swiss registers** is an app of its own on the home page.
 
 The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
 
@@ -64,4 +64,4 @@ An update stops without changing anything if the new file holds clearly fewer en
 | Role | May |
 |---|---|
 | **atrion User** | View postcodes, municipalities, districts and streets |
-| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates and start an update, and change the settings |
+| **Settings administrator** | In addition, under **Sources**, view the log of the updates and start an update, and change the settings |

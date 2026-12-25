@@ -227,7 +227,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 ## Organisation
 
-The management company is the one `res.company` with `atrion_is_management_company`. Management units divide it. Teams (Permissions app) look after mandates.
+The management company is the one `res.company` with `atrion_is_management_company`. Management units divide it. Teams (Administration › Access) look after mandates.
 
 ### res.company
 

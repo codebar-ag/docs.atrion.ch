@@ -1,5 +1,5 @@
 ---
-description: "Nell'app Qualità dei dati, guardare i risultati dei controlli, applicare una proposta o scartare un risultato."
+description: "Guardare i risultati dei controlli, applicare una proposta o scartare un risultato."
 ---
 
 # Gestire i risultati
@@ -12,17 +12,13 @@ Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e
 
 ## Passaggi
 
-1. Apri **Qualità dei dati › Risultati**. L'elenco mostra i risultati attivi, raggruppati per categoria. Apri una categoria.
+1. Apri **Amministrazione › Patrimonio immobiliare › Qualità dei dati**. L'elenco mostra i risultati attivi, raggruppati per categoria. Apri una categoria.
 
-    ![Apri Qualità dei dati › Risultati e apri una categoria](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+    ![Apri Amministrazione › Patrimonio immobiliare › Qualità dei dati e apri una categoria](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
 
 2. Clicca un risultato. Mostra il controllo, il problema, il record, il valore attuale e, se c'è, la **Proposta**. **Apri il record** apre il record per correggerlo. **Applica** inserisce la proposta. Se il risultato non è pertinente, clicca **Scartare**.
 
     ![Un risultato con Apri il record, Applica e Scartare](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546844?dnt=1&title=0&byline=0&portrait=0" title="Video: Gestire i risultati" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

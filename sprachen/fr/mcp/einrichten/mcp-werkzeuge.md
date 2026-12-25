@@ -12,13 +12,9 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **MCP › Outils MCP**. Chaque ligne est un outil, par exemple chercher un contact ou créer un mandat, avec version, droit et description.
+1. Ouvrez **Administration › Interfaces › MCP › Outils MCP**. Chaque ligne est un outil, par exemple chercher un contact ou créer un mandat, avec version, droit et description.
 
-    ![Ouvrez MCP › Outils MCP](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248826?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Outils MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Ouvrez Administration › Interfaces › MCP › Outils MCP](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
 
 ## Remarques
 
