@@ -33,4 +33,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Se lasci vuoto il **Numero**, atrion lo assegna al salvataggio. Dopo l'attivazione non si può più modificare, come il tipo di mandato.
 - Un contatto o una parte può essere titolare di un solo mandato.
 - Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine dell'amministrazione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
+- **Opzione IVA** è il valore predefinito per i nuovi immobili del mandato; l'opzione stessa è tenuta per immobile. **Assoggettato all'IVA** significa che la contabilità del mandato è iscritta nel registro IVA.
 - Come attivare poi il mandato: [Attivare un mandato](mandat-aktivieren.md).

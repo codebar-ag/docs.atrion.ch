@@ -33,4 +33,5 @@ People with the **atrion User** or **atrion Administrator** role.
 - If you leave the **Number** empty, atrion assigns it when saving. After activation it can no longer be changed, nor can the mandate type.
 - A contact or party can be the legal owner of only one mandate.
 - If the end of the mandate is already fixed, enter **End of management** and the **Termination reason** when creating it. The mandate then starts as terminated (**atrion Administrator** only).
+- **Opted for VAT** is the default for new properties of the mandate; the option itself is kept per property. **Liable for VAT** means that the bookkeeping of the mandate is registered for VAT.
 - How to activate the mandate afterwards: [Activating a mandate](mandat-aktivieren.md).

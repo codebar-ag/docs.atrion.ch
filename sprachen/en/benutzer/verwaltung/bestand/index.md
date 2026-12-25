@@ -103,6 +103,24 @@ Take the EGID of the buildings and the EWID of the dwellings from the federal re
 
 If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
 
+## Fields in brief
+
+| Tab | Field | What it means |
+|---|---|---|
+| Unit, top | **Position** | Left, middle, right and so on; it becomes part of the name |
+| Unit, top | **Area (m²)** | The lettable area; the allocation key **Area** takes it over |
+| Unit, **GWR** | **EWID** | Federal dwelling id, 1 to 999, within the building's EGID |
+| Unit, **GWR** | **Physical** and **Administrative dwelling number** | The dwelling numbers as the GWR keeps them. By the rule of the Federal Statistical Office, a merged or split dwelling gets a new EWID and a new administrative number |
+| Unit, **Lease** | **Name in the lease** | When empty, the name of the unit applies |
+| Unit, **Lease** | **Ancillary rooms** and **Shared use** | Rooms the tenant uses alone, for example a cellar compartment, and rooms the tenant shares, for example the laundry room |
+| Unit, **Keys** | **Value quota (‰)** | Share in the condominium, per mille |
+| Property, ownership | **Form of ownership** | As in the land register. atrion proposes it from the parties that own the property today: one party sole ownership, several co-ownership, a community of heirs or a simple partnership joint ownership. If the land register says otherwise, change it |
+| Property, VAT | **Genuine option (art. 22 VAT Act)** | The rents are taxed by a genuine option |
+| Property, VAT | **Opted for the whole property (100 %)** | The option covers every unit, the input tax share is 100 % |
+| **Import** | **Import source**, **Import reference**, **Internal import key** | Where an imported record comes from: the legacy system, the number people saw there and its key in that system. The tab only appears on imported records |
+| **System** | ID, created and changed | Who created the record and last changed it, and when |
+| **History** | | Every change with person, channel, value before and after, newest first. A change appears about a minute after saving |
+
 ## Status
 
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:

@@ -34,4 +34,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - Der Rechtsträger ist immer eine Partei: eine Person, eine Firma oder eine Gemeinschaft. Eine Partei kann Rechtsträger von nur einem Mandat sein.
 - Sobald das Mandat aktiv ist, sind Rechtsträger, Verwaltungsart, MWST-Option und Verwaltung schreibgeschützt. Du änderst sie mit dem Knopf **Stammdaten ändern** und gibst dabei einen Grund an; er steht danach im Verlauf des Mandats.
 - Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Verwaltung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
+- **MWST-Option** ist die Vorgabe für neue Liegenschaften des Mandats; geführt wird die Option je Liegenschaft. **MWST-pflichtig** heisst, dass die Buchhaltung des Mandats im MWST-Register eingetragen ist.
 - Wie du das Mandat danach aktivierst: [Mandat aktivieren](mandat-aktivieren.md).

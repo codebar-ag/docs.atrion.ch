@@ -31,7 +31,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - **E-mail**, **Téléphone** et **Site web** en haut du formulaire sont les coordonnées principales du contact. Les autres apps voient les mêmes valeurs, par exemple **Contacts** ou la fenêtre d'envoi d'un e-mail. atrion met le numéro de téléphone au format international et écrit l'adresse e-mail en minuscules, comme pour les autres entrées.
-- Si vous fusionnez deux contacts, le téléphone, l'e-mail et le site web de l'autre contact sont conservés comme entrées sous **Autres moyens de communication**.
+- Si vous fusionnez deux contacts, le téléphone, l'e-mail et le site web de l'autre contact sont conservés comme entrées sous **Autres moyens de communication**. L'autre contact est supprimé ; ses appartenances, adresses, comptes bancaires, mandats, son historique et sa clé d'import passent au contact conservé.
 - Passez un numéro qui n'est plus valable en inactif au lieu de le supprimer. Il reste en gris dans la liste.
 - Chaque modification apparaît dans le chatter à droite et dans l'audit.
 - Un contact dont vous n'avez plus besoin, vous l'archivez. Ce n'est possible que lorsqu'il n'est plus propriétaire juridique d'un mandat non archivé et plus membre d'une partie active. Sinon atrion montre toutes les raisons d'un coup au clic sur **Archiver**.
