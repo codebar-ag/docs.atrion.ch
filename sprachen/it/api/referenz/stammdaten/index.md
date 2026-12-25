@@ -98,6 +98,7 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**postal_code_read** `GET /postal_codes/{id}` Legge un numero postale tramite il suo id, con tutti i campi che l'API mostra.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Scarta una proposta REA della lista di controllo che non va bene; l'edificio o l'oggetto resta sulla lista senza proposta finché non viene cercato di nuovo.](gwr_dismiss.md)
 [**gwr_missing** `POST /op/gwr.missing` La lista di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (quando il loro tipo ne ha uno) di immobili in bozza o attivi, ciascuno con la sua proposta aperta da building.gwr_lookup o unit.gwr_suggest.](gwr_missing.md)
+[**gwr_search** `POST /op/gwr.search` Cerca nel Registro federale degli edifici e delle abitazioni (REA) per EGID o per via, numero civico e NPA, anche per un edificio che atrion non ha ancora; non modifica nulla.](gwr_search.md)
 [**gwr_take** `POST /op/gwr.take` Riprende una proposta REA della lista di controllo: per un edificio EGID, anno di costruzione e piani come building.gwr_lookup, per un oggetto l'EWID e i suoi numeri d'abitazione vuoti come unit.gwr_suggest.](gwr_take.md)
 [**property_search** `GET /properties` Cerca gli immobili per filtro, testo libero e ordinamento.](property_search.md)
 [**property_create** `POST /properties` Crea un immobile.](property_create.md)

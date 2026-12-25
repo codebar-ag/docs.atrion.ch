@@ -98,6 +98,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**postal_code_read** `GET /postal_codes/{id}` Liest eine Postleitzahl über die Id, mit allen Feldern, die die API zeigt.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Verwirft einen GWR-Vorschlag der Prüfliste, der nicht passt; das Gebäude oder Objekt bleibt ohne Vorschlag auf der Liste, bis es wieder gesucht wird.](gwr_dismiss.md)
 [**gwr_missing** `POST /op/gwr.missing` Die Prüfliste der fehlenden GWR-Kennungen: Gebäude ohne EGID und Objekte ohne EWID (wo ihre Art eine hat) von Liegenschaften im Entwurf oder aktiv, je mit ihrem offenen Vorschlag aus building.gwr_lookup oder unit.gwr_suggest.](gwr_missing.md)
+[**gwr_search** `POST /op/gwr.search` Durchsucht das eidgenössische Gebäude- und Wohnungsregister (GWR) nach EGID oder nach Strasse, Hausnummer und PLZ, auch für ein Gebäude, das atrion noch nicht hat; ändert nichts.](gwr_search.md)
 [**gwr_take** `POST /op/gwr.take` Übernimmt einen GWR-Vorschlag der Prüfliste: bei einem Gebäude EGID, Baujahr und Geschosse wie building.gwr_lookup, bei einem Objekt die EWID und seine leeren Wohnungsnummern wie unit.gwr_suggest.](gwr_take.md)
 [**property_search** `GET /properties` Sucht Liegenschaften nach Filter, Freitext und Sortierung.](property_search.md)
 [**property_create** `POST /properties` Legt eine Liegenschaft an.](property_create.md)
