@@ -15,7 +15,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte, Eigentum), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
+| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte), **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
 | **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
@@ -50,7 +50,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Externe Nummern eines Objekts](bestand/externe-nummern.md) | Reiter **Externe Nummern** im Objekt |
 | [Verteilschlüssel eines Objekts: Fläche, Wertquote, Übersteuerungen](bestand/index.md#schlussel) | Reiter **Schlüssel** im Objekt |
 | [Hypotheken einer Liegenschaft](bestand/index.md#finanzierung) | Reiter **Finanzierung** in der Liegenschaft, nur zur Information |
-| [Stockwerkeigentum: Eigentümer der Objekte, Hausansicht, Wertquoten](bestand/index.md#stockwerkeigentum) | Reiter **Eigentümer** im Objekt, Reiter **Stockwerkeinheiten** und Schaltfläche **Wertquoten** in der Liegenschaft, **Verwaltung › Portfolio › Eigentümer der Objekte** |
+| [Stockwerkeigentum: Eigentümer der Objekte, Hausansicht, Wertquoten](bestand/index.md#stockwerkeigentum) | Reiter **Eigentümer** im Objekt, Reiter **Stockwerkeinheiten** und Schaltfläche **Wertquoten** in der Liegenschaft, **Verwaltung › StWE** |
 | [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen**, **EWID vorschlagen** und **Objekte aus dem GWR anlegen** im Gebäude, Filter **Ohne EGID** und **Ohne EWID** im **Portfolio** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
 | [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
@@ -91,6 +91,6 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 | **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
 | **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Eigentümer von Objekten korrigieren, irrtümlich erfasste Parteien, Hypotheken und Übersteuerungen von Schlüsseln löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
-Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentum**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch, ihre Listen zeigen immer alle; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
+Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch, ihre Listen zeigen immer alle; der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 
 Die Rolle setzt du unter [Zugriffsrechte setzen](../administration/zugriffsrechte-setzen.md) im Bereich **atrion**. Das Konto der Administration bekommt mit atrion auch **Audit: Administrieren**, damit es das ganze Audit mit Konfiguration sieht. Persönliche Angaben wie Geburtsdatum oder Nationalität sehen nur Personen mit dem entsprechenden Recht.
