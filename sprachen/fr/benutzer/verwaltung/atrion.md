@@ -15,7 +15,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets, propriété), **Contacts** (contacts et parties) et **Paramètres** |
+| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets), **PPE (propriété par étages)** (immeubles en PPE et propriétaires des objets), **Contacts** (contacts et parties) et **Paramètres** |
 | **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
@@ -49,7 +49,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Numéros externes** de l'objet |
 | [Clés de répartition d'un objet : surface, quote-part, dérogations](bestand/index.md#cles) | Onglet **Clés** de l'objet |
 | [Hypothèques d'un immeuble](bestand/index.md#financement) | Onglet **Financement** de l'immeuble, à titre d'information |
-| [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriétaires** de l'objet, onglet **Lots PPE** et bouton **Quotes-parts** de l'immeuble, **Gérance › Parc immobilier › Propriétaires des objets** |
+| [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriétaires** de l'objet, onglet **Lots PPE** et bouton **Quotes-parts** de l'immeuble, **Gérance › PPE (propriété par étages)** |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, filtres **Sans EGID** et **Sans EWID** dans le **Parc immobilier** |
 | [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
 | [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Autorisations › Qui voit quoi**, la page d'accueil de l'app |

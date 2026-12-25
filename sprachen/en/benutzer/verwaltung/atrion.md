@@ -15,7 +15,7 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units, ownership), **Contacts** (contacts and parties) and **Settings** |
+| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units), **Condominium** (properties in condominium ownership and owners of the units), **Contacts** (contacts and parties) and **Settings** |
 | **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates, parties and the portfolio, in alphabetical order, and under **Registers** the official Swiss directories |
 
@@ -49,7 +49,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
 | [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit |
 | [Mortgages of a property](bestand/index.md#financing) | **Financing** tab in the property, for information only |
-| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Portfolio › Owners of the units** |
+| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Condominium** |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
 | [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |
