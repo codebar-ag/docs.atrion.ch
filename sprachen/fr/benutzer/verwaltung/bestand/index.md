@@ -36,7 +36,9 @@ Ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à
 
 L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon, ensuite avec **Modifier les données de base**.
 
-Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes.
+Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes. La barre **Part de l'immeuble** montre la part que l'objet supporte aujourd'hui, par exemple « 12.4 % de 612 m² ».
+
+L'onglet **Clés** de l'immeuble montre tous les objets ensemble : une barre par clé avec un segment par objet, aussi large que sa part. Un clic sur un segment ouvre l'objet. Au-dessous, un tableau indique la valeur et la part en pour cent de chaque objet, dans les mêmes couleurs. Si les quotes-parts totalisent moins de 1000 ‰, le reste est gris, par exemple « manque 50 ‰ ». Les dérogations valables aujourd'hui sont prises en compte et marquées en jaune. L'onglet apparaît dès qu'un objet a une valeur.
 
 Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **Dérogations** une ligne avec **Clé**, **Valeur**, **Dès**, **Jusqu'au** et **Motif**.
 

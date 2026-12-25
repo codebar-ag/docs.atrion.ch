@@ -47,7 +47,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
-| [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto |
+| [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto e dell'immobile |
 | [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanziamento** dell'immobile, solo a titolo informativo |
 | [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |

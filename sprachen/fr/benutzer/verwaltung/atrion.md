@@ -47,7 +47,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Numéros externes** de l'objet |
-| [Clés de répartition d'un objet : surface, quote-part, dérogations](bestand/index.md#cles) | Onglet **Clés** de l'objet |
+| [Clés de répartition d'un objet : surface, quote-part, dérogations](bestand/index.md#cles) | Onglet **Clés** de l'objet et de l'immeuble |
 | [Hypothèques d'un immeuble](bestand/index.md#financement) | Onglet **Financement** de l'immeuble, à titre d'information |
 | [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriétaires** de l'objet, onglet **Lots PPE** et bouton **Quotes-parts** de l'immeuble, **Gérance › PPE** |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, filtres **Sans EGID** et **Sans EWID** dans le **Parc immobilier** |

@@ -36,7 +36,9 @@ Was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt
 
 Der Reiter **Schlüssel** im Objekt zeigt, mit welchem Anteil das Objekt die Kosten seiner Liegenschaft trägt. atrion bringt zwei Verteilschlüssel mit: **Fläche** und **Wertquote**. Jeder Schlüssel übernimmt seinen Wert aus dem Objekt: die Fläche erfasst du einmal unter **Lage und Grösse**, die **Wertquote** steht oben im Reiter **Schlüssel** (bisher im Reiter **Weiteres**, den es nicht mehr gibt). Die Wertquote änderst du dort, solange die Liegenschaft im Entwurf ist, danach mit **Stammdaten ändern**.
 
-Die Tabelle zeigt je Schlüssel, woher sein Wert kommt (**Vorgabe aus**), den **Wert heute** und unter **Übersteuert**, seit wann eine Übersteuerung gilt. Übersteuerte Zeilen sind gelb.
+Die Tabelle zeigt je Schlüssel, woher sein Wert kommt (**Vorgabe aus**), den **Wert heute** und unter **Übersteuert**, seit wann eine Übersteuerung gilt. Übersteuerte Zeilen sind gelb. Der Balken **Anteil an der Liegenschaft** zeigt, welchen Teil das Objekt heute trägt, zum Beispiel «12.4 % von 612 m²».
+
+Der Reiter **Schlüssel** in der Liegenschaft zeigt alle Objekte zusammen: je Schlüssel ein Balken mit einem Stück pro Objekt, so breit wie sein Anteil. Ein Klick auf ein Stück öffnet das Objekt. Darunter steht eine Tabelle mit Wert und Anteil in Prozent je Objekt, in denselben Farben. Ergeben die Wertquoten zusammen weniger als 1000 ‰, ist der Rest grau, zum Beispiel «fehlt 50 ‰». Übersteuerungen von heute zählen mit und sind gelb. Der Reiter erscheint, sobald ein Objekt einen Wert hat.
 
 Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übersteuerungen** eine Zeile mit **Schlüssel**, **Wert**, **Ab**, **Bis** und **Grund**.
 

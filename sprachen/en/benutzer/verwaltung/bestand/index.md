@@ -36,7 +36,9 @@ What the lease names besides the unit, and which numbers others give the unit, y
 
 The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft, afterwards with **Change master data**.
 
-The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow.
+The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow. The bar **Share of the property** shows which part the unit carries today, for example “12.4 % of 612 m²”.
+
+The **Keys** tab in the property shows all units together: one bar per key with a piece per unit, as wide as its share. Clicking a piece opens the unit. Below it, a table lists the value and the share in percent of each unit, in the same colours. If the value quotas add up to less than 1000 ‰, the rest is grey, for example “missing 50 ‰”. Overrides that apply today are included and marked in yellow. The tab appears as soon as a unit has a value.
 
 If the share of a unit must differ from the default, add a line under **Overrides** with **Key**, **Value**, **From**, **Until** and **Reason**.
 
