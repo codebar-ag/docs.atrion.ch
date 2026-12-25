@@ -11,7 +11,7 @@ Here you decide which AI atrion and its programs use, and see how many tokens th
 
 ## Purpose
 
-Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; uses that send personal data only allow such providers.
+Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
 
 atrion asks no AI itself. The programs call the provider themselves and report the tokens used to atrion after every call. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
 

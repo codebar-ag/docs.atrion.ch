@@ -103,6 +103,24 @@ Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale de
 
 Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
 
+## I campi in breve
+
+| Scheda | Campo | Significato |
+|---|---|---|
+| Oggetto, in alto | **Posizione** | Sinistra, centro, destra e così via; entra nel nome |
+| Oggetto, in alto | **Superficie (m²)** | La superficie affittabile; la chiave di ripartizione **Superficie** la riprende |
+| Oggetto, **REA** | **EWID** | Identificatore federale dell'abitazione, da 1 a 999, all'interno dell'EGID dell'edificio |
+| Oggetto, **REA** | **Numero fisico** e **Numero amministrativo d'abitazione** | I numeri d'abitazione come li tiene il REA. Secondo la regola dell'Ufficio federale di statistica, un'abitazione unita o divisa riceve un nuovo EWID e un nuovo numero amministrativo |
+| Oggetto, **Contratto di locazione** | **Designazione nel contratto** | Se il campo è vuoto vale il nome dell'oggetto |
+| Oggetto, **Contratto di locazione** | **Locali accessori** e **Uso comune** | I locali che l'inquilino usa da solo, per esempio una cantina, e quelli che condivide, per esempio la lavanderia |
+| Oggetto, **Chiavi** | **Quota di valore (‰)** | Quota della proprietà per piani, in per mille |
+| Immobile, proprietà | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
+| Immobile, IVA | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |
+| Immobile, IVA | **Opzione per tutto l'immobile (100 %)** | L'opzione vale per tutti gli oggetti, la quota d'imposta precedente è del 100 % |
+| **Importazione** | **Fonte d'importazione**, **Numero precedente**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La scheda appare solo per i record importati |
+| **Sistema** | ID, creazione e modifica | Chi ha creato il record e chi l'ha modificato per ultimo, e quando |
+| **Cronologia** | | Ogni modifica con la persona, il canale, il valore prima e dopo, la più recente per prima. Una modifica appare circa un minuto dopo il salvataggio |
+
 ## Stato
 
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:

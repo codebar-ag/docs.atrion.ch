@@ -103,6 +103,24 @@ Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des
 
 Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
 
+## Les champs en bref
+
+| Onglet | Champ | Signification |
+|---|---|---|
+| Objet, en haut | **Position** | Gauche, milieu, droite, etc. ; elle entre dans le nom |
+| Objet, en haut | **Surface (m²)** | La surface louable ; la clé de répartition **Surface** la reprend |
+| Objet, **RegBL** | **EWID** | Identificateur fédéral de logement, de 1 à 999, au sein de l'EGID du bâtiment |
+| Objet, **RegBL** | **Numéro physique** et **Numéro administratif de logement** | Les numéros de logement tels que le RegBL les tient. Selon la règle de l'Office fédéral de la statistique, un logement réuni ou divisé reçoit un nouvel EWID et un nouveau numéro administratif |
+| Objet, **Bail** | **Désignation dans le bail** | Si le champ est vide, c'est le nom de l'objet qui vaut |
+| Objet, **Bail** | **Locaux annexes** et **Usage commun** | Les locaux que le locataire utilise seul, par exemple une cave, et ceux qu'il partage, par exemple la buanderie |
+| Objet, **Clés** | **Quote-part (‰)** | Part de la propriété par étages, en pour mille |
+| Immeuble, propriété | **Forme de propriété** | Comme au registre foncier. atrion la propose d'après les parties qui possèdent l'immeuble aujourd'hui : une partie, propriété individuelle ; plusieurs, copropriété ; une communauté héréditaire ou une société simple, propriété commune. Si le registre foncier indique autre chose, modifiez-la |
+| Immeuble, TVA | **Option effective (art. 22 LTVA)** | Les loyers sont imposés par une option effective |
+| Immeuble, TVA | **Option pour tout l'immeuble (100 %)** | L'option vaut pour tous les objets, la part d'impôt préalable est de 100 % |
+| **Import** | **Source d'import**, **Ancien numéro**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. L'onglet n'apparaît que pour les enregistrements importés |
+| **Système** | ID, création et modification | Qui a créé l'enregistrement et qui l'a modifié en dernier, et quand |
+| **Historique** | | Chaque modification avec la personne, le canal, la valeur avant et après, la plus récente en premier. Une modification apparaît environ une minute après l'enregistrement |
+
 ## Statut
 
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :

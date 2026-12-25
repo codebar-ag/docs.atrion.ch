@@ -103,6 +103,24 @@ Die EGID der Gebäude und die EWID der Wohnungen holst du aus dem eidgenössisch
 
 Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt sich atrion einen Tag lang.
 
+## Felder kurz erklärt
+
+| Reiter | Feld | Was es bedeutet |
+|---|---|---|
+| Objekt, oben | **Lage** | Links, Mitte, rechts und so weiter; fliesst in den Namen ein |
+| Objekt, oben | **Fläche (m²)** | Die vermietbare Fläche; der Verteilschlüssel **Fläche** übernimmt sie |
+| Objekt, **GWR** | **EWID** | Eidgenössischer Wohnungsidentifikator, 1 bis 999, innerhalb der EGID des Gebäudes |
+| Objekt, **GWR** | **Physische** und **Administrative Wohnungsnummer** | Die Wohnungsnummern, wie sie das GWR führt. Eine zusammengelegte oder geteilte Wohnung bekommt nach der Regel des Bundesamts für Statistik eine neue EWID und eine neue administrative Nummer |
+| Objekt, **Mietvertrag** | **Bezeichnung im Mietvertrag** | Leer gilt der Name des Objekts |
+| Objekt, **Mietvertrag** | **Nebenräume** und **Mitbenützung** | Räume, die die Mieterschaft allein benützt, zum Beispiel ein Kellerabteil, und Räume, die sie teilt, zum Beispiel die Waschküche |
+| Objekt, **Schlüssel** | **Wertquote (‰)** | Anteil am Stockwerkeigentum in Promille |
+| Liegenschaft, **Eigentumsverhältnisse** | **Eigentumsform** | Wie im Grundbuch. atrion schlägt sie aus den Parteien vor, denen die Liegenschaft heute gehört: eine Partei Alleineigentum, mehrere Miteigentum, eine Erbengemeinschaft oder einfache Gesellschaft Gesamteigentum. Sagt das Grundbuch etwas anderes, änderst du sie |
+| Liegenschaft, MWST | **Echt optiert (Art. 22 MWSTG)** | Die Mieten werden mit einer echten Option versteuert |
+| Liegenschaft, MWST | **Ganze Liegenschaft optiert (100 %)** | Die Option gilt für alle Objekte, der Vorsteueranteil ist 100 % |
+| **Import** | **Importquelle**, **Alte Nummer**, **Interne Importkennung** | Woher ein importierter Datensatz kommt: das Altsystem, die Nummer, die dort sichtbar war, und seine Kennung im Altsystem. Der Reiter erscheint nur bei importierten Datensätzen |
+| **System** | ID, erstellt und geändert | Wer den Datensatz wann angelegt und zuletzt geändert hat |
+| **Verlauf** | | Jede Änderung mit Person, Kanal, Wert vorher und nachher, die neueste zuerst. Eine Änderung erscheint etwa eine Minute nach dem Speichern |
+
 ## Status
 
 Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führt sie mit den Schaltflächen weiter:

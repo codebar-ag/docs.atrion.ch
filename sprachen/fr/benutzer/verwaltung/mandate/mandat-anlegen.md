@@ -33,4 +33,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.
 - Un contact ou une partie ne peut être titulaire que d'un seul mandat.
 - Si la fin du mandat est déjà fixée, saisissez la **Fin de la gérance** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
+- **Option TVA** est la valeur par défaut pour les nouveaux immeubles du mandat ; l'option elle-même est tenue par immeuble. **Assujetti à la TVA** signifie que la comptabilité du mandat est inscrite au registre de la TVA.
 - Comment activer ensuite le mandat : [Activer un mandat](mandat-aktivieren.md).

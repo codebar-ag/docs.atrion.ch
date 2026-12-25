@@ -30,3 +30,4 @@ Everyone who is signed in. Claude may then do exactly what you may do in atrion.
 - In a Claude organisation, an administrator usually adds the connector for everyone. Each person then connects with their own atrion login.
 - You can end the connection yourself under **My profile › Connected apps**, an administrator under [Connected apps](verbundene-apps.md).
 - ChatGPT, Copilot Studio and other assistants with MCP connect the same way through the MCP address.
+- In ChatGPT, enter the address under **Settings › Apps and Connectors › Create**, with OAuth as authentication. In Copilot Studio, choose **Tools › Add a tool › Model Context Protocol**, with OAuth 2.0 and dynamic discovery.
