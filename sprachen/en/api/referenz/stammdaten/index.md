@@ -98,6 +98,7 @@ The selection lists. Locked lists are only available for reading through REST.
 [**postal_code_read** `GET /postal_codes/{id}` Reads one postal code by its id with all fields the API shows.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Dismisses a GWR proposal of the check list that does not fit; the building or unit stays on the list without proposal until it is looked up again.](gwr_dismiss.md)
 [**gwr_missing** `POST /op/gwr.missing` The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest.](gwr_missing.md)
+[**gwr_search** `POST /op/gwr.search` Searches the federal register of buildings and dwellings (GWR) by EGID, or by street, number and postcode, also for a building atrion does not have; changes nothing.](gwr_search.md)
 [**gwr_take** `POST /op/gwr.take` Takes a GWR proposal of the check list: for a building EGID, year built and floors as in building.gwr_lookup, for a unit the EWID and its empty dwelling numbers as in unit.gwr_suggest.](gwr_take.md)
 [**property_search** `GET /properties` Searches properties by filter, free text and sort.](property_search.md)
 [**property_create** `POST /properties` Creates a property.](property_create.md)

@@ -5,12 +5,12 @@ description: "Tous les outils MCP d'atrion par domaine, générés à partir de 
 
 # Outils MCP
 
-atrion propose 108 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
+atrion propose 109 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
 
 <div class="atrion-karten" markdown>
 [**Mandats** 8 outils. Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate.md)
 [**Parties et affiliations** 12 outils. Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien.md)
 [**Contacts, adresses et relations** 19 outils. Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte.md)
 [**Gérances, équipes et utilisateurs** 13 outils. Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen.md)
-[**Données de base** 56 outils. Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten.md)
+[**Données de base** 57 outils. Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten.md)
 </div>

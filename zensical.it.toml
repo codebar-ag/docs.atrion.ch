@@ -348,6 +348,7 @@ nav = [
         { "postal_code_read" = "api/referenz/stammdaten/postal_code_read.md" },
         { "gwr_dismiss" = "api/referenz/stammdaten/gwr_dismiss.md" },
         { "gwr_missing" = "api/referenz/stammdaten/gwr_missing.md" },
+        { "gwr_search" = "api/referenz/stammdaten/gwr_search.md" },
         { "gwr_take" = "api/referenz/stammdaten/gwr_take.md" },
         { "property_search" = "api/referenz/stammdaten/property_search.md" },
         { "property_create" = "api/referenz/stammdaten/property_create.md" },

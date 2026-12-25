@@ -1,0 +1,33 @@
+---
+description: "atrion API gwr_search (POST /op/gwr.search): Recherche dans le Registre fédéral des bâtiments et des logements (RegBL) par EGID ou par rue, numéro et NPA, …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# gwr_search
+
+`POST /api/atrion/v1/op/gwr.search`
+
+Recherche dans le Registre fédéral des bâtiments et des logements (RegBL) par EGID ou par rue, numéro et NPA, aussi pour un bâtiment qu'atrion n'a pas encore ; ne modifie rien. Pour un bâtiment d'atrion, utiliser building.gwr_lookup et unit.gwr_suggest.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `gwr_search` |
+| Droit | atrion User |
+| Type | lecture |
+| Opération | `gwr.search` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `egid` | integer |  | EGID ; l'adresse n'est alors pas prise en compte. |
+| `house_number` | string |  | Numéro de maison. |
+| `street` | string |  | Rue sans le numéro. |
+| `zip` | string |  | NPA. |
