@@ -27,4 +27,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - L'historique à droite montre chaque modification du contact, par exemple quand il a rejoint une partie.
-- Les contacts d'atrion sont les mêmes que ceux de l'app **Contacts**. Dans atrion, vous ne voyez que ceux qu'atrion gère. Si vous ouvrez un tel contact dans l'app **Contacts**, il affiche en haut « Ce contact est géré dans atrion. » avec le bouton **Ouvrir dans atrion** : il montre le même contact dans le formulaire d'atrion, avec parties, rôles et historique.
+- Les contacts d'atrion sont les mêmes que ceux des autres apps, par exemple de la comptabilité. Dans atrion, vous ne voyez que ceux qu'atrion gère. Si vous ouvrez un tel contact dans une autre app, il affiche en haut « Ce contact est géré dans atrion. » avec le bouton **Ouvrir dans atrion** : il montre le même contact dans le formulaire d'atrion, avec parties, rôles et historique.

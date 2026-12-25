@@ -12,21 +12,17 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mandate › Mandate** und klicke **Neu**. Das Mandat beginnt im Status **Entwurf**.
+1. Öffne **Verwaltung › Portfolio › Mandate** und klicke **Neu**. Das Mandat beginnt im Status **Entwurf**.
 
-    ![Öffne Verwaltung › Mandate › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Öffne Verwaltung › Portfolio › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und, mit der App [Berechtigungen](../../administration/berechtigungen/index.md), das **Team**, das das Mandat betreut. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
+2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und das [**Team**](../../administration/berechtigungen/team-anlegen.md), das das Mandat betreut. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
 
     ![Wähle unter Grunddaten Mandatsart, Verwaltung und Team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
 3. Wähle unter **Rechtsträger** die **Partei**, der das Mandat gehört, zum Beispiel eine Erbengemeinschaft. Du findest sie über ihre Nummer, ihren Namen oder den Namen eines Mitglieds. Gehört das Mandat einer Person oder Firma, die noch keine Partei ist, wählst du sie unter **Oder Kontakt wählen**: atrion legt beim Speichern ihre Partei an. Die Adresse erscheint darunter. Mit **Speichern** oben speicherst du das Mandat.
 
     ![Wähle unter Rechtsträger einen Kontakt oder eine Partei](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159820?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandat anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 

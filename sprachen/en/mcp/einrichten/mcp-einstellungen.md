@@ -12,13 +12,9 @@ People with the **atrion Administrator** role and access to the settings.
 
 ## Steps
 
-1. Open **MCP › Configuration › Settings**. The **MCP address** is under **MCP server**. The icon next to it copies it. Under **OAuth** you set how long a consent lasts (**Consent**, at most **Longest consent**) and how long an access token is valid. Under **Registration of apps** you decide whether apps such as Claude or ChatGPT may register themselves: **Every app**, **Only apps with a listed redirect host** (then enter the allowed hosts, for example `claude.ai, chatgpt.com`) or **Off**. Save.
+1. Open **Administration › Interfaces › MCP › Settings**. The **MCP address** is under **MCP server**. The icon next to it copies it. Under **OAuth** you set how long a consent lasts (**Consent**, at most **Longest consent**) and how long an access token is valid. Under **Registration of apps** you decide whether apps such as Claude or ChatGPT may register themselves: **Every app**, **Only apps with a listed redirect host** (then enter the allowed hosts, for example `claude.ai, chatgpt.com`) or **Off**. Save.
 
-    ![Open MCP › Configuration › Settings](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245976?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP settings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Open Administration › Interfaces › MCP › Settings](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
 
 ## Notes
 

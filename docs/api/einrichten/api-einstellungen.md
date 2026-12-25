@@ -12,13 +12,9 @@ Personen mit der Rolle **atrion Administrator** und Zugriff auf die Einstellunge
 
 ## Schritte
 
-1. Öffne **API › Konfiguration › Einstellungen**. Unter **REST-API** findest du den Link zur **OpenAPI**-Beschreibung, legst unter **Token für Client Credentials** fest, wie lange ein Token eines Programms gilt, und öffnest die **Rate-Limits**. Speichere.
+1. Öffne **Administration › Schnittstellen › API › Einstellungen**. Unter **REST-API** findest du den Link zur **OpenAPI**-Beschreibung, legst unter **Token für Client Credentials** fest, wie lange ein Token eines Programms gilt, und öffnest die **Rate-Limits**. Speichere.
 
-    ![Öffne API › Konfiguration › Einstellungen](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167706?dnt=1&title=0&byline=0&portrait=0" title="Video: API-Einstellungen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Öffne Administration › Schnittstellen › API › Einstellungen](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
 
 ## Hinweise
 

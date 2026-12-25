@@ -1,10 +1,10 @@
 ---
-description: "L'app Autorizzazioni in atrion: creare team e decidere quali persone lavorano per quale amministrazione e ne vedono i mandati."
+description: "Le autorizzazioni in atrion: creare team e decidere quali persone lavorano per quale amministrazione e ne vedono i mandati."
 ---
 
 # Autorizzazioni
 
-L'app **Autorizzazioni** fa parte di atrion ed è aperta solo ad atrion Administrator. Qui crei team e decidi chi lavora per quale amministrazione e quindi vede quali mandati.
+Le autorizzazioni si trovano sotto **Amministrazione di sistema › Accesso** e sono aperte solo ad atrion Administrator. Qui crei team e decidi chi lavora per quale amministrazione e quindi vede quali mandati.
 
 <div class="atrion-karten" markdown>
 [**Chi vede cosa** Verificare quali mandati una persona vede, segue soltanto o non vede.](wer-sieht-was.md)

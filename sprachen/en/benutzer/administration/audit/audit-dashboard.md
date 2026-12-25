@@ -12,13 +12,9 @@ People with the **Audit: Read** right. The administration account has it from th
 
 ## Steps
 
-1. Open the **Audit** app. The **Overview** shows the changes today and over 7 days, active people, failed sign-ins, security events, the state of the **Integrity**, the size of the log, the queue and, below, the changes per day.
+1. Open **Administration › Monitoring › Audit**. The **Overview** shows the changes today and over 7 days, active people, failed sign-ins, security events, the state of the **Integrity**, the size of the log, the queue and, below, the changes per day.
 
-    ![Open the Audit app](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251244?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit dashboard" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Open Administration › Monitoring › Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
 ## Notes
 

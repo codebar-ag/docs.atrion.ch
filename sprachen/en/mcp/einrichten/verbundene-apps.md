@@ -12,13 +12,9 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **MCP › Connected apps**. The list shows every connection with app, person, scopes, connection date, validity and last renewal. The **Not revoked** filter is set.
+1. Open **Administration › Interfaces › MCP › Connected apps**. The list shows every connection with app, person, scopes, connection date, validity and last renewal. The **Not revoked** filter is set.
 
-    ![Open MCP › Connected apps](../../assets/screenshots/verbundene-apps/01-liste.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245864?dnt=1&title=0&byline=0&portrait=0" title="Video: Connected apps" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Open Administration › Interfaces › MCP › Connected apps](../../assets/screenshots/verbundene-apps/01-liste.png)
 
 ## Notes
 

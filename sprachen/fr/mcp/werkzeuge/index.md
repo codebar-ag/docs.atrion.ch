@@ -11,6 +11,6 @@ atrion propose 109 outils. Chacun correspond à une opération de l'API REST ave
 [**Mandats** 8 outils. Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate.md)
 [**Parties et affiliations** 12 outils. Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien.md)
 [**Contacts, adresses et relations** 19 outils. Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte.md)
-[**Gérances, équipes et utilisateurs** 13 outils. Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen.md)
+[**Gérances, équipes et utilisateurs** 13 outils. Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès).](berechtigungen.md)
 [**Données de base** 57 outils. Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten.md)
 </div>

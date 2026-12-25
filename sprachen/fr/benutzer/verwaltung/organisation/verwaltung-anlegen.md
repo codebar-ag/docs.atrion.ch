@@ -12,17 +12,13 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Mandats › Gérances** et cliquez sur **Nouveau**.
+1. Ouvrez **Administration › Accès › Gérances** et cliquez sur **Nouveau**.
 
-    ![Ouvrez Gérance › Mandats › Gérances et cliquez sur Nouveau](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
+    ![Ouvrez Administration › Accès › Gérances et cliquez sur Nouveau](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
 2. Saisissez le **Nom**, par exemple « Gérance Bâle ». Vous pouvez fixer vous-même le **Code**, par exemple « BS » ; si vous le laissez vide, la gérance reçoit le prochain numéro libre à l'enregistrement. Si nécessaire, choisissez l'**Adresse** et la **Société de gérance**, et enregistrez avec l'icône de nuage.
 
     ![Saisissez nom et code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248610?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer une gérance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Remarques
 

@@ -45,7 +45,7 @@ If the share of a unit must differ from the default, add a line under **Override
 - A new override of the same key ends the running one the day before. When an override ends, the default applies again. The history is kept.
 - A value is never negative, and **Until** is not before **From**.
 - An override is not deleted; it gets an **Until** date. Only an atrion Administrator deletes one captured by mistake.
-- You find the allocation keys under **Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
+- You find the allocation keys under **Administration › Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
 - Through the interface: `unit_read` returns with `allocation_keys` each key with its value today, its default and whether it is overridden. With `key_overrides` on `unit_create`, `unit_create_many` and `unit_update` you record overrides; entries with `id` change one, the interface never deletes one. You read the keys with `master_allocation_key_search`.
 
 ## Ownership

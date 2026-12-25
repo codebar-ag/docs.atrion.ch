@@ -45,13 +45,13 @@ SEITEN = [
         "it": ("Contatti, indirizzi e relazioni", "Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.")}),
     ("berechtigungen", ["management_unit", "team", "atrion_user"], {
         "de": ("Verwaltungen, Teams und Benutzer",
-               "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen)."),
+               "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff)."),
         "en": ("Management units, teams and users",
-               "Management units, teams and which people work for which management unit (Permissions app)."),
+               "Management units, teams and which people work for which management unit (Administration › Access)."),
         "fr": ("Gérances, équipes et utilisateurs",
-               "Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations)."),
+               "Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès)."),
         "it": ("Amministrazioni, team e utenti",
-               "Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).")}),
+               "Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).")}),
     ("import", ["batch"], {
         "de": ("Import", "Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
         "en": ("Import", "Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),

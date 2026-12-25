@@ -21,9 +21,9 @@ Installed automatically with [atrion](../atrion.md).
 
 | Feature | Where |
 |---|---|
-| [Enter company data](kontakt-anlegen.md) | Contact in **Management › Contacts › Contacts**, tab **Company**; in **Contacts** next to the job position |
+| [Enter company data](kontakt-anlegen.md) | Contact in **Management › Contacts › Contacts**, tab **Company**; in the other apps next to the job position |
 | [View company data](kontakt-ansehen.md) | Contact, tab **Company** |
-| [View legal forms](../../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts › Legal forms** |
+| [View legal forms](../../stammdaten/stammdaten-ansehen.md) | **Administration › Master data › Contacts › Legal forms** |
 
 What the app brings:
 

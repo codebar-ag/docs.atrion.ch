@@ -27,5 +27,5 @@ Personen mit der Rolle **atrion Administrator**.
 ## Hinweise
 
 - Mit **Kündigung zurücknehmen** setzt du ein gekündigtes Mandat wieder auf **Aktiv**. Ende und Grund werden dabei entfernt.
-- Die Kündigungsgründe pflegst du unter **Stammdaten › Mandate › Kündigungsgründe**.
+- Die Kündigungsgründe pflegst du unter **Administration › Stammdaten › Mandate › Kündigungsgründe**.
 - Mit dem Filter **Gekündigt per < 90 Tage** in der Mandatsliste siehst du, welche Mandate bald enden.

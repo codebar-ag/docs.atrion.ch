@@ -12,13 +12,9 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Passaggi
 
-1. Apri **Audit › Rapporti › Estratto di audit persona**. Scegli se valuti una persona con accesso (**Utente**) o un contatto (**Partner**), il periodo, i **Contenuti** (modifiche, eventi, richieste, consultazioni) e il **Formato**. Inserisci un **Motivo**, ad esempio una richiesta di informazioni secondo l'art. 25 LPD, e fai clic su **Crea**.
+1. Apri **Amministrazione di sistema › Monitoraggio › Audit › Rapporti › Estratto di audit persona**. Scegli se valuti una persona con accesso (**Utente**) o un contatto (**Partner**), il periodo, i **Contenuti** (modifiche, eventi, richieste, consultazioni) e il **Formato**. Inserisci un **Motivo**, ad esempio una richiesta di informazioni secondo l'art. 25 LPD, e fai clic su **Crea**.
 
-    ![Apri Audit › Rapporti › Estratto di audit persona](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250900?dnt=1&title=0&byline=0&portrait=0" title="Video: Estratto di audit per una persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Apri Amministrazione di sistema › Monitoraggio › Audit › Rapporti › Estratto di audit persona](../../../assets/screenshots/audit-auszug-person/01-dialog.png)
 
 ## Note
 

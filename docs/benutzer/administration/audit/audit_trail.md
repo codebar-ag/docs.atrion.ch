@@ -21,17 +21,17 @@ Unter **Apps** nach *Audit* suchen und installieren. Die Vorprüfung installiert
 
 | Funktion | Wo |
 |---|---|
-| [Audit-Übersicht](audit-dashboard.md) | **Audit › Übersicht** |
-| [Änderungen nachvollziehen](aenderungen-nachvollziehen.md) | **Audit › Protokolle**, alle Einträge in einer Liste |
-| [Audit-Auszug für eine Person](audit-auszug-person.md) | **Audit › Berichte › Audit-Auszug Person** |
-| [Integrität prüfen](integritaet-pruefen.md) | **Audit › Integrität** |
-| [Audit einstellen](audit-einstellungen.md) | **Audit › Konfiguration** |
+| [Audit-Übersicht](audit-dashboard.md) | **Administration › Überwachung › Audit › Übersicht** |
+| [Änderungen nachvollziehen](aenderungen-nachvollziehen.md) | **Administration › Überwachung › Audit › Protokolle**, alle Einträge in einer Liste |
+| [Audit-Auszug für eine Person](audit-auszug-person.md) | **Administration › Überwachung › Audit › Berichte › Audit-Auszug Person** |
+| [Integrität prüfen](integritaet-pruefen.md) | **Administration › Überwachung › Audit › Integrität** |
+| [Audit einstellen](audit-einstellungen.md) | **Administration › Überwachung › Audit › Konfiguration** |
 
 Unter **Berichte** gibt es ausserdem die **Ankerliste** und, für **Audit: Administrieren**, **JSON Lines exportieren** für die Archivierung.
 
 ## Einstellungen
 
-Unter **Audit › Konfiguration › Einstellungen** legst du fest, was protokolliert wird: Änderungen, Anmeldungen, der Umfang in der Oberfläche, Aufrufe über API und MCP, Läufe geplanter Aktionen und sensible Lesezugriffe, und was davon ausgenommen ist. Dazu kommen die Maskierung sensibler Daten, die Aufbewahrung und der Zeitstempeldienst für die Tagesanker. Unter **Audit › Konfiguration › Regeln** stehen die Regeln, was ausgenommen oder maskiert wird; die Regeln mit der Quelle **Im Code** bringt atrion mit und sie lassen sich nicht ändern. Jede Änderung dieser Einstellungen ist selbst ein kritisches Ereignis im Protokoll.
+Unter **Administration › Überwachung › Audit › Konfiguration › Einstellungen** legst du fest, was protokolliert wird: Änderungen, Anmeldungen, der Umfang in der Oberfläche, Aufrufe über API und MCP, Läufe geplanter Aktionen und sensible Lesezugriffe, und was davon ausgenommen ist. Dazu kommen die Maskierung sensibler Daten, die Aufbewahrung und der Zeitstempeldienst für die Tagesanker. Unter **Administration › Überwachung › Audit › Konfiguration › Regeln** stehen die Regeln, was ausgenommen oder maskiert wird; die Regeln mit der Quelle **Im Code** bringt atrion mit und sie lassen sich nicht ändern. Jede Änderung dieser Einstellungen ist selbst ein kritisches Ereignis im Protokoll.
 
 ## Rechte
 
@@ -40,4 +40,4 @@ Unter **Audit › Konfiguration › Einstellungen** legst du fest, was protokoll
 | **Audit: Lesen** | Übersicht, das ganze Protokoll, Berichte, Tagesanker und Prüfungen ansehen |
 | **Audit: Administrieren** | zusätzlich Einstellungen und Regeln, Warteschlange, Integritätsprüfung und Export |
 
-Das Konto der Administration hat **Audit: Administrieren** von Anfang an und sieht die App **Audit** auf der Startseite. Für alle anderen vergibst du die Rechte einzeln; sie sind bewusst nicht Teil von **atrion Administrator**. Ausnahme: **atrion Administrator** sieht die Aufrufe über REST und MCP und die Verbindungen der Apps **API** und **MCP**. Den Reiter **Verlauf** eines Datensatzes sieht jede Person, die den Datensatz sieht, mit den Feldern, die sie lesen darf. Niemand kann Einträge ändern oder löschen.
+Das Konto der Administration hat **Audit: Administrieren** von Anfang an und sieht das Audit unter **Administration › Überwachung**; ohne atrion ist es eine eigene App auf der Startseite. Für alle anderen vergibst du die Rechte einzeln; sie sind bewusst nicht Teil von **atrion Administrator**. Ausnahme: **atrion Administrator** sieht die Aufrufe über REST und MCP und die Verbindungen von **API** und **MCP**. Den Reiter **Verlauf** eines Datensatzes sieht jede Person, die den Datensatz sieht, mit den Feldern, die sie lesen darf. Niemand kann Einträge ändern oder löschen.

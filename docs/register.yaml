@@ -87,7 +87,6 @@
   sichten:
   - Startseite
   screenshots: assets/screenshots/apps-und-menues
-  vimeo: "1234425189"
 - funktion: arbeiten-mit-atrion.befehlspalette
   seite: benutzer/im-alltag/navigieren/befehlspalette
   sichten:
@@ -256,7 +255,6 @@
   - atrion_base.view_team_list
   - atrion_base.view_team_form
   screenshots: assets/screenshots/team-anlegen
-  vimeo: "1255243661"
 - funktion: berechtigungen.personen-einer-verwaltung
   seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
   modul: atrion
@@ -264,7 +262,6 @@
   - atrion_base.view_management_unit_list
   - atrion_base.view_management_unit_form
   screenshots: assets/screenshots/personen-einer-verwaltung
-  vimeo: "1255243711"
 - funktion: berechtigungen.verwaltungen-einer-person
   seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
   modul: atrion
@@ -272,7 +269,6 @@
   - atrion_base.view_users_atrion_list
   - atrion_base.view_users_atrion_form
   screenshots: assets/screenshots/verwaltungen-einer-person
-  vimeo: "1255243748"
 - funktion: modul.atrion_precheck
   seite: installation/atrion_precheck
   modul: atrion_precheck
@@ -289,7 +285,6 @@
   - atrion_quality.view_quality_finding_list
   - atrion_quality.view_quality_finding_form
   screenshots: assets/screenshots/befunde-bearbeiten
-  vimeo: "1256545347"
 - funktion: datenqualitaet.pruefungen-einstellen
   seite: benutzer/datenqualitaet/pruefungen-einstellen
   modul: atrion
@@ -337,14 +332,12 @@
   - atrion_mandates.view_mandate_list
   - atrion_mandates.view_mandate_search
   screenshots: assets/screenshots/mandate-finden
-  vimeo: "1255159786"
 - funktion: mandate.mandat-anlegen
   seite: benutzer/verwaltung/mandate/mandat-anlegen
   modul: atrion
   sichten:
   - atrion_mandates.view_mandate_form
   screenshots: assets/screenshots/mandat-anlegen
-  vimeo: "1255159820"
 - funktion: mandate.mandat-aktivieren
   seite: benutzer/verwaltung/mandate/mandat-aktivieren
   modul: atrion
@@ -436,77 +429,66 @@
   sichten:
   - partner_company_manual.view_partner_form
   screenshots: assets/screenshots/firma-oder-person
-  vimeo: "1255160005"
 - funktion: organisation.verwaltungen
   seite: benutzer/verwaltung/organisation/verwaltungen
   modul: atrion
   sichten:
   - atrion_base.view_management_unit_list
   screenshots: assets/screenshots/verwaltungen
-  vimeo: "1255160243"
 - funktion: organisation.verwaltung-anlegen
   seite: benutzer/verwaltung/organisation/verwaltung-anlegen
   modul: atrion
   sichten:
   - atrion_base.view_management_unit_list
   screenshots: assets/screenshots/verwaltung-anlegen
-  vimeo: "1255160269"
 - funktion: stammdaten.stammdaten-uebersicht
   seite: benutzer/stammdaten/stammdaten-uebersicht
   modul: atrion
   sichten:
   - atrion_master_data.view_master_communication_type_list
   screenshots: assets/screenshots/stammdaten-uebersicht
-  vimeo: "1255160220"
 - funktion: stammdaten.stammdaten-ansehen
   seite: benutzer/stammdaten/stammdaten-ansehen
   modul: atrion
   sichten:
   - atrion_master_data.view_master_mandate_type_list
   screenshots: assets/screenshots/stammdaten-ansehen
-  vimeo: "1255160022"
 - funktion: stammdaten.stammdaten-pflegen
   seite: benutzer/stammdaten/stammdaten-pflegen
   modul: atrion
   sichten:
   - atrion_master_data.view_master_mandate_type_list
   screenshots: assets/screenshots/stammdaten-pflegen
-  vimeo: "1255160046"
 - funktion: api.api-client-anlegen
   seite: api/einrichten/api-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/api-client-anlegen
-  vimeo: "1255167524"
 - funktion: mcp.oauth-client-anlegen
   seite: mcp/einrichten/oauth-client-anlegen
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_client_form
   screenshots: assets/screenshots/oauth-client-anlegen
-  vimeo: "1255167559"
 - funktion: mcp.verbundene-apps
   seite: mcp/einrichten/verbundene-apps
   modul: atrion_api
   sichten:
   - atrion_api.view_oauth_grant_list
   screenshots: assets/screenshots/verbundene-apps
-  vimeo: "1255167599"
 - funktion: mcp.mcp-werkzeuge
   seite: mcp/einrichten/mcp-werkzeuge
   modul: atrion_api
   sichten:
   - atrion_api.view_mcp_tool_list
   screenshots: assets/screenshots/mcp-werkzeuge
-  vimeo: "1255167630"
 - funktion: api.rate-limits
   seite: api/einrichten/rate-limits
   modul: atrion_api
   sichten:
   - atrion_api.view_rate_limit_list
   screenshots: assets/screenshots/rate-limits
-  vimeo: "1255167659"
 - funktion: api.api-protokolle
   seite: api/einrichten/api-protokolle
   modul: atrion_api
@@ -519,7 +501,6 @@
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/api-einstellungen
-  vimeo: "1255167706"
 - funktion: mcp.claude-verbinden
   seite: mcp/einrichten/claude-verbinden
   modul: atrion_api
@@ -533,14 +514,12 @@
   sichten:
   - atrion_api.res_config_settings_view_form
   screenshots: assets/screenshots/mcp-einstellungen
-  vimeo: "1255167781"
 - funktion: mcp.mcp-schluessel
   seite: mcp/einrichten/mcp-schluessel
   modul: atrion_api
   sichten:
   - atrion_api.view_api_client_form
   screenshots: assets/screenshots/mcp-schluessel
-  vimeo: "1255167758"
 - funktion: mcp.mcp-protokolle
   seite: mcp/einrichten/mcp-protokolle
   modul: atrion_api
@@ -551,7 +530,6 @@
   seite: benutzer/administration/audit/audit-dashboard
   modul: audit_trail
   screenshots: assets/screenshots/audit-dashboard
-  vimeo: "1255160075"
 - funktion: audit.aenderungen-nachvollziehen
   seite: benutzer/administration/audit/aenderungen-nachvollziehen
   modul: audit_trail
@@ -565,7 +543,6 @@
   sichten:
   - audit_trail.audit_extract_wizard_view_form
   screenshots: assets/screenshots/audit-auszug-person
-  vimeo: "1255160114"
 - funktion: audit.integritaet-pruefen
   seite: benutzer/administration/audit/integritaet-pruefen
   modul: audit_trail
@@ -573,19 +550,16 @@
   - audit_trail.audit_anchor_view_list
   - audit_trail.audit_check_wizard_view_form
   screenshots: assets/screenshots/integritaet-pruefen
-  vimeo: "1255160137"
 - funktion: audit.audit-einstellungen
   seite: benutzer/administration/audit/audit-einstellungen
   modul: audit_trail
   sichten:
   - audit_trail.res_config_settings_view_form
   screenshots: assets/screenshots/audit-einstellungen
-  vimeo: "1255160152"
 - funktion: einrichtung.vorpruefung
   seite: installation/vorpruefung
   modul: atrion_precheck
   screenshots: assets/screenshots/vorpruefung
-  vimeo: "1255160182"
 - funktion: navigieren.doku-oeffnen
   seite: benutzer/im-alltag/navigieren/doku-oeffnen
   modul: atrion_theme

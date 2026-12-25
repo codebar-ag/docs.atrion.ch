@@ -12,13 +12,9 @@ Personen mit dem Recht **Audit: Administrieren**. Das Konto der Administration h
 
 ## Schritte
 
-1. Öffne **Audit › Konfiguration › Einstellungen**. Unter **1 Was wird protokolliert** wählst du Änderungen, Anmeldungen, den Umfang in der Oberfläche, Aufrufe über **API und MCP**, Cron-Läufe und sensible Lesezugriffe. Unter **2 Was wird ausgeschlossen** nimmst du einzelne Bereiche aus. Klicke **Speichern**.
+1. Öffne **Administration › Überwachung › Audit › Konfiguration › Einstellungen**. Unter **1 Was wird protokolliert** wählst du Änderungen, Anmeldungen, den Umfang in der Oberfläche, Aufrufe über **API und MCP**, Cron-Läufe und sensible Lesezugriffe. Unter **2 Was wird ausgeschlossen** nimmst du einzelne Bereiche aus. Klicke **Speichern**.
 
-    ![Öffne Audit › Konfiguration › Einstellungen](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160152?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit einstellen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Öffne Administration › Überwachung › Audit › Konfiguration › Einstellungen](../../../assets/screenshots/audit-einstellungen/01-einstellungen.png)
 
 ## Hinweise
 

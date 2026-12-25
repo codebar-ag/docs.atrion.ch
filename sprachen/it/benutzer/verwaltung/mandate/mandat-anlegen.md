@@ -12,21 +12,17 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Mandati › Mandati** e fai clic su **Nuovo**. Il mandato inizia nello stato **Bozza**.
+1. Apri **Amministrazione › Patrimonio immobiliare › Mandati** e fai clic su **Nuovo**. Il mandato inizia nello stato **Bozza**.
 
-    ![Apri Amministrazione › Mandati › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Apri Amministrazione › Patrimonio immobiliare › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), il **Team** che segue il mandato. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
+2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e il [**Team**](../../administration/berechtigungen/team-anlegen.md) che segue il mandato. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
 
     ![Sotto Dati di base scegli tipo di mandato, amministrazione e team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
 3. Sotto **Titolare** scegli se il mandato appartiene a un **Contatto** (una persona o un'azienda) o a una **Parte** (ad esempio una comunione ereditaria) e selezionalo. L'indirizzo compare sotto. L'icona della nuvola in alto salva il mandato.
 
     ![Sotto Titolare scegli un contatto o una parte](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250245?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un mandato" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

@@ -17,6 +17,7 @@ FIRMA = "Project atrion GmbH"
 
 for code in ("de_CH", "en_GB", "fr_CH", "it_IT"):
     env["res.lang"]._activate_and_install_lang(code)
+env["ir.default"].set("res.partner", "lang", LANG)  # neue Kontakte auf Deutsch, wie in der Instanz
 
 # Firma mit atrion-Branding
 chf = env.ref("base.CHF")

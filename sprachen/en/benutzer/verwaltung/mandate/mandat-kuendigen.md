@@ -27,5 +27,5 @@ People with the **atrion Administrator** role.
 ## Notes
 
 - **Take back termination** sets a terminated mandate back to **Active**. End and reason are removed.
-- You maintain the termination reasons under **Master data › Mandates › Termination reasons**.
+- You maintain the termination reasons under **Administration › Master data › Mandates › Termination reasons**.
 - The **Ending within 90 days** filter in the mandate list shows which mandates end soon.

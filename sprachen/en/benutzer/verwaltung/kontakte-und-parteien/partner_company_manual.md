@@ -21,7 +21,7 @@ Installed automatically with [atrion](../atrion.md). Existing contacts keep thei
 
 | Feature | Where |
 |---|---|
-| [Company or person](firma-oder-person.md) | Contact in **Contacts** (Person/Company) or **Management › Contacts › Contacts** (**Company** switch) |
+| [Company or person](firma-oder-person.md) | Contact in **Management › Contacts › Contacts** (**Company** switch) or in another app (Person/Company) |
 
 If a contact receives a VAT number, it automatically becomes a company as before. The type can also be set during an import and through the interface for programs.
 

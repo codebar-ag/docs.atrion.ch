@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 
 ## Schritte
 
-1. Öffne die App **MCP**. Unten auf der **Übersicht** stehen die Knöpfe **Aufrufe** und **Verbindungen**.
+1. Öffne **Administration › Schnittstellen › MCP**. Unten auf der **Übersicht** stehen die Knöpfe **Aufrufe** und **Verbindungen**.
 
-    ![Öffne die App MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
+    ![Öffne Administration › Schnittstellen › MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
 2. Klicke **Aufrufe**. atrion öffnet das Audit-Protokoll mit den **MCP-Aufrufen** der letzten 7 Tage: Zeitstempel, Ergebnis, Person und Kanal. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
 

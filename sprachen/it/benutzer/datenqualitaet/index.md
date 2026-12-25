@@ -1,10 +1,10 @@
 ---
-description: "L'app Qualità dei dati: atrion controlla in background contatti, conti bancari, indirizzi ed edifici ed elenca ciò che va guardato."
+description: "Qualità dei dati: atrion controlla in background contatti, conti bancari, indirizzi ed edifici ed elenca ciò che va guardato."
 ---
 
 # Qualità dei dati
 
-atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'elenco delle vie della Posta o gli edifici secondo il REA. Ciò che risalta compare come **risultato** nell'app **Qualità dei dati**. Lo guardi, applichi una proposta o lo scarti.
+atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'elenco delle vie della Posta o gli edifici secondo il REA. Ciò che risalta compare come **risultato** sotto **Amministrazione › Patrimonio immobiliare › Qualità dei dati**. Lo guardi, applichi una proposta o lo scarti.
 
 <div class="atrion-karten" markdown>
 [**Gestire i risultati** Guardare i risultati, applicare una proposta o scartare un risultato.](befunde-bearbeiten.md)

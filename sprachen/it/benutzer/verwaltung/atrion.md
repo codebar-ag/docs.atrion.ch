@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: a41c528
+quelle: 04a4eee
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -15,9 +15,8 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **PPP** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
-| **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
-| **Dati di base** | Gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
+| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Patrimonio immobiliare** (mandati, immobili, edifici, oggetti e qualità dei dati), **PPP** (immobili in PPP e proprietari degli oggetti) e **Contatti** (contatti e parti) |
+| **Amministrazione di sistema** | **Dati di base** (gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare e i **Registri** ufficiali della Svizzera), **Accesso** (chi vede cosa, utenti, team e amministrazioni), **Interfacce** (API, MCP e IA), **Monitoraggio** (controlli, verifica preliminare e audit) e **Impostazioni**; ogni persona vede solo ciò per cui ha un diritto |
 
 ## Installazione
 
@@ -28,22 +27,22 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | Funzione | Dove |
 |---|---|
 | [Panoramica](uebersicht.md) | **Amministrazione › Panoramica**, la pagina iniziale dell'app |
-| [Trovare mandati](mandate/mandate-finden.md) | **Amministrazione › Mandati › Mandati** |
-| [Creare un mandato](mandate/mandat-anlegen.md) | **Amministrazione › Mandati › Mandati › Nuovo** |
+| [Trovare mandati](mandate/mandate-finden.md) | **Amministrazione › Patrimonio immobiliare › Mandati** |
+| [Creare un mandato](mandate/mandat-anlegen.md) | **Amministrazione › Patrimonio immobiliare › Mandati › Nuovo** |
 | [Attivare un mandato](mandate/mandat-aktivieren.md) | Pulsante **Attivare** nel mandato; per atrion User **Richiedi l'attivazione** |
 | [Disdire un mandato](mandate/mandat-kuendigen.md) | Pulsanti **Disdire** e **Revocare la disdetta** nel mandato |
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
-| [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati**, **Applica** e **Scartare** anche per più risultati selezionati |
-| [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione › Controlli** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
+| [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | **Amministrazione › Patrimonio immobiliare › Qualità dei dati**, **Applica** e **Scartare** anche per più risultati selezionati |
+| [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Amministrazione di sistema › Monitoraggio › Controlli** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
-| [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
+| [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti** |
 | [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, campi **E-mail**, **Telefono** e **Sito web**, schede **Altri recapiti** e **Indirizzi** |
 | [Persone di contatto di un'azienda](kontakte-und-parteien/ansprechpersonen.md) | Scheda **Persone di contatto** di un'azienda, pulsante **Aggiungi persona di contatto** |
 | [Relazioni tra contatti](kontakte-und-parteien/beziehungen.md) | Scheda **Relazioni** di un contatto, pulsanti **Aggiungi relazione**, **Termina** e **Correggi** |
 | [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **Amministrazione › Contatti › Parti › Nuovo** |
 | [Consultare le parti](kontakte-und-parteien/parteien.md) | **Amministrazione › Contatti › Parti** |
-| [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione › Mandati › Amministrazioni** |
-| [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione › Mandati › Amministrazioni › Nuovo** |
+| [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione di sistema › Accesso › Amministrazioni** |
+| [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione di sistema › Accesso › Amministrazioni › Nuovo** |
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
@@ -52,15 +51,15 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
-| [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
-| [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Autorizzazioni › Team › Nuovo** |
-| [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Utenti** |
-| [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |
+| [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Amministrazione di sistema › Accesso › Chi vede cosa**, la pagina iniziale dell'app |
+| [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Amministrazione di sistema › Accesso › Team › Nuovo** |
+| [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione di sistema › Accesso › Amministrazioni**, scheda **Utenti** |
+| [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Amministrazione di sistema › Accesso › Utenti** |
 | [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi (atrion Administrator) |
-| [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti, Patrimonio immobiliare** (atrion Administrator) |
-| [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Dati di base ›** elenco **› Nuovo** |
-| [Numeri postali, comuni, distretti e vie](../stammdaten/l10n_ch_locality.md) | **Dati di base › Registri**, sola lettura |
-| [Anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md) | **Dati di base › Registri › Anagrafica bancaria**, sola lettura |
+| [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Amministrazione di sistema › Dati di base › Contatti, Mandati, Parti, Patrimonio immobiliare** (atrion Administrator) |
+| [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Amministrazione di sistema › Dati di base ›** elenco **› Nuovo** |
+| [Numeri postali, comuni, distretti e vie](../stammdaten/l10n_ch_locality.md) | **Amministrazione di sistema › Dati di base › Registri**, sola lettura |
+| [Anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md) | **Amministrazione di sistema › Dati di base › Registri › Anagrafica bancaria**, sola lettura |
 | [Consultare la cronologia](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Scheda **Cronologia** in ogni record di atrion |
 
 In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio nel mandato all'amministrazione, alla proprietà, agli immobili, edifici, oggetti e oggetti sfitti, in una parte ai suoi contatti, immobili e mandati e in un contatto alle sue parti e ai suoi immobili. Ogni pulsante mostra il numero; se c'è un solo record, lo apre direttamente.
@@ -88,6 +87,6 @@ atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda prin
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze e proprietari di oggetti, cancellare ipoteche e sovrascritture di chiavi registrate per errore, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, correggere appartenenze e proprietari di oggetti, cancellare ipoteche e sovrascritture di chiavi registrate per errore, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare l'app **Amministrazione di sistema**, compresi **API** e **MCP** con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

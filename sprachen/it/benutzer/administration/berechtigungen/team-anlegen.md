@@ -12,17 +12,13 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Autorizzazioni › Team**. L'elenco mostra ogni team con responsabile, addetto, membri, amministrazioni e il numero dei suoi mandati. Fai clic su **Nuovo**.
+1. Apri **Amministrazione di sistema › Accesso › Team**. L'elenco mostra ogni team con responsabile, addetto, membri, amministrazioni e il numero dei suoi mandati. Fai clic su **Nuovo**.
 
-    ![Apri Autorizzazioni › Team](../../../assets/screenshots/team-anlegen/01-liste.png)
+    ![Apri Amministrazione di sistema › Accesso › Team](../../../assets/screenshots/team-anlegen/01-liste.png)
 
 2. Inserisci **Nome** e **Codice**, oltre a **Telefono** ed **E-mail** del team. Sotto **Persone** scegli il **Responsabile**, l'**Addetto** e altri **Membri**. Nella scheda **Amministrazioni** aggiungi le amministrazioni per cui lavora il team. Salva con l'icona della nuvola.
 
     ![Inserisci nome, codice e le persone del team](../../../assets/screenshots/team-anlegen/02-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251056?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un team" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

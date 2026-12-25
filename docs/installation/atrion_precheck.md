@@ -30,13 +30,13 @@ Geprüft werden unter anderem:
 
 ## Installation
 
-Unter **Apps** nach *atrion Pre-check* suchen und installieren. Die App funktioniert auf jeder Odoo-Datenbank der Version 20. Danach steht auf der Startseite die App **Vorprüfung** mit dem dunklen atrion-Symbol.
+Unter **Apps** nach *atrion Pre-check* suchen und installieren. Die App funktioniert auf jeder Odoo-Datenbank der Version 20. Danach steht auf der Startseite die App **Vorprüfung** mit dem dunklen atrion-Symbol. Sobald atrion installiert ist, liegt sie unter **Administration › Überwachung › Vorprüfung**.
 
 ## Funktionen
 
 | Funktion | Wo |
 |---|---|
-| [Bericht ansehen](vorpruefung.md) | App **Vorprüfung** auf der Startseite |
+| [Bericht ansehen](vorpruefung.md) | App **Vorprüfung** auf der Startseite; mit atrion **Administration › Überwachung › Vorprüfung** |
 | Nach einer Änderung erneut prüfen | Knopf **Erneut prüfen** im Bericht |
 | Fehlende Module installieren | Knopf **Fehlende Module installieren** im Bericht; das Audit kommt immer zuerst |
 
@@ -46,4 +46,4 @@ Keine.
 
 ## Rechte
 
-Nur die Administration sieht die App **Vorprüfung**. Für alle anderen ist sie ausgeblendet.
+Nur die Administration sieht die **Vorprüfung**. Für alle anderen ist sie ausgeblendet.

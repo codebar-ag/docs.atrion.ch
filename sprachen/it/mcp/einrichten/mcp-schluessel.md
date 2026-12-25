@@ -12,17 +12,13 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **API › Client API** e apri il client che deve ottenere l'accesso, oppure creane uno nuovo, vedi [Creare un client API](../../api/einrichten/api-client-anlegen.md). Sotto **Ambiti OAuth** scegli **MCP** o **REST e MCP**.
+1. Apri **Amministrazione di sistema › Interfacce › API › Client API** e apri il client che deve ottenere l'accesso, oppure creane uno nuovo, vedi [Creare un client API](../../api/einrichten/api-client-anlegen.md). Sotto **Ambiti OAuth** scegli **MCP** o **REST e MCP**.
 
-    ![Apri API › Client API](../../assets/screenshots/mcp-schluessel/01-liste.png)
+    ![Apri Amministrazione di sistema › Interfacce › API › Client API](../../assets/screenshots/mcp-schluessel/01-liste.png)
 
 2. Fai clic su **Genera segreto client**. Copia subito l'**ID client** e il **Segreto del client** e trasmettili in modo sicuro: atrion mostra il segreto solo questa volta.
 
     ![Fai clic su Genera segreto client](../../assets/screenshots/mcp-schluessel/02-schluessel.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250788?dnt=1&title=0&byline=0&portrait=0" title="Video: Generare una chiave MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

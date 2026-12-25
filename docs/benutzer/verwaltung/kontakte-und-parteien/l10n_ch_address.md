@@ -21,9 +21,9 @@ Wird mit [atrion](../atrion.md) automatisch installiert. Bei der Installation be
 
 | Funktion | Wo |
 |---|---|
-| [Adresse erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**; in **Kontakte** Reiter **Schweizer Adresse** |
+| [Adresse erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**; in den anderen Apps Reiter **Schweizer Adresse** |
 | [Weitere Adressen pflegen](kontakt-pflegen.md) | Kontakt, Reiter **Adressen** |
-| [Adressarten ansehen](../../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte › Adressarten** |
+| [Adressarten ansehen](../../stammdaten/stammdaten-ansehen.md) | **Administration › Stammdaten › Kontakte › Adressarten** |
 
 Was die App mitbringt:
 

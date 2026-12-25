@@ -30,13 +30,13 @@ Verifica tra l'altro:
 
 ## Installazione
 
-Cerca *Verifica preliminare atrion* sotto **Applicazioni** e installala. L'app funziona su ogni database Odoo della versione 20. Poi l'app **Verifica preliminare** con l'icona atrion scura si trova sulla pagina iniziale.
+Cerca *Verifica preliminare atrion* sotto **Applicazioni** e installala. L'app funziona su ogni database Odoo della versione 20. Poi l'app **Verifica preliminare** con l'icona atrion scura si trova sulla pagina iniziale. Quando atrion è installato, si trova sotto **Amministrazione di sistema › Monitoraggio › Verifica preliminare**.
 
 ## Funzioni
 
 | Funzione | Dove |
 |---|---|
-| [Consultare il rapporto](vorpruefung.md) | App **Verifica preliminare** sulla pagina iniziale |
+| [Consultare il rapporto](vorpruefung.md) | App **Verifica preliminare** sulla pagina iniziale; con atrion **Amministrazione di sistema › Monitoraggio › Verifica preliminare** |
 | Verificare di nuovo dopo una modifica | Pulsante **Verifica di nuovo** nel rapporto |
 | Installare i moduli mancanti | Pulsante **Installa moduli mancanti** nel rapporto; l'audit viene sempre per primo |
 
@@ -46,4 +46,4 @@ Nessuna.
 
 ## Diritti
 
-Solo l'amministrazione vede l'app **Verifica preliminare**. Per tutte le altre persone è nascosta.
+Solo l'amministrazione vede la **Verifica preliminare**. Per tutte le altre persone è nascosta.
