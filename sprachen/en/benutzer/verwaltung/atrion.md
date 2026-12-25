@@ -47,7 +47,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
-| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit |
+| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit and in the property |
 | [Mortgages of a property](bestand/index.md#financing) | **Financing** tab in the property, for information only |
 | [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Condominiums** |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |

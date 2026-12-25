@@ -36,7 +36,9 @@ Ciò che il contratto nomina oltre all'oggetto, e i numeri che altri danno all'o
 
 La scheda **Chiavi** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi** (prima nella scheda **Altro**, che non esiste più). Modifichi la quota di valore lì finché l'immobile è in bozza, poi con **Modificare i dati di base**.
 
-La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle.
+La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle. La barra **Quota dell'immobile** mostra quale parte sostiene oggi l'oggetto, per esempio «12.4 % di 612 m²».
+
+La scheda **Chiavi** dell'immobile mostra tutti gli oggetti insieme: una barra per chiave con un segmento per oggetto, largo quanto la sua quota. Un clic su un segmento apre l'oggetto. Sotto, una tabella riporta il valore e la quota in percentuale di ogni oggetto, negli stessi colori. Se le quote di valore sommano a meno di 1000 ‰, il resto è grigio, per esempio «mancano 50 ‰». Le sovrascritture valide oggi sono comprese e segnate in giallo. La scheda appare appena un oggetto ha un valore.
 
 Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto **Sovrascritture** una riga con **Chiave**, **Valore**, **Dal**, **Fino al** e **Motivo**.
 
