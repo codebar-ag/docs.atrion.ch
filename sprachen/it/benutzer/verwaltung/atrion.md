@@ -15,7 +15,7 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **Proprietà per piani (PPP)** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
+| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **PPP** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
 | **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
@@ -49,7 +49,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
 | [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto |
 | [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanziamento** dell'immobile, solo a titolo informativo |
-| [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › Proprietà per piani (PPP)** |
+| [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
