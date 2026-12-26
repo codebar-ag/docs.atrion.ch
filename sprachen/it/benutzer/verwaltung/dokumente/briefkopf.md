@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Accesso › Amministrazioni**, poi l'amministrazione e la scheda **Carta intestata**. Imposta **Logo**, colori, **Carattere**, **Mittente**, **Piè di pagina**, **Luogo** e il lato della **Finestra dell'indirizzo** in base alle tue buste.
+1. Apri **Amministrazione › Mandati › Amministrazioni**, poi l'amministrazione e la scheda **Carta intestata**. Imposta **Logo**, colori, **Carattere**, **Mittente**, **Piè di pagina**, **Luogo** e il lato della **Finestra dell'indirizzo** in base alle tue buste.
 
     ![Scheda Carta intestata di un'amministrazione](../../../assets/screenshots/briefkopf/01-reiter.png)
 

@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 
 ## Étapes
 
-1. Ouvre **Administration › Interfaces › MCP**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
+1. Ouvre l'app **MCP**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
 
-    ![Ouvre Administration › Interfaces › MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
+    ![Ouvre l'app MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
 2. Clique sur **Appels**. atrion ouvre le journal d'audit avec les **Appels MCP** des 7 derniers jours : horodatage, résultat, personne et canal. Les erreurs sont en rouge. Le champ de recherche permet d'affiner.
 

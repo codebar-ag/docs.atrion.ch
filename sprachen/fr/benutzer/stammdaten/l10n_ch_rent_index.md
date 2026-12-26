@@ -19,13 +19,13 @@ Installée automatiquement avec [atrion](../verwaltung/atrion.md). Les taux de r
 
 ## Fonctions
 
-**Administration › Données de base › Registres › Taux d’intérêt de référence** montre chaque taux avec le jour dès lequel il vaut.
+**Données de base › Registres › Taux d’intérêt de référence** montre chaque taux avec le jour dès lequel il vaut.
 
 ![Liste des taux d’intérêt de référence](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
 Après chaque annonce, une activité le rappelle à l’administrateur des paramètres responsable. Si le taux ne change pas, il ouvre l’entrée la plus récente et clique sur **Confirmer sans changement**. S’il change, il saisit le taux et son premier jour avec **Nouveau**.
 
-**Administration › Données de base › Registres › Indice des prix à la consommation** montre l’indice par mois et par base. Ne comparez que des valeurs de la même base ; atrion ne convertit pas.
+**Données de base › Registres › Indice des prix à la consommation** montre l’indice par mois et par base. Ne comparez que des valeurs de la même base ; atrion ne convertit pas.
 
 ![Liste de l’indice des prix à la consommation](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 

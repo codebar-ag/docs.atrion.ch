@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 04a4eee
+quelle: fcf6a94
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -15,8 +15,9 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | **Übersicht**, **Portfolio** (Mandate, Liegenschaften, Gebäude, Objekte und Datenqualität), **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte) und **Kontakte** (Kontakte und Parteien); die App startet auf der Übersicht |
-| **Administration** | **Stammdaten** (die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio und die amtlichen **Register** der Schweiz), **Zugriff** (Wer sieht was, Benutzer, Teams und Verwaltungen), **Schnittstellen** (API, MCP und KI), **Überwachung** (Prüfungen, Vorprüfung und Audit) und **Einstellungen**; jede Person sieht nur, wofür sie ein Recht hat |
+| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte), **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
+| **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
+| **Stammdaten** | Die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
 
@@ -27,23 +28,23 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | Funktion | Wo |
 |---|---|
 | [Übersicht](uebersicht.md) | **Verwaltung › Übersicht**, die Startseite der App |
-| [Mandate finden](mandate/mandate-finden.md) | **Verwaltung › Portfolio › Mandate** |
-| [Mandat anlegen](mandate/mandat-anlegen.md) | **Verwaltung › Portfolio › Mandate › Neu** |
+| [Mandate finden](mandate/mandate-finden.md) | **Verwaltung › Mandate › Mandate** |
+| [Mandat anlegen](mandate/mandat-anlegen.md) | **Verwaltung › Mandate › Mandate › Neu** |
 | [Mandat aktivieren](mandate/mandat-aktivieren.md) | Knopf **Aktivieren** im Mandat; als atrion User **Aktivierung anfragen** |
 | [Mandat kündigen](mandate/mandat-kuendigen.md) | Knöpfe **Kündigen** und **Kündigung zurücknehmen** im Mandat |
 | [Mandat archivieren](mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
-| [Befunde der Datenprüfungen bearbeiten](../datenqualitaet/befunde-bearbeiten.md) | **Verwaltung › Portfolio › Datenqualität**, Knöpfe **Übernehmen** und **Verwerfen** auch für mehrere ausgewählte Befunde |
-| [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Administration › Überwachung › Prüfungen** (atrion Administrator), Knopf **Jetzt prüfen** für die ausgewählten Prüfungen |
+| [Befunde der Datenprüfungen bearbeiten](../datenqualitaet/befunde-bearbeiten.md) | App **Datenqualität › Befunde**, Knöpfe **Übernehmen** und **Verwerfen** auch für mehrere ausgewählte Befunde |
+| [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Datenqualität › Konfiguration › Prüfungen** (atrion Administrator), Knopf **Jetzt prüfen** für die ausgewählten Prüfungen |
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
 | [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
-| [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte** |
+| [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte**; aus der App **Kontakte** mit **In atrion öffnen** |
 | [Kontakt pflegen](kontakte-und-parteien/kontakt-pflegen.md) | **Verwaltung › Kontakte › Kontakte**, Felder **E-Mail**, **Telefon** und **Website**, Reiter **Weitere Kommunikation** und **Adressen** |
 | [Ansprechpersonen einer Firma](kontakte-und-parteien/ansprechpersonen.md) | Reiter **Ansprechpersonen** einer Firma, Knopf **Ansprechperson hinzufügen** |
 | [Beziehungen zwischen Kontakten](kontakte-und-parteien/beziehungen.md) | Reiter **Beziehungen** eines Kontakts, Knöpfe **Beziehung hinzufügen**, **Beenden** und **Korrigieren** |
 | [Partei erfassen](kontakte-und-parteien/partei-anlegen.md) | **Verwaltung › Kontakte › Parteien › Neu** |
 | [Parteien ansehen](kontakte-und-parteien/parteien.md) | **Verwaltung › Kontakte › Parteien** |
-| [Verwaltungen](organisation/verwaltungen.md) | **Administration › Zugriff › Verwaltungen** |
-| [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **Administration › Zugriff › Verwaltungen › Neu** |
+| [Verwaltungen](organisation/verwaltungen.md) | **Verwaltung › Mandate › Verwaltungen** |
+| [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **Verwaltung › Mandate › Verwaltungen › Neu** |
 | [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
 | [Soll-Mietzins](bestand/soll-mietzins.md) | Reiter **Mietzins** im Objekt, **Verwaltung › Portfolio › Mietzinse** |
 | [Objekt für den Mietvertrag](bestand/objekt-mietvertrag.md) | Reiter **Mietvertrag** im Objekt: Bezeichnung, Nebenräume, Mitbenützung, Notiz |
@@ -53,15 +54,15 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Stockwerkeigentum: Eigentümer der Objekte, Hausansicht, Wertquoten](bestand/index.md#stockwerkeigentum) | Reiter **Eigentümer** im Objekt, Reiter **Stockwerkeinheiten** und Schaltfläche **Wertquoten** in der Liegenschaft, **Verwaltung › StWE** |
 | [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen**, **EWID vorschlagen** und **Objekte aus dem GWR anlegen** im Gebäude, Filter **Ohne EGID** und **Ohne EWID** im **Portfolio** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
-| [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Administration › Zugriff › Wer sieht was** |
-| [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Administration › Zugriff › Teams › Neu** |
-| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **Administration › Zugriff › Verwaltungen**, Reiter **Benutzer** |
-| [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Administration › Zugriff › Benutzer** |
-| [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Administration › Stammdaten**, alle Listen (atrion Administrator) |
-| [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Administration › Stammdaten › Kontakte, Mandate, Parteien, Portfolio** (atrion Administrator) |
-| [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Administration › Stammdaten ›** Liste **› Neu** |
-| [Postleitzahlen, Gemeinden, Bezirke und Strassen](../stammdaten/l10n_ch_locality.md) | **Administration › Stammdaten › Register**, nur lesen |
-| [Bankenstamm](../stammdaten/l10n_ch_bank_master.md) | **Administration › Stammdaten › Register › Bankenstamm**, nur lesen |
+| [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
+| [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
+| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Benutzer** |
+| [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
+| [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen (atrion Administrator) |
+| [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien, Portfolio** (atrion Administrator) |
+| [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
+| [Postleitzahlen, Gemeinden, Bezirke und Strassen](../stammdaten/l10n_ch_locality.md) | **Stammdaten › Register**, nur lesen |
+| [Bankenstamm](../stammdaten/l10n_ch_bank_master.md) | **Stammdaten › Register › Bankenstamm**, nur lesen |
 | [Verlauf ansehen](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Reiter **Verlauf** in jedem Datensatz von atrion |
 
 Oben in jedem Formular führen Knöpfe zu dem, was dazugehört, zum Beispiel im Mandat zur Verwaltung, zur Eigentümerschaft, zu den Liegenschaften, Gebäuden, Objekten und leeren Objekten, in einer Partei zu ihren Kontakten, Liegenschaften und Mandaten und in einem Kontakt zu seinen Parteien und Liegenschaften. Jeder Knopf zeigt die Anzahl; gibt es nur einen Datensatz, öffnet er ihn direkt.
@@ -88,8 +89,8 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Eigentümer von Objekten korrigieren, irrtümlich erfasste Parteien, Hypotheken und Übersteuerungen von Schlüsseln löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die App **Administration** nutzen, auch **API** und **MCP** mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
+| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Eigentümer von Objekten korrigieren, irrtümlich erfasste Parteien, Hypotheken und Übersteuerungen von Schlüsseln löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Mandate**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt, zeigt er alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch: Ein neuer Kontakt ohne Mandat erscheint, sobald du den Filter wegnimmst. Der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 

@@ -25,13 +25,13 @@ L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. Installala sotto **
 | [Trovare documenti](dokumente-finden.md) | Scheda **Documenti** e **Cerca documento** nella barra in alto |
 | [Generare un documento](dokument-erzeugen.md) | Pulsante **Generare** nella scheda **Documenti** |
 | [Modelli di documenti](dokumentvorlagen.md) | App **Documenti**, **Modelli** |
-| [Carta intestata](briefkopf.md) | **Amministrazione di sistema › Accesso › Amministrazioni**, scheda **Carta intestata** |
+| [Carta intestata](briefkopf.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Carta intestata** |
 
 I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
 
 ## Impostazioni
 
-I tipi di documento si trovano sotto **Amministrazione di sistema › Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione.
+I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione.
 
 ## Diritti
 

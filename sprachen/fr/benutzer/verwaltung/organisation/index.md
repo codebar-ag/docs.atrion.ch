@@ -4,7 +4,7 @@ description: "L'organisation de votre entreprise dans atrion : les gérances aux
 
 # Organisation
 
-Les **gérances** reflètent la structure de votre entreprise, par exemple par succursale. Vous les trouvez sous **Administration › Accès › Gérances**.
+Les **gérances** reflètent la structure de votre entreprise, par exemple par succursale. Vous les trouvez dans l'app **Gérance** sous **Mandats › Gérances**.
 
 ## Comment tout s'organise
 

@@ -4,7 +4,7 @@ description: "Die App Audit in atrion: nachvollziehen, wer was angesehen und ge�
 
 # Audit
 
-Das **Audit** unter **Administration › Überwachung** zeichnet unveränderlich auf, wer in atrion was angesehen, getan und geändert hat.
+Die App **Audit** zeichnet unveränderlich auf, wer in atrion was angesehen, getan und geändert hat.
 
 <div class="atrion-karten" markdown>
 [**App Audit** Was die App kann, Installation, Einstellungen und Rechte.](audit_trail.md)

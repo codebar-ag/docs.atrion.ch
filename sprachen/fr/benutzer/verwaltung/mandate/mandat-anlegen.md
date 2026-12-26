@@ -12,17 +12,21 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Parc immobilier › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
+1. Ouvrez **Gérance › Mandats › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
 
-    ![Ouvrez Gérance › Parc immobilier › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et l'[**Équipe**](../../administration/berechtigungen/team-anlegen.md) qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
 
     ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
 3. Sous **Titulaire**, choisissez si le mandat appartient à un **Contact** (une personne ou une entreprise) ou à une **Partie** (par exemple une hoirie), et sélectionnez-le. L'adresse apparaît en dessous. L'icône de nuage en haut enregistre le mandat.
 
     ![Sous Titulaire, choisissez un contact ou une partie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248337?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

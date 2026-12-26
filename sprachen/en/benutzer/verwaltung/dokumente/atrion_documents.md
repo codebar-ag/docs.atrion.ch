@@ -25,13 +25,13 @@ The app needs Odoo Enterprise with the **Documents** app. Install it under **App
 | [Find documents](dokumente-finden.md) | **Documents** tab and **Search document** in the top bar |
 | [Generate a document](dokument-erzeugen.md) | **Generate** button in the **Documents** tab |
 | [Document templates](dokumentvorlagen.md) | **Documents** app, **Templates** |
-| [Letterhead](briefkopf.md) | **Administration › Access › Management units**, **Letterhead** tab |
+| [Letterhead](briefkopf.md) | **Management › Mandates › Management units**, **Letterhead** tab |
 
 Connected programs and AI assistants work with the same documents and rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).
 
 ## Settings
 
-The document types are under **Administration › Master data › Portfolio › Document types**, with their retention period.
+The document types are under **Master data › Portfolio › Document types**, with their retention period.
 
 ## Access rights
 

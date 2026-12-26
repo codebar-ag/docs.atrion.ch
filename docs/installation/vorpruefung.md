@@ -12,7 +12,7 @@ Die App **atrion Pre-check** ist installiert (unter **Apps** nach *atrion Pre-ch
 
 ## Schritte
 
-1. Öffne auf der Startseite die App **Vorprüfung** (dunkles Symbol). Ist atrion schon installiert, öffnest du **Administration › Überwachung › Vorprüfung**.
+1. Öffne auf der Startseite die App **Vorprüfung** (dunkles Symbol).
 
     ![Öffne auf der Startseite die App Vorprüfung (dunkles Symbol)](../assets/screenshots/vorpruefung/01-startseite.png)
 
@@ -23,6 +23,10 @@ Die App **atrion Pre-check** ist installiert (unter **Apps** nach *atrion Pre-ch
 ## Ergebnis
 
 Steht oben «Diese Instanz ist bereit für atrion.», sind alle Punkte grün und du kannst die fehlenden Module und danach atrion installieren.
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160182?dnt=1&title=0&byline=0&portrait=0" title="Video: Vorprüfung" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

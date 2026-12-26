@@ -12,15 +12,19 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 
 ## Schritte
 
-1. Öffne **Administration › Zugriff › Verwaltungen**. Die Liste zeigt jede Verwaltung mit Code und Name.
+1. Öffne **Verwaltung › Mandate › Verwaltungen**. Die Liste zeigt jede Verwaltung mit Code und Name.
 
-    ![Öffne Administration › Zugriff › Verwaltungen](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Öffne Verwaltung › Mandate › Verwaltungen](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma, in den Reitern **Benutzer** und **Teams** wer für sie arbeitet und im Reiter **Übersetzungen** den Namen in allen Sprachen.
 
     ![Öffne eine Verwaltung](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160243?dnt=1&title=0&byline=0&portrait=0" title="Video: Verwaltungen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Hinweise
 
 - Jedes Mandat gehört zu genau einer Verwaltung. Gibt es nur eine, setzt atrion sie bei neuen Mandaten selbst ein.
-- Die Verwaltungen gehören zur Organisation deines Unternehmens. Sie bestimmen, wer welche Mandate sieht. Darum stehen sie unter **Zugriff** und nicht unter **Stammdaten**.
+- Die Verwaltungen gehören zur Organisation deines Unternehmens. Darum stehen sie in der App **Verwaltung** und nicht unter **Stammdaten**.

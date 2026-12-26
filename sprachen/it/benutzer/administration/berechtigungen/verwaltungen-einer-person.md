@@ -12,13 +12,17 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Accesso › Utenti**. L'elenco mostra ogni persona con le sue amministrazioni e i suoi team. Apri la persona.
+1. Apri **Autorizzazioni › Utenti**. L'elenco mostra ogni persona con le sue amministrazioni e i suoi team. Apri la persona.
 
-    ![Apri Amministrazione di sistema › Accesso › Utenti](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
+    ![Apri Autorizzazioni › Utenti](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
 2. Nella scheda **Amministrazioni** aggiungi o rimuovi amministrazioni, nella scheda **Team** i team. Salva con l'icona della nuvola.
 
     ![Le amministrazioni della persona nella scheda Amministrazioni](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250986?dnt=1&title=0&byline=0&portrait=0" title="Video: Amministrazioni e team di una persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Note
 

@@ -11,7 +11,7 @@ Toutes les opérations de l'API REST, par domaine. Chaque opération existe auss
 [**Mandats** Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate/index.md)
 [**Parties et affiliations** Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien/index.md)
 [**Contacts, adresses et relations** Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte/index.md)
-[**Gérances, équipes et utilisateurs** Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès).](berechtigungen/index.md)
+[**Gérances, équipes et utilisateurs** Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen/index.md)
 [**Loyers** Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation.](mietzinse/index.md)
 [**Documents et modèles** Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles.](dokumente/index.md)
 [**Import** Appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai.](import/index.md)

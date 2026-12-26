@@ -30,13 +30,13 @@ Il vérifie entre autres :
 
 ## Installation
 
-Cherchez *Contrôle préalable atrion* sous **Apps** et installez-la. L'app fonctionne sur toute base de données Odoo de version 20. Ensuite, l'app **Contrôle préalable** avec l'icône atrion sombre se trouve sur la page d'accueil. Dès qu'atrion est installé, elle se trouve sous **Administration › Surveillance › Contrôle préalable**.
+Cherchez *Contrôle préalable atrion* sous **Apps** et installez-la. L'app fonctionne sur toute base de données Odoo de version 20. Ensuite, l'app **Contrôle préalable** avec l'icône atrion sombre se trouve sur la page d'accueil.
 
 ## Fonctions
 
 | Fonction | Où |
 |---|---|
-| [Consulter le rapport](vorpruefung.md) | App **Contrôle préalable** sur la page d'accueil ; avec atrion **Administration › Surveillance › Contrôle préalable** |
+| [Consulter le rapport](vorpruefung.md) | App **Contrôle préalable** sur la page d'accueil |
 | Contrôler de nouveau après une modification | Bouton **Contrôler à nouveau** dans le rapport |
 | Installer les modules manquants | Bouton **Installer les modules manquants** dans le rapport ; l'audit vient toujours en premier |
 
@@ -46,4 +46,4 @@ Aucun.
 
 ## Droits
 
-Seule l'administration voit le **Contrôle préalable**. Il est masqué pour toutes les autres personnes.
+Seule l'administration voit l'app **Contrôle préalable**. Elle est masquée pour toutes les autres personnes.

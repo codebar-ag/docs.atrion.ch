@@ -12,9 +12,9 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
 ## Schritte
 
-1. Öffne **Administration › Überwachung › Audit › Protokolle**. Die Liste zeigt alle Einträge der letzten 7 Tage in einer Liste: **Änderungen**, **Ereignisse** wie Anmeldungen, **Jobs** (Läufe geplanter Aktionen) und **Sensible Lesezugriffe**. Jede Zeile hat Zeit, Art, Text, Ergebnis, Person und **Kanal**, zum Beispiel die Oberfläche, die API, MCP oder eine geplante Aktion. Mit den Filtern im Suchfeld wählst du die Arten, den Kanal, die Schwere oder den Zeitraum, und du gruppierst nach Art, Person, Modell oder Tag.
+1. Öffne **Audit › Protokolle**. Die Liste zeigt alle Einträge der letzten 7 Tage in einer Liste: **Änderungen**, **Ereignisse** wie Anmeldungen, **Jobs** (Läufe geplanter Aktionen) und **Sensible Lesezugriffe**. Jede Zeile hat Zeit, Art, Text, Ergebnis, Person und **Kanal**, zum Beispiel die Oberfläche, die API, MCP oder eine geplante Aktion. Mit den Filtern im Suchfeld wählst du die Arten, den Kanal, die Schwere oder den Zeitraum, und du gruppierst nach Art, Person, Modell oder Tag.
 
-    ![Öffne Administration › Überwachung › Audit › Protokolle](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Öffne Audit › Protokolle](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Öffne eine Änderung. Im Reiter **Alt/Neu** steht für jedes Feld der alte und der neue Wert. Mit **Datensatz öffnen** springst du zum geänderten Datensatz, mit **Anfrage öffnen** zur Anfrage, in der die Änderung geschah.
 

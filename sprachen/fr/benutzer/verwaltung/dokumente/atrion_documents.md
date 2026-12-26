@@ -25,13 +25,13 @@ L’application a besoin d’Odoo Enterprise avec l’application **Documents**.
 | [Trouver des documents](dokumente-finden.md) | Onglet **Documents** et **Rechercher un document** dans la barre du haut |
 | [Générer un document](dokument-erzeugen.md) | Bouton **Générer** dans l’onglet **Documents** |
 | [Modèles de documents](dokumentvorlagen.md) | Application **Documents**, **Modèles** |
-| [En-tête](briefkopf.md) | **Administration › Accès › Gérances**, onglet **En-tête** |
+| [En-tête](briefkopf.md) | **Gérance › Mandats › Gérances**, onglet **En-tête** |
 
 Les programmes connectés et les assistants d’IA travaillent avec les mêmes documents et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).
 
 ## Paramètres
 
-Les types de documents se trouvent sous **Administration › Données de base › Parc immobilier › Types de documents**, avec leur durée de conservation.
+Les types de documents se trouvent sous **Données de base › Parc immobilier › Types de documents**, avec leur durée de conservation.
 
 ## Droits
 

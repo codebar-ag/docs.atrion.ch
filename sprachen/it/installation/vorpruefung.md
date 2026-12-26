@@ -12,7 +12,7 @@ L'app **Verifica preliminare atrion** è installata (cerca *Verifica preliminare
 
 ## Passaggi
 
-1. Apri l'app **Verifica preliminare** (icona scura) sulla pagina iniziale. Se atrion è già installato, apri **Amministrazione di sistema › Monitoraggio › Verifica preliminare**.
+1. Apri l'app **Verifica preliminare** (icona scura) sulla pagina iniziale.
 
     ![Apri l'app Verifica preliminare (icona scura) sulla pagina iniziale](../assets/screenshots/vorpruefung/01-startseite.png)
 
@@ -23,6 +23,10 @@ L'app **Verifica preliminare atrion** è installata (cerca *Verifica preliminare
 ## Risultato
 
 Se in alto compare «Questa istanza è pronta per atrion.», tutti i punti sono verdi e puoi installare i moduli mancanti e poi atrion.
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251012?dnt=1&title=0&byline=0&portrait=0" title="Video: Verifica preliminare" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Note
 

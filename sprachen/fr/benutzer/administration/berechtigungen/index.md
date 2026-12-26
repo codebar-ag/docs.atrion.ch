@@ -1,10 +1,10 @@
 ---
-description: "Les autorisations dans atrion : créer des équipes et décider quelles personnes travaillent pour quelle gérance et voient ses mandats."
+description: "L'app Autorisations dans atrion : créer des équipes et décider quelles personnes travaillent pour quelle gérance et voient ses mandats."
 ---
 
 # Autorisations
 
-Les autorisations se trouvent sous **Administration › Accès** et ne sont ouvertes qu'à atrion Administrator. Vous y créez des équipes et décidez qui travaille pour quelle gérance et voit donc quels mandats.
+L'app **Autorisations** fait partie d'atrion et n'est ouverte qu'à atrion Administrator. Vous y créez des équipes et décidez qui travaille pour quelle gérance et voit donc quels mandats.
 
 <div class="atrion-karten" markdown>
 [**Qui voit quoi** Vérifier quels mandats une personne voit, gère seulement ou ne voit pas.](wer-sieht-was.md)

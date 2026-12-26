@@ -28,4 +28,4 @@ People with the **atrion User** or **atrion Administrator** role.
 
 - The list opens with the filter **Chosen mandates**: with a mandate chosen in the company switcher at the top right, it shows only the contacts of that mandate. A new contact does not belong to a mandate yet: remove the filter in the search with **×** to see everything.
 - The history on the right shows every change to the contact, for example when it joined a party.
-- The contacts in atrion are the same as in the other apps, for example in Accounting. In atrion you only see those that atrion manages. If you open such a contact in another app, it shows «This contact is managed in atrion.» at the top with the button **Open in atrion**: it shows the same contact in the atrion form, with parties, roles and history.
+- The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages. If you open such a contact in the **Contacts** app, it shows «This contact is managed in atrion.» at the top with the button **Open in atrion**: it shows the same contact in the atrion form, with parties, roles and history.
