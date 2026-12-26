@@ -1,0 +1,29 @@
+---
+description: "Riferimento dell'API di atrion: Documenti e modelli. Ogni operazione su una pagina propria."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Documenti e modelli
+
+Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.
+
+<div class="atrion-karten" markdown>
+[**document_search** `GET /documents` Cerca i documenti per filtro, testo libero e ordinamento.](document_search.md)
+[**document_create** `POST /documents` Crea un documento.](document_create.md)
+[**document_read** `GET /documents/{id}` Legge un documento tramite il suo id, con tutti i campi che l'API mostra.](document_read.md)
+[**document_update** `PATCH /documents/{id}` Modifica campi del documento.](document_update.md)
+[**document_add_signed** `POST /documents/{id}/add_signed` Aggiunge a un documento generato la scansione del documento firmato, con lo stesso riferimento.](document_add_signed.md)
+[**document_archive** `POST /documents/{id}/archive` Archivia un documento.](document_archive.md)
+[**document_download** `POST /documents/{id}/download` Restituisce il file di un documento, la versione attuale o quella generata da atrion, in base64.](document_download.md)
+[**document_link** `POST /documents/{id}/link` Collega un documento ad altri record del suo mandato, per es.](document_link.md)
+[**document_unlink** `POST /documents/{id}/unlink` Rimuove collegamenti di un documento.](document_unlink.md)
+[**document_generate** `POST /op/document.generate` Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, con il riferimento sulla pagina, il suo tipo e i record a cui appartiene.](document_generate.md)
+[**document_template_search** `GET /document_templates` Cerca i modelli di documenti per filtro, testo libero e ordinamento.](document_template_search.md)
+[**document_template_create** `POST /document_templates` Crea un modello di documento.](document_template_create.md)
+[**document_template_read** `GET /document_templates/{id}` Legge un modello di documento tramite il suo id, con tutti i campi che l'API mostra.](document_template_read.md)
+[**document_template_update** `PATCH /document_templates/{id}` Modifica campi del modello di documento.](document_template_update.md)
+[**document_template_archive** `POST /document_templates/{id}/archive` Archivia un modello di documento.](document_template_archive.md)
+[**document_template_preview** `POST /document_templates/{id}/preview` Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione rilasciata con un record e restituisce il PDF.](document_template_preview.md)
+[**document_template_release** `POST /document_templates/{id}/release` Rilascia il testo di lavoro di un modello: da ora i documenti nascono da esso.](document_template_release.md)
+[**document_template_placeholders** `POST /op/document_template.placeholders` Elenca i segnaposto che un modello per un tipo di record può usare.](document_template_placeholders.md)
+</div>

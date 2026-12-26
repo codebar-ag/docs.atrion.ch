@@ -28,8 +28,8 @@ Corrige la part, les dates ou le motif de fin d'une propriété d'objet saisie d
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `correction_note` | string | oui | Pourquoi la correction est faite. |
-| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
-| `date_start` | date |  | Début corrigé. |
-| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
 | `share` | number |  | Part corrigée. |
+| `date_start` | date |  | Début corrigé. |
+| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
+| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
+| `correction_note` | string | oui | Pourquoi la correction est faite. |

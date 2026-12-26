@@ -27,7 +27,7 @@ La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `mandate` | uuid |  | Uniquement ce mandat : son id. |
 | `kind` | string: `egid`, `ewid` |  | Uniquement les bâtiments (egid) ou uniquement les objets (ewid). |
 | `limit` | integer |  | Au plus ce nombre d'entrées. |
-| `mandate` | uuid |  | Uniquement ce mandat : son id. |
 | `offset` | integer |  | Ignorer ce nombre d'entrées. |

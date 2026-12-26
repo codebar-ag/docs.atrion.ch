@@ -28,6 +28,6 @@ Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. Nur atrion Administra
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date_end` | date | ja | Letzter Tag der Verwaltung. |
 | `termination_date` | date | ja | Tag, an dem gekündigt wurde. |
+| `date_end` | date | ja | Letzter Tag der Verwaltung. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | ja | Warum das Mandat endet: Id oder Code; unknown für importierte Altdaten. |

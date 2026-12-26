@@ -27,7 +27,7 @@ The check list of missing GWR ids: buildings without EGID and units without EWID
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `mandate` | uuid |  | Only this mandate: its id. |
 | `kind` | string: `egid`, `ewid` |  | Only buildings (egid) or only units (ewid). |
 | `limit` | integer |  | At most this many entries. |
-| `mandate` | uuid |  | Only this mandate: its id. |
 | `offset` | integer |  | Skip this many entries. |

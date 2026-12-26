@@ -44,6 +44,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Management units](organisation/verwaltungen.md) | **Administration › Access › Management units** |
 | [Creating a management unit](organisation/verwaltung-anlegen.md) | **Administration › Access › Management units › New** |
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
+| [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
 | [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit and in the property |

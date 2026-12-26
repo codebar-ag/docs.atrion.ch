@@ -1,0 +1,30 @@
+---
+description: "atrion API document_template_placeholders (POST /op/document_template.placeholders): Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_placeholders
+
+`POST /api/atrion/v1/op/document_template.placeholders`
+
+Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_template_placeholders` |
+| Droit | atrion User |
+| Type | lecture |
+| Opération | `document_template.placeholders` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | oui | Type d'enregistrement auquel le modèle est destiné. |

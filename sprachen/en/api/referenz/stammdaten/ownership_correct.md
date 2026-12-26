@@ -28,9 +28,9 @@ Corrects share, dates, lessor or end reason of an ownership captured wrongly, wi
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `correction_note` | string | yes | Why it is corrected. |
-| `date_end` | date or null |  | Corrected end; null makes it current again. |
-| `date_start` | date |  | Corrected start. |
-| `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
-| `is_lessor` | boolean |  | Corrected lessor. |
 | `share` | number |  | Corrected share. |
+| `date_start` | date |  | Corrected start. |
+| `date_end` | date or null |  | Corrected end; null makes it current again. |
+| `is_lessor` | boolean |  | Corrected lessor. |
+| `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
+| `correction_note` | string | yes | Why it is corrected. |

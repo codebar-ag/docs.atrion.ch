@@ -30,8 +30,8 @@ Changes fields of a industry or occupation. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `code` | string |  | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Sequence |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |

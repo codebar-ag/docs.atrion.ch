@@ -28,9 +28,9 @@ Corregge quota, date, locatore o motivo di fine di una proprietà registrata in 
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `correction_note` | string | sì | Perché viene corretto. |
-| `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
-| `date_start` | date |  | Inizio corretto. |
-| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
-| `is_lessor` | boolean |  | Locatore corretto. |
 | `share` | number |  | Quota corretta. |
+| `date_start` | date |  | Inizio corretto. |
+| `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
+| `is_lessor` | boolean |  | Locatore corretto. |
+| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
+| `correction_note` | string | sì | Perché viene corretto. |

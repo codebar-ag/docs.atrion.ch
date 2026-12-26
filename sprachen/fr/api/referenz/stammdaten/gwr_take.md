@@ -27,5 +27,5 @@ Reprend une proposition RegBL de la liste de contrôle : pour un bâtiment l'EGI
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `choice` | integer |  | L'EGID ou l'EWID à reprendre parmi les candidats ; par défaut le meilleur. |
 | `proposal` | uuid | oui | Id de la proposition, issu de gwr.missing. |
+| `choice` | integer |  | L'EGID ou l'EWID à reprendre parmi les candidats ; par défaut le meilleur. |

@@ -44,6 +44,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Gérances](organisation/verwaltungen.md) | **Administration › Accès › Gérances** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **Administration › Accès › Gérances › Nouveau** |
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
+| [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Numéros externes** de l'objet |
 | [Clés de répartition d'un objet : surface, quote-part, dérogations](bestand/index.md#cles) | Onglet **Clés** de l'objet et de l'immeuble |

@@ -28,8 +28,8 @@ Corregge motivo, inizio, fine prevista o «disponibile dal» di uno sfitto regis
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `available_from` | date o null |  | «Disponibile dal» corretto; null lo rimuove. |
-| `correction_note` | string | sì | Perché l'occupazione viene corretta. |
+| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motivo corretto: id o codice. |
 | `date_start` | date |  | Primo giorno corretto; l'occupazione precedente termina il giorno prima. |
 | `planned_end` | date o null |  | Fine prevista corretta; null la rimuove. |
-| `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motivo corretto: id o codice. |
+| `available_from` | date o null |  | «Disponibile dal» corretto; null lo rimuove. |
+| `correction_note` | string | sì | Perché l'occupazione viene corretta. |

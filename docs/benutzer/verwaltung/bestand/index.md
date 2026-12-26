@@ -25,9 +25,10 @@ Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit de
 
 Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Portfolio › Objekte**, wo du auch neue anlegst, im Entwurf und bei einer aktiven Liegenschaft. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Kennt das GWR die Wohnungen eines Gebäudes, legst du sie mit **Objekte aus dem GWR anlegen** auf einmal an (siehe [GWR](#gwr)). Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an.
 
-Was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt geben, führst du in eigenen Reitern des Objekts:
+Den Soll-Mietzins, was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt geben, führst du in eigenen Reitern des Objekts:
 
 <div class="atrion-karten" markdown>
+[**Soll-Mietzins** Nettomiete und Nebenkosten je Objekt, für viele Objekte auf einmal und als Liste.](soll-mietzins.md)
 [**Objekt für den Mietvertrag** Bezeichnung, Nebenräume, Mitbenützung und Notiz für den Mietvertrag.](objekt-mietvertrag.md)
 [**Externe Nummern** Nummern der Ablesefirma, für Strom, Gas, Wasser und die Glasfaserdose (OTO).](externe-nummern.md)
 </div>

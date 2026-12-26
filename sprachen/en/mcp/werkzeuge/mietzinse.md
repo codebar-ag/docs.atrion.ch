@@ -1,0 +1,21 @@
+---
+description: "atrion MCP tools for Rents: every tool with type, right and link to the REST operation."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Rents
+
+Target rents of the units, the reference interest rate and the consumer price index. The input fields are on the linked REST page.
+
+| Tool | Type | Right | What it does |
+|---|---|---|---|
+| `target_rent_correct` | writing | atrion User | Corrects the dates or amounts of a target rent captured wrongly, with a required note. ([REST](../../api/referenz/mietzinse/target_rent_correct.md)) |
+| `target_rent_create` | writing | atrion User | Creates a target rent. ([REST](../../api/referenz/mietzinse/target_rent_create.md)) |
+| `target_rent_create_many` | writing | atrion User | Creates up to 500 target rents in one go, all or none, e.g. ([REST](../../api/referenz/mietzinse/target_rent_create_many.md)) |
+| `target_rent_end` | writing | atrion User | Ends a target rent without a new one, e.g. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
+| `target_rent_read` | reading | atrion User | Reads one target rent by its id with all fields the API shows. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
+| `target_rent_search` | reading | atrion User | Searches target rents by filter, free text and sort. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |
+| `reference_rate_read` | reading | atrion User | Reads one mortgage reference interest rate by its id with all fields the API shows. ([REST](../../api/referenz/mietzinse/reference_rate_read.md)) |
+| `reference_rate_search` | reading | atrion User | Searches reference rates by filter, free text and sort. ([REST](../../api/referenz/mietzinse/reference_rate_search.md)) |
+| `price_index_read` | reading | atrion User | Reads one consumer price index (LIK) by its id with all fields the API shows. ([REST](../../api/referenz/mietzinse/price_index_read.md)) |
+| `price_index_search` | reading | atrion User | Searches price indexes by filter, free text and sort. ([REST](../../api/referenz/mietzinse/price_index_search.md)) |

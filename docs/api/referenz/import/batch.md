@@ -27,5 +27,5 @@ Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlg
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `dry_run_session` | string |  | Nur mit dry_run: derselbe Schlüssel in jedem Sammelaufruf eines Testlaufs. Ein späterer Sammelaufruf erkennt dann die Kontakte als Dubletten, die ein früherer angelegt hätte. |
 | `entries` | Liste von object | ja |  |
+| `dry_run_session` | string |  | Nur mit dry_run: derselbe Schlüssel in jedem Sammelaufruf eines Testlaufs. Ein späterer Sammelaufruf erkennt dann die Kontakte als Dubletten, die ein früherer angelegt hätte. |

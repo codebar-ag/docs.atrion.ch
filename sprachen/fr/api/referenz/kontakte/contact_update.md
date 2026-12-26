@@ -29,50 +29,50 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `academic_title` | string |  | Par exemple Dr ou Prof. |
-| `address_block_manual` | boolean |  | Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
-| `bank_accounts` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
-| `business_uid` | string |  | Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. |
-| `canton` | Valeur : id ou code |  | Statut |
-| `canton_of_origin` | Valeur : id ou code |  | Canton d'origine |
-| `care_of` | string |  | c/o |
-| `city` | string |  | Localité |
-| `commercial_register` | string |  | Par exemple CH-020.3.012.345-6. |
 | `communications` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `bank_accounts` | Liste de object |  | La liste complète : les entrées avec id sont modifiées, celles sans id ajoutées, celles manquantes archivées. |
+| `name` | string |  | Nom complet ; pour les personnes, composé du prénom et du nom s'il est omis. |
 | `company` | Valeur : id ou code |  | Entreprise dont cette personne est l'interlocuteur. |
-| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
+| `search_key` | string |  | Nom court pour trouver rapidement le contact. |
+| `first_name` | string |  | Prénom |
+| `last_name` | string |  | Nom |
+| `name_addition` | string |  | Ligne supplémentaire dans le bloc d'adresse. |
+| `nickname` | string |  | Nom sous lequel la personne est connue (eCH-0011 callName). |
+| `academic_title` | string |  | Par exemple Dr ou Prof. |
+| `industry` | Valeur : id ou code |  | Branche ou profession : id ou code de res.partner.industry (données de base). |
+| `gender` | Valeur : id ou code (`male`, `female`, `other`) |  | Sexe |
 | `date_of_birth` | date |  | Date de naissance |
 | `date_of_death` | date |  | Date de décès |
-| `email` | string |  | Adresse e-mail principale, enregistrée en minuscules ; les autres dans communications. |
-| `employer` | string |  | Employeur |
-| `first_name` | string |  | Prénom |
-| `gender` | Valeur : id ou code (`male`, `female`, `other`) |  | Sexe |
-| `house_number` | string |  | Maison |
-| `house_number_suffix` | string |  | Par exemple a dans 12a. |
-| `import_internal_key` | string |  | Clé d'import interne |
-| `import_reference` | string |  | Ancien numéro |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
-| `industry` | Valeur : id ou code |  | Branche ou profession : id ou code de res.partner.industry (données de base). |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
-| `last_name` | string |  | Nom |
-| `legal_form` | Valeur : id ou code (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Forme juridique |
-| `marital_status` | Valeur : id ou code (`single`, `married`, `widowed`, `divorced`, `unmarried`, `registered_partnership`, `dissolved_partnership`, `unknown`) |  | État civil |
-| `name` | string |  | Nom complet ; pour les personnes, composé du prénom et du nom s'il est omis. |
-| `name_addition` | string |  | Ligne supplémentaire dans le bloc d'adresse. |
 | `nationality` | Valeur : id ou code |  | Nationalité : id ou code ISO 3166 du pays, p. ex. CH. |
-| `nickname` | string |  | Nom sous lequel la personne est connue (eCH-0011 callName). |
-| `note` | string |  | Notes |
-| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
-| `occupation` | string |  | Poste |
-| `phone` | string |  | Numéro de téléphone principal, enregistré en E.164 (selon le pays du contact) ; les autres dans communications. |
 | `place_of_origin` | string |  | Pour les citoyens suisses ; plusieurs séparés par des virgules, le canton d'origine se rapporte au premier. |
-| `po_box` | string |  | Numéro de la case postale. |
+| `canton_of_origin` | Valeur : id ou code |  | Canton d'origine |
+| `marital_status` | Valeur : id ou code (`single`, `married`, `widowed`, `divorced`, `unmarried`, `registered_partnership`, `dissolved_partnership`, `unknown`) |  | État civil |
+| `occupation` | string |  | Poste |
+| `employer` | string |  | Employeur |
 | `residence_permit` | Valeur : id ou code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Autorisation de séjour |
 | `residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
-| `search_key` | string |  | Nom court pour trouver rapidement le contact. |
-| `street` | string |  | Nom de rue |
-| `street2` | string |  | Rue 2 |
-| `tags` | Liste de Valeur : id ou code |  | Étiquettes |
+| `legal_form` | Valeur : id ou code (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Forme juridique |
+| `business_uid` | string |  | Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. |
 | `vat_number` | string |  | Vous pouvez utiliser '/' pour indiquer que le client ne possède pas de numéro d'identification fiscale. |
+| `commercial_register` | string |  | Par exemple CH-020.3.012.345-6. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
+| `tags` | Liste de Valeur : id ou code |  | Étiquettes |
+| `note` | string |  | Notes |
+| `email` | string |  | Adresse e-mail principale, enregistrée en minuscules ; les autres dans communications. |
+| `phone` | string |  | Numéro de téléphone principal, enregistré en E.164 (selon le pays du contact) ; les autres dans communications. |
 | `website` | string |  | Site web principal ; les autres dans communications. |
+| `street` | string |  | Nom de rue |
+| `house_number` | string |  | Maison |
+| `house_number_suffix` | string |  | Par exemple a dans 12a. |
+| `street2` | string |  | Rue 2 |
 | `zip` | string |  | NPA |
+| `city` | string |  | Localité |
+| `canton` | Valeur : id ou code |  | Statut |
+| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
+| `care_of` | string |  | c/o |
+| `po_box` | string |  | Numéro de la case postale. |
+| `address_block_manual` | boolean |  | Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
+| `import_internal_key` | string |  | Clé d'import interne |
+| `import_reference` | string |  | Ancien numéro |

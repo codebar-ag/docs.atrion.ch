@@ -1,0 +1,34 @@
+---
+description: "atrion API document_template_preview (POST /document_templates/{id}/preview): Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_preview
+
+`POST /api/atrion/v1/document_templates/{id}/preview`
+
+Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version validée avec un enregistrement et renvoie le PDF. N'enregistre rien ; document.generate crée et classe un document.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_template_preview` |
+| Droit | atrion User |
+| Type | lecture |
+| Opération | `document_template.preview` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `record` | string | oui | Id de l'enregistrement qui le remplit : un mandat, un immeuble, un objet ou une partie, selon le modèle. |
+| `language` | string: `de`, `fr` |  | Par défaut : la langue de la partie ou du mandat. |
+| `mandate` | uuid |  | Mandat dont il porte l'en-tête ; nécessaire seulement pour un modèle destiné à une partie. |
+| `released` | boolean |  | True : la version validée au lieu du texte de travail. |

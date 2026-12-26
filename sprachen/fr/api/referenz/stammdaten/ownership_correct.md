@@ -28,9 +28,9 @@ Corrige la part, les dates, le bailleur ou le motif de fin d'une propriété sai
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `correction_note` | string | oui | Pourquoi la correction est faite. |
-| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
-| `date_start` | date |  | Début corrigé. |
-| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
-| `is_lessor` | boolean |  | Bailleur corrigé. |
 | `share` | number |  | Part corrigée. |
+| `date_start` | date |  | Début corrigé. |
+| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
+| `is_lessor` | boolean |  | Bailleur corrigé. |
+| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
+| `correction_note` | string | oui | Pourquoi la correction est faite. |

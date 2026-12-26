@@ -27,5 +27,5 @@ The entries run in order, each in its own savepoint: a failed entry does not sto
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `dry_run_session` | string |  | Only with dry_run: the same key in every batch of one test run. A later batch then finds as duplicates the contacts an earlier one would have created. |
 | `entries` | List of object | yes |  |
+| `dry_run_session` | string |  | Only with dry_run: the same key in every batch of one test run. A later batch then finds as duplicates the contacts an earlier one would have created. |

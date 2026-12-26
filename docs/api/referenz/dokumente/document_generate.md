@@ -1,0 +1,34 @@
+---
+description: "atrion API document_generate (POST /op/document.generate): Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/A ab, mit der …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_generate
+
+`POST /api/atrion/v1/op/document.generate`
+
+Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/A ab, mit der Referenz auf der Seite, seiner Art und den Datensätzen, zu denen es gehört. Abgelehnt, solange ein Platzhalter keinen Wert hat; document_template.preview mit released zeigt es vorher. Danach ändert es sich nie.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `document_generate` |
+| Recht | atrion User |
+| Art | schreibend |
+| Operation | `document.generate` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `template` | uuid | ja | Freigegebene Vorlage; ihre Dokumentart und ihr Layout gelten. |
+| `record` | string | ja | Id des Datensatzes, für den es entsteht: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt oder eine Partei. |
+| `language` | string: `de`, `fr` |  | Standard: die Sprache der Partei oder des Mandats. |
+| `date` | date |  | Datum des Dokuments; Standard heute. |
+| `mandate` | uuid |  | Mandat, zu dem das Dokument einer Partei gehört und dessen Briefkopf es bekommt; bei einer Partei Pflicht. |

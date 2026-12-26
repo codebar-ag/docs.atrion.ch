@@ -29,10 +29,10 @@ description: "atrion API relation_update (PATCH /relations/{id}): Ändert Felder
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `reference` | string |  | Grundlage, z. B. KESB-Entscheid vom 12.02.2027 oder Vollmacht vom 10.05.2024. |
+| `note` | string |  | Notiz |
 | `correspondence_to` | string: `person`, `representative`, `both` |  | Wer die Post des Kontakts bekommt: person, representative oder both; Standard aus der Art. |
+| `scope` | string: `post`, `legal` |  | post (nur Post) oder legal (vertritt rechtlich); Standard aus der Art. Nur zur Information. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `note` | string |  | Notiz |
-| `reference` | string |  | Grundlage, z. B. KESB-Entscheid vom 12.02.2027 oder Vollmacht vom 10.05.2024. |
-| `scope` | string: `post`, `legal` |  | post (nur Post) oder legal (vertritt rechtlich); Standard aus der Art. Nur zur Information. |

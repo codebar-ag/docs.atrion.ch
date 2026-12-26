@@ -1,0 +1,21 @@
+---
+description: "atrion API reference: Rents. Every operation on a page of its own."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Rents
+
+Target rents of the units, the reference interest rate and the consumer price index.
+
+<div class="atrion-karten" markdown>
+[**target_rent_create_many** `POST /op/target_rent.create_many` Creates up to 500 target rents in one go, all or none, e.g.](target_rent_create_many.md)
+[**target_rent_search** `GET /target_rents` Searches target rents by filter, free text and sort.](target_rent_search.md)
+[**target_rent_create** `POST /target_rents` Creates a target rent.](target_rent_create.md)
+[**target_rent_read** `GET /target_rents/{id}` Reads one target rent by its id with all fields the API shows.](target_rent_read.md)
+[**target_rent_correct** `POST /target_rents/{id}/correct` Corrects the dates or amounts of a target rent captured wrongly, with a required note.](target_rent_correct.md)
+[**target_rent_end** `POST /target_rents/{id}/end` Ends a target rent without a new one, e.g.](target_rent_end.md)
+[**reference_rate_search** `GET /reference_rates` Searches reference rates by filter, free text and sort.](reference_rate_search.md)
+[**reference_rate_read** `GET /reference_rates/{id}` Reads one mortgage reference interest rate by its id with all fields the API shows.](reference_rate_read.md)
+[**price_index_search** `GET /price_indexes` Searches price indexes by filter, free text and sort.](price_index_search.md)
+[**price_index_read** `GET /price_indexes/{id}` Reads one consumer price index (LIK) by its id with all fields the API shows.](price_index_read.md)
+</div>

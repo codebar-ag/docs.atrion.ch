@@ -1,0 +1,25 @@
+---
+description: "atrion API document_template_archive (POST /document_templates/{id}/archive): Archivia un modello di documento."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_archive
+
+`POST /api/atrion/v1/document_templates/{id}/archive`
+
+Archivia un modello di documento. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_template_archive` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `document_template.archive` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |

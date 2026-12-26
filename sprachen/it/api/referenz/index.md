@@ -12,6 +12,8 @@ Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come
 [**Parti e appartenenze** Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.](parteien/index.md)
 [**Contatti, indirizzi e relazioni** Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.](kontakte/index.md)
 [**Amministrazioni, team e utenti** Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).](berechtigungen/index.md)
+[**Pigioni** Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.](mietzinse/index.md)
+[**Documenti e modelli** Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.](dokumente/index.md)
 [**Importazione** Chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.](import/index.md)
 [**Dati di base** Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten/index.md)
 </div>

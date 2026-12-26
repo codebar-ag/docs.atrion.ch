@@ -27,5 +27,5 @@ description: "atrion API gwr_take (POST /op/gwr.take): Übernimmt einen GWR-Vors
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `choice` | integer |  | Die zu übernehmende EGID oder EWID unter den Kandidaten; Standard die beste. |
 | `proposal` | uuid | ja | Id des Vorschlags, aus gwr.missing. |
+| `choice` | integer |  | Die zu übernehmende EGID oder EWID unter den Kandidaten; Standard die beste. |

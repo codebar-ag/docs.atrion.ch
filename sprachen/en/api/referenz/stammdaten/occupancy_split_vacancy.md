@@ -28,8 +28,8 @@ Changes the vacancy of a unit from a day: the vacancy of that day ends the day b
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `available_from` | date |  | From when the unit can be let. |
 | `date_start` | date | yes | First day of the new vacancy; may lie in the future. |
-| `note` | string |  | Note on the new vacancy. |
-| `planned_end` | date |  | The new vacancy is planned until then, e.g. renovation until 30 June. |
 | `vacancy_reason` | Value: id or code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | yes | Reason of the new vacancy: id or code, e.g. renovation. |
+| `planned_end` | date |  | The new vacancy is planned until then, e.g. renovation until 30 June. |
+| `available_from` | date |  | From when the unit can be let. |
+| `note` | string |  | Note on the new vacancy. |

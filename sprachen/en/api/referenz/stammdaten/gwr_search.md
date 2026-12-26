@@ -28,6 +28,6 @@ Searches the federal register of buildings and dwellings (GWR) by EGID, or by st
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `egid` | integer |  | EGID; the address is not looked at then. |
-| `house_number` | string |  | House number. |
 | `street` | string |  | Street without the house number. |
+| `house_number` | string |  | House number. |
 | `zip` | string |  | Postcode. |

@@ -27,8 +27,8 @@ Findet vor dem Anlegen mögliche Duplikate: Kontakte über den normalisierten Na
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `business_uid` | string |  | UID, grenzt den Namensvergleich ein. |
-| `date_of_birth` | date |  | Geburtsdatum, grenzt den Namensvergleich ein. |
-| `member_ids` | Liste von Wert: Id oder Code |  | Ids von Kontakten: findet Gemeinschaften mit genau diesen aktuellen Mitgliedern. |
 | `name` | string |  | Name einer Person oder Firma. |
 | `zip` | string |  | PLZ, grenzt den Namensvergleich ein. |
+| `date_of_birth` | date |  | Geburtsdatum, grenzt den Namensvergleich ein. |
+| `business_uid` | string |  | UID, grenzt den Namensvergleich ein. |
+| `member_ids` | Liste von Wert: Id oder Code |  | Ids von Kontakten: findet Gemeinschaften mit genau diesen aktuellen Mitgliedern. |

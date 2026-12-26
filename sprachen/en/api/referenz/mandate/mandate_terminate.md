@@ -28,6 +28,6 @@ Terminates an active mandate: it stays active until date_end. Only atrion Admini
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date_end` | date | yes | Last day of the management. |
 | `termination_date` | date | yes | Day the termination was given. |
+| `date_end` | date | yes | Last day of the management. |
 | `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | yes | Why the mandate ends: id or code; unknown for imported legacy data. |

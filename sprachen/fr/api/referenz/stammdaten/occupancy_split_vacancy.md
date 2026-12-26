@@ -28,8 +28,8 @@ Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se ter
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `available_from` | date |  | Date à partir de laquelle l'objet peut être loué. |
 | `date_start` | date | oui | Premier jour de la nouvelle vacance ; peut se situer dans le futur. |
-| `note` | string |  | Note sur la nouvelle vacance. |
-| `planned_end` | date |  | La nouvelle vacance est prévue jusque-là, p. ex. rénovation jusqu'au 30 juin. |
 | `vacancy_reason` | Valeur : id ou code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | oui | Motif de la nouvelle vacance : id ou code, p. ex. renovation. |
+| `planned_end` | date |  | La nouvelle vacance est prévue jusque-là, p. ex. rénovation jusqu'au 30 juin. |
+| `available_from` | date |  | Date à partir de laquelle l'objet peut être loué. |
+| `note` | string |  | Note sur la nouvelle vacance. |

@@ -161,6 +161,27 @@ BEGRIFFE = {
     "owner of a unit": {"de": ("einen Eigentümer eines Objekts", "des Eigentümers eines Objekts", "Eigentümer eines Objekts", "Eigentümer der Objekte"),
                         "fr": ("un propriétaire d'un objet", "du propriétaire d'un objet", "propriétaire d'un objet", "les propriétaires des objets"),
                         "it": ("un proprietario di un oggetto", "del proprietario di un oggetto", "proprietario di un oggetto", "i proprietari degli oggetti")},
+    "document": {"de": ('ein Dokument', 'des Dokuments', 'Dokument', 'Dokumente'),
+        "fr": ('un document', 'du document', 'document', 'les documents'),
+        "it": ('un documento', 'del documento', 'documento', 'i documenti')},
+    "document template": {"de": ('eine Dokumentvorlage', 'der Dokumentvorlage', 'Dokumentvorlage', 'Dokumentvorlagen'),
+        "fr": ('un modèle de document', 'du modèle de document', 'modèle de document', 'les modèles de documents'),
+        "it": ('un modello di documento', 'del modello di documento', 'modello di documento', 'i modelli di documenti')},
+    "document type": {"de": ('eine Dokumentart', 'der Dokumentart', 'Dokumentart', 'Dokumentarten'),
+        "fr": ('un type de document', 'du type de document', 'type de document', 'les types de documents'),
+        "it": ('un tipo di documento', 'del tipo di documento', 'tipo di documento', 'i tipi di documento')},
+    "target rent": {"de": ('einen Soll-Mietzins', 'des Soll-Mietzinses', 'Soll-Mietzins', 'Soll-Mietzinse'),
+        "fr": ('un loyer théorique', 'du loyer théorique', 'loyer théorique', 'les loyers théoriques'),
+        "it": ('una pigione teorica', 'della pigione teorica', 'pigione teorica', 'le pigioni teoriche')},
+    "rent component": {"de": ('eine Mietzinskomponente', 'der Mietzinskomponente', 'Mietzinskomponente', 'Mietzinskomponenten'),
+        "fr": ('une composante du loyer', 'de la composante du loyer', 'composante du loyer', 'les composantes du loyer'),
+        "it": ('una componente della pigione', 'della componente della pigione', 'componente della pigione', 'le componenti della pigione')},
+    "mortgage reference interest rate": {"de": ('einen Referenzzinssatz', 'des Referenzzinssatzes', 'Referenzzinssatz', 'Referenzzinssätze'),
+        "fr": ("un taux d'intérêt de référence", "du taux d'intérêt de référence", "taux d'intérêt de référence", "les taux d'intérêt de référence"),
+        "it": ('un tasso di riferimento', 'del tasso di riferimento', 'tasso di riferimento', 'i tassi di riferimento')},
+    "consumer price index (LIK)": {"de": ('einen Wert des Landesindex der Konsumentenpreise', 'des Landesindex der Konsumentenpreise', 'Landesindex der Konsumentenpreise', 'Werte des Landesindex der Konsumentenpreise'),
+        "fr": ("une valeur de l'indice des prix à la consommation", "de l'indice des prix à la consommation", 'indice des prix à la consommation', "les valeurs de l'indice des prix à la consommation"),
+        "it": ("un valore dell'indice dei prezzi al consumo", "dell'indice dei prezzi al consumo", 'indice dei prezzi al consumo', "i valori dell'indice dei prezzi al consumo")},
 }
 # Mehrzahl in "Searches … by filter" → Begriff
 MEHRZAHL = {
@@ -185,6 +206,9 @@ MEHRZAHL = {
     "master mortgage types": "kind of mortgage",
     "master allocation keys": "allocation key",
     "unit ownerships": "owner of a unit",
+    "documents": "document", "document templates": "document template", "document types": "document type",
+    "target rents": "target rent", "master rent components": "rent component",
+    "reference rates": "mortgage reference interest rate", "price indexes": "consumer price index (LIK)",
 }
 _B = "|".join(sorted((re.escape(b) for b in BEGRIFFE), key=len, reverse=True))
 _M = "|".join(sorted((re.escape(b) for b in MEHRZAHL), key=len, reverse=True))

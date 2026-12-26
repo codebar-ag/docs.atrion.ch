@@ -1,0 +1,34 @@
+---
+description: "atrion API document_template_preview (POST /document_templates/{id}/preview): Riempie il testo di lavoro di un modello, anche di una bozza, o la sua …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_preview
+
+`POST /api/atrion/v1/document_templates/{id}/preview`
+
+Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione rilasciata con un record e restituisce il PDF. Non salva nulla; document.generate crea e archivia un documento.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_template_preview` |
+| Diritto | atrion User |
+| Tipo | lettura |
+| Operazione | `document_template.preview` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `record` | string | sì | Id del record che lo riempie: un mandato, un immobile, un oggetto o una parte, secondo il modello. |
+| `language` | string: `de`, `fr` |  | Predefinita: la lingua della parte o del mandato. |
+| `mandate` | uuid |  | Mandato di cui porta la carta intestata; necessario solo per un modello per una parte. |
+| `released` | boolean |  | True: la versione rilasciata invece del testo di lavoro. |
