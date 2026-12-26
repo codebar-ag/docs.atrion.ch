@@ -29,6 +29,6 @@ Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegeben
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `record` | string | ja | Id des Datensatzes, der sie füllt: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt oder eine Partei. |
-| `language` | string: `de`, `fr` |  | Standard: die Sprache der Partei oder des Mandats. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Standard: die Sprache der Partei oder des Mandats. |
 | `mandate` | uuid |  | Mandat, dessen Briefkopf es bekommt; nur bei einer Vorlage für eine Partei nötig. |
 | `released` | boolean |  | True: die freigegebene Version statt des Arbeitstexts. |

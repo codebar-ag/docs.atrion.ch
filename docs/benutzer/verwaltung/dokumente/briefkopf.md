@@ -20,5 +20,5 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Was leer bleibt, übernimmt atrion aus der Adresse der Verwaltung. Ohne Logo steht dort ihr Name.
 - Mit einem Logo als SVG bleibt der Druck am schärfsten; PNG und JPEG gehen auch.
-- Drucke vor dem ersten Versand einen Brief und prüfe, ob die Adresse im Fenster deiner Couverts steht.
+- Die Adresse steht dort, wo die üblichen C5-Couverts mit Fenster von 100 × 45 mm und 100 × 50 mm sie zeigen, auch wenn das Blatt verrutscht. Drucke vor dem ersten Versand einen Brief und prüfe, ob die Adresse im Fenster deiner Couverts steht.
 - Dokumente, die schon abgelegt sind, behalten ihren Briefkopf.

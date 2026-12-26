@@ -37,3 +37,7 @@ Changes fields of a document template. Fields left out stay as they are.
 | `body_de` | string |  | German text as HTML. Placeholder: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; section shown only when KEY has a value or holds: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Keys: document_template.placeholders. |
 | `subject_fr` | string |  | Title in French; without it the name. |
 | `body_fr` | string |  | French text as HTML; when empty, the German one is used. |
+| `subject_it` | string |  | Title in Italian; without it the name. |
+| `body_it` | string |  | Italian text as HTML; when empty, the German one is used. |
+| `subject_en` | string |  | Title in English; without it the name. |
+| `body_en` | string |  | English text as HTML; when empty, the German one is used. |

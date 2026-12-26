@@ -25315,6 +25315,54 @@
                }
               ]
              },
+             "subject_it": {
+              "title": "Subject (Italian)",
+              "description": "Title in Italian; without it the name.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "body_it": {
+              "title": "Text (Italian)",
+              "description": "Italian text as HTML; when empty, the German one is used.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "subject_en": {
+              "title": "Subject (English)",
+              "description": "Title in English; without it the name.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "body_en": {
+              "title": "Text (English)",
+              "description": "English text as HTML; when empty, the German one is used.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "active": {
               "type": "boolean",
               "title": "Active",
@@ -25345,6 +25393,10 @@
              "body_de",
              "subject_fr",
              "body_fr",
+             "subject_it",
+             "body_it",
+             "subject_en",
+             "body_en",
              "active"
             ]
            },
@@ -25561,6 +25613,26 @@
           "type": "string",
           "title": "Text (French)",
           "description": "French text as HTML; when empty, the German one is used."
+         },
+         "subject_it": {
+          "type": "string",
+          "title": "Subject (Italian)",
+          "description": "Title in Italian; without it the name."
+         },
+         "body_it": {
+          "type": "string",
+          "title": "Text (Italian)",
+          "description": "Italian text as HTML; when empty, the German one is used."
+         },
+         "subject_en": {
+          "type": "string",
+          "title": "Subject (English)",
+          "description": "Title in English; without it the name."
+         },
+         "body_en": {
+          "type": "string",
+          "title": "Text (English)",
+          "description": "English text as HTML; when empty, the German one is used."
          }
         },
         "additionalProperties": false,
@@ -25791,6 +25863,54 @@
             }
            ]
           },
+          "subject_it": {
+           "title": "Subject (Italian)",
+           "description": "Title in Italian; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_it": {
+           "title": "Text (Italian)",
+           "description": "Italian text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "subject_en": {
+           "title": "Subject (English)",
+           "description": "Title in English; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_en": {
+           "title": "Text (English)",
+           "description": "English text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "active": {
            "type": "boolean",
            "title": "Active",
@@ -25821,6 +25941,10 @@
           "body_de",
           "subject_fr",
           "body_fr",
+          "subject_it",
+          "body_it",
+          "subject_en",
+          "body_en",
           "active"
          ]
         }
@@ -26089,6 +26213,54 @@
             }
            ]
           },
+          "subject_it": {
+           "title": "Subject (Italian)",
+           "description": "Title in Italian; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_it": {
+           "title": "Text (Italian)",
+           "description": "Italian text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "subject_en": {
+           "title": "Subject (English)",
+           "description": "Title in English; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_en": {
+           "title": "Text (English)",
+           "description": "English text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "active": {
            "type": "boolean",
            "title": "Active",
@@ -26119,6 +26291,10 @@
           "body_de",
           "subject_fr",
           "body_fr",
+          "subject_it",
+          "body_it",
+          "subject_en",
+          "body_en",
           "active"
          ]
         }
@@ -26309,6 +26485,26 @@
           "type": "string",
           "title": "Text (French)",
           "description": "French text as HTML; when empty, the German one is used."
+         },
+         "subject_it": {
+          "type": "string",
+          "title": "Subject (Italian)",
+          "description": "Title in Italian; without it the name."
+         },
+         "body_it": {
+          "type": "string",
+          "title": "Text (Italian)",
+          "description": "Italian text as HTML; when empty, the German one is used."
+         },
+         "subject_en": {
+          "type": "string",
+          "title": "Subject (English)",
+          "description": "Title in English; without it the name."
+         },
+         "body_en": {
+          "type": "string",
+          "title": "Text (English)",
+          "description": "English text as HTML; when empty, the German one is used."
          }
         },
         "additionalProperties": false
@@ -26546,6 +26742,54 @@
               }
              ]
             },
+            "subject_it": {
+             "title": "Subject (Italian)",
+             "description": "Title in Italian; without it the name.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "body_it": {
+             "title": "Text (Italian)",
+             "description": "Italian text as HTML; when empty, the German one is used.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "subject_en": {
+             "title": "Subject (English)",
+             "description": "Title in English; without it the name.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "body_en": {
+             "title": "Text (English)",
+             "description": "English text as HTML; when empty, the German one is used.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "active": {
              "type": "boolean",
              "title": "Active",
@@ -26576,6 +26820,10 @@
             "body_de",
             "subject_fr",
             "body_fr",
+            "subject_it",
+            "body_it",
+            "subject_en",
+            "body_en",
             "active"
            ]
           },
@@ -26849,6 +27097,54 @@
             }
            ]
           },
+          "subject_it": {
+           "title": "Subject (Italian)",
+           "description": "Title in Italian; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_it": {
+           "title": "Text (Italian)",
+           "description": "Italian text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "subject_en": {
+           "title": "Subject (English)",
+           "description": "Title in English; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_en": {
+           "title": "Text (English)",
+           "description": "English text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "active": {
            "type": "boolean",
            "title": "Active",
@@ -26879,6 +27175,10 @@
           "body_de",
           "subject_fr",
           "body_fr",
+          "subject_it",
+          "body_it",
+          "subject_en",
+          "body_en",
           "active"
          ]
         }
@@ -26943,11 +27243,15 @@
           "type": "string",
           "enum": [
            "de",
-           "fr"
+           "fr",
+           "it",
+           "en"
           ],
           "x-atrion-labels": {
            "de": "de",
-           "fr": "fr"
+           "fr": "fr",
+           "it": "it",
+           "en": "en"
           },
           "description": "Default: the language of the party or the mandate."
          },
@@ -27017,11 +27321,15 @@
            "type": "string",
            "enum": [
             "de",
-            "fr"
+            "fr",
+            "it",
+            "en"
            ],
            "x-atrion-labels": {
             "de": "de",
-            "fr": "fr"
+            "fr": "fr",
+            "it": "it",
+            "en": "en"
            },
            "description": "Language of the text used."
           },
@@ -27305,6 +27613,54 @@
             }
            ]
           },
+          "subject_it": {
+           "title": "Subject (Italian)",
+           "description": "Title in Italian; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_it": {
+           "title": "Text (Italian)",
+           "description": "Italian text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "subject_en": {
+           "title": "Subject (English)",
+           "description": "Title in English; without it the name.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "body_en": {
+           "title": "Text (English)",
+           "description": "English text as HTML; when empty, the German one is used.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "active": {
            "type": "boolean",
            "title": "Active",
@@ -27335,6 +27691,10 @@
           "body_de",
           "subject_fr",
           "body_fr",
+          "subject_it",
+          "body_it",
+          "subject_en",
+          "body_en",
           "active"
          ]
         }
@@ -28255,11 +28615,15 @@
                 "type": "string",
                 "enum": [
                  "de",
-                 "fr"
+                 "fr",
+                 "it",
+                 "en"
                 ],
                 "x-atrion-labels": {
                  "de": "German",
-                 "fr": "French"
+                 "fr": "French",
+                 "it": "Italian",
+                 "en": "English"
                 }
                },
                {
@@ -28875,11 +29239,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -29302,11 +29670,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -29864,11 +30236,15 @@
                "type": "string",
                "enum": [
                 "de",
-                "fr"
+                "fr",
+                "it",
+                "en"
                ],
                "x-atrion-labels": {
                 "de": "German",
-                "fr": "French"
+                "fr": "French",
+                "it": "Italian",
+                "en": "English"
                }
               },
               {
@@ -30322,11 +30698,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -30749,11 +31129,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -31370,11 +31754,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -31852,11 +32240,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {
@@ -60398,11 +60790,15 @@
           "type": "string",
           "enum": [
            "de",
-           "fr"
+           "fr",
+           "it",
+           "en"
           ],
           "x-atrion-labels": {
            "de": "de",
-           "fr": "fr"
+           "fr": "fr",
+           "it": "it",
+           "en": "en"
           },
           "description": "Default: the language of the party or the mandate."
          },
@@ -60576,11 +60972,15 @@
              "type": "string",
              "enum": [
               "de",
-              "fr"
+              "fr",
+              "it",
+              "en"
              ],
              "x-atrion-labels": {
               "de": "German",
-              "fr": "French"
+              "fr": "French",
+              "it": "Italian",
+              "en": "English"
              }
             },
             {

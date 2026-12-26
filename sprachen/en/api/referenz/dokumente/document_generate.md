@@ -29,6 +29,6 @@ Generates a document from a released template and files it at once as PDF/A, wit
 |---|---|---|---|
 | `template` | uuid | yes | Released template; its document type and layout apply. |
 | `record` | string | yes | Id of the record it is made for: a mandate, property, unit or party, by the template. |
-| `language` | string: `de`, `fr` |  | Default: the language of the party or the mandate. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party or the mandate. |
 | `date` | date |  | Date of the document; default today. |
 | `mandate` | uuid |  | Mandate the document of a party belongs to and whose letterhead it gets; required for a party. |

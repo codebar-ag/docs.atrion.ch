@@ -20,5 +20,5 @@ Le persone con il ruolo **atrion Administrator**.
 
 - Ciò che resta vuoto viene ripreso dall'indirizzo dell'amministrazione. Senza logo compare il suo nome.
 - Un logo in SVG dà la stampa più nitida; vanno bene anche PNG e JPEG.
-- Stampa una lettera prima del primo invio e controlla che l'indirizzo sia nella finestra delle tue buste.
+- L'indirizzo sta dove le buste C5 usuali con finestra di 100 × 45 mm e 100 × 50 mm lo mostrano, anche se il foglio si sposta. Stampa una lettera prima del primo invio e controlla che l'indirizzo sia nella finestra delle tue buste.
 - I documenti già archiviati mantengono la loro carta intestata.

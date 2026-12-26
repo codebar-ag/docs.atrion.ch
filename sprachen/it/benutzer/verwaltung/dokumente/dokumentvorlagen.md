@@ -1,5 +1,5 @@
 ---
-description: "Adattare i modelli di documenti in atrion: testi in tedesco e francese, segnaposto, condizioni, anteprima in PDF e rilascio."
+description: "Adattare i modelli di documenti in atrion: testi in quattro lingue, segnaposto, condizioni, anteprima in PDF e rilascio."
 ---
 
 # Modelli di documenti
@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** creano e modificano modelli. Solo un **a
 
 ## Passaggi
 
-1. Apri l'app **Documenti**, poi **Modelli**, e scegli un modello o **Nuovo**. **Modello per** indica con cosa si riempie: mandato, immobile, oggetto o parte. Scrivi il testo nelle schede tedesca e francese. **Segnaposto** inserisce un dato, per esempio la pigione netta. **Condizione** mostra i paragrafi selezionati solo se un dato è presente o è vero.
+1. Apri l'app **Documenti**, poi **Modelli**, e scegli un modello o **Nuovo**. **Modello per** indica con cosa si riempie: mandato, immobile, oggetto o parte. Scrivi il testo nelle schede **Tedesco**, **Francese**, **Italiano** e **Inglese**. **Segnaposto** inserisce un dato, per esempio la pigione netta. **Condizione** mostra i paragrafi selezionati solo se un dato è presente o è vero.
 
     ![Un modello di documento](../../../assets/screenshots/dokumentvorlagen/01-vorlage.png)
 
@@ -23,7 +23,7 @@ Le persone con il ruolo **atrion User** creano e modificano modelli. Solo un **a
 ## Note
 
 - Una versione rilasciata non cambia mai. **Nuova versione** inizia una bozza; fino al suo rilascio i documenti nascono dalla versione precedente.
-- Senza testo francese atrion usa quello tedesco.
+- Senza testo in una lingua atrion usa quello tedesco.
 - Metti i dati che possono mancare in un paragrafo con condizione. Altrimenti senza di essi non nasce alcun documento.
 - Le immagini e i caratteri propri vengono tolti al salvataggio.
-- Il modello *Objektblatt mit Mietzins* è già incluso.
+- Il modello *Objektblatt mit Mietzins* è già incluso in tutte e quattro le lingue.

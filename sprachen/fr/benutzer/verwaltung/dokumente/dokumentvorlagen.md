@@ -1,5 +1,5 @@
 ---
-description: "Adapter les modèles de documents dans atrion : textes en allemand et en français, champs, conditions, aperçu en PDF et validation."
+description: "Adapter les modèles de documents dans atrion : textes en quatre langues, champs, conditions, aperçu en PDF et validation."
 ---
 
 # Modèles de documents
@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** créent et modifient des modèles. 
 
 ## Étapes
 
-1. Ouvrez l’application **Documents**, puis **Modèles**, et choisissez un modèle ou **Nouveau**. **Modèle pour** indique ce qui le remplit : mandat, immeuble, objet ou partie. Vous écrivez le texte dans les onglets **Allemand** et **Français**. **Champ** insère une indication, par exemple le loyer net. **Condition** ne montre les paragraphes marqués que si une indication existe ou s’applique.
+1. Ouvrez l’application **Documents**, puis **Modèles**, et choisissez un modèle ou **Nouveau**. **Modèle pour** indique ce qui le remplit : mandat, immeuble, objet ou partie. Vous écrivez le texte dans les onglets **Allemand**, **Français**, **Italien** et **Anglais**. **Champ** insère une indication, par exemple le loyer net. **Condition** ne montre les paragraphes marqués que si une indication existe ou s’applique.
 
     ![Un modèle de document](../../../assets/screenshots/dokumentvorlagen/01-vorlage.png)
 
@@ -23,7 +23,7 @@ Les personnes ayant le rôle **atrion User** créent et modifient des modèles. 
 ## Remarques
 
 - Une version validée ne change jamais. **Nouvelle version** commence un brouillon ; jusqu’à sa validation, les documents sont créés à partir de la version précédente.
-- Sans texte français, atrion utilise le texte allemand.
+- Sans texte dans une langue, atrion utilise le texte allemand.
 - Placez les indications qui peuvent manquer dans un paragraphe avec condition. Sinon, aucun document n’est créé sans elles.
 - Les images et les polices personnelles sont retirées à l’enregistrement.
-- Le modèle *Objektblatt mit Mietzins* est livré.
+- Le modèle *Objektblatt mit Mietzins* est livré dans les quatre langues.

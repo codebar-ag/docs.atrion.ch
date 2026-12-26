@@ -368,9 +368,9 @@
   "dokument-erzeugen": {
     "eingabe": "92cd3dfc7aede63c44719e539081f5d0cbebdb8b5213d7fd0a83776ea81ddcea",
     "screenshots": {
-      "01-vorlage.png": "d35154e486804f3cfe6868d7be3238413f042ed36d919d12cdbedde041a7c194",
-      "02-vorschau.png": "3240f4ea232bc41e3b0a11bb9200a6254bb0663c7a8f659d1d22c90db521e979",
-      "03-abgelegt.png": "6f5b34964e5b4d9176c2d1680a249526a786d1b8f607c3173fd2a38718102d3d"
+      "01-vorlage.png": "9d235899867ad3633bd6912e1f37202fcf02f5120104f018df510f69b2327b9f",
+      "02-vorschau.png": "f4a2b3d6c61d872ecb2a12d2b15376683cb40c4bbd3354c8eea4a6ecac0f8638",
+      "03-abgelegt.png": "2a6eee206c33d399cb20a2df5e492f1f2758b8a524791039f542c4aa4bf010fa"
     }
   },
   "dokumente-finden": {
@@ -388,10 +388,10 @@
     }
   },
   "dokumentvorlagen": {
-    "eingabe": "2cacaf85072e5e3f2c3f181c9dc6a832812d798676c49a333c41b5d3766b014e",
+    "eingabe": "b6e5c7581716823509cd553221c23625b1845759f24a267a817e94718998bc75",
     "screenshots": {
-      "01-vorlage.png": "aec6a430e1559c7effa61629e4ede4fcb4ececf91e9a532b1b32a0cde2a34b85",
-      "02-vorschau.png": "faffd7ac5d191f0a6d6064c204989d5ff018165fb3a75ed92669c607253a5944"
+      "01-vorlage.png": "d3472222857556d0993fc736dce01d6db232338ecf3f1e230c9ccf6c236115be",
+      "02-vorschau.png": "99ac11c214b59668406a6ff9fc247cee5d77d35a0d17fdee739b2a51327b4769"
     }
   },
   "duplizieren": {
