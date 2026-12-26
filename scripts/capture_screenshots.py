@@ -136,6 +136,8 @@ INHALT = {
         "fr": "Exporte les mandats et les contacts vers la comptabilité.",
         "it": "Esporta mandati e contatti verso la contabilità."},
     "Bewirtschaftung Basel": {"en": "Property management Basel", "fr": "Gérance Bâle", "it": "Amministrazione Basilea"},
+    "Prämie prüfen": {"en": "Check the premium", "fr": "Contrôler la prime", "it": "Controllare il premio"},
+    "dokumente": {"en": "documents", "fr": "documents", "it": "documenti"},
     "KI-Assistent": {"en": "AI assistant", "fr": "Assistant IA", "it": "Assistente IA"},
     "Eigener KI-Assistent für Auswertungen.": {
         "en": "Own AI assistant for reports.", "fr": "Assistant IA propre pour les analyses.",
@@ -1431,6 +1433,82 @@ def briefkopf(a):
     a.gehe(f"/odoo/atrion.management.unit/{zuerich}", ".o_form_view .o_form_sheet")
     reiter(a, "letterhead")
     a.bild("briefkopf", 1, "reiter")
+
+
+def eingang(a, *zustaende):
+    """Öffnet den Eingang und wartet, bis die Dokumente mit diesen Zuständen da sind."""
+    a.gehe("/odoo/atrion-inbox", ".o_atrion_inbox")
+    for zustand in zustaende:
+        a.page.locator(f"[data-state={zustand}] .o_atrion_inbox_entry").first.wait_for()
+    a.ruhe(1200)
+
+
+def eingang_dokument(a, name, zustand="check"):
+    """Wählt ein Dokument der Demodaten im Eingang, erkannt an seiner Datei."""
+    eintrag = a.rpc("atrion.inbox.entry", "search", [[["file_name", "=", name], ["state", "=", zustand]]], {"limit": 1})[0]
+    a.page.locator(f".o_atrion_inbox_entry[data-id='{eintrag}']").click()
+    a.page.locator(".o_atrion_inbox_page img").first.wait_for(); a.ruhe(1500)
+
+
+@seite
+def dokumente_ablegen(a):
+    p = a.neu()
+    eingang(a, "check", "filed")
+    eingang_dokument(a, "Rapport 4036.pdf")
+    p.locator("[data-field=unit_id]").hover(); a.ruhe(400)
+    a.bild("dokumente-ablegen", 1, "eingang")
+    eingang_dokument(a, "Kündigung.pdf")
+    p.locator("[data-field=party_id]").hover(); a.ruhe(400)
+    a.bild("dokumente-ablegen", 2, "partei-bestaetigen")
+    p.locator("[data-field=party_id] .o_atrion_inbox_choices button").first.click(); a.ruhe(1200)
+    p.locator(".o_atrion_inbox_actions .btn-primary:not([disabled])").wait_for()
+    a.bild("dokumente-ablegen", 3, "bereit")
+    p.locator(".o_atrion_inbox_actions .btn-primary").click(); a.ruhe(2500)
+    eingang_dokument(a, "Police 2027.pdf", "filed")
+    a.bild("dokumente-ablegen", 4, "abgelegt")
+
+
+@seite
+def eingang_regeln(a):
+    p = a.neu()
+    a.gehe("/odoo/atrion-inbox-rule", ".o_list_view"); a.ruhe(600)
+    a.bild("eingang-regeln", 1, "regeln")
+    regel = a.rpc("atrion.inbox.rule", "search", [[["document_type_id.code", "=", "insurance"]]])[0]
+    a.gehe(f"/odoo/atrion-inbox-rule/{regel}", ".o_form_view .o_form_sheet")
+    p.locator("div[name=task_user_id] input").fill("Jutta"); a.ruhe(800)
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Jutta").first.click(); a.ruhe(600)
+    p.locator("div[name=task] :is(input, textarea)").fill(L("Prämie prüfen")); a.ruhe(400)
+    a.bild("eingang-regeln", 2, "regel")
+    a.verwerfen()
+
+
+@seite
+def eingang_einrichten(a):
+    p = a.neu()
+    verwendung = a.rpc("atrion.ai.use", "search", [[["code", "=", "documents"]]])[0]
+    a.gehe(f"/odoo/action-{xmlid_id(a, 'atrion_ai.action_ai_use')}/{verwendung}", ".o_form_view .o_form_sheet")
+    a.bild("eingang-einrichten", 1, "verwendung")
+    a.gehe(f"/odoo/action-{xmlid_id(a, 'atrion_inbox.action_inbox_settings')}", ".o_form_view .app_settings_block"); a.ruhe(1000)
+    p.locator("div[name=atrion_inbox_alias_name] input").fill(L("dokumente")); a.ruhe(600)
+    a.bild("eingang-einrichten", 2, "adresse")
+    a.verwerfen()
+
+
+@seite
+def fehlende_dokumente(a):
+    p = a.neu()
+    a.gehe(f"/odoo/action-{xmlid_id(a, 'atrion_documents.action_document_gap')}", ".o_list_view"); a.ruhe(800)
+    a.bild("fehlende-dokumente", 1, "liste")
+    liegenschaft = a.rpc("atrion.property", "search", [[["number", "=", "101"]]])[0]
+    a.gehe(f"/odoo/atrion-properties/{liegenschaft}", ".o_form_view .o_form_sheet")
+    p.locator(".o_notebook .nav-link[name=documents]").click()
+    p.locator(".o_atrion_document_gap").first.wait_for(); a.ruhe(1000)
+    a.bild("fehlende-dokumente", 2, "reiter")
+    p.locator(".o_atrion_document_gap button").first.click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1200)
+    a.bild("fehlende-dokumente", 3, "anfordern")
+    p.locator(".modal .btn-close").click(); a.ruhe(800)
+    a.gehe(f"/odoo/action-{xmlid_id(a, 'atrion_documents.action_document_target')}", ".o_list_view"); a.ruhe(800)
+    a.bild("fehlende-dokumente", 4, "benoetigte-dokumente")
 
 
 @seite(slugs=("l10n_ch_rent_index",))

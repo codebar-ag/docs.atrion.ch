@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 55c2d71
+quelle: fda0f8e
 description: "atrion Documents : classer les documents des mandats, les retrouver partout et générer des PDF à partir de vos propres modèles."
 ---
 
@@ -23,6 +23,7 @@ L’application a besoin d’Odoo Enterprise avec l’application **Documents**.
 |---|---|
 | [Ajouter des documents](dokumente-hinzufuegen.md) | Onglet **Documents** du mandat, de l’immeuble, du bâtiment, de l’objet et de la partie |
 | [Trouver des documents](dokumente-finden.md) | Onglet **Documents** et **Rechercher un document** dans la barre du haut |
+| [Documents manquants](fehlende-dokumente.md) | **Gérance › Parc immobilier › Documents manquants**, **Vue d’ensemble** et onglet **Documents** |
 | [Générer un document](dokument-erzeugen.md) | Bouton **Générer** dans l’onglet **Documents** |
 | [Modèles de documents](dokumentvorlagen.md) | Application **Documents**, **Modèles** |
 | [En-tête](briefkopf.md) | **Gérance › Mandats › Gérances**, onglet **En-tête** |
@@ -31,7 +32,9 @@ Les programmes connectés et les assistants d’IA travaillent avec les mêmes d
 
 ## Paramètres
 
-Les types de documents se trouvent sous **Données de base › Parc immobilier › Types de documents**, avec leur durée de conservation.
+Les types de documents se trouvent sous **Données de base › Parc immobilier › Types de documents**, avec leur durée de conservation. À côté, sous **Documents requis**, vous décidez quels documents il faut pour un mandat, un immeuble ou un objet.
+
+L’application [Entrée](../eingang/atrion_inbox.md) reçoit les documents qui arrivent.
 
 ## Droits
 
@@ -41,4 +44,6 @@ Qui voit un mandat voit ses documents. Personne d’autre n’y accède, pas mê
 |---|---|---|
 | Consulter, ajouter, générer et archiver des documents | oui | oui |
 | Créer et modifier des modèles | oui | oui |
+| Voir et demander les documents manquants | oui | oui |
+| Décider quels documents sont requis | non | oui |
 | Valider des modèles, configurer l’en-tête | non | oui |

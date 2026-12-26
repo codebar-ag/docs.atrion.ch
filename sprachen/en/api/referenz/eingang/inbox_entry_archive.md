@@ -1,0 +1,25 @@
+---
+description: "atrion API inbox_entry_archive (POST /inbox_entries/{id}/archive): Archives an inbox entry."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# inbox_entry_archive
+
+`POST /api/atrion/v1/inbox_entries/{id}/archive`
+
+Archives an inbox entry. It stays stored and can be restored; nothing is deleted.
+
+| Property | Value |
+|---|---|
+| MCP tool | `inbox_entry_archive` |
+| Right | atrion_inbox.group_inbox |
+| Type | writing |
+| Operation | `inbox_entry.archive` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `id` | path | yes | Id of the record. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |

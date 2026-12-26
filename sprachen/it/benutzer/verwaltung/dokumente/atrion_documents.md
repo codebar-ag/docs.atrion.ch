@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 55c2d71
+quelle: fda0f8e
 description: "atrion Documenti: archiviare i documenti dei mandati, ritrovarli ovunque e generare PDF dai propri modelli."
 ---
 
@@ -23,6 +23,7 @@ L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. Installala sotto **
 |---|---|
 | [Aggiungere documenti](dokumente-hinzufuegen.md) | Scheda **Documenti** in mandato, immobile, edificio, oggetto e parte |
 | [Trovare documenti](dokumente-finden.md) | Scheda **Documenti** e **Cerca documento** nella barra in alto |
+| [Documenti mancanti](fehlende-dokumente.md) | **Amministrazione › Patrimonio immobiliare › Documenti mancanti**, **Panoramica** e scheda **Documenti** |
 | [Generare un documento](dokument-erzeugen.md) | Pulsante **Generare** nella scheda **Documenti** |
 | [Modelli di documenti](dokumentvorlagen.md) | App **Documenti**, **Modelli** |
 | [Carta intestata](briefkopf.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Carta intestata** |
@@ -31,7 +32,9 @@ I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e di
 
 ## Impostazioni
 
-I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione.
+I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione. Accanto, sotto **Documenti richiesti**, decidi quali documenti servono a un mandato, un immobile o un oggetto.
+
+I documenti in arrivo li riceve l'app [Posta in arrivo](../eingang/atrion_inbox.md).
 
 ## Diritti
 
@@ -41,4 +44,6 @@ Chi vede un mandato vede i suoi documenti. Nessun altro li raggiunge, nemmeno co
 |---|---|---|
 | Consultare, aggiungere, generare e archiviare documenti | sì | sì |
 | Creare e modificare modelli | sì | sì |
+| Vedere e richiedere i documenti mancanti | sì | sì |
+| Decidere quali documenti servono | no | sì |
 | Rilasciare modelli, configurare la carta intestata | no | sì |

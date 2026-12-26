@@ -18,6 +18,8 @@ File, find and download documents, generate them from templates and maintain the
 [**document_link** `POST /documents/{id}/link` Links a document to further records of its mandate, e.g.](document_link.md)
 [**document_unlink** `POST /documents/{id}/unlink` Removes links of a document.](document_unlink.md)
 [**document_generate** `POST /op/document.generate` Generates a document from a released template and files it at once as PDF/A, with its reference on the page, its type and the records it belongs to.](document_generate.md)
+[**document_missing** `POST /op/document.missing` Lists the documents that records should have (document_target) and lack, that ended or end soon, or that were requested.](document_missing.md)
+[**document_request** `POST /op/document.request` Asks a contact by e-mail for a missing document.](document_request.md)
 [**document_template_search** `GET /document_templates` Searches document templates by filter, free text and sort.](document_template_search.md)
 [**document_template_create** `POST /document_templates` Creates a document template.](document_template_create.md)
 [**document_template_read** `GET /document_templates/{id}` Reads one document template by its id with all fields the API shows.](document_template_read.md)
@@ -26,4 +28,9 @@ File, find and download documents, generate them from templates and maintain the
 [**document_template_preview** `POST /document_templates/{id}/preview` Fills the working text of a template, also a draft, or its released version with a record and returns the PDF.](document_template_preview.md)
 [**document_template_release** `POST /document_templates/{id}/release` Releases the working text of a template: documents are made from it from now on.](document_template_release.md)
 [**document_template_placeholders** `POST /op/document_template.placeholders` Lists the placeholders a template for a kind of record may use.](document_template_placeholders.md)
+[**document_target_search** `GET /document_targets` Searches document targets by filter, free text and sort.](document_target_search.md)
+[**document_target_create** `POST /document_targets` Creates a required document.](document_target_create.md)
+[**document_target_read** `GET /document_targets/{id}` Reads one required document by its id with all fields the API shows.](document_target_read.md)
+[**document_target_update** `PATCH /document_targets/{id}` Changes fields of a required document.](document_target_update.md)
+[**document_target_archive** `POST /document_targets/{id}/archive` Archives a required document.](document_target_archive.md)
 </div>

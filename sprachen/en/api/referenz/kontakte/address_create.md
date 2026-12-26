@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_create (POST /addresses): Creates a address."
+description: "atrion API address_create (POST /addresses): Creates an address."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_create (POST /addresses): Creates a address."
 
 `POST /api/atrion/v1/addresses`
 
-Creates a address. With dry_run it only checks and returns all errors.
+Creates an address. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|

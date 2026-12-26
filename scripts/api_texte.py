@@ -182,6 +182,24 @@ BEGRIFFE = {
     "consumer price index (LIK)": {"de": ('einen Wert des Landesindex der Konsumentenpreise', 'des Landesindex der Konsumentenpreise', 'Landesindex der Konsumentenpreise', 'Werte des Landesindex der Konsumentenpreise'),
         "fr": ("une valeur de l'indice des prix à la consommation", "de l'indice des prix à la consommation", 'indice des prix à la consommation', "les valeurs de l'indice des prix à la consommation"),
         "it": ("un valore dell'indice dei prezzi al consumo", "dell'indice dei prezzi al consumo", 'indice dei prezzi al consumo', "i valori dell'indice dei prezzi al consumo")},
+    "AI provider": {"de": ('einen KI-Provider', 'des KI-Providers', 'KI-Provider', 'KI-Provider'),
+        "fr": ("un fournisseur d'IA", "du fournisseur d'IA", "fournisseur d'IA", "les fournisseurs d'IA"),
+        "it": ('un provider di IA', 'del provider di IA', 'provider di IA', 'i provider di IA')},
+    "AI use": {"de": ('eine KI-Verwendung', 'der KI-Verwendung', 'KI-Verwendung', 'KI-Verwendungen'),
+        "fr": ("une utilisation de l'IA", "de l'utilisation de l'IA", "utilisation de l'IA", "les utilisations de l'IA"),
+        "it": ("un utilizzo dell'IA", "dell'utilizzo dell'IA", "utilizzo dell'IA", "gli utilizzi dell'IA")},
+    "AI token usage": {"de": ('einen Eintrag des Token-Verbrauchs', 'des Eintrags des Token-Verbrauchs', 'Token-Verbrauch', 'Einträge des Token-Verbrauchs'),
+        "fr": ('une entrée de la consommation de jetons', "de l'entrée de la consommation de jetons", 'consommation de jetons', 'les entrées de la consommation de jetons'),
+        "it": ('una voce del consumo di token', 'della voce del consumo di token', 'consumo di token', 'le voci del consumo di token')},
+    "inbox entry": {"de": ('einen Eintrag des Eingangs', 'des Eintrags des Eingangs', 'Eintrag des Eingangs', 'Einträge des Eingangs'),
+        "fr": ("une entrée de l'application Entrée", "de l'entrée de l'application Entrée", "entrée de l'application Entrée", "les entrées de l'application Entrée"),
+        "it": ('una voce della posta in arrivo', 'della voce della posta in arrivo', 'voce della posta in arrivo', 'le voci della posta in arrivo')},
+    "inbox rule": {"de": ('eine Regel des Eingangs', 'der Regel des Eingangs', 'Regel des Eingangs', 'Regeln des Eingangs'),
+        "fr": ("une règle de l'application Entrée", "de la règle de l'application Entrée", "règle de l'application Entrée", "les règles de l'application Entrée"),
+        "it": ('una regola della posta in arrivo', 'della regola della posta in arrivo', 'regola della posta in arrivo', 'le regole della posta in arrivo')},
+    "required document": {"de": ('ein benötigtes Dokument', 'des benötigten Dokuments', 'benötigtes Dokument', 'benötigte Dokumente'),
+        "fr": ('un document requis', 'du document requis', 'document requis', 'les documents requis'),
+        "it": ('un documento richiesto', 'del documento richiesto', 'documento richiesto', 'i documenti richiesti')},
 }
 # Mehrzahl in "Searches … by filter" → Begriff
 MEHRZAHL = {
@@ -208,6 +226,8 @@ MEHRZAHL = {
     "unit ownerships": "owner of a unit",
     "documents": "document", "document templates": "document template", "document types": "document type",
     "target rents": "target rent", "master rent components": "rent component",
+    "ai providers": "AI provider", "ai uses": "AI use", "ai usages": "AI token usage",
+    "document targets": "required document", "inbox entries": "inbox entry", "inbox rules": "inbox rule",
     "reference rates": "mortgage reference interest rate", "price indexes": "consumer price index (LIK)",
 }
 _B = "|".join(sorted((re.escape(b) for b in BEGRIFFE), key=len, reverse=True))

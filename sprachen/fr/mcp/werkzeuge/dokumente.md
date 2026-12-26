@@ -15,7 +15,9 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 | `document_download` | lecture | atrion User | Renvoie le fichier d'un document, la version actuelle ou celle générée par atrion, en base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | écriture | atrion User | Génère un document à partir d'un modèle validé et le classe aussitôt en PDF/A, avec sa référence sur la page, son type et les enregistrements auxquels il appartient. ([REST](../../api/referenz/dokumente/document_generate.md)) |
 | `document_link` | écriture | atrion User | Lie un document à d'autres enregistrements de son mandat, p. ex. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_missing` | lecture | atrion User | Liste les documents que des enregistrements doivent avoir (document_target) et qui manquent, sont échus, arrivent bientôt à échéance ou ont été demandés. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lecture | atrion User | Lit un document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_request` | écriture | atrion User | Demande un document manquant à un contact par e-mail. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lecture | atrion User | Recherche les documents par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_unlink` | écriture | atrion User | Supprime des liens d'un document. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | écriture | atrion User | Modifie des champs du document. ([REST](../../api/referenz/dokumente/document_update.md)) |
@@ -27,3 +29,8 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 | `document_template_release` | écriture | atrion Administrator | Valide le texte de travail d'un modèle : dès maintenant, les documents en sont créés. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
 | `document_template_search` | lecture | atrion User | Recherche les modèles de documents par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
 | `document_template_update` | écriture | atrion User | Modifie des champs du modèle de document. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
+| `document_target_archive` | écriture | atrion Administrator | Archive un document requis. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
+| `document_target_create` | écriture | atrion Administrator | Crée un document requis. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_read` | lecture | atrion User | Lit un document requis par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
+| `document_target_search` | lecture | atrion User | Recherche les documents requis par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
+| `document_target_update` | écriture | atrion Administrator | Modifie des champs du document requis. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

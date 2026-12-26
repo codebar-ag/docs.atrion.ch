@@ -21,7 +21,7 @@ Recherche les documents par filtre, texte libre et tri. Renvoie une page et un c
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Texte libre, recherché dans le nom du document. |
+| `text` | requête |  | Texte libre, recherché dans le nom, le texte du fichier, la référence, le type, l'expéditeur et les enregistrements. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |

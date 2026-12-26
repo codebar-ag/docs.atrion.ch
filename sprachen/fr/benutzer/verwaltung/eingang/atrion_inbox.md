@@ -1,0 +1,58 @@
+---
+modul: atrion_inbox
+version: 20.0.1.0.0
+quelle: fda0f8e
+description: "atrion Entrée : lire les documents reçus, les reconnaître et les classer dans le bon mandat, avec des règles claires de protection des données."
+---
+
+# Application Entrée
+
+Les documents reçus à un seul endroit : atrion les lit, reconnaît de quoi il s’agit et les classe là où vous travaillez.
+
+## Objectif
+
+Résiliations, polices, factures et rapports de travail arrivent par bien des chemins. Ils attendent dans l’entrée jusqu’à ce que l’on sache à quel mandat, quel immeuble et quel objet ils appartiennent. atrion lit le texte, le compare à vos données de base et ne remplit que ce qui correspond exactement une fois. Vous décidez du reste. Une partie, par exemple la locataire d’une résiliation, est toujours confirmée par une personne.
+
+## Installation
+
+L’application a besoin des applications [Documents](../dokumente/atrion_documents.md) et [IA](../../administration/ki/atrion_ai.md). Installez-la sous **Applications** avec *atrion Inbox*. Pour les scans et les photos, le serveur a besoin des programmes Tesseract et Poppler ; votre hébergeur les installe, et la vérification préalable indique s’ils sont présents.
+
+## Fonctions
+
+| Fonction | Où |
+|---|---|
+| [Classer des documents](dokumente-ablegen.md) | **Entrée › Documents** |
+| [Règles de l’entrée](eingang-regeln.md) | **Entrée › Règles** |
+| [Configurer l’entrée](eingang-einrichten.md) | **Entrée › Configuration** et **IA › Utilisations** |
+
+Sous **Entrée › Toutes les entrées**, vous trouvez tout ce qui est arrivé, y compris ce qui est classé ou rejeté. Les programmes connectés et les assistants d’IA travaillent avec la même entrée et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).
+
+## Paramètres
+
+| Paramètre | Où | Au début |
+|---|---|---|
+| Fournisseur, modèle et appels par jour | **IA › Utilisations**, **Reconnaître les documents** | aucun fournisseur : vous remplissez les indications vous-même |
+| Adresse pour les e-mails et le scanner | **Entrée › Configuration** | vide : aucun e-mail n’arrive |
+| Classer automatiquement, tâche pour une personne | **Entrée › Règles** | **Toujours vérifier**, aucune tâche |
+
+## Droits
+
+| Tâche | atrion Entrée: classer | atrion Administrator |
+|---|---|---|
+| Voir l’entrée, classer, reprendre et rejeter des documents | oui | seulement avec le rôle **atrion Entrée: classer** |
+| Voir les règles | oui | seulement avec le rôle **atrion Entrée: classer** |
+| Modifier les règles | non | seulement avec le rôle **atrion Entrée: classer** |
+
+Un document dans l’entrée n’appartient encore à aucun mandat. C’est pourquoi seules les personnes ayant le rôle **atrion Entrée: classer** le voient, aussi dans l’application **Documents** et dans la recherche. Ces personnes voient tous les documents de l’entrée ; ne donnez ce rôle qu’à celles qui peuvent traiter le courrier de toute la gérance. Une fois le document classé, les droits du mandat s’appliquent : qui voit le mandat voit le document, personne d’autre.
+
+## Protection des données
+
+Les documents reçus contiennent des données personnelles. Voici comment atrion les traite :
+
+- **Lecture sur votre propre serveur.** La reconnaissance du texte et la comparaison avec les données de base se font sur votre serveur. Rien ne quitte atrion.
+- **IA seulement avec votre accord.** atrion n’interroge un fournisseur d’IA que si vous le choisissez pour **Reconnaître les documents** sous **IA › Utilisations** et s’il est autorisé pour les données personnelles. N’autorisez un fournisseur que si vous avez avec lui un contrat de sous-traitance des données.
+- **Ce que reçoit le fournisseur.** Le texte du document et la liste des types de documents. atrion n’envoie ni images, ni fichiers, ni vos données de base.
+- **Ce qu’atrion enregistre.** La **Consommation de jetons** montre pour chaque appel le moment, le modèle, le nombre de jetons et la durée. atrion n’y enregistre ni la question ni la réponse.
+- **Documents rejetés.** Un document rejeté se trouve dans la corbeille de l’application **Documents** et y est supprimé après le délai défini.
+
+Un texte dans un document ne peut rien ordonner à atrion : l’IA ne fait que lire et n’exécute rien. Seul ce qui figure mot pour mot dans le document est repris.

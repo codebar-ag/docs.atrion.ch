@@ -26,18 +26,18 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `rent_index_lookup` | reading | atrion User | The two figures a rent in Switzerland is based on, for one day: the mortgage reference interest rate in force and the last published consumer price index. ([REST](../../api/referenz/stammdaten/rent_index_lookup.md)) |
 | `zefix_lookup` | reading | atrion User | The details of one ZEFIX entry by its UID, with the legal address. ([REST](../../api/referenz/stammdaten/zefix_lookup.md)) |
 | `zefix_search` | reading | atrion User | Searches ZEFIX, the central business name index of the Swiss commercial registers, by name or UID. ([REST](../../api/referenz/stammdaten/zefix_search.md)) |
-| `master_industry_archive` | writing | atrion Administrator | Archives a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
-| `master_industry_create` | writing | atrion Administrator | Creates a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
+| `master_industry_archive` | writing | atrion Administrator | Archives an industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_archive.md)) |
+| `master_industry_create` | writing | atrion Administrator | Creates an industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_create.md)) |
 | `master_industry_read` | reading | atrion User | Reads one industry or occupation by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | reading | atrion User | Searches master industries by filter, free text and sort. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
-| `master_industry_update` | writing | atrion Administrator | Changes fields of a industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_industry_update` | writing | atrion Administrator | Changes fields of an industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
 | `municipality_read` | reading | atrion User | Reads one municipality by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
 | `municipality_search` | reading | atrion User | Searches municipalities by filter, free text and sort. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
 | `occupancy_correct` | writing | atrion User | Corrects reason, start, planned end or available from of a vacancy captured wrongly, with a required note for its history. ([REST](../../api/referenz/stammdaten/occupancy_correct.md)) |
 | `occupancy_read` | reading | atrion User | Reads one occupancy by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/occupancy_read.md)) |
 | `occupancy_search` | reading | atrion User | Searches occupancies by filter, free text and sort. ([REST](../../api/referenz/stammdaten/occupancy_search.md)) |
 | `ownership_correct` | writing | atrion Administrator | Corrects share, dates, lessor or end reason of an ownership captured wrongly, with a required note. ([REST](../../api/referenz/stammdaten/ownership_correct.md)) |
-| `ownership_create` | writing | atrion User | Creates a ownership. ([REST](../../api/referenz/stammdaten/ownership_create.md)) |
+| `ownership_create` | writing | atrion User | Creates an ownership. ([REST](../../api/referenz/stammdaten/ownership_create.md)) |
 | `ownership_end` | writing | atrion User | Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day. ([REST](../../api/referenz/stammdaten/ownership_end.md)) |
 | `ownership_read` | reading | atrion User | Reads one ownership by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/ownership_read.md)) |
 | `ownership_search` | reading | atrion User | Searches ownerships by filter, free text and sort. ([REST](../../api/referenz/stammdaten/ownership_search.md)) |
@@ -65,7 +65,7 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `unit_search` | reading | atrion User | Searches units by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_search.md)) |
 | `unit_update` | writing | atrion User | Changes fields of a unit. ([REST](../../api/referenz/stammdaten/unit_update.md)) |
 | `unit_ownership_correct` | writing | atrion Administrator | Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note. ([REST](../../api/referenz/stammdaten/unit_ownership_correct.md)) |
-| `unit_ownership_create` | writing | atrion User | Creates a owner of a unit. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
+| `unit_ownership_create` | writing | atrion User | Creates an owner of a unit. ([REST](../../api/referenz/stammdaten/unit_ownership_create.md)) |
 | `unit_ownership_end` | writing | atrion User | Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day. ([REST](../../api/referenz/stammdaten/unit_ownership_end.md)) |
 | `unit_ownership_read` | reading | atrion User | Reads one owner of a unit by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/unit_ownership_read.md)) |
 | `unit_ownership_search` | reading | atrion User | Searches unit ownerships by filter, free text and sort. ([REST](../../api/referenz/stammdaten/unit_ownership_search.md)) |

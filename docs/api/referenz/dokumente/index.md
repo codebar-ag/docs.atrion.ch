@@ -18,6 +18,8 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 [**document_link** `POST /documents/{id}/link` Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B.](document_link.md)
 [**document_unlink** `POST /documents/{id}/unlink` Entfernt Verknüpfungen eines Dokuments.](document_unlink.md)
 [**document_generate** `POST /op/document.generate` Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/A ab, mit der Referenz auf der Seite, seiner Art und den Datensätzen, zu denen es gehört.](document_generate.md)
+[**document_missing** `POST /op/document.missing` Listet die Dokumente, die Datensätze haben sollen (document_target) und die fehlen, abgelaufen sind, bald ablaufen oder angefordert wurden.](document_missing.md)
+[**document_request** `POST /op/document.request` Fordert ein fehlendes Dokument per E-Mail bei einem Kontakt an.](document_request.md)
 [**document_template_search** `GET /document_templates` Sucht Dokumentvorlagen nach Filter, Freitext und Sortierung.](document_template_search.md)
 [**document_template_create** `POST /document_templates` Legt eine Dokumentvorlage an.](document_template_create.md)
 [**document_template_read** `GET /document_templates/{id}` Liest eine Dokumentvorlage über die Id, mit allen Feldern, die die API zeigt.](document_template_read.md)
@@ -26,4 +28,9 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 [**document_template_preview** `POST /document_templates/{id}/preview` Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegebene Version mit einem Datensatz und gibt das PDF zurück.](document_template_preview.md)
 [**document_template_release** `POST /document_templates/{id}/release` Gibt den Arbeitstext einer Vorlage frei: Ab jetzt entstehen Dokumente daraus.](document_template_release.md)
 [**document_template_placeholders** `POST /op/document_template.placeholders` Listet die Platzhalter auf, die eine Vorlage für eine Art von Datensatz verwenden darf.](document_template_placeholders.md)
+[**document_target_search** `GET /document_targets` Sucht benötigte Dokumente nach Filter, Freitext und Sortierung.](document_target_search.md)
+[**document_target_create** `POST /document_targets` Legt ein benötigtes Dokument an.](document_target_create.md)
+[**document_target_read** `GET /document_targets/{id}` Liest ein benötigtes Dokument über die Id, mit allen Feldern, die die API zeigt.](document_target_read.md)
+[**document_target_update** `PATCH /document_targets/{id}` Ändert Felder des benötigten Dokuments.](document_target_update.md)
+[**document_target_archive** `POST /document_targets/{id}/archive` Archiviert ein benötigtes Dokument.](document_target_archive.md)
 </div>

@@ -30,7 +30,7 @@ Modifica campi del modello di documento. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `name` | string |  | Nome del modello. |
-| `document_type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo dei documenti che ne nascono. |
+| `document_type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo dei documenti che ne nascono. |
 | `layout` | string: `letter`, `contract`, `list` |  | Layout: letter (lettera), contract (contratto) o list (elenco). |
 | `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` |  | Tipo di record che lo riempie; fisso dopo il rilascio. |
 | `subject_de` | string |  | Titolo in tedesco; senza, il nome. |

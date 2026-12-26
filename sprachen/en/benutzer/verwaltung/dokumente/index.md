@@ -10,6 +10,7 @@ Every document is where you work: at the mandate, the property, the building, th
 [**Documents app** What the app does, installation, settings and access rights.](atrion_documents.md)
 [**Add documents** File documents with their document type.](dokumente-hinzufuegen.md)
 [**Find documents** See the preview and all details, search all documents.](dokumente-finden.md)
+[**Missing documents** See what is missing or ends, and request it.](fehlende-dokumente.md)
 [**Generate a document** Make a PDF from a template and file it.](dokument-erzeugen.md)
 [**Document templates** Change and release texts, placeholders and conditions.](dokumentvorlagen.md)
 [**Letterhead** Logo, colours, sender and address window of each management unit.](briefkopf.md)

@@ -30,7 +30,7 @@ description: "atrion API document_template_update (PATCH /document_templates/{id
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `name` | string |  | Name der Vorlage. |
-| `document_type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Art der Dokumente, die daraus entstehen. |
+| `document_type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Art der Dokumente, die daraus entstehen. |
 | `layout` | string: `letter`, `contract`, `list` |  | Layout: letter (Brief), contract (Vertrag) oder list (Liste). |
 | `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` |  | Art des Datensatzes, der sie füllt; nach der Freigabe fest. |
 | `subject_de` | string |  | Titel auf Deutsch; ohne ihn der Name. |

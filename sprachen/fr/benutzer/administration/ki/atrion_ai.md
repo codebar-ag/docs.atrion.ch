@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.1.0
-quelle: fcf6a94
+quelle: fda0f8e
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre la consommation de jetons de chaque appel."
 ---
 
@@ -13,7 +13,7 @@ Ici, vous décidez quelle IA atrion et ses programmes utilisent, et vous voyez c
 
 Des programmes comme l'importateur atrion demandent conseil à une IA, par exemple pour corriger un enregistrement qu'atrion refuse lors d'une importation. Quelle IA, vous le décidez à un seul endroit dans atrion : vous saisissez les **Fournisseurs** (OpenAI, Anthropic ou un service avec l'interface d'OpenAI), enregistrez leur clé et choisissez fournisseur et modèle pour chaque **Utilisation**. Si un fournisseur peut recevoir des données personnelles, vous l'indiquez sur le fournisseur ; ne l'autorisez que si un contrat de sous-traitance des données existe, car il reçoit alors des valeurs des enregistrements ; les utilisations qui envoient des données personnelles n'admettent que de tels fournisseurs.
 
-atrion n'interroge lui-même aucune IA. Les programmes appellent le fournisseur eux-mêmes et annoncent à atrion les jetons consommés après chaque appel. Sous **Consommation de jetons**, vous voyez à un seul endroit quel fournisseur et quel modèle ont consommé combien, pour quelle utilisation, par qui et depuis quel programme. Si le programme envoie les détails, vous voyez aussi pour chaque appel ce qui a été demandé, ce qui est revenu, si une erreur s'est produite, combien de temps l'appel a duré et quels enregistrements il concernait. atrion supprime tout ce qui ressemble à une clé, raccourcit les longs textes et efface question, réponse et erreur après un délai que vous fixez ; les nombres restent.
+Les programmes appellent le fournisseur eux-mêmes et annoncent à atrion les jetons consommés après chaque appel. atrion n'interroge lui-même une IA que pour l'utilisation **Reconnaître les documents** de l'[entrée](../../verwaltung/eingang/atrion_inbox.md), et seulement si vous choisissez pour elle un fournisseur qui peut recevoir des données personnelles. Sous **Consommation de jetons**, vous voyez à un seul endroit quel fournisseur et quel modèle ont consommé combien, pour quelle utilisation, par qui et depuis quel programme. Si le programme envoie les détails, vous voyez aussi pour chaque appel ce qui a été demandé, ce qui est revenu, si une erreur s'est produite, combien de temps l'appel a duré et quels enregistrements il concernait. atrion supprime tout ce qui ressemble à une clé, raccourcit les longs textes et efface question, réponse et erreur après un délai que vous fixez ; les nombres restent.
 
 ## Installation
 
@@ -34,6 +34,8 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilisation, utilisateur, source, statut ou mois ; la liste affiche les totaux des jetons d'entrée et de sortie et la durée moyenne. Le filtre **Erreurs** trouve les appels auxquels le fournisseur n'a pas répondu. Un clic sur un appel ouvre ses détails avec les onglets **Erreur**, **Question** et **Réponse**. Sur un fournisseur et sur une utilisation, le bouton **Consommation de jetons** mène directement à leurs appels.
 
 Sous **IA › Utilisations**, vous choisissez le **Modèle** dans la liste du fournisseur dès que son contrôle a lu les modèles ; la liste ne montre que les modèles du type qui convient. Un modèle que la liste ne montre pas se saisit sous **Autre modèle**. Sans liste, le modèle est un champ libre. Si vous le laissez vide, atrion affiche comme indication le modèle qui s'applique à la place, par exemple «(du fournisseur)». La colonne **Modèle utilisé** montre quel modèle est réellement pris. Si le fournisseur ne propose pas le modèle choisi, l'utilisation n'est pas prête, avec le motif **Modèle non proposé par le fournisseur**.
+
+Pour les utilisations où atrion interroge lui-même, **Appels par jour** limite le nombre d'appels ; 0 signifie aucun appel. La **Consommation de jetons** les montre avec les jetons et la durée, sans question ni réponse.
 
 Si une utilisation n'est pas prête, la colonne **Pourquoi pas prête** sous **IA › Utilisations** en donne le motif. Pour le fournisseur, atrion distingue trois cas :
 
