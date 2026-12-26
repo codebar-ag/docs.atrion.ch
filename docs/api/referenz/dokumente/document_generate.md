@@ -29,6 +29,6 @@ Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/
 |---|---|---|---|
 | `template` | uuid | ja | Freigegebene Vorlage; ihre Dokumentart und ihr Layout gelten. |
 | `record` | string | ja | Id des Datensatzes, für den es entsteht: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt oder eine Partei. |
-| `language` | string: `de`, `fr` |  | Standard: die Sprache der Partei oder des Mandats. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Standard: die Sprache der Partei oder des Mandats. |
 | `date` | date |  | Datum des Dokuments; Standard heute. |
 | `mandate` | uuid |  | Mandat, zu dem das Dokument einer Partei gehört und dessen Briefkopf es bekommt; bei einer Partei Pflicht. |

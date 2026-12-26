@@ -29,6 +29,6 @@ Génère un document à partir d'un modèle validé et le classe aussitôt en PD
 |---|---|---|---|
 | `template` | uuid | oui | Modèle validé ; son type de document et sa mise en page s'appliquent. |
 | `record` | string | oui | Id de l'enregistrement pour lequel il est créé : un mandat, un immeuble, un objet ou une partie, selon le modèle. |
-| `language` | string: `de`, `fr` |  | Par défaut : la langue de la partie ou du mandat. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie ou du mandat. |
 | `date` | date |  | Date du document ; par défaut aujourd'hui. |
 | `mandate` | uuid |  | Mandat auquel appartient le document d'une partie et dont il porte l'en-tête ; obligatoire pour une partie. |
