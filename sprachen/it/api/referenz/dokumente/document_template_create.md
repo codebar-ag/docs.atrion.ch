@@ -36,3 +36,7 @@ Crea un modello di documento. Con dry_run verifica soltanto e restituisce tutti 
 | `body_de` | string |  | Testo tedesco in HTML. Segnaposto: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; paragrafo mostrato solo se KEY ha un valore o è vero: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Chiavi: document_template.placeholders. |
 | `subject_fr` | string |  | Titolo in francese; senza, il nome. |
 | `body_fr` | string |  | Testo francese in HTML; se vuoto si usa quello tedesco. |
+| `subject_it` | string |  | Titolo in italiano; senza, il nome. |
+| `body_it` | string |  | Testo italiano in HTML; se vuoto si usa quello tedesco. |
+| `subject_en` | string |  | Titolo in inglese; senza, il nome. |
+| `body_en` | string |  | Testo inglese in HTML; se vuoto si usa quello tedesco. |

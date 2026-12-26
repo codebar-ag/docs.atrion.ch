@@ -37,3 +37,7 @@ Modifie des champs du modèle de document. Les champs omis restent inchangés.
 | `body_de` | string |  | Texte allemand en HTML. Champ : <span class="o_atrion_placeholder" data-oe-expression="KEY"></span> ; paragraphe affiché seulement si KEY a une valeur ou s'applique : <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Clés : document_template.placeholders. |
 | `subject_fr` | string |  | Titre en français ; sans lui, le nom. |
 | `body_fr` | string |  | Texte français en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `subject_it` | string |  | Titre en italien ; sans lui, le nom. |
+| `body_it` | string |  | Texte italien en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `subject_en` | string |  | Titre en anglais ; sans lui, le nom. |
+| `body_en` | string |  | Texte anglais en HTML ; s'il est vide, le texte allemand est utilisé. |

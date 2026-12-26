@@ -20,5 +20,5 @@ People with the **atrion Administrator** role.
 
 - What stays empty is taken from the address of the management unit. Without a logo its name is shown.
 - A logo as SVG prints sharpest; PNG and JPEG work too.
-- Print a letter before the first dispatch and check that the address shows in the window of your envelopes.
+- The address is where the usual C5 envelopes with a window of 100 × 45 mm and 100 × 50 mm show it, also when the sheet slips. Print a letter before the first dispatch and check that the address shows in the window of your envelopes.
 - Documents already filed keep their letterhead.

@@ -37,3 +37,7 @@ description: "atrion API document_template_update (PATCH /document_templates/{id
 | `body_de` | string |  | Deutscher Text als HTML. Platzhalter: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; Abschnitt, der nur erscheint, wenn KEY einen Wert hat oder zutrifft: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Schlüssel: document_template.placeholders. |
 | `subject_fr` | string |  | Titel auf Französisch; ohne ihn der Name. |
 | `body_fr` | string |  | Französischer Text als HTML; ohne ihn gilt der deutsche. |
+| `subject_it` | string |  | Titel auf Italienisch; ohne ihn der Name. |
+| `body_it` | string |  | Italienischer Text als HTML; ohne ihn gilt der deutsche. |
+| `subject_en` | string |  | Titel auf Englisch; ohne ihn der Name. |
+| `body_en` | string |  | Englischer Text als HTML; ohne ihn gilt der deutsche. |
