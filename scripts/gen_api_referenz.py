@@ -45,13 +45,13 @@ SEITEN = [
         "it": ("Contatti, indirizzi e relazioni", "Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.")}),
     ("berechtigungen", ["management_unit", "team", "atrion_user"], {
         "de": ("Verwaltungen, Teams und Benutzer",
-               "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff)."),
+               "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen)."),
         "en": ("Management units, teams and users",
-               "Management units, teams and which people work for which management unit (Administration › Access)."),
+               "Management units, teams and which people work for which management unit (Permissions app)."),
         "fr": ("Gérances, équipes et utilisateurs",
-               "Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès)."),
+               "Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations)."),
         "it": ("Amministrazioni, team e utenti",
-               "Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).")}),
+               "Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).")}),
     ("mietzinse", ["target_rent", "reference_rate", "price_index"], {
         "de": ("Mietzinse", "Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise."),
         "en": ("Rents", "Target rents of the units, the reference interest rate and the consumer price index."),

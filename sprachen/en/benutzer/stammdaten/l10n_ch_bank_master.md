@@ -34,12 +34,12 @@ Right after installation the app loads the bank master for the first time, then 
 
 | Feature | Where |
 |---|---|
-| View and search banks by IID, name or BIC, with mergers, headquarters and bank accounts | **Administration › Master data › Registers › Bank master** |
-| Log of the updates, start an update by hand | **Administration › Master data › Registers › Sources › Bank master** |
+| View and search banks by IID, name or BIC, with mergers, headquarters and bank accounts | **Master data › Registers › Bank master** |
+| Log of the updates, start an update by hand | **Swiss registers › Sources › Bank master** |
 | Bank from the IBAN, with notice | Bank account of a contact in **Management › Contacts › Contacts**, tab **Bank** |
-| Find bank accounts with a merged, invalid or unknown bank and QR-IBANs | Filters in the Odoo list of bank accounts (**Contacts › Configuration › Bank Accounts**, with atrion in developer mode only) |
+| Find bank accounts with a merged, invalid or unknown bank and QR-IBANs | Filters in the Odoo list of bank accounts (**Contacts › Configuration › Bank Accounts**) |
 
-With atrion, everything is under **Administration › Master data › Registers**: the banks and, for Settings administrators only, **Sources** with the updates of **Localities and municipalities** and of the **Bank master**, and the **Settings**. Without atrion, **Swiss registers** is an app of its own on the home page.
+Only Settings administrators see the app **Swiss registers** on the home screen. It has two menus: **Sources** with the updates of **Localities and municipalities**, of the **Consumer price index** and of the **Bank master**, and with the **Reference interest rate**, and **Settings**. atrion only lists the banks under **Master data › Registers**; updating happens in **Swiss registers** only.
 
 The bank master is read only: only the update changes it. Banks that disappear or merge are archived, never deleted. Connected programs and AI assistants read the bank master through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md); the tool `bank_lookup_iban` gives the bank and the notice for an IBAN without saving anything.
 
@@ -63,4 +63,4 @@ An update stops without changing anything if the new file holds clearly fewer ba
 | Role | May |
 |---|---|
 | **atrion User** | View the bank master; the bank is filled in on every bank account they enter |
-| **Settings administrator** | In addition, under **Sources**, view the log of the updates and start an update, and change the settings |
+| **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates and start an update, and change the settings |

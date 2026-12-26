@@ -4,7 +4,7 @@ description: "L'app Audit dans atrion : retracer qui a consulté et modifié quo
 
 # Audit
 
-L'**Audit** sous **Administration › Surveillance** enregistre de façon immuable qui a consulté, fait et modifié quoi dans atrion.
+L'app **Audit** enregistre de façon immuable qui a consulté, fait et modifié quoi dans atrion.
 
 <div class="atrion-karten" markdown>
 [**App Audit** Ce que fait l'app, installation, paramètres et droits d'accès.](audit_trail.md)

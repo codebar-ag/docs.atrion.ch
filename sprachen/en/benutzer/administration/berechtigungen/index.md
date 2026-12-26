@@ -1,10 +1,10 @@
 ---
-description: "Permissions in atrion: create teams and decide which people work for which management unit and see its mandates."
+description: "The Permissions app in atrion: create teams and decide which people work for which management unit and see its mandates."
 ---
 
 # Permissions
 
-The permissions are under **Administration › Access** and open to atrion Administrator only. Here you create teams and decide who works for which management unit and therefore sees which mandates.
+The **Permissions** app is part of atrion and open to atrion Administrator only. Here you create teams and decide who works for which management unit and therefore sees which mandates.
 
 <div class="atrion-karten" markdown>
 [**Who sees what** Check which mandates a person sees, only looks after or does not see.](wer-sieht-was.md)

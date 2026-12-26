@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Interfacce › MCP**. In fondo alla **Panoramica** ci sono i pulsanti **Chiamate** e **Connessioni**.
+1. Apri l'app **MCP**. In fondo alla **Panoramica** ci sono i pulsanti **Chiamate** e **Connessioni**.
 
-    ![Apri Amministrazione di sistema › Interfacce › MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
+    ![Apri l'app MCP](../../assets/screenshots/mcp-protokolle/01-uebersicht.png)
 
 2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate MCP** degli ultimi 7 giorni: data e ora, risultato, persona e canale. Gli errori sono in rosso. Con il campo di ricerca restringi ulteriormente.
 

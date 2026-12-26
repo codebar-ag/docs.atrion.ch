@@ -227,7 +227,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 ## Organizzazione
 
-La società di amministrazione è l'unica `res.company` con `atrion_is_management_company`. Le amministrazioni la suddividono in unità. I team (Amministrazione di sistema › Accesso) seguono i mandati.
+La società di amministrazione è l'unica `res.company` con `atrion_is_management_company`. Le amministrazioni la suddividono in unità. I team (app Autorizzazioni) seguono i mandati.
 
 ### res.company
 

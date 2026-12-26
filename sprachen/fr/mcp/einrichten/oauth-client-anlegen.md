@@ -12,13 +12,17 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Administration › Interfaces › MCP › Clients OAuth**. La liste montre toutes les apps qui peuvent se connecter. Cliquez sur **Nouveau**.
+1. Ouvrez **MCP › Clients OAuth**. La liste montre toutes les apps qui peuvent se connecter. Cliquez sur **Nouveau**.
 
-    ![Ouvrez Administration › Interfaces › MCP › Clients OAuth](../../assets/screenshots/oauth-client-anlegen/01-liste.png)
+    ![Ouvrez MCP › Clients OAuth](../../assets/screenshots/oauth-client-anlegen/01-liste.png)
 
 2. Saisissez le **Nom** de l'app, par exemple Claude, choisissez un **Modèle** ou saisissez les **URI de redirection** de l'app, et choisissez les **Portées**. Avec **Avec secret**, l'app reçoit aussi un secret, qu'atrion affiche une seule fois.
 
     ![Saisissez le nom de l'app, choisissez un modèle ou saisissez les URI de redirection](../../assets/screenshots/oauth-client-anlegen/02-formular.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248766?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un client OAuth" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

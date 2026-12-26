@@ -8,21 +8,21 @@ Lors de la mise en place, vérifiez quelles listes de sélection atrion apporte 
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion User**, vous n'avez pas besoin des listes ; vous choisissez les valeurs directement dans le formulaire.
+Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion User**, vous ne voyez dans l'app **Données de base** que les **Registres** ; vous choisissez les valeurs directement dans le formulaire.
 
 ## Étapes
 
-1. Ouvrez **Administration › Données de base** et choisissez **Contacts › Types de communication**. Les listes pour les contacts définissent ce que vous choisissez pour les personnes et les entreprises.
+1. Ouvrez l'app **Données de base** et choisissez **Contacts › Types de communication**. Les listes pour les contacts définissent ce que vous choisissez pour les personnes et les entreprises.
 
-    ![Administration › Données de base › Contacts › Types de communication](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+    ![Données de base › Contacts › Types de communication](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
 
 2. Sous **Mandats**, par exemple **Motifs de résiliation**, se trouvent les listes pour les mandats.
 
-    ![Administration › Données de base › Mandats › Motifs de résiliation](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+    ![Données de base › Mandats › Motifs de résiliation](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
 
 3. Sous **Parties**, par exemple **Rôles dans les parties**, se trouvent les listes pour les communautés et leurs membres.
 
-    ![Administration › Données de base › Parties › Rôles dans les parties](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+    ![Données de base › Parties › Rôles dans les parties](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
 
 ## Toutes les listes
 
@@ -57,6 +57,10 @@ Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion Us
 | Parc immobilier | Types d’hypothèques | Hypothèque à taux fixe, hypothèque variable, hypothèque SARON ; pour l'onglet **Financement** de l'immeuble | non |
 | Parc immobilier | Usage commun | Buanderie, local à vélos, jardin et plus | non |
 | Parc immobilier | Utilisations | À quoi sert un objet | non |
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248631?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Données de base en un coup d'œil" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

@@ -34,12 +34,12 @@ Gleich nach der Installation lädt die App den Bankenstamm zum ersten Mal, danac
 
 | Funktion | Wo |
 |---|---|
-| Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Administration › Stammdaten › Register › Bankenstamm** |
-| Protokoll der Aktualisierungen, Aktualisierung von Hand starten | **Administration › Stammdaten › Register › Quellen › Bankenstamm** |
+| Banken ansehen und suchen, nach IID, Name oder BIC; mit Fusionen, Hauptsitz und Bankkonten | **Stammdaten › Register › Bankenstamm** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten | **Schweizer Register › Quellen › Bankenstamm** |
 | Bank aus der IBAN, mit Hinweis | Bankkonto eines Kontakts in **Verwaltung › Kontakte › Kontakte**, Reiter **Bank** |
-| Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**, mit atrion nur im Entwicklermodus) |
+| Bankkonten mit fusionierter, ungültiger oder unbekannter Bank und QR-IBAN finden | Filter in der Liste der Bankkonten von Odoo (**Kontakte › Konfiguration › Bankkonten**) |
 
-Mit atrion steht alles unter **Administration › Stammdaten › Register**: die Liste der Banken und, nur für Administratoren der Einstellungen, **Quellen** mit den Aktualisierungen der **Ortschaften und Gemeinden** und des **Bankenstamms** und die **Einstellungen**. Ohne atrion ist **Schweizer Register** eine eigene App auf der Startseite.
+Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. Sie hat zwei Menüs: **Quellen** mit den Aktualisierungen der **Ortschaften und Gemeinden**, des **Landesindexes** und des **Bankenstamms** und dem **Referenzzinssatz**, und **Einstellungen**. atrion zeigt unter **Stammdaten › Register** nur die Liste der Banken; aktualisiert wird ausschliesslich in **Schweizer Register**.
 
 Der Bankenstamm ist nur zum Lesen da: Ändern kann ihn nur die Aktualisierung. Verschwundene und fusionierte Banken werden archiviert, nie gelöscht. Angebundene Programme und KI-Assistenten lesen den Bankenstamm über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md); das Werkzeug `bank_lookup_iban` nennt zu einer IBAN die Bank und den Hinweis, ohne etwas zu speichern.
 
@@ -64,4 +64,4 @@ Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutli
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Bankenstamm ansehen; die Bank folgt bei jedem Bankkonto, das er erfasst |
-| **Administrator der Einstellungen** | zusätzlich unter **Quellen** das Protokoll der Aktualisierungen ansehen und eine Aktualisierung starten, und die Einstellungen ändern |
+| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen und eine Aktualisierung starten, und die Einstellungen ändern |

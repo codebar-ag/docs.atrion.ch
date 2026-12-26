@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez l'app **Administration › Interfaces › API › Clients API**. La liste montre tous les programmes connectés à atrion. Cliquez sur **Nouveau**.
+1. Ouvrez l'app **API › Clients API**. La liste montre tous les programmes connectés à atrion. Cliquez sur **Nouveau**.
 
-    ![Ouvrez l'app Administration › Interfaces › API › Clients API](../../assets/screenshots/api-client-anlegen/01-liste.png)
+    ![Ouvrez l'app API › Clients API](../../assets/screenshots/api-client-anlegen/01-liste.png)
 
 2. Donnez au client un **Nom**, un **Nom court** (lettres minuscules, chiffres et traits d'union) et décrivez à quoi il sert. Choisissez l'**Accès** (**Lecture seule** ou lecture et écriture), quels **Mandats** il voit ou **Tous les mandats**, jusqu'à quand il est valable (**Client valable jusqu'au**) et, sous **Portées OAuth**, s'il utilise **REST**, **MCP** ou **REST et MCP**. Enregistrez.
 
@@ -23,6 +23,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 3. Cliquez sur **Générer le secret client**. La fenêtre montre l'**ID client** et le **Secret client**. Copiez le secret tout de suite et transmettez-le de manière sûre : atrion ne l'affiche que cette seule fois.
 
     ![Cliquez sur Générer le secret client](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248720?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un client API" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

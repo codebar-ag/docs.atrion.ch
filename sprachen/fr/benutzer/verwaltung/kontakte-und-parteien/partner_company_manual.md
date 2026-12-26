@@ -21,7 +21,7 @@ Installée automatiquement avec [atrion](../atrion.md). Les contacts existants c
 
 | Fonction | Où |
 |---|---|
-| [Entreprise ou personne](firma-oder-person.md) | Contact dans **Gérance › Contacts › Contacts** (interrupteur **Entreprise**) ou dans une autre app (Personne/Entreprise) |
+| [Entreprise ou personne](firma-oder-person.md) | Contact dans **Contacts** (Personne/Entreprise) ou **Gérance › Contacts › Contacts** (interrupteur **Entreprise**) |
 
 Si un contact reçoit un numéro de TVA, il devient automatiquement une entreprise, comme auparavant. Le type peut aussi être défini lors d'un import et via l'interface pour programmes.
 

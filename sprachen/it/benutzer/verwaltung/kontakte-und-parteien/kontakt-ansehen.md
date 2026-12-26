@@ -28,4 +28,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 - L'elenco si apre con il filtro **Mandati scelti**: se nel selettore delle società in alto a destra è scelto un mandato, mostra solo i contatti di quel mandato. Un nuovo contatto non appartiene ancora a nessun mandato: togli il filtro nella ricerca con **×** per vedere tutto.
 - La cronologia a destra mostra ogni modifica del contatto, ad esempio quando è entrato in una parte.
-- I contatti di atrion sono gli stessi delle altre app, ad esempio della contabilità. In atrion vedi solo quelli gestiti da atrion. Se apri un tale contatto in un'altra app, in alto compare «Questo contatto è gestito in atrion.» con il pulsante **Apri in atrion**: mostra lo stesso contatto nel modulo di atrion, con parti, ruoli e cronologia.
+- I contatti di atrion sono gli stessi dell'app **Contatti**. In atrion vedi solo quelli gestiti da atrion. Se apri un tale contatto nell'app **Contatti**, in alto compare «Questo contatto è gestito in atrion.» con il pulsante **Apri in atrion**: mostra lo stesso contatto nel modulo di atrion, con parti, ruoli e cronologia.

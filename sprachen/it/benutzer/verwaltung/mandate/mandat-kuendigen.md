@@ -27,5 +27,5 @@ Le persone con il ruolo **atrion Administrator**.
 ## Note
 
 - **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi.
-- Aggiorni i motivi della disdetta sotto **Amministrazione di sistema › Dati di base › Mandati › Motivi della disdetta**.
+- Aggiorni i motivi della disdetta sotto **Dati di base › Mandati › Motivi della disdetta**.
 - Il filtro **Disdetti con fine entro 90 giorni** nell'elenco dei mandati mostra quali mandati terminano presto.

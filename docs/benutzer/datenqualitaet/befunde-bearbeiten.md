@@ -1,5 +1,5 @@
 ---
-description: "Die Befunde der Prüfungen ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen."
+description: "In der App Datenqualität die Befunde der Prüfungen ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen."
 ---
 
 # Befunde bearbeiten
@@ -12,13 +12,17 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die s
 
 ## Schritte
 
-1. Öffne **Verwaltung › Portfolio › Datenqualität**. Die Liste zeigt die aktiven Befunde, gruppiert nach Kategorie. Klappe eine Kategorie auf.
+1. Öffne **Datenqualität › Befunde**. Die Liste zeigt die aktiven Befunde, gruppiert nach Kategorie. Klappe eine Kategorie auf.
 
-    ![Öffne Verwaltung › Portfolio › Datenqualität und klappe eine Kategorie auf](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+    ![Öffne Datenqualität › Befunde und klappe eine Kategorie auf](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
 
 2. Klicke einen Befund an. Er zeigt die Prüfung, das Problem, den Datensatz, den aktuellen Wert und, wenn es einen gibt, den **Vorschlag**. Mit **Zum Datensatz** öffnest du den Datensatz und korrigierst ihn. Mit **Übernehmen** setzt atrion den Vorschlag ein. Trifft der Befund nicht zu, klickst du **Verwerfen**.
 
     ![Ein Befund mit Zum Datensatz, Übernehmen und Verwerfen](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256545347?dnt=1&title=0&byline=0&portrait=0" title="Video: Befunde bearbeiten" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

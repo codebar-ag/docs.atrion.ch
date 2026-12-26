@@ -12,9 +12,13 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Interfacce › API › Limiti di richieste** (lo stesso elenco si trova sotto **Amministrazione di sistema › Interfacce › MCP › Limiti di richieste**). Ogni riga è un limite: per quale interfaccia, contato per persona, client API o indirizzo IP, per lettura o scrittura, quante richieste sono consentite e in quale finestra temporale (in secondi). L'interruttore **Attivo** lo attiva o disattiva.
+1. Apri **API › Configurazione › Limiti di richieste** (lo stesso elenco si trova sotto **MCP › Configurazione › Limiti di richieste**). Ogni riga è un limite: per quale interfaccia, contato per persona, client API o indirizzo IP, per lettura o scrittura, quante richieste sono consentite e in quale finestra temporale (in secondi). L'interruttore **Attivo** lo attiva o disattiva.
 
-    ![Apri Amministrazione di sistema › Interfacce › API › Limiti di richieste](../../assets/screenshots/rate-limits/01-liste.png)
+    ![Apri API › Configurazione › Limiti di richieste](../../assets/screenshots/rate-limits/01-liste.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250698?dnt=1&title=0&byline=0&portrait=0" title="Video: Limiti di richieste" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Note
 

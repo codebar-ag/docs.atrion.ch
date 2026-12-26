@@ -12,9 +12,9 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Monitoraggio › Audit › Log**. L'elenco mostra tutte le voci degli ultimi 7 giorni in un unico elenco: **Modifiche**, **Eventi** come gli accessi, **Job** (esecuzioni di azioni pianificate) e **Accessi in lettura sensibili**. Ogni riga ha ora, tipo, testo, risultato, persona e **Canale**, per esempio l'interfaccia, l'API, MCP o un'azione pianificata. Con i filtri del campo di ricerca scegli i tipi, il canale, la gravità o il periodo, e raggruppi per tipo, persona, modello o giorno.
+1. Apri **Audit › Log**. L'elenco mostra tutte le voci degli ultimi 7 giorni in un unico elenco: **Modifiche**, **Eventi** come gli accessi, **Job** (esecuzioni di azioni pianificate) e **Accessi in lettura sensibili**. Ogni riga ha ora, tipo, testo, risultato, persona e **Canale**, per esempio l'interfaccia, l'API, MCP o un'azione pianificata. Con i filtri del campo di ricerca scegli i tipi, il canale, la gravità o il periodo, e raggruppi per tipo, persona, modello o giorno.
 
-    ![Apri Amministrazione di sistema › Monitoraggio › Audit › Log](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Apri Audit › Log](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Apri una modifica. La scheda **Precedente/nuovo** mostra il valore precedente e quello nuovo di ogni campo. **Aprire il record** porta al record modificato, **Aprire la richiesta** alla richiesta in cui è avvenuta la modifica.
 

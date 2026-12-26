@@ -12,7 +12,7 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Administration › Access › Management units**, then the management unit and the **Letterhead** tab. Set **Logo**, colours, **Font**, **Sender**, **Footer**, **Place** and the side of the **Address window** to match your envelopes.
+1. Open **Management › Mandates › Management units**, then the management unit and the **Letterhead** tab. Set **Logo**, colours, **Font**, **Sender**, **Footer**, **Place** and the side of the **Address window** to match your envelopes.
 
     ![Letterhead tab of a management unit](../../../assets/screenshots/briefkopf/01-reiter.png)
 

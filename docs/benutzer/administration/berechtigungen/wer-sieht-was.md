@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Administration › Zugriff › Wer sieht was**. Die Seite bittet dich, einen Benutzer in die Suche zu setzen.
+1. Öffne die App **Berechtigungen**. Sie startet auf **Wer sieht was** und bittet dich, einen Benutzer in die Suche zu setzen.
 
     ![Wer sieht was ohne Benutzer](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 

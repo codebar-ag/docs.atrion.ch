@@ -11,7 +11,7 @@ Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselbe
 [**Mandate** Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate/index.md)
 [**Parteien und Mitgliedschaften** Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](parteien/index.md)
 [**Kontakte, Adressen und Beziehungen** Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihnen, zum Beispiel einer Beistandschaft.](kontakte/index.md)
-[**Verwaltungen, Teams und Benutzer** Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff).](berechtigungen/index.md)
+[**Verwaltungen, Teams und Benutzer** Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).](berechtigungen/index.md)
 [**Mietzinse** Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise.](mietzinse/index.md)
 [**Dokumente und Vorlagen** Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen.](dokumente/index.md)
 [**Import** Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf.](import/index.md)

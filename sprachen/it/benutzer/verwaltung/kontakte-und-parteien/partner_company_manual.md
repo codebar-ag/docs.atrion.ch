@@ -21,7 +21,7 @@ Si installa automaticamente con [atrion](../atrion.md). I contatti esistenti man
 
 | Funzione | Dove |
 |---|---|
-| [Azienda o persona](firma-oder-person.md) | Contatto in **Amministrazione › Contatti › Contatti** (interruttore **Ditta**) o in un'altra app (Persona/Azienda) |
+| [Azienda o persona](firma-oder-person.md) | Contatto in **Contatti** (Persona/Azienda) o **Amministrazione › Contatti › Contatti** (interruttore **Ditta**) |
 
 Se un contatto riceve un numero IVA, diventa automaticamente un'azienda, come prima. Il tipo si può impostare anche durante un'importazione e tramite l'interfaccia per programmi.
 

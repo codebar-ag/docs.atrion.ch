@@ -12,9 +12,13 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Administration › Interfaces › MCP › MCP tools**. Every row is a tool, for example searching a contact or creating a mandate, with version, right and description.
+1. Open **MCP › MCP tools**. Every row is a tool, for example searching a contact or creating a mandate, with version, right and description.
 
-    ![Open Administration › Interfaces › MCP › MCP tools](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
+    ![Open MCP › MCP tools](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245899?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP tools" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Notes
 

@@ -11,7 +11,7 @@ All operations of the REST API, by area. Every operation is also available as an
 [**Mandates** Create, search and change mandates and take them through their life cycle.](mandate/index.md)
 [**Parties and memberships** Parties (person, company, community) and their members with role and share.](parteien/index.md)
 [**Contacts, addresses and relations** People and companies with their further addresses and the relations between them, for example a deputyship.](kontakte/index.md)
-[**Management units, teams and users** Management units, teams and which people work for which management unit (Administration › Access).](berechtigungen/index.md)
+[**Management units, teams and users** Management units, teams and which people work for which management unit (Permissions app).](berechtigungen/index.md)
 [**Rents** Target rents of the units, the reference interest rate and the consumer price index.](mietzinse/index.md)
 [**Documents and templates** File, find and download documents, generate them from templates and maintain the templates.](dokumente/index.md)
 [**Import** Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run.](import/index.md)

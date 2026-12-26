@@ -12,9 +12,13 @@ Les personnes ayant le rôle **atrion Administrator** et un accès aux paramètr
 
 ## Étapes
 
-1. Ouvrez **Administration › Interfaces › MCP › Paramètres**. L'**Adresse MCP** se trouve sous **Serveur MCP**. L'icône à côté la copie. Sous **OAuth**, vous fixez combien de temps dure un consentement (**Consentement**, au maximum **Consentement le plus long**) et combien de temps un jeton d'accès est valable. Sous **Enregistrement des apps**, vous décidez si des apps comme Claude ou ChatGPT peuvent s'enregistrer elles-mêmes : **Toutes les apps**, **Seulement les apps avec un hôte de redirection autorisé** (saisissez alors les hôtes autorisés, par exemple `claude.ai, chatgpt.com`) ou **Désactivé**. Enregistrez.
+1. Ouvrez **MCP › Configuration › Paramètres**. L'**Adresse MCP** se trouve sous **Serveur MCP**. L'icône à côté la copie. Sous **OAuth**, vous fixez combien de temps dure un consentement (**Consentement**, au maximum **Consentement le plus long**) et combien de temps un jeton d'accès est valable. Sous **Enregistrement des apps**, vous décidez si des apps comme Claude ou ChatGPT peuvent s'enregistrer elles-mêmes : **Toutes les apps**, **Seulement les apps avec un hôte de redirection autorisé** (saisissez alors les hôtes autorisés, par exemple `claude.ai, chatgpt.com`) ou **Désactivé**. Enregistrez.
 
-    ![Ouvrez Administration › Interfaces › MCP › Paramètres](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
+    ![Ouvrez MCP › Configuration › Paramètres](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248922?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Paramètres MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

@@ -11,7 +11,7 @@ atrion offre 140 strumenti. Ognuno corrisponde a un'operazione dell'API REST con
 [**Mandati** 8 strumenti. Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate.md)
 [**Parti e appartenenze** 12 strumenti. Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.](parteien.md)
 [**Contatti, indirizzi e relazioni** 19 strumenti. Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.](kontakte.md)
-[**Amministrazioni, team e utenti** 13 strumenti. Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).](berechtigungen.md)
+[**Amministrazioni, team e utenti** 13 strumenti. Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).](berechtigungen.md)
 [**Pigioni** 10 strumenti. Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.](mietzinse.md)
 [**Documenti e modelli** 18 strumenti. Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.](dokumente.md)
 [**Dati di base** 60 strumenti. Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten.md)

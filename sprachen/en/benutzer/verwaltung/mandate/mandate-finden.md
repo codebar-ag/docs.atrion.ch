@@ -12,9 +12,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Management › Portfolio › Mandates**. The list first shows the active mandates and the drafts, with status, number, name and mandate type.
+1. Open **Management › Mandates › Mandates**. The list first shows the active mandates and the drafts, with status, number, name and mandate type.
 
-    ![Open Management › Portfolio › Mandates](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Open Management › Mandates › Mandates](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Click the arrow in the search field. Under **Filters** you find **Draft**, **Active**, **Terminated**, **Archived**, **Fixed term** and **Ending within 90 days**, under **Group By** **Status** and **Mandate type**.
 
@@ -23,6 +23,10 @@ People with the **atrion User** or **atrion Administrator** role.
 3. Choose **Terminated**, for example. The list now only shows the terminated mandates, with the end of management.
 
     ![Choose Terminated, for example](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245165?dnt=1&title=0&byline=0&portrait=0" title="Video: Finding mandates" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Notes
 

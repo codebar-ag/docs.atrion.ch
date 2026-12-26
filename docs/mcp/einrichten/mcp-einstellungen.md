@@ -12,9 +12,13 @@ Personen mit der Rolle **atrion Administrator** und Zugriff auf die Einstellunge
 
 ## Schritte
 
-1. Öffne **Administration › Schnittstellen › MCP › Einstellungen**. Unter **MCP-Server** steht die **MCP-Adresse**. Mit dem Symbol daneben kopierst du sie. Unter **OAuth** legst du fest, wie lange eine Zustimmung gilt (**Zustimmung**, höchstens **Längste Zustimmung**) und wie lange ein Zugriffstoken gültig ist. Unter **Registrierung von Apps** legst du fest, ob sich Apps wie Claude oder ChatGPT selbst registrieren dürfen: **Jede App**, **Nur Apps mit erlaubtem Host für die Rückleitung** (dann trägst du die erlaubten Hosts ein, zum Beispiel `claude.ai, chatgpt.com`) oder **Aus**. Speichere.
+1. Öffne **MCP › Konfiguration › Einstellungen**. Unter **MCP-Server** steht die **MCP-Adresse**. Mit dem Symbol daneben kopierst du sie. Unter **OAuth** legst du fest, wie lange eine Zustimmung gilt (**Zustimmung**, höchstens **Längste Zustimmung**) und wie lange ein Zugriffstoken gültig ist. Unter **Registrierung von Apps** legst du fest, ob sich Apps wie Claude oder ChatGPT selbst registrieren dürfen: **Jede App**, **Nur Apps mit erlaubtem Host für die Rückleitung** (dann trägst du die erlaubten Hosts ein, zum Beispiel `claude.ai, chatgpt.com`) oder **Aus**. Speichere.
 
-    ![Öffne Administration › Schnittstellen › MCP › Einstellungen](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
+    ![Öffne MCP › Konfiguration › Einstellungen](../../assets/screenshots/mcp-einstellungen/01-einstellungen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167781?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP-Einstellungen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

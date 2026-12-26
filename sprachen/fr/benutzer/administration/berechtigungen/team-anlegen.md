@@ -12,13 +12,17 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Administration › Accès › Équipes**. La liste montre chaque équipe avec responsable, gestionnaire, membres, gérances et le nombre de ses mandats. Cliquez sur **Nouveau**.
+1. Ouvrez **Autorisations › Équipes**. La liste montre chaque équipe avec responsable, gestionnaire, membres, gérances et le nombre de ses mandats. Cliquez sur **Nouveau**.
 
-    ![Ouvrez Administration › Accès › Équipes](../../../assets/screenshots/team-anlegen/01-liste.png)
+    ![Ouvrez Autorisations › Équipes](../../../assets/screenshots/team-anlegen/01-liste.png)
 
 2. Saisissez **Nom** et **Code**, ainsi que le **Téléphone** et l'**E-mail** de l'équipe. Sous **Personnes**, choisissez le **Responsable**, le **Gestionnaire** et d'autres **Membres**. Dans l'onglet **Gérances**, ajoutez les gérances pour lesquelles l'équipe travaille. Enregistrez avec l'icône de nuage.
 
     ![Saisissez nom, code et les personnes de l'équipe](../../../assets/screenshots/team-anlegen/02-formular.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249267?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer une équipe" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Remarques
 

@@ -11,7 +11,7 @@ atrion offers 140 tools. Each one corresponds to an operation of the REST API wi
 [**Mandates** 8 tools. Create, search and change mandates and take them through their life cycle.](mandate.md)
 [**Parties and memberships** 12 tools. Parties (person, company, community) and their members with role and share.](parteien.md)
 [**Contacts, addresses and relations** 19 tools. People and companies with their further addresses and the relations between them, for example a deputyship.](kontakte.md)
-[**Management units, teams and users** 13 tools. Management units, teams and which people work for which management unit (Administration › Access).](berechtigungen.md)
+[**Management units, teams and users** 13 tools. Management units, teams and which people work for which management unit (Permissions app).](berechtigungen.md)
 [**Rents** 10 tools. Target rents of the units, the reference interest rate and the consumer price index.](mietzinse.md)
 [**Documents and templates** 18 tools. File, find and download documents, generate them from templates and maintain the templates.](dokumente.md)
 [**Master data** 60 tools. The selection lists. Locked lists are only available for reading through REST.](stammdaten.md)

@@ -12,9 +12,9 @@ People with the **atrion Administrator** role. In the audit log they only see th
 
 ## Steps
 
-1. Open **Administration › Interfaces › API**. At the bottom of the **Overview** are the **Calls** and **Connections** buttons.
+1. Open the **API** app. At the bottom of the **Overview** are the **Calls** and **Connections** buttons.
 
-    ![Open Administration › Interfaces › API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
+    ![Open the API app](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
 2. Click **Calls**. atrion opens the audit log with the **REST calls** of the last 7 days: timestamp, address, result, person and channel. Errors are red. The search field narrows it down further.
 
@@ -30,4 +30,4 @@ People with the **atrion Administrator** role. In the audit log they only see th
 - The calls of a single program open with the **Calls** button at the top of its [API client](api-client-anlegen.md).
 - The logs contain no tokens and no request contents.
 - Calls from AI assistants are under [Tracing MCP calls](../../mcp/einrichten/mcp-protokolle.md).
-- The list is part of the [audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Anyone with the **Audit: Read** right also finds there, under **Administration › Monitoring › Audit › Logs**, what people did in the interface.
+- The list is part of the [audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Anyone with the **Audit: Read** right also finds there, under **Audit › Logs**, what people did in the interface.

@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Administration › Zugriff › Verwaltungen**, dann die Verwaltung und den Reiter **Briefkopf**. Setze **Logo**, Farben, **Schriftart**, **Absender**, **Fusszeile**, **Ort** und die Seite des **Adressfensters**, passend zu deinen Couverts.
+1. Öffne **Verwaltung › Mandate › Verwaltungen**, dann die Verwaltung und den Reiter **Briefkopf**. Setze **Logo**, Farben, **Schriftart**, **Absender**, **Fusszeile**, **Ort** und die Seite des **Adressfensters**, passend zu deinen Couverts.
 
     ![Reiter Briefkopf einer Verwaltung](../../../assets/screenshots/briefkopf/01-reiter.png)
 

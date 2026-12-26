@@ -25,13 +25,13 @@ Die App braucht Odoo Enterprise mit der App **Dokumente**. Installiere sie unter
 | [Dokumente finden](dokumente-finden.md) | Reiter **Dokumente** und **Dokument suchen** in der oberen Leiste |
 | [Dokument erzeugen](dokument-erzeugen.md) | Knopf **Erzeugen** im Reiter **Dokumente** |
 | [Dokumentvorlagen](dokumentvorlagen.md) | App **Dokumente**, **Vorlagen** |
-| [Briefkopf](briefkopf.md) | **Administration › Zugriff › Verwaltungen**, Reiter **Briefkopf** |
+| [Briefkopf](briefkopf.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Briefkopf** |
 
 Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit denselben Dokumenten und Rechten.
 
 ## Einstellungen
 
-Die Dokumentarten stehen unter **Administration › Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung.
+Die Dokumentarten stehen unter **Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung.
 
 ## Rechte
 

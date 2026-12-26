@@ -11,7 +11,7 @@ atrion bietet 140 Werkzeuge. Jedes entspricht einer Operation der REST-API mit d
 [**Mandate** 8 Werkzeuge. Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate.md)
 [**Parteien und Mitgliedschaften** 12 Werkzeuge. Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](parteien.md)
 [**Kontakte, Adressen und Beziehungen** 19 Werkzeuge. Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihnen, zum Beispiel einer Beistandschaft.](kontakte.md)
-[**Verwaltungen, Teams und Benutzer** 13 Werkzeuge. Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff).](berechtigungen.md)
+[**Verwaltungen, Teams und Benutzer** 13 Werkzeuge. Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).](berechtigungen.md)
 [**Mietzinse** 10 Werkzeuge. Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise.](mietzinse.md)
 [**Dokumente und Vorlagen** 18 Werkzeuge. Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen.](dokumente.md)
 [**Stammdaten** 60 Werkzeuge. Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](stammdaten.md)

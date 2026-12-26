@@ -12,9 +12,13 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
 ## Schritte
 
-1. Öffne **Administration › Überwachung › Audit**. Die **Übersicht** zeigt die Änderungen heute und in 7 Tagen, aktive Personen, fehlgeschlagene Anmeldungen, Sicherheitsereignisse, den Stand der **Integrität**, die Grösse des Protokolls, die Warteschlange und darunter die Änderungen pro Tag.
+1. Öffne die App **Audit**. Die **Übersicht** zeigt die Änderungen heute und in 7 Tagen, aktive Personen, fehlgeschlagene Anmeldungen, Sicherheitsereignisse, den Stand der **Integrität**, die Grösse des Protokolls, die Warteschlange und darunter die Änderungen pro Tag.
 
-    ![Öffne Administration › Überwachung › Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
+    ![Öffne die App Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160075?dnt=1&title=0&byline=0&portrait=0" title="Video: Audit-Dashboard" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

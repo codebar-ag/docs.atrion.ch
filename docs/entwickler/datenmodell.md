@@ -227,7 +227,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 
 ## Organisation
 
-Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. Verwaltungen teilen sie in Einheiten. Teams (Administration › Zugriff) betreuen Mandate.
+Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. Verwaltungen teilen sie in Einheiten. Teams (App Berechtigungen) betreuen Mandate.
 
 ### res.company
 
