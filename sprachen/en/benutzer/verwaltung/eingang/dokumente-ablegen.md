@@ -34,5 +34,5 @@ People with the role **atrion Inbox: File**. They file at the mandates they see.
 - If a document concerns the whole property and not one unit, click the suggestion for it at the unit.
 - If the document carries a reference of atrion, for example a signed contract, atrion offers **New version of**. The reference stays, and so do the earlier versions.
 - If the same file arrives a second time, atrion points it out.
-- **Discard** is for advertising and misdirected post.
+- **Discard document** is for advertising and misdirected post.
 - Through the interface: `inbox_entry_create`, `inbox_entry_update`, `inbox_entry_file` and `inbox_entry_take_back`.

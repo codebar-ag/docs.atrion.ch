@@ -437,11 +437,11 @@
     }
   },
   "dokumente-ablegen": {
-    "eingabe": "6a6cd3dc7629d0b9275503328bc92edb0b87bd3232318dc83e3824a88b6b13c8",
+    "eingabe": "7ebe8c5b1536edb059b07e86b6526ee6c613075af2e05be86d21a8ac0ddd3eda",
     "screenshots": {
-      "01-eingang.png": "418d3a69f5b60c7b73ac1b4961228ffd5457f04f26f847730c4e51810ec8034e",
-      "02-partei-bestaetigen.png": "7e456726447dad1bdf68ed3c076056617132085fa23f7ea4de4378f6f85a3bc7",
-      "03-bereit.png": "f82838004c02bd12bd2ae22762fc041994673d5013e3f873b3aba2f20b51c7ed",
+      "01-eingang.png": "4ede969c5f618a839c2a5529cc2e24f21cccea39fb7295be62aef2ee2fc82c37",
+      "02-partei-bestaetigen.png": "64375ffc0af9ddff5d2f24a9e52763d932a7fd7900c181a207fe2d39bd366cce",
+      "03-bereit.png": "74a22ad993dc258b5ee9da2a702bf21cc2ad33e56d0b638429d3f2660840bcdc",
       "04-abgelegt.png": "5014c33659679888c442003dc44cf201c1eaa81e3da2768b9b3699cb3fa51afc"
     }
   },
