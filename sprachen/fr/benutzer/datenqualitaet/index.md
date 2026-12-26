@@ -1,10 +1,10 @@
 ---
-description: "L'app Qualité des données : atrion contrôle en arrière-plan les contacts, les comptes bancaires, les adresses et les bâtiments, et liste ce qu'il faut examiner."
+description: "Qualité des données : atrion contrôle en arrière-plan les contacts, les comptes bancaires, les adresses et les bâtiments, et liste ce qu'il faut examiner."
 ---
 
 # Qualité des données
 
-atrion contrôle vos données en arrière-plan, par exemple les adresses selon le répertoire des rues de la Poste ou les bâtiments selon le RegBL. Ce qui ressort apparaît comme **constat** dans l'app **Qualité des données**. Vous l'examinez, reprenez une proposition ou l'écartez.
+atrion contrôle vos données en arrière-plan, par exemple les adresses selon le répertoire des rues de la Poste ou les bâtiments selon le RegBL. Ce qui ressort apparaît comme **constat** sous **Gérance › Parc immobilier › Qualité des données**. Vous l'examinez, reprenez une proposition ou l'écartez.
 
 <div class="atrion-karten" markdown>
 [**Traiter les constats** Examiner les constats, reprendre une proposition ou écarter un constat.](befunde-bearbeiten.md)

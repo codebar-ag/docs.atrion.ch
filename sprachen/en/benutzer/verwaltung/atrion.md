@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: a41c528
+quelle: 04a4eee
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -15,9 +15,8 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units, ownership), **Contacts** (contacts and parties) and **Settings** |
-| **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
-| **Master data** | The selection lists for contacts, mandates, parties and the portfolio, in alphabetical order, and under **Registers** the official Swiss directories |
+| **Management** | **Overview** (the app opens on it), **Portfolio** (mandates, properties, buildings, units and data checks), **Condominiums** (properties in condominium ownership and owners of the units) and **Contacts** (contacts and parties) |
+| **Administration** | **Master data** (the selection lists for contacts, mandates, parties and the portfolio, and the official Swiss **Registers**), **Access** (who sees what, users, teams and management units), **Interfaces** (API, MCP and AI), **Monitoring** (checks, pre-check and audit) and **Settings**; everyone only sees what they have a right for |
 
 ## Installation
 
@@ -28,39 +27,39 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | Feature | Where |
 |---|---|
 | [Overview](uebersicht.md) | **Management › Overview**, the start page of the app |
-| [Finding mandates](mandate/mandate-finden.md) | **Management › Mandates › Mandates** |
-| [Creating a mandate](mandate/mandat-anlegen.md) | **Management › Mandates › Mandates › New** |
+| [Finding mandates](mandate/mandate-finden.md) | **Management › Portfolio › Mandates** |
+| [Creating a mandate](mandate/mandat-anlegen.md) | **Management › Portfolio › Mandates › New** |
 | [Activating a mandate](mandate/mandat-aktivieren.md) | **Activate** button in the mandate; as atrion User **Ask for activation** |
 | [Terminating a mandate](mandate/mandat-kuendigen.md) | **Terminate** and **Take back termination** buttons in the mandate |
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
-| [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app, **Apply** and **Dismiss** also for several selected findings |
-| [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration › Checks** (atrion Administrator), **Check now** button for the selected checks |
+| [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Management › Portfolio › Data Checks**, **Apply** and **Dismiss** also for several selected findings |
+| [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Administration › Monitoring › Checks** (atrion Administrator), **Check now** button for the selected checks |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
-| [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
+| [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts** |
 | [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, fields **Email**, **Phone** and **Website**, tabs **Further communication** and **Addresses** |
 | [Contact persons of a company](kontakte-und-parteien/ansprechpersonen.md) | **Contact persons** tab of a company, button **Add contact person** |
 | [Relations between contacts](kontakte-und-parteien/beziehungen.md) | **Relations** tab of a contact, buttons **Add relation**, **End** and **Correct** |
 | [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **Management › Contacts › Parties › New** |
 | [Viewing parties](kontakte-und-parteien/parteien.md) | **Management › Contacts › Parties** |
-| [Management units](organisation/verwaltungen.md) | **Management › Mandates › Management units** |
-| [Creating a management unit](organisation/verwaltung-anlegen.md) | **Management › Mandates › Management units › New** |
+| [Management units](organisation/verwaltungen.md) | **Administration › Access › Management units** |
+| [Creating a management unit](organisation/verwaltung-anlegen.md) | **Administration › Access › Management units › New** |
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
-| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit |
+| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit and in the property |
 | [Mortgages of a property](bestand/index.md#financing) | **Financing** tab in the property, for information only |
-| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Portfolio › Owners of the units** |
+| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Condominiums** |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
-| [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |
-| [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Permissions › Teams › New** |
-| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Management › Mandates › Management units**, **Users** tab |
-| [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
+| [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Administration › Access › Who sees what**, the start page of the app |
+| [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Administration › Access › Teams › New** |
+| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Administration › Access › Management units**, **Users** tab |
+| [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Administration › Access › Users** |
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists (atrion Administrator) |
-| [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties, Portfolio** (atrion Administrator) |
-| [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
-| [Postcodes, municipalities, districts and streets](../stammdaten/l10n_ch_locality.md) | **Master data › Registers**, read only |
-| [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Master data › Registers › Bank master**, read only |
+| [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Administration › Master data › Contacts, Mandates, Parties, Portfolio** (atrion Administrator) |
+| [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Administration › Master data ›** list **› New** |
+| [Postcodes, municipalities, districts and streets](../stammdaten/l10n_ch_locality.md) | **Administration › Master data › Registers**, read only |
+| [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Administration › Master data › Registers › Bank master**, read only |
 | [Viewing the history](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | **History** tab in every atrion record |
 
 At the top of every form, buttons lead to what belongs to it, for example in a mandate to the management, the ownership, the properties, buildings, units and vacant units, in a party to its contacts, properties and mandates and in a contact to its parties and properties. Every button shows the number; if there is only one record, it opens it directly.
@@ -88,6 +87,6 @@ atrion skips numbers already in use. The company that manages is the main compan
 | Role | May |
 |---|---|
 | **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships and owners of units, delete mortgages and key overrides captured by mistake, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships and owners of units, delete mortgages and key overrides captured by mistake, maintain management units and master data, set up and start data checks and use the **Administration** app, including **API** and **MCP** with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

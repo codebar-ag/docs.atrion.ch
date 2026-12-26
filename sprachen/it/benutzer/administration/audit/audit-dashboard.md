@@ -12,13 +12,9 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Passaggi
 
-1. Apri l'app **Audit**. La **Panoramica** mostra le modifiche di oggi e degli ultimi 7 giorni, le persone attive, gli accessi non riusciti, gli eventi di sicurezza, lo stato dell'**Integrità**, la dimensione del registro, la coda e, sotto, le modifiche per giorno.
+1. Apri **Amministrazione di sistema › Monitoraggio › Audit**. La **Panoramica** mostra le modifiche di oggi e degli ultimi 7 giorni, le persone attive, gli accessi non riusciti, gli eventi di sicurezza, lo stato dell'**Integrità**, la dimensione del registro, la coda e, sotto, le modifiche per giorno.
 
-    ![Apri l'app Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250859?dnt=1&title=0&byline=0&portrait=0" title="Video: Bacheca dell'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Apri Amministrazione di sistema › Monitoraggio › Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
 ## Note
 

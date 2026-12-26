@@ -1,5 +1,5 @@
 ---
-description: "In the Data Checks app, look at the findings of the checks, apply a proposal or dismiss a finding."
+description: "Look at the findings of the checks, apply a proposal or dismiss a finding."
 ---
 
 # Working on findings
@@ -12,17 +12,13 @@ People with the role **atrion User**. They see the findings of their chosen mand
 
 ## Steps
 
-1. Open **Data Checks › Findings**. The list shows the active findings, grouped by category. Expand a category.
+1. Open **Management › Portfolio › Data Checks**. The list shows the active findings, grouped by category. Expand a category.
 
-    ![Open Data Checks › Findings and expand a category](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+    ![Open Management › Portfolio › Data Checks and expand a category](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
 
 2. Click a finding. It shows the check, the problem, the record, the current value and, if there is one, the **Proposal**. **Go to record** opens the record so you can correct it. **Apply** puts the proposal in. If the finding does not apply, click **Dismiss**.
 
     ![A finding with Go to record, Apply and Dismiss](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256545830?dnt=1&title=0&byline=0&portrait=0" title="Video: Working on findings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 
@@ -31,6 +27,6 @@ People with the role **atrion User**. They see the findings of their chosen mand
 - **Apply** is only there when the check has a proposal, for example the spelling of Swiss Post, a UID from ZEFIX or an EGID from the GWR. atrion applies it with the same function you would run by hand and records the change in the history.
 - To handle several findings at once, tick them in the list and click **Apply** or **Dismiss** at the top. atrion tells you how many it applied or dismissed; findings without a proposal stay open.
 - In a finding, **Apply** is highlighted when there is a proposal, otherwise **Go to record**.
-- The list opens with the filter **My mandates**: the findings of the mandates in whose team you are responsible, clerk or member, and the findings without a mandate. Remove it with **×** to see all.
+- The list opens with the filter **My mandates**: the findings of the mandates in whose team you are responsible, clerk or member, the findings of mandates without a team and the findings without a mandate. Remove it with **×** to see all.
 - The filters **Active**, **Dismissed** and **Done** and the categories narrow the list. Under **Group By** you find **Category**, **Check**, **Problem** and **Mandate**.
 - The missing GWR ids of buildings and units appear here as findings of the check **Missing GWR ids**.

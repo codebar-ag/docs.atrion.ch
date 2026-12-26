@@ -4233,6 +4233,8 @@
                           "iid": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -4686,6 +4688,8 @@
                     "iid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -5469,6 +5473,8 @@
                           "egid": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -5481,6 +5487,8 @@
                           "floors_above": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -5493,6 +5501,8 @@
                           "floors_below": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -5755,6 +5765,8 @@
                           "year_built": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -5767,6 +5779,8 @@
                           "year_renovated": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -5971,16 +5985,22 @@
                   },
                   "egid": {
                     "description": "Federal building id (GWR), 1 to 999 999 999; unique.",
+                    "maximum": 999999999,
+                    "minimum": 0,
                     "title": "EGID",
                     "type": "integer"
                   },
                   "floors_above": {
                     "description": "Floors above ground.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Floors above ground",
                     "type": "integer"
                   },
                   "floors_below": {
                     "description": "Floors below ground.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Floors below ground",
                     "type": "integer"
                   },
@@ -6060,11 +6080,15 @@
                   },
                   "year_built": {
                     "description": "Year built.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Year built",
                     "type": "integer"
                   },
                   "year_renovated": {
                     "description": "Year of the last renovation.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Year renovated",
                     "type": "integer"
                   },
@@ -6183,6 +6207,8 @@
                     "egid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6195,6 +6221,8 @@
                     "floors_above": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6207,6 +6235,8 @@
                     "floors_below": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6469,6 +6499,8 @@
                     "year_built": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6481,6 +6513,8 @@
                     "year_renovated": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6692,6 +6726,8 @@
                     "egid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6704,6 +6740,8 @@
                     "floors_above": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6716,6 +6754,8 @@
                     "floors_below": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6978,6 +7018,8 @@
                     "year_built": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -6990,6 +7032,8 @@
                     "year_renovated": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -7178,16 +7222,22 @@
                   },
                   "egid": {
                     "description": "Federal building id (GWR), 1 to 999 999 999; unique.",
+                    "maximum": 999999999,
+                    "minimum": 0,
                     "title": "EGID",
                     "type": "integer"
                   },
                   "floors_above": {
                     "description": "Floors above ground.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Floors above ground",
                     "type": "integer"
                   },
                   "floors_below": {
                     "description": "Floors below ground.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Floors below ground",
                     "type": "integer"
                   },
@@ -7267,11 +7317,15 @@
                   },
                   "year_built": {
                     "description": "Year built.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Year built",
                     "type": "integer"
                   },
                   "year_renovated": {
                     "description": "Year of the last renovation.",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Year renovated",
                     "type": "integer"
                   },
@@ -7379,6 +7433,8 @@
                         "egid": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -7391,6 +7447,8 @@
                         "floors_above": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -7403,6 +7461,8 @@
                         "floors_below": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -7665,6 +7725,8 @@
                         "year_built": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -7677,6 +7739,8 @@
                         "year_renovated": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -7903,6 +7967,8 @@
                     "egid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -7915,6 +7981,8 @@
                     "floors_above": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -7927,6 +7995,8 @@
                     "floors_below": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -8189,6 +8259,8 @@
                     "year_built": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -8201,6 +8273,8 @@
                     "year_renovated": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -8454,6 +8528,8 @@
                         "egid": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -8466,6 +8542,8 @@
                         "floors_above": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -8478,6 +8556,8 @@
                         "floors_below": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -8740,6 +8820,8 @@
                         "year_built": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -8752,6 +8834,8 @@
                         "year_renovated": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -25542,6 +25626,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -25776,6 +25862,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   },
@@ -25944,6 +26032,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -26214,6 +26304,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -26432,6 +26524,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   },
@@ -26589,6 +26683,8 @@
                         "sequence": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -26874,6 +26970,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -27594,6 +27692,8 @@
                           "retention_years": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -28872,6 +28972,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -29525,6 +29627,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -30724,6 +30828,8 @@
                         "retention_years": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -31392,6 +31498,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -32055,6 +32163,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -32718,6 +32828,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -33454,6 +33566,8 @@
                     "retention_years": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -33928,6 +34042,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -34106,6 +34222,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -34330,6 +34448,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -34495,6 +34615,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -34718,6 +34840,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -34883,6 +35007,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -35106,6 +35232,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -35271,6 +35399,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -35494,6 +35624,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -35659,6 +35791,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -35908,6 +36042,8 @@
                           "max_members": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -35920,6 +36056,8 @@
                           "min_members": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -35968,6 +36106,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -36187,6 +36327,8 @@
                     "max_members": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -36199,6 +36341,8 @@
                     "min_members": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -36247,6 +36391,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -36498,6 +36644,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -36663,6 +36811,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -36872,6 +37022,8 @@
                           "gwr_code": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -36907,6 +37059,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -37050,6 +37204,8 @@
                     "gwr_code": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -37085,6 +37241,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -37330,6 +37488,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -37508,6 +37668,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -37805,6 +37967,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -37979,6 +38143,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   }
@@ -38099,6 +38265,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -38287,6 +38455,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -38445,6 +38615,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   }
@@ -38553,6 +38725,8 @@
                         "sequence": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -38756,6 +38930,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -39003,6 +39179,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -39181,6 +39359,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -39405,6 +39585,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -39570,6 +39752,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -39793,6 +39977,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -39958,6 +40144,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -40202,6 +40390,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -40380,6 +40570,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -40604,6 +40796,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -40769,6 +40963,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -40992,6 +41188,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -41157,6 +41355,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -41380,6 +41580,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -41545,6 +41747,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -41768,6 +41972,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -41933,6 +42139,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -42156,6 +42364,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -42321,6 +42531,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -42544,6 +42756,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -42709,6 +42923,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -42932,6 +43148,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -43097,6 +43315,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -43320,6 +43540,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -43485,6 +43707,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -43708,6 +43932,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -43873,6 +44099,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -44117,6 +44345,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -44295,6 +44525,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -44519,6 +44751,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -44684,6 +44918,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -44907,6 +45143,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -45072,6 +45310,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -45343,6 +45583,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -45566,6 +45808,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -45799,6 +46043,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -45964,6 +46210,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -46209,6 +46457,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -46399,6 +46649,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -48825,6 +49077,8 @@
                           "bfs_number": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -48901,6 +49155,8 @@
                           "mutation_number": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -49115,6 +49371,8 @@
                     "bfs_number": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -49191,6 +49449,8 @@
                     "mutation_number": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -49589,6 +49849,8 @@
                           "duration_days": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -50008,6 +50270,8 @@
                     "duration_days": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -50504,6 +50768,8 @@
                     "duration_days": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -51259,6 +51525,8 @@
                             "iid": {
                               "anyOf": [
                                 {
+                                  "maximum": 2147483647,
+                                  "minimum": -2147483648,
                                   "type": "integer"
                                 },
                                 {
@@ -51663,6 +51931,8 @@
                             "iid": {
                               "anyOf": [
                                 {
+                                  "maximum": 2147483647,
+                                  "minimum": -2147483648,
                                   "type": "integer"
                                 },
                                 {
@@ -52498,6 +52768,354 @@
         "x-atrion-version": 1
       }
     },
+    "/op/gwr.search": {
+      "post": {
+        "description": "Searches the federal register of buildings and dwellings (GWR) by EGID, or by street, number and postcode, also for a building atrion does not have; changes nothing. For a building of atrion use building.gwr_lookup and unit.gwr_suggest.",
+        "operationId": "gwr_search",
+        "parameters": [
+          {
+            "description": "Version of the operation; default the latest. The answer names the version used.",
+            "in": "header",
+            "name": "atrion-Version",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "egid": {
+                    "description": "EGID; the address is not looked at then.",
+                    "maximum": 999999999,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "house_number": {
+                    "description": "House number.",
+                    "maxLength": 32,
+                    "type": "string"
+                  },
+                  "street": {
+                    "description": "Street without the house number.",
+                    "maxLength": 256,
+                    "type": "string"
+                  },
+                  "zip": {
+                    "description": "Postcode.",
+                    "maxLength": 16,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "description": "The building with the EGID, or the buildings the GWR finds for the address, best match first, at most ten; the search is tolerant, so compare street, number and postcode.",
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "A building of the GWR with its dwellings.",
+                        "properties": {
+                          "canton": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Canton, e.g. ZH."
+                          },
+                          "city": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Place."
+                          },
+                          "dwelling_count": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Dwellings in the building."
+                          },
+                          "dwellings": {
+                            "description": "The dwellings of the building, by EWID.",
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "A dwelling of the building.",
+                              "properties": {
+                                "admin_number": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Administrative dwelling number."
+                                },
+                                "area": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Area in m²."
+                                },
+                                "ewid": {
+                                  "description": "Federal dwelling id within the building.",
+                                  "type": "integer"
+                                },
+                                "floor": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Floor: 0 ground floor, 1 first upper floor, -1 first basement."
+                                },
+                                "floor_code": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "GWR floor code (WSTWK), e.g. 3100 ground floor."
+                                },
+                                "physical_number": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Physical dwelling number or position, e.g. «2. OG links»."
+                                },
+                                "rooms": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "Rooms."
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "egid": {
+                            "description": "Federal building id.",
+                            "type": "integer"
+                          },
+                          "egrid": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "EGRID, the federal id of the parcel."
+                          },
+                          "floors": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Floors (GWR: number of storeys)."
+                          },
+                          "house_number": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "House number."
+                          },
+                          "municipality": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Municipality."
+                          },
+                          "status": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "planned",
+                                  "approved",
+                                  "under_construction",
+                                  "existing",
+                                  "unusable",
+                                  "demolished",
+                                  "not_built"
+                                ],
+                                "type": "string",
+                                "x-atrion-labels": {
+                                  "approved": "approved",
+                                  "demolished": "demolished",
+                                  "existing": "existing",
+                                  "not_built": "not_built",
+                                  "planned": "planned",
+                                  "under_construction": "under_construction",
+                                  "unusable": "unusable"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Status of the building in the GWR."
+                          },
+                          "street": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Street."
+                          },
+                          "year_built": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Year built."
+                          },
+                          "zip": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Postcode."
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "atrion"
+            ]
+          }
+        ],
+        "summary": "Searches the federal register of buildings and dwellings (GWR) by EGID, or by street, number and postcode, also for a building atrion does not have; changes nothing.",
+        "tags": [
+          "properties"
+        ],
+        "x-atrion-group": "atrion_base.group_user",
+        "x-atrion-operation": "gwr.search",
+        "x-atrion-read-only": true,
+        "x-atrion-version": 1
+      }
+    },
     "/op/gwr.take": {
       "post": {
         "description": "Takes a GWR proposal of the check list: for a building EGID, year built and floors as in building.gwr_lookup, for a unit the EWID and its empty dwelling numbers as in unit.gwr_suggest. Without choice the best candidate is taken.",
@@ -53170,6 +53788,8 @@
                         },
                         "ewid": {
                           "description": "Federal dwelling id (GWR), 1 to 999, unique in the building; only for unit types with EWID.",
+                          "maximum": 999,
+                          "minimum": 0,
                           "title": "EWID",
                           "type": "integer"
                         },
@@ -54000,6 +54620,8 @@
                           "ewid": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -69461,16 +70083,22 @@
                         },
                         "egid": {
                           "description": "Federal building id (GWR), 1 to 999 999 999; unique.",
+                          "maximum": 999999999,
+                          "minimum": 0,
                           "title": "EGID",
                           "type": "integer"
                         },
                         "floors_above": {
                           "description": "Floors above ground.",
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "title": "Floors above ground",
                           "type": "integer"
                         },
                         "floors_below": {
                           "description": "Floors below ground.",
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "title": "Floors below ground",
                           "type": "integer"
                         },
@@ -69543,11 +70171,15 @@
                         },
                         "year_built": {
                           "description": "Year built.",
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "title": "Year built",
                           "type": "integer"
                         },
                         "year_renovated": {
                           "description": "Year of the last renovation.",
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "title": "Year renovated",
                           "type": "integer"
                         },
@@ -79132,6 +79764,8 @@
                           "mandate_count": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -79222,6 +79856,8 @@
                           "sequence": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -79446,6 +80082,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   }
@@ -79614,6 +80252,8 @@
                     "mandate_count": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -79704,6 +80344,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -79947,6 +80589,8 @@
                     "mandate_count": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -80037,6 +80681,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -80245,6 +80891,8 @@
                   },
                   "sequence": {
                     "description": "Sequence",
+                    "maximum": 2147483647,
+                    "minimum": -2147483648,
                     "title": "Sequence",
                     "type": "integer"
                   }
@@ -80402,6 +81050,8 @@
                         "mandate_count": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -80492,6 +81142,8 @@
                         "sequence": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -80750,6 +81402,8 @@
                     "mandate_count": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -80840,6 +81494,8 @@
                     "sequence": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -84287,6 +84943,8 @@
                           "ewid": {
                             "anyOf": [
                               {
+                                "maximum": 2147483647,
+                                "minimum": -2147483648,
                                 "type": "integer"
                               },
                               {
@@ -85244,6 +85902,8 @@
                   },
                   "ewid": {
                     "description": "Federal dwelling id (GWR), 1 to 999, unique in the building; only for unit types with EWID.",
+                    "maximum": 999,
+                    "minimum": 0,
                     "title": "EWID",
                     "type": "integer"
                   },
@@ -86070,6 +86730,8 @@
                     "ewid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -87093,6 +87755,8 @@
                     "ewid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -88034,6 +88698,8 @@
                   },
                   "ewid": {
                     "description": "Federal dwelling id (GWR), 1 to 999, unique in the building; only for unit types with EWID.",
+                    "maximum": 999,
+                    "minimum": 0,
                     "title": "EWID",
                     "type": "integer"
                   },
@@ -88797,6 +89463,8 @@
                         "ewid": {
                           "anyOf": [
                             {
+                              "maximum": 2147483647,
+                              "minimum": -2147483648,
                               "type": "integer"
                             },
                             {
@@ -89872,6 +90540,8 @@
                     "ewid": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {
@@ -90813,6 +91483,8 @@
                     "duration_days": {
                       "anyOf": [
                         {
+                          "maximum": 2147483647,
+                          "minimum": -2147483648,
                           "type": "integer"
                         },
                         {

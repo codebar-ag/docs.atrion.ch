@@ -5,7 +5,7 @@ description: "atrion API-Referenz: Verwaltungen, Teams und Benutzer. Jede Operat
 
 # Verwaltungen, Teams und Benutzer
 
-Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).
+Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff).
 
 <div class="atrion-karten" markdown>
 [**management_unit_search** `GET /management_units` Sucht Verwaltungen nach Filter, Freitext und Sortierung.](management_unit_search.md)

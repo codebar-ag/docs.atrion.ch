@@ -12,11 +12,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Mandats › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
+1. Ouvrez **Gérance › Parc immobilier › Mandats** et cliquez sur **Nouveau**. Le mandat commence au statut **Brouillon**.
 
-    ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
+    ![Ouvrez Gérance › Parc immobilier › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et l'[**Équipe**](../../administration/berechtigungen/team-anlegen.md) qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
 
     ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
@@ -24,13 +24,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Sous Titulaire, choisissez un contact ou une partie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248337?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un mandat" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Remarques
 
 - Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.
 - Un contact ou une partie ne peut être titulaire que d'un seul mandat.
 - Si la fin du mandat est déjà fixée, saisissez la **Fin de la gérance** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
+- **Option TVA** est la valeur par défaut pour les nouveaux immeubles du mandat ; l'option elle-même est tenue par immeuble. **Assujetti à la TVA** signifie que la comptabilité du mandat est inscrite au registre de la TVA.
 - Comment activer ensuite le mandat : [Activer un mandat](mandat-aktivieren.md).

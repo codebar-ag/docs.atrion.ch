@@ -21,9 +21,9 @@ Installata automaticamente con [atrion](../atrion.md).
 
 | Funzione | Dove |
 |---|---|
-| [Inserire i dati personali](kontakt-anlegen.md) | Contatto in **Amministrazione › Contatti › Contatti**, scheda **Persona**; in **Contatti** anche scheda **Persona** |
+| [Inserire i dati personali](kontakt-anlegen.md) | Contatto in **Amministrazione › Contatti › Contatti**, scheda **Persona**; nelle altre app anche scheda **Persona** |
 | [Vedere i dati personali](kontakt-ansehen.md) | Contatto, scheda **Persona** |
-| [Vedere gli elenchi](../../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti**: sessi, stati civili, permessi per stranieri |
+| [Vedere gli elenchi](../../stammdaten/stammdaten-ansehen.md) | **Amministrazione di sistema › Dati di base › Contatti**: sessi, stati civili, permessi per stranieri |
 
 Cosa porta l'app:
 

@@ -12,13 +12,9 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **MCP › Strumenti MCP**. Ogni riga è uno strumento, ad esempio cercare un contatto o creare un mandato, con versione, diritto e descrizione.
+1. Apri **Amministrazione di sistema › Interfacce › MCP › Strumenti MCP**. Ogni riga è uno strumento, ad esempio cercare un contatto o creare un mandato, con versione, diritto e descrizione.
 
-    ![Apri MCP › Strumenti MCP](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250679?dnt=1&title=0&byline=0&portrait=0" title="Video: Strumenti MCP" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Apri Amministrazione di sistema › Interfacce › MCP › Strumenti MCP](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
 
 ## Note
 

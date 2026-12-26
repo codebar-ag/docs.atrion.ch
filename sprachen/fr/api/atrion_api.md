@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.0
-quelle: a41c528
+quelle: 04a4eee
 description: "L'app atrion API : connecter en toute sécurité des programmes via REST et des assistants d'IA comme Claude ou ChatGPT via MCP à atrion."
 ---
 
@@ -22,24 +22,24 @@ Les deux voies passent par OAuth 2.0. Pour REST et MCP, atrion n'accepte pas de 
 
 ## Installation
 
-Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'installation. Ensuite, les apps **API** et **MCP** apparaissent sur la page d'accueil. Les deux sont construites de la même façon : **Vue d'ensemble** avec les boutons **Appels** et **Connexions**, les clients, **Applications connectées**, ce qui existe (**Points d'accès API** ou **Outils MCP**) et **Configuration** avec **Paramètres** et **Limites de requêtes**. Les appels et les connexions figurent dans le journal d'audit ; les boutons l'ouvrent déjà filtré.
+Cherchez *atrion API* sous **Apps** et installez-la. Elle dépend d'[atrion](../benutzer/verwaltung/atrion.md). C'est l'étape 4 de l'installation. Ensuite, les domaines **API** et **MCP** se trouvent sous **Administration › Interfaces**. Les deux sont construits de la même façon : **Vue d'ensemble** avec les boutons **Appels** et **Connexions**, les clients, **Applications connectées**, ce qui existe (**Points d'accès API** ou **Outils MCP**), **Paramètres** et **Limites de requêtes**. Les appels et les connexions figurent dans le journal d'audit ; les boutons l'ouvrent déjà filtré.
 
 ## Fonctions
 
 | Fonction | Où |
 |---|---|
-| [Créer un client API](einrichten/api-client-anlegen.md) | **API › Clients API** |
-| Consulter les points d'accès API | **API › Points d'accès API** |
-| [Limites de requêtes](einrichten/rate-limits.md) | **API › Configuration › Limites de requêtes** et **MCP › Configuration › Limites de requêtes** |
-| [Retracer les appels API](einrichten/api-protokolle.md) | Boutons **Appels** et **Connexions** sur **API › Vue d'ensemble**, **Appels** dans le client API |
-| [Paramètres de l'API](einrichten/api-einstellungen.md) | **API › Configuration › Paramètres** |
+| [Créer un client API](einrichten/api-client-anlegen.md) | **Administration › Interfaces › API › Clients API** |
+| Consulter les points d'accès API | **Administration › Interfaces › API › Points d'accès API** |
+| [Limites de requêtes](einrichten/rate-limits.md) | **Administration › Interfaces › API › Limites de requêtes** et **Administration › Interfaces › MCP › Limites de requêtes** |
+| [Retracer les appels API](einrichten/api-protokolle.md) | Boutons **Appels** et **Connexions** sur **Administration › Interfaces › API › Vue d'ensemble**, **Appels** dans le client API |
+| [Paramètres de l'API](einrichten/api-einstellungen.md) | **Administration › Interfaces › API › Paramètres** |
 | [Connecter Claude à atrion](../mcp/einrichten/claude-verbinden.md) | dans Claude : **Paramètres › Connecteurs** |
-| [Paramètres MCP](../mcp/einrichten/mcp-einstellungen.md) | **MCP › Configuration › Paramètres** |
-| [Créer un client OAuth](../mcp/einrichten/oauth-client-anlegen.md) | **MCP › Clients OAuth** |
-| [Connecter votre propre programme via MCP](../mcp/einrichten/mcp-schluessel.md) | **API › Clients API** |
-| [Applications connectées](../mcp/einrichten/verbundene-apps.md) | **MCP › Applications connectées** et **API › Applications connectées** |
-| [Outils MCP](../mcp/einrichten/mcp-werkzeuge.md) | **MCP › Outils MCP** |
-| [Retracer les appels MCP](../mcp/einrichten/mcp-protokolle.md) | Boutons **Appels** et **Connexions** sur **MCP › Vue d'ensemble** |
+| [Paramètres MCP](../mcp/einrichten/mcp-einstellungen.md) | **Administration › Interfaces › MCP › Paramètres** |
+| [Créer un client OAuth](../mcp/einrichten/oauth-client-anlegen.md) | **Administration › Interfaces › MCP › Clients OAuth** |
+| [Connecter votre propre programme via MCP](../mcp/einrichten/mcp-schluessel.md) | **Administration › Interfaces › API › Clients API** |
+| [Applications connectées](../mcp/einrichten/verbundene-apps.md) | **Administration › Interfaces › MCP › Applications connectées** et **Administration › Interfaces › API › Applications connectées** |
+| [Outils MCP](../mcp/einrichten/mcp-werkzeuge.md) | **Administration › Interfaces › MCP › Outils MCP** |
+| [Retracer les appels MCP](../mcp/einrichten/mcp-protokolle.md) | Boutons **Appels** et **Connexions** sur **Administration › Interfaces › MCP › Vue d'ensemble** |
 
 Les détails techniques figurent dans la [documentation de l'API](grundlagen.md) et la [documentation MCP](../mcp/mcp-server.md).
 
@@ -47,15 +47,15 @@ Les détails techniques figurent dans la [documentation de l'API](grundlagen.md)
 
 ## Paramètres
 
-Sous **API › Configuration › Paramètres** (API REST) :
+Sous **Administration › Interfaces › API › Paramètres** (API REST) :
 
 | Paramètre | Signification |
 |---|---|
 | OpenAPI | La description de l'interface REST |
 | Jeton client credentials | Durée de validité du jeton d'un programme |
-| Limites de requêtes | Mène à la liste des limites, aussi sous **API › Configuration › Limites de requêtes** |
+| Limites de requêtes | Mène à la liste des limites, aussi sous **Administration › Interfaces › API › Limites de requêtes** |
 
-Sous **MCP › Configuration › Paramètres** :
+Sous **Administration › Interfaces › MCP › Paramètres** :
 
 | Paramètre | Signification |
 |---|---|
@@ -65,6 +65,6 @@ Sous **MCP › Configuration › Paramètres** :
 
 ## Droits
 
-Seul **atrion Administrator** voit les apps **API** et **MCP**. Un client API ne voit que les mandats que vous lui ouvrez et, avec **Lecture seule**, ne peut rien modifier. Une app connectée travaille avec les droits de la personne qui l'a connectée. atrion n'affiche un secret client qu'une seule fois et ne l'enregistre que chiffré. Un nouveau secret remplace l'ancien immédiatement. Désactiver un client supprime tous ses jetons.
+Seul **atrion Administrator** voit les domaines **API** et **MCP**. Un client API ne voit que les mandats que vous lui ouvrez et, avec **Lecture seule**, ne peut rien modifier. Une app connectée travaille avec les droits de la personne qui l'a connectée. atrion n'affiche un secret client qu'une seule fois et ne l'enregistre que chiffré. Un nouveau secret remplace l'ancien immédiatement. Désactiver un client supprime tous ses jetons.
 
 **atrion Administrator** voit dans le journal d'audit les appels via REST et MCP et les connexions, même sans les droits de l'[audit](../benutzer/administration/audit/audit_trail.md) ; seules les personnes ayant **Audit : Lecture** voient le reste de l'audit.

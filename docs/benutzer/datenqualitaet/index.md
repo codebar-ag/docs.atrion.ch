@@ -1,10 +1,10 @@
 ---
-description: "Die App Datenqualität: atrion prüft Kontakte, Bankverbindungen, Adressen und Gebäude im Hintergrund und listet, was jemand ansehen sollte."
+description: "Datenqualität: atrion prüft Kontakte, Bankverbindungen, Adressen und Gebäude im Hintergrund und listet, was jemand ansehen sollte."
 ---
 
 # Datenqualität
 
-atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strassenverzeichnis der Post oder Gebäude gegen das GWR. Was auffällt, steht als **Befund** in der App **Datenqualität**. Du siehst ihn an, übernimmst einen Vorschlag oder verwirfst ihn.
+atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strassenverzeichnis der Post oder Gebäude gegen das GWR. Was auffällt, steht als **Befund** unter **Verwaltung › Portfolio › Datenqualität**. Du siehst ihn an, übernimmst einen Vorschlag oder verwirfst ihn.
 
 <div class="atrion-karten" markdown>
 [**Befunde bearbeiten** Befunde ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen.](befunde-bearbeiten.md)

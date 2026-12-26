@@ -12,9 +12,9 @@ People with the **Audit: Read** right. The administration account has it from th
 
 ## Steps
 
-1. Open **Audit › Logs**. The list shows all entries of the last 7 days in one list: **Changes**, **Events** such as sign-ins, **Jobs** (runs of scheduled actions) and **Sensitive read access**. Every row has time, kind, text, result, person and **Channel**, for example the interface, the API, MCP or a scheduled action. With the filters in the search field you choose the kinds, the channel, the severity or the period, and you group by kind, person, model or day.
+1. Open **Administration › Monitoring › Audit › Logs**. The list shows all entries of the last 7 days in one list: **Changes**, **Events** such as sign-ins, **Jobs** (runs of scheduled actions) and **Sensitive read access**. Every row has time, kind, text, result, person and **Channel**, for example the interface, the API, MCP or a scheduled action. With the filters in the search field you choose the kinds, the channel, the severity or the period, and you group by kind, person, model or day.
 
-    ![Open Audit › Logs](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
+    ![Open Administration › Monitoring › Audit › Logs](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
 2. Open a change. The **Old/New** tab shows the old and the new value of every field. **Open record** takes you to the changed record, **Open request** to the request in which the change happened.
 

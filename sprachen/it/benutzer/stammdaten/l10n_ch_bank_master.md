@@ -34,12 +34,12 @@ Subito dopo l'installazione l'app carica l'anagrafica bancaria per la prima volt
 
 | Funzione | Dove |
 |---|---|
-| Consultare e cercare le banche per IID, nome o BIC, con fusioni, sede principale e conti bancari | **Dati di base › Registri › Anagrafica bancaria** |
-| Protocollo degli aggiornamenti, avviare un aggiornamento a mano | **Registri svizzeri › Fonti › Anagrafica bancaria** |
+| Consultare e cercare le banche per IID, nome o BIC, con fusioni, sede principale e conti bancari | **Amministrazione di sistema › Dati di base › Registri › Anagrafica bancaria** |
+| Protocollo degli aggiornamenti, avviare un aggiornamento a mano | **Amministrazione di sistema › Dati di base › Registri › Fonti › Anagrafica bancaria** |
 | Banca dall'IBAN, con avviso | Conto bancario di un contatto in **Amministrazione › Contatti › Contatti**, scheda **Banca** |
-| Trovare i conti bancari con banca fusa, non valida o sconosciuta e i QR-IBAN | Filtri nell'elenco Odoo dei conti bancari (**Contatti › Configurazione › Conti bancari**) |
+| Trovare i conti bancari con banca fusa, non valida o sconosciuta e i QR-IBAN | Filtri nell'elenco Odoo dei conti bancari (**Contatti › Configurazione › Conti bancari**, con atrion solo in modalità sviluppatore) |
 
-Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** nella schermata iniziale. Ha due menu: **Fonti** con gli aggiornamenti di **Località e comuni** e dell'**Anagrafica bancaria**, e **Impostazioni**. atrion elenca soltanto le banche sotto **Dati di base › Registri**; l'aggiornamento avviene solo in **Registri svizzeri**.
+Con atrion tutto si trova sotto **Amministrazione di sistema › Dati di base › Registri**: le banche e, solo per gli amministratori delle impostazioni, **Fonti** con gli aggiornamenti di **Località e comuni** e dell'**Anagrafica bancaria**, e le **Impostazioni**. Senza atrion, **Registri svizzeri** è un'app a sé sulla pagina iniziale.
 
 L'anagrafica bancaria è di sola lettura: solo l'aggiornamento la modifica. Le banche che scompaiono o si fondono vengono archiviate, mai eliminate. I programmi collegati e gli assistenti IA leggono l'anagrafica tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md); lo strumento `bank_lookup_iban` indica la banca e l'avviso per un IBAN senza salvare nulla.
 
@@ -63,4 +63,4 @@ Un aggiornamento si interrompe senza modificare nulla se il nuovo file contiene 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare l'anagrafica bancaria; la banca viene compilata su ogni conto bancario registrato |
-| **Amministratore delle impostazioni** | Inoltre, nell'app **Registri svizzeri**, consultare il protocollo degli aggiornamenti e avviare un aggiornamento, e modificare le impostazioni |
+| **Amministratore delle impostazioni** | Inoltre, sotto **Fonti**, consultare il protocollo degli aggiornamenti e avviare un aggiornamento, e modificare le impostazioni |

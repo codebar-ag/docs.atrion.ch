@@ -6,7 +6,7 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société. Si vous n'y avez choisi aucun mandat mais seulement la société de gérance, vous voyez les immeubles de tous vos mandats.
 
-Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. Les immeubles, bâtiments et objets s'affichent en liste ou en cartes ; sur un téléphone, ils s'ouvrent en cartes avec numéro, nom, adresse et les chiffres principaux. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
+Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Si aucun mandat n'y est choisi, vous choisissez parmi tous vos mandats. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. Les immeubles, bâtiments et objets s'affichent en liste ou en cartes ; sur un téléphone, ils s'ouvrent en cartes avec numéro, nom, adresse et les chiffres principaux. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
 
 Un immeuble comprend :
 
@@ -19,7 +19,7 @@ Un immeuble comprend :
 
 ## Bâtiments
 
-Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID sont en lecture seule. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
+Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID d'un bâtiment enregistré sont en lecture seule ; vous les modifiez avec **Modifier les données de base** en indiquant le motif. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
 
 ## Objets
 
@@ -34,23 +34,25 @@ Ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à
 
 ## Clés
 
-L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon.
+L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon, ensuite avec **Modifier les données de base**.
 
-Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes.
+Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes. La barre **Part de l'immeuble** montre la part que l'objet supporte aujourd'hui, par exemple « 12.4 % de 612 m² ».
+
+L'onglet **Clés** de l'immeuble montre tous les objets ensemble : une barre par clé avec un segment par objet, aussi large que sa part. Un clic sur un segment ouvre l'objet. Au-dessous, un tableau indique la valeur et la part en pour cent de chaque objet, dans les mêmes couleurs. Si les quotes-parts totalisent moins de 1000 ‰, le reste est gris, par exemple « manque 50 ‰ ». Les dérogations valables aujourd'hui sont prises en compte et marquées en jaune. L'onglet apparaît dès qu'un objet a une valeur.
 
 Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **Dérogations** une ligne avec **Clé**, **Valeur**, **Dès**, **Jusqu'au** et **Motif**.
 
 - Une nouvelle dérogation de la même clé termine celle en cours la veille. Lorsqu'une dérogation prend fin, la valeur par défaut s'applique à nouveau. L'historique est conservé.
 - Une valeur n'est jamais négative et **Jusqu'au** n'est pas antérieur à **Dès**.
 - Une dérogation n'est pas supprimée, elle reçoit une date **Jusqu'au**. Seul un atrion Administrator supprime une saisie erronée.
-- Les clés de répartition se trouvent sous **Données de base › Parc immobilier › Clés de répartition**. La liste est verrouillée ; d'autres clés, par exemple pour la TV, le chauffage ou l'ascenseur, suivront.
+- Les clés de répartition se trouvent sous **Administration › Données de base › Parc immobilier › Clés de répartition**. La liste est verrouillée ; d'autres clés, par exemple pour la TV, le chauffage ou l'ascenseur, suivront.
 - Via l'interface : `unit_read` renvoie avec `allocation_keys` chaque clé avec sa valeur aujourd'hui, sa valeur par défaut et l'indication d'une dérogation. Avec `key_overrides` sur `unit_create`, `unit_create_many` et `unit_update`, vous saisissez des dérogations ; les entrées avec `id` en modifient une, l'interface n'en supprime aucune. Vous lisez les clés avec `master_allocation_key_search`.
 
 ## Propriété
 
-Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Toutes les propriétés figurent sous **Parc immobilier › Propriété**. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
-Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
+Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Si la partie n'existe pas encore, choisissez dans la fenêtre un contact sous **Ou choisir un contact**, ou créez-en un ; atrion en forme la partie. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
 ## Propriété par étages
 
@@ -58,13 +60,13 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 **Dans l'objet**, onglet **Propriétaires** :
 
-- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %.
+- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
 - **Corriger** (atrion Administrator) : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
 
-Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **Parc immobilier › Propriétaires des objets**, avec les filtres **Valable aujourd'hui** et **Y habite**.
+Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **PPE › Propriétaires**, avec les filtres **Mandats choisis**, **Valable aujourd'hui** et **Y habite**. **PPE › Immeubles** affiche tous les immeubles en PPE avec la somme des quotes-parts et le nombre d'objets sans propriétaire ; ce qui manque encore est en jaune.
 
-**Dans l'immeuble**, onglet **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
+**Dans l'immeuble**, onglet **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation : le propriétaire y habite, sinon le statut de l'objet, par exemple vacant. Tant que des objets n'ont pas de propriétaire, saisissez-les l'un après l'autre avec **Ajouter les propriétaires objet par objet** : **Ajouter et objet suivant** ouvre aussitôt le suivant. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
 
 **Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
 
@@ -103,6 +105,24 @@ Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des
 
 Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
 
+## Les champs en bref
+
+| Onglet | Champ | Signification |
+|---|---|---|
+| Objet, en haut | **Position** | Gauche, milieu, droite, etc. ; elle entre dans le nom |
+| Objet, en haut | **Surface (m²)** | La surface louable ; la clé de répartition **Surface** la reprend |
+| Objet, **RegBL** | **EWID** | Identificateur fédéral de logement, de 1 à 999, au sein de l'EGID du bâtiment |
+| Objet, **RegBL** | **Numéro physique** et **Numéro administratif de logement** | Les numéros de logement tels que le RegBL les tient. Selon la règle de l'Office fédéral de la statistique, un logement réuni ou divisé reçoit un nouvel EWID et un nouveau numéro administratif |
+| Objet, **Bail** | **Désignation dans le bail** | Si le champ est vide, c'est le nom de l'objet qui vaut |
+| Objet, **Bail** | **Locaux annexes** et **Usage commun** | Les locaux que le locataire utilise seul, par exemple une cave, et ceux qu'il partage, par exemple la buanderie |
+| Objet, **Clés** | **Quote-part (‰)** | Part de la propriété par étages, en pour mille |
+| Immeuble, propriété | **Forme de propriété** | Comme au registre foncier. atrion la propose d'après les parties qui possèdent l'immeuble aujourd'hui : une partie, propriété individuelle ; plusieurs, copropriété ; une communauté héréditaire ou une société simple, propriété commune. Si le registre foncier indique autre chose, modifiez-la |
+| Immeuble, TVA | **Option effective (art. 22 LTVA)** | Les loyers sont imposés par une option effective |
+| Immeuble, TVA | **Option pour tout l'immeuble (100 %)** | L'option vaut pour tous les objets, la part d'impôt préalable est de 100 % |
+| **Import** | **Source d'import**, **Ancien numéro**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. L'onglet n'apparaît que pour les enregistrements importés |
+| **Système** | ID, création et modification | Qui a créé l'enregistrement et qui l'a modifié en dernier, et quand |
+| **Historique** | | Chaque modification avec la personne, le canal, la valeur avant et après, la plus récente en premier. Une modification apparaît environ une minute après l'enregistrement |
+
 ## Statut
 
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
@@ -113,6 +133,6 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
 
-Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Sinon, un immeuble n'est jamais supprimé mais archivé.
+Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Il en va de même pour les bâtiments (EGID, adresse) et les objets (numéro, bâtiment, type, utilisation, EWID, quote-part) enregistrés d'un immeuble actif ; vous pouvez en ajouter de nouveaux à tout moment. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
 L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `gwr_dismiss`.

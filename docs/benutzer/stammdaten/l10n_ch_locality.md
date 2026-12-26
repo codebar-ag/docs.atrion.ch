@@ -33,14 +33,14 @@ Gleich nach der Installation lädt die App die Postleitzahlen und Gemeinden zum 
 
 | Funktion | Wo |
 |---|---|
-| Postleitzahlen ansehen und suchen, nach Postleitzahl, Ort, Gemeinde oder Kanton | **Stammdaten › Register › Postleitzahlen** |
-| Gemeinden ansehen, mit Bezirk, Kanton, Ortschaften und Fusionen | **Stammdaten › Register › Gemeinden** |
-| Bezirke ansehen | **Stammdaten › Register › Bezirke** |
-| Strassen der Post ansehen und suchen, nach Name, Postleitzahl, Ort oder Kanton; eine Strasse öffnet sich mit ihren Hausnummern | **Stammdaten › Register › Strassen** |
-| Protokoll der Aktualisierungen, Aktualisierung von Hand starten | **Schweizer Register › Quellen › Ortschaften und Gemeinden** |
+| Postleitzahlen ansehen und suchen, nach Postleitzahl, Ort, Gemeinde oder Kanton | **Administration › Stammdaten › Register › Postleitzahlen** |
+| Gemeinden ansehen, mit Bezirk, Kanton, Ortschaften und Fusionen | **Administration › Stammdaten › Register › Gemeinden** |
+| Bezirke ansehen | **Administration › Stammdaten › Register › Bezirke** |
+| Strassen der Post ansehen und suchen, nach Name, Postleitzahl, Ort oder Kanton; eine Strasse öffnet sich mit ihren Hausnummern | **Administration › Stammdaten › Register › Strassen** |
+| Protokoll der Aktualisierungen, Aktualisierung von Hand starten | **Administration › Stammdaten › Register › Quellen › Ortschaften und Gemeinden** |
 | Ort, Kanton und Gemeinde aus der Postleitzahl | Adresse eines Kontakts in **Verwaltung › Kontakte › Kontakte** |
 
-Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren der Einstellungen. Sie hat zwei Menüs: **Quellen** mit den Aktualisierungen der **Ortschaften und Gemeinden** und des **Bankenstamms**, und **Einstellungen**. atrion zeigt unter **Stammdaten › Register** nur die Listen; aktualisiert wird ausschliesslich in **Schweizer Register**.
+Mit atrion steht alles unter **Administration › Stammdaten › Register**: die Listen und, nur für Administratoren der Einstellungen, **Quellen** mit den Aktualisierungen der **Ortschaften und Gemeinden** und des **Bankenstamms** und die **Einstellungen**. Ohne atrion ist **Schweizer Register** eine eigene App auf der Startseite.
 
 Die Verzeichnisse sind nur zum Lesen da: Ändern kann sie nur die Aktualisierung. Verschwundene Einträge werden archiviert, nie gelöscht, damit alte Adressen ihren Bezug behalten. Angebundene Programme und KI-Assistenten lesen Postleitzahlen und Gemeinden über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md).
 
@@ -65,4 +65,4 @@ Eine Aktualisierung bricht ab, ohne etwas zu ändern, wenn die neue Datei deutli
 | Rolle | Darf |
 |---|---|
 | **atrion User** | Postleitzahlen, Gemeinden, Bezirke und Strassen ansehen |
-| **Administrator der Einstellungen** | zusätzlich in der App **Schweizer Register** das Protokoll der Aktualisierungen ansehen und eine Aktualisierung starten, und die Einstellungen ändern |
+| **Administrator der Einstellungen** | zusätzlich unter **Quellen** das Protokoll der Aktualisierungen ansehen und eine Aktualisierung starten, und die Einstellungen ändern |

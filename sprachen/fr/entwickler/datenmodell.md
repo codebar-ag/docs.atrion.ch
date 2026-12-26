@@ -227,7 +227,7 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 
 ## Organisation
 
-La société de gérance est l'unique `res.company` avec `atrion_is_management_company`. Les gérances la divisent en unités. Les équipes (app Autorisations) s'occupent des mandats.
+La société de gérance est l'unique `res.company` avec `atrion_is_management_company`. Les gérances la divisent en unités. Les équipes (Administration › Accès) s'occupent des mandats.
 
 ### res.company
 

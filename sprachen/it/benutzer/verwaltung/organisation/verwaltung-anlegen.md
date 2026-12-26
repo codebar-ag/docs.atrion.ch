@@ -12,17 +12,13 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Mandati › Amministrazioni** e fai clic su **Nuovo**.
+1. Apri **Amministrazione di sistema › Accesso › Amministrazioni** e fai clic su **Nuovo**.
 
-    ![Apri Amministrazione › Mandati › Amministrazioni e fai clic su Nuovo](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
+    ![Apri Amministrazione di sistema › Accesso › Amministrazioni e fai clic su Nuovo](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
 2. Inserisci il **Nome**, ad esempio «Amministrazione Basilea». Il **Codice** puoi impostarlo tu, ad esempio «BS»; se lo lasci vuoto, l'amministrazione riceve il prossimo numero libero al salvataggio. Se serve, scegli l'**Indirizzo** e la **Società di amministrazione** e salva con l'icona della nuvola.
 
     ![Inserisci nome e codice](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250506?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un'amministrazione" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Note
 

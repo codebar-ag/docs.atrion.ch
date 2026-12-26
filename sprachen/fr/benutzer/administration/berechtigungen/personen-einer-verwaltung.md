@@ -12,17 +12,13 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Mandats › Gérances**. La liste montre chaque gérance avec ses personnes et ses équipes. Ouvrez la gérance.
+1. Ouvrez **Administration › Accès › Gérances**. La liste montre chaque gérance avec ses personnes et ses équipes. Ouvrez la gérance.
 
-    ![Ouvrez Gérance › Mandats › Gérances](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
+    ![Ouvrez Administration › Accès › Gérances](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
 2. Dans l'onglet **Utilisateurs**, vous ajoutez des personnes avec **Ajouter une ligne** ou les retirez. L'onglet **Équipes** montre les équipes qui travaillent pour la gérance. Enregistrez avec l'icône de nuage.
 
     ![Les personnes de la gérance dans l'onglet Utilisateurs](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249146?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Personnes d'une gérance" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Remarques
 

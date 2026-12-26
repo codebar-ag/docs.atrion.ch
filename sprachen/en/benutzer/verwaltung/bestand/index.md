@@ -6,7 +6,7 @@ description: "The portfolio in atrion: the properties of a mandate with number, 
 
 In the menu **Portfolio › Real estate** you keep the properties of your mandates. A property belongs to exactly one mandate; you see only the properties of the mandates you chose in the company switcher at the top right. If you chose no mandate there but only the management company, you see the properties of all your mandates.
 
-Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units and ownership, and a new property belongs to that mandate by default. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. Properties, buildings and units show as a list or as cards; on a phone they open as cards with number, name, address and the key figures. The interface has no company switcher; filter with `mandate` there.
+Choose a mandate in the company switcher at the top right (it shows as «number · name»): all lists under **Portfolio** then show only its properties, buildings, units and ownership, and a new property belongs to that mandate by default. With no mandate chosen there you pick one of all your mandates. Choose several mandates together as in Odoo. In the mandate, the buttons **Real estate**, **Units** and **Vacant units** lead straight to the portfolio. Properties, buildings and units show as a list or as cards; on a phone they open as cards with number, name, address and the key figures. The interface has no company switcher; filter with `mandate` there.
 
 A property has:
 
@@ -19,7 +19,7 @@ A property has:
 
 ## Buildings
 
-Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A new building in the tab **Buildings** takes the address of the property; you only change what differs, such as the house number. A building has a name, an address (with house number suffix and canton like the property), the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID are read only. The last building of a property cannot be archived.
+Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A new building in the tab **Buildings** takes the address of the property; you only change what differs, such as the house number. A building has a name, an address (with house number suffix and canton like the property), the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID of a saved building are read only; you change them with **Change master data** and give the reason. The last building of a property cannot be archived.
 
 ## Units
 
@@ -34,23 +34,25 @@ What the lease names besides the unit, and which numbers others give the unit, y
 
 ## Keys
 
-The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft.
+The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft, afterwards with **Change master data**.
 
-The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow.
+The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow. The bar **Share of the property** shows which part the unit carries today, for example “12.4 % of 612 m²”.
+
+The **Keys** tab in the property shows all units together: one bar per key with a piece per unit, as wide as its share. Clicking a piece opens the unit. Below it, a table lists the value and the share in percent of each unit, in the same colours. If the value quotas add up to less than 1000 ‰, the rest is grey, for example “missing 50 ‰”. Overrides that apply today are included and marked in yellow. The tab appears as soon as a unit has a value.
 
 If the share of a unit must differ from the default, add a line under **Overrides** with **Key**, **Value**, **From**, **Until** and **Reason**.
 
 - A new override of the same key ends the running one the day before. When an override ends, the default applies again. The history is kept.
 - A value is never negative, and **Until** is not before **From**.
 - An override is not deleted; it gets an **Until** date. Only an atrion Administrator deletes one captured by mistake.
-- You find the allocation keys under **Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
+- You find the allocation keys under **Administration › Master data › Portfolio › Allocation keys**. The list is locked; more keys, for example for TV, heating or lift, will follow.
 - Through the interface: `unit_read` returns with `allocation_keys` each key with its value today, its default and whether it is overridden. With `key_overrides` on `unit_create`, `unit_create_many` and `unit_update` you record overrides; entries with `id` change one, the interface never deletes one. You read the keys with `master_allocation_key_search`.
 
 ## Ownership
 
-In the tab **Ownership structure** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. All ownership is listed under **Portfolio › Ownership**. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+In the tab **Ownership structure** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
-For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
+For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
 ## Condominium
 
@@ -58,13 +60,13 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 **In the unit**, **Owners** tab:
 
-- **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %.
+- **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
 - **Correct** (atrion Administrator): share and dates of an entry captured by mistake, with a **Correction note** for the history.
 
-Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Portfolio › Owners of the units**, with the filters **Valid today** and **Lives there**.
+Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Condominiums › Owners**, with the filters **Chosen mandates**, **Valid today** and **Lives there**. **Condominiums › Real estate** lists all properties in condominium ownership with the sum of the value quotas and the number of units without an owner; what is still missing is yellow.
 
-**In the property**, **Condominium units** tab: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
+**In the property**, **Condominium units** tab: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use: **lives there**, or else the status of the unit, for example **Vacant**. While units have no owner, add them one after the other with **Add owners unit by unit**: **Add and next unit** opens the next one right away. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
 
 **The members of the community of condominium owners** are not maintained by hand: they follow from the owners of the units. Whoever owns a unit becomes a member on that day; whoever no longer owns one leaves, with the reason sale. The party says where its members come from, and atrion refuses changes by hand.
 
@@ -103,6 +105,24 @@ Take the EGID of the buildings and the EWID of the dwellings from the federal re
 
 If the GWR does not answer, atrion changes nothing and tells you; answers are kept for one day.
 
+## Fields in brief
+
+| Tab | Field | What it means |
+|---|---|---|
+| Unit, top | **Position** | Left, middle, right and so on; it becomes part of the name |
+| Unit, top | **Area (m²)** | The lettable area; the allocation key **Area** takes it over |
+| Unit, **GWR** | **EWID** | Federal dwelling id, 1 to 999, within the building's EGID |
+| Unit, **GWR** | **Physical** and **Administrative dwelling number** | The dwelling numbers as the GWR keeps them. By the rule of the Federal Statistical Office, a merged or split dwelling gets a new EWID and a new administrative number |
+| Unit, **Lease** | **Name in the lease** | When empty, the name of the unit applies |
+| Unit, **Lease** | **Ancillary rooms** and **Shared use** | Rooms the tenant uses alone, for example a cellar compartment, and rooms the tenant shares, for example the laundry room |
+| Unit, **Keys** | **Value quota (‰)** | Share in the condominium, per mille |
+| Property, ownership | **Form of ownership** | As in the land register. atrion proposes it from the parties that own the property today: one party sole ownership, several co-ownership, a community of heirs or a simple partnership joint ownership. If the land register says otherwise, change it |
+| Property, VAT | **Genuine option (art. 22 VAT Act)** | The rents are taxed by a genuine option |
+| Property, VAT | **Opted for the whole property (100 %)** | The option covers every unit, the input tax share is 100 % |
+| **Import** | **Import source**, **Import reference**, **Internal import key** | Where an imported record comes from: the legacy system, the number people saw there and its key in that system. The tab only appears on imported records |
+| **System** | ID, created and changed | Who created the record and last changed it, and when |
+| **History** | | Every change with person, channel, value before and after, newest first. A change appears about a minute after saving |
+
 ## Status
 
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
@@ -113,6 +133,6 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.
 
-From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. Otherwise a property is never deleted but archived.
+From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. The same holds for saved buildings (EGID, address) and units (number, building, type, usage, EWID, value quota) of an active property; you can add new ones at any time. Otherwise a property is never deleted but archived.
 
 The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `gwr_dismiss`.

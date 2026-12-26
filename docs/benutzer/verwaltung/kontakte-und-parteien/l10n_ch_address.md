@@ -21,16 +21,16 @@ Wird mit [atrion](../atrion.md) automatisch installiert. Bei der Installation be
 
 | Funktion | Wo |
 |---|---|
-| [Adresse erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**; in **Kontakte** Reiter **Schweizer Adresse** |
+| [Adresse erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**; in den anderen Apps Reiter **Schweizer Adresse** |
 | [Weitere Adressen pflegen](kontakt-pflegen.md) | Kontakt, Reiter **Adressen** |
-| [Adressarten ansehen](../../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte › Adressarten** |
+| [Adressarten ansehen](../../stammdaten/stammdaten-ansehen.md) | **Administration › Stammdaten › Kontakte › Adressarten** |
 
 Was die App mitbringt:
 
 - **Adressfelder:** Hausnummerzusatz (12a), c/o, Postfach mit oder ohne Nummer.
 - **Adressblock** nach den Regeln der Post: Name, Namenszusatz, c/o, Strasse, Postfach auf der zweitletzten Zeile, Postleitzahl und Ort, bei Adressen im Ausland das Land. Das Wort für das Postfach folgt der Sprache des Kontakts (Postfach, Case postale, Casella postale). Hat der Block mehr als sechs Zeilen, zeigt atrion eine Warnung. Mit **Adressblock von Hand** bleibt der Block so, wie du ihn eingibst.
 - **Adressarten:** Korrespondenz, Rechnung, Lieferung, Auszahlung und andere. Odoo findet Rechnungs- und Lieferadressen wie gewohnt.
-- **Gültigkeit:** jede Adresse hat ein Gültig ab und ein Gültig bis. Adressen derselben Art überschneiden sich nie. Fehlt eine gültige Rechnungsadresse, gilt die Korrespondenzadresse, sonst die Hauptadresse.
+- **Gültigkeit:** jede Adresse hat ein Gültig ab und ein Gültig bis. Korrespondenz- und Auszahlungsadressen eines Kontakts überschneiden sich nie; Rechnungs-, Liefer- und andere Adressen kann er beliebig viele haben. Fehlt eine gültige Rechnungsadresse, gilt die Korrespondenzadresse, sonst die Hauptadresse.
 - **Umzug:** die neue Adresse gilt ab einem Datum, die alte bleibt als beendete Adresse erhalten.
 
 ## Einstellungen

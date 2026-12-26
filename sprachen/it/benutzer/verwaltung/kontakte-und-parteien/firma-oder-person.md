@@ -12,16 +12,12 @@ Tutte le persone che possono modificare i contatti.
 
 ## Passaggi
 
-1. Nell'app **Contatti** apri un contatto o fai clic su **Nuovo**. In alto scegli **Persona** o **Azienda**, ad esempio **Azienda** per un'associazione senza numero IVA.
+1. Sotto **Amministrazione › Contatti › Contatti** apri un contatto o fai clic su **Nuovo**. Attiva in alto **Ditta**, ad esempio per un'associazione senza numero IVA. Senza l'interruttore il contatto è una persona.
 
-    ![Nell'app Contatti apri un contatto o fai clic su Nuovo](../../../assets/screenshots/firma-oder-person/01-schalter.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250465?dnt=1&title=0&byline=0&portrait=0" title="Video: Azienda o persona" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![L'interruttore Ditta in alto nel contatto](../../../assets/screenshots/firma-oder-person/01-schalter.png)
 
 ## Note
 
 - Se inserisci un numero IVA, il contatto diventa automaticamente un'azienda.
-- In **Amministrazione › Contatti › Contatti** lo stesso interruttore si chiama **Ditta**.
+- Nel modulo del contatto delle altre app, ad esempio della contabilità, scegli in alto **Persona** o **Azienda**.
 - Durante un'importazione puoi anche indicare se un contatto è un'azienda.

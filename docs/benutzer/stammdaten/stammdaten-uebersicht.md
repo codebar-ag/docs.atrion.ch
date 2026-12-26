@@ -8,21 +8,21 @@ Beim Einrichten prüfen, welche Auswahllisten atrion mitbringt und welche du fü
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion User** sehen in der App **Stammdaten** nur die **Register**; die Auswahllisten brauchen sie nicht, sie wählen die Werte direkt im Formular.
+Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion User** brauchen die Listen nicht, sie wählen die Werte direkt im Formular.
 
 ## Schritte
 
-1. Öffne die App **Stammdaten** und wähle **Kontakte › Kommunikationsarten**. Die Listen für Kontakte bestimmen, was du bei Personen und Firmen auswählst.
+1. Öffne **Administration › Stammdaten** und wähle **Kontakte › Kommunikationsarten**. Die Listen für Kontakte bestimmen, was du bei Personen und Firmen auswählst.
 
-    ![Stammdaten › Kontakte › Kommunikationsarten](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
+    ![Administration › Stammdaten › Kontakte › Kommunikationsarten](../../assets/screenshots/stammdaten-uebersicht/01-kontakte.png)
 
 2. Unter **Mandate**, zum Beispiel **Kündigungsgründe**, stehen die Listen für Mandate.
 
-    ![Stammdaten › Mandate › Kündigungsgründe](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
+    ![Administration › Stammdaten › Mandate › Kündigungsgründe](../../assets/screenshots/stammdaten-uebersicht/02-mandate.png)
 
 3. Unter **Parteien**, zum Beispiel **Rollen in der Partei**, stehen die Listen für Gemeinschaften und ihre Mitglieder.
 
-    ![Stammdaten › Parteien › Rollen in der Partei](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
+    ![Administration › Stammdaten › Parteien › Rollen in der Partei](../../assets/screenshots/stammdaten-uebersicht/03-parteien.png)
 
 ## Alle Listen
 
@@ -57,10 +57,6 @@ Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion
 | Portfolio | Nutzungen | Wofür ein Objekt genutzt wird | nein |
 | Portfolio | Objektarten | Wohnung, Büro, Parkplatz und weitere | nein |
 | Portfolio | Verteilschlüssel | Fläche und Wertquote; nach welchem Anteil ein Objekt die Kosten seiner Liegenschaft trägt | nein |
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 

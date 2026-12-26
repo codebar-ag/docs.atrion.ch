@@ -12,17 +12,13 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Management › Mandates › Management units** and click **New**.
+1. Open **Administration › Access › Management units** and click **New**.
 
-    ![Open Management › Mandates › Management units and click New](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
+    ![Open Administration › Access › Management units and click New](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
 2. Enter the **Name**, for example "Property management Basel". You can set the **Code** yourself, for example "BS"; if you leave it empty, the management unit gets the next free number when you save. If needed, choose the **Address** and the **Management company**, and save with the cloud icon.
 
     ![Enter name and code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245717?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a management unit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Notes
 

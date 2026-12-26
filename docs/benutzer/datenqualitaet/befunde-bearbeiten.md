@@ -1,5 +1,5 @@
 ---
-description: "In der App Datenqualität die Befunde der Prüfungen ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen."
+description: "Die Befunde der Prüfungen ansehen, einen Vorschlag übernehmen oder einen Befund verwerfen."
 ---
 
 # Befunde bearbeiten
@@ -12,17 +12,13 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die s
 
 ## Schritte
 
-1. Öffne **Datenqualität › Befunde**. Die Liste zeigt die aktiven Befunde, gruppiert nach Kategorie. Klappe eine Kategorie auf.
+1. Öffne **Verwaltung › Portfolio › Datenqualität**. Die Liste zeigt die aktiven Befunde, gruppiert nach Kategorie. Klappe eine Kategorie auf.
 
-    ![Öffne Datenqualität › Befunde und klappe eine Kategorie auf](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+    ![Öffne Verwaltung › Portfolio › Datenqualität und klappe eine Kategorie auf](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
 
 2. Klicke einen Befund an. Er zeigt die Prüfung, das Problem, den Datensatz, den aktuellen Wert und, wenn es einen gibt, den **Vorschlag**. Mit **Zum Datensatz** öffnest du den Datensatz und korrigierst ihn. Mit **Übernehmen** setzt atrion den Vorschlag ein. Trifft der Befund nicht zu, klickst du **Verwerfen**.
 
     ![Ein Befund mit Zum Datensatz, Übernehmen und Verwerfen](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256545347?dnt=1&title=0&byline=0&portrait=0" title="Video: Befunde bearbeiten" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 
@@ -31,7 +27,7 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die s
 - **Übernehmen** gibt es nur, wo die Prüfung einen Vorschlag hat, zum Beispiel die Schreibweise der Post, eine UID aus ZEFIX oder eine EGID aus dem GWR. atrion übernimmt ihn mit derselben Funktion, die du auch von Hand ausführen würdest, und hält die Änderung im Verlauf fest.
 - Mehrere Befunde erledigst du auf einmal: Wähle sie in der Liste mit den Kästchen links aus und klicke oben **Übernehmen** oder **Verwerfen**. atrion meldet, wie viele es übernommen oder verworfen hat; Befunde ohne Vorschlag bleiben offen.
 - Im Befund ist **Übernehmen** hervorgehoben, wenn es einen Vorschlag gibt, sonst **Zum Datensatz**.
-- Die Liste öffnet sich zusätzlich mit dem Filter **Meine Mandate**: die Befunde der Mandate, in deren Team du verantwortlich, Sachbearbeitung oder Mitglied bist, und die Befunde ohne Mandat. Nimm ihn mit **×** weg, um alle zu sehen.
+- Die Liste öffnet sich zusätzlich mit dem Filter **Meine Mandate**: die Befunde der Mandate, in deren Team du verantwortlich, Sachbearbeitung oder Mitglied bist, die Befunde der Mandate ohne Team und die Befunde ohne Mandat. Nimm ihn mit **×** weg, um alle zu sehen.
 - Die Liste öffnet sich mit dem Filter **Gewählte Mandate**: Sie zeigt die Befunde der Mandate, die du oben rechts im Firmenwechsler gewählt hast, und die Befunde ohne Mandat. Hast du oben rechts nur die Verwaltungsfirma gewählt, zeigt der Filter alle Befunde. Nimmst du ihn in der Suche mit **×** weg, siehst du die Befunde aller Mandate, die du sehen darfst.
 - Mit den Filtern **Aktiv**, **Verworfen** und **Erledigt** und den Kategorien grenzt du die Liste ein. Unter **Gruppieren nach** findest du **Kategorie**, **Prüfung**, **Problem** und **Mandat**.
 - Die fehlenden GWR-Kennungen von Gebäuden und Objekten stehen hier als Befunde der Prüfung **Fehlende GWR-Kennungen**.

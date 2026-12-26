@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne die App **Berechtigungen**. Sie startet auf **Wer sieht was** und bittet dich, einen Benutzer in die Suche zu setzen.
+1. Öffne **Administration › Zugriff › Wer sieht was**. Die Seite bittet dich, einen Benutzer in die Suche zu setzen.
 
     ![Wer sieht was ohne Benutzer](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 
@@ -51,7 +51,7 @@ Personen mit der Rolle **atrion Administrator**.
 ## Hinweise
 
 - Die Seite zeigt nur. Rechte änderst du über die Verwaltungen und Teams der Person.
-- Der Firmenwechsler oben rechts ändert nichts daran, was eine Person sehen darf. Ein dort gewähltes Mandat setzt in Listen wie **Kontakte**, **Parteien**, **Liegenschaften** oder **Befunde** nur den Filter **Gewählte Mandate**; ohne ihn sieht die Person alles aus allen Mandaten, die sie sehen darf.
+- Der Firmenwechsler oben rechts ändert nichts daran, was eine Person sehen darf. Ein dort gewähltes Mandat setzt in Listen wie **Liegenschaften**, **Objekte** oder **Befunde** nur den Filter **Gewählte Mandate**; ohne ihn sieht die Person alles aus allen Mandaten, die sie sehen darf.
 - Wie in der [Übersicht](../../verwaltung/uebersicht.md) ist der Filter **Aktiv** schon gesetzt; nimm ihn weg, um auch beendete und archivierte Mandate zu prüfen.
 - Bei einer Person mit der Rolle **atrion Administrator** steht in jeder Verwaltung **Administrator**: Sie sieht alle Mandate.
 - Mit **×** beim **Benutzer** in der Suche nimmst du die Person wieder heraus und kannst eine andere setzen.

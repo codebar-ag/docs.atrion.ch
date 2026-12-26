@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mandate › Mandate**. Die Liste zeigt zuerst die aktiven Mandate und die Entwürfe, mit Status, Nummer, Name und Mandatsart.
+1. Öffne **Verwaltung › Portfolio › Mandate**. Die Liste zeigt zuerst die aktiven Mandate und die Entwürfe, mit Status, Nummer, Name und Mandatsart.
 
-    ![Öffne Verwaltung › Mandate › Mandate](../../../assets/screenshots/mandate-finden/01-liste.png)
+    ![Öffne Verwaltung › Portfolio › Mandate](../../../assets/screenshots/mandate-finden/01-liste.png)
 
 2. Klicke im Suchfeld auf den Pfeil. Unter **Filter** findest du **Entwurf**, **Aktiv**, **Gekündigt**, **Archiviert**, **Befristet** und **Gekündigt per < 90 Tage**, unter **Gruppieren nach** **Status** und **Mandatsart**.
 
@@ -23,10 +23,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 3. Wähle zum Beispiel **Gekündigt**. Die Liste zeigt nur noch die gekündigten Mandate, mit dem Ende der Verwaltung.
 
     ![Wähle zum Beispiel Gekündigt](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159786?dnt=1&title=0&byline=0&portrait=0" title="Video: Mandate finden" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 

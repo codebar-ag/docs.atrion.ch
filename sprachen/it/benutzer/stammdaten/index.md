@@ -1,10 +1,10 @@
 ---
-description: "L'app Dati di base in atrion: consultare e aggiornare tutti gli elenchi di selezione per contatti, mandati e parti."
+description: "I dati di base in atrion: consultare e aggiornare tutti gli elenchi di selezione per contatti, mandati e parti."
 ---
 
 # Dati di base
 
-L'app **Dati di base** contiene gli elenchi da cui scegli in atrion, ad esempio i tipi di mandato, le forme giuridiche o i ruoli in una parte. Sotto **Registri** si trovano gli elenchi ufficiali della Svizzera: numeri postali, comuni, distretti e anagrafica bancaria.
+Sotto **Amministrazione di sistema › Dati di base** si trovano gli elenchi da cui scegli in atrion, ad esempio i tipi di mandato, le forme giuridiche o i ruoli in una parte. Sotto **Registri** si trovano gli elenchi ufficiali della Svizzera: numeri postali, comuni, distretti e anagrafica bancaria.
 
 <div class="atrion-karten" markdown>
 [**Dati di base in sintesi** Tutti gli elenchi, a cosa servono e quali aggiorni tu stesso.](stammdaten-uebersicht.md)

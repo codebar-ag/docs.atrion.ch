@@ -98,6 +98,7 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**postal_code_read** `GET /postal_codes/{id}` Lit un numéro postal par son id, avec tous les champs que l'API affiche.](postal_code_read.md)
 [**gwr_dismiss** `POST /op/gwr.dismiss` Écarte une proposition RegBL de la liste de contrôle qui ne convient pas ; le bâtiment ou l'objet reste sur la liste sans proposition jusqu'à une nouvelle recherche.](gwr_dismiss.md)
 [**gwr_missing** `POST /op/gwr.missing` La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et objets sans EWID (lorsque leur type en a un) des immeubles en brouillon ou actifs, chacun avec sa proposition ouverte issue de building.gwr_lookup ou unit.gwr_suggest.](gwr_missing.md)
+[**gwr_search** `POST /op/gwr.search` Recherche dans le Registre fédéral des bâtiments et des logements (RegBL) par EGID ou par rue, numéro et NPA, aussi pour un bâtiment qu'atrion n'a pas encore ; ne modifie rien.](gwr_search.md)
 [**gwr_take** `POST /op/gwr.take` Reprend une proposition RegBL de la liste de contrôle : pour un bâtiment l'EGID, l'année de construction et les étages comme building.gwr_lookup, pour un objet l'EWID et ses numéros de logement vides comme unit.gwr_suggest.](gwr_take.md)
 [**property_search** `GET /properties` Recherche les immeubles par filtre, texte libre et tri.](property_search.md)
 [**property_create** `POST /properties` Crée un immeuble.](property_create.md)

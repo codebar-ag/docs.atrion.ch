@@ -12,17 +12,13 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne die Liste in **Stammdaten**, zum Beispiel **Kontakte › Branchen und Berufe**.
+1. Öffne die Liste unter **Administration › Stammdaten**, zum Beispiel **Kontakte › Branchen und Berufe**.
 
     ![Öffne die Liste in Stammdaten, zum Beispiel Kontakte › Branchen und Berufe](../../assets/screenshots/stammdaten-pflegen/01-liste.png)
 
 2. Klicke **Neu** und trage **Name** und **Code** ein. Im Reiter **Übersetzungen** siehst du den Namen in allen Sprachen. Speichere mit **Speichern**.
 
     ![Klicke Neu und trage Name und Code ein](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160046?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten pflegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Hinweise
 

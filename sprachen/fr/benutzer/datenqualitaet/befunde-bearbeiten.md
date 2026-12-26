@@ -1,5 +1,5 @@
 ---
-description: "Dans l'app Qualité des données, examiner les constats des contrôles, reprendre une proposition ou écarter un constat."
+description: "Examiner les constats des contrôles, reprendre une proposition ou écarter un constat."
 ---
 
 # Traiter les constats
@@ -12,17 +12,13 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 
 ## Étapes
 
-1. Ouvrez **Qualité des données › Constats**. La liste montre les constats actifs, groupés par catégorie. Dépliez une catégorie.
+1. Ouvrez **Gérance › Parc immobilier › Qualité des données**. La liste montre les constats actifs, groupés par catégorie. Dépliez une catégorie.
 
-    ![Ouvrez Qualité des données › Constats et dépliez une catégorie](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
+    ![Ouvrez Gérance › Parc immobilier › Qualité des données et dépliez une catégorie](../../assets/screenshots/befunde-bearbeiten/01-liste.png)
 
 2. Cliquez sur un constat. Il montre le contrôle, le problème, l'enregistrement, la valeur actuelle et, s'il y en a une, la **Proposition**. **Ouvrir l'enregistrement** ouvre l'enregistrement pour le corriger. **Reprendre** met la proposition en place. Si le constat ne s'applique pas, cliquez sur **Écarter**.
 
     ![Un constat avec Ouvrir l'enregistrement, Reprendre et Écarter](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546436?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Traiter les constats" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
 
 ## Remarques
 
@@ -31,6 +27,6 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 - **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.
 - Pour traiter plusieurs constats à la fois, cochez-les dans la liste et cliquez en haut sur **Reprendre** ou **Écarter**. atrion indique combien il en a repris ou écartés ; les constats sans proposition restent ouverts.
 - Dans un constat, **Reprendre** est mis en évidence s'il y a une proposition, sinon **Ouvrir l'enregistrement**.
-- La liste s'ouvre avec le filtre **Mes mandats** : les constats des mandats dont vous êtes responsable, gestionnaire ou membre de l'équipe, et les constats sans mandat. Retirez-le avec **×** pour tout voir.
+- La liste s'ouvre avec le filtre **Mes mandats** : les constats des mandats dont vous êtes responsable, gestionnaire ou membre de l'équipe, les constats des mandats sans équipe et les constats sans mandat. Retirez-le avec **×** pour tout voir.
 - Les filtres **Actif**, **Écarté** et **Réglé** et les catégories restreignent la liste. Sous **Regrouper par**, vous trouvez **Catégorie**, **Contrôle**, **Problème** et **Mandat**.
 - Les identifiants RegBL manquants des bâtiments et des objets apparaissent ici comme constats du contrôle **Identifiants RegBL manquants**.

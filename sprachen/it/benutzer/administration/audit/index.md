@@ -4,7 +4,7 @@ description: "L'app Audit in atrion: ricostruire chi ha consultato e modificato 
 
 # Audit
 
-L'app **Audit** registra in modo immutabile chi ha consultato, fatto e modificato cosa in atrion.
+L'**Audit** sotto **Amministrazione di sistema › Monitoraggio** registra in modo immutabile chi ha consultato, fatto e modificato cosa in atrion.
 
 <div class="atrion-karten" markdown>
 [**App Audit** Cosa fa l'app, installazione, impostazioni e diritti di accesso.](audit_trail.md)

@@ -12,13 +12,9 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
 ## Étapes
 
-1. Ouvrez l'app **Audit**. La **Vue d'ensemble** montre les modifications du jour et sur 7 jours, les personnes actives, les connexions échouées, les événements de sécurité, l'état de l'**Intégrité**, la taille du journal, la file d'attente et, en dessous, les modifications par jour.
+1. Ouvrez **Administration › Surveillance › Audit**. La **Vue d'ensemble** montre les modifications du jour et sur 7 jours, les personnes actives, les connexions échouées, les événements de sécurité, l'état de l'**Intégrité**, la taille du journal, la file d'attente et, en dessous, les modifications par jour.
 
-    ![Ouvrez l'app Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249025?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Tableau de bord de l'audit" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Ouvrez Administration › Surveillance › Audit](../../../assets/screenshots/audit-dashboard/01-dashboard.png)
 
 ## Remarques
 

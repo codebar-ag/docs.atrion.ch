@@ -11,7 +11,7 @@ Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come
 [**Mandati** Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate/index.md)
 [**Parti e appartenenze** Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.](parteien/index.md)
 [**Contatti, indirizzi e relazioni** Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.](kontakte/index.md)
-[**Amministrazioni, team e utenti** Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).](berechtigungen/index.md)
+[**Amministrazioni, team e utenti** Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).](berechtigungen/index.md)
 [**Importazione** Chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.](import/index.md)
 [**Dati di base** Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten/index.md)
 </div>

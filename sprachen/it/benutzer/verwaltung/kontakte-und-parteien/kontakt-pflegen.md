@@ -31,7 +31,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 ## Note
 
 - **E-mail**, **Telefono** e **Sito web** in alto nel modulo sono i recapiti principali del contatto. Le altre app vedono gli stessi valori, per esempio **Contatti** o la finestra per un'e-mail. atrion porta il numero di telefono nel formato internazionale e scrive l'indirizzo e-mail in minuscolo, come per gli altri recapiti.
-- Se unisci due contatti, telefono, e-mail e sito web dell'altro contatto restano come voci sotto **Altri recapiti**.
+- Se unisci due contatti, telefono, e-mail e sito web dell'altro contatto restano come voci sotto **Altri recapiti**. L'altro contatto viene eliminato; le sue appartenenze, gli indirizzi, i conti bancari, i mandati, la cronologia e la chiave d'importazione passano al contatto che resta.
 - Imposta come non attivo un numero non più valido invece di eliminarlo. Resta in grigio nell'elenco.
 - Ogni modifica compare nel chatter a destra e nell'audit.
 - Un contatto che non ti serve più lo archivi. È possibile solo quando non è più proprietario giuridico di un mandato non archiviato e non è più membro di una parte attiva. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archiviare**.

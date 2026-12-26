@@ -6,7 +6,7 @@ description: "Il patrimonio immobiliare in atrion: gli immobili di un mandato co
 
 Nel menu **Patrimonio immobiliare › Immobili** gestisci gli immobili dei tuoi mandati. Un immobile appartiene a un solo mandato; vedi solo gli immobili dei mandati scelti in alto a destra nel selettore di società. Se lì non hai scelto alcun mandato ma solo la società di amministrazione, vedi gli immobili di tutti i tuoi mandati.
 
-Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. Immobili, edifici e oggetti si mostrano come elenco o come schede; sul telefono si aprono come schede con numero, nome, indirizzo e le cifre principali. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
+Scegli un mandato nel selettore delle società in alto a destra (appare come «numero · nome»): tutte le liste in **Patrimonio immobiliare** mostrano allora solo i suoi immobili, edifici, oggetti e proprietà, e un nuovo immobile appartiene per default a questo mandato. Se non vi è scelto alcun mandato, scegli tra tutti i tuoi mandati. Più mandati si scelgono insieme come in Odoo. Nel mandato i pulsanti **Immobili**, **Oggetti** e **Oggetti sfitti** portano direttamente al patrimonio immobiliare. Immobili, edifici e oggetti si mostrano come elenco o come schede; sul telefono si aprono come schede con numero, nome, indirizzo e le cifre principali. L'interfaccia non ha un selettore delle società; filtra con `mandate`.
 
 Un immobile comprende:
 
@@ -19,7 +19,7 @@ Un immobile comprende:
 
 ## Edifici
 
-Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un nuovo edificio nella scheda **Edifici** riprende l'indirizzo dell'immobile; cambi solo ciò che è diverso, per esempio il numero civico. Un edificio ha nome, indirizzo (con complemento del numero civico e cantone come l'immobile), l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID sono di sola lettura. L'ultimo edificio di un immobile non può essere archiviato.
+Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un nuovo edificio nella scheda **Edifici** riprende l'indirizzo dell'immobile; cambi solo ciò che è diverso, per esempio il numero civico. Un edificio ha nome, indirizzo (con complemento del numero civico e cantone come l'immobile), l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID di un edificio salvato sono di sola lettura; li modifichi con **Modificare i dati di base** indicando il motivo. L'ultimo edificio di un immobile non può essere archiviato.
 
 ## Oggetti
 
@@ -34,23 +34,25 @@ Ciò che il contratto nomina oltre all'oggetto, e i numeri che altri danno all'o
 
 ## Chiavi
 
-La scheda **Chiavi** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi** (prima nella scheda **Altro**, che non esiste più). Modifichi la quota di valore lì finché l'immobile è in bozza.
+La scheda **Chiavi** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi** (prima nella scheda **Altro**, che non esiste più). Modifichi la quota di valore lì finché l'immobile è in bozza, poi con **Modificare i dati di base**.
 
-La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle.
+La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle. La barra **Quota dell'immobile** mostra quale parte sostiene oggi l'oggetto, per esempio «12.4 % di 612 m²».
+
+La scheda **Chiavi** dell'immobile mostra tutti gli oggetti insieme: una barra per chiave con un segmento per oggetto, largo quanto la sua quota. Un clic su un segmento apre l'oggetto. Sotto, una tabella riporta il valore e la quota in percentuale di ogni oggetto, negli stessi colori. Se le quote di valore sommano a meno di 1000 ‰, il resto è grigio, per esempio «mancano 50 ‰». Le sovrascritture valide oggi sono comprese e segnate in giallo. La scheda appare appena un oggetto ha un valore.
 
 Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto **Sovrascritture** una riga con **Chiave**, **Valore**, **Dal**, **Fino al** e **Motivo**.
 
 - Una nuova sovrascrittura della stessa chiave termina quella in corso il giorno prima. Quando una sovrascrittura termina, vale di nuovo il valore predefinito. Lo storico rimane.
 - Un valore non è mai negativo e **Fino al** non precede **Dal**.
 - Una sovrascrittura non viene cancellata, riceve una data **Fino al**. Solo un atrion Administrator cancella una registrazione errata.
-- Le chiavi di ripartizione si trovano in **Dati di base › Patrimonio immobiliare › Chiavi di ripartizione**. L'elenco è bloccato; altre chiavi, per esempio per TV, riscaldamento o ascensore, seguiranno.
+- Le chiavi di ripartizione si trovano in **Amministrazione di sistema › Dati di base › Patrimonio immobiliare › Chiavi di ripartizione**. L'elenco è bloccato; altre chiavi, per esempio per TV, riscaldamento o ascensore, seguiranno.
 - Tramite l'interfaccia: `unit_read` restituisce con `allocation_keys` ogni chiave con il valore di oggi, il predefinito e se è sovrascritta. Con `key_overrides` su `unit_create`, `unit_create_many` e `unit_update` registri le sovrascritture; le voci con `id` ne modificano una, l'interfaccia non ne cancella nessuna. Le chiavi le leggi con `master_allocation_key_search`.
 
 ## Proprietà
 
-Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Tutte le proprietà sono elencate in **Patrimonio immobiliare › Proprietà**. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
+Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
 
-Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
+Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Se la parte non esiste ancora, nella finestra scegli un contatto in **Oppure scegli un contatto** o ne crei uno nuovo; atrion ne forma la parte. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
 ## Proprietà per piani
 
@@ -58,13 +60,13 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 
 **Nell'oggetto**, scheda **Proprietari**:
 
-- **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota**, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per un dodicesimo. In ogni giorno le quote di un oggetto sommano al massimo a 100 %.
+- **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota**, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per un dodicesimo. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
 - **Correggi** (atrion Administrator): quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
 
-I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **Patrimonio immobiliare › Proprietari degli oggetti**, con i filtri **Valido oggi** e **Ci abita**.
+I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **PPP › Proprietari**, con i filtri **Mandati scelti**, **Valido oggi** e **Ci abita**. **PPP › Immobili** mostra tutti gli immobili in PPP con la somma delle quote di valore e il numero di oggetti senza proprietario; ciò che manca ancora è in giallo.
 
-**Nell'immobile**, scheda **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
+**Nell'immobile**, scheda **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo: il proprietario ci abita, altrimenti lo stato dell'oggetto, per esempio sfitto. Finché ci sono oggetti senza proprietario, li inserisci uno dopo l'altro con **Aggiungi i proprietari oggetto per oggetto**: **Aggiungi e oggetto successivo** apre subito il prossimo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
 
 **I membri della comunione dei comproprietari per piani** non li gestisci a mano: derivano dai proprietari degli oggetti. Chi possiede un oggetto diventa membro quel giorno; chi non ne possiede più nessuno esce, con il motivo vendita. La parte indica da dove vengono i suoi membri e atrion rifiuta le modifiche manuali.
 
@@ -103,6 +105,24 @@ Riprendi l'EGID degli edifici e l'EWID delle abitazioni dal registro federale de
 
 Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restano memorizzate per un giorno.
 
+## I campi in breve
+
+| Scheda | Campo | Significato |
+|---|---|---|
+| Oggetto, in alto | **Posizione** | Sinistra, centro, destra e così via; entra nel nome |
+| Oggetto, in alto | **Superficie (m²)** | La superficie affittabile; la chiave di ripartizione **Superficie** la riprende |
+| Oggetto, **REA** | **EWID** | Identificatore federale dell'abitazione, da 1 a 999, all'interno dell'EGID dell'edificio |
+| Oggetto, **REA** | **Numero fisico** e **Numero amministrativo d'abitazione** | I numeri d'abitazione come li tiene il REA. Secondo la regola dell'Ufficio federale di statistica, un'abitazione unita o divisa riceve un nuovo EWID e un nuovo numero amministrativo |
+| Oggetto, **Contratto di locazione** | **Designazione nel contratto** | Se il campo è vuoto vale il nome dell'oggetto |
+| Oggetto, **Contratto di locazione** | **Locali accessori** e **Uso comune** | I locali che l'inquilino usa da solo, per esempio una cantina, e quelli che condivide, per esempio la lavanderia |
+| Oggetto, **Chiavi** | **Quota di valore (‰)** | Quota della proprietà per piani, in per mille |
+| Immobile, proprietà | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
+| Immobile, IVA | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |
+| Immobile, IVA | **Opzione per tutto l'immobile (100 %)** | L'opzione vale per tutti gli oggetti, la quota d'imposta precedente è del 100 % |
+| **Importazione** | **Fonte d'importazione**, **Numero precedente**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La scheda appare solo per i record importati |
+| **Sistema** | ID, creazione e modifica | Chi ha creato il record e chi l'ha modificato per ultimo, e quando |
+| **Cronologia** | | Ogni modifica con la persona, il canale, il valore prima e dopo, la più recente per prima. Una modifica appare circa un minuto dopo il salvataggio |
+
 ## Stato
 
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
@@ -113,6 +133,6 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare registrazione errata**: solo in bozza e senza registrazioni, con il conto analitico.
 
-Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Per il resto un immobile non si elimina mai, si archivia.
+Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Lo stesso vale per gli edifici (EGID, indirizzo) e gli oggetti (numero, edificio, tipo, utilizzo, EWID, quota di valore) salvati di un immobile attivo; ne aggiungi di nuovi in ogni momento. Per il resto un immobile non si elimina mai, si archivia.
 
 L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `gwr_dismiss`.
