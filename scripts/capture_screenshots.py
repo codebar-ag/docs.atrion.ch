@@ -109,6 +109,10 @@ NAMEN = {"Email", "E-Mail", "Name", "Status", "Team", "Teams", "Portfolio", "Aud
 
 # Inhalte, die die Aufnahmen selbst eintippen, je Sprache (Deutsch ist der Schlüssel)
 INHALT = {
+    "Hausordnung": {"en": "House rules", "fr": "Règlement de maison", "it": "Regolamento della casa"},
+    "Schlüsselquittung": {"en": "Key receipt", "fr": "Quittance de clés", "it": "Ricevuta delle chiavi"},
+    "Bitte kein Lärm nach 22 Uhr.": {"en": "No noise after 10 p.m., please.", "fr": "Pas de bruit après 22 heures, s’il vous plaît.",
+                                     "it": "Nessun rumore dopo le 22, per favore."},
     "Bewirtschafterin": {"en": "Property manager", "fr": "Gérante", "it": "Amministratrice"},
     "Buchhaltung": {"en": "Accounting", "fr": "Comptabilité", "it": "Contabilità"},
     "Entscheid KESB vom 12.02.2027": {"en": "KESB decision of 12.02.2027", "fr": "Décision APEA du 12.02.2027",
@@ -1317,6 +1321,129 @@ def objekt_mietvertrag(a):
     p.locator("div[name=lease_note] textarea").fill(L("Parkplatz auf dem Vorplatz nach Absprache")); a.ruhe(800)
     a.bild("objekt-mietvertrag", 3, "mitbenuetzung")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
+
+
+@seite
+def soll_mietzins(a):
+    p = a.neu()
+    wohnung = eine_wohnung(a)
+    a.gehe(f"/odoo/atrion-units/{wohnung}", ".o_form_view .o_form_sheet")
+    reiter(a, "target_rent")
+    a.bild("soll-mietzins", 1, "reiter")
+    p.locator("button[name=action_add_target_rent]").click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1000)
+    p.locator(".modal div[name=date_start] :is(input, button)").first.click(); a.ruhe(300)
+    p.locator(".modal div[name=date_start] input").fill(a.datumsformat().replace("%d", "01").replace("%m", "04").replace("%Y", "2027"))
+    p.keyboard.press("Tab"); a.ruhe(600)
+    a.bild("soll-mietzins", 2, "neuer-soll-mietzins")
+    p.locator(".modal .btn-close").click(); a.ruhe(800)
+    a.gehe("/odoo/atrion-rents", ".o_list_view"); a.ruhe(800)
+    a.bild("soll-mietzins", 3, "mietzinse")
+    for i in range(3):
+        p.locator(".o_data_row .o_list_record_selector input").nth(i).check(); a.ruhe(200)
+    p.locator("button[name=action_add_target_rents]").click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1000)
+    a.bild("soll-mietzins", 4, "mehrere-erfassen")
+    p.locator(".modal .btn-close").click(); a.ruhe(800)
+
+
+def ein_pdf(a, titel):
+    """Ein kleines PDF mit fiktivem Inhalt, zum Hinzufügen."""
+    seite = a.page.context.new_page()
+    seite.set_content(f"<h1 style='font:700 26pt sans-serif;margin-top:80px'>{titel}</h1>"
+                      f"<p style='font:12pt/1.6 sans-serif'>Seestrasse 12, 8002 Zürich</p>"
+                      f"<p style='font:12pt/1.6 sans-serif'>{L('Bitte kein Lärm nach 22 Uhr.')}</p>")
+    inhalt = seite.pdf(format="A4", margin={"left": "25mm", "right": "20mm"})
+    seite.close()
+    return {"name": f"{titel}.pdf", "mimeType": "application/pdf", "buffer": inhalt}
+
+
+def dokumente_des_objekts(a):
+    a.gehe(f"/odoo/atrion-units/{eine_wohnung(a)}", ".o_form_view .o_form_sheet")
+    a.page.locator(".o_notebook .nav-link[name=documents]").click()
+    a.page.locator(".o_atrion_documents_tools").wait_for(); a.ruhe(1200)
+    a.page.locator(".o_notebook").first.evaluate("e => e.scrollIntoView({block: 'start'})"); a.ruhe(500)
+
+
+@seite
+def dokumente_hinzufuegen(a):
+    p = a.neu()
+    dokumente_des_objekts(a)
+    for titel in ("Schlüsselquittung", "Hausordnung"):
+        if p.locator(".o_atrion_document", has_text=L(titel)).count():
+            continue
+        p.locator(".o_atrion_documents_add").click(); p.locator(".modal").wait_for()
+        p.locator(".modal input[type=file]").set_input_files(ein_pdf(a, L(titel)))
+        art = a.rpc("atrion.document.type", "search",
+                    [[["code", "=", "house_rules" if titel == "Hausordnung" else "other"]]])[0]
+        p.locator("#atrion_document_type").select_option(value=str(art)); a.ruhe(500)
+        if titel == "Hausordnung":
+            a.bild("dokumente-hinzufuegen", 1, "hinzufuegen")
+        p.locator(".modal-footer .btn-primary").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
+    a.bild("dokumente-hinzufuegen", 2, "reiter")
+
+
+@seite
+def dokumente_finden(a):
+    p = a.neu()
+    dokumente_des_objekts(a)
+    if not p.locator(".o_atrion_document").count():
+        dokumente_hinzufuegen(a)
+        a.bilder.pop("dokumente-hinzufuegen", None)
+        p = a.page
+    p.locator(".o_atrion_document").first.click(); p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
+    a.bild("dokumente-finden", 1, "ansicht")
+    p.locator(".o_atrion_flyover_close").click(); a.ruhe(600)
+    p.locator(".o_atrion_document_search").click(); a.ruhe(1000)
+    p.locator(".o_atrion_flyover_list input").fill(L("Hausordnung")[:6]); a.ruhe(1800)
+    a.bild("dokumente-finden", 2, "suche")
+
+
+@seite
+def dokument_erzeugen(a):
+    p = a.neu()
+    dokumente_des_objekts(a)
+    p.locator(".o_atrion_documents_tools .btn-primary").click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(800)
+    p.locator(".modal .o_field_widget[name=template_id] input").click()
+    p.locator(".o-autocomplete--dropdown-item").first.click(); a.ruhe(700)
+    a.bild("dokument-erzeugen", 1, "vorlage")
+    p.locator(".modal button[name=action_preview]").click()
+    p.locator(".modal .o_atrion_template_pdf iframe").wait_for(); a.ruhe(3500)
+    a.bild("dokument-erzeugen", 2, "vorschau")
+    p.locator(".modal button[name=action_generate]").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
+    p.locator(".o_atrion_document", has=p.locator(".o_atrion_origin_generated")).first.click()
+    p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
+    a.bild("dokument-erzeugen", 3, "abgelegt")
+
+
+@seite
+def dokumentvorlagen(a):
+    p = a.neu()
+    aktion = xmlid_id(a, "atrion_documents.action_document_template")
+    a.gehe(f"/odoo/action-{aktion}", ".o_action_manager .o_view_controller"); a.ruhe(800)
+    p.locator(".o_data_row .o_data_cell").first.click(); p.locator(".o_form_view .o_form_sheet").wait_for(); a.ruhe(1500)
+    a.bild("dokumentvorlagen", 1, "vorlage")
+    p.locator("button[name=action_preview]").click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1500)
+    a.bild("dokumentvorlagen", 2, "vorschau")
+    p.locator(".modal .btn-close").click(); a.ruhe(800)
+
+
+@seite
+def briefkopf(a):
+    a.neu()
+    zuerich = a.rpc("atrion.management.unit", "search", [[["code", "=", "ZH"]]])[0]
+    a.gehe(f"/odoo/atrion.management.unit/{zuerich}", ".o_form_view .o_form_sheet")
+    reiter(a, "letterhead")
+    a.bild("briefkopf", 1, "reiter")
+
+
+@seite(slugs=("l10n_ch_rent_index",))
+def l10n_ch_rent_index(a):
+    a.neu()
+    a.administration("atrion_master_data.menu_atrion_master_data", "atrion_master_data.menu_master_registers",
+                     "atrion_master_data.menu_register_reference_rate"); a.ruhe(800)
+    a.bild("l10n_ch_rent_index", 1, "referenzzinssatz")
+    a.menue("atrion_master_data.menu_atrion_master_data", "atrion_master_data.menu_master_registers",
+            "atrion_master_data.menu_register_price_index"); a.ruhe(800)
+    a.bild("l10n_ch_rent_index", 2, "landesindex")
 
 
 @seite

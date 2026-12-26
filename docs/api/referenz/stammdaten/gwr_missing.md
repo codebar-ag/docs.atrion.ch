@@ -27,7 +27,7 @@ Die Prüfliste der fehlenden GWR-Kennungen: Gebäude ohne EGID und Objekte ohne 
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `mandate` | uuid |  | Nur dieses Mandat: seine Id. |
 | `kind` | string: `egid`, `ewid` |  | Nur Gebäude (egid) oder nur Objekte (ewid). |
 | `limit` | integer |  | Höchstens so viele Einträge. |
-| `mandate` | uuid |  | Nur dieses Mandat: seine Id. |
 | `offset` | integer |  | So viele Einträge überspringen. |

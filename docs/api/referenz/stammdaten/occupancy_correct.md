@@ -28,8 +28,8 @@ Korrigiert Grund, Beginn, geplantes Ende oder «verfügbar ab» eines falsch erf
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `available_from` | date oder null |  | Korrigiertes «verfügbar ab»; null entfernt es. |
-| `correction_note` | string | ja | Warum die Belegung korrigiert wird. |
+| `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Korrigierter Grund: Id oder Code. |
 | `date_start` | date |  | Korrigierter erster Tag; die vorherige Belegung endet am Vortag. |
 | `planned_end` | date oder null |  | Korrigiertes geplantes Ende; null entfernt es. |
-| `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Korrigierter Grund: Id oder Code. |
+| `available_from` | date oder null |  | Korrigiertes «verfügbar ab»; null entfernt es. |
+| `correction_note` | string | ja | Warum die Belegung korrigiert wird. |

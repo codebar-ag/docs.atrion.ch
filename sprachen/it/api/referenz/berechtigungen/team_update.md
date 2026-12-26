@@ -29,15 +29,15 @@ Modifica campi del team. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `clerk_user` | Valore: id o codice |  | Addetto |
 | `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
+| `name` | string |  | Nome |
+| `sequence` | integer |  | Sequenza |
+| `responsible_user` | Valore: id o codice |  | Responsabile |
+| `clerk_user` | Valore: id o codice |  | Addetto |
+| `members` | Elenco di Valore: id o codice |  | Membri |
+| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
+| `phone` | string |  | Telefono |
 | `email` | string |  | E-mail |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
-| `members` | Elenco di Valore: id o codice |  | Membri |
-| `name` | string |  | Nome |
-| `phone` | string |  | Telefono |
-| `responsible_user` | Valore: id o codice |  | Responsabile |
-| `sequence` | integer |  | Sequenza |

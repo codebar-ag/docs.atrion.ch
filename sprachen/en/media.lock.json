@@ -266,6 +266,12 @@
       "03-liste.png": "59f962ee40929ad36c913daaff8cbd2480375d1787f641265316e228a7c11fda"
     }
   },
+  "briefkopf": {
+    "eingabe": "9c57d2f87aeba1ad0863876494f628e53385e5096a6b647046f7fb525cb180be",
+    "screenshots": {
+      "01-reiter.png": "871bcb6736195e663b9d278a7ff97bde61ebd507d4962cf68a704c25aac9dfed"
+    }
+  },
   "chatter": {
     "eingabe": "802677ecbb84b8e550404f6e64a03b494c9b9df4f976f4c2412305becfc3165d",
     "screenshots": {
@@ -357,6 +363,35 @@
     "vimeo": {
       "id": "1255251443",
       "sha256": "6eb7c4659529b2bbf30266dfa2977aad916d4c16147502d014dbf61b79ab849a"
+    }
+  },
+  "dokument-erzeugen": {
+    "eingabe": "4400cb2a6c41b0aa178543de1298e469cb3cf2cec401954fb99cfce02dc68a0d",
+    "screenshots": {
+      "01-vorlage.png": "f4f9d1298f7142b92dd9e5c5d1468474b178db96ab2c5bcde23d1d76e93297a3",
+      "02-vorschau.png": "268219071d133b914ef8fdc0b5d9487aa617268946d680007da1ca576b503fd8",
+      "03-abgelegt.png": "be4a490c0576966dfaa59c501bc484ff785af718a5698f330f11209b80fffeb2"
+    }
+  },
+  "dokumente-finden": {
+    "eingabe": "93db4a25e68825076fb9fa0dcabda95b64f3577a0111900e745f59eae2811339",
+    "screenshots": {
+      "01-ansicht.png": "d4f772534eb58a4402b6ca887fa9ee665f1b7c7231356bdb27d290a4948e36c2",
+      "02-suche.png": "5262385c6b3789011fb1df638e40bc632ee19cd8a7b75411c192a159fd1857c1"
+    }
+  },
+  "dokumente-hinzufuegen": {
+    "eingabe": "18c9071f1ca244e4897f437ed74be9e5a3ea9108b948606eccda43c8bab51bfd",
+    "screenshots": {
+      "01-hinzufuegen.png": "d69530fef5ef9715e39a465c24a4be64226cbb7259b3c4861acb17ffd1533017",
+      "02-reiter.png": "cb4dfca81d1a0a13b90703fca9564ced0e6047e443cbb6502e7cc8c40d3820a2"
+    }
+  },
+  "dokumentvorlagen": {
+    "eingabe": "f938810840d90db694a538c62a62039228791a31cf20ff0c305ccaf51f35f105",
+    "screenshots": {
+      "01-vorlage.png": "e6c3ec3f64c6459b0639f7c0a7b55e2eb09a5827de311d8cec0eb60c8664e6d9",
+      "02-vorschau.png": "4ad7c441377064f3ed08d5bc834393c6f2b271ea4376419ce667acd433c1204d"
     }
   },
   "duplizieren": {
@@ -535,6 +570,13 @@
     "vimeo": {
       "id": "1255245470",
       "sha256": "8f7cb27a99bc982c71ae841bd8b793050953ba7a0ebaa271cf46e0f2c0fdcd92"
+    }
+  },
+  "l10n_ch_rent_index": {
+    "eingabe": "9f9358d70473354b328733d917c61d9f3360383c8f808aa8e4fab7b17e484fa7",
+    "screenshots": {
+      "01-referenzzinssatz.png": "ac6bd0b966f96b5c8a0fd05920da1e73c3424f26c13bc834150b2b57d87b2f84",
+      "02-landesindex.png": "3a1f431898302c103d975a04035792bdfb3b0c23189df0f54a2a00514d87b7bc"
     }
   },
   "mandat-aktivieren": {
@@ -804,6 +846,15 @@
     "eingabe": "2ed2ae680f40790511d67639acead52b4914ba87d5c9384c4566d89d1089cedc",
     "screenshots": {
       "01-liste.png": "5b06ae41df99c96a0e6b2597bbd8c4e6151e8123f6976dd983f2b7ed1d375b1a"
+    }
+  },
+  "soll-mietzins": {
+    "eingabe": "2c2b40c3ade6f40841efb1ef39e022f4dbd4c40b36e51332694f08dd7952d629",
+    "screenshots": {
+      "01-reiter.png": "cd8d945ee4e9087282a379db8313f9d30549063eb5b4f18bf96eb970e1648cae",
+      "02-neuer-soll-mietzins.png": "ed3d9197813c7bbbdf7da74f587da2009b2438470dfebce085c963c6be849f42",
+      "03-mietzinse.png": "96b1e1e131d79edfe1919aa85cecc831f8c4959c0376eafc3874e2b263a00d1c",
+      "04-mehrere-erfassen.png": "ad9654b7c096444e26fc4c2e0eabf15a76cf9a5cd8d497ffb9196f1f7e91919c"
     }
   },
   "sortieren-und-blaettern": {

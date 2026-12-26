@@ -1,0 +1,34 @@
+---
+description: "atrion API document_generate (POST /op/document.generate): Generates a document from a released template and files it at once as PDF/A, with its reference …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_generate
+
+`POST /api/atrion/v1/op/document.generate`
+
+Generates a document from a released template and files it at once as PDF/A, with its reference on the page, its type and the records it belongs to. Refused while a placeholder has no value; document_template.preview with released shows it first. It never changes afterwards.
+
+| Property | Value |
+|---|---|
+| MCP tool | `document_generate` |
+| Right | atrion User |
+| Type | writing |
+| Operation | `document.generate` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+
+## Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `template` | uuid | yes | Released template; its document type and layout apply. |
+| `record` | string | yes | Id of the record it is made for: a mandate, property, unit or party, by the template. |
+| `language` | string: `de`, `fr` |  | Default: the language of the party or the mandate. |
+| `date` | date |  | Date of the document; default today. |
+| `mandate` | uuid |  | Mandate the document of a party belongs to and whose letterhead it gets; required for a party. |

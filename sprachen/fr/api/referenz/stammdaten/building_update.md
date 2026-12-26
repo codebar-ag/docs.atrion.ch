@@ -29,23 +29,23 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `property` | Valeur : id ou code |  | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
+| `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
+| `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |
+| `house_number` | string |  | Numéro de maison ; s'il est omis, celui de l'immeuble. |
+| `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a ; s'il est omis, celui de l'immeuble. |
+| `zip` | string |  | NPA ; s'il est omis, celui de l'immeuble. |
 | `city` | string |  | Localité ; si elle est omise, celle de l'immeuble, pour la Suisse la localité officielle. |
 | `country` | Valeur : id ou code |  | Pays : id ou code ISO ; s'il est omis, celui de l'immeuble. |
 | `egid` | integer |  | Identificateur fédéral de bâtiment (RegBL), 1 à 999 999 999 ; unique. |
-| `floors_above` | integer |  | Étages hors sol. |
-| `floors_below` | integer |  | Étages en sous-sol. |
 | `group` | string |  | Lotissement ou ensemble auquel appartient le bâtiment. |
-| `house_number` | string |  | Numéro de maison ; s'il est omis, celui de l'immeuble. |
-| `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a ; s'il est omis, celui de l'immeuble. |
-| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
-| `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
-| `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
-| `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
-| `property` | Valeur : id ou code |  | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
-| `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |
-| `volume_m3` | number |  | Volume en m³ (SIA 416). |
 | `year_built` | integer |  | Année de construction. |
 | `year_renovated` | integer |  | Année de la dernière rénovation. |
-| `zip` | string |  | NPA ; s'il est omis, celui de l'immeuble. |
+| `floors_above` | integer |  | Étages hors sol. |
+| `floors_below` | integer |  | Étages en sous-sol. |
+| `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
+| `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
+| `volume_m3` | number |  | Volume en m³ (SIA 416). |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |

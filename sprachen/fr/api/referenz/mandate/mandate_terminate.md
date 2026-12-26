@@ -28,6 +28,6 @@ Résilie un mandat actif : il reste actif jusqu'à date_end. Uniquement atrion A
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date_end` | date | oui | Dernier jour de la gérance. |
 | `termination_date` | date | oui | Jour où la résiliation a été donnée. |
+| `date_end` | date | oui | Dernier jour de la gérance. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | oui | Pourquoi le mandat prend fin : id ou code ; unknown pour les anciennes données importées. |

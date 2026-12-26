@@ -1,0 +1,30 @@
+---
+description: "atrion API document_template_placeholders (POST /op/document_template.placeholders): Elenca i segnaposto che un modello per un tipo di record può usare."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_placeholders
+
+`POST /api/atrion/v1/op/document_template.placeholders`
+
+Elenca i segnaposto che un modello per un tipo di record può usare.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_template_placeholders` |
+| Diritto | atrion User |
+| Tipo | lettura |
+| Operazione | `document_template.placeholders` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | sì | Tipo di record per cui vale il modello. |

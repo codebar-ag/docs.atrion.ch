@@ -27,5 +27,5 @@ Cerca in ZEFIX, l'indice centrale delle ditte dei registri di commercio svizzeri
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `active_only` | boolean |  | Solo le voci non cancellate. |
 | `query` | string | sì | Nome (almeno tre caratteri, l'inizio del nome) o IDI (CHE-123.456.789). |
+| `active_only` | boolean |  | Solo le voci non cancellate. |

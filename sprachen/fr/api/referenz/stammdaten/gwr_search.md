@@ -28,6 +28,6 @@ Recherche dans le Registre fédéral des bâtiments et des logements (RegBL) par
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `egid` | integer |  | EGID ; l'adresse n'est alors pas prise en compte. |
-| `house_number` | string |  | Numéro de maison. |
 | `street` | string |  | Rue sans le numéro. |
+| `house_number` | string |  | Numéro de maison. |
 | `zip` | string |  | NPA. |

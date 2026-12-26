@@ -33,26 +33,26 @@ Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentu
 | `successor` | object |  | Käufer oder Erben, Eigentümer ab dem Tag nach date_end, im selben Schritt. |
 | `successor.owner` | object | ja | Wer ab dem Folgetag Eigentümer ist, angegeben wie bei unit_ownership.create. |
 | `successor.owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
-| `successor.owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
-| `successor.owner.contact.city` | string |  | Ort. |
-| `successor.owner.contact.first_name` | string |  | Vorname einer Person. |
-| `successor.owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
-| `successor.owner.contact.house_number` | string |  | Hausnummer. |
 | `successor.owner.contact.id` | uuid |  | Id eines bestehenden Kontakts; weglassen, um einen anzulegen. |
-| `successor.owner.contact.is_company` | boolean |  | True für eine Firma. |
-| `successor.owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
-| `successor.owner.contact.last_name` | string |  | Nachname einer Person. |
 | `successor.owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
+| `successor.owner.contact.first_name` | string |  | Vorname einer Person. |
+| `successor.owner.contact.last_name` | string |  | Nachname einer Person. |
+| `successor.owner.contact.is_company` | boolean |  | True für eine Firma. |
+| `successor.owner.contact.gender` | Wert: Id oder Code (`male`, `female`, `other`) |  | Geschlecht einer Person: Id oder Code. |
+| `successor.owner.contact.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `successor.owner.contact.street` | string |  | Strasse. |
+| `successor.owner.contact.house_number` | string |  | Hausnummer. |
 | `successor.owner.contact.zip` | string |  | PLZ. |
+| `successor.owner.contact.city` | string |  | Ort. |
+| `successor.owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
 | `successor.owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
-| `successor.owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `successor.owner.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `successor.owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
+| `successor.owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
+| `successor.owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `successor.owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
+| `successor.owner.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `successor.owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `successor.owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
-| `successor.owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `successor.owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
-| `successor.owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
-| `successor.owner_occupied` | boolean |  | Der neue Eigentümer wohnt selbst im Objekt. |
+| `successor.owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `successor.share` | number oder null |  | Anteil; Standard der beendete Anteil. |
+| `successor.owner_occupied` | boolean |  | Der neue Eigentümer wohnt selbst im Objekt. |

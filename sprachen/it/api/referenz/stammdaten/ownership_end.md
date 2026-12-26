@@ -31,28 +31,28 @@ Termina una proprietà in un giorno con un motivo, per una vendita o una success
 | `date_end` | date | sì | Ultimo giorno della proprietà. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) | sì | Perché termina: id o codice, p. es. vendita o decesso. |
 | `successor` | object |  | Acquirente o eredi, proprietari dal giorno dopo date_end, nello stesso passo. |
-| `successor.is_lessor` | boolean |  | Locatore; per default come la proprietà terminata. |
 | `successor.owner` | object | sì | Chi è proprietario dal giorno dopo, indicato come per ownership.create. |
 | `successor.owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
-| `successor.owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
-| `successor.owner.contact.city` | string |  | Località. |
-| `successor.owner.contact.first_name` | string |  | Nome di una persona. |
-| `successor.owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
-| `successor.owner.contact.house_number` | string |  | Numero civico. |
 | `successor.owner.contact.id` | uuid |  | Id di un contatto esistente; da omettere per crearne uno. |
-| `successor.owner.contact.is_company` | boolean |  | True per un'azienda. |
-| `successor.owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
-| `successor.owner.contact.last_name` | string |  | Cognome di una persona. |
 | `successor.owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
+| `successor.owner.contact.first_name` | string |  | Nome di una persona. |
+| `successor.owner.contact.last_name` | string |  | Cognome di una persona. |
+| `successor.owner.contact.is_company` | boolean |  | True per un'azienda. |
+| `successor.owner.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
+| `successor.owner.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `successor.owner.contact.street` | string |  | Via. |
+| `successor.owner.contact.house_number` | string |  | Numero civico. |
 | `successor.owner.contact.zip` | string |  | NPA. |
+| `successor.owner.contact.city` | string |  | Località. |
+| `successor.owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
 | `successor.owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
-| `successor.owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `successor.owner.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `successor.owner.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
+| `successor.owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
+| `successor.owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `successor.owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `successor.owner.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `successor.owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `successor.owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |
-| `successor.owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `successor.owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
-| `successor.owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
+| `successor.owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `successor.share` | number o null |  | Quota; per default la quota terminata. |
+| `successor.is_lessor` | boolean |  | Locatore; per default come la proprietà terminata. |

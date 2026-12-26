@@ -1,0 +1,39 @@
+---
+description: "atrion API document_template_update (PATCH /document_templates/{id}): Ändert Felder der Dokumentvorlage."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_update
+
+`PATCH /api/atrion/v1/document_templates/{id}`
+
+Ändert Felder der Dokumentvorlage. Weggelassene Felder bleiben, wie sie sind.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `document_template_update` |
+| Recht | atrion User |
+| Art | schreibend |
+| Operation | `document_template.update` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `name` | string |  | Name der Vorlage. |
+| `document_type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Art der Dokumente, die daraus entstehen. |
+| `layout` | string: `letter`, `contract`, `list` |  | Layout: letter (Brief), contract (Vertrag) oder list (Liste). |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` |  | Art des Datensatzes, der sie füllt; nach der Freigabe fest. |
+| `subject_de` | string |  | Titel auf Deutsch; ohne ihn der Name. |
+| `body_de` | string |  | Deutscher Text als HTML. Platzhalter: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; Abschnitt, der nur erscheint, wenn KEY einen Wert hat oder zutrifft: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Schlüssel: document_template.placeholders. |
+| `subject_fr` | string |  | Titel auf Französisch; ohne ihn der Name. |
+| `body_fr` | string |  | Französischer Text als HTML; ohne ihn gilt der deutsche. |

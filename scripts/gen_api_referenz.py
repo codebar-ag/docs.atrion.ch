@@ -52,6 +52,16 @@ SEITEN = [
                "Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès)."),
         "it": ("Amministrazioni, team e utenti",
                "Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).")}),
+    ("mietzinse", ["target_rent", "reference_rate", "price_index"], {
+        "de": ("Mietzinse", "Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise."),
+        "en": ("Rents", "Target rents of the units, the reference interest rate and the consumer price index."),
+        "fr": ("Loyers", "Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation."),
+        "it": ("Pigioni", "Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.")}),
+    ("dokumente", ["document", "document_template"], {
+        "de": ("Dokumente und Vorlagen", "Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen."),
+        "en": ("Documents and templates", "File, find and download documents, generate them from templates and maintain the templates."),
+        "fr": ("Documents et modèles", "Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles."),
+        "it": ("Documenti e modelli", "Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.")}),
     ("import", ["batch"], {
         "de": ("Import", "Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
         "en": ("Import", "Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),

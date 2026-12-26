@@ -1,0 +1,38 @@
+---
+description: "atrion API document_template_create (POST /document_templates): Creates a document template."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_create
+
+`POST /api/atrion/v1/document_templates`
+
+Creates a document template. With dry_run it only checks and returns all errors.
+
+| Property | Value |
+|---|---|
+| MCP tool | `document_template_create` |
+| Right | atrion User |
+| Type | writing |
+| Operation | `document_template.create` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
+
+## Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | yes | Name of the template. |
+| `document_type` | Value: id or code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | yes | Type of the documents made from it. |
+| `layout` | string: `letter`, `contract`, `list` |  | Layout: letter, contract or list. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | yes | Kind of record it is filled with; fixed once released. |
+| `subject_de` | string |  | Title in German; without it the name. |
+| `body_de` | string |  | German text as HTML. Placeholder: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; section shown only when KEY has a value or holds: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Keys: document_template.placeholders. |
+| `subject_fr` | string |  | Title in French; without it the name. |
+| `body_fr` | string |  | French text as HTML; when empty, the German one is used. |

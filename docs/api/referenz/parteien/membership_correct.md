@@ -28,9 +28,9 @@ Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit eine
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `correction_note` | string | ja | Warum die Daten korrigiert werden. |
-| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
 | `date_start` | date |  | Korrigierter Beginn. |
-| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
-| `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Korrigierte Rolle: Id oder Code von atrion.master.membership.role. |
+| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
 | `share` | number oder null |  | Korrigierter Anteil. |
+| `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Korrigierte Rolle: Id oder Code von atrion.master.membership.role. |
+| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
+| `correction_note` | string | ja | Warum die Daten korrigiert werden. |

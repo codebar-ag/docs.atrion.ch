@@ -1,0 +1,29 @@
+---
+description: "atrion API reference: Documents and templates. Every operation on a page of its own."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Documents and templates
+
+File, find and download documents, generate them from templates and maintain the templates.
+
+<div class="atrion-karten" markdown>
+[**document_search** `GET /documents` Searches documents by filter, free text and sort.](document_search.md)
+[**document_create** `POST /documents` Creates a document.](document_create.md)
+[**document_read** `GET /documents/{id}` Reads one document by its id with all fields the API shows.](document_read.md)
+[**document_update** `PATCH /documents/{id}` Changes fields of a document.](document_update.md)
+[**document_add_signed** `POST /documents/{id}/add_signed` Adds the scan of the signed document to a generated document, with the same reference.](document_add_signed.md)
+[**document_archive** `POST /documents/{id}/archive` Archives a document.](document_archive.md)
+[**document_download** `POST /documents/{id}/download` Returns the file of a document, the current version or the one atrion generated, in base64.](document_download.md)
+[**document_link** `POST /documents/{id}/link` Links a document to further records of its mandate, e.g.](document_link.md)
+[**document_unlink** `POST /documents/{id}/unlink` Removes links of a document.](document_unlink.md)
+[**document_generate** `POST /op/document.generate` Generates a document from a released template and files it at once as PDF/A, with its reference on the page, its type and the records it belongs to.](document_generate.md)
+[**document_template_search** `GET /document_templates` Searches document templates by filter, free text and sort.](document_template_search.md)
+[**document_template_create** `POST /document_templates` Creates a document template.](document_template_create.md)
+[**document_template_read** `GET /document_templates/{id}` Reads one document template by its id with all fields the API shows.](document_template_read.md)
+[**document_template_update** `PATCH /document_templates/{id}` Changes fields of a document template.](document_template_update.md)
+[**document_template_archive** `POST /document_templates/{id}/archive` Archives a document template.](document_template_archive.md)
+[**document_template_preview** `POST /document_templates/{id}/preview` Fills the working text of a template, also a draft, or its released version with a record and returns the PDF.](document_template_preview.md)
+[**document_template_release** `POST /document_templates/{id}/release` Releases the working text of a template: documents are made from it from now on.](document_template_release.md)
+[**document_template_placeholders** `POST /op/document_template.placeholders` Lists the placeholders a template for a kind of record may use.](document_template_placeholders.md)
+</div>

@@ -28,11 +28,11 @@ Legt eine Mitgliedschaft an. Mit dry_run wird nur geprüft, und alle Fehler komm
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `contact` | Wert: Id oder Code | ja | Mitglied |
-| `date_start` | date |  | Mitglied ab |
-| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
-| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `party` | Wert: Id oder Code | ja | Partei |
+| `contact` | Wert: Id oder Code | ja | Mitglied |
 | `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rolle: Id oder Code von atrion.master.membership.role; Standard member. |
 | `share` | number |  | Bruchteil zwischen 0 und 1, zum Beispiel eine Miteigentumsquote. |
+| `date_start` | date |  | Mitglied ab |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |

@@ -1,0 +1,21 @@
+---
+description: "Riferimento dell'API di atrion: Pigioni. Ogni operazione su una pagina propria."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Pigioni
+
+Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.
+
+<div class="atrion-karten" markdown>
+[**target_rent_create_many** `POST /op/target_rent.create_many` Crea fino a 500 pigioni teoriche in una volta, tutte o nessuna, per es.](target_rent_create_many.md)
+[**target_rent_search** `GET /target_rents` Cerca le pigioni teoriche per filtro, testo libero e ordinamento.](target_rent_search.md)
+[**target_rent_create** `POST /target_rents` Crea una pigione teorica.](target_rent_create.md)
+[**target_rent_read** `GET /target_rents/{id}` Legge una pigione teorica tramite il suo id, con tutti i campi che l'API mostra.](target_rent_read.md)
+[**target_rent_correct** `POST /target_rents/{id}/correct` Corregge le date o gli importi di una pigione teorica registrata male, con una nota obbligatoria.](target_rent_correct.md)
+[**target_rent_end** `POST /target_rents/{id}/end` Termina una pigione teorica senza crearne una nuova, per es.](target_rent_end.md)
+[**reference_rate_search** `GET /reference_rates` Cerca i tassi di riferimento per filtro, testo libero e ordinamento.](reference_rate_search.md)
+[**reference_rate_read** `GET /reference_rates/{id}` Legge un tasso di riferimento tramite il suo id, con tutti i campi che l'API mostra.](reference_rate_read.md)
+[**price_index_search** `GET /price_indexes` Cerca i valori dell'indice dei prezzi al consumo per filtro, testo libero e ordinamento.](price_index_search.md)
+[**price_index_read** `GET /price_indexes/{id}` Legge un valore dell'indice dei prezzi al consumo tramite il suo id, con tutti i campi che l'API mostra.](price_index_read.md)
+</div>

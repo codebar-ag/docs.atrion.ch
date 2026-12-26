@@ -1,0 +1,34 @@
+---
+description: "atrion API document_template_preview (POST /document_templates/{id}/preview): Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_preview
+
+`POST /api/atrion/v1/document_templates/{id}/preview`
+
+Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegebene Version mit einem Datensatz und gibt das PDF zurück. Speichert nichts; document.generate erzeugt ein Dokument und legt es ab.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `document_template_preview` |
+| Recht | atrion User |
+| Art | lesend |
+| Operation | `document_template.preview` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `record` | string | ja | Id des Datensatzes, der sie füllt: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt oder eine Partei. |
+| `language` | string: `de`, `fr` |  | Standard: die Sprache der Partei oder des Mandats. |
+| `mandate` | uuid |  | Mandat, dessen Briefkopf es bekommt; nur bei einer Vorlage für eine Partei nötig. |
+| `released` | boolean |  | True: die freigegebene Version statt des Arbeitstexts. |

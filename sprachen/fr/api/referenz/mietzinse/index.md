@@ -1,0 +1,21 @@
+---
+description: "Référence de l'API atrion : Loyers. Chaque opération sur sa propre page."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Loyers
+
+Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation.
+
+<div class="atrion-karten" markdown>
+[**target_rent_create_many** `POST /op/target_rent.create_many` Crée jusqu'à 500 loyers théoriques en une fois, tous ou aucun, p. ex.](target_rent_create_many.md)
+[**target_rent_search** `GET /target_rents` Recherche les loyers théoriques par filtre, texte libre et tri.](target_rent_search.md)
+[**target_rent_create** `POST /target_rents` Crée un loyer théorique.](target_rent_create.md)
+[**target_rent_read** `GET /target_rents/{id}` Lit un loyer théorique par son id, avec tous les champs que l'API affiche.](target_rent_read.md)
+[**target_rent_correct** `POST /target_rents/{id}/correct` Corrige les dates ou les montants d'un loyer théorique mal saisi, avec une note obligatoire.](target_rent_correct.md)
+[**target_rent_end** `POST /target_rents/{id}/end` Termine un loyer théorique sans en créer un nouveau, p. ex.](target_rent_end.md)
+[**reference_rate_search** `GET /reference_rates` Recherche les taux d'intérêt de référence par filtre, texte libre et tri.](reference_rate_search.md)
+[**reference_rate_read** `GET /reference_rates/{id}` Lit un taux d'intérêt de référence par son id, avec tous les champs que l'API affiche.](reference_rate_read.md)
+[**price_index_search** `GET /price_indexes` Recherche les valeurs de l'indice des prix à la consommation par filtre, texte libre et tri.](price_index_search.md)
+[**price_index_read** `GET /price_indexes/{id}` Lit une valeur de l'indice des prix à la consommation par son id, avec tous les champs que l'API affiche.](price_index_read.md)
+</div>

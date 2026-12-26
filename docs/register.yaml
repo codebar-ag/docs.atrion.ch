@@ -402,6 +402,41 @@
   sichten:
   - atrion_properties.view_unit_form
   screenshots: assets/screenshots/objekt-mietvertrag
+- funktion: bestand.soll-mietzins
+  seite: benutzer/verwaltung/bestand/soll-mietzins
+  modul: atrion
+  sichten:
+  - atrion_properties.view_rent_list
+  - atrion_properties.view_unit_target_rent_form
+  - atrion_properties.view_target_rent_wizard_form
+  screenshots: assets/screenshots/soll-mietzins
+- funktion: modul.atrion_documents
+  seite: benutzer/verwaltung/dokumente/atrion_documents
+  modul: atrion_documents
+- funktion: dokumente.dokumente-hinzufuegen
+  seite: benutzer/verwaltung/dokumente/dokumente-hinzufuegen
+  modul: atrion_documents
+  screenshots: assets/screenshots/dokumente-hinzufuegen
+- funktion: dokumente.dokumente-finden
+  seite: benutzer/verwaltung/dokumente/dokumente-finden
+  modul: atrion_documents
+  screenshots: assets/screenshots/dokumente-finden
+- funktion: dokumente.dokument-erzeugen
+  seite: benutzer/verwaltung/dokumente/dokument-erzeugen
+  modul: atrion_documents
+  screenshots: assets/screenshots/dokument-erzeugen
+- funktion: dokumente.dokumentvorlagen
+  seite: benutzer/verwaltung/dokumente/dokumentvorlagen
+  modul: atrion_documents
+  screenshots: assets/screenshots/dokumentvorlagen
+- funktion: dokumente.briefkopf
+  seite: benutzer/verwaltung/dokumente/briefkopf
+  modul: atrion_documents
+  screenshots: assets/screenshots/briefkopf
+- funktion: modul.l10n_ch_rent_index
+  seite: benutzer/stammdaten/l10n_ch_rent_index
+  modul: l10n_ch_rent_index
+  screenshots: assets/screenshots/l10n_ch_rent_index
 - funktion: bestand.externe-nummern
   seite: benutzer/verwaltung/bestand/externe-nummern
   modul: atrion

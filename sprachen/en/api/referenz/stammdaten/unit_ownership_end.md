@@ -33,26 +33,26 @@ Changes the owner of a condominium unit: ends the ownership on a day with a reas
 | `successor` | object |  | Buyer or heirs, owners from the day after date_end, in the same step. |
 | `successor.owner` | object | yes | Who owns from the next day, given as for unit_ownership.create. |
 | `successor.owner.contact` | object |  | An existing contact (id) or the data of a new one. |
-| `successor.owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
-| `successor.owner.contact.city` | string |  | Place. |
-| `successor.owner.contact.first_name` | string |  | First name of a person. |
-| `successor.owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
-| `successor.owner.contact.house_number` | string |  | House number. |
 | `successor.owner.contact.id` | uuid |  | Id of an existing contact; leave out to create one. |
-| `successor.owner.contact.is_company` | boolean |  | True for a company. |
-| `successor.owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
-| `successor.owner.contact.last_name` | string |  | Last name of a person. |
 | `successor.owner.contact.name` | string |  | Name of a company, or the full name of a person. |
+| `successor.owner.contact.first_name` | string |  | First name of a person. |
+| `successor.owner.contact.last_name` | string |  | Last name of a person. |
+| `successor.owner.contact.is_company` | boolean |  | True for a company. |
+| `successor.owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
+| `successor.owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `successor.owner.contact.street` | string |  | Street. |
+| `successor.owner.contact.house_number` | string |  | House number. |
 | `successor.owner.contact.zip` | string |  | Postcode. |
+| `successor.owner.contact.city` | string |  | Place. |
+| `successor.owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
 | `successor.owner.party` | object |  | An existing party (id) or the data of a new one. |
-| `successor.owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `successor.owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
 | `successor.owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
+| `successor.owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
+| `successor.owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `successor.owner.party.name` | string |  | Name; for a community composed from the members when left out. |
+| `successor.owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
 | `successor.owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `successor.owner.party.members` | List of object |  | Members of a new community. |
-| `successor.owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `successor.owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
-| `successor.owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
-| `successor.owner_occupied` | boolean |  | The new owner lives in the unit. |
+| `successor.owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `successor.share` | number or null |  | Share; default the ended share. |
+| `successor.owner_occupied` | boolean |  | The new owner lives in the unit. |

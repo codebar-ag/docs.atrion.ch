@@ -1,0 +1,25 @@
+---
+description: "atrion API document_archive (POST /documents/{id}/archive): Archivia un documento."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_archive
+
+`POST /api/atrion/v1/documents/{id}/archive`
+
+Archivia un documento. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_archive` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `document.archive` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |

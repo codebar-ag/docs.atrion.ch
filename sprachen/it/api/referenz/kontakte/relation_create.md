@@ -29,13 +29,13 @@ Crea una relazione. Con dry_run verifica soltanto e restituisce tutti gli errori
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `contact` | Valore: id o codice | sì | Il contatto rappresentato, p. es. la persona sotto curatela: il suo id. |
-| `correspondence_to` | string: `person`, `representative`, `both` |  | Chi riceve la posta del contatto: person, representative o both; predefinito secondo il tipo. |
-| `date_start` | date |  | Da; predefinito oggi. |
-| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
-| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `note` | string |  | Nota |
-| `reference` | string |  | Base, p. es. decisione dell'APMA del 12.02.2027 o procura del 10.05.2024. |
 | `related_contact` | Valore: id o codice | sì | Il rappresentante, p. es. il curatore: il suo id. |
 | `relation_type` | Valore: id o codice (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) | sì | Tipo: id o codice di atrion.master.relation.type, p. es. deputy. |
+| `date_start` | date |  | Da; predefinito oggi. |
+| `reference` | string |  | Base, p. es. decisione dell'APMA del 12.02.2027 o procura del 10.05.2024. |
+| `note` | string |  | Nota |
+| `correspondence_to` | string: `person`, `representative`, `both` |  | Chi riceve la posta del contatto: person, representative o both; predefinito secondo il tipo. |
 | `scope` | string: `post`, `legal` |  | post (solo posta) o legal (rappresenta legalmente); predefinito secondo il tipo. Solo a titolo informativo. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |

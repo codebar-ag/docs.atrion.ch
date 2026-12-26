@@ -28,6 +28,6 @@ Cerca nel Registro federale degli edifici e delle abitazioni (REA) per EGID o pe
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `egid` | integer |  | EGID; l'indirizzo in tal caso non viene considerato. |
-| `house_number` | string |  | Numero civico. |
 | `street` | string |  | Via senza il numero civico. |
+| `house_number` | string |  | Numero civico. |
 | `zip` | string |  | NPA. |

@@ -28,42 +28,42 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate. |
-| `date_start` | date |  | Start of management; default today. |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | An existing contact (id) or the data of a new one. |
-| `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
-| `legal_owner.contact.city` | string |  | Place. |
-| `legal_owner.contact.first_name` | string |  | First name of a person. |
-| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
-| `legal_owner.contact.house_number` | string |  | House number. |
 | `legal_owner.contact.id` | uuid |  | Id of an existing contact; leave out to create one. |
-| `legal_owner.contact.is_company` | boolean |  | True for a company. |
-| `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
-| `legal_owner.contact.last_name` | string |  | Last name of a person. |
 | `legal_owner.contact.name` | string |  | Name of a company, or the full name of a person. |
+| `legal_owner.contact.first_name` | string |  | First name of a person. |
+| `legal_owner.contact.last_name` | string |  | Last name of a person. |
+| `legal_owner.contact.is_company` | boolean |  | True for a company. |
+| `legal_owner.contact.gender` | Value: id or code (`male`, `female`, `other`) |  | Gender of a person: id or code. |
+| `legal_owner.contact.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.contact.street` | string |  | Street. |
+| `legal_owner.contact.house_number` | string |  | House number. |
 | `legal_owner.contact.zip` | string |  | Postcode. |
+| `legal_owner.contact.city` | string |  | Place. |
+| `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
 | `legal_owner.party` | object |  | An existing party (id) or the data of a new one. |
-| `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `legal_owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
 | `legal_owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
+| `legal_owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
+| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
+| `legal_owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
 | `legal_owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `legal_owner.party.members` | List of object |  | Members of a new community. |
-| `legal_owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `legal_owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
-| `legal_owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
-| `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
-| `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
+| `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
-| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
-| `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) | yes | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
+| `date_start` | date |  | Start of management; default today. |
+| `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate. |
+| `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
+| `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
+| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
+| `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
+| `vat_option` | boolean |  | Default for new properties: opted for VAT from the start of their management. |
 | `vat_liable` | boolean |  | The bookkeeping of the mandate is registered for VAT (with vat_number). |
 | `vat_liable_start` | date |  | Liable for VAT from this day; needs vat_liable. |
 | `vat_number` | string |  | VAT number of the mandate company. |
-| `vat_option` | boolean |  | Default for new properties: opted for VAT from the start of their management. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |

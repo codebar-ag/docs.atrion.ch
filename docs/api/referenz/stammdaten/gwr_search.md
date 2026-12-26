@@ -28,6 +28,6 @@ Durchsucht das eidgenössische Gebäude- und Wohnungsregister (GWR) nach EGID od
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `egid` | integer |  | EGID; die Adresse wird dann nicht beachtet. |
-| `house_number` | string |  | Hausnummer. |
 | `street` | string |  | Strasse ohne Hausnummer. |
+| `house_number` | string |  | Hausnummer. |
 | `zip` | string |  | PLZ. |

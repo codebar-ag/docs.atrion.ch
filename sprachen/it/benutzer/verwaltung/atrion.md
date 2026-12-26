@@ -44,6 +44,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione di sistema › Accesso › Amministrazioni** |
 | [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione di sistema › Accesso › Amministrazioni › Nuovo** |
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
+| [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
 | [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto e dell'immobile |

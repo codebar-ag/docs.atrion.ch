@@ -25,9 +25,10 @@ Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble e
 
 Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position. Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois. Si le RegBL connaît les logements d'un bâtiment, **Créer les objets depuis le RegBL** les crée tous en une fois (voir [RegBL](#regbl)).
 
-Ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à l'objet, vous les tenez dans des onglets propres de l'objet :
+Le loyer théorique, ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à l'objet, vous les tenez dans des onglets propres de l'objet :
 
 <div class="atrion-karten" markdown>
+[**Loyer théorique** Loyer net et frais accessoires par objet, pour plusieurs objets à la fois et en liste.](soll-mietzins.md)
 [**Objet pour le bail** Désignation, annexes, usage commun et note pour le bail.](objekt-mietvertrag.md)
 [**Numéros externes** Numéros de l'entreprise de relevé, pour l'électricité, le gaz, l'eau et la prise de fibre optique (OTO).](externe-nummern.md)
 </div>

@@ -1,0 +1,44 @@
+---
+modul: atrion_documents
+version: 20.0.1.0.0
+quelle: 55c2d71
+description: "atrion Documenti: archiviare i documenti dei mandati, ritrovarli ovunque e generare PDF dai propri modelli."
+---
+
+# App Documenti
+
+I documenti dei tuoi mandati in Odoo Documenti: archiviati con tipo e riferimento, visibili dove lavori e generati da modelli.
+
+## Scopo
+
+Contratti, piani, verbali e lettere appartengono a un mandato, un immobile, un edificio, un oggetto o una parte. L'app li archivia lì, li mostra in ognuno di questi posti e crea i tuoi documenti da modelli.
+
+## Installazione
+
+L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. Installala sotto **App** con *atrion Documents*. Poi ogni mandato e ogni immobile ha la propria cartella; non devi crearne nessuna. Per il PDF il server ha bisogno del programma WeasyPrint; lo installa il tuo partner di hosting, e la verifica preliminare indica se c'è.
+
+## Funzioni
+
+| Funzione | Dove |
+|---|---|
+| [Aggiungere documenti](dokumente-hinzufuegen.md) | Scheda **Documenti** in mandato, immobile, edificio, oggetto e parte |
+| [Trovare documenti](dokumente-finden.md) | Scheda **Documenti** e **Cerca documento** nella barra in alto |
+| [Generare un documento](dokument-erzeugen.md) | Pulsante **Generare** nella scheda **Documenti** |
+| [Modelli di documenti](dokumentvorlagen.md) | App **Documenti**, **Modelli** |
+| [Carta intestata](briefkopf.md) | **Amministrazione di sistema › Accesso › Amministrazioni**, scheda **Carta intestata** |
+
+I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
+
+## Impostazioni
+
+I tipi di documento si trovano sotto **Amministrazione di sistema › Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione.
+
+## Diritti
+
+Chi vede un mandato vede i suoi documenti. Nessun altro li raggiunge, nemmeno con un link; perciò questi documenti non si possono condividere. I documenti che appartengono solo a una parte sono visibili a chi ha il ruolo atrion User.
+
+| Compito | atrion User | atrion Administrator |
+|---|---|---|
+| Consultare, aggiungere, generare e archiviare documenti | sì | sì |
+| Creare e modificare modelli | sì | sì |
+| Rilasciare modelli, configurare la carta intestata | no | sì |

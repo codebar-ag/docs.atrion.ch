@@ -27,5 +27,5 @@ Searches ZEFIX, the central business name index of the Swiss commercial register
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `active_only` | boolean |  | Only entries that are not deleted. |
 | `query` | string | yes | Name (at least three characters, the start of the name) or UID (CHE-123.456.789). |
+| `active_only` | boolean |  | Only entries that are not deleted. |

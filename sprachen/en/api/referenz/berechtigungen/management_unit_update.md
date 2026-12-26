@@ -29,12 +29,21 @@ Changes fields of a management unit. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
 | `code` | string |  | Fixed technical key; without it the unit takes the next free number (start in the settings). |
-| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
-| `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Sequence |
-| `teams` | List of Value: id or code |  | The teams that work for this management unit. |
+| `address_contact` | Value: id or code |  | Address and sender of letters from this unit. |
 | `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |
+| `teams` | List of Value: id or code |  | The teams that work for this management unit. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
+| `import_reference` | string |  | Number users saw in the legacy system. |
+| `letterhead_logo` | string |  | The image file (PNG, JPEG or SVG), base64 encoded; null removes the logo. |
+| `letterhead_color` | string |  | Color of the name and the titles, e.g. #0B1F3A. |
+| `letterhead_line_color` | string |  | Color of the lines in tables and above the footer, e.g. #C3CFDB. |
+| `letterhead_font` | string: `outfit`, `open_sans`, `roboto` |  | Font |
+| `letterhead_sender` | string |  | The lines at the top right of the documents; the address of the unit when empty. |
+| `letterhead_sender_line` | string |  | One line above the recipient in the address window; name and address of the unit when empty. |
+| `letterhead_footer` | string |  | At the bottom of every page; the sender line when empty. |
+| `letterhead_place` | string |  | In front of the date; the city of the unit when empty. |
+| `letterhead_window` | string: `right`, `left` |  | Side of the window of the envelopes; SN 010130 allows both. |

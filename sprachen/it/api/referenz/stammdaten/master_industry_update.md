@@ -30,8 +30,8 @@ Modifica campi del ramo o della professione. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `code` | string |  | Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
-| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
-| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `name` | string |  | Nome |
 | `sequence` | integer |  | Sequenza |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
+| `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |

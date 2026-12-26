@@ -28,8 +28,8 @@ description: "atrion API occupancy_split_vacancy (POST /units/{id}/split_vacancy
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `available_from` | date |  | Ab wann das Objekt vermietet werden kann. |
 | `date_start` | date | ja | Erster Tag des neuen Leerstands; darf in der Zukunft liegen. |
-| `note` | string |  | Notiz zum neuen Leerstand. |
-| `planned_end` | date |  | Der neue Leerstand ist bis dann geplant, z. B. Umbau bis 30. Juni. |
 | `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | ja | Grund des neuen Leerstands: Id oder Code, z. B. renovation. |
+| `planned_end` | date |  | Der neue Leerstand ist bis dann geplant, z. B. Umbau bis 30. Juni. |
+| `available_from` | date |  | Ab wann das Objekt vermietet werden kann. |
+| `note` | string |  | Notiz zum neuen Leerstand. |
