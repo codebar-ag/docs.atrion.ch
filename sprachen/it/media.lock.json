@@ -436,6 +436,15 @@
       "03-abgelegt.png": "7acc7d3036995949d901a12218b82abb81f6f07fa8fe43a31a4331b801aa481a"
     }
   },
+  "dokumente-ablegen": {
+    "eingabe": "bdeea76ddc6aa7be00947ecbc8d2ab13020c0b6b9e2a014d57fd7dfeca54a827",
+    "screenshots": {
+      "01-eingang.png": "b6e438125b1f11fd65783977fa0333b016356fd390285e207b44edcdbe37a2e9",
+      "02-partei-bestaetigen.png": "44288826466392d8925271d2a7bf2ce83943dd906652a9886c1bed0db132d332",
+      "03-bereit.png": "0ea9568bbe4d19dace9a2f3cb4950959a58a1bee140bdbb6e9dd2756365feba9",
+      "04-abgelegt.png": "31164fffe9a49b83b966b31cf9f470813bd5631db6e71760f39b7abd7cbe1ab7"
+    }
+  },
   "dokumente-finden": {
     "eingabe": "568906acaeeeb8ef090b67f8882b57397bfcb502db0e316bc682e3e99cba5a6b",
     "screenshots": {
@@ -470,6 +479,20 @@
     "vimeo": {
       "id": "1255249912",
       "sha256": "9472ac428f05615a2e5e3e10cea273e7f0c42a7422eddd90f06bcb79b24e6f9b"
+    }
+  },
+  "eingang-einrichten": {
+    "eingabe": "ca9b83a892379238a060ff6597d7b1cb71636c52e42dedd34cdcd17897663213",
+    "screenshots": {
+      "01-verwendung.png": "e933f5248768010d25398bbe193b12db3089421a009b53cea2a8f4c9f07800d4",
+      "02-adresse.png": "e3eeac5636a4b876fc78bc624a897659c7afced80ff2b0fa094f1e77ba2a0777"
+    }
+  },
+  "eingang-regeln": {
+    "eingabe": "ee0232cd16f37a5e9e1009c3d9dfadba04aa98c75540f31bd6ff61524beef456",
+    "screenshots": {
+      "01-regeln.png": "234c30014a8633396e679a3b2d46684ed94613d5ea20f0562f39393ec48481e2",
+      "02-regel.png": "aefcd4997940acd12ce8cd89484b4c00e2739f7c6368fb3b39f5a8f5b9db9128"
     }
   },
   "exportieren": {
@@ -508,6 +531,15 @@
     "vimeo": {
       "id": "1255249785",
       "sha256": "414e1f3dcc76d6b57d763fd96995f508fea908a5942308dcbae424350e1fba00"
+    }
+  },
+  "fehlende-dokumente": {
+    "eingabe": "0ef820f1cea0fbe45f90402dda24fc38cb8881a9d0b38853e84fd12e6f2c6a84",
+    "screenshots": {
+      "01-liste.png": "ddc1787bafd5047ad2996682a304a338c499e46f7e32b3105c9456ad289bd598",
+      "02-reiter.png": "428c8c0617179c3d075aa685cd85a6cbe54a564885ee944a700f9b537006b454",
+      "03-anfordern.png": "b58a3158d60074861dc8b2dd2d1a3897fe952eb5611afb21cc4a1c4da9c20cae",
+      "04-benoetigte-dokumente.png": "9761394655341edb8bbcec618d3e8020635f72e51525af67d01e89010e6ba9f4"
     }
   },
   "filtern": {

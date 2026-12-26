@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_update (PATCH /master_industries/{id}): Changes fields of a industry or occupation."
+description: "atrion API master_industry_update (PATCH /master_industries/{id}): Changes fields of an industry or occupation."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_update (PATCH /master_industries/{id}):
 
 `PATCH /api/atrion/v1/master_industries/{id}`
 
-Changes fields of a industry or occupation. Fields left out stay as they are.
+Changes fields of an industry or occupation. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|

@@ -30,7 +30,7 @@ Changes fields of a document template. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | string |  | Name of the template. |
-| `document_type` | Value: id or code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Type of the documents made from it. |
+| `document_type` | Value: id or code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Type of the documents made from it. |
 | `layout` | string: `letter`, `contract`, `list` |  | Layout: letter, contract or list. |
 | `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` |  | Kind of record it is filled with; fixed once released. |
 | `subject_de` | string |  | Title in German; without it the name. |

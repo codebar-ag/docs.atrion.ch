@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 55c2d71
+quelle: fda0f8e
 description: "atrion Dokumente: Dokumente der Mandate ablegen, überall wiederfinden und aus eigenen Vorlagen als PDF erzeugen."
 ---
 
@@ -23,6 +23,7 @@ Die App braucht Odoo Enterprise mit der App **Dokumente**. Installiere sie unter
 |---|---|
 | [Dokumente hinzufügen](dokumente-hinzufuegen.md) | Reiter **Dokumente** in Mandat, Liegenschaft, Gebäude, Objekt und Partei |
 | [Dokumente finden](dokumente-finden.md) | Reiter **Dokumente** und **Dokument suchen** in der oberen Leiste |
+| [Fehlende Dokumente](fehlende-dokumente.md) | **Verwaltung › Portfolio › Fehlende Dokumente**, **Übersicht** und Reiter **Dokumente** |
 | [Dokument erzeugen](dokument-erzeugen.md) | Knopf **Erzeugen** im Reiter **Dokumente** |
 | [Dokumentvorlagen](dokumentvorlagen.md) | App **Dokumente**, **Vorlagen** |
 | [Briefkopf](briefkopf.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Briefkopf** |
@@ -31,7 +32,9 @@ Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../.
 
 ## Einstellungen
 
-Die Dokumentarten stehen unter **Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung.
+Die Dokumentarten stehen unter **Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung. Welche Dokumente ein Mandat, eine Liegenschaft oder ein Objekt braucht, legst du daneben unter **Benötigte Dokumente** fest.
+
+Eingehende Dokumente nimmt die App [Eingang](../eingang/atrion_inbox.md) entgegen.
 
 ## Rechte
 
@@ -41,4 +44,6 @@ Wer ein Mandat sieht, sieht seine Dokumente. Alle anderen erreichen sie nicht, a
 |---|---|---|
 | Dokumente ansehen, hinzufügen, erzeugen und archivieren | ja | ja |
 | Vorlagen anlegen und ändern | ja | ja |
+| Fehlende Dokumente ansehen und anfordern | ja | ja |
+| Benötigte Dokumente festlegen | nein | ja |
 | Vorlagen freigeben, Briefkopf einrichten | nein | ja |

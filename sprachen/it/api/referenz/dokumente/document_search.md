@@ -21,7 +21,7 @@ Cerca i documenti per filtro, testo libero e ordinamento. Restituisce una pagina
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Testo libero, cercato nel nome del documento. |
+| `text` | query |  | Testo libero, cercato nel nome, nel testo del file, nel riferimento, nel tipo, nel mittente e nei record. |
 | `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |

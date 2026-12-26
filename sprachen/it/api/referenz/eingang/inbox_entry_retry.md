@@ -1,0 +1,25 @@
+---
+description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Legge e riconosce ancora una volta in background un documento della posta in arrivo, per …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# inbox_entry_retry
+
+`POST /api/atrion/v1/inbox_entries/{id}/retry`
+
+Legge e riconosce ancora una volta in background un documento della posta in arrivo, per esempio dopo un errore. I dati già inseriti restano.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `inbox_entry_retry` |
+| Diritto | atrion_inbox.group_inbox |
+| Tipo | scrittura |
+| Operazione | `inbox_entry.retry` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |

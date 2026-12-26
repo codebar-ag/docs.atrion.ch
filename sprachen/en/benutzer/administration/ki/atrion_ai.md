@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.1.0
-quelle: fcf6a94
+quelle: fda0f8e
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the token usage of every AI call."
 ---
 
@@ -13,7 +13,7 @@ Here you decide which AI atrion and its programs use, and see how many tokens th
 
 Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
 
-atrion asks no AI itself. The programs call the provider themselves and report the tokens used to atrion after every call. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
+Programs call the provider themselves and report the tokens used to atrion after every call. atrion itself asks an AI only for the use **Recognise documents** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for it that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
 
 ## Installation
 
@@ -34,6 +34,8 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens and the average duration. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
 
 Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
+
+For uses in which atrion itself asks, **Calls per day** limits how often that happens; 0 means no calls. The **Token usage** shows them with tokens and duration, without question and answer.
 
 If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells three cases apart:
 

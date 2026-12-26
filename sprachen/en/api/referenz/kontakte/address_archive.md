@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_archive (POST /addresses/{id}/archive): Archives a address."
+description: "atrion API address_archive (POST /addresses/{id}/archive): Archives an address."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_archive (POST /addresses/{id}/archive): Archive
 
 `POST /api/atrion/v1/addresses/{id}/archive`
 
-Archives a address. It stays stored and can be restored; nothing is deleted.
+Archives an address. It stays stored and can be restored; nothing is deleted.
 
 | Property | Value |
 |---|---|

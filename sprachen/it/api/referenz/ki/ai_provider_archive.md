@@ -1,0 +1,25 @@
+---
+description: "atrion API ai_provider_archive (POST /ai_providers/{id}/archive): Archivia un provider di IA."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# ai_provider_archive
+
+`POST /api/atrion/v1/ai_providers/{id}/archive`
+
+Archivia un provider di IA. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `ai_provider_archive` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `ai_provider.archive` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |

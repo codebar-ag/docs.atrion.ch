@@ -18,6 +18,8 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 [**document_link** `POST /documents/{id}/link` Collega un documento ad altri record del suo mandato, per es.](document_link.md)
 [**document_unlink** `POST /documents/{id}/unlink` Rimuove collegamenti di un documento.](document_unlink.md)
 [**document_generate** `POST /op/document.generate` Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, con il riferimento sulla pagina, il suo tipo e i record a cui appartiene.](document_generate.md)
+[**document_missing** `POST /op/document.missing` Elenca i documenti che i record devono avere (document_target) e che mancano, sono scaduti, scadono presto o sono stati richiesti.](document_missing.md)
+[**document_request** `POST /op/document.request` Richiede per e-mail a un contatto un documento mancante.](document_request.md)
 [**document_template_search** `GET /document_templates` Cerca i modelli di documenti per filtro, testo libero e ordinamento.](document_template_search.md)
 [**document_template_create** `POST /document_templates` Crea un modello di documento.](document_template_create.md)
 [**document_template_read** `GET /document_templates/{id}` Legge un modello di documento tramite il suo id, con tutti i campi che l'API mostra.](document_template_read.md)
@@ -26,4 +28,9 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 [**document_template_preview** `POST /document_templates/{id}/preview` Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione rilasciata con un record e restituisce il PDF.](document_template_preview.md)
 [**document_template_release** `POST /document_templates/{id}/release` Rilascia il testo di lavoro di un modello: da ora i documenti nascono da esso.](document_template_release.md)
 [**document_template_placeholders** `POST /op/document_template.placeholders` Elenca i segnaposto che un modello per un tipo di record può usare.](document_template_placeholders.md)
+[**document_target_search** `GET /document_targets` Cerca i documenti richiesti per filtro, testo libero e ordinamento.](document_target_search.md)
+[**document_target_create** `POST /document_targets` Crea un documento richiesto.](document_target_create.md)
+[**document_target_read** `GET /document_targets/{id}` Legge un documento richiesto tramite il suo id, con tutti i campi che l'API mostra.](document_target_read.md)
+[**document_target_update** `PATCH /document_targets/{id}` Modifica campi del documento richiesto.](document_target_update.md)
+[**document_target_archive** `POST /document_targets/{id}/archive` Archivia un documento richiesto.](document_target_archive.md)
 </div>

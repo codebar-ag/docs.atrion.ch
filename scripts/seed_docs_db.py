@@ -254,6 +254,54 @@ if "atrion.mandate" in env:
             "letterhead_footer": "Project atrion GmbH · Musterstrasse 1 · 8000 Zürich · info@project-atrion.example.ch",
             "letterhead_place": "Zürich"})
 
+    # Eingang: eine abgelegte Police, eine Kündigung ohne bestätigten Mieter und ein Rapport mit zwei möglichen Wohnungen.
+    # Was sonst ein KI-Provider antwortet, steht hier; so braucht die Demodatenbank keinen.
+    if "atrion.inbox.entry" in env and not env["atrion.inbox.entry"].search_count([]):
+        from unittest.mock import patch
+
+        from odoo.addons.atrion_inbox.measure.render import sheet
+        from odoo.addons.atrion_inbox.models.atrion_inbox_recognition import FACTS
+
+        admin.group_ids = [(4, env.ref("atrion_inbox.group_inbox").id)]
+        provider = env["atrion.ai.provider"].create({"name": "KI-Provider Beispiel", "kind": "compatible", "url": "https://ki.example.ch/v1",
+                                                     "chat_model": "modell-gross", "personal_data_allowed": True})
+        env.ref("atrion_ai.cron_check_providers").active = False  # es gibt ihn nicht: er bleibt «erreichbar»
+        provider.status = "reachable"
+        env.ref("atrion_inbox.use_documents").provider_id = provider
+        wohnungen = env["atrion.unit"].search([("property_id.number", "=", "101"), ("unit_type_id.code", "=", "apartment")], order="id")
+        for wohnung, etage, lage in zip(wohnungen, ("og1", "og2", "og2"), ("links", "links", "rechts")):
+            wohnung.write({"floor_id": env.ref(f"atrion_master_data.master_floor_{etage}").id, "position": lage})
+        nina = person("Nina", "Mustermieterin", "female", "Seestrasse", "12", "8002", "Zürich", email="nina.mustermieterin@example.ch")
+        env["atrion.party"]._atrion_for_contact(nina)
+        env["atrion.inbox.rule"]._atrion_complete()
+        env["atrion.inbox.rule"].search([("document_type_id.code", "=", "insurance")]).filing = "auto"
+        ort = "Seestrasse 12, 8002 Zürich"
+        papiere = {
+            "Police 2027.pdf": (
+                f"Helvia Beispielversicherung AG\nPostfach, 4002 Basel\n\nGebäudeversicherung, Police Nr. 44 812 007\n\n"
+                f"Versichertes Gebäude: {ort}\nAusgestellt am 10.12.2026\nVersichert bis 31.12.2027\n\n"
+                "Versicherte Gefahren: Feuer, Elementar, Wasser\nJahresprämie: CHF 3’214.50",
+                {"document_type": ("insurance", "Gebäudeversicherung"), "address": (ort, ort), "date": ("2026-12-10", "10.12.2026"),
+                 "valid_until": ("2027-12-31", "31.12.2027"), "sender": ("Helvia Beispielversicherung AG",) * 2}),
+            "Kündigung.pdf": (
+                f"Nina Mustermieterin\n{ort}\n\nProject atrion GmbH\nMusterstrasse 1\n8000 Zürich\n\nZürich, 14.12.2026\n\n"
+                "Kündigung des Mietvertrags\n\nGuten Tag\n\nHiermit kündige ich den Mietvertrag für die Wohnung 2. OG links auf den "
+                "31.03.2027.\nBitte bestätigen Sie mir den Empfang.\n\nFreundliche Grüsse\nNina Mustermieterin",
+                {"document_type": ("termination", "Kündigung des Mietvertrags"), "address": (ort, ort), "tenant": ("Nina Mustermieterin",) * 2,
+                 "unit": ("Wohnung 2. OG links",) * 2, "date": ("2026-12-14", "14.12.2026"), "valid_until": ("2027-03-31", "31.03.2027")}),
+            "Rapport 4036.pdf": (
+                f"Sanitär Tropfen GmbH\nWerkstrasse 9, 8050 Zürich\n\nArbeitsrapport 4036\n\nDatum: 16.12.2026\nOrt: {ort}\nWohnung 2. OG\n\n"
+                "Mischer in der Küche ersetzt, Dichtung geprüft.\nArbeitszeit: 1.5 Stunden",
+                {"document_type": ("work_report", "Arbeitsrapport"), "address": (ort, ort), "unit": ("Wohnung 2. OG",) * 2,
+                 "date": ("2026-12-16", "16.12.2026"), "sender": ("Sanitär Tropfen GmbH",) * 2}),
+        }
+        for name, (text, angaben) in papiere.items():
+            antwort = {fakt: dict(zip(("value", "quote"), angaben.get(fakt, ("", "")))) for fakt in FACTS}
+            eingang = env["atrion.inbox.entry"]._atrion_add(name, sheet(text))
+            with patch.object(type(env["atrion.ai.use"]), "_atrion_ask", return_value=(antwort, "Demo")):
+                while eingang.state == "processing":
+                    eingang._atrion_do_step()
+
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()
 ICP.set_str("database.expiration_date", "2099-12-31 00:00:00")

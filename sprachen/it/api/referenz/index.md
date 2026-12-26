@@ -14,6 +14,8 @@ Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come
 [**Amministrazioni, team e utenti** Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).](berechtigungen/index.md)
 [**Pigioni** Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.](mietzinse/index.md)
 [**Documenti e modelli** Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.](dokumente/index.md)
+[**Posta in arrivo** Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli, con le regole per tipo di documento.](eingang/index.md)
+[**IA** I provider di IA, i loro utilizzi e il consumo di token.](ki/index.md)
 [**Importazione** Chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.](import/index.md)
 [**Dati di base** Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten/index.md)
 </div>

@@ -32,7 +32,7 @@ Modifica campi del documento. I campi omessi restano invariati.
 | `content` | string |  | Il file in base64. In caso di modifica diventa la nuova versione; le precedenti restano. |
 | `media_type` | string |  | Tipo di media del file, per es. application/pdf; riconosciuto dal file se omesso. |
 | `name` | string |  | Nome del file con la sua estensione, per es. Hausordnung.pdf. |
-| `type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo di documento: id o codice di atrion.document.type, per es. house_rules. |
+| `type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo di documento: id o codice di atrion.document.type, per es. house_rules. |
 | `date` | date |  | Data del documento; predefinita oggi. |
 | `valid_until` | date |  | Ultimo giorno di validità del documento. |
 | `sender` | Valore: id o codice |  | Parte che ha inviato il documento: il suo id. |

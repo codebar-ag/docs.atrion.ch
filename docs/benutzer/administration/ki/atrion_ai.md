@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.1.0
-quelle: fcf6a94
+quelle: fda0f8e
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und den Token-Verbrauch jedes KI-Aufrufs nachvollziehen."
 ---
 
@@ -13,7 +13,7 @@ Hier legst du fest, welche KI atrion und seine Programme nutzen, und siehst, wie
 
 Programme wie der atrion Importer fragen eine KI um Rat, zum Beispiel wie ein Datensatz zu korrigieren ist, den atrion beim Import ablehnt. Welche KI das ist, entscheidest du an einer Stelle in atrion: Du erfasst die **Provider** (OpenAI, Anthropic oder einen Dienst mit der Schnittstelle von OpenAI), hinterlegst ihren Schlüssel und wählst je **Verwendung** Provider und Modell. Ob ein Provider Personendaten bekommen darf, hältst du beim Provider fest; erlaube es nur, wenn mit ihm ein Vertrag zur Auftragsbearbeitung besteht, denn er erhält dann Werte aus Datensätzen; Verwendungen, die Personendaten senden, lassen nur solche Provider zu.
 
-atrion fragt selbst keine KI. Die Programme rufen den Provider selbst auf und melden atrion nach jedem Aufruf die verbrauchten Tokens. So siehst du unter **Token-Verbrauch** an einem Ort, welcher Provider und welches Modell wie viel gebraucht hat, für welche Verwendung, von wem und aus welchem Programm. Schickt das Programm die Einzelheiten mit, siehst du pro Aufruf auch, was gefragt wurde, was zurückkam, ob ein Fehler auftrat, wie lange der Aufruf dauerte und um welche Datensätze es ging. atrion entfernt dabei alles, was wie ein Schlüssel aussieht, kürzt lange Texte und löscht Frage, Antwort und Fehler nach einer einstellbaren Frist; die Zahlen bleiben.
+Programme rufen den Provider selbst auf und melden atrion nach jedem Aufruf die verbrauchten Tokens. atrion selbst fragt eine KI nur für die Verwendung **Dokumente erkennen** des [Eingangs](../../verwaltung/eingang/atrion_inbox.md), und nur, wenn du dafür einen Provider wählst, der Personendaten erhalten darf. So siehst du unter **Token-Verbrauch** an einem Ort, welcher Provider und welches Modell wie viel gebraucht hat, für welche Verwendung, von wem und aus welchem Programm. Schickt das Programm die Einzelheiten mit, siehst du pro Aufruf auch, was gefragt wurde, was zurückkam, ob ein Fehler auftrat, wie lange der Aufruf dauerte und um welche Datensätze es ging. atrion entfernt dabei alles, was wie ein Schlüssel aussieht, kürzt lange Texte und löscht Frage, Antwort und Fehler nach einer einstellbaren Frist; die Zahlen bleiben.
 
 ## Installation
 
@@ -34,6 +34,8 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summen der Eingabe- und Ausgabe-Tokens und die durchschnittliche Dauer. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
 
 Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Providers, sobald seine Prüfung die Modelle gelesen hat; die Liste zeigt nur Modelle der passenden Art. Ein Modell, das die Liste nicht zeigt, trägst du unter **Anderes Modell** ein. Ohne Liste ist das Modell ein freies Feld. Lässt du es leer, zeigt atrion als Platzhalter das Modell, das stattdessen gilt, zum Beispiel «(vom Provider)». Die Spalte **Verwendetes Modell** zeigt, welches Modell tatsächlich genommen wird. Bietet der Provider das gewählte Modell nicht an, ist die Verwendung nicht bereit, mit dem Grund **Modell vom Provider nicht angeboten**.
+
+Bei Verwendungen, für die atrion selbst fragt, begrenzt **Aufrufe pro Tag**, wie oft das geschieht; 0 heisst keine Aufrufe. Im **Token-Verbrauch** stehen sie mit Tokens und Dauer, ohne Frage und Antwort.
 
 Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion drei Fälle:
 

@@ -1,0 +1,58 @@
+---
+modul: atrion_inbox
+version: 20.0.1.0.0
+quelle: fda0f8e
+description: "atrion Inbox: read incoming documents, recognise them and file them at the right mandate, with clear rules for data protection."
+---
+
+# Inbox app
+
+Incoming documents in one place: atrion reads them, recognises what they are about and files them where you work.
+
+## Purpose
+
+Terminations, policies, invoices and work reports arrive in many ways. They wait in the inbox until it is clear which mandate, property and unit they belong to. atrion reads the text, compares it with your master data and sets only what fits exactly once. You decide everything else. A party, such as the tenant of a termination, is always confirmed by a person.
+
+## Installation
+
+The app needs the apps [Documents](../dokumente/atrion_documents.md) and [AI](../../administration/ki/atrion_ai.md). Install it under **Apps** with *atrion Inbox*. For scans and photos the server needs the programs Tesseract and Poppler; your hosting partner sets them up, and the pre-check shows whether they are there.
+
+## Features
+
+| Feature | Where |
+|---|---|
+| [File documents](dokumente-ablegen.md) | **Inbox › Documents** |
+| [Rules for the inbox](eingang-regeln.md) | **Inbox › Rules** |
+| [Set up the inbox](eingang-einrichten.md) | **Inbox › Configuration** and **AI › Uses** |
+
+Under **Inbox › All entries** you find everything that ever came in, filed and discarded documents included. Connected programs and AI assistants work with the same inbox and the same rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).
+
+## Settings
+
+| Setting | Where | At the start |
+|---|---|---|
+| Provider, model and calls per day | **AI › Uses**, **Recognise documents** | no provider: you fill in the details yourself |
+| Address for e-mails and scanner | **Inbox › Configuration** | empty: no e-mails arrive |
+| File automatically, task for a person | **Inbox › Rules** | **Always check**, no task |
+
+## Access rights
+
+| Task | atrion Inbox: File | atrion Administrator |
+|---|---|---|
+| See the inbox, file, take back and discard documents | yes | only with the role **atrion Inbox: File** |
+| See the rules | yes | only with the role **atrion Inbox: File** |
+| Change the rules | no | only with the role **atrion Inbox: File** |
+
+A document in the inbox does not belong to any mandate yet. That is why only people with the role **atrion Inbox: File** see it, also in the **Documents** app and in the search. These people see every document in the inbox; give the role only to those who may handle the post of the whole organisation. Once filed, the rights of the mandate apply: whoever sees the mandate sees the document, nobody else does.
+
+## Data protection
+
+Incoming documents contain personal data. This is how atrion handles it:
+
+- **Reading on your own server.** Text recognition and the comparison with the master data run on your server. Nothing leaves atrion.
+- **AI only with your approval.** atrion asks an AI provider only once you choose it for **Recognise documents** under **AI › Uses** and it is approved for personal data. Approve a provider only if you have a data processing agreement with it.
+- **What the provider receives.** The text of the document and the list of document types. atrion does not send pictures, files or your master data.
+- **What atrion records.** The **Token usage** shows the time, model, number of tokens and duration of every call. atrion does not store the question and the answer there.
+- **Discarded documents.** A discarded document is in the trash of the **Documents** app and is deleted there after the period you set.
+
+A text in a document cannot give atrion orders: the AI only reads and carries out nothing. Only what stands word for word in the document is taken over.

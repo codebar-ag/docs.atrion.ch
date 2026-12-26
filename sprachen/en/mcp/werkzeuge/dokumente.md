@@ -15,7 +15,9 @@ File, find and download documents, generate them from templates and maintain the
 | `document_download` | reading | atrion User | Returns the file of a document, the current version or the one atrion generated, in base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | writing | atrion User | Generates a document from a released template and files it at once as PDF/A, with its reference on the page, its type and the records it belongs to. ([REST](../../api/referenz/dokumente/document_generate.md)) |
 | `document_link` | writing | atrion User | Links a document to further records of its mandate, e.g. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_missing` | reading | atrion User | Lists the documents that records should have (document_target) and lack, that ended or end soon, or that were requested. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | reading | atrion User | Reads one document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_request` | writing | atrion User | Asks a contact by e-mail for a missing document. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | reading | atrion User | Searches documents by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_unlink` | writing | atrion User | Removes links of a document. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | writing | atrion User | Changes fields of a document. ([REST](../../api/referenz/dokumente/document_update.md)) |
@@ -27,3 +29,8 @@ File, find and download documents, generate them from templates and maintain the
 | `document_template_release` | writing | atrion Administrator | Releases the working text of a template: documents are made from it from now on. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
 | `document_template_search` | reading | atrion User | Searches document templates by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
 | `document_template_update` | writing | atrion User | Changes fields of a document template. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
+| `document_target_archive` | writing | atrion Administrator | Archives a required document. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
+| `document_target_create` | writing | atrion Administrator | Creates a required document. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_read` | reading | atrion User | Reads one required document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
+| `document_target_search` | reading | atrion User | Searches document targets by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
+| `document_target_update` | writing | atrion Administrator | Changes fields of a required document. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

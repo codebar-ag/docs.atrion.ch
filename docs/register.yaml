@@ -428,6 +428,31 @@
   seite: benutzer/verwaltung/dokumente/dokumente-finden
   modul: atrion_documents
   screenshots: assets/screenshots/dokumente-finden
+- funktion: dokumente.fehlende-dokumente
+  seite: benutzer/verwaltung/dokumente/fehlende-dokumente
+  modul: atrion_documents
+  sichten:
+  - atrion_documents.view_document_gap_list
+  - atrion_documents.view_document_target_list
+  screenshots: assets/screenshots/fehlende-dokumente
+- funktion: modul.atrion_inbox
+  seite: benutzer/verwaltung/eingang/atrion_inbox
+  modul: atrion_inbox
+- funktion: eingang.dokumente-ablegen
+  seite: benutzer/verwaltung/eingang/dokumente-ablegen
+  modul: atrion_inbox
+  screenshots: assets/screenshots/dokumente-ablegen
+- funktion: eingang.eingang-regeln
+  seite: benutzer/verwaltung/eingang/eingang-regeln
+  modul: atrion_inbox
+  sichten:
+  - atrion_inbox.view_inbox_rule_list
+  - atrion_inbox.view_inbox_rule_form
+  screenshots: assets/screenshots/eingang-regeln
+- funktion: eingang.eingang-einrichten
+  seite: benutzer/verwaltung/eingang/eingang-einrichten
+  modul: atrion_inbox
+  screenshots: assets/screenshots/eingang-einrichten
 - funktion: dokumente.dokument-erzeugen
   seite: benutzer/verwaltung/dokumente/dokument-erzeugen
   modul: atrion_documents

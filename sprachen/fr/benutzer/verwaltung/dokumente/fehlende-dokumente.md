@@ -1,0 +1,36 @@
+---
+description: "Trouver les documents manquants dans atrion : ce qui manque ou arrive à échéance, et le demander par e-mail."
+---
+
+# Documents manquants
+
+atrion montre quels documents manquent, sont échus ou arrivent bientôt à échéance. Vous les demandez en quelques clics.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour les mandats qu’elles voient. **atrion Administrator** décide quels documents sont requis.
+
+## Étapes
+
+1. Ouvrez **Gérance › Parc immobilier › Documents manquants**. La liste montre par mandat, immeuble et objet ce qui manque ou arrive à échéance. La **Vue d’ensemble** compte aussi les documents ouverts de chaque mandat.
+
+    ![Liste des documents manquants](../../../assets/screenshots/fehlende-dokumente/01-liste.png)
+
+2. Dans l’enregistrement lui-même, ils figurent tout en haut de l’onglet **Documents**. Cliquez sur **Demander**.
+
+    ![Documents manquants dans l’onglet](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
+
+3. Choisissez le contact sous **Demander à**, vérifiez le nombre de jours et cliquez sur **Demander**. Le contact reçoit un e-mail avec un lien et y dépose le document. atrion le classe au bon endroit.
+
+    ![Demander un document](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
+
+4. Vous décidez quels documents sont requis sous **Données de base › Parc immobilier › Documents requis**. Le **Préavis (jours)** fixe combien de temps avant l’échéance atrion avertit.
+
+    ![Documents requis](../../../assets/screenshots/fehlende-dokumente/04-benoetigte-dokumente.png)
+
+## Remarques
+
+- Au début, chaque immeuble a besoin d’une police d’assurance et d’un extrait du registre foncier.
+- Une fois le délai passé, atrion rappelle le contact une fois.
+- Quand un document arrive à échéance, l’équipe du mandat reçoit une tâche.
+- Par l’interface : `document_missing` et `document_request`.

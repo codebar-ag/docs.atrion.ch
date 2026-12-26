@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 55c2d71
+quelle: fda0f8e
 description: "atrion Documents: file the documents of your mandates, find them everywhere and generate PDFs from your own templates."
 ---
 
@@ -23,6 +23,7 @@ The app needs Odoo Enterprise with the **Documents** app. Install it under **App
 |---|---|
 | [Add documents](dokumente-hinzufuegen.md) | **Documents** tab in mandate, property, building, unit and party |
 | [Find documents](dokumente-finden.md) | **Documents** tab and **Search document** in the top bar |
+| [Missing documents](fehlende-dokumente.md) | **Management › Portfolio › Missing documents**, **Overview** and **Documents** tab |
 | [Generate a document](dokument-erzeugen.md) | **Generate** button in the **Documents** tab |
 | [Document templates](dokumentvorlagen.md) | **Documents** app, **Templates** |
 | [Letterhead](briefkopf.md) | **Management › Mandates › Management units**, **Letterhead** tab |
@@ -31,7 +32,9 @@ Connected programs and AI assistants work with the same documents and rights thr
 
 ## Settings
 
-The document types are under **Master data › Portfolio › Document types**, with their retention period.
+The document types are under **Master data › Portfolio › Document types**, with their retention period. Next to them, under **Required documents**, you decide which documents a mandate, a property or a unit needs.
+
+Incoming documents are received by the [Inbox](../eingang/atrion_inbox.md) app.
 
 ## Access rights
 
@@ -41,4 +44,6 @@ Whoever sees a mandate sees its documents. Nobody else can reach them, not even 
 |---|---|---|
 | View, add, generate and archive documents | yes | yes |
 | Create and change templates | yes | yes |
+| See and request missing documents | yes | yes |
+| Decide which documents are required | no | yes |
 | Release templates, set up the letterhead | no | yes |

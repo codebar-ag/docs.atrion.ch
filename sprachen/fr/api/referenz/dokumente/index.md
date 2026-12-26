@@ -18,6 +18,8 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 [**document_link** `POST /documents/{id}/link` Lie un document à d'autres enregistrements de son mandat, p. ex.](document_link.md)
 [**document_unlink** `POST /documents/{id}/unlink` Supprime des liens d'un document.](document_unlink.md)
 [**document_generate** `POST /op/document.generate` Génère un document à partir d'un modèle validé et le classe aussitôt en PDF/A, avec sa référence sur la page, son type et les enregistrements auxquels il appartient.](document_generate.md)
+[**document_missing** `POST /op/document.missing` Liste les documents que des enregistrements doivent avoir (document_target) et qui manquent, sont échus, arrivent bientôt à échéance ou ont été demandés.](document_missing.md)
+[**document_request** `POST /op/document.request` Demande un document manquant à un contact par e-mail.](document_request.md)
 [**document_template_search** `GET /document_templates` Recherche les modèles de documents par filtre, texte libre et tri.](document_template_search.md)
 [**document_template_create** `POST /document_templates` Crée un modèle de document.](document_template_create.md)
 [**document_template_read** `GET /document_templates/{id}` Lit un modèle de document par son id, avec tous les champs que l'API affiche.](document_template_read.md)
@@ -26,4 +28,9 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 [**document_template_preview** `POST /document_templates/{id}/preview` Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version validée avec un enregistrement et renvoie le PDF.](document_template_preview.md)
 [**document_template_release** `POST /document_templates/{id}/release` Valide le texte de travail d'un modèle : dès maintenant, les documents en sont créés.](document_template_release.md)
 [**document_template_placeholders** `POST /op/document_template.placeholders` Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser.](document_template_placeholders.md)
+[**document_target_search** `GET /document_targets` Recherche les documents requis par filtre, texte libre et tri.](document_target_search.md)
+[**document_target_create** `POST /document_targets` Crée un document requis.](document_target_create.md)
+[**document_target_read** `GET /document_targets/{id}` Lit un document requis par son id, avec tous les champs que l'API affiche.](document_target_read.md)
+[**document_target_update** `PATCH /document_targets/{id}` Modifie des champs du document requis.](document_target_update.md)
+[**document_target_archive** `POST /document_targets/{id}/archive` Archive un document requis.](document_target_archive.md)
 </div>
