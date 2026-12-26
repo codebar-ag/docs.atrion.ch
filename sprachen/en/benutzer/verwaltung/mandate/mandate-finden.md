@@ -30,7 +30,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- With a mandate chosen in the company switcher at the top right, the list opens with the filter **Chosen mandates** and shows only that mandate. Remove it in the search with **×** to see all your mandates again. With only the management company chosen, the filter shows all of them.
+- With a mandate chosen in the company switcher at the top right, the list opens with the filter **Chosen mandates** and shows only that mandate. Remove it in the search with **×** to see all your mandates again. With only the management company chosen, or with every entry ticked, the list opens without the filter and shows all of them.
 - In the search field you find a mandate by its number or name, by its legal owner, or by the management unit.
 - Archived mandates only appear with the **Archived** filter.
 - You show further columns such as **Management unit** with the icon on the right of the table header, see [Showing and hiding columns](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).
