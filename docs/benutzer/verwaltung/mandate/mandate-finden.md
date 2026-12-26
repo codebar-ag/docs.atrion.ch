@@ -26,6 +26,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Hinweise
 
+- Hast du oben rechts im Firmenwechsler ein Mandat gewählt, öffnet sich die Liste mit dem Filter **Gewählte Mandate** und zeigt nur dieses. Nimmst du ihn in der Suche mit **×** weg, siehst du wieder alle deine Mandate. Ist nur die Verwaltungsfirma gewählt, zeigt der Filter alle.
 - Im Suchfeld findest du ein Mandat über seine Nummer oder seinen Namen, über den Rechtsträger, oder die Verwaltung.
 - Archivierte Mandate erscheinen nur mit dem Filter **Archiviert**.
 - Weitere Spalten wie **Verwaltung** blendest du über das Symbol rechts im Tabellenkopf ein, siehe [Spalten anpassen](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).

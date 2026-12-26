@@ -26,6 +26,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Note
 
+- Se nel selettore delle società in alto a destra è scelto un mandato, l'elenco si apre con il filtro **Mandati scelti** e mostra solo quello. Toglilo nella ricerca con **×** per rivedere tutti i tuoi mandati. Se è scelta solo la società di amministrazione, il filtro li mostra tutti.
 - Nel campo di ricerca trovi un mandato per numero o nome, per titolare o per amministrazione.
 - I mandati archiviati compaiono solo con il filtro **Archiviato**.
 - Mostri altre colonne come **Amministrazione** con l'icona a destra dell'intestazione della tabella, vedi [Mostrare e nascondere colonne](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).
