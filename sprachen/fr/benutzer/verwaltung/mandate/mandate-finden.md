@@ -30,7 +30,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Remarques
 
-- Si un mandat est choisi dans le sélecteur de sociétés en haut à droite, la liste s'ouvre avec le filtre **Mandats choisis** et ne montre que ce mandat. Retirez-le dans la recherche avec **×** pour revoir tous vos mandats. Si seule la société de gérance est choisie, le filtre les montre tous.
+- Si un mandat est choisi dans le sélecteur de sociétés en haut à droite, la liste s'ouvre avec le filtre **Mandats choisis** et ne montre que ce mandat. Retirez-le dans la recherche avec **×** pour revoir tous vos mandats. Si seule la société de gérance est choisie, ou si toutes les entrées sont cochées, la liste s'ouvre sans filtre et les montre tous.
 - Dans le champ de recherche, vous trouvez un mandat par son numéro ou son nom, par son titulaire ou par la gérance.
 - Les mandats archivés n'apparaissent qu'avec le filtre **Archivé**.
 - Vous affichez d'autres colonnes, comme **Gérance**, avec l'icône à droite de l'en-tête du tableau, voir [Afficher et masquer des colonnes](../../im-alltag/finden-und-ordnen/spalten-anpassen.md).
