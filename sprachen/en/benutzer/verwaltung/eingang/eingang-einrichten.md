@@ -25,7 +25,7 @@ For the AI, people with the role **atrion Administrator**. For the e-mail addres
 ## Notes
 
 - Approve a provider for personal data only if you have a data processing agreement with it. More under [Data protection](atrion_inbox.md#data-protection).
-- Without a provider atrion still reads the documents, and the search finds their text. You fill in the details yourself.
+- Without a provider atrion still reads the documents, and the search finds their text. It suggests mandate and property only if the text contains a reference of atrion, for example D-2026-0001. Without a provider it does not recognise document type, address, names and dates; you fill in these details yourself.
 - If the provider cannot be reached, the documents wait and atrion tries again later. You can file them anyway.
 - For e-mails to arrive, your hosting partner must connect the incoming mail of the domain with atrion.
 - Give the people who handle the inbox the role **atrion Inbox: File**.

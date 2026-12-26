@@ -11,7 +11,7 @@ Eingehende Dokumente an einem Ort: atrion liest sie, erkennt, worum es geht, und
 
 ## Zweck
 
-Kündigungen, Policen, Rechnungen und Rapporte kommen auf vielen Wegen. Im Eingang warten sie, bis klar ist, zu welchem Mandat, welcher Liegenschaft und welchem Objekt sie gehören. atrion liest den Text, vergleicht ihn mit deinen Stammdaten und setzt nur, was genau einmal passt. Alles andere entscheidest du. Eine Partei, zum Beispiel die Mieterin einer Kündigung, bestätigt immer eine Person.
+Kündigungen, Policen, Rechnungen und Rapporte kommen auf vielen Wegen. Im Eingang warten sie, bis klar ist, zu welchem Mandat, welcher Liegenschaft und welchem Objekt sie gehören. atrion liest den Text, erkennt mit einem KI-Provider die Angaben, vergleicht sie mit deinen Stammdaten und setzt nur, was genau einmal passt. Alles andere entscheidest du. Eine Partei, zum Beispiel die Mieterin einer Kündigung, bestätigt immer eine Person.
 
 ## Installation
 
@@ -50,7 +50,7 @@ Ein Dokument im Eingang gehört noch zu keinem Mandat. Darum sieht es nur, wer d
 Eingehende Dokumente enthalten Personendaten. atrion geht so damit um:
 
 - **Lesen auf dem eigenen Server.** Texterkennung und Vergleich mit den Stammdaten laufen auf deinem Server. Dabei verlässt nichts atrion.
-- **KI nur mit deiner Freigabe.** Einen KI-Provider fragt atrion erst, wenn du ihn unter **KI › Verwendungen** für **Dokumente erkennen** wählst und er für Personendaten freigegeben ist. Gib einen Provider nur frei, wenn du mit ihm einen Vertrag zur Auftragsbearbeitung hast.
+- **KI nur mit deiner Freigabe.** Einen KI-Provider fragt atrion erst, wenn du ihn unter **KI › Verwendungen** für **Dokumente erkennen** wählst und er für Personendaten freigegeben ist. Ein Provider, den du nur für andere Verwendungen brauchst, erhält keine Dokumente. Gib einen Provider nur frei, wenn du mit ihm einen Vertrag zur Auftragsbearbeitung hast.
 - **Was der Provider erhält.** Den Text des Dokuments und die Liste der Dokumentarten. Bilder, Dateien und deine Stammdaten schickt atrion nicht.
 - **Was atrion festhält.** Der **Token-Verbrauch** zeigt je Aufruf Zeitpunkt, Modell, Anzahl Tokens und Dauer. Frage und Antwort speichert atrion dort nicht.
 - **Verworfenes.** Ein verworfenes Dokument liegt im Papierkorb der App **Dokumente** und wird dort nach der eingestellten Frist gelöscht.

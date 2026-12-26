@@ -11,7 +11,7 @@ Incoming documents in one place: atrion reads them, recognises what they are abo
 
 ## Purpose
 
-Terminations, policies, invoices and work reports arrive in many ways. They wait in the inbox until it is clear which mandate, property and unit they belong to. atrion reads the text, compares it with your master data and sets only what fits exactly once. You decide everything else. A party, such as the tenant of a termination, is always confirmed by a person.
+Terminations, policies, invoices and work reports arrive in many ways. They wait in the inbox until it is clear which mandate, property and unit they belong to. atrion reads the text, recognises the details with an AI provider, compares them with your master data and sets only what fits exactly once. You decide everything else. A party, such as the tenant of a termination, is always confirmed by a person.
 
 ## Installation
 
@@ -50,7 +50,7 @@ A document in the inbox does not belong to any mandate yet. That is why only peo
 Incoming documents contain personal data. This is how atrion handles it:
 
 - **Reading on your own server.** Text recognition and the comparison with the master data run on your server. Nothing leaves atrion.
-- **AI only with your approval.** atrion asks an AI provider only once you choose it for **Recognise documents** under **AI › Uses** and it is approved for personal data. Approve a provider only if you have a data processing agreement with it.
+- **AI only with your approval.** atrion asks an AI provider only once you choose it for **Recognise documents** under **AI › Uses** and it is approved for personal data. A provider you only need for other uses receives no documents. Approve a provider only if you have a data processing agreement with it.
 - **What the provider receives.** The text of the document and the list of document types. atrion does not send pictures, files or your master data.
 - **What atrion records.** The **Token usage** shows the time, model, number of tokens and duration of every call. atrion does not store the question and the answer there.
 - **Discarded documents.** A discarded document is in the trash of the **Documents** app and is deleted there after the period you set.

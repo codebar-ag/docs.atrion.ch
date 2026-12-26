@@ -45,7 +45,7 @@ Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter 
 | **Provider noch nicht geprüft** | Der Provider wurde nie geprüft. | Unter **KI › Provider** den Provider prüfen. |
 | **Provider nicht erreichbar** | atrion erreicht den Provider nicht. | Unter **KI › Provider** die Adresse des Providers prüfen. |
 
-Hat eine Verwendung keinen eigenen Provider und funktioniert keiner, zeigt sie den Grund des ersten aktiven Providers, der ihre Daten bekommen darf. **Kein Provider** heisst, dass kein Provider aktiv ist. Ein Programm wie der atrion Importer bekommt für eine Verwendung, die nicht bereit ist, keinen Schlüssel, sondern den Grund und einen Satz, was in atrion zu tun ist, in seiner Sprache.
+Hat eine Verwendung keinen eigenen Provider und funktioniert keiner, zeigt sie den Grund des ersten aktiven Providers, der ihre Daten bekommen darf. **Kein Provider** heisst, dass kein Provider aktiv ist. Ein Programm wie der atrion Importer bekommt für eine Verwendung, die nicht bereit ist, keinen Schlüssel, sondern den Grund und einen Satz, was in atrion zu tun ist, in seiner Sprache. Wo atrion selbst fragt, gilt nur der Provider, den du für diese Verwendung gewählt hast: Ohne ihn zeigt sie **Kein Provider**, auch wenn andere Provider aktiv sind.
 
 ## Einstellungen
 

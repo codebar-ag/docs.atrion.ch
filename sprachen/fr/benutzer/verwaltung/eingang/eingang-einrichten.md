@@ -25,7 +25,7 @@ Pour l’IA, les personnes ayant le rôle **atrion Administrator**. Pour l’adr
 ## Remarques
 
 - N’autorisez un fournisseur pour les données personnelles que si vous avez avec lui un contrat de sous-traitance des données. Plus de détails sous [Protection des données](atrion_inbox.md#protection-des-donnees).
-- Sans fournisseur, atrion lit quand même les documents et la recherche trouve leur texte. Vous remplissez les indications vous-même.
+- Sans fournisseur, atrion lit quand même les documents et la recherche trouve leur texte. Il ne propose le mandat et l’immeuble que si le texte contient une référence d’atrion, par exemple D-2026-0001. Sans fournisseur, il ne reconnaît ni le type de document, ni l’adresse, ni les noms, ni les dates ; vous remplissez ces indications vous-même.
 - Si le fournisseur est injoignable, les documents attendent et atrion réessaie plus tard. Vous pouvez tout de même les classer.
 - Pour que les e-mails arrivent, votre hébergeur doit relier la réception des e-mails du domaine à atrion.
 - Donnez le rôle **atrion Entrée: classer** aux personnes qui traitent l’entrée.

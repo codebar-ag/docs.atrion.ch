@@ -25,7 +25,7 @@ Für die KI Personen mit der Rolle **atrion Administrator**. Für die E-Mail-Adr
 ## Hinweise
 
 - Gib einen Provider nur für Personendaten frei, wenn du mit ihm einen Vertrag zur Auftragsbearbeitung hast. Mehr dazu unter [Datenschutz](atrion_inbox.md#datenschutz).
-- Ohne Provider liest atrion die Dokumente trotzdem, und die Suche findet ihren Text. Die Angaben füllst du selbst aus.
+- Ohne Provider liest atrion die Dokumente trotzdem, und die Suche findet ihren Text. Mandat und Liegenschaft schlägt es nur vor, wenn im Text eine Referenz von atrion steht, zum Beispiel D-2026-0001. Dokumentart, Adresse, Namen und Daten erkennt es ohne Provider nicht; diese Angaben füllst du selbst aus.
 - Ist der Provider nicht erreichbar, warten die Dokumente, und atrion versucht es später noch einmal. Du kannst sie trotzdem ablegen.
 - Damit E-Mails ankommen, muss dein Hosting-Partner den Posteingang der Domain mit atrion verbinden.
 - Gib den Personen, die den Eingang bearbeiten, die Rolle **atrion Eingang: Ablegen**.

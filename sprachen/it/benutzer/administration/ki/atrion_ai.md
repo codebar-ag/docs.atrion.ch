@@ -45,7 +45,7 @@ Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Util
 | **Provider non ancora verificato** | Il provider non è mai stato verificato. | Verificare il provider in **IA › Provider**. |
 | **Fornitore non raggiungibile** | atrion non raggiunge il provider. | Verificare l'indirizzo del provider in **IA › Provider**. |
 
-Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun fornitore** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna chiave per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua.
+Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun fornitore** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna chiave per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua. Dove è atrion a interrogare, vale solo il provider che hai scelto per questo utilizzo: senza di esso mostra **Nessun fornitore**, anche se altri provider sono attivi.
 
 ## Impostazioni
 

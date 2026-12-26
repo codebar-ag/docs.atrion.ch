@@ -11,7 +11,7 @@ I documenti in arrivo in un solo posto: atrion li legge, riconosce di cosa si tr
 
 ## Scopo
 
-Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, lo confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio l'inquilina di una disdetta, la conferma sempre una persona.
+Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, riconosce i dati con un provider di IA, li confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio l'inquilina di una disdetta, la conferma sempre una persona.
 
 ## Installazione
 
@@ -50,7 +50,7 @@ Un documento nella posta in arrivo non appartiene ancora a nessun mandato. Perci
 I documenti in arrivo contengono dati personali. atrion li tratta così:
 
 - **Lettura sul proprio server.** Il riconoscimento del testo e il confronto con i dati di base avvengono sul tuo server. Nulla lascia atrion.
-- **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconoscere i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
+- **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconoscere i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Un provider che ti serve solo per altri utilizzi non riceve documenti. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
 - **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia immagini, file né i tuoi dati di base.
 - **Cosa registra atrion.** Il **Consumo di token** mostra per ogni chiamata momento, modello, numero di token e durata. atrion non vi salva né domanda né risposta.
 - **Documenti scartati.** Un documento scartato si trova nel cestino dell'app **Documenti** e viene eliminato lì dopo il periodo impostato.
