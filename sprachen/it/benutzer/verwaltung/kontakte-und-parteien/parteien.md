@@ -26,6 +26,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Note
 
+- L'elenco si apre con il filtro **Mandati scelti**: se nel selettore delle società in alto a destra è scelto un mandato, mostra solo le parti di quel mandato. Una nuova parte non appartiene ancora a nessun mandato: togli il filtro nella ricerca con **×** per vedere tutto.
 - Gli ex membri restano nell'elenco in grigio, con la data e il motivo dell'uscita.
 - atrion compone nome e formula di saluto di una comunione a partire dai suoi membri.
 - Aggiungi i membri con **Aggiungi membro**. Solo **atrion Administrator** può correggere un'appartenenza.

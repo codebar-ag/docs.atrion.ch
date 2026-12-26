@@ -26,6 +26,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
+- The list opens with the filter **Chosen mandates**: with a mandate chosen in the company switcher at the top right, it shows only the parties of that mandate. A new party does not belong to a mandate yet: remove the filter in the search with **×** to see everything.
 - Former members stay in the list in grey, with the date and the reason they left.
 - atrion puts together the name and salutation of a community from its members.
 - You add members with **Add member**. Only **atrion Administrator** may correct a membership.

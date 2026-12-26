@@ -26,5 +26,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Remarques
 
+- La liste s'ouvre avec le filtre **Mandats choisis** : si un mandat est choisi dans le sélecteur de sociétés en haut à droite, elle ne montre que les contacts de ce mandat. Un nouveau contact n'appartient encore à aucun mandat : retirez le filtre dans la recherche avec **×** pour tout voir.
 - L'historique à droite montre chaque modification du contact, par exemple quand il a rejoint une partie.
 - Les contacts d'atrion sont les mêmes que ceux des autres apps, par exemple de la comptabilité. Dans atrion, vous ne voyez que ceux qu'atrion gère. Si vous ouvrez un tel contact dans une autre app, il affiche en haut « Ce contact est géré dans atrion. » avec le bouton **Ouvrir dans atrion** : il montre le même contact dans le formulaire d'atrion, avec parties, rôles et historique.

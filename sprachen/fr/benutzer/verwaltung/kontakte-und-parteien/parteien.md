@@ -26,6 +26,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Remarques
 
+- La liste s'ouvre avec le filtre **Mandats choisis** : si un mandat est choisi dans le sélecteur de sociétés en haut à droite, elle ne montre que les parties de ce mandat. Une nouvelle partie n'appartient encore à aucun mandat : retirez le filtre dans la recherche avec **×** pour tout voir.
 - Les anciens membres restent dans la liste en gris, avec la date et le motif de leur départ.
 - atrion compose le nom et la formule d'appel d'une communauté à partir de ses membres.
 - Vous ajoutez des membres avec **Ajouter un membre**. Seul **atrion Administrator** peut corriger une affiliation.
