@@ -25,7 +25,7 @@ Per l'IA le persone con il ruolo **atrion Administrator**. Per l'indirizzo e-mai
 ## Note
 
 - Autorizza un provider per i dati personali solo se hai con lui un contratto per il trattamento dei dati su incarico. Maggiori dettagli sotto [Protezione dei dati](atrion_inbox.md#protezione-dei-dati).
-- Senza provider atrion legge comunque i documenti, e la ricerca ne trova il testo. I dati li compili tu.
+- Senza provider atrion legge comunque i documenti, e la ricerca ne trova il testo. Propone mandato e immobile solo se nel testo c'è un riferimento di atrion, per esempio D-2026-0001. Senza provider non riconosce tipo di documento, indirizzo, nomi e date; questi dati li compili tu.
 - Se il provider non è raggiungibile, i documenti aspettano e atrion riprova più tardi. Puoi archiviarli comunque.
 - Perché arrivino le e-mail, il tuo partner di hosting deve collegare la posta in entrata del dominio ad atrion.
 - Dai il ruolo **atrion Posta in arrivo: archiviare** alle persone che trattano la posta in arrivo.

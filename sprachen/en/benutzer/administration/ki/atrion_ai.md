@@ -45,7 +45,7 @@ If a use is not ready, the **Why not ready** column under **AI › Uses** gives 
 | **Provider not checked yet** | The provider has never been checked. | Check the provider under **AI › Providers**. |
 | **Provider not reachable** | atrion cannot reach the provider. | Check the provider's address under **AI › Providers**. |
 
-If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no key for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language.
+If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no key for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language. Where atrion itself asks, only the provider you chose for this use counts: without one it shows **No provider**, even if other providers are active.
 
 ## Settings
 

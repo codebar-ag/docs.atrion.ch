@@ -11,7 +11,7 @@ Les documents reçus à un seul endroit : atrion les lit, reconnaît de quoi il 
 
 ## Objectif
 
-Résiliations, polices, factures et rapports de travail arrivent par bien des chemins. Ils attendent dans l’entrée jusqu’à ce que l’on sache à quel mandat, quel immeuble et quel objet ils appartiennent. atrion lit le texte, le compare à vos données de base et ne remplit que ce qui correspond exactement une fois. Vous décidez du reste. Une partie, par exemple la locataire d’une résiliation, est toujours confirmée par une personne.
+Résiliations, polices, factures et rapports de travail arrivent par bien des chemins. Ils attendent dans l’entrée jusqu’à ce que l’on sache à quel mandat, quel immeuble et quel objet ils appartiennent. atrion lit le texte, reconnaît les indications avec un fournisseur d’IA, les compare à vos données de base et ne remplit que ce qui correspond exactement une fois. Vous décidez du reste. Une partie, par exemple la locataire d’une résiliation, est toujours confirmée par une personne.
 
 ## Installation
 
@@ -50,7 +50,7 @@ Un document dans l’entrée n’appartient encore à aucun mandat. C’est pour
 Les documents reçus contiennent des données personnelles. Voici comment atrion les traite :
 
 - **Lecture sur votre propre serveur.** La reconnaissance du texte et la comparaison avec les données de base se font sur votre serveur. Rien ne quitte atrion.
-- **IA seulement avec votre accord.** atrion n’interroge un fournisseur d’IA que si vous le choisissez pour **Reconnaître les documents** sous **IA › Utilisations** et s’il est autorisé pour les données personnelles. N’autorisez un fournisseur que si vous avez avec lui un contrat de sous-traitance des données.
+- **IA seulement avec votre accord.** atrion n’interroge un fournisseur d’IA que si vous le choisissez pour **Reconnaître les documents** sous **IA › Utilisations** et s’il est autorisé pour les données personnelles. Un fournisseur dont vous n’avez besoin que pour d’autres utilisations ne reçoit aucun document. N’autorisez un fournisseur que si vous avez avec lui un contrat de sous-traitance des données.
 - **Ce que reçoit le fournisseur.** Le texte du document et la liste des types de documents. atrion n’envoie ni images, ni fichiers, ni vos données de base.
 - **Ce qu’atrion enregistre.** La **Consommation de jetons** montre pour chaque appel le moment, le modèle, le nombre de jetons et la durée. atrion n’y enregistre ni la question ni la réponse.
 - **Documents rejetés.** Un document rejeté se trouve dans la corbeille de l’application **Documents** et y est supprimé après le délai défini.
