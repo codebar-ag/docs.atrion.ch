@@ -16,10 +16,11 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `l10n_ch_address` | Schweizer Adressen | `contacts`, `base_address_extended` | [Kontakte und Parteien](../benutzer/verwaltung/kontakte-und-parteien/l10n_ch_address.md) |
 | `l10n_ch_locality` | Ortschaften und Gemeinden | `base_address_extended`, `base_setup` | [Stammdaten](../benutzer/stammdaten/l10n_ch_locality.md) |
 | `l10n_ch_bank_master` | Bankenstamm | `base_setup` | [Stammdaten](../benutzer/stammdaten/l10n_ch_bank_master.md) |
+| `l10n_ch_rent_index` | Mietzins-Indizes | `base_setup`, `mail`, `l10n_ch_register` | [Stammdaten](../benutzer/stammdaten/l10n_ch_rent_index.md) |
 | `l10n_ch_zefix` | Firmen aus ZEFIX | `base_setup`, `l10n_ch_company`, `l10n_ch_register` | [Datenqualität](../benutzer/datenqualitaet/index.md) (UID-Vorschlag) |
 | `l10n_ch_gwr` | Gebäude und Wohnungen aus dem GWR | `base` | [Portfolio › GWR](../benutzer/verwaltung/bestand/index.md#gwr) |
 | `atrion_base` | Verwaltung (Grundlage), Berechtigungen | `mail`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `l10n_ch_person` | [Berechtigungen](../benutzer/administration/berechtigungen/index.md), [Verwaltungen](../benutzer/verwaltung/organisation/verwaltungen.md) |
-| `atrion_master_data` | Stammdaten | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_zefix` | [Stammdaten](../benutzer/stammdaten/stammdaten-uebersicht.md) |
+| `atrion_master_data` | Stammdaten | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_rent_index`, `l10n_ch_zefix` | [Stammdaten](../benutzer/stammdaten/stammdaten-uebersicht.md) |
 | `atrion_parties` | Kontakte und Parteien | `atrion_master_data`, `phone_validation`, `base_address_extended`, `partner_company_manual` | [Kontakte und Parteien](../benutzer/verwaltung/kontakte-und-parteien/index.md) |
 | `atrion_mandates` | Mandate | `atrion_parties` | [Mandate](../benutzer/verwaltung/mandate/index.md) |
 | `atrion_properties` | Portfolio und Übersicht | `atrion_mandates`, `analytic`, `l10n_ch_gwr` | [Portfolio](../benutzer/verwaltung/bestand/index.md), [Übersicht](../benutzer/verwaltung/uebersicht.md) |
@@ -27,6 +28,8 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `atrion` | atrion (installiert die sechs Bereichsmodule) | `atrion_base`, `atrion_master_data`, `atrion_parties`, `atrion_mandates`, `atrion_properties`, `atrion_quality` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_api` | API und MCP (zwei Apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | AI | `atrion`, `atrion_api` | [Administration › AI](../benutzer/administration/ki/atrion_ai.md) |
+| `atrion_documents` | Dokumente | `atrion_properties`, `documents`, `report_weasyprint` | [Dokumente](../benutzer/verwaltung/dokumente/atrion_documents.md) |
+| `report_weasyprint` | WeasyPrint: PDF | `web` | Erzeugt PDF im Archivformat; keine eigenen Funktionen |
 | `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Zusammenarbeiten](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |
 | `atrion_theme` | atrion Theme | `web`, `web_enterprise`, `auth_totp` | Farben, Schrift und Favicon der Oberfläche; keine eigenen Funktionen |
 | `atrion_mail` | atrion Mail (installiert sich selbst) | `mail`, `auth_signup`, `auth_totp_mail` | Texte der E-Mails an Benutzer (Einladung, Zwei-Faktor, Anmeldecode); keine eigenen Funktionen |

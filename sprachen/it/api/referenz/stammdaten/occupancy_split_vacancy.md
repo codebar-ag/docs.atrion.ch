@@ -28,8 +28,8 @@ Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina 
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `available_from` | date |  | Da quando l'oggetto può essere locato. |
 | `date_start` | date | sì | Primo giorno del nuovo sfitto; può essere nel futuro. |
-| `note` | string |  | Nota sul nuovo sfitto. |
-| `planned_end` | date |  | Il nuovo sfitto è previsto fino ad allora, p. es. ristrutturazione fino al 30 giugno. |
 | `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) | sì | Motivo del nuovo sfitto: id o codice, p. es. renovation. |
+| `planned_end` | date |  | Il nuovo sfitto è previsto fino ad allora, p. es. ristrutturazione fino al 30 giugno. |
+| `available_from` | date |  | Da quando l'oggetto può essere locato. |
+| `note` | string |  | Nota sul nuovo sfitto. |

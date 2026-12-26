@@ -28,8 +28,8 @@ Corrige le motif, le début, la fin prévue ou « disponible dès » d'une vacan
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `available_from` | date ou null |  | « Disponible dès » corrigé ; null le supprime. |
-| `correction_note` | string | oui | Pourquoi l'occupation est corrigée. |
+| `vacancy_reason` | Valeur : id ou code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motif corrigé : id ou code. |
 | `date_start` | date |  | Premier jour corrigé ; l'occupation précédente se termine la veille. |
 | `planned_end` | date ou null |  | Fin prévue corrigée ; null la supprime. |
-| `vacancy_reason` | Valeur : id ou code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motif corrigé : id ou code. |
+| `available_from` | date ou null |  | « Disponible dès » corrigé ; null le supprime. |
+| `correction_note` | string | oui | Pourquoi l'occupation est corrigée. |

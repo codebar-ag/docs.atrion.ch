@@ -28,8 +28,8 @@ Corregge quota, date o motivo della fine di una proprietà di un oggetto registr
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `correction_note` | string | sì | Perché viene corretto. |
-| `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
-| `date_start` | date |  | Inizio corretto. |
-| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
 | `share` | number |  | Quota corretta. |
+| `date_start` | date |  | Inizio corretto. |
+| `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
+| `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
+| `correction_note` | string | sì | Perché viene corretto. |

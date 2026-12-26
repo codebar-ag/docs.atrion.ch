@@ -1,0 +1,28 @@
+---
+description: "Trouver des documents dans atrion : les consulter dans l’objet, l’immeuble ou le mandat et chercher dans le nom, le texte et la référence."
+---
+
+# Trouver des documents
+
+Un clic ouvre un document à côté de votre travail, avec un aperçu et toutes les indications. La recherche dans la barre du haut trouve chaque document que vous pouvez voir.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour les mandats qu’elles voient.
+
+## Étapes
+
+1. Cliquez sur un document dans l’onglet **Documents**. Vous voyez l’aperçu, le type de document, la référence, les versions et les enregistrements auxquels il appartient ; un clic sur un enregistrement l’ouvre. **Ouvrir** montre le document entier, **Télécharger** l’enregistre.
+
+    ![Un document avec aperçu et indications](../../../assets/screenshots/dokumente-finden/01-ansicht.png)
+
+2. Cliquez sur **Rechercher un document** dans la barre du haut et saisissez un mot. atrion cherche dans le nom, le texte du fichier, la référence et les noms des enregistrements.
+
+    ![Recherche dans tous les documents](../../../assets/screenshots/dokumente-finden/02-suche.png)
+
+## Remarques
+
+- Un mandat montre aussi les documents de ses immeubles, un immeuble ceux de ses bâtiments et de ses objets.
+- Dans l’onglet, vous limitez la liste avec **Tous**, **Ajouté** et **Généré**.
+- Les touches fléchées mènent au document suivant, Échap ferme la vue.
+- Par l’interface : `document_search`, `document_read` et `document_download`.

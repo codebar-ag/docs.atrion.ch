@@ -1,0 +1,38 @@
+---
+description: "atrion API document_update (PATCH /documents/{id}): Modifica campi del documento."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_update
+
+`PATCH /api/atrion/v1/documents/{id}`
+
+Modifica campi del documento. I campi omessi restano invariati.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_update` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `document.update` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `content` | string |  | Il file in base64. In caso di modifica diventa la nuova versione; le precedenti restano. |
+| `media_type` | string |  | Tipo di media del file, per es. application/pdf; riconosciuto dal file se omesso. |
+| `name` | string |  | Nome del file con la sua estensione, per es. Hausordnung.pdf. |
+| `type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo di documento: id o codice di atrion.document.type, per es. house_rules. |
+| `date` | date |  | Data del documento; predefinita oggi. |
+| `valid_until` | date |  | Ultimo giorno di validità del documento. |
+| `sender` | Valore: id o codice |  | Parte che ha inviato il documento: il suo id. |

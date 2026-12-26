@@ -27,5 +27,5 @@ Takes a GWR proposal of the check list: for a building EGID, year built and floo
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `choice` | integer |  | The EGID or EWID to take among the candidates; default the best one. |
 | `proposal` | uuid | yes | Id of the proposal, from gwr.missing. |
+| `choice` | integer |  | The EGID or EWID to take among the candidates; default the best one. |

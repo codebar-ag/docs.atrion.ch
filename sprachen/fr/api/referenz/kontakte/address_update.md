@@ -29,22 +29,22 @@ Modifie des champs de l'adresse. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `address_block_manual` | boolean |  | Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
-| `canton` | Valeur : id ou code |  | Statut |
-| `care_of` | string |  | c/o |
-| `city` | string |  | Localité |
-| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
-| `date_end` | date |  | Valable jusqu'au |
-| `date_start` | date |  | Valable dès |
+| `type` | Valeur : id ou code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Enregistré dans le champ type d'Odoo, qu'Odoo utilise pour les adresses de facturation et de livraison. |
+| `name` | string |  | Nom du destinataire s'il est différent. |
+| `street` | string |  | Nom de rue |
 | `house_number` | string |  | Maison |
 | `house_number_suffix` | string |  | Par exemple a dans 12a. |
+| `street2` | string |  | Rue 2 |
+| `zip` | string |  | NPA |
+| `city` | string |  | Localité |
+| `canton` | Valeur : id ou code |  | Statut |
+| `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
+| `care_of` | string |  | c/o |
+| `po_box` | string |  | Numéro de la case postale. |
+| `address_block_manual` | boolean |  | Conserver le bloc d'adresse tel que saisi; il n'est plus généré. |
+| `date_start` | date |  | Valable dès |
+| `date_end` | date |  | Valable jusqu'au |
+| `reported_date` | date |  | Date à laquelle le changement d'adresse a été annoncé. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
 | `import_internal_key` | string |  | Clé d'import interne |
 | `import_reference` | string |  | Ancien numéro |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
-| `name` | string |  | Nom du destinataire s'il est différent. |
-| `po_box` | string |  | Numéro de la case postale. |
-| `reported_date` | date |  | Date à laquelle le changement d'adresse a été annoncé. |
-| `street` | string |  | Nom de rue |
-| `street2` | string |  | Rue 2 |
-| `type` | Valeur : id ou code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Enregistré dans le champ type d'Odoo, qu'Odoo utilise pour les adresses de facturation et de livraison. |
-| `zip` | string |  | NPA |

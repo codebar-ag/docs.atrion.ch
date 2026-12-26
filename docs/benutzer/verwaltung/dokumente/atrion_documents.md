@@ -1,0 +1,44 @@
+---
+modul: atrion_documents
+version: 20.0.1.0.0
+quelle: 55c2d71
+description: "atrion Dokumente: Dokumente der Mandate ablegen, überall wiederfinden und aus eigenen Vorlagen als PDF erzeugen."
+---
+
+# App Dokumente
+
+Die Dokumente deiner Mandate in Odoo Dokumente: abgelegt mit Dokumentart und Referenz, sichtbar dort, wo du arbeitest, und aus Vorlagen erzeugt.
+
+## Zweck
+
+Verträge, Pläne, Protokolle und Briefe gehören zu einem Mandat, einer Liegenschaft, einem Gebäude, einem Objekt oder einer Partei. Die App legt sie dort ab, zeigt sie an jedem dieser Orte und erstellt eigene Dokumente aus Vorlagen.
+
+## Installation
+
+Die App braucht Odoo Enterprise mit der App **Dokumente**. Installiere sie unter **Apps** mit *atrion Documents*. Danach hat jedes Mandat und jede Liegenschaft einen eigenen Ordner; du musst keinen anlegen. Für das PDF braucht der Server das Programm WeasyPrint; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob es da ist.
+
+## Funktionen
+
+| Funktion | Wo |
+|---|---|
+| [Dokumente hinzufügen](dokumente-hinzufuegen.md) | Reiter **Dokumente** in Mandat, Liegenschaft, Gebäude, Objekt und Partei |
+| [Dokumente finden](dokumente-finden.md) | Reiter **Dokumente** und **Dokument suchen** in der oberen Leiste |
+| [Dokument erzeugen](dokument-erzeugen.md) | Knopf **Erzeugen** im Reiter **Dokumente** |
+| [Dokumentvorlagen](dokumentvorlagen.md) | App **Dokumente**, **Vorlagen** |
+| [Briefkopf](briefkopf.md) | **Administration › Zugriff › Verwaltungen**, Reiter **Briefkopf** |
+
+Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit denselben Dokumenten und Rechten.
+
+## Einstellungen
+
+Die Dokumentarten stehen unter **Administration › Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung.
+
+## Rechte
+
+Wer ein Mandat sieht, sieht seine Dokumente. Alle anderen erreichen sie nicht, auch nicht über einen Link; darum lassen sich diese Dokumente nicht teilen. Dokumente, die nur zu einer Partei gehören, sieht jede Person mit der Rolle atrion User.
+
+| Aufgabe | atrion User | atrion Administrator |
+|---|---|---|
+| Dokumente ansehen, hinzufügen, erzeugen und archivieren | ja | ja |
+| Vorlagen anlegen und ändern | ja | ja |
+| Vorlagen freigeben, Briefkopf einrichten | nein | ja |

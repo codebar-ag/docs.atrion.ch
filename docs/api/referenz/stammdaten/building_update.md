@@ -29,23 +29,23 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `property` | Wert: Id oder Code |  | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
+| `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
+| `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |
+| `house_number` | string |  | Hausnummer; fehlt sie, von der Liegenschaft. |
+| `house_number_suffix` | string |  | Hausnummerzusatz, z. B. a in 12a; fehlt er, von der Liegenschaft. |
+| `zip` | string |  | Postleitzahl; fehlt sie, von der Liegenschaft. |
 | `city` | string |  | Ort; fehlt er, von der Liegenschaft, für die Schweiz die amtliche Ortschaft. |
 | `country` | Wert: Id oder Code |  | Land: Id oder ISO-Code; fehlt es, von der Liegenschaft. |
 | `egid` | integer |  | Eidgenössischer Gebäudeidentifikator (GWR), 1 bis 999 999 999; eindeutig. |
-| `floors_above` | integer |  | Geschosse über Boden. |
-| `floors_below` | integer |  | Geschosse unter Boden. |
 | `group` | string |  | Überbauung oder Block, zu dem das Gebäude gehört. |
-| `house_number` | string |  | Hausnummer; fehlt sie, von der Liegenschaft. |
-| `house_number_suffix` | string |  | Hausnummerzusatz, z. B. a in 12a; fehlt er, von der Liegenschaft. |
-| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
-| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
-| `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
-| `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
-| `property` | Wert: Id oder Code |  | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
-| `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |
-| `volume_m3` | number |  | Volumen in m³ (SIA 416). |
 | `year_built` | integer |  | Baujahr. |
 | `year_renovated` | integer |  | Jahr der letzten Renovation. |
-| `zip` | string |  | Postleitzahl; fehlt sie, von der Liegenschaft. |
+| `floors_above` | integer |  | Geschosse über Boden. |
+| `floors_below` | integer |  | Geschosse unter Boden. |
+| `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
+| `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
+| `volume_m3` | number |  | Volumen in m³ (SIA 416). |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |

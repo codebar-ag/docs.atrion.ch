@@ -1,0 +1,29 @@
+---
+description: "MCP-Werkzeuge von atrion für Dokumente und Vorlagen: jedes Werkzeug mit Art, Recht und Verweis auf die REST-Operation."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Dokumente und Vorlagen
+
+Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen. Die Eingabefelder stehen auf der verlinkten REST-Seite.
+
+| Werkzeug | Art | Recht | Was es tut |
+|---|---|---|---|
+| `document_add_signed` | schreibend | atrion User | Fügt einem erzeugten Dokument den Scan des unterschriebenen Dokuments hinzu, mit derselben Referenz. ([REST](../../api/referenz/dokumente/document_add_signed.md)) |
+| `document_archive` | schreibend | atrion User | Archiviert ein Dokument. ([REST](../../api/referenz/dokumente/document_archive.md)) |
+| `document_create` | schreibend | atrion User | Legt ein Dokument an. ([REST](../../api/referenz/dokumente/document_create.md)) |
+| `document_download` | lesend | atrion User | Gibt die Datei eines Dokuments zurück, die aktuelle Fassung oder die von atrion erzeugte, in Base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
+| `document_generate` | schreibend | atrion User | Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/A ab, mit der Referenz auf der Seite, seiner Art und den Datensätzen, zu denen es gehört. ([REST](../../api/referenz/dokumente/document_generate.md)) |
+| `document_link` | schreibend | atrion User | Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_read` | lesend | atrion User | Liest ein Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_search` | lesend | atrion User | Sucht Dokumente nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_search.md)) |
+| `document_unlink` | schreibend | atrion User | Entfernt Verknüpfungen eines Dokuments. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
+| `document_update` | schreibend | atrion User | Ändert Felder des Dokuments. ([REST](../../api/referenz/dokumente/document_update.md)) |
+| `document_template_archive` | schreibend | atrion Administrator | Archiviert eine Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
+| `document_template_create` | schreibend | atrion User | Legt eine Dokumentvorlage an. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
+| `document_template_placeholders` | lesend | atrion User | Listet die Platzhalter auf, die eine Vorlage für eine Art von Datensatz verwenden darf. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
+| `document_template_preview` | lesend | atrion User | Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegebene Version mit einem Datensatz und gibt das PDF zurück. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
+| `document_template_read` | lesend | atrion User | Liest eine Dokumentvorlage über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_template_read.md)) |
+| `document_template_release` | schreibend | atrion Administrator | Gibt den Arbeitstext einer Vorlage frei: Ab jetzt entstehen Dokumente daraus. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
+| `document_template_search` | lesend | atrion User | Sucht Dokumentvorlagen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
+| `document_template_update` | schreibend | atrion User | Ändert Felder der Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_update.md)) |

@@ -27,5 +27,5 @@ Riprende una proposta REA della lista di controllo: per un edificio EGID, anno d
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `choice` | integer |  | L'EGID o l'EWID da riprendere tra i candidati; per default il migliore. |
 | `proposal` | uuid | sì | Id della proposta, da gwr.missing. |
+| `choice` | integer |  | L'EGID o l'EWID da riprendere tra i candidati; per default il migliore. |

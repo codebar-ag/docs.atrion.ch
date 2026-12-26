@@ -1,0 +1,38 @@
+---
+description: "atrion API document_update (PATCH /documents/{id}): Modifie des champs du document."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_update
+
+`PATCH /api/atrion/v1/documents/{id}`
+
+Modifie des champs du document. Les champs omis restent inchangés.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_update` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `document.update` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `content` | string |  | Le fichier en base64. Lors d'une modification, il devient la nouvelle version ; les précédentes sont conservées. |
+| `media_type` | string |  | Type de média du fichier, p. ex. application/pdf ; reconnu à partir du fichier s'il est omis. |
+| `name` | string |  | Nom du fichier avec son extension, p. ex. Hausordnung.pdf. |
+| `type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Type de document : id ou code de atrion.document.type, p. ex. house_rules. |
+| `date` | date |  | Date du document ; par défaut aujourd'hui. |
+| `valid_until` | date |  | Dernier jour de validité du document. |
+| `sender` | Valeur : id ou code |  | Partie qui a envoyé le document : son id. |

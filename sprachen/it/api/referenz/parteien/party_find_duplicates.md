@@ -27,8 +27,8 @@ Trova i possibili duplicati prima della creazione: contatti per nome normalizzat
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `business_uid` | string |  | IDI, restringe il confronto dei nomi. |
-| `date_of_birth` | date |  | Data di nascita, restringe il confronto dei nomi. |
-| `member_ids` | Elenco di Valore: id o codice |  | Id di contatti: trova le comunioni con esattamente questi membri attuali. |
 | `name` | string |  | Nome di una persona o di un'azienda. |
 | `zip` | string |  | NPA, restringe il confronto dei nomi. |
+| `date_of_birth` | date |  | Data di nascita, restringe il confronto dei nomi. |
+| `business_uid` | string |  | IDI, restringe il confronto dei nomi. |
+| `member_ids` | Elenco di Valore: id o codice |  | Id di contatti: trova le comunioni con esattamente questi membri attuali. |

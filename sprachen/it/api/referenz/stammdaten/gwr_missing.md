@@ -27,7 +27,7 @@ La lista di controllo degli identificativi REA mancanti: edifici senza EGID e og
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `mandate` | uuid |  | Solo questo mandato: il suo id. |
 | `kind` | string: `egid`, `ewid` |  | Solo edifici (egid) o solo oggetti (ewid). |
 | `limit` | integer |  | Al massimo questo numero di voci. |
-| `mandate` | uuid |  | Solo questo mandato: il suo id. |
 | `offset` | integer |  | Saltare questo numero di voci. |

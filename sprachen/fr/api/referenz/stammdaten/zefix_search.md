@@ -27,5 +27,5 @@ Recherche dans ZEFIX, l'index central des raisons de commerce des registres du c
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `active_only` | boolean |  | Uniquement les entrées non supprimées. |
 | `query` | string | oui | Nom (au moins trois caractères, le début du nom) ou IDE (CHE-123.456.789). |
+| `active_only` | boolean |  | Uniquement les entrées non supprimées. |

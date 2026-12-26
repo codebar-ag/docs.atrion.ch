@@ -27,5 +27,5 @@ Le voci vengono eseguite in ordine, ognuna nel proprio savepoint: una voce non r
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `dry_run_session` | string |  | Solo con dry_run: la stessa chiave in ogni lotto di una prova. Un lotto successivo riconosce allora come duplicati i contatti che uno precedente avrebbe creato. |
 | `entries` | Elenco di object | sì |  |
+| `dry_run_session` | string |  | Solo con dry_run: la stessa chiave in ogni lotto di una prova. Un lotto successivo riconosce allora come duplicati i contatti che uno precedente avrebbe creato. |

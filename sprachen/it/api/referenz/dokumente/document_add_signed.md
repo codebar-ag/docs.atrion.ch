@@ -1,0 +1,32 @@
+---
+description: "atrion API document_add_signed (POST /documents/{id}/add_signed): Aggiunge a un documento generato la scansione del documento firmato, con lo stesso …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_add_signed
+
+`POST /api/atrion/v1/documents/{id}/add_signed`
+
+Aggiunge a un documento generato la scansione del documento firmato, con lo stesso riferimento. Diventa la versione attuale; il file generato resta (document.download con original).
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_add_signed` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `document.add_signed` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `name` | string | sì | Nome del file della scansione con la sua estensione. |
+| `content` | string | sì | La scansione in base64. |

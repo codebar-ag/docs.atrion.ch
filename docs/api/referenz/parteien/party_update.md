@@ -29,25 +29,25 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `bank_accounts` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
-| `canton` | Wert: Id oder Code |  | Status |
-| `care_of` | string |  | c/o |
-| `city` | string |  | Ort |
 | `communications` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
-| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
+| `bank_accounts` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
+| `subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
 | `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
+| `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `email` | string |  | Haupt-E-Mail-Adresse des Adresskontakts, in Kleinbuchstaben gespeichert; weitere unter communications. |
+| `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
+| `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
+| `street` | string |  | Strassenname |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
+| `street2` | string |  | Strasse2 |
+| `zip` | string |  | PLZ |
+| `city` | string |  | Ort |
+| `canton` | Wert: Id oder Code |  | Status |
+| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
+| `care_of` | string |  | c/o |
+| `po_box` | string |  | Nummer des Postfachs. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
-| `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
-| `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
-| `po_box` | string |  | Nummer des Postfachs. |
-| `street` | string |  | Strassenname |
-| `street2` | string |  | Strasse2 |
-| `subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
-| `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
-| `zip` | string |  | PLZ |

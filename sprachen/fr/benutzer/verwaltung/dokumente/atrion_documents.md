@@ -1,0 +1,44 @@
+---
+modul: atrion_documents
+version: 20.0.1.0.0
+quelle: 55c2d71
+description: "atrion Documents : classer les documents des mandats, les retrouver partout et générer des PDF à partir de vos propres modèles."
+---
+
+# Application Documents
+
+Les documents de vos mandats dans Odoo Documents : classés avec un type et une référence, visibles là où vous travaillez et générés à partir de modèles.
+
+## Objectif
+
+Contrats, plans, procès-verbaux et lettres appartiennent à un mandat, un immeuble, un bâtiment, un objet ou une partie. L’application les y classe, les montre à chacun de ces endroits et crée vos propres documents à partir de modèles.
+
+## Installation
+
+L’application a besoin d’Odoo Enterprise avec l’application **Documents**. Installez-la sous **Applications** avec *atrion Documents*. Chaque mandat et chaque immeuble a ensuite son propre dossier ; vous n’en créez aucun. Pour le PDF, le serveur a besoin du programme WeasyPrint ; votre hébergeur l’installe, et la vérification préalable indique s’il est présent.
+
+## Fonctions
+
+| Fonction | Où |
+|---|---|
+| [Ajouter des documents](dokumente-hinzufuegen.md) | Onglet **Documents** du mandat, de l’immeuble, du bâtiment, de l’objet et de la partie |
+| [Trouver des documents](dokumente-finden.md) | Onglet **Documents** et **Rechercher un document** dans la barre du haut |
+| [Générer un document](dokument-erzeugen.md) | Bouton **Générer** dans l’onglet **Documents** |
+| [Modèles de documents](dokumentvorlagen.md) | Application **Documents**, **Modèles** |
+| [En-tête](briefkopf.md) | **Administration › Accès › Gérances**, onglet **En-tête** |
+
+Les programmes connectés et les assistants d’IA travaillent avec les mêmes documents et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).
+
+## Paramètres
+
+Les types de documents se trouvent sous **Administration › Données de base › Parc immobilier › Types de documents**, avec leur durée de conservation.
+
+## Droits
+
+Qui voit un mandat voit ses documents. Personne d’autre n’y accède, pas même par un lien ; c’est pourquoi ces documents ne peuvent pas être partagés. Les documents qui n’appartiennent qu’à une partie sont visibles pour toute personne ayant le rôle atrion User.
+
+| Tâche | atrion User | atrion Administrator |
+|---|---|---|
+| Consulter, ajouter, générer et archiver des documents | oui | oui |
+| Créer et modifier des modèles | oui | oui |
+| Valider des modèles, configurer l’en-tête | non | oui |

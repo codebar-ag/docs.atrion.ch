@@ -28,8 +28,8 @@ Corrects kind or dates of a relation afterwards, with a required note. Only atri
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `correction_note` | string | yes | Why the data is corrected. |
-| `date_end` | date or null |  | Corrected end; null makes it run again. |
-| `date_start` | date |  | Corrected start. |
-| `end_reason` | Value: id or code (`lifted`, `revoked`, `death`, `separation`, `other`) or null |  | Corrected end reason. |
 | `relation_type` | Value: id or code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) |  | Corrected kind: id or code of atrion.master.relation.type. |
+| `date_start` | date |  | Corrected start. |
+| `date_end` | date or null |  | Corrected end; null makes it run again. |
+| `end_reason` | Value: id or code (`lifted`, `revoked`, `death`, `separation`, `other`) or null |  | Corrected end reason. |
+| `correction_note` | string | yes | Why the data is corrected. |

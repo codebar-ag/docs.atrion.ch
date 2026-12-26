@@ -27,5 +27,5 @@ Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une 
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `dry_run_session` | string |  | Uniquement avec dry_run : la même clé dans chaque lot d'un même essai. Un lot ultérieur reconnaît alors comme doublons les contacts qu'un lot précédent aurait créés. |
 | `entries` | Liste de object | oui |  |
+| `dry_run_session` | string |  | Uniquement avec dry_run : la même clé dans chaque lot d'un même essai. Un lot ultérieur reconnaît alors comme doublons les contacts qu'un lot précédent aurait créés. |

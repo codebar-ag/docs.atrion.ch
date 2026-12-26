@@ -235,6 +235,25 @@ if "atrion.mandate" in env:
                      ["apartment", "apartment", "apartment", "apartment", "garage_space"])
         liegenschaft(m1003, "401", "residential", "Seestrasse", "14", "8002", "Zürich", ["house"])
 
+    # Soll-Mietzinse der Liegenschaft 101 (ein Einstellplatz bleibt ohne), für die Mietzinsliste und erzeugte Dokumente
+    if "atrion.unit.target.rent" in env and not env["atrion.unit.target.rent"].search_count([]):
+        objekte = env["atrion.unit"].search([("property_id.number", "=", "101")], order="id")
+        angaben = [(3.5, 82, 1850, 240), (4.5, 104, 2320, 290), (2.5, 61, 1490, 190), (1, 34, 980, 130), (0, 0, 160, 0)]
+        for objekt, (zimmer, flaeche, netto, nebenkosten) in zip(objekte, angaben):
+            if flaeche:
+                objekt.write({"rooms": zimmer, "area_m2": flaeche})
+            komponenten = [{"component": "net", "amount": netto}]
+            if nebenkosten:
+                komponenten.append({"component": "advance_heating_ancillary", "amount": nebenkosten})
+            op("target_rent.create", {"unit": objekt.atrion_uuid, "date_start": "2026-01-01", "components": komponenten})
+
+    # Briefkopf der Verwaltung und ein hinzugefügtes Dokument, für die Seiten zu den Dokumenten
+    if "atrion.document.template" in env:
+        einheiten["ZH"].write({
+            "letterhead_sender": "Project atrion GmbH\nBewirtschaftung Zürich\nMusterstrasse 1\n8000 Zürich",
+            "letterhead_footer": "Project atrion GmbH · Musterstrasse 1 · 8000 Zürich · info@project-atrion.example.ch",
+            "letterhead_place": "Zürich"})
+
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()
 ICP.set_str("database.expiration_date", "2099-12-31 00:00:00")

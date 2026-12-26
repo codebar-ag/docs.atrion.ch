@@ -1,0 +1,29 @@
+---
+description: "Outils MCP d'atrion pour Documents et modèles : chaque outil avec type, droit et lien vers l'opération REST."
+---
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# Documents et modèles
+
+Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles. Les champs d'entrée figurent sur la page REST liée.
+
+| Outil | Type | Droit | Ce qu'il fait |
+|---|---|---|---|
+| `document_add_signed` | écriture | atrion User | Ajoute à un document généré le scan du document signé, avec la même référence. ([REST](../../api/referenz/dokumente/document_add_signed.md)) |
+| `document_archive` | écriture | atrion User | Archive un document. ([REST](../../api/referenz/dokumente/document_archive.md)) |
+| `document_create` | écriture | atrion User | Crée un document. ([REST](../../api/referenz/dokumente/document_create.md)) |
+| `document_download` | lecture | atrion User | Renvoie le fichier d'un document, la version actuelle ou celle générée par atrion, en base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
+| `document_generate` | écriture | atrion User | Génère un document à partir d'un modèle validé et le classe aussitôt en PDF/A, avec sa référence sur la page, son type et les enregistrements auxquels il appartient. ([REST](../../api/referenz/dokumente/document_generate.md)) |
+| `document_link` | écriture | atrion User | Lie un document à d'autres enregistrements de son mandat, p. ex. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_read` | lecture | atrion User | Lit un document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_search` | lecture | atrion User | Recherche les documents par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_search.md)) |
+| `document_unlink` | écriture | atrion User | Supprime des liens d'un document. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
+| `document_update` | écriture | atrion User | Modifie des champs du document. ([REST](../../api/referenz/dokumente/document_update.md)) |
+| `document_template_archive` | écriture | atrion Administrator | Archive un modèle de document. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
+| `document_template_create` | écriture | atrion User | Crée un modèle de document. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
+| `document_template_placeholders` | lecture | atrion User | Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
+| `document_template_preview` | lecture | atrion User | Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version validée avec un enregistrement et renvoie le PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
+| `document_template_read` | lecture | atrion User | Lit un modèle de document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_template_read.md)) |
+| `document_template_release` | écriture | atrion Administrator | Valide le texte de travail d'un modèle : dès maintenant, les documents en sont créés. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
+| `document_template_search` | lecture | atrion User | Recherche les modèles de documents par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
+| `document_template_update` | écriture | atrion User | Modifie des champs du modèle de document. ([REST](../../api/referenz/dokumente/document_template_update.md)) |

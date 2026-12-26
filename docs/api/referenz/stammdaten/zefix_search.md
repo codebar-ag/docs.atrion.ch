@@ -27,5 +27,5 @@ Sucht in ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister, nach Na
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `active_only` | boolean |  | Nur Einträge, die nicht gelöscht sind. |
 | `query` | string | ja | Name (mindestens drei Zeichen, der Anfang des Namens) oder UID (CHE-123.456.789). |
+| `active_only` | boolean |  | Nur Einträge, die nicht gelöscht sind. |

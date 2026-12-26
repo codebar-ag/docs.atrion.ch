@@ -1,0 +1,44 @@
+---
+modul: atrion_documents
+version: 20.0.1.0.0
+quelle: 55c2d71
+description: "atrion Documents: file the documents of your mandates, find them everywhere and generate PDFs from your own templates."
+---
+
+# Documents app
+
+The documents of your mandates in Odoo Documents: filed with document type and reference, visible where you work, and generated from templates.
+
+## Purpose
+
+Contracts, plans, minutes and letters belong to a mandate, a property, a building, a unit or a party. The app files them there, shows them at each of these places and makes documents of your own from templates.
+
+## Installation
+
+The app needs Odoo Enterprise with the **Documents** app. Install it under **Apps** with *atrion Documents*. Every mandate and property then has a folder of its own; you do not create any. For the PDF the server needs the program WeasyPrint; your hosting partner sets it up, and the pre-check shows whether it is there.
+
+## Features
+
+| Feature | Where |
+|---|---|
+| [Add documents](dokumente-hinzufuegen.md) | **Documents** tab in mandate, property, building, unit and party |
+| [Find documents](dokumente-finden.md) | **Documents** tab and **Search document** in the top bar |
+| [Generate a document](dokument-erzeugen.md) | **Generate** button in the **Documents** tab |
+| [Document templates](dokumentvorlagen.md) | **Documents** app, **Templates** |
+| [Letterhead](briefkopf.md) | **Administration › Access › Management units**, **Letterhead** tab |
+
+Connected programs and AI assistants work with the same documents and rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).
+
+## Settings
+
+The document types are under **Administration › Master data › Portfolio › Document types**, with their retention period.
+
+## Access rights
+
+Whoever sees a mandate sees its documents. Nobody else can reach them, not even through a link; that is why these documents cannot be shared. Documents that belong only to a party are visible to everyone with the atrion User role.
+
+| Task | atrion User | atrion Administrator |
+|---|---|---|
+| View, add, generate and archive documents | yes | yes |
+| Create and change templates | yes | yes |
+| Release templates, set up the letterhead | no | yes |

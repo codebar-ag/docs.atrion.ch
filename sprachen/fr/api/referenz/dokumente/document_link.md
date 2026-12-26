@@ -1,0 +1,31 @@
+---
+description: "atrion API document_link (POST /documents/{id}/link): Lie un document à d'autres enregistrements de son mandat, p. ex."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_link
+
+`POST /api/atrion/v1/documents/{id}/link`
+
+Lie un document à d'autres enregistrements de son mandat, p. ex. le règlement de maison d'un immeuble à un objet. Le fichier n'est pas copié ; son type de document doit être autorisé pour les enregistrements.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_link` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `document.link` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `links` | Liste de object | oui | Autres enregistrements du même mandat. |

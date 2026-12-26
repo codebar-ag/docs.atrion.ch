@@ -29,13 +29,13 @@ Legt eine Beziehung an. Mit dry_run wird nur geprüft, und alle Fehler kommen zu
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `contact` | Wert: Id oder Code | ja | Der vertretene Kontakt, z. B. die verbeiständete Person: seine Id. |
-| `correspondence_to` | string: `person`, `representative`, `both` |  | Wer die Post des Kontakts bekommt: person, representative oder both; Standard aus der Art. |
-| `date_start` | date |  | Seit; Standard heute. |
-| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
-| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `note` | string |  | Notiz |
-| `reference` | string |  | Grundlage, z. B. KESB-Entscheid vom 12.02.2027 oder Vollmacht vom 10.05.2024. |
 | `related_contact` | Wert: Id oder Code | ja | Die vertretende Person, z. B. der Beistand: ihre Id. |
 | `relation_type` | Wert: Id oder Code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) | ja | Art: Id oder Code von atrion.master.relation.type, z. B. deputy. |
+| `date_start` | date |  | Seit; Standard heute. |
+| `reference` | string |  | Grundlage, z. B. KESB-Entscheid vom 12.02.2027 oder Vollmacht vom 10.05.2024. |
+| `note` | string |  | Notiz |
+| `correspondence_to` | string: `person`, `representative`, `both` |  | Wer die Post des Kontakts bekommt: person, representative oder both; Standard aus der Art. |
 | `scope` | string: `post`, `legal` |  | post (nur Post) oder legal (vertritt rechtlich); Standard aus der Art. Nur zur Information. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
+| `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |

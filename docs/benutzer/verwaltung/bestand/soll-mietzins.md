@@ -1,0 +1,37 @@
+---
+description: "Soll-Mietzins eines Objekts in atrion erfassen, ändern und die Mietzinse einer Liegenschaft vergleichen, auch für viele Objekte auf einmal."
+---
+
+# Soll-Mietzins
+
+Der Soll-Mietzins sagt, was ein Objekt pro Monat kosten soll: Nettomiete und Nebenkosten, ab einem bestimmten Tag. Er gilt unabhängig davon, ob das Objekt vermietet ist.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**. Eine Fehlerfassung löscht nur ein **atrion Administrator**.
+
+## Schritte
+
+1. Öffne das Objekt unter **Verwaltung › Portfolio › Objekte** und wähle den Reiter **Mietzins**. Du siehst den Soll-Mietzins von heute mit seinen Teilen und darunter alle früheren und künftigen.
+
+    ![Reiter Mietzins eines Objekts](../../../assets/screenshots/soll-mietzins/01-reiter.png)
+
+2. Klicke auf **Neuer Soll-Mietzins**, setze **Gültig ab** und trage die Beträge pro Monat ein. Die Beträge von heute stehen schon da. Mit **Speichern** endet der bisherige Soll-Mietzins am Tag davor.
+
+    ![Neuer Soll-Mietzins](../../../assets/screenshots/soll-mietzins/02-neuer-soll-mietzins.png)
+
+3. **Verwaltung › Portfolio › Mietzinse** zeigt alle Objekte mit Fläche, Nettomiete, Nebenkosten, Bruttomiete und Nettomiete pro m² und Jahr. Nur eine Liegenschaft siehst du über den Knopf **Mietzinse** in der Liegenschaft. Der Filter **Ohne Soll-Mietzins** zeigt, was noch fehlt.
+
+    ![Liste der Mietzinse](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
+
+4. Für mehrere Objekte wählst du die Zeilen aus und klickst auf **Soll-Mietzinse erfassen**. Du trägst je Objekt eine Zeile ein, **Gültig ab** gilt für alle. Es werden alle Zeilen gespeichert oder keine; Zeilen, die du nicht änderst, bleiben, wie sie sind.
+
+    ![Soll-Mietzinse mehrerer Objekte erfassen](../../../assets/screenshots/soll-mietzins/04-mehrere-erfassen.png)
+
+## Hinweise
+
+- An einem Tag gilt höchstens ein Soll-Mietzins. Frühere bleiben erhalten.
+- Einen falschen Betrag oder Tag änderst du im Soll-Mietzins mit **Korrigieren** und nennst den Grund. Ein Rabatt ist ein positiver Betrag und wird abgezogen.
+- Ohne Fläche bleibt der Preis pro m² leer.
+- Pro Durchgang erfasst du bis zu 500 Objekte. Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**; dafür brauchst du in Odoo das Recht zum Exportieren.
+- Über die Schnittstelle: `target_rent_create`, `target_rent_create_many`, `target_rent_end` und `target_rent_correct`.

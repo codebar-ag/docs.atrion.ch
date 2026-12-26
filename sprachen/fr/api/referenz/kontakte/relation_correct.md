@@ -28,8 +28,8 @@ Corrige après coup le type ou les dates d'une relation, avec une note obligatoi
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `correction_note` | string | oui | Pourquoi les données sont corrigées. |
-| `date_end` | date ou null |  | Fin corrigée ; null la fait courir à nouveau. |
-| `date_start` | date |  | Début corrigé. |
-| `end_reason` | Valeur : id ou code (`lifted`, `revoked`, `death`, `separation`, `other`) ou null |  | Motif de fin corrigé. |
 | `relation_type` | Valeur : id ou code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) |  | Type corrigé : id ou code de atrion.master.relation.type. |
+| `date_start` | date |  | Début corrigé. |
+| `date_end` | date ou null |  | Fin corrigée ; null la fait courir à nouveau. |
+| `end_reason` | Valeur : id ou code (`lifted`, `revoked`, `death`, `separation`, `other`) ou null |  | Motif de fin corrigé. |
+| `correction_note` | string | oui | Pourquoi les données sont corrigées. |

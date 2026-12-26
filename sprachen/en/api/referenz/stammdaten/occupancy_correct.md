@@ -28,8 +28,8 @@ Corrects reason, start, planned end or available from of a vacancy captured wron
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `available_from` | date or null |  | Corrected available from; null removes it. |
-| `correction_note` | string | yes | Why the occupancy is corrected. |
+| `vacancy_reason` | Value: id or code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Corrected reason: id or code. |
 | `date_start` | date |  | Corrected first day; the previous occupancy ends the day before. |
 | `planned_end` | date or null |  | Corrected planned end; null removes it. |
-| `vacancy_reason` | Value: id or code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Corrected reason: id or code. |
+| `available_from` | date or null |  | Corrected available from; null removes it. |
+| `correction_note` | string | yes | Why the occupancy is corrected. |

@@ -29,10 +29,10 @@ Changes fields of a relation. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `reference` | string |  | Basis, e.g. KESB decision of 12.02.2027 or power of attorney of 10.05.2024. |
+| `note` | string |  | Note |
 | `correspondence_to` | string: `person`, `representative`, `both` |  | Who gets the post of the contact: person, representative or both; default from the kind. |
+| `scope` | string: `post`, `legal` |  | post (post only) or legal (represents legally); default from the kind. Information only. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `note` | string |  | Note |
-| `reference` | string |  | Basis, e.g. KESB decision of 12.02.2027 or power of attorney of 10.05.2024. |
-| `scope` | string: `post`, `legal` |  | post (post only) or legal (represents legally); default from the kind. Information only. |

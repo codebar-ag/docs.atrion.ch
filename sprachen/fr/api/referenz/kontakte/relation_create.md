@@ -29,13 +29,13 @@ Crée une relation. Avec dry_run, la requête vérifie seulement et renvoie tout
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `contact` | Valeur : id ou code | oui | Le contact représenté, p. ex. la personne sous curatelle : son id. |
-| `correspondence_to` | string: `person`, `representative`, `both` |  | Qui reçoit le courrier du contact : person, representative ou both ; par défaut selon le type. |
-| `date_start` | date |  | Depuis ; par défaut aujourd'hui. |
-| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
-| `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `note` | string |  | Note |
-| `reference` | string |  | Fondement, p. ex. décision de l'APEA du 12.02.2027 ou procuration du 10.05.2024. |
 | `related_contact` | Valeur : id ou code | oui | Le représentant, p. ex. le curateur : son id. |
 | `relation_type` | Valeur : id ou code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) | oui | Type : id ou code de atrion.master.relation.type, p. ex. deputy. |
+| `date_start` | date |  | Depuis ; par défaut aujourd'hui. |
+| `reference` | string |  | Fondement, p. ex. décision de l'APEA du 12.02.2027 ou procuration du 10.05.2024. |
+| `note` | string |  | Note |
+| `correspondence_to` | string: `person`, `representative`, `both` |  | Qui reçoit le courrier du contact : person, representative ou both ; par défaut selon le type. |
 | `scope` | string: `post`, `legal` |  | post (courrier seulement) ou legal (représente juridiquement) ; par défaut selon le type. À titre d'information seulement. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
+| `import_reference` | string |  | Numéro visible dans l'ancien système. |

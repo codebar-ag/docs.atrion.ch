@@ -29,27 +29,27 @@ Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toute
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `buildings` | Liste de object |  | Bâtiments du nouvel immeuble, chacun comme building.create sans property ; les champs d'adresse omis viennent de l'immeuble. Sans bâtiments, un bâtiment avec l'adresse de l'immeuble est créé. |
-| `city` | string | oui | Localité ; pour la Suisse, la localité officielle du NPA. |
-| `country` | Valeur : id ou code |  | Pays : id ou code ISO ; par défaut la Suisse. |
-| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
-| `egrid` | string |  | Identificateur fédéral de l'immeuble au registre foncier (EGRID) : CH et 12 chiffres ; unique. |
+| `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |
+| `mandate` | Valeur : id ou code | oui | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
+| `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
+| `name` | string |  | Nom de l'immeuble ; s'il est omis, « rue numéro ». |
+| `street` | string | oui | Rue. |
 | `house_number` | string |  | Numéro de maison. |
 | `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a. |
+| `zip` | string | oui | NPA. |
+| `city` | string | oui | Localité ; pour la Suisse, la localité officielle du NPA. |
+| `country` | Valeur : id ou code |  | Pays : id ou code ISO ; par défaut la Suisse. |
+| `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) | oui | Type d'immeuble : id ou code de atrion.master.property.type. |
+| `ownership_form` | Valeur : id ou code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Forme de propriété selon le CC : id ou code de atrion.master.ownership.form (sole, co, joint, condominium, building_right). Si elle est omise, atrion la propose d'après les propriétaires actuels et le type de mandat ; null la fait proposer à nouveau. |
+| `egrid` | string |  | Identificateur fédéral de l'immeuble au registre foncier (EGRID) : CH et 12 chiffres ; unique. |
+| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
+| `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA). |
+| `vat_option_end` | date |  | Option pour la TVA jusqu'à ce jour ; vide tant qu'elle dure. |
+| `vat_option_art22` | boolean |  | Option proprement dite selon l'art. 22 LTVA (« echt optiert » dans Rimo R5) ; nécessite vat_option_start. |
+| `vat_option_full` | boolean |  | L'option couvre tout l'immeuble : part de l'impôt préalable 100 % ; nécessite vat_option_start. |
+| `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
+| `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
+| `note` | string |  | Description (HTML). |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `mandate` | Valeur : id ou code | oui | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
-| `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
-| `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |
-| `name` | string |  | Nom de l'immeuble ; s'il est omis, « rue numéro ». |
-| `note` | string |  | Description (HTML). |
-| `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
-| `ownership_form` | Valeur : id ou code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Forme de propriété selon le CC : id ou code de atrion.master.ownership.form (sole, co, joint, condominium, building_right). Si elle est omise, atrion la propose d'après les propriétaires actuels et le type de mandat ; null la fait proposer à nouveau. |
-| `street` | string | oui | Rue. |
-| `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
-| `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) | oui | Type d'immeuble : id ou code de atrion.master.property.type. |
-| `vat_option_art22` | boolean |  | Option proprement dite selon l'art. 22 LTVA (« echt optiert » dans Rimo R5) ; nécessite vat_option_start. |
-| `vat_option_end` | date |  | Option pour la TVA jusqu'à ce jour ; vide tant qu'elle dure. |
-| `vat_option_full` | boolean |  | L'option couvre tout l'immeuble : part de l'impôt préalable 100 % ; nécessite vat_option_start. |
-| `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA). |
-| `zip` | string | oui | NPA. |

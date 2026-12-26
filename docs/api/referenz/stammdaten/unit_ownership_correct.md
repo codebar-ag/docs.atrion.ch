@@ -28,8 +28,8 @@ Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums a
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `correction_note` | string | ja | Warum korrigiert wird. |
-| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
-| `date_start` | date |  | Korrigierter Beginn. |
-| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
 | `share` | number |  | Korrigierter Anteil. |
+| `date_start` | date |  | Korrigierter Beginn. |
+| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
+| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
+| `correction_note` | string | ja | Warum korrigiert wird. |

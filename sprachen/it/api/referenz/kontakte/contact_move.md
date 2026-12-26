@@ -28,14 +28,14 @@ Trasferisce un contatto a un nuovo indirizzo principale a partire da una data. I
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `canton` | integer |  | Id del cantone (res.country.state). |
-| `care_of` | string |  | c/o. |
-| `city` | string | sì | Località. |
-| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `date` | date |  | Giorno del trasloco; predefinito oggi. Il vecchio indirizzo principale termina il giorno prima. |
+| `street` | string | sì | Via. |
 | `house_number` | string |  | Numero civico. |
 | `house_number_suffix` | string |  | Complemento, per esempio a. |
-| `po_box` | string |  | Casella postale. |
-| `street` | string | sì | Via. |
 | `street2` | string |  | Seconda riga dell'indirizzo. |
 | `zip` | string | sì | NPA. |
+| `city` | string | sì | Località. |
+| `canton` | integer |  | Id del cantone (res.country.state). |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
+| `care_of` | string |  | c/o. |
+| `po_box` | string |  | Casella postale. |
