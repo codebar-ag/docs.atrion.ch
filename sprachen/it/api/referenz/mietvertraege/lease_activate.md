@@ -8,7 +8,7 @@ description: "atrion API lease_activate (POST /leases/{id}/activate): Attiva un 
 
 `POST /api/atrion/v1/leases/{id}/activate`
 
-Attiva un contratto in bozza insieme ai contratti collegati ancora in bozza, tutti o nessuno. Restituisce in una volta tutto ciò che manca.
+Attiva un contratto in bozza insieme ai contratti collegati ancora in bozza, tutti o nessuno. Restituisce in una volta tutto ciò che manca. Un contratto già terminato si registra invece con lease.terminate.
 
 | Proprietà | Valore |
 |---|---|

@@ -35,6 +35,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 - An earlier date is possible but needs a justification.
 - While the lease is still running, you take the termination back with **Withdraw termination** and state the reason.
+- If a lease has already ended, for example one from your previous system, enter it as a draft and click **Record as ended**. This also works when the unit is already let again: the lease occupies it only until its last day. If it overlaps with another lease, atrion refuses it and names that lease.
 - If a linked lease goes on alone, both leases show a hint.
 - If the customary termination dates differ, enter them on the property.
 - Under **Management › Leases › Deadlines** you see all upcoming dates: terminated leases, fixed-term leases and the end of minimum terms.

@@ -8,7 +8,7 @@ description: "atrion API lease_activate (POST /leases/{id}/activate): Activates 
 
 `POST /api/atrion/v1/leases/{id}/activate`
 
-Activates a lease in draft together with the linked leases still in draft, all or none. Returns everything that is missing at once.
+Activates a lease in draft together with the linked leases still in draft, all or none. Returns everything that is missing at once. A lease that has already ended is recorded with lease.terminate instead.
 
 | Property | Value |
 |---|---|

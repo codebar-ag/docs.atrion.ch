@@ -35,6 +35,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Una scadenza anteriore è possibile, ma richiede una motivazione.
 - Finché il contratto è in corso, annulli la disdetta con **Ritirare la disdetta** e indichi il motivo.
+- Se un contratto è già terminato, per esempio uno ripreso dal vecchio sistema, registralo come bozza e clicca su **Registra come terminato**. Funziona anche se l'oggetto è già stato riaffittato: il contratto lo occupa solo fino al suo ultimo giorno. Se si sovrappone a un altro contratto, atrion lo rifiuta e indica quale.
 - Se un contratto collegato continua da solo, entrambi i contratti mostrano un avviso.
 - Se le scadenze di disdetta usuali sono diverse, inseriscile sull'immobile.
 - In **Amministrazione › Contratti di locazione › Scadenze** vedi tutte le date in arrivo: contratti disdetti, contratti a tempo determinato e fine delle durate minime.

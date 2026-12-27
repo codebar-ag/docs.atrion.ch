@@ -35,6 +35,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Ein früherer Termin ist möglich, braucht aber eine Begründung.
 - Solange der Vertrag läuft, nimmst du die Kündigung mit **Kündigung zurückziehen** zurück und nennst den Grund.
+- Hat ein Mietvertrag bereits geendet, zum Beispiel aus dem Altsystem, erfasst du ihn als Entwurf und klickst auf **Als beendet erfassen**. Das geht auch, wenn das Objekt schon wieder vermietet ist: Der Vertrag belegt es nur bis zu seinem letzten Tag. Überschneidet er sich mit einem anderen Mietvertrag, lehnt atrion ab und nennt diesen.
 - Läuft ein verknüpfter Vertrag allein weiter, steht an beiden Verträgen ein Hinweis.
 - Weichen die ortsüblichen Kündigungstermine ab, trägst du sie an der Liegenschaft ein.
 - Unter **Verwaltung › Mietverträge › Fristen** siehst du alle kommenden Termine: gekündigte Verträge, befristete Verträge und das Ende von Mindestdauern.

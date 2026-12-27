@@ -8,7 +8,7 @@ description: "atrion API lease_activate (POST /leases/{id}/activate): Aktiviert 
 
 `POST /api/atrion/v1/leases/{id}/activate`
 
-Aktiviert einen Mietvertrag im Entwurf zusammen mit den verknüpften Verträgen im Entwurf, alle oder keinen. Nennt alles, was fehlt, auf einmal.
+Aktiviert einen Mietvertrag im Entwurf zusammen mit den verknüpften Verträgen im Entwurf, alle oder keinen. Nennt alles, was fehlt, auf einmal. Ein Mietvertrag, der bereits geendet hat, wird stattdessen mit lease.terminate erfasst.
 
 | Eigenschaft | Wert |
 |---|---|

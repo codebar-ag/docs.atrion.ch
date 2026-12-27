@@ -8,7 +8,7 @@ description: "atrion API lease_activate (POST /leases/{id}/activate): Active un 
 
 `POST /api/atrion/v1/leases/{id}/activate`
 
-Active un bail en brouillon avec les baux liés encore en brouillon, tous ou aucun. Renvoie en une fois tout ce qui manque.
+Active un bail en brouillon avec les baux liés encore en brouillon, tous ou aucun. Renvoie en une fois tout ce qui manque. Un bail déjà terminé se saisit avec lease.terminate.
 
 | Propriété | Valeur |
 |---|---|
