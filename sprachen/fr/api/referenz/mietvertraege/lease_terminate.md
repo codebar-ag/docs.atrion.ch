@@ -8,7 +8,7 @@ description: "atrion API lease_terminate (POST /leases/{id}/terminate): Résilie
 
 `POST /api/atrion/v1/leases/{id}/terminate`
 
-Résilie un bail actif avec les baux liés indiqués, tous ou aucun : la partie locataire et l'occupation de l'objet prennent fin à date_end. L'auteur de la résiliation, le jour de réception, la formule officielle et le consentement ne peuvent être inconnus ou omis que si date_end est dans le passé, avec une justification. Pour les baux liés qui continuent seuls, voir termination_hint dans la réponse. Annuler avec lease.withdraw_termination.
+Résilie un bail actif avec les baux liés indiqués, tous ou aucun : la partie locataire et l'occupation de l'objet prennent fin à date_end. Un bail en brouillon dont date_end est dans le passé est activé et résilié en une étape : il n'occupe l'objet que de date_start à date_end et peut donc être saisi même si l'objet est reloué depuis ; ce que lease.activate exige est aussi requis. L'auteur de la résiliation, le jour de réception, la formule officielle et le consentement ne peuvent être inconnus ou omis que si date_end est dans le passé, avec une justification. Pour les baux liés qui continuent seuls, voir termination_hint dans la réponse. Annuler avec lease.withdraw_termination.
 
 | Propriété | Valeur |
 |---|---|
