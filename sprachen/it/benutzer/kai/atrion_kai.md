@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.1.0
-quelle: fa929f7
+quelle: 3ae18be
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
