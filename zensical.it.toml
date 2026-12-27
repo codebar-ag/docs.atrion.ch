@@ -116,6 +116,12 @@ nav = [
         { "Numeri esterni di un oggetto" = "benutzer/verwaltung/bestand/externe-nummern.md" },
         { "Finiture e dotazione" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
+      { "Contratti di locazione" = [
+        "benutzer/verwaltung/mietvertraege/index.md",
+        { "App Contratti di locazione" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
+        { "Inserire un contratto di locazione" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
+        { "Conduttore e fideiussione" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+      ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "App Documenti" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

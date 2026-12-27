@@ -15,13 +15,13 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
-| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **PPP** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
+| **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **Contratti di locazione**, **PPP** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
 | **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
 ## Installazione
 
-Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti come moduli propri e li installa tutti: base (amministrazioni, team, diritti), dati di base, contatti e parti, mandati, patrimonio immobiliare e qualità dei dati. Installi solo atrion. La verifica preliminare deve prima essere tutta verde: atrion la controlla da sé durante l'installazione e non si installa finché un punto è rosso. È il passaggio 3 dell'installazione e richiede tra l'altro l'[audit](../administration/audit/audit_trail.md), [Azienda o persona](kontakte-und-parteien/partner_company_manual.md), le app svizzere per i [dati personali](kontakte-und-parteien/l10n_ch_person.md), i [dati aziendali](kontakte-und-parteien/l10n_ch_company.md), gli [indirizzi](kontakte-und-parteien/l10n_ch_address.md), [Località e comuni](../stammdaten/l10n_ch_locality.md) e l'[anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md), oltre ai registri svizzeri per le aziende da ZEFIX e gli edifici dal REA.
+Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti come moduli propri e li installa tutti: base (amministrazioni, team, diritti), dati di base, contatti e parti, mandati, patrimonio immobiliare, contratti di locazione e qualità dei dati. Installi solo atrion. La verifica preliminare deve prima essere tutta verde: atrion la controlla da sé durante l'installazione e non si installa finché un punto è rosso. È il passaggio 3 dell'installazione e richiede tra l'altro l'[audit](../administration/audit/audit_trail.md), [Azienda o persona](kontakte-und-parteien/partner_company_manual.md), le app svizzere per i [dati personali](kontakte-und-parteien/l10n_ch_person.md), i [dati aziendali](kontakte-und-parteien/l10n_ch_company.md), gli [indirizzi](kontakte-und-parteien/l10n_ch_address.md), [Località e comuni](../stammdaten/l10n_ch_locality.md) e l'[anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md), oltre ai registri svizzeri per le aziende da ZEFIX e gli edifici dal REA.
 
 ## Funzioni
 
