@@ -29,9 +29,9 @@ Crea un modello di documento. Con dry_run verifica soltanto e restituisce tutti 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `name` | string | sì | Nome del modello. |
-| `document_type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | sì | Tipo dei documenti che ne nascono. |
+| `document_type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | sì | Tipo dei documenti che ne nascono. |
 | `layout` | string: `letter`, `contract`, `list` |  | Layout: letter (lettera), contract (contratto) o list (elenco). |
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | sì | Tipo di record che lo riempie; fisso dopo il rilascio. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | sì | Tipo di record che lo riempie; fisso dopo il rilascio. |
 | `subject_de` | string |  | Titolo in tedesco; senza, il nome. |
 | `body_de` | string |  | Testo tedesco in HTML. Segnaposto: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; paragrafo mostrato solo se KEY ha un valore o è vero: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Chiavi: document_template.placeholders. |
 | `subject_fr` | string |  | Titolo in francese; senza, il nome. |
@@ -40,3 +40,5 @@ Crea un modello di documento. Con dry_run verifica soltanto e restituisce tutti 
 | `body_it` | string |  | Testo italiano in HTML; se vuoto si usa quello tedesco. |
 | `subject_en` | string |  | Titolo in inglese; senza, il nome. |
 | `body_en` | string |  | Testo inglese in HTML; se vuoto si usa quello tedesco. |
+| `enclosures` | Elenco di Valore: id o codice |  | Allegati che seguono il testo: id di document_enclosure. Il testo li menziona con il segnaposto document.enclosures. |
+| `lease_types` | Elenco di Valore: id o codice (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Per un modello per contratti: i tipi di contratto per cui viene offerto, per id o codice; vuoto: tutti. |

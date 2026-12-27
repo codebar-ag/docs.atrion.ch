@@ -1,0 +1,31 @@
+---
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# contact_set_dispute_note
+
+`POST /api/atrion/v1/contacts/{id}/set_dispute_note`
+
+Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art. 32 al. 3 LPD) : pour des données dont l'exactitude ne peut être prouvée, ou qui doivent être conservées bien que la personne en demande l'effacement.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `contact_set_dispute_note` |
+| Droit | atrion_privacy.group_person_export |
+| Type | écriture |
+| Opération | `contact.set_dispute_note` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `note` | string ou null | oui | Ce que la personne conteste ; null supprime la mention. |

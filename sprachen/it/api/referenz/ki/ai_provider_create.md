@@ -41,3 +41,6 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 | `ocr_model` | string |  | Modello di Mistral che legge scansioni e foto (Document AI): mistral-ocr-latest presso Mistral, presso Azure Foundry il nome della distribuzione, p. es. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Il provider può ricevere valori dei record. Solo con un contratto per il trattamento dei dati su incarico. |
 | `sequence` | integer |  | Sequenza |
+| `recipient_country` | Valore: id o codice |  | Lo Stato in cui il destinatario tratta dati personali; le informazioni su una persona lo indicano. |
+| `recipient_area` | string: `eea_ch`, `open` |  | Quando il destinatario si impegna solo per un'area, o per nessuna. |
+| `recipient_safeguard` | string |  | Ciò che protegge i dati fuori dalla Svizzera, per esempio l'adeguatezza dello Stato (allegato 1 OPDa) o clausole contrattuali tipo. |

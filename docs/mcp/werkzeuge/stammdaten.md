@@ -55,6 +55,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 | `property_read` | lesend | atrion User | Liest eine Liegenschaft über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/property_read.md)) |
 | `property_search` | lesend | atrion User | Sucht Liegenschaften nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/property_search.md)) |
 | `property_update` | schreibend | atrion User | Ändert Felder der Liegenschaft. ([REST](../../api/referenz/stammdaten/property_update.md)) |
+| `property_vat_share` | lesend | atrion User | Optierter Anteil einer Liegenschaft an einem Stichtag für die Vorsteuer, nach Fläche und nach Nettomiete. ([REST](../../api/referenz/stammdaten/property_vat_share.md)) |
 | `street_read` | lesend | atrion User | Liest eine Strasse der Post über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lesend | atrion User | Sucht Strassen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | schreibend | atrion User | Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |

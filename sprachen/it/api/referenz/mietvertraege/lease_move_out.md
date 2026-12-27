@@ -1,0 +1,44 @@
+---
+description: "atrion API lease_move_out (POST /leases/{id}/move_out): Registra la partenza da un contratto disdetto: il giorno della riconsegna e il nuovo indirizzo, …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_move_out
+
+`POST /api/atrion/v1/leases/{id}/move_out`
+
+Registra la partenza da un contratto disdetto: il giorno della riconsegna e il nuovo indirizzo, salvato come indirizzo di corrispondenza con il suo primo giorno presso i contatti del conduttore. Indicato di nuovo, sostituisce l'indirizzo registrato prima.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `lease_move_out` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `lease.move_out` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `date_returned` | date |  | Giorno della riconsegna dell'oggetto, oggi o prima. |
+| `new_address` | object |  | Dove abita il conduttore dopo la partenza. |
+| `new_address.street` | string | sì | Via. |
+| `new_address.house_number` | string |  | Numero civico. |
+| `new_address.house_number_suffix` | string |  | Complemento, per esempio a. |
+| `new_address.street2` | string |  | Seconda riga dell'indirizzo. |
+| `new_address.zip` | string | sì | NPA. |
+| `new_address.city` | string | sì | Località. |
+| `new_address.canton` | integer |  | Id del cantone (res.country.state). |
+| `new_address.country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
+| `new_address.care_of` | string |  | c/o. |
+| `new_address.po_box` | string |  | Casella postale. |
+| `address_from` | date |  | Primo giorno del nuovo indirizzo; predefinito il giorno della riconsegna, altrimenti la fine del contratto. |
+| `contacts` | Elenco di uuid |  | Contatti del conduttore a cui appartiene il nuovo indirizzo; predefinito tutti. |

@@ -1,0 +1,30 @@
+---
+description: "atrion API document_generate_many (POST /op/document.generate_many): Erzeugt bis zu 20 Dokumente auf einmal, alle oder keines, z. B."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_generate_many
+
+`POST /api/atrion/v1/op/document.generate_many`
+
+Erzeugt bis zu 20 Dokumente auf einmal, alle oder keines, z. B. den Mietvertrag einer Wohnung und jenen ihres Parkplatzes. Jeder Datensatz erhält ein eigenes Dokument, wie bei document.generate.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `document_generate_many` |
+| Recht | atrion User |
+| Art | schreibend |
+| Operation | `document.generate_many` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `documents` | Liste von object | ja | Die Dokumente, jedes mit seiner Vorlage und seinem Datensatz. |

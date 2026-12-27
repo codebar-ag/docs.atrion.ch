@@ -27,4 +27,4 @@ Lists the placeholders a template for a kind of record may use.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | yes | Kind of record the template is for. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | yes | Kind of record the template is for. |

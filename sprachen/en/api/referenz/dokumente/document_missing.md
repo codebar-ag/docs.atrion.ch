@@ -28,7 +28,7 @@ Lists the documents that records should have (document_target) and lack, that en
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `record` | object |  | Only this record: a mandate, property or unit. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | yes | Kind of record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
 | `record.id` | string | yes | Id (UUID) of the record. |
 | `mandate` | uuid |  | Only this mandate, with all its records. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Only this status. |

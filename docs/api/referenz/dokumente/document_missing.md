@@ -28,7 +28,7 @@ Listet die Dokumente, die Datensätze haben sollen (document_target) und die feh
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `record` | object |  | Nur dieser Datensatz: ein Mandat, eine Liegenschaft oder ein Objekt. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | ja | Art des Datensatzes. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | ja | Art des Datensatzes. |
 | `record.id` | string | ja | Id (UUID) des Datensatzes. |
 | `mandate` | uuid |  | Nur dieses Mandat, mit allen seinen Datensätzen. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Nur dieser Status. |

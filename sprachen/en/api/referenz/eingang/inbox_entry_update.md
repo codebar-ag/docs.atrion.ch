@@ -30,7 +30,7 @@ Changes fields of an inbox entry. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | string |  | File name with its extension. On update null lets atrion name it again. |
-| `document_type` | Value: id or code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Document type: id or code of atrion.document.type, e.g. termination. |
+| `document_type` | Value: id or code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Document type: id or code of atrion.document.type, e.g. termination. |
 | `mandate` | Value: id or code |  | Mandate. |
 | `property` | Value: id or code |  | Property; its mandate follows. |
 | `building` | Value: id or code |  | Building; its property and mandate follow. |

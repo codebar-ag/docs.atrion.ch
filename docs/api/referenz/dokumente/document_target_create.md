@@ -29,5 +29,5 @@ Legt ein benötigtes Dokument an. Mit dry_run wird nur geprüft, und alle Fehler
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `kind` | string: `mandate`, `property`, `unit` | ja | Art des Datensatzes, der das Dokument haben soll: Mandat, Liegenschaft oder Objekt. |
-| `type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | ja | Dokumentart: Id oder Code von atrion.document.type, z. B. insurance. |
+| `type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | ja | Dokumentart: Id oder Code von atrion.document.type, z. B. insurance. |
 | `notice_days` | integer |  | Tage vor dem Ende der Gültigkeit, ab denen das Dokument als bald ablaufend gilt; Standard 60. |

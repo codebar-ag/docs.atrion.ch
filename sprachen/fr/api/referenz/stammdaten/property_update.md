@@ -53,3 +53,4 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `lease_notice_dates` | string |  | Termes de résiliation usuels du lieu, p. ex. 31.3., 30.9. ; proposés pour les nouveaux baux à la place des termes du type de bail. |

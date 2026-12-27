@@ -55,6 +55,7 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `property_read` | reading | atrion User | Reads one property by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/property_read.md)) |
 | `property_search` | reading | atrion User | Searches properties by filter, free text and sort. ([REST](../../api/referenz/stammdaten/property_search.md)) |
 | `property_update` | writing | atrion User | Changes fields of a property. ([REST](../../api/referenz/stammdaten/property_update.md)) |
+| `property_vat_share` | reading | atrion User | Opted share of a property on a key date for the input tax, by area and by net rent. ([REST](../../api/referenz/stammdaten/property_vat_share.md)) |
 | `street_read` | reading | atrion User | Reads one street of Swiss Post by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | reading | atrion User | Searches streets by filter, free text and sort. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | writing | atrion User | Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |

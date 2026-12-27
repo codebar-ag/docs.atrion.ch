@@ -44,6 +44,8 @@ Modifie des champs de l'objet. Les champs omis restent inchangés.
 | `rooms` | number |  | Pièces par pas de 0.5, p. ex. 3.5. |
 | `area_m2` | number |  | Surface locative en m². |
 | `room_height` | number |  | Hauteur sous plafond en m. |
+| `fit_out_standard` | Valeur : id ou code (`simple`, `average`, `upscale`, `luxury`) |  | Standard d'aménagement : id ou code de atrion.master.fit.out.standard, p. ex. upscale. |
+| `equipment` | Liste de Valeur : id ou code (`dishwasher`, `washing_tower`, `balcony`, `terrace`, `garden_seating`, `lift`, `parquet`, `underfloor_heating`, `fireplace`, `wheelchair`) |  | Équipement, la liste complète : ids ou codes de atrion.master.equipment, p. ex. dishwasher. Filtre : = objets qui l'ont (plusieurs conditions : toutes), in : au moins l'un d'eux. |
 | `ewid` | integer |  | Identificateur fédéral de logement (RegBL), 1 à 999, unique dans le bâtiment ; uniquement pour les types d'objet avec EWID. |
 | `physical_number` | string |  | Numéro physique du logement (RegBL). |
 | `admin_number` | string |  | Numéro administratif du logement (RegBL). |

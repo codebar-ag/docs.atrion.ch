@@ -44,6 +44,8 @@ Creates a unit. With dry_run it only checks and returns all errors.
 | `rooms` | number |  | Rooms in steps of 0.5, e.g. 3.5. |
 | `area_m2` | number |  | Lettable area in m². |
 | `room_height` | number |  | Room height in m. |
+| `fit_out_standard` | Value: id or code (`simple`, `average`, `upscale`, `luxury`) |  | Fit-out standard: id or code of atrion.master.fit.out.standard, e.g. upscale. |
+| `equipment` | List of Value: id or code (`dishwasher`, `washing_tower`, `balcony`, `terrace`, `garden_seating`, `lift`, `parquet`, `underfloor_heating`, `fireplace`, `wheelchair`) |  | Equipment, the complete list: ids or codes of atrion.master.equipment, e.g. dishwasher. Filter: = units that have it (several conditions: all of them), in: at least one of them. |
 | `ewid` | integer |  | Federal dwelling id (GWR), 1 to 999, unique in the building; only for unit types with EWID. |
 | `physical_number` | string |  | Physical dwelling number (GWR). |
 | `admin_number` | string |  | Administrative dwelling number (GWR). |

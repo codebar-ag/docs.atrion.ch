@@ -44,6 +44,8 @@ description: "atrion API unit_update (PATCH /units/{id}): Ändert Felder des Obj
 | `rooms` | number |  | Zimmer in Schritten von 0.5, z. B. 3.5. |
 | `area_m2` | number |  | Vermietbare Fläche in m². |
 | `room_height` | number |  | Raumhöhe in m. |
+| `fit_out_standard` | Wert: Id oder Code (`simple`, `average`, `upscale`, `luxury`) |  | Ausbaustandard: Id oder Code von atrion.master.fit.out.standard, z. B. upscale. |
+| `equipment` | Liste von Wert: Id oder Code (`dishwasher`, `washing_tower`, `balcony`, `terrace`, `garden_seating`, `lift`, `parquet`, `underfloor_heating`, `fireplace`, `wheelchair`) |  | Ausstattung, die vollständige Liste: Ids oder Codes von atrion.master.equipment, z. B. dishwasher. Filter: = Objekte, die es haben (mehrere Bedingungen: alle davon), in: mindestens eines davon. |
 | `ewid` | integer |  | Eidgenössischer Wohnungsidentifikator (GWR), 1 bis 999, eindeutig im Gebäude; nur für Objektarten mit EWID. |
 | `physical_number` | string |  | Physische Wohnungsnummer (GWR). |
 | `admin_number` | string |  | Administrative Wohnungsnummer (GWR). |

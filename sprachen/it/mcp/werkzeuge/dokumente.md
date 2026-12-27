@@ -14,6 +14,7 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_create` | scrittura | atrion User | Crea un documento. ([REST](../../api/referenz/dokumente/document_create.md)) |
 | `document_download` | lettura | atrion User | Restituisce il file di un documento, la versione attuale o quella generata da atrion, in base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | scrittura | atrion User | Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, con il riferimento sulla pagina, il suo tipo e i record a cui appartiene. ([REST](../../api/referenz/dokumente/document_generate.md)) |
+| `document_generate_many` | scrittura | atrion User | Genera fino a 20 documenti in una volta, tutti o nessuno, per es. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
 | `document_link` | scrittura | atrion User | Collega un documento ad altri record del suo mandato, per es. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lettura | atrion User | Elenca i documenti che i record devono avere (document_target) e che mancano, sono scaduti, scadono presto o sono stati richiesti. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lettura | atrion User | Legge un documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_read.md)) |
@@ -29,6 +30,11 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_template_release` | scrittura | atrion Administrator | Rilascia il testo di lavoro di un modello: da ora i documenti nascono da esso. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
 | `document_template_search` | lettura | atrion User | Cerca i modelli di documenti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
 | `document_template_update` | scrittura | atrion User | Modifica campi del modello di documento. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
+| `document_enclosure_archive` | scrittura | atrion Administrator | Archivia un allegato. ([REST](../../api/referenz/dokumente/document_enclosure_archive.md)) |
+| `document_enclosure_create` | scrittura | atrion User | Crea un allegato. ([REST](../../api/referenz/dokumente/document_enclosure_create.md)) |
+| `document_enclosure_read` | lettura | atrion User | Legge un allegato tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_enclosure_read.md)) |
+| `document_enclosure_search` | lettura | atrion User | Cerca gli allegati per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_enclosure_search.md)) |
+| `document_enclosure_update` | scrittura | atrion User | Modifica campi dell'allegato. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | scrittura | atrion Administrator | Archivia un documento richiesto. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | scrittura | atrion Administrator | Crea un documento richiesto. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
 | `document_target_read` | lettura | atrion User | Legge un documento richiesto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_target_read.md)) |

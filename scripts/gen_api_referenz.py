@@ -52,12 +52,17 @@ SEITEN = [
                "Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations)."),
         "it": ("Amministrazioni, team e utenti",
                "Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).")}),
+    ("mietvertraege", ["lease", "lease_tenancy", "rent", "lease_deposit", "lease_guarantee", "lease_termination", "lease_form", "lease_form_duty"], {
+        "de": ("Mietverträge", "Mietverträge erfassen, aktivieren und kündigen, mit Mietpartei, Mietzins, Kaution, Bürgschaft, Mieterspiegel, Fristen und amtlichem Formular."),
+        "en": ("Leases", "Enter, activate and terminate leases, with tenant, rent, deposit, guarantee, rent roll, deadlines and official form."),
+        "fr": ("Baux", "Saisir, activer et résilier des baux, avec partie locataire, loyer, garantie de loyer, cautionnement, état locatif, échéances et formule officielle."),
+        "it": ("Contratti di locazione", "Registrare, attivare e disdire contratti, con conduttore, pigione, garanzia locativa, fideiussione, specchietto locativo, scadenze e modulo ufficiale.")}),
     ("mietzinse", ["target_rent", "reference_rate", "price_index"], {
         "de": ("Mietzinse", "Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise."),
         "en": ("Rents", "Target rents of the units, the reference interest rate and the consumer price index."),
         "fr": ("Loyers", "Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation."),
         "it": ("Pigioni", "Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.")}),
-    ("dokumente", ["document", "document_template", "document_target"], {
+    ("dokumente", ["document", "document_template", "document_enclosure", "document_target"], {
         "de": ("Dokumente und Vorlagen", "Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen."),
         "en": ("Documents and templates", "File, find and download documents, generate them from templates and maintain the templates."),
         "fr": ("Documents et modèles", "Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles."),
@@ -67,6 +72,11 @@ SEITEN = [
         "en": ("Inbox", "Put documents into the inbox, check, file and take them back, and the rules per document type."),
         "fr": ("Entrée", "Déposer des documents dans l'entrée, les vérifier, les classer et les reprendre, avec les règles par type de document."),
         "it": ("Posta in arrivo", "Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli, con le regole per tipo di documento.")}),
+    ("datenschutz", ["privacy_request"], {
+        "de": ("Datenschutz", "Begehren betroffener Personen erfassen, prüfen, beantworten und abschliessen."),
+        "en": ("Data protection", "Record, check, answer and complete the requests of data subjects."),
+        "fr": ("Protection des données", "Saisir, vérifier, traiter et clôturer les demandes des personnes concernées."),
+        "it": ("Protezione dei dati", "Registrare, verificare, evadere e chiudere le richieste delle persone interessate.")}),
     ("ki", ["ai_provider", "ai_use", "ai_usage"], {
         "de": ("KI", "KI-Provider, ihre Verwendungen und der Token-Verbrauch."),
         "en": ("AI", "AI providers, their uses and the token usage."),

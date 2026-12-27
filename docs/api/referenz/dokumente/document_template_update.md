@@ -30,9 +30,9 @@ description: "atrion API document_template_update (PATCH /document_templates/{id
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `name` | string |  | Name der Vorlage. |
-| `document_type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Art der Dokumente, die daraus entstehen. |
+| `document_type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Art der Dokumente, die daraus entstehen. |
 | `layout` | string: `letter`, `contract`, `list` |  | Layout: letter (Brief), contract (Vertrag) oder list (Liste). |
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` |  | Art des Datensatzes, der sie füllt; nach der Freigabe fest. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` |  | Art des Datensatzes, der sie füllt; nach der Freigabe fest. |
 | `subject_de` | string |  | Titel auf Deutsch; ohne ihn der Name. |
 | `body_de` | string |  | Deutscher Text als HTML. Platzhalter: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; Abschnitt, der nur erscheint, wenn KEY einen Wert hat oder zutrifft: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Schlüssel: document_template.placeholders. |
 | `subject_fr` | string |  | Titel auf Französisch; ohne ihn der Name. |
@@ -41,3 +41,5 @@ description: "atrion API document_template_update (PATCH /document_templates/{id
 | `body_it` | string |  | Italienischer Text als HTML; ohne ihn gilt der deutsche. |
 | `subject_en` | string |  | Titel auf Englisch; ohne ihn der Name. |
 | `body_en` | string |  | Englischer Text als HTML; ohne ihn gilt der deutsche. |
+| `enclosures` | Liste von Wert: Id oder Code |  | Beilagen, die dem Text folgen: Ids von document_enclosure. Der Text nennt sie mit dem Platzhalter document.enclosures. |
+| `lease_types` | Liste von Wert: Id oder Code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Bei einer Vorlage für Mietverträge: die Vertragsarten, für die sie angeboten wird, als Id oder Code; leer: alle. |

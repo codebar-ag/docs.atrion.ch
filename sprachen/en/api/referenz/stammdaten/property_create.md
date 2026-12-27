@@ -53,3 +53,4 @@ Creates a property. With dry_run it only checks and returns all errors.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
+| `lease_notice_dates` | string |  | Customary termination dates of the place, e.g. 31.3., 30.9.; proposed for new leases instead of the dates of the lease type. |
