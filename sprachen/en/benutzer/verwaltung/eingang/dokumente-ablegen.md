@@ -1,10 +1,10 @@
 ---
-description: "File documents in the atrion inbox: drag them in, check them in the list Process, recognise them again, file and take back."
+description: "File documents in the atrion inbox: upload them, check them in the list Process, recognise them again, file and take back."
 ---
 
 # File documents
 
-Drag documents into the **Inbox**. atrion reads them. **Process** shows what is ready and where something is missing.
+Upload documents in the **Inbox**. atrion reads them. **Process** shows what is ready and where something is missing.
 
 ## Who can do this
 
@@ -12,11 +12,11 @@ People with the role **atrion Inbox: File**. They file at the mandates they see.
 
 ## Steps
 
-1. Open **Inbox** and drag the files onto **Drag documents here**. Below you see what becomes of them. **Process** takes you to the list.
+1. Open **Inbox** and click **Upload**. Drag the files onto **Drag documents here**, or click it and choose them. Once all of them are uploaded, the window closes and the documents are in the list **Process**.
 
-    ![Drag documents into the inbox](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Upload documents in the inbox](../../../assets/screenshots/dokumente-ablegen/01-hochladen.png)
 
-2. **Inbox › Process** lists all documents that are not filed yet. The **Status** says how far they are. Select the documents with the status **Ready** with the boxes on the left and click **File**.
+2. The list **Process** shows all documents that are not filed yet. The **Status** says how far they are. Select the documents with the status **Ready** with the boxes on the left and click **File**.
 
     ![The list Process with the status of each document](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 

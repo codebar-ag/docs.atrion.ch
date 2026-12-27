@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 7c2b65d
 description: "atrion Entrée : lire les documents reçus, les reconnaître et les classer dans le bon mandat, avec des règles claires de protection des données."
 ---
 
@@ -21,7 +21,7 @@ L’application a besoin des applications [Documents](../dokumente/atrion_docume
 
 | Fonction | Où |
 |---|---|
-| [Classer des documents](dokumente-ablegen.md) | **Entrée** et **Entrée › Traiter** |
+| [Classer des documents](dokumente-ablegen.md) | **Entrée › Traiter** |
 | [Règles de l’entrée](eingang-regeln.md) | **Entrée › Règles** |
 | [Configurer l’entrée](eingang-einrichten.md) | **Entrée › Configuration** et **IA › Utilisations** |
 
