@@ -1,57 +1,67 @@
 ---
 modul: atrion_kai
-version: 20.0.1.0.0
-quelle: 0272daf
-description: "Ce que fait KAI : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
+version: 20.0.1.1.0
+quelle: fa929f7
+description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
-# KAI
+# Kai
 
 Ici, vous interrogez l'expert immobilier d'atrion et vous voyez sur quoi reposent ses réponses.
 
 ## Objectif
 
-Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un avis des défauts ? KAI répond aux questions sur le droit du bail, la propriété par étages, l'administration, la construction et l'estimation en Suisse. Il répond uniquement à partir de son **fichier de connaissances** : lois, arrêts, publications des autorités, manuels et articles spécialisés. Chaque affirmation porte les numéros de ses sources. Si KAI ne trouve rien, il le dit.
+Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un avis des défauts ? Kai répond aux questions sur le droit du bail, la propriété par étages, l'administration, la construction et l'estimation en Suisse. Demandez comme vous parlez : les fautes de frappe et les phrases incomplètes ne gênent pas, et Kai demande des précisions si quelque chose n'est pas clair. Avant de répondre, il cherche à trois endroits :
 
-Les sources récentes et contraignantes comptent plus que les anciennes. Si la loi a changé depuis une source, KAI le signale. KAI ne remplace pas un conseil juridique : vérifiez les points importants dans la source.
+| Où | Quoi |
+|---|---|
+| **Fichier de connaissances** | lois, arrêts, publications des autorités, manuels et articles spécialisés |
+| **Données d'atrion** | mandats, immeubles, unités, baux, locataires et délais que vous pouvez voir vous-même |
+| **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales |
+
+Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit.
+
+Les sources récentes et contraignantes comptent plus que les anciennes. Si la loi a changé depuis une source, Kai le signale. Kai ne remplace pas un conseil juridique : vérifiez les points importants dans la source.
 
 ## Installation
 
-Cherchez *atrion KAI* sous **Apps** et installez-la. Elle dépend de `atrion_ai`. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. KAI a ensuite besoin de deux choses, toutes deux sous **KAI › Configuration** : le fichier de connaissances et un modèle.
+Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. Kai a ensuite besoin de deux choses, toutes deux sous **Kai › Configuration** : le fichier de connaissances et un modèle.
 
 ## Fonctions
 
 | Fonction | Où |
 |---|---|
-| Poser une question et la suivante | **KAI › Questions** |
-| Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **KAI › Questions**, à gauche |
+| Poser une question et la suivante | **Kai › Questions** |
+| Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
 | Copier la réponse ou la marquer **Utile** ou **Pas correct** | sous la réponse |
-| Chercher dans toutes les sources, avec thème, type et date | **KAI › Sources** |
-| Voir ce qui a été demandé et ce qui est resté sans réponse | **KAI › Journal** |
-| Choisir le modèle et remplacer le fichier de connaissances | **KAI › Configuration** |
+| Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
+| Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
+| Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
 
-D'une source, KAI montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
+D'une source, Kai montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
 
-Des assistants IA comme Claude peuvent interroger KAI par [MCP](../../mcp/index.md), avec les mêmes sources.
+Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.md), avec les mêmes sources.
 
 ## Paramètres
 
-| Paramètre sous **KAI › Configuration** | Signification |
+| Paramètre sous **Kai › Configuration** | Signification |
 |---|---|
 | **Modèle** | Le modèle de chat qui rédige les réponses. Vous choisissez parmi les modèles de vos fournisseurs d'IA qui peuvent recevoir des données personnelles. |
 | **Poser des questions** | **Toutes les personnes ayant accès à atrion** ou **Seulement l'administration atrion** |
-| **KAI par MCP** | Si des assistants IA peuvent interroger KAI |
+| **Données d'atrion** | Si Kai consulte des données, avec les droits de la personne qui demande. Il lit seulement et ne change rien. |
+| **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche. |
+| **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
 | **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Il remplace l'actuel ; si atrion ne peut pas le lire, l'actuel reste. |
 
 Le fichier de connaissances est chiffré. Sans la clé sur le serveur, il ne s'ouvre pas.
 
 ## Droits
 
-Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans KAI, vous ne voyez que vos propres questions. Seul **atrion Administrator** voit la configuration.
+Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seul **atrion Administrator** voit la configuration.
 
-L'audit consigne tout ce qui se passe avec KAI, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les recherches et les sources ouvertes. **KAI › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
+L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 
-Avec une question, la question et les passages trouvés partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. N'écrivez pas de noms de locataires dans une question si elle n'en a pas besoin.
+Avec une question, la question, les passages trouvés et les données consultées partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. Une recherche sur internet est transmise au moteur de recherche du fournisseur. Kai n'envoie pas de termes de recherche contenant le nom d'un contact ou une adresse.

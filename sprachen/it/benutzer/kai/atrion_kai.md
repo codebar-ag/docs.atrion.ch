@@ -1,57 +1,67 @@
 ---
 modul: atrion_kai
-version: 20.0.1.0.0
-quelle: 0272daf
-description: "Che cosa fa KAI: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
+version: 20.0.1.1.0
+quelle: fa929f7
+description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
-# KAI
+# Kai
 
 Qui chiedi all'esperto immobiliare di atrion e vedi su che cosa si basano le sue risposte.
 
 ## Scopo
 
-Quanto può essere alta una cauzione? Quale termine vale per la notifica dei difetti? KAI risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Risponde solo dal suo **file delle conoscenze**: leggi, sentenze, pubblicazioni delle autorità, manuali e articoli specialistici. Ogni affermazione porta i numeri delle sue fonti. Se KAI non trova nulla, lo dice.
+Quanto può essere alta una cauzione? Quale termine vale per la notifica dei difetti? Kai risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Chiedi come parli: errori di battitura e frasi a metà non disturbano, e Kai chiede precisazioni se qualcosa non è chiaro. Prima di rispondere cerca in tre posti:
 
-Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cambiata dopo una fonte, KAI lo segnala. KAI non sostituisce una consulenza legale: verifica i punti importanti nella fonte.
+| Dove | Che cosa |
+|---|---|
+| **File delle conoscenze** | leggi, sentenze, pubblicazioni delle autorità, manuali e articoli specialistici |
+| **Dati di atrion** | mandati, immobili, unità, contratti di locazione, inquilini e termini che puoi vedere tu stesso |
+| **Internet** | se il resto non basta, per esempio per i tassi attuali o i moduli cantonali |
+
+Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice.
+
+Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cambiata dopo una fonte, Kai lo segnala. Kai non sostituisce una consulenza legale: verifica i punti importanti nella fonte.
 
 ## Installazione
 
-Cerca *atrion KAI* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Poi KAI ha bisogno di due cose, entrambe sotto **KAI › Configurazione**: il file delle conoscenze e un modello.
+Cerca *atrion Kai* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Poi Kai ha bisogno di due cose, entrambe sotto **Kai › Configurazione**: il file delle conoscenze e un modello.
 
 ## Funzioni
 
 | Funzione | Dove |
 |---|---|
-| Fare una domanda e continuare | **KAI › Domande** |
-| Ritrovare domande per numero o parola, archiviarle e ripristinarle | **KAI › Domande**, a sinistra |
+| Fare una domanda e continuare | **Kai › Domande** |
+| Ritrovare domande per numero o parola, archiviarle e ripristinarle | **Kai › Domande**, a sinistra |
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
 | Copiare la risposta o segnarla come **Utile** o **Non corretto** | sotto la risposta |
-| Cercare in tutte le fonti, con tema, tipo e data | **KAI › Fonti** |
-| Vedere cosa è stato chiesto e cosa è rimasto aperto | **KAI › Registro** |
-| Scegliere il modello e sostituire il file delle conoscenze | **KAI › Configurazione** |
+| Vedere le fonti per tipo e tema, o cercarvi | **Kai › Fonti** |
+| Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
+| Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
 
-Di una fonte KAI mostra brevi citazioni, mai il documento intero. Se è pubblicata sul web, un link porta all'originale.
+Di una fonte Kai mostra brevi citazioni, mai il documento intero. Se è pubblicata sul web, un link porta all'originale.
 
-Assistenti IA come Claude possono interrogare KAI tramite [MCP](../../mcp/index.md), con le stesse fonti.
+Assistenti IA come Claude possono interrogare Kai tramite [MCP](../../mcp/index.md), con le stesse fonti.
 
 ## Impostazioni
 
-| Impostazione sotto **KAI › Configurazione** | Significato |
+| Impostazione sotto **Kai › Configurazione** | Significato |
 |---|---|
 | **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi fornitori di IA che possono ricevere dati personali. |
 | **Fare domande** | **Tutte le persone con accesso ad atrion** o **Solo l'amministrazione atrion** |
-| **KAI tramite MCP** | Se gli assistenti IA possono interrogare KAI |
+| **Dati di atrion** | Se Kai consulta dati, con i diritti della persona che chiede. Legge soltanto e non modifica nulla. |
+| **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il fornitore addebita ogni ricerca. |
+| **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
 | **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Sostituisce quello attuale; se atrion non può leggerlo, resta quello attuale. |
 
 Il file delle conoscenze è cifrato. Senza la chiave sul server non si apre.
 
 ## Diritti
 
-Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In KAI vedi solo le tue domande. Solo **atrion Administrator** vede la configurazione.
+Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Solo **atrion Administrator** vede la configurazione.
 
-L'audit registra tutto ciò che accade con KAI, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, le ricerche e le fonti aperte. **KAI › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
+L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 
-Con una domanda, la domanda e i passaggi trovati vanno al fornitore scelto. Finché non è scelto un modello, non esce nulla. Non scrivere nomi di inquilini in una domanda se non servono.
+Con una domanda, la domanda, i passaggi trovati e i dati consultati vanno al fornitore scelto. Finché non è scelto un modello, non esce nulla. Una ricerca in internet passa al motore di ricerca del fornitore. Kai non invia termini di ricerca con il nome di un contatto o un indirizzo.
