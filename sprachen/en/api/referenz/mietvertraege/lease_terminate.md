@@ -8,7 +8,7 @@ description: "atrion API lease_terminate (POST /leases/{id}/terminate): Terminat
 
 `POST /api/atrion/v1/leases/{id}/terminate`
 
-Terminates an active lease, with the linked leases given, all or none: its tenant and the occupancy of the unit end on date_end. Who terminated, day of receipt, official form and consent can be not known or left out only when date_end is in the past, with a justification. See termination_hint of the answer for linked leases that go on alone. Undo it with lease.withdraw_termination.
+Terminates an active lease, with the linked leases given, all or none: its tenant and the occupancy of the unit end on date_end. A lease in draft whose date_end is in the past is activated and terminated in one step: it occupies the unit only from date_start to date_end, so it can be recorded although the unit is let again since; what lease.activate requires is required too. Who terminated, day of receipt, official form and consent can be not known or left out only when date_end is in the past, with a justification. See termination_hint of the answer for linked leases that go on alone. Undo it with lease.withdraw_termination.
 
 | Property | Value |
 |---|---|

@@ -8,7 +8,7 @@ description: "atrion API lease_terminate (POST /leases/{id}/terminate): Disdice 
 
 `POST /api/atrion/v1/leases/{id}/terminate`
 
-Disdice un contratto attivo con i contratti collegati indicati, tutti o nessuno: il conduttore e l'occupazione dell'oggetto terminano a date_end. Chi ha dato la disdetta, il giorno della ricezione, il modulo ufficiale e il consenso possono essere ignoti o omessi solo se date_end è nel passato, con una giustificazione. Per i contratti collegati che proseguono da soli, vedere termination_hint nella risposta. Annullare con lease.withdraw_termination.
+Disdice un contratto attivo con i contratti collegati indicati, tutti o nessuno: il conduttore e l'occupazione dell'oggetto terminano a date_end. Un contratto in bozza il cui date_end è nel passato viene attivato e disdetto in un solo passo: occupa l'oggetto solo da date_start a date_end, quindi si può registrare anche se l'oggetto è stato nel frattempo riaffittato; è richiesto anche ciò che richiede lease.activate. Chi ha dato la disdetta, il giorno della ricezione, il modulo ufficiale e il consenso possono essere ignoti o omessi solo se date_end è nel passato, con una giustificazione. Per i contratti collegati che proseguono da soli, vedere termination_hint nella risposta. Annullare con lease.withdraw_termination.
 
 | Proprietà | Valore |
 |---|---|
