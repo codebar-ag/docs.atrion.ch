@@ -1,5 +1,5 @@
 ---
-description: "The Data Checks app: atrion checks contacts, bank accounts, addresses and buildings in the background and lists what someone should look at."
+description: "The Data Checks app: atrion checks contacts, bank accounts, addresses, buildings and leases in the background and lists what someone should look at."
 ---
 
 # Data Checks
@@ -29,6 +29,9 @@ atrion checks your data in the background, for example addresses against the str
 | Buildings and units | **Units** | Rooms or area different from the dwelling in the GWR. | GWR |
 | Buildings and units | **EGRID** | EGRID of the property missing or different from the official cadastral survey. | GWR |
 | Buildings and units | **Value quotas** | Condominium properties whose value quotas of the units do not add up to 1000 ‰. | |
+| Leases | **Definitive rent** | Active leases without a rent, or with a provisional one only. | |
+| Leases | **Basis of the rent** | Reference interest rate, index or cost level missing. | |
+| Leases | **Fixed term over** | The fixed term is over, without a termination and without a later lease of the unit. A draft counts as a later lease. | |
 | Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
 | Contacts | **Possible duplicates** | Contacts with the same name and the same address. | |
