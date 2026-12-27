@@ -1,10 +1,10 @@
 ---
-description: "Archiviare documenti nella posta in arrivo di atrion: trascinarli, verificarli nell'elenco Elabora, riconoscerli di nuovo e archiviarli."
+description: "Archiviare documenti nella posta in arrivo di atrion: caricarli, verificarli nell'elenco Elabora, riconoscerli di nuovo e archiviarli."
 ---
 
 # Archiviare documenti
 
-Trascina i documenti nella **Posta in arrivo**. atrion li legge. Sotto **Elabora** vedi cosa è pronto e dove manca qualcosa.
+Carica i documenti nella **Posta in arrivo**. atrion li legge. Sotto **Elabora** vedi cosa è pronto e dove manca qualcosa.
 
 ## Chi può farlo
 
@@ -12,11 +12,11 @@ Le persone con il ruolo **atrion Posta in arrivo: archiviare**. Archiviano nei m
 
 ## Passaggi
 
-1. Apri **Posta in arrivo** e trascina i file su **Trascina qui i documenti**. Sotto vedi che cosa ne è. Con **Elabora** arrivi all'elenco.
+1. Apri **Posta in arrivo** e fai clic su **Carica**. Trascina i file su **Trascina qui i documenti**, oppure fai clic lì e sceglili. Quando sono tutti caricati, la finestra si chiude e i documenti sono nell'elenco **Elabora**.
 
-    ![Trascinare documenti nella posta in arrivo](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Caricare documenti nella posta in arrivo](../../../assets/screenshots/dokumente-ablegen/01-hochladen.png)
 
-2. Sotto **Posta in arrivo › Elabora** ci sono tutti i documenti non ancora archiviati. Lo **Stato** dice a che punto sono. Seleziona i documenti con lo stato **Pronto** con le caselle a sinistra e fai clic su **Archivia**.
+2. Nell'elenco **Elabora** ci sono tutti i documenti non ancora archiviati. Lo **Stato** dice a che punto sono. Seleziona i documenti con lo stato **Pronto** con le caselle a sinistra e fai clic su **Archivia**.
 
     ![L'elenco Elabora con lo stato di ogni documento](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 

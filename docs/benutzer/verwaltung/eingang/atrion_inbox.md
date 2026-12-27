@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 7c2b65d
 description: "atrion Eingang: eingehende Dokumente lesen, erkennen und am richtigen Mandat ablegen, mit klaren Regeln für den Datenschutz."
 ---
 
@@ -21,7 +21,7 @@ Die App braucht die Apps [Dokumente](../dokumente/atrion_documents.md) und [KI](
 
 | Funktion | Wo |
 |---|---|
-| [Dokumente ablegen](dokumente-ablegen.md) | **Eingang** und **Eingang › Verarbeiten** |
+| [Dokumente ablegen](dokumente-ablegen.md) | **Eingang › Verarbeiten** |
 | [Regeln für den Eingang](eingang-regeln.md) | **Eingang › Regeln** |
 | [Eingang einrichten](eingang-einrichten.md) | **Eingang › Konfiguration** und **KI › Verwendungen** |
 

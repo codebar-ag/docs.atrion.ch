@@ -1552,9 +1552,11 @@ def eingang_dokument(a, name, zustand="check"):
 @seite
 def dokumente_ablegen(a):
     p = a.neu()
-    a.gehe("/odoo/atrion-inbox", ".o_atrion_inbox_drop"); a.ruhe(800)
-    a.bild("dokumente-ablegen", 1, "eingang")
     a.gehe("/odoo/atrion-inbox-entry", ".o_list_view .o_data_row"); a.ruhe(800)
+    p.locator(".o_atrion_inbox_upload").click()
+    p.locator(".modal .o_atrion_inbox_drop").wait_for(); a.ruhe(800)
+    a.bild("dokumente-ablegen", 1, "hochladen")
+    p.locator(".modal .btn-close").click(); a.ruhe(400)
     a.bild("dokumente-ablegen", 2, "verarbeiten")
     eingang_dokument(a, "Kündigung.pdf")
     p.locator("[data-field=party_id]").hover(); a.ruhe(400)

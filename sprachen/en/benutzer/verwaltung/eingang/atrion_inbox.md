@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 7c2b65d
 description: "atrion Inbox: read incoming documents, recognise them and file them at the right mandate, with clear rules for data protection."
 ---
 
@@ -21,7 +21,7 @@ The app needs the apps [Documents](../dokumente/atrion_documents.md) and [AI](..
 
 | Feature | Where |
 |---|---|
-| [File documents](dokumente-ablegen.md) | **Inbox** and **Inbox › Process** |
+| [File documents](dokumente-ablegen.md) | **Inbox › Process** |
 | [Rules for the inbox](eingang-regeln.md) | **Inbox › Rules** |
 | [Set up the inbox](eingang-einrichten.md) | **Inbox › Configuration** and **AI › Uses** |
 
