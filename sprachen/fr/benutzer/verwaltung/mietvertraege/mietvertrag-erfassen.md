@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Étapes
 
-1. Ouvrez **Gérance › Baux** et cliquez sur **Nouveau**. Choisissez l'**Objet**, le **Locataire** et le **Début du bail**. Pour une durée déterminée, indiquez **Durée déterminée jusqu'au**. Enregistrez avec **Enregistrer** : le bail a maintenant un numéro et reste un brouillon.
+1. Ouvrez **Gérance › Baux › Baux** et cliquez sur **Nouveau**. Choisissez l'**Objet**, le **Locataire** et le **Début du bail**. Pour une durée déterminée, indiquez **Durée déterminée jusqu'au**. Enregistrez avec **Enregistrer** : le bail a maintenant un numéro et reste un brouillon.
 
     ![Bail en brouillon](../../../assets/screenshots/mietvertrag-erfassen/01-entwurf.png)
 
@@ -31,6 +31,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 ## Remarques
 
 - S'il manque quelque chose lors de l'activation, atrion affiche tout en une fois.
+- À l'activation, la vacance de l'objet se termine la veille du début du bail. Si l'objet est déjà loué, atrion indique le bail existant.
 - Le numéro se compose du numéro de l'objet et d'un numéro courant : **12/101-3** est le troisième bail de l'objet 12/101. Il n'est jamais réattribué.
 - Dès **Actif**, l'objet, le type de bail et le début du bail sont verrouillés. Vous les modifiez avec **Modifier les données de base** en indiquant le motif.
 - Lors de l'activation, le bail reprend la désignation, les locaux annexes et l'usage commun [de l'objet](../bestand/objekt-mietvertrag.md). Les modifications ultérieures de l'objet ne changent pas le bail, sauf si vous cliquez sur **Reprendre à nouveau de l'objet**.

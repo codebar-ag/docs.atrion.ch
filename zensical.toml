@@ -118,6 +118,8 @@ nav = [
         { "App Mietverträge" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
         { "Mietvertrag erfassen" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
         { "Mietpartei und Bürgschaft" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+        { "Mietzins" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
+        { "Mietzinsbasis" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
       ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",

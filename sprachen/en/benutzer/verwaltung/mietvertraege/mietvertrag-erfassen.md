@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Steps
 
-1. Open **Management › Leases** and click **New**. Choose the **Unit**, the **Tenant** and the **Start of the lease**. For a fixed term, set **Fixed term until**. Save with **Save**: the lease now has a number and is a draft.
+1. Open **Management › Leases › Leases** and click **New**. Choose the **Unit**, the **Tenant** and the **Start of the lease**. For a fixed term, set **Fixed term until**. Save with **Save**: the lease now has a number and is a draft.
 
     ![Lease in draft](../../../assets/screenshots/mietvertrag-erfassen/01-entwurf.png)
 
@@ -31,6 +31,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 ## Notes
 
 - If something is missing on activation, atrion shows everything at once.
+- On activation, the vacancy of the unit ends on the day before the lease starts. If the unit is already let, atrion names the existing lease.
 - The number consists of the number of the unit and a running number: **12/101-3** is the third lease of unit 12/101. It is never given twice.
 - From **Active** on, unit, lease type and start of the lease are locked. You change them with **Change master data** and state the reason.
 - On activation the lease takes over the name, ancillary rooms and shared use [from the unit](../bestand/objekt-mietvertrag.md). Later changes to the unit do not change the lease, unless you click **Take over from the unit again**.

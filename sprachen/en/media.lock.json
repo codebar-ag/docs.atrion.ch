@@ -808,20 +808,35 @@
     }
   },
   "mietpartei": {
-    "eingabe": "e35d075baee68483e8737a534062ffd461fc059a5610199356338074c4981de5",
+    "eingabe": "f47fe55e09b592b777d8de97c4b572df1029a9fb248db035327f3c71a2d78b12",
     "screenshots": {
-      "01-reiter.png": "9600a53f2560857cf2040e29652d3754905dee48d9e1b5263f8e28c9082f675a",
-      "02-wechsel.png": "27267607fca8eebb150a45b68384d54e1ef872b8e46ca1457847281b9378bb47",
-      "03-buergschaft.png": "d9180aa75f5f4607f1586d2b8185afad7cfac0a5c20497fb312254b6749ef40b"
+      "01-reiter.png": "2756fa634700876108da453a5205cde878758ad839547c8ad9d462c3d8398451",
+      "02-wechsel.png": "5e502f760ca86ed9fccca30c65e99c6fa007d5a13dc1ad8567e0dbe28638393e",
+      "03-buergschaft.png": "98a9dafac7961afed42c3064cfa4be7f3a620f9c93002c2219447b7af707ce9e"
     }
   },
   "mietvertrag-erfassen": {
-    "eingabe": "00a97c0acebca33ac63b36339c12ab0943a671b67b0abbcd815fbe2f5dba8cfa",
+    "eingabe": "126049a0edc545252171870eb3f01ff05363bf040327e2f21444a344e4c6ea1a",
     "screenshots": {
-      "01-entwurf.png": "ecd380a452cba410c6bb87abac5b7f50ea51260110e025dc67c21c4b692eaa55",
-      "02-konditionen.png": "4036e31565360322337009276d9cfbea84020db369c66a4bc2a5da3d9a391549",
-      "03-verknuepft.png": "c37045949b2c1144bbfc1594d2cc8b721840fcfb566703d6de64ad5702f6d4b8",
-      "04-aktiv.png": "11cc18afaa5e5b99fc273f92390ad0ee40b1e466509730dba9066ef5c4ae1f65"
+      "01-entwurf.png": "c24fca73bc5d6f7fe12f633936c13cee493ff1837791dea8f8311e0ee47bd5a5",
+      "02-konditionen.png": "3691e6294cc49ef14297a161447f17434a0bdb34c90c707420a5542bd5a3bc96",
+      "03-verknuepft.png": "4dfe09558b235231a2129f9b3d5c49e7110255820e9831d47630f90712e25513",
+      "04-aktiv.png": "6d0f33ddac91315c4cce1a4acbbdb899ae11beec3f26f14692f5026ef7006d9d"
+    }
+  },
+  "mietzins": {
+    "eingabe": "bcdc6a29127c7b9051325c78b679d10449e202da432edc46380a9f63c6b59742",
+    "screenshots": {
+      "01-reiter.png": "a790d1b2dd0aa59af2ac0ef7512d7641cc680be317db229d07a140c78357a85e",
+      "02-neuer-mietzins.png": "21fcbb11b79437472d4054c4cc6b0a132595c56377d43c79f1895d18bb8985f8",
+      "03-definitiv.png": "aa4b10716c742e8e38ba75072599e0ac9b8fe648f789582cf7fc2e04ffa1a806"
+    }
+  },
+  "mietzinsbasis": {
+    "eingabe": "da8459321c649452512d59534a909fb2210e3b5a52abb8a4eab9439231921dcb",
+    "screenshots": {
+      "01-basis.png": "645e9e4071dc49e7b26b8bb7408bef5f6e84ce63d7f0c50865e3c31e1ed4f4ec",
+      "02-liste.png": "17e424af2705f956ad0fe90b3441527b166f959fdc152fcfd8da8d3aaf6f1707"
     }
   },
   "oauth-client-anlegen": {

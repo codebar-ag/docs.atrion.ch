@@ -682,3 +682,17 @@
   sichten:
   - atrion_contracts.view_lease_form_tenant
   screenshots: assets/screenshots/mietpartei
+- funktion: mietvertraege.mietzins
+  seite: benutzer/verwaltung/mietvertraege/mietzins
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_form_rents
+  - atrion_contracts.view_lease_rent_wizard_form
+  screenshots: assets/screenshots/mietzins
+- funktion: mietvertraege.mietzinsbasis
+  seite: benutzer/verwaltung/mietvertraege/mietzinsbasis
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_rent_form_basis
+  - atrion_contracts.view_lease_rent_basis_list
+  screenshots: assets/screenshots/mietzinsbasis
