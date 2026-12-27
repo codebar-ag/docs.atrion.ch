@@ -113,6 +113,12 @@ nav = [
         { "Externe Nummern eines Objekts" = "benutzer/verwaltung/bestand/externe-nummern.md" },
         { "Ausbau und Ausstattung" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
+      { "Mietverträge" = [
+        "benutzer/verwaltung/mietvertraege/index.md",
+        { "App Mietverträge" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
+        { "Mietvertrag erfassen" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
+        { "Mietpartei und Bürgschaft" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+      ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "App Dokumente" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

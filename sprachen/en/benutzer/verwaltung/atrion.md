@@ -15,13 +15,13 @@ With atrion you take the mandates of your management company from draft to archi
 
 | App on the home page | What it contains |
 |---|---|
-| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units), **Condominiums** (properties in condominium ownership and owners of the units), **Contacts** (contacts and parties) and **Settings** |
+| **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units), **Leases**, **Condominiums** (properties in condominium ownership and owners of the units), **Contacts** (contacts and parties) and **Settings** |
 | **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates, parties and the portfolio, in alphabetical order, and under **Registers** the official Swiss directories |
 
 ## Installation
 
-Search for *atrion* under **Apps** and install it. atrion brings its areas as modules of their own and installs them all: foundation (management units, teams, rights), master data, contacts and parties, mandates, portfolio and data checks. You only install atrion. The pre-check must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the setup and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md), plus the Swiss registers for companies from ZEFIX and buildings from the GWR.
+Search for *atrion* under **Apps** and install it. atrion brings its areas as modules of their own and installs them all: foundation (management units, teams, rights), master data, contacts and parties, mandates, portfolio, leases and data checks. You only install atrion. The pre-check must be entirely green first: atrion checks this itself during installation and does not install as long as one item is red. It is step 3 of the setup and needs, among others, the [audit](../administration/audit/audit_trail.md), [Company or person](kontakte-und-parteien/partner_company_manual.md), the Swiss apps for [personal data](kontakte-und-parteien/l10n_ch_person.md), [company data](kontakte-und-parteien/l10n_ch_company.md), [addresses](kontakte-und-parteien/l10n_ch_address.md), [Localities and municipalities](../stammdaten/l10n_ch_locality.md) and the [bank master](../stammdaten/l10n_ch_bank_master.md), plus the Swiss registers for companies from ZEFIX and buildings from the GWR.
 
 ## Features
 

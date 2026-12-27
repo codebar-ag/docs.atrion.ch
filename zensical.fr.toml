@@ -116,6 +116,12 @@ nav = [
         { "Numéros externes d'un objet" = "benutzer/verwaltung/bestand/externe-nummern.md" },
         { "Aménagement et équipement" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
+      { "Baux" = [
+        "benutzer/verwaltung/mietvertraege/index.md",
+        { "App Baux" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
+        { "Saisir un bail" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
+        { "Locataire et cautionnement" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+      ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "Application Documents" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

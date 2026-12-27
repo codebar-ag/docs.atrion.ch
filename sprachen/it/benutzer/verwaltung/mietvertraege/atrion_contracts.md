@@ -1,0 +1,44 @@
+---
+modul: atrion_contracts
+version: 20.0.1.0.0
+quelle: e6a26f5
+description: "L'app Contratti di locazione di atrion: un contratto per oggetto con conduttore, condizioni, contratti collegati e fideiussioni."
+---
+
+# App Contratti di locazione
+
+I contratti di locazione a partire dalla bozza, con conduttore, condizioni, fideiussione e contratti collegati.
+
+## Scopo
+
+L'app gestisce ogni contratto di locazione di un mandato con tutto ciò che ne fa parte. Nessun oggetto ha due contratti nello stesso momento e la storia resta tracciabile.
+
+## Installazione
+
+L'app è inclusa in [atrion](../atrion.md), non la installi separatamente.
+
+## Funzioni
+
+| Funzione | Dove |
+|---|---|
+| [Inserire un contratto di locazione](mietvertrag-erfassen.md) | **Amministrazione › Contratti di locazione** |
+| [Conduttore e fideiussione](mietpartei.md) | Scheda **Conduttore** del contratto |
+
+Il pulsante **Contratti di locazione** su mandato, immobile, oggetto e contatto apre i contratti corrispondenti.
+
+I programmi collegati e gli assistenti IA lavorano con gli stessi contratti e diritti tramite l'[API atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
+
+## Impostazioni
+
+L'app non ha impostazioni proprie. I tipi di contratto si trovano sotto **Dati di base › Patrimonio immobiliare › Tipi di contratto**. L'elenco è bloccato, perché atrion ne ricava i termini.
+
+## Diritti
+
+Chi vede un mandato vede i suoi contratti di locazione.
+
+| Compito | atrion User | atrion Administrator |
+|---|---|---|
+| Vedere, inserire e attivare i contratti | sì | sì |
+| Cambiare conduttore, gestire le fideiussioni | sì | sì |
+| Correggere un cambio di conduttore | no | sì |
+| Archiviare i contratti, eliminare un inserimento errato | no | sì |
