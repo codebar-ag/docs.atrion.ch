@@ -1,0 +1,15 @@
+---
+description: "Mietverträge in atrion: Verträge erfassen und aktivieren, Einstellplätze verknüpfen, Mietpartei und Bürgschaft führen."
+---
+
+# Mietverträge
+
+Ein Mietvertrag verbindet genau ein Objekt mit genau einer Mietpartei. Aus ihm weiss atrion, wer wo mietet, seit wann und zu welchen Konditionen.
+
+Eine Wohnung und ihr Einstellplatz sind zwei Verträge. Der Vertrag des Einstellplatzes ist mit dem **Hauptvertrag** der Wohnung verknüpft und hat dieselbe Mietpartei.
+
+<div class="atrion-karten" markdown>
+[**App Mietverträge** Was die App kann, Installation, Einstellungen und Rechte.](atrion_contracts.md)
+[**Mietvertrag erfassen** Objekt, Mietpartei und Konditionen erfassen und den Vertrag aktivieren.](mietvertrag-erfassen.md)
+[**Mietpartei und Bürgschaft** Wer mietet, wer haftet, wohin die Post geht und was bei einem Wechsel gilt.](mietpartei.md)
+</div>

@@ -116,6 +116,12 @@ nav = [
         { "External numbers of a unit" = "benutzer/verwaltung/bestand/externe-nummern.md" },
         { "Fit-out and equipment" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
+      { "Leases" = [
+        "benutzer/verwaltung/mietvertraege/index.md",
+        { "Leases app" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
+        { "Record a lease" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
+        { "Tenant and guarantee" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+      ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "Documents app" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

@@ -667,3 +667,18 @@
 - seite: entwickler/aufbau
 - seite: entwickler/datenmodell
 - seite: entwickler/apps
+- funktion: modul.atrion_contracts
+  seite: benutzer/verwaltung/mietvertraege/atrion_contracts
+  modul: atrion_contracts
+- funktion: mietvertraege.mietvertrag-erfassen
+  seite: benutzer/verwaltung/mietvertraege/mietvertrag-erfassen
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_form
+  screenshots: assets/screenshots/mietvertrag-erfassen
+- funktion: mietvertraege.mietpartei
+  seite: benutzer/verwaltung/mietvertraege/mietpartei
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_form_tenant
+  screenshots: assets/screenshots/mietpartei
