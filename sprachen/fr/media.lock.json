@@ -807,6 +807,23 @@
       "sha256": "52f36b37c270cccc2aa080c3e47b29849fb33b015641db2b8ff79059b77a028a"
     }
   },
+  "mietpartei": {
+    "eingabe": "4366de07875560f679f83dd822c40ba2670c441971456cb4e8f94067ae754d92",
+    "screenshots": {
+      "01-reiter.png": "27c5498f512ff68d9040332b1bb746efb3b3ffe0c0a82e8b0405925c1910a28b",
+      "02-wechsel.png": "0074276f02aa944de4ed1dfd4a4c623c79c872e443bc5a732aaa15059b4f7b50",
+      "03-buergschaft.png": "3db9c275d79571c761eae398e27c5ba6c826cecfa6f48ced94d145145519630b"
+    }
+  },
+  "mietvertrag-erfassen": {
+    "eingabe": "4c17d3c33d3eff3d1be6a8f64b426ebdd3ce88ad2a8125d241c08dd607abf251",
+    "screenshots": {
+      "01-entwurf.png": "4283c8beacfc80fc972d22943dc02d4656dca99ff50c33f3bdf92e2ec86a58bc",
+      "02-konditionen.png": "6191c9824ae1e865ea5bb61e0b7dd001485243705ca54aa6cba9360c5ec6544b",
+      "03-verknuepft.png": "774a88477c13b517e612577be9ff764b19237fcd497ce59f7cc06aff037e1b6f",
+      "04-aktiv.png": "cd85ca57aeb1d74c297dc108ead76c5764b682dbef90e4ea54175d7ad6f74f78"
+    }
+  },
   "oauth-client-anlegen": {
     "eingabe": "817c729a90ab530536b0070f4facc3212281990dbfc9099c7f979735df74e4b9",
     "screenshots": {

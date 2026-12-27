@@ -109,6 +109,7 @@ NAMEN = {"Email", "E-Mail", "Name", "Status", "Team", "Teams", "Portfolio", "Aud
 
 # Inhalte, die die Aufnahmen selbst eintippen, je Sprache (Deutsch ist der Schlüssel)
 INHALT = {
+    "Trennung": {"en": "Separation", "fr": "Séparation", "it": "Separazione"},
     "Hausordnung": {"en": "House rules", "fr": "Règlement de maison", "it": "Regolamento della casa"},
     "Schlüsselquittung": {"en": "Key receipt", "fr": "Quittance de clés", "it": "Ricevuta delle chiavi"},
     "Bitte kein Lärm nach 22 Uhr.": {"en": "No noise after 10 p.m., please.", "fr": "Pas de bruit après 22 heures, s’il vous plaît.",
@@ -1346,6 +1347,82 @@ def ausstattung(a):
     a.suchpanel(); a.ruhe(600)
     p.locator(".o_filter_menu .o_menu_item", has_text=re.compile(rf"^\s*{re.escape(a.datenname('atrion_master_data.master_equipment_balcony'))}\s*$")).first.click(); a.ruhe(1200)
     a.bild("ausstattung", 2, "filter")
+
+
+def op(a, name, **werte):
+    return a.rpc("atrion.operation", "execute", [name, werte])
+
+
+def uuid(a, modell, *domain):
+    return a.rpc(modell, "search_read", [list(domain), ["atrion_uuid"]], {"order": "id", "limit": 1})[0]["atrion_uuid"]
+
+
+def objekt(a, nummer):
+    liegenschaft, nr = nummer.split("/")
+    return uuid(a, "atrion.unit", ["property_id.number", "=", liegenschaft], ["number", "=", nr])
+
+
+def mietvertrag(a, nummer, mietpartei, **werte):
+    """Ein Mietvertrag im Entwurf für das Objekt; seine Liegenschaft wird aktiv, falls sie es noch nicht ist."""
+    lid = a.rpc("atrion.property", "search_read", [[["number", "=", nummer.split("/")[0]]], ["atrion_uuid", "state"]])[0]
+    if lid["state"] == "draft":
+        op(a, "property.activate", id=lid["atrion_uuid"])
+    return op(a, "lease.create", unit=objekt(a, nummer), date_start=time.strftime("%Y-05-01"),
+              tenant={"party": {"id": uuid(a, "atrion.party", ["name", "=", mietpartei])}}, **werte)
+
+
+def mietvertrag_oeffnen(a, vertrag, reiter=""):
+    lid = a.rpc("atrion.lease", "search", [[["atrion_uuid", "=", vertrag["id"]]]])[0]
+    a.gehe(f"/odoo/atrion-leases/{lid}", ".o_form_view .o_form_sheet")
+    if reiter:
+        a.page.locator(f".o_notebook .nav-link[name={reiter}]").click(); a.ruhe(800)
+
+
+@seite
+def mietvertrag_erfassen(a):
+    p = a.neu()
+    platz = mietvertrag(a, "101/5", "Ruth und Peter Beispiel")
+    a.gehe("/odoo/atrion-leases", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
+    a.auswahl("unit_id", "101/1")
+    a.auswahl("tenant_id", "Ruth und Peter Beispiel")
+    feld = p.locator("div[name=date_start] input")
+    feld.fill(time.strftime(a.datumsformat(), time.strptime(time.strftime("%Y-05-01"), "%Y-%m-%d"))); feld.press("Enter"); a.ruhe(400)
+    p.locator(".o_form_button_save").click(); p.locator("button[name=action_activate]").wait_for()
+    p.mouse.move(720, 890); a.ruhe(1200)
+    a.bild("mietvertrag-erfassen", 1, "entwurf")
+    p.locator(".o_notebook .nav-link[name=terms]").click(); a.ruhe(800)
+    p.locator("div[name=family_home] input").check(); a.ruhe(400)
+    a.bild("mietvertrag-erfassen", 2, "konditionen")
+    p.locator(".o_form_button_save").click(); a.ruhe(1200)
+    haupt = {"id": uuid(a, "atrion.lease", ["unit_id.atrion_uuid", "=", objekt(a, "101/1")])}
+    op(a, "lease.update", id=platz["id"], main_lease=haupt["id"])
+    mietvertrag_oeffnen(a, platz, "unit")
+    a.bild("mietvertrag-erfassen", 3, "verknuepft")
+    mietvertrag_oeffnen(a, haupt)
+    p.locator("button[name=action_activate]").click(); p.locator("button[name=action_change_master_data]").wait_for(); a.ruhe(800)
+    p.locator(".o_notebook .nav-link[name=unit]").click(); p.mouse.move(720, 890); a.ruhe(1000)
+    a.bild("mietvertrag-erfassen", 4, "aktiv")
+
+
+@seite
+def mietpartei(a):
+    p = a.neu()
+    vertrag = mietvertrag(a, "101/2", "Ruth und Peter Beispiel")
+    op(a, "lease.activate", id=vertrag["id"])
+    mietvertrag_oeffnen(a, vertrag, "tenant")
+    a.bild("mietpartei", 1, "reiter")
+    p.locator("button[name=action_change_tenant]").click(); p.locator(".modal div[name=party_id]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=contact_id] input").fill("Ruth Beispiel")
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Ruth Beispiel").first.click(); a.ruhe(500)
+    p.locator(".modal div[name=reason] input, .modal div[name=reason] textarea").first.fill(L("Trennung")); a.ruhe(400)
+    a.bild("mietpartei", 2, "wechsel")
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+    p.locator("button[name=action_add_guarantee]").click(); p.locator(".modal div[name=amount]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=party_id] input").fill("Lea Muster")
+    p.locator(".o-autocomplete--dropdown-menu li", has_text="Lea Muster").first.click(); a.ruhe(500)
+    p.locator(".modal div[name=amount] input").fill("6000"); p.locator(".modal div[name=amount] input").press("Tab"); a.ruhe(500)
+    a.bild("mietpartei", 3, "buergschaft")
 
 
 @seite

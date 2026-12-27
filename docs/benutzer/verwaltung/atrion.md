@@ -15,13 +15,13 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 
 | App auf der Startseite | Was darin steht |
 |---|---|
-| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte), **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
+| **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte), **Mietverträge**, **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
 | **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation
 
-Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereiche als eigene Module mit und installiert sie alle: Grundlage (Verwaltungen, Teams, Rechte), Stammdaten, Kontakte und Parteien, Mandate, Portfolio und Datenqualität. Du installierst nur atrion. Vorher muss die Vorprüfung ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der Einrichtung und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md), die Schweizer Apps für [Personendaten](kontakte-und-parteien/l10n_ch_person.md), [Firmendaten](kontakte-und-parteien/l10n_ch_company.md), [Adressen](kontakte-und-parteien/l10n_ch_address.md), [Ortschaften und Gemeinden](../stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../stammdaten/l10n_ch_bank_master.md), dazu die Schweizer Register für Firmen aus ZEFIX und Gebäude aus dem GWR.
+Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereiche als eigene Module mit und installiert sie alle: Grundlage (Verwaltungen, Teams, Rechte), Stammdaten, Kontakte und Parteien, Mandate, Portfolio, Mietverträge und Datenqualität. Du installierst nur atrion. Vorher muss die Vorprüfung ganz grün sein: atrion prüft das bei der Installation selbst und installiert sich nicht, solange ein Punkt rot ist. Es ist Schritt 3 der Einrichtung und braucht unter anderem das [Audit](../administration/audit/audit_trail.md), [Firma oder Person](kontakte-und-parteien/partner_company_manual.md), die Schweizer Apps für [Personendaten](kontakte-und-parteien/l10n_ch_person.md), [Firmendaten](kontakte-und-parteien/l10n_ch_company.md), [Adressen](kontakte-und-parteien/l10n_ch_address.md), [Ortschaften und Gemeinden](../stammdaten/l10n_ch_locality.md) und den [Bankenstamm](../stammdaten/l10n_ch_bank_master.md), dazu die Schweizer Register für Firmen aus ZEFIX und Gebäude aus dem GWR.
 
 ## Funktionen
 
