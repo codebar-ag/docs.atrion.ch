@@ -23,9 +23,9 @@ People who have both roles: **atrion Administrator** and **atrion Inbox: File**.
 ## Notes
 
 - atrion files automatically only when everything is clear. Otherwise the document waits under **To check**.
-- A document that only gives the name of a mandate is always checked by a person. It is filed automatically only if it also states the mandate number or atrion finds the property, for example by its address. You therefore check management contracts and powers of attorney without a mandate number yourself.
+- A document that only gives the name of a mandate is always checked by a person. It is filed automatically only if it also states the mandate number, an account, the UID or the email address of the owner, or atrion finds the property, for example by its address. A customer number alone is not enough. You therefore check management contracts and powers of attorney without a mandate number yourself.
 - Document types with a party, such as terminations and rental contracts, are always checked by a person.
 - Leave a document type on **Always check** for a while first and see how often the suggestions are right. Switch only when at most one document in a hundred was wrong.
-- Your hosting partner can measure the recognition beforehand, with a test set of 148 invented documents and your AI provider.
+- Your hosting partner can measure the recognition beforehand, with a test set of 162 invented documents and your AI provider.
 - Only someone who sees the mandate of the document gets the task.
 - Through the interface: `inbox_rule_search`, `inbox_rule_read` and `inbox_rule_update`.

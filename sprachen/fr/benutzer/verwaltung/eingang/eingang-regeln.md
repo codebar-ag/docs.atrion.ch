@@ -23,9 +23,9 @@ Les personnes ayant les deux rôles : **atrion Administrator** et **atrion Entr�
 ## Remarques
 
 - atrion ne classe automatiquement que si tout est sans équivoque. Sinon, le document attend sous **À vérifier**.
-- Un document qui ne cite que le nom d’un mandat est toujours vérifié par une personne. Il n’est classé automatiquement que s’il indique aussi le numéro du mandat ou si atrion trouve l’immeuble, par exemple grâce à l’adresse. Vous vérifiez donc vous-même les contrats de gérance et les procurations sans numéro de mandat.
+- Un document qui ne cite que le nom d’un mandat est toujours vérifié par une personne. Il n’est classé automatiquement que s’il indique aussi le numéro du mandat, un compte, l’IDE ou l’adresse e-mail du propriétaire, ou si atrion trouve l’immeuble, par exemple grâce à l’adresse. Un numéro de client seul ne suffit pas. Vous vérifiez donc vous-même les contrats de gérance et les procurations sans numéro de mandat.
 - Les types de documents avec une partie, comme la résiliation et le contrat de bail, sont toujours vérifiés par une personne.
 - Laissez d’abord un type de document sur **Toujours vérifier** et regardez combien de fois les propositions sont justes. Ne changez que si au plus un document sur cent était faux.
-- Votre hébergeur peut mesurer la reconnaissance auparavant, avec un jeu de test de 148 documents inventés et votre fournisseur d’IA.
+- Votre hébergeur peut mesurer la reconnaissance auparavant, avec un jeu de test de 162 documents inventés et votre fournisseur d’IA.
 - Seule une personne qui voit le mandat du document reçoit la tâche.
 - Par l’interface : `inbox_rule_search`, `inbox_rule_read` et `inbox_rule_update`.

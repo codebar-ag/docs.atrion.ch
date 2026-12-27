@@ -43,6 +43,7 @@ People with the role **atrion Inbox: File**. They file at the mandates they see.
 
 ## Notes
 
+- atrion remembers the account and the customer number of the documents you file. It suggests the same mandate for the next document with the same number.
 - If atrion read a document badly, click **Recognise again**, in the document or in the list for several at once. atrion then reads it more thoroughly. What you entered yourself stays.
 - If you also select documents in the list that are not ready, atrion files only the others and names the rest with the reason.
 - PDFs, scans and photos in German, French and Italian work best. You can file other files too; atrion does not read them.
