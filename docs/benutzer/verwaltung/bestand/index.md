@@ -31,6 +31,7 @@ Den Soll-Mietzins, was der Mietvertrag ausser dem Objekt nennt und welche Nummer
 [**Soll-Mietzins** Nettomiete und Nebenkosten je Objekt, für viele Objekte auf einmal und als Liste.](soll-mietzins.md)
 [**Objekt für den Mietvertrag** Bezeichnung, Nebenräume, Mitbenützung und Notiz für den Mietvertrag.](objekt-mietvertrag.md)
 [**Externe Nummern** Nummern der Ablesefirma, für Strom, Gas, Wasser und die Glasfaserdose (OTO).](externe-nummern.md)
+[**Ausbau und Ausstattung** Ausbaustandard, Balkon, Geschirrspüler und mehr, auch als Filter.](ausstattung.md)
 </div>
 
 ## Schlüssel

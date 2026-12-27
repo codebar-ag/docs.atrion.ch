@@ -1324,6 +1324,31 @@ def objekt_mietvertrag(a):
 
 
 @seite
+def ausstattung(a):
+    p = a.neu()
+    # weitere Wohnungen mit Ausbau und Ausstattung, damit der Filter in der Liste etwas zeigt
+    wohnungen = a.rpc("atrion.unit", "search", [[["property_id.number", "in", ["101", "201"]], ["unit_type_id.code", "=", "apartment"]]], {"order": "id"})
+    def nr(name):
+        return a.rpc("ir.model.data", "search_read", [[["module", "=", "atrion_master_data"], ["name", "=", name]], ["res_id"]])[0]["res_id"]
+    for wohnung, standard, merkmale in zip(wohnungen[1:], ("average", "simple", "upscale", "average"),
+                                           (("balcony", "lift"), ("lift",), ("balcony", "dishwasher", "parquet"), ("dishwasher",))):
+        a.rpc("atrion.unit", "write", [[wohnung], {"fit_out_standard_id": nr(f"master_fit_out_standard_{standard}"),
+                                                   "equipment_ids": [[6, 0, [nr(f"master_equipment_{m}") for m in merkmale]]]}])
+    a.gehe(f"/odoo/atrion-units/{wohnungen[0]}", ".o_form_view .o_form_sheet")
+    p.locator("div[name=fit_out_standard_id] input").click()
+    p.locator(".o-autocomplete--dropdown-menu li", has_text=a.datenname("atrion_master_data.master_fit_out_standard_upscale")).first.click(); a.ruhe(500)
+    for m in ("balcony", "dishwasher", "parquet"):
+        p.locator("div[name=equipment_ids]").get_by_role("checkbox", name=a.datenname(f"atrion_master_data.master_equipment_{m}"), exact=True).check(timeout=8000); a.ruhe(300)
+    p.mouse.move(720, 890); a.ruhe(300)
+    a.bild("ausstattung", 1, "objekt")
+    p.locator(".o_form_button_save").click(); a.ruhe(1500)
+    a.gehe("/odoo/atrion-units", ".o_list_view")
+    a.suchpanel(); a.ruhe(600)
+    p.locator(".o_filter_menu .o_menu_item", has_text=re.compile(rf"^\s*{re.escape(a.datenname('atrion_master_data.master_equipment_balcony'))}\s*$")).first.click(); a.ruhe(1200)
+    a.bild("ausstattung", 2, "filter")
+
+
+@seite
 def soll_mietzins(a):
     p = a.neu()
     wohnung = eine_wohnung(a)

@@ -479,6 +479,12 @@
   sichten:
   - atrion_properties.view_unit_form
   screenshots: assets/screenshots/externe-nummern
+- funktion: bestand.ausstattung
+  seite: benutzer/verwaltung/bestand/ausstattung
+  modul: atrion
+  sichten:
+  - atrion_properties.view_unit_form
+  screenshots: assets/screenshots/ausstattung
 - funktion: kontakte-und-parteien.partei-anlegen
   seite: benutzer/verwaltung/kontakte-und-parteien/partei-anlegen
   modul: atrion

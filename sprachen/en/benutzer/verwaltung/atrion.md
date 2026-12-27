@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 91c879d
+quelle: ea9e743
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -48,6 +48,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **Keys and numbers** tab in the unit |
+| [Fit-out and equipment of a unit](bestand/ausstattung.md) | **Fit-out** section in the unit, filters in **Management › Portfolio › Units** |
 | [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys and numbers** tab in the unit, **Keys** tab in the property |
 | [Mortgages of a property](bestand/index.md#financing) | **Finances** tab in the property, for information only |
 | [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Ownership** tab in the unit and in the property, **Value quotas** button in the property, **Management › Condominiums** |

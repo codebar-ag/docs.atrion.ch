@@ -49,6 +49,8 @@ Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion
 | Portfolio | Arten externer Nummern | Ablesung, Strom, Gas, Wasser, Glasfaser (OTO) | nein |
 | Portfolio | Arten von Hypotheken | Festhypothek, variable Hypothek, SARON-Hypothek; für den Reiter **Finanzierung** der Liegenschaft | nein |
 | Portfolio | Arten von Nebenräumen | Kellerabteil, Estrichabteil und weitere | nein |
+| Portfolio | Ausbaustandards | Wie ein Objekt ausgebaut ist, von einfach bis luxuriös | nein |
+| Portfolio | Ausstattung | Balkon, Geschirrspüler, Parkett und weitere | nein |
 | Portfolio | Eigentumsformen | Alleineigentum, Miteigentum, Stockwerkeigentum und weitere | nein |
 | Portfolio | Geschosse | Geschoss eines Objekts | nein |
 | Portfolio | Leerstandsgründe | Warum ein Objekt leer steht | nein |

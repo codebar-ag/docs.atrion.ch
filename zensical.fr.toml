@@ -114,6 +114,7 @@ nav = [
         { "Loyer théorique" = "benutzer/verwaltung/bestand/soll-mietzins.md" },
         { "Objet pour le bail" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
         { "Numéros externes d'un objet" = "benutzer/verwaltung/bestand/externe-nummern.md" },
+        { "Aménagement et équipement" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",

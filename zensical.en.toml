@@ -114,6 +114,7 @@ nav = [
         { "Target rent" = "benutzer/verwaltung/bestand/soll-mietzins.md" },
         { "Unit for the lease" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
         { "External numbers of a unit" = "benutzer/verwaltung/bestand/externe-nummern.md" },
+        { "Fit-out and equipment" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
