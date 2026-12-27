@@ -15,13 +15,13 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets), **PPE** (immeubles en PPE et propriétaires des objets), **Contacts** (contacts et parties) et **Paramètres** |
+| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets), **Baux**, **PPE** (immeubles en PPE et propriétaires des objets), **Contacts** (contacts et parties) et **Paramètres** |
 | **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
 
-Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines comme modules à part et les installe tous : base (gérances, équipes, droits), données de base, contacts et parties, mandats, parc immobilier et qualité des données. Vous n'installez qu'atrion. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md), ainsi que des registres suisses pour les entreprises de ZEFIX et les bâtiments du RegBL.
+Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines comme modules à part et les installe tous : base (gérances, équipes, droits), données de base, contacts et parties, mandats, parc immobilier, baux et qualité des données. Vous n'installez qu'atrion. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md), ainsi que des registres suisses pour les entreprises de ZEFIX et les bâtiments du RegBL.
 
 ## Fonctions
 
