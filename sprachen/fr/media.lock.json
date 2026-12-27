@@ -243,6 +243,13 @@
       "sha256": "b13219c5935cd836fea5a1040a75c7ebab9ca740814a61fa280e8b5762a23dcd"
     }
   },
+  "ausstattung": {
+    "eingabe": "943294de2c77d46b2d5c7dbdc2fd68777740442992d597f99991757952f8ac54",
+    "screenshots": {
+      "01-objekt.png": "d0f2b85445e040a947c5f3cf5c63ef9d9eb4aeb39e1c480d91aaef8a7b8fa7bc",
+      "02-filter.png": "d917186ef6fdf891f6f41da1f968a237f8f20917855eead2a7f175343f1661fa"
+    }
+  },
   "auswaehlen-und-massenbearbeitung": {
     "eingabe": "462992f19279064922a6b6535e9ba6ce3ba7c716155ea98bf14e819ccf04d91a",
     "screenshots": {

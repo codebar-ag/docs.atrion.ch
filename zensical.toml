@@ -111,6 +111,7 @@ nav = [
         { "Soll-Mietzins" = "benutzer/verwaltung/bestand/soll-mietzins.md" },
         { "Objekt für den Mietvertrag" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
         { "Externe Nummern eines Objekts" = "benutzer/verwaltung/bestand/externe-nummern.md" },
+        { "Ausbau und Ausstattung" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",

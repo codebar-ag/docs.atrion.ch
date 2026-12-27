@@ -48,6 +48,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Clés et numéros** de l'objet |
+| [Aménagement et équipement d'un objet](bestand/ausstattung.md) | Section **Aménagement** de l'objet, filtres dans **Gérance › Parc immobilier › Objets** |
 | [Clés de répartition d'un objet : surface, quote-part, dérogations](bestand/index.md#cles) | Onglet **Clés et numéros** de l'objet, onglet **Clés** de l'immeuble |
 | [Hypothèques d'un immeuble](bestand/index.md#financement) | Onglet **Finances** de l'immeuble, à titre d'information |
 | [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriété** de l'objet et de l'immeuble, bouton **Quotes-parts** de l'immeuble, **Gérance › PPE** |

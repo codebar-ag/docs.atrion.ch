@@ -47,6 +47,8 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Parties | Party types | Person, company or community | no |
 | Parties | Relation end reasons | Why a relation ends | no |
 | Portfolio | Allocation keys | Area and value quota; the share by which a unit carries the costs of its property | no |
+| Portfolio | Equipment | Balcony, dishwasher, parquet and more | no |
+| Portfolio | Fit-out standards | How a unit is fitted out, from simple to luxurious | no |
 | Portfolio | Floors | Floor of a unit | no |
 | Portfolio | Forms of ownership | Sole ownership, co-ownership, condominium and more | no |
 | Portfolio | Kinds of ancillary rooms | Cellar compartment, attic compartment and more | no |
