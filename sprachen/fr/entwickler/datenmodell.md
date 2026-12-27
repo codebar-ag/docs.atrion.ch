@@ -1,5 +1,5 @@
 ---
-description: "Le modèle de données d'atrion : mandats, parties, contacts, données de base et interface avec tous les champs, généré à partir du code."
+description: "Le modèle de données d'atrion : mandats, parc, baux, parties, données de base et interface avec tous les champs, généré du code."
 ---
 
 <!-- Erzeugt von scripts/gen_datenmodell.py aus docs/entwickler/datenmodell.json, bitte nicht von Hand ändern. -->
@@ -10,7 +10,7 @@ Les modèles qu'atrion ajoute à Odoo, avec tous leurs champs propres. Les champ
 
 ## Vue d'ensemble
 
-Les références les plus importantes (`many2one`). Mandat est `atrion.mandate`, partie `atrion.party`, affiliation `atrion.party.membership`, contact `res.partner`, entreprise `res.company`, gérance `atrion.management.unit`. Un mandat a pour titulaire soit un contact, soit une partie.
+Les références les plus importantes (`many2one`). Mandat est `atrion.mandate`, partie `atrion.party`, affiliation `atrion.party.membership`, contact `res.partner`, entreprise `res.company`, gérance `atrion.management.unit`. Le titulaire d'un mandat est toujours une partie.
 
 ```mermaid
 erDiagram
@@ -23,9 +23,21 @@ erDiagram
     Communication }o--|| Contact : "contact"
     Gerance }o--|| Entreprise : "société de gérance"
     Mandat }o--o| Equipe : "équipe"
+    Immeuble }o--|| Mandat : "mandat"
+    Batiment }o--|| Immeuble : "immeuble"
+    Objet }o--|| Immeuble : "immeuble"
+    Objet }o--o| Batiment : "bâtiment"
+    Bail }o--|| Objet : "objet"
+    Bail }o--o| Bail : "bail principal"
+    PartieLocataire }o--|| Bail : "bail"
+    PartieLocataire }o--|| Partie : "partie"
+    Loyer }o--|| Bail : "bail"
+    Garantie }o--|| Bail : "bail"
+    Resiliation }o--|| Bail : "bail"
+    DemandeProtection }o--|| Contact : "personne"
 ```
 
-**Clés d'import.** Chaque modèle métier hérite de `atrion.import.mixin` avec `import_source`, `import_internal_key`, `import_reference`, `import_date` et `import_run_id`. Pour `res.partner` et `res.partner.bank`, ils s'appellent `atrion_import_…`. Les tableaux ci-dessous les omettent.
+**Clés d'import.** Chaque modèle métier hérite de `atrion.import.mixin` avec `import_source`, `import_internal_key` et `import_reference`. Pour `res.partner` et `res.partner.bank`, ils s'appellent `atrion_import_…`. Les tableaux ci-dessous les omettent.
 
 ## Mandats
 
@@ -33,19 +45,25 @@ Un mandat est un immeuble géré. Chaque mandat a sa propre entreprise Odoo (`re
 
 ### atrion.mandate
 
-atrion: mandat. Module `atrion, atrion_api`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandat. Module `atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties`, hérite de `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
+| `atrion_documents_folder_id` | → `documents.document` |  | Dossier des documents |
 | `atrion_map_sight` | selection |  | Droit *(calculé)* |
 | `atrion_map_user_id` | → `res.users` |  | Utilisateur *(calculé)* |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `building_count` | integer |  | Nombre de bâtiments *(calculé)* |
 | `company_id` | → `res.company` | oui | Entreprise |
+| `contract_rent` | monetary |  | Loyer contractuel par mois: Loyer brut par mois des baux en cours aujourd'hui. *(calculé)* |
+| `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
 | `date_end` | date |  | Fin de la gérance |
 | `date_start` | date | oui | Début de la gérance |
 | `lang` | selection | oui | Langue |
+| `lease_count` | integer |  | Nombre de baux *(calculé)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Ou choisir un contact: Une personne ou une entreprise : atrion utilise sa partie ou la crée à l'enregistrement. *(calculé)* |
 | `legal_owner_membership_ids` | ⇇ `atrion.party.membership` |  | Membres de la partie *(calculé)* |
 | `legal_owner_partner_id` | → `res.partner` |  | Adresse du titulaire: Le contact d'adresse de la partie ; c'est l'adresse de l'entreprise. |
@@ -61,8 +79,7 @@ atrion: mandat. Module `atrion, atrion_api`, hérite de `atrion.import.mixin`, `
 | `property_count` | integer |  | Nombre d'immeubles *(calculé)* |
 | `property_ids` | ⇇ `atrion.property` |  | Propriétés |
 | `retention_years` | integer | oui | Conservation (années): Au moins 10 ans (CO art. 958f). |
-| `state_code` | char |  | Code du statut: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
-| `state_id` | → `atrion.master.mandate.state` | oui | Statut |
+| `state` | selection | oui | Statut |
 | `team_id` | → `atrion.team` |  | Équipe: L'équipe qui s'occupe de ce mandat. |
 | `termination_date` | date |  | Résilié le |
 | `termination_reason_id` | → `atrion.master.termination.reason` |  | Motif de résiliation |
@@ -79,19 +96,23 @@ Une partie est une personne, une entreprise ou une communauté (par exemple une 
 
 ### atrion.party
 
-atrion: partie. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: partie. Module `atrion_contracts, atrion_documents, atrion_mandates, atrion_parties, atrion_properties`, hérite de `atrion.archive.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `active` | boolean |  | Actif |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `community_default_role_id` | → `atrion.master.membership.role` |  | Rôle par défaut des membres: Rôle qu'un nouveau membre reçoit si aucun autre n'est indiqué. *(calculé)* |
 | `community_name_rule` | selection |  | Règle de nom: Comment atrion forme le nom d'une communauté de ce type à partir de ses membres actuels. *(calculé)* |
 | `community_type_id` | → `atrion.master.community.type` |  | Type de communauté |
 | `contact_count` | integer |  | Nombre de contacts: Le contact d'adresse et les membres d'aujourd'hui. *(calculé)* |
 | `decedent_id` | → `res.partner` |  | Personne décédée: Pour une hoirie : la personne décédée dont elle gère la succession. La communauté porte son nom. |
+| `has_shares` | boolean |  | Les membres ont des parts: Seule une communauté dont le type connaît des parts en a ; une personne, une entreprise et un type sans parts n'affichent pas de colonne Part. *(calculé)* |
+| `lease_count` | integer |  | Nombre de baux *(calculé)* |
 | `mandate_count` | integer |  | Nombre de mandats: Mandats dont la partie est le propriétaire légal. *(calculé)* |
 | `member_ids` | ⇄ `res.partner` |  | Membres actuels *(calculé)* |
+| `members_source` | char |  | Les membres découlent de: D'où viennent les membres lorsqu'ils ne sont pas tenus à la main. *(calculé)* |
 | `membership_ids` | ⇇ `atrion.party.membership` |  | Affiliations |
 | `number` | char |  | Numéro: Attribué à partir de la séquence atrion.party.number lors de la création de la partie. |
 | `ownership_ids` | ⇇ `atrion.property.ownership` |  | Propriété |
@@ -101,11 +122,13 @@ atrion: partie. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.publi
 | `party_type_code` | char |  | Code du type: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
 | `party_type_id` | → `atrion.master.party.type` | oui | Type |
 | `property_count` | integer |  | Nombre d'immeubles: Immeubles que la partie possède aujourd'hui. *(calculé)* |
+| `share_bar` | html |  | Parts des membres *(calculé)* |
+| `unit_ownership_ids` | ⇇ `atrion.unit.ownership` |  | Objets possédés |
 
 
 ### atrion.party.membership
 
-atrion: affiliation. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+atrion: affiliation. Module `atrion_parties`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -117,6 +140,7 @@ atrion: affiliation. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.
 | `date_start` | date | oui | Membre depuis |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motif de fin |
 | `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `party_has_shares` | boolean |  | La partie a des parts: Seule une communauté dont le type connaît des parts en a ; une personne, une entreprise et un type sans parts n'affichent pas de colonne Part. *(calculé)* |
 | `party_id` | → `atrion.party` | oui | Partie |
 | `role_id` | → `atrion.master.membership.role` | oui | Rôle |
 | `role_label` | char |  | Rôle du membre: Le rôle selon le genre du membre : propriétaire, sinon neutre. *(calculé)* |
@@ -133,22 +157,29 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
+| `atrion_anonymised_on` | datetime |  | Anonymisé le: Les données personnelles de ce contact ont été effacées définitivement. |
 | `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
-| `atrion_communication_ids` | ⇇ `atrion.communication` |  | Communication |
-| `atrion_has_mandate` | boolean |  | Appartient à un mandat: Titulaire d'un mandat, propriétaire d'un de ses immeubles ou membre d'une telle partie. *(calculé)* |
+| `atrion_communication_ids` | ⇇ `atrion.communication` |  | Autres moyens de communication: Numéros de téléphone, adresses e-mail et sites web en plus des valeurs principales du contact. |
+| `atrion_contact_person_ids` | ⇇ `res.partner` |  | Personnes de contact: Personnes qui travaillent pour cette entreprise (#248). |
+| `atrion_dispute_note` | text |  | Mention de contestation: La personne conteste des données qui ne peuvent pas être vérifiées ou qui doivent être conservées ; la mention accompagne les données partout où elles sont affichées (art. 32 al. 3 LPD). |
+| `atrion_has_mandate` | boolean |  | Appartient à un mandat: Titulaire d'un mandat, propriétaire d'un de ses immeubles ou objets, ou membre d'une telle partie. *(calculé)* |
 | `atrion_is_party_address` | boolean |  | Adresse d'une communauté: Le contact d'adresse d'une communauté; il n'est jamais membre lui-même. |
+| `atrion_lease_count` | integer |  | Baux du contact: Baux des parties dont le contact est ou était membre. *(calculé)* |
 | `atrion_managed` | boolean |  | Contact atrion: Défini par atrion dès qu'atrion utilise ce contact. Les vues atrion, REST et MCP n'affichent que ceux-ci. |
 | `atrion_membership_ids` | ⇇ `atrion.party.membership` |  | Affiliations à des parties |
-| `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Contacts fusionnés: Doublons fusionnés dans ce contact, avec les clés d'import par lesquelles un import ultérieur le reconnaît. |
+| `atrion_merged_ids` | ⇇ `atrion.merged.contact` |  | Contacts fusionnés: Doublons fusionnés dans ce contact, avec leurs clés d'import. |
 | `atrion_name_key` | char |  | Nom pour la recherche de doublons |
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Canal de notification: Comment les lettres et les communications parviennent au contact. |
 | `atrion_party_count` | integer |  | Nombre de parties: Parties dont le contact est membre aujourd'hui ou dont il est l'adresse. *(calculé)* |
 | `atrion_party_id` | → `atrion.party` |  | Partie de cette adresse *(calculé)* |
-| `atrion_property_count` | integer |  | Nombre d'immeubles: Immeubles que ses parties possèdent aujourd'hui. *(calculé)* |
+| `atrion_property_count` | integer |  | Nombre d'immeubles de ses parties: Immeubles que ses parties possèdent aujourd'hui. *(calculé)* |
+| `atrion_relation_badge` | char |  | Badge de la relation: P. ex. «sous curatelle» tant qu'une curatelle est en cours. *(calculé)* |
+| `atrion_relation_ids` | ⇄ `atrion.contact.relation` |  | Relations: Relations du contact dans les deux sens, en cours et terminées. *(calculé)* |
 | `atrion_search_key` | char |  | Terme de recherche: Nom court pour trouver rapidement le contact. |
+| `atrion_self_id` | → `res.partner` |  | Nom: Le contact lui-même, pour qu'une liste affiche son nom comme lien. *(calculé)* |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `company_type` | selection |  | Type de société: Bascule entre personne et entreprise ; identique à «Est une société». *(calculé)* |
-| `industry_id` | → `res.partner.industry` |  | Secteur d'activité: Branche d'une entreprise ou profession d'une personne ; gérée dans les données de base. |
+| `industry_id` | → `res.partner.industry` |  | Branche/profession: Branche d'une entreprise ou profession d'une personne ; gérée dans les données de base. |
 | `is_company` | boolean |  | Est une société: Cochez si ce contact est une société, sinon il s'agit d'un particulier |
 | `l10n_ch_academic_title` | char |  | Titre académique: Par exemple Dr ou Prof. |
 | `l10n_ch_address_block` | text |  | Bloc d'adresse: Bloc destinataire selon les règles de La Poste Suisse. |
@@ -187,12 +218,15 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 | `l10n_ch_residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
 | `l10n_ch_salutation` | char |  | Civilité *(calculé)* |
 | `l10n_ch_uid` | char |  | IDE: Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. |
+| `l10n_ch_zefix_pending` | boolean |  | En attente de ZEFIX |
+| `l10n_ch_zefix_status` | selection |  | Statut au registre du commerce |
+| `l10n_ch_zefix_updated_at` | datetime |  | Mis à jour depuis ZEFIX |
 | `type` | selection |  | Type d'adresse |
 
 
 ### atrion.communication
 
-atrion: communication. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
+atrion: communication. Module `atrion_parties, atrion_privacy`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -200,7 +234,6 @@ atrion: communication. Module `atrion`, hérite de `atrion.import.mixin`, `atrio
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `communication_type_code` | char |  | Code du type: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
 | `communication_type_id` | → `atrion.master.communication.type` | oui | Type |
-| `is_default` | boolean |  | Par défaut: Adresse par défaut de ce type; le téléphone et l'e-mail sont enregistrés sur le contact. |
 | `note` | char |  | Remarque: Par exemple: seulement le soir. |
 | `partner_id` | → `res.partner` | oui | Contact |
 | `sequence` | integer |  | Séquence |
@@ -242,12 +275,22 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 
 ### atrion.management.unit
 
-atrion: gérance. Module `atrion`, hérite de `atrion.master.mixin`, `mail.thread`.
+atrion: gérance. Module `atrion_base, atrion_documents, atrion_properties`, hérite de `atrion.master.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `active` | boolean |  | Actif |
 | `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `letterhead_color` | char | oui | Couleur: Couleur du nom et des titres, p. ex. #0B1F3A. |
+| `letterhead_font` | selection | oui | Police |
+| `letterhead_footer` | text |  | Pied de page: En bas de chaque page ; sans indication, la ligne d'expéditeur. |
+| `letterhead_line_color` | char | oui | Couleur des lignes: Couleur des lignes dans les tableaux et au-dessus du pied de page, p. ex. #C3CFDB. |
+| `letterhead_logo` | binary |  | Logo: Affiché en haut des documents à la place du nom. |
+| `letterhead_logo_base64` | text |  | Logo (base64): Le fichier image (PNG, JPEG ou SVG), encodé en base64 ; null supprime le logo. *(calculé)* |
+| `letterhead_place` | char |  | Lieu: Devant la date ; sans indication, la localité de la gérance. |
+| `letterhead_sender` | text |  | Expéditeur: Les lignes en haut à droite des documents ; sans indication, l'adresse de la gérance. |
+| `letterhead_sender_line` | char |  | Ligne d'expéditeur: Une ligne au-dessus du destinataire dans la fenêtre d'adresse ; sans indication, nom et adresse de la gérance. |
+| `letterhead_window` | selection | oui | Fenêtre d'adresse: Côté de la fenêtre des enveloppes ; la SN 010130 admet les deux. |
 | `locked` | boolean |  | Verrouillé: Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes. *(calculé)* |
 | `management_company_id` | → `res.company` | oui | Société de gérance |
 | `mandate_count` | integer |  | Nombre de mandats *(calculé)* |
@@ -263,7 +306,7 @@ atrion: gérance. Module `atrion`, hérite de `atrion.master.mixin`, `mail.threa
 
 ### atrion.team
 
-atrion : équipe. Module `atrion`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.thread`.
+atrion : équipe. Module `atrion_base`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -293,28 +336,982 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 
 
-## Import
+## Parc immobilier
 
-Un import regroupe toutes les écritures d'une reprise depuis un ancien système et peut être annulé.
+Un immeuble appartient à un mandat, comprend des bâtiments et se compose d'objets. La propriété, le loyer théorique et les clés de répartition sont des tranches de temps avec un début et une fin.
 
-### atrion.import.run
+### atrion.property
 
-atrion: exécution d'import. Module `atrion`, hérite de `atrion.public.id.mixin`.
+atrion : immeuble. Module `atrion_contracts, atrion_documents, atrion_properties, atrion_quality`, hérite de `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
+| `active` | boolean |  | Actif |
+| `allocation_keys_html` | html |  | Clés de répartition *(calculé)* |
+| `analytic_account_id` | → `account.analytic.account` |  | Compte analytique: Créé avec l'immeuble dans le plan « Immeubles » de la société du mandat ; code et nom suivent l'immeuble. |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
+| `atrion_documents_folder_id` | → `documents.document` |  | Dossier des documents |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
-| `created_count` | integer |  | Créés: Enregistrements créés, tous types confondus (rapport : created). |
-| `date_end` | datetime |  | Terminé |
-| `date_start` | datetime | oui | Démarré |
-| `dry_run_names` | json |  | Contacts de l'essai: Clés de nom qu'un essai aurait créées, afin qu'il refuse les mêmes doublons que l'importation. Vidées à la fin de l'exécution. |
-| `kind` | selection | oui | Type |
-| `operator` | char |  | Exécuté par: La personne qui a lancé l'importation dans l'importateur ; l'utilisateur est son utilisateur technique. |
-| `refused_count` | integer |  | Refusés: Enregistrements refusés par atrion, tous types confondus (rapport : refused). |
-| `report` | json |  | Rapport: Quantités par type de données; aucune valeur d'enregistrement. |
-| `source` | selection | oui | Source d'import |
+| `building_count` | integer |  | Nombre de bâtiments *(calculé)* |
+| `building_ids` | ⇇ `atrion.building` |  | Bâtiments |
+| `canton_id` | → `res.country.state` |  | Canton |
+| `city` | char | oui | Lieu |
+| `city_id` | → `res.city` |  | Localité: La localité officielle du numéro postal. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `condominium_house_html` | html |  | Vue de l'immeuble *(calculé)* |
+| `condominium_html` | html |  | Lots PPE *(calculé)* |
+| `contract_rent` | monetary |  | Loyer contractuel par mois: Loyer brut par mois des baux en cours aujourd'hui. *(calculé)* |
+| `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
+| `country_id` | → `res.country` | oui | Pays |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Fin de la gérance |
+| `date_start` | date | oui | Début de la gérance |
+| `egrid` | char |  | EGRID: Identificateur fédéral de l'immeuble au registre foncier : CH et 12 chiffres. |
+| `end_reason` | text |  | Motif de fin: Pourquoi la gérance de l'immeuble se termine. |
+| `is_condominium` | boolean |  | PPE (propriété par étages): Le mandat est de type PPE : les objets ont leurs propres propriétaires. *(calculé)* |
+| `l10n_ch_bfs_number` | integer |  | Numéro OFS *(calculé)* |
+| `l10n_ch_house_number_suffix` | char |  | Complément du numéro de maison: Par exemple a dans 12a. |
+| `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Commune: Commune de l'adresse, d'après le répertoire officiel des localités. |
+| `lease_count` | integer |  | Nombre de baux *(calculé)* |
+| `lease_notice_dates` | char |  | Termes de résiliation usuels: Jours de l’année pour lesquels on résilie en ce lieu, p. ex. 31.3., 30.9. ; proposés pour les nouveaux baux à la place des termes du type de bail. |
+| `mandate_id` | → `atrion.mandate` | oui | Mandat |
+| `mandate_number` | char |  | Numéro du mandat *(calculé)* |
+| `market_value` | monetary |  | Valeur vénale |
+| `mortgage_ids` | ⇇ `atrion.property.mortgage` |  | Hypothèques |
+| `mortgage_total` | monetary |  | Hypothèques aujourd’hui: Somme des hypothèques en cours aujourd’hui. *(calculé)* |
+| `name` | char | oui | Nom: Proposé à partir de la rue et du numéro si vide. |
+| `note` | html |  | Description |
+| `number` | char | oui | Numéro: Unique dans toute l'instance ; proposé par la séquence si vide. |
+| `number_sort` | integer |  | Numéro (pour le tri) |
+| `owner_count` | integer |  | Propriétaires aujourd'hui: Nombre de parties propriétaires de l'immeuble aujourd'hui. *(calculé)* |
+| `owner_count_label` | char |  | Propriétaires aujourd'hui (texte) *(calculé)* |
+| `owner_differs` | boolean |  | Propriétaires différents du titulaire: Les propriétaires d'aujourd'hui ne sont pas seulement le titulaire du mandat. Simple remarque : c'est permis, p. ex. quand un héritier a vendu une part. *(calculé)* |
+| `owner_differs_hint` | html |  | Remarque sur les propriétaires *(calculé)* |
+| `owner_share` | float |  | Propriété aujourd'hui (%): Somme des parts des propriétaires actuels, en %. *(calculé)* |
+| `owner_share_label` | char |  | Détenu aujourd'hui (texte) *(calculé)* |
+| `ownership_bar` | html |  | Parts aujourd'hui *(calculé)* |
+| `ownership_form_hint` | char |  | Remarque forme de propriété *(calculé)* |
+| `ownership_form_id` | → `atrion.master.ownership.form` |  | Forme de propriété: Comme au registre foncier. Proposée d'après les parties propriétaires aujourd'hui : une partie propriété individuelle, plusieurs copropriété, une communauté héréditaire ou une société simple propriété commune, un mandat PPE propriété par étages. Modifiez-la si le registre foncier dit autre chose. |
+| `ownership_form_manual` | boolean |  | Forme de propriété saisie à la main |
+| `ownership_hint` | char |  | Remarque sur la propriété *(calculé)* |
+| `ownership_ids` | ⇇ `atrion.property.ownership` |  | Propriété |
+| `ownership_incomplete` | boolean |  | Propriété incomplète: Les propriétaires actuels détiennent moins de 100 %. *(calculé)* |
+| `property_type_id` | → `atrion.master.property.type` | oui | Type d'immeuble |
 | `state` | selection | oui | Statut |
-| `user_id` | → `res.users` | oui | Démarré par |
+| `state_id` | → `res.country.state` |  | Statut |
+| `street_name` | char | oui | Rue |
+| `street_number` | char |  | Numéro de maison |
+| `target_rent_count` | integer |  | Objets avec loyer théorique *(calculé)* |
+| `tax_value` | monetary |  | Valeur fiscale |
+| `unit_count` | integer |  | Nombre d'objets *(calculé)* |
+| `unit_ids` | ⇇ `atrion.unit` |  | Objets |
+| `units_without_owner` | integer |  | Objets sans propriétaire *(calculé)* |
+| `vacancy_count` | integer |  | Objets vacants: Objets vacants aujourd'hui pour un motif compté dans le taux de vacance. *(calculé)* |
+| `value_quota_deviates` | boolean |  | Les quotes-parts ne totalisent pas 1000 ‰: Les quotes-parts des objets actifs ne totalisent pas 1000 ‰. *(calculé)* |
+| `value_quota_label` | char |  | Quotes-parts *(calculé)* |
+| `value_quota_total` | float |  | Somme des quotes-parts (‰) *(calculé)* |
+| `vat_option` | boolean |  | Option TVA: Option pour la TVA aujourd'hui, selon la période ci-dessous. *(calculé)* |
+| `vat_option_art22` | boolean |  | Option effective (art. 22 LTVA): Les loyers sont imposés par une option effective selon l'art. 22 LTVA («echt optiert» dans Rimo R5). |
+| `vat_option_end` | date |  | Option TVA jusqu'au |
+| `vat_option_full` | boolean |  | Option pour tout l'immeuble (100 %): L'option couvre tous les objets : la part d'impôt préalable de l'immeuble est de 100 % («optiert100» dans Rimo R5). |
+| `vat_option_start` | date |  | Option TVA dès |
+| `zip` | char | oui | NPA |
+
+
+### atrion.building
+
+atrion : bâtiment. Module `atrion_documents, atrion_properties, atrion_quality`, hérite de `atrion.archive.mixin`, `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `city` | char | oui | Lieu |
+| `city_id` | → `res.city` |  | Localité: La localité officielle du numéro postal. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `country_id` | → `res.country` | oui | Pays |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `egid` | integer |  | EGID: Identificateur fédéral de bâtiment (RegBL) : 1 à 999 999 999. |
+| `floors_above` | integer |  | Étages hors sol |
+| `floors_below` | integer |  | Étages en sous-sol |
+| `group` | char |  | Groupe: Lotissement ou bloc auquel appartient le bâtiment, p. ex. « Überbauung Seepark ». |
+| `gwr_checked_at` | datetime |  | Vérifié dans le RegBL |
+| `insurance_value` | monetary |  | Valeur d'assurance |
+| `insurance_value_date` | date |  | Valeur d'assurance au |
+| `l10n_ch_bfs_number` | integer |  | Numéro OFS *(calculé)* |
+| `l10n_ch_house_number_suffix` | char |  | Complément du numéro de maison: Par exemple a dans 12a. |
+| `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Commune: Commune de l'adresse, d'après le répertoire officiel des localités. |
+| `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
+| `name` | char | oui | Nom: Proposé à partir de la rue et du numéro si vide. |
+| `property_id` | → `atrion.property` | oui | Immeuble |
+| `property_number` | char |  | Numéro de l'immeuble: Unique dans toute l'instance ; proposé par la séquence si vide. *(calculé)* |
+| `property_state` | selection |  | Statut de l'immeuble *(calculé)* |
+| `state_id` | → `res.country.state` |  | Canton |
+| `street_name` | char | oui | Rue |
+| `street_number` | char |  | Numéro de maison |
+| `unit_count` | integer |  | Nombre d'objets *(calculé)* |
+| `unit_ids` | ⇇ `atrion.unit` |  | Objets |
+| `volume_m3` | float |  | Volume (m³) |
+| `year_built` | integer |  | Année de construction |
+| `year_renovated` | integer |  | Année de rénovation |
+| `zip` | char | oui | NPA |
+
+
+### atrion.unit
+
+atrion : objet. Module `atrion_contracts, atrion_documents, atrion_properties, atrion_quality`, hérite de `atrion.archive.mixin`, `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `admin_number` | char |  | Numéro administratif de logement |
+| `allocation_keys_html` | html |  | Clés de répartition *(calculé)* |
+| `ancillary_room_ids` | ⇇ `atrion.unit.ancillary.room` |  | Locaux annexes: Locaux que les locataires utilisent seuls, p. ex. la cave K 05. |
+| `area_m2` | float |  | Surface (m²): Surface louable. |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `building_id` | → `atrion.building` |  | Bâtiment: Obligatoire sauf pour les objets extérieurs, p. ex. une place de parc extérieure. |
+| `building_name` | char |  | Nom du bâtiment: Proposé à partir de la rue et du numéro si vide. *(calculé)* |
+| `company_id` | → `res.company` |  | Entreprise |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `end_reason` | char |  | Motif de fin: Pourquoi l'objet a pris fin, indiqué lors de l'archivage. |
+| `equipment_ids` | ⇄ `atrion.master.equipment` |  | Équipement: Ce que l'objet possède, p. ex. lave-vaisselle, balcon, parquet. |
+| `ewid` | integer |  | EWID: Identificateur fédéral de logement (RegBL) dans l'EGID du bâtiment : 1 à 999. |
+| `external_number_ids` | ⇇ `atrion.unit.external.number` |  | Numéros externes |
+| `first_vacancy_start` | date |  | Début de la première vacance: Conservé lorsqu'une autre occupation remplace la première vacance, afin de la rétablir si celle-ci est déplacée. |
+| `fit_out_standard_id` | → `atrion.master.fit.out.standard` |  | Standard d'aménagement: Comment l'objet est aménagé, p. ex. supérieur. |
+| `floor_id` | → `atrion.master.floor` |  | Étage |
+| `full_number` | char |  | Numéro complet: Numéro d'immeuble et d'objet, p. ex. 12/101. |
+| `is_condominium` | boolean |  | PPE (propriété par étages): Le mandat est de type PPE : les objets ont leurs propres propriétaires. *(calculé)* |
+| `key_override_ids` | ⇇ `atrion.unit.key.override` |  | Dérogations aux clés |
+| `lease_count` | integer |  | Nombre de baux *(calculé)* |
+| `lease_date_end` | date |  | Loué jusqu'au *(calculé)* |
+| `lease_date_start` | date |  | Loué depuis *(calculé)* |
+| `lease_gross` | monetary |  | Loyer brut du bail *(calculé)* |
+| `lease_id` | → `atrion.lease` |  | Bail aujourd'hui *(calculé)* |
+| `lease_ids` | ⇇ `atrion.lease` |  | Baux |
+| `lease_name` | char |  | Désignation dans le bail: Par défaut : le nom. |
+| `lease_note` | text |  | Note pour le bail |
+| `lease_sequence` | integer |  | Dernier numéro de bail: Numéro courant du dernier bail de l’objet ; un numéro n’est jamais attribué deux fois. |
+| `lease_tenant_id` | → `atrion.party` |  | Locataire actuel *(calculé)* |
+| `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
+| `name` | char | oui | Nom: Proposé selon le type, les pièces, l'étage et la position, p. ex. « Appartement de 3.5 pièces, 2e étage gauche ». |
+| `number` | char | oui | Numéro: Unique dans l'immeuble ; vide, le prochain numéro libre. |
+| `number_sort` | integer |  | Numéro (pour le tri) |
+| `occupancy_count` | integer |  | Nombre d'occupations *(calculé)* |
+| `occupancy_id` | → `atrion.occupancy` |  | Occupation aujourd'hui *(calculé)* |
+| `occupancy_ids` | ⇇ `atrion.occupancy` |  | Occupation |
+| `occupancy_state` | selection |  | Statut: Déduit uniquement de l'occupation, jamais saisi à la main ; mis à jour chaque nuit. |
+| `oto_id` | char |  | OTO-ID: Identifiant de la prise fibre : le numéro externe en cours du type «Fibre optique (OTO)». |
+| `owner_address` | char |  | Adresse du propriétaire *(calculé)* |
+| `owner_ids` | ⇇ `atrion.unit.ownership` |  | Propriétaires |
+| `owner_occupied_label` | char |  | Utilisation: Si le propriétaire habite l'objet, sinon l'état actuel de l'objet. *(calculé)* |
+| `owner_since` | date |  | Propriétaire depuis *(calculé)* |
+| `owner_today_ids` | ⇄ `atrion.party` |  | Propriétaires aujourd'hui *(calculé)* |
+| `owner_today_label` | char |  | Propriétaire: Les parties qui possèdent l'objet aujourd'hui. *(calculé)* |
+| `physical_number` | char |  | Numéro physique de logement |
+| `position` | char |  | Position: Gauche, milieu, droite, ... |
+| `predecessor_ids` | ⇄ `atrion.unit` |  | Remplace: Objets que celui-ci remplace : réunis en lui ou divisés à partir d'eux. |
+| `property_id` | → `atrion.property` | oui | Immeuble |
+| `property_number` | char |  | Numéro de l'immeuble: Unique dans toute l'instance ; proposé par la séquence si vide. *(calculé)* |
+| `property_state` | selection |  | Statut de l'immeuble *(calculé)* |
+| `room_height` | float |  | Hauteur sous plafond (m) |
+| `rooms` | float |  | Pièces |
+| `shared_facility_ids` | ⇄ `atrion.master.shared.facility` |  | Usage commun: Locaux et surfaces que les locataires partagent avec d'autres, p. ex. la buanderie. |
+| `successor_ids` | ⇄ `atrion.unit` |  | Objets suivants: Objets qui remplacent celui-ci lorsqu'il a été réuni à un autre ou divisé. Selon la règle de l'Office fédéral de la statistique (OFS), un logement réuni ou divisé reçoit un nouvel EWID dans le RegBL et l'ancien n'est pas réattribué ; il en va de même du numéro administratif. |
+| `target_charges` | monetary |  | Frais accessoires: Frais accessoires par mois, en acompte et au forfait. *(calculé)* |
+| `target_gross` | monetary |  | Loyer brut: Loyer net et frais accessoires par mois. *(calculé)* |
+| `target_net` | monetary |  | Loyer net: Loyer net par mois, rabais déduits. *(calculé)* |
+| `target_net_per_m2_year` | monetary |  | Net par m² et an: Loyer net annuel divisé par la surface de l'objet ; vide sans surface. *(calculé)* |
+| `target_rent_html` | html |  | Loyer aujourd'hui *(calculé)* |
+| `target_rent_id` | → `atrion.unit.target.rent` |  | Loyer théorique aujourd'hui *(calculé)* |
+| `target_rent_ids` | ⇇ `atrion.unit.target.rent` |  | Loyers théoriques |
+| `target_rent_start` | date |  | Valable dès *(calculé)* |
+| `unit_ref` | char |  | Référence de l'objet: Le numéro complet ; la recherche accepte 12/101, 12-101 et 12 101. *(calculé)* |
+| `unit_type_has_ewid` | boolean |  | Le type d'objet a un EWID: Un logement du Registre fédéral des bâtiments et des logements (RegBL). *(calculé)* |
+| `unit_type_id` | → `atrion.master.unit.type` | oui | Type d'objet |
+| `unit_type_outdoor` | boolean |  | Objet extérieur: Pas dans un bâtiment, par exemple une place de parc extérieure. *(calculé)* |
+| `usage_id` | → `atrion.master.unit.usage` | oui | Utilisation |
+| `vacancy_reason_id` | → `atrion.master.vacancy.reason` |  | Motif de vacance: Motif de la vacance aujourd'hui ; à la création, le motif de la première vacance (par défaut «vacant», «première location» pour une construction neuve). *(calculé)* |
+| `vacant_since` | date |  | Vacant depuis *(calculé)* |
+| `value_quota` | float |  | Quote-part (‰): Part de PPE, en pour mille. |
+
+
+### atrion.property.ownership
+
+atrion : propriété d'un immeuble. Module `atrion_properties`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `date_end` | date |  | Propriétaire jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Propriétaire dès |
+| `default_owner` | boolean |  | Repris du mandat: Le titulaire du mandat, repris à la saisie de l'immeuble. Tant que l'immeuble est en brouillon, le premier propriétaire ajouté le remplace. |
+| `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motif de fin: Vente, succession, ... |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `is_lessor` | boolean |  | Bailleur: Bailleur dans les baux de l'immeuble. |
+| `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
+| `note` | char |  | Remarque |
+| `party_id` | → `atrion.party` | oui | Propriétaire: Une personne, une entreprise ou une communauté. |
+| `property_id` | → `atrion.property` | oui | Immeuble |
+| `share` | float | oui | Part: Fraction entre 0 et 1, affichée en % ; p. ex. 0.5 pour la moitié. |
+
+
+### atrion.unit.ownership
+
+atrion : propriétaire d'un objet PPE. Module `atrion_properties`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `date_end` | date |  | Propriétaire jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Propriétaire dès |
+| `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motif de fin: Vente, succession, ... |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `note` | char |  | Remarque |
+| `owner_occupied` | boolean |  | Y habite: Le propriétaire habite l'objet. |
+| `party_id` | → `atrion.party` | oui | Propriétaire: Une personne, une entreprise ou une communauté, p. ex. un couple marié. |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `share` | float | oui | Part: Fraction entre 0 et 1, affichée en % ; 1 lorsque la partie possède seule l'objet. |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+
+
+### atrion.unit.target.rent
+
+atrion : loyer théorique d'un objet. Module `atrion_properties`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.rent.mixin`, `atrion.time.slice.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `charges` | monetary |  | Frais accessoires: Frais accessoires par mois, en acompte et au forfait. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Valable jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Valable dès |
+| `gross` | monetary |  | Loyer brut: Loyer net et frais accessoires par mois. |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `line_ids` | ⇇ `atrion.unit.target.rent.line` |  | Composantes |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `net` | monetary |  | Loyer net: Loyer net par mois, rabais déduits. |
+| `net_per_m2_year` | monetary |  | Net par m² et an: Loyer net annuel divisé par la surface de l'objet ; vide sans surface. *(calculé)* |
+| `note` | char |  | Remarque |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+
+
+### atrion.unit.target.rent.line
+
+atrion : composante d'un loyer théorique. Module `atrion_properties`, hérite de `atrion.rent.line.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `amount` | monetary | oui | Montant par mois: CHF par mois, jamais négatif : un rabais est déduit par sa composante. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `component_id` | → `atrion.master.rent.component` | oui | Composante |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `rent_id` | → `atrion.unit.target.rent` | oui | Loyer théorique |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.unit.ancillary.room
+
+atrion : annexe d'un objet. Module `atrion_properties`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `area_m2` | float |  | Surface (m²) |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `number` | char |  | Numéro: Numéro du local, p. ex. K 05. |
+| `property_id` | → `atrion.property` |  | Immeuble *(calculé)* |
+| `room_type_id` | → `atrion.master.ancillary.room.type` | oui | Type |
+| `room_unit_id` | → `atrion.unit` |  | Objet du local: Lorsque le local est lui-même un objet, p. ex. une cave du type annexe. |
+| `sequence` | integer |  | Séquence |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+
+
+### atrion.unit.external.number
+
+atrion : numéro externe d'un objet. Module `atrion_properties`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `date_end` | date |  | Jusqu'au: Vide tant que le numéro est valable. |
+| `date_start` | date |  | Dès |
+| `kind_code` | char |  | Code du type: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
+| `kind_id` | → `atrion.master.external.number.kind` | oui | Type |
+| `number` | char | oui | Numéro |
+| `provider_id` | → `atrion.party` |  | Fournisseur: Qui a attribué le numéro, p. ex. l'entreprise de relevé. |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+
+
+### atrion.unit.key.override
+
+atrion : dérogation à une clé de répartition d’un objet. Module `atrion_properties`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `date_end` | date |  | Jusqu'au: Vide tant que la dérogation s’applique ; ensuite, la valeur par défaut s’applique à nouveau. |
+| `date_start` | date | oui | Dès |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `key_id` | → `atrion.master.allocation.key` | oui | Clé |
+| `note` | char |  | Motif: Pourquoi la valeur diffère de la valeur par défaut. |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+| `value` | float | oui | Valeur |
+
+
+### atrion.property.mortgage
+
+atrion : hypothèque d’un immeuble. Module `atrion_properties`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `amount` | monetary | oui | Montant |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `collateral` | char |  | Gage immobilier: Cédule hypothécaire ou autre garantie au registre foncier, p. ex. cédule hypothécaire de registre CHF 2’000’000, 1er rang. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Jusqu'au: Fin de la durée ; vide pour une hypothèque sans durée fixe. |
+| `date_start` | date | oui | Dès |
+| `interest_rate` | float |  | Taux d’intérêt (%): Taux annuel en pour cent, p. ex. 1.85 ; pour une hypothèque SARON, la marge. |
+| `lender_id` | → `atrion.party` | oui | Prêteur: Qui prête l’argent, en général une banque. |
+| `mortgage_type_id` | → `atrion.master.mortgage.type` | oui | Type |
+| `note` | char |  | Remarque |
+| `notice_months` | integer |  | Délai de résiliation (mois): Pour une hypothèque sans durée fixe, p. ex. 3 ou 6. |
+| `property_id` | → `atrion.property` | oui | Immeuble |
+
+
+## Baux
+
+Un bail porte sur un seul objet ; `main_lease_id` relie par exemple une place de parc à l'appartement. Partie locataire, loyer, garantie de loyer, cautionnement et résiliation sont des modèles propres avec leur propre historique. `atrion.occupancy` et `atrion.rent.roll` sont des vues de la base de données : elles montrent ce qui découle des baux et des objets et ne peuvent pas être modifiées.
+
+### atrion.lease
+
+atrion: bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, hérite de `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `mail.activity.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `activated` | boolean |  | A été activé: Aussi après sa fin et dans les archives ; un projet archivé comme tel n'a jamais couru. |
+| `active` | boolean |  | Actif |
+| `agreements` | html |  | Conventions particulières |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_document_count` | integer |  | Nombre de documents *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correspondence_address` | text |  | Adresse pour les lettres *(calculé)* |
+| `correspondence_contact_for_id` | → `atrion.party` |  | Contact pour les lettres valable pour: Le locataire pour lequel le contact a été choisi: un locataire suivant ne le reprend pas. |
+| `correspondence_contact_id` | → `res.partner` |  | Contact pour les lettres |
+| `correspondence_to` | selection | oui | Lettres à: L'adresse de l'immeuble vaut du début à la fin du bail. |
+| `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Couvert par les garanties |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Fin du bail: Le dernier jour, dès qu’il est connu par une résiliation. |
+| `date_fixed_end` | date |  | Durée déterminée jusqu’au: Vide : durée indéterminée. |
+| `date_signed` | date |  | Date du bail: Quand le bail a été signé. |
+| `date_start` | date | oui | Début du bail |
+| `deposit_ids` | ⇇ `atrion.lease.deposit` |  | Garanties de loyer |
+| `deposit_to_release` | boolean |  | Garantie à libérer *(calculé)* |
+| `family_home` | boolean |  | Logement de la famille: Logement d’une famille : une résiliation exige l’accord des deux conjoints ou partenaires et est notifiée à chacun (art. 266m et 266n CO). |
+| `furnished_room` | boolean |  | Chambre meublée: Une chambre meublée louée séparément : un délai de deux semaines suffit (art. 266e CO). |
+| `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Cautionnements |
+| `initial_form_document_id` | → `documents.document` |  | Formule classée *(calculé)* |
+| `initial_form_first_letting` | boolean |  | Première location: L'objet n'a jamais été loué : il n'y a pas de loyer précédent. |
+| `initial_form_gross` | monetary |  | Loyer brut sur la formule |
+| `initial_form_handed_over_on` | date |  | Remise le: Jour où les locataires ont reçu la formule officielle : au plus tard lors de la remise de l'objet. |
+| `initial_form_improvements` | boolean |  | Hausse pour améliorations: Le loyer augmente en raison d'améliorations à plus-value. |
+| `initial_form_increase_reason` | text |  | Motif de la hausse: Obligatoire si le loyer initial est plus élevé que le précédent, et pour une première location. Dans la langue de la formule. |
+| `initial_form_late` | boolean |  | Remise trop tard *(calculé)* |
+| `initial_form_net` | monetary |  | Loyer net sur la formule |
+| `initial_form_previous_advance` | monetary |  | Acomptes de frais accessoires précédents |
+| `initial_form_previous_cost_level` | date |  | Niveau des coûts du loyer précédent: Les hausses de coûts sont compensées jusqu'à ce jour. |
+| `initial_form_previous_flat` | monetary |  | Frais accessoires précédents au forfait |
+| `initial_form_previous_index_id` | → `l10n_ch.price.index` |  | Indice des prix du loyer précédent |
+| `initial_form_previous_lease_id` | → `atrion.lease` |  | Bail précédent: Le bail de l'objet avant celui-ci ; la formule reprend son dernier loyer. *(calculé)* |
+| `initial_form_previous_net` | monetary |  | Loyer net précédent |
+| `initial_form_previous_rate` | float |  | Taux d'intérêt de référence du loyer précédent (%) |
+| `initial_form_previous_since` | date |  | Loyer précédent depuis |
+| `initial_form_previous_until` | date |  | Loyer précédent jusqu'au |
+| `initial_form_reason` | selection |  | Pourquoi à vérifier *(calculé)* |
+| `initial_form_reservations` | text |  | Réserves: Pour des hausses ultérieures, du bail précédent ou de la dernière adaptation. |
+| `initial_form_state` | selection |  | Formule officielle: Formule officielle pour le loyer initial (art. 270 al. 2 CO). Dépassée : le loyer initial diffère de celui de la formule classée. *(calculé)* |
+| `initial_form_subsidies` | selection |  | Subventions pour améliorations: Seulement si le loyer augmente en raison d'améliorations à plus-value : si des subventions ont été reçues. |
+| `invoice_address` | text |  | Adresse pour les factures *(calculé)* |
+| `invoice_contact_for_id` | → `atrion.party` |  | Contact pour les factures valable pour: Le locataire pour lequel le contact a été choisi: un locataire suivant ne le reprend pas. |
+| `invoice_contact_id` | → `res.partner` |  | Contact pour les factures |
+| `invoice_to` | selection | oui | Factures à: Adresse du locataire: son adresse de facturation, sinon celle des lettres. |
+| `joint_liability` | boolean |  | Responsabilité solidaire: Les membres d'une communauté, p. ex. un couple, répondent chacun de tout le loyer. |
+| `lease_type_code` | char |  | Code du type de bail: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
+| `lease_type_id` | → `atrion.master.lease.type` | oui | Type de bail: Sans indication, proposé selon le type et l’usage de l’objet. |
+| `lessor_id` | → `atrion.party` |  | Bailleur: Propriétaire de l’immeuble qui est bailleur au début du bail. *(calculé)* |
+| `main_lease_id` | → `atrion.lease` |  | Bail principal: Le bail auquel celui-ci est lié, p. ex. celui de l’appartement pour une place de parc. |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `min_end_landlord` | date |  | Fin au plus tôt pour le bailleur: Durée minimale : le bailleur peut mettre fin au bail au plus tôt ce jour-là. |
+| `min_end_tenant` | date |  | Fin au plus tôt pour le locataire: Durée minimale : le locataire peut mettre fin au bail au plus tôt ce jour-là. |
+| `note` | text |  | Remarque |
+| `notice_dates` | char |  | Termes de résiliation: Jours de l’année pour lesquels le bail peut être résilié, p. ex. 31.3., 30.6., 30.9. ; vide : chaque fin de mois. |
+| `notice_months` | integer |  | Délai de résiliation (mois): Proposé par le type de bail. |
+| `notice_weeks` | integer |  | Délai de résiliation (semaines): Au lieu de mois, p. ex. pour une place de parc. |
+| `number` | char |  | Numéro: Numéro de l’objet et numéro courant, p. ex. 12/101-3 pour le troisième bail. Jamais attribué deux fois ; il reste quand le numéro de l’objet change. |
+| `occupancy_ids` | ⇇ `atrion.occupancy` |  | Occupation |
+| `persons` | integer |  | Nombre de personnes |
+| `previous_tenant_number` | char |  | Ancien numéro de locataire: Numéro du locataire dans l’ancien système, uniquement pour la recherche. |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `purpose` | char |  | Usage prévu |
+| `rent_ids` | ⇇ `atrion.lease.rent` |  | Loyers |
+| `rent_step_warning` | text |  | Loyers convenus d'avance: Pourquoi les hausses convenues d'avance ne seraient pas valables (art. 269c CO). *(calculé)* |
+| `room_ids` | ⇇ `atrion.lease.room` |  | Annexes à usage exclusif |
+| `secondary_lease_ids` | ⇇ `atrion.lease` |  | Baux liés |
+| `separately_terminable` | boolean |  | Résiliable séparément: Si ce bail lié peut finir sans son bail principal. |
+| `several_liable` | boolean |  | Plusieurs responsables: Le locataire compte plusieurs membres solidairement responsables, ou il y a un cautionnement. *(calculé)* |
+| `shared_facility_ids` | ⇄ `atrion.master.shared.facility` |  | À usage commun |
+| `state` | selection | oui | Statut |
+| `tenancy_ids` | ⇇ `atrion.lease.tenancy` |  | Locataires |
+| `tenant_id` | → `atrion.party` |  | Locataire: Le locataire aujourd’hui ; avant le début du bail le premier, après sa fin le dernier. *(calculé)* |
+| `tenant_membership_ids` | ⇄ `atrion.party.membership` |  | Membres: Qui fait partie du locataire aujourd'hui, avant le début du bail au premier jour. *(calculé)* |
+| `tenant_type_code` | char |  | Type du locataire: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
+| `tenant_uid` | char |  | IDE du locataire: Numéro d'identification des entreprises (IDE), CHE-123.456.789. Conservé dans l'identifiant CH_EN. *(calculé)* |
+| `termination_hint` | text |  | Remarque sur les baux liés: Quel bail lié continue seul après une résiliation. *(calculé)* |
+| `termination_id` | → `atrion.lease.termination` |  | Résiliation: La résiliation en vigueur ; vide s’il n’y en a pas ou si elle est retirée. *(calculé)* |
+| `termination_ids` | ⇇ `atrion.lease.termination` |  | Résiliations |
+| `unit_address_proposed` | boolean |  | Adresse de l'immeuble proposée: Le locataire habite l'immeuble depuis le début du bail, mais les lettres vont ailleurs. *(calculé)* |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+| `unit_name` | char |  | Désignation de l’objet |
+| `unit_note` | text |  | Note sur l’objet |
+| `vat_option` | boolean |  | Option TVA: Option TVA exercée aujourd'hui : le bail court, et lui-même ainsi que son immeuble sont soumis à l'option. *(calculé)* |
+| `vat_option_end` | date |  | Option TVA jusqu'au |
+| `vat_option_possible` | boolean |  | Option TVA possible *(calculé)* |
+| `vat_option_start` | date |  | Option TVA dès: Proposé d'après l'immeuble : le début du bail, si l'option TVA de l'immeuble est exercée ce jour-là. Pas pour les baux d'habitation. |
+
+
+### atrion.lease.tenancy
+
+atrion: locataire d’un bail. Module `atrion_contracts`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `date_end` | date |  | Locataire jusqu’au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Locataire dès le |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `is_first` | boolean |  | Premier locataire *(calculé)* |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `party_id` | → `atrion.party` | oui | Locataire: Une personne, une entreprise ou une communauté, p. ex. un couple. |
+| `reason` | char |  | Motif: Pourquoi le bail est passé à ce locataire, p. ex. séparation. |
+
+
+### atrion.lease.rent
+
+atrion : loyer d'un bail. Module `atrion_contracts`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.lease.rent.basis.mixin`, `atrion.public.id.mixin`, `atrion.rent.mixin`, `atrion.time.slice.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif: Inactif : prévu pour un jour après la fin du bail. |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `charges` | monetary |  | Frais accessoires: Frais accessoires par mois, en acompte et au forfait. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `cost_date` | date |  | Niveau des coûts: Jusqu'à ce jour, le loyer couvre les hausses de coûts. |
+| `cost_date_possible` | date |  | Niveau des coûts possible |
+| `cost_ids` | ⇇ `atrion.lease.rent.cost` |  | Frais accessoires mentionnés dans le bail |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Valable jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Valable dès |
+| `due_label` | char |  | Échéance *(calculé)* |
+| `due_months` | char |  | Dû aux mois: P. ex. 1, 4, 7, 10; vide : chaque mois. |
+| `gross` | monetary |  | Loyer brut: Loyer net et frais accessoires par mois. |
+| `has_reservation` | boolean |  | Avec réserve |
+| `index_base_month` | date |  | Base de l'indice: Le mois dont l'indice vaut 100 points. |
+| `index_base_month_possible` | date |  | Base de l'indice possible |
+| `index_label` | char |  | Indice des prix à la consommation *(calculé)* |
+| `index_label_possible` | char |  | Indice des prix possible *(calculé)* |
+| `index_month` | date |  | Mois de l'indice: Mois de l'indice des prix sur lequel le loyer est fondé. |
+| `index_month_possible` | date |  | Mois de l'indice possible |
+| `index_value` | float |  | État de l'indice |
+| `index_value_possible` | float |  | État de l'indice possible |
+| `is_contested` | boolean |  | Contesté: Le locataire conteste ce loyer. |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `is_proposal` | boolean |  | Proposé: Repris du loyer théorique de l'objet, pas encore vérifié. |
+| `is_step` | boolean |  | Convenu d'avance: Un échelon d'un loyer échelonné fixé par le bail lui-même (art. 269c CO). |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `lease_state` | selection |  | Statut du bail *(calculé)* |
+| `line_ids` | ⇇ `atrion.lease.rent.line` |  | Composantes |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `net` | monetary |  | Loyer net: Loyer net par mois, rabais déduits. |
+| `net_per_m2_year` | monetary |  | Net par m² et an: Loyer net annuel divisé par la surface de l'objet ; vide sans surface. *(calculé)* |
+| `note` | char |  | Remarque |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `reason` | selection | oui | Motif |
+| `reference_rate` | float |  | Taux d'intérêt de référence (%): Taux hypothécaire de référence sur lequel le loyer est fondé. |
+| `reference_rate_possible` | float |  | Taux de référence possible (%): Seulement s'il diffère de celui sur lequel le loyer est fondé. |
+| `reservation` | text |  | Réserve: Ce que le bailleur se réserve, en francs ou en pour cent du loyer (art. 18 OBLF). |
+| `reservation_notice` | text |  | Réserve du bailleur: Où il serait possible d'aller au-delà de ce que le loyer exploite. *(calculé)* |
+| `state` | selection | oui | Statut |
+| `step_warning` | text |  | Loyers convenus d'avance: Pourquoi les hausses convenues d'avance ne seraient pas valables (art. 269c CO). *(calculé)* |
+| `target_difference` | monetary |  | Écart avec le loyer théorique: Loyer net moins celui du loyer théorique au début du bail; seulement pour le premier loyer. *(calculé)* |
+| `unit_id` | → `atrion.unit` |  | Objet |
+
+
+### atrion.lease.rent.line
+
+atrion : composante du loyer d'un bail. Module `atrion_contracts`, hérite de `atrion.rent.line.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `amount` | monetary | oui | Montant par mois: CHF par mois, jamais négatif : un rabais est déduit par sa composante. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `component_id` | → `atrion.master.rent.component` | oui | Composante |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `rent_id` | → `atrion.lease.rent` | oui | Loyer |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.lease.rent.cost
+
+atrion : frais accessoire mentionné dans un bail. Module `atrion_contracts`, hérite de `atrion.rent.part.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `billing` | selection | oui | Facturation: En acompte avec décompte annuel, ou au forfait. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `cost_id` | → `atrion.master.ancillary.cost` | oui | Frais accessoire |
+| `rent_id` | → `atrion.lease.rent` | oui | Loyer |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.lease.deposit
+
+atrion : garantie d'un bail. Module `atrion_contracts`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.never.delete.mixin`, `atrion.public.id.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `account_number` | char |  | IBAN ou compte |
+| `active` | boolean |  | Actif |
+| `amount_agreed` | monetary | oui | Montant convenu: Pour un logement, au plus trois loyers bruts des baux couverts. |
+| `amount_landlord` | monetary |  | Au bailleur |
+| `amount_paid` | monetary |  | Montant fourni |
+| `amount_tenant` | monetary |  | Au locataire |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `covered_lease_ids` | ⇄ `atrion.lease` |  | Couvre aussi: Baux liés à celui-ci que la garantie couvre aussi, p. ex. celui de la place de parc. |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_paid` | date |  | Fournie le: Date du dernier paiement ou de la garantie. |
+| `date_released` | date |  | Garantie libérée le |
+| `deposit_type` | selection | oui | Type: L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque, sur un compte ou un dépôt au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |
+| `has_linked_leases` | boolean |  | A des baux liés *(calculé)* |
+| `institution_id` | → `atrion.party` |  | Banque ou assurance |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `lease_state` | selection |  | Statut du bail *(calculé)* |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `note` | text |  | Remarque |
+| `outstanding` | boolean |  | Garantie en suspens: Le bail est en cours ou va commencer et la garantie n'est pas entièrement fournie. *(calculé)* |
+| `policy_number` | char |  | Numéro de police ou de garantie |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `state` | selection |  | Statut |
+| `tenant_id` | → `atrion.party` |  | Locataire: Le locataire aujourd’hui ; avant le début du bail le premier, après sa fin le dernier. *(calculé)* |
+| `to_release` | boolean |  | Garantie à libérer: Le bail est terminé et ce qui a été fourni n'est pas encore libéré. *(calculé)* |
+| `unit_id` | → `atrion.unit` |  | Objet *(calculé)* |
+
+
+### atrion.lease.guarantee
+
+atrion: cautionnement d'un bail. Module `atrion_contracts`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `amount` | monetary |  | Montant: Montant maximal garanti par la caution ; 0 si aucun montant n'est convenu. |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `correction_note` | text |  | Note de correction |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Valable jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Valable dès |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `note` | char |  | Remarque |
+| `party_id` | → `atrion.party` | oui | Caution: La personne, l'entreprise ou la communauté qui se porte garante du locataire ; pas le locataire. |
+
+
+### atrion.lease.termination
+
+atrion: résiliation d’un bail. Module `atrion_contracts`, hérite de `atrion.import.mixin`, `atrion.never.delete.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `address_ids` | ⇄ `res.partner` |  | Nouvelles adresses |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `date_earliest` | date |  | Prochain terme ordinaire: Premier jour possible selon le délai, les termes de résiliation et la durée minimale. |
+| `date_end` | date | oui | Résilié pour le: Dernier jour du bail. |
+| `date_received` | date |  | Reçue le: Jour de la réception de la résiliation ; le délai court dès ce jour. D’un commun accord : le jour de l’accord. |
+| `date_received_partner` | date |  | Reçue par le partenaire le: Logement de famille : le bailleur notifie la résiliation séparément au conjoint ou partenaire (art. 266n CO). |
+| `date_returned` | date |  | Objet restitué le |
+| `date_sent` | date |  | Envoyée le |
+| `date_withdrawn` | date |  | Retirée le |
+| `justification` | char |  | Justification |
+| `kind` | selection | oui | Type |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `official_form` | selection |  | Formule officielle utilisée: Le bailleur résilie les habitations et locaux commerciaux au moyen de la formule du canton, sinon la résiliation est nulle (art. 266l et 266o CO). |
+| `partner_consent` | selection |  | Consentement du partenaire: Logement de famille : le locataire ne résilie qu’avec le consentement exprès du conjoint ou partenaire (art. 266m CO). |
+| `reason_id` | → `atrion.master.lease.termination.reason` | oui | Motif de résiliation |
+| `terminated_by` | selection | oui | Résilié par |
+| `withdrawal_reason` | char |  | Motif du retrait |
+
+
+### atrion.lease.room
+
+atrion: local annexe dans un bail. Module `atrion_contracts`, hérite de `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `area_m2` | float |  | Surface (m²) |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `lease_id` | → `atrion.lease` | oui | Bail |
+| `number` | char |  | Numéro: Numéro du local, p. ex. K 05. |
+| `room_type_id` | → `atrion.master.ancillary.room.type` | oui | Type |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.lease.deadline
+
+atrion: échéance d’un bail. Module `atrion_contracts`, hérite de `atrion.chosen.mandates.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `company_id` | → `res.company` |  | Entreprise |
+| `date` | date |  | Date |
+| `kind` | selection |  | Type |
+| `lease_id` | → `atrion.lease` |  | Bail |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `tenant_id` | → `atrion.party` |  | Locataire: Le locataire aujourd’hui ; avant le début du bail le premier, après sa fin le dernier. *(calculé)* |
+| `unit_id` | → `atrion.unit` |  | Objet |
+
+
+### atrion.occupancy
+
+atrion : occupation d'un objet. Module `atrion_contracts, atrion_properties`, hérite de `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `available_from` | date |  | Libre dès: Dès quand l'objet peut être loué, pour la commercialisation. |
+| `company_id` | → `res.company` |  | Entreprise |
+| `counts_vacant` | boolean |  | Compte comme vacant: Compte dans le taux de vacance. *(calculé)* |
+| `date_end` | date |  | Valable jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
+| `date_start` | date | oui | Valable dès |
+| `duration_days` | integer |  | Durée (jours): Jours jusqu'à aujourd'hui ou jusqu'à la fin. *(calculé)* |
+| `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
+| `kind` | selection | oui | Type: Ce qui occupe l'objet: rien (vacance) ou un bail. |
+| `lease_id` | → `atrion.lease` |  | Bail |
+| `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
+| `note` | char |  | Remarque |
+| `origin` | selection | oui | Origine: Comment l'occupation est née. |
+| `planned_end` | date |  | Prévu jusqu'au: Vacance temporaire, p. ex. rénovation jusqu'au 30 juin. |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `unit_id` | → `atrion.unit` | oui | Objet |
+| `vacancy_reason_id` | → `atrion.master.vacancy.reason` |  | Motif de vacance |
+
+
+### atrion.rent.roll
+
+atrion : état locatif. Module `atrion_contracts`, hérite de `atrion.chosen.mandates.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `area_m2` | float |  | Surface (m²) |
+| `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
+| `charges` | monetary |  | Frais accessoires |
+| `company_id` | → `res.company` |  | Entreprise |
+| `currency_id` | → `res.currency` |  | Devise *(calculé)* |
+| `date_end` | date |  | Résilié pour le |
+| `date_start` | date |  | Début du bail |
+| `day` | date |  | Date de référence |
+| `difference` | monetary |  | Écart avec le loyer théorique: Loyer net moins loyer net théorique ; vide si l'un des deux manque. |
+| `gross` | monetary |  | Loyer brut |
+| `lease_id` | → `atrion.lease` |  | Bail |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `net` | monetary |  | Loyer net |
+| `net_per_m2_year` | monetary |  | Net par m² et an |
+| `number` | char |  | Numéro de l'objet |
+| `number_sort` | integer |  | Numéro (pour le tri) |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `reference_rate` | float |  | Taux d'intérêt de référence (%) |
+| `rent_id` | → `atrion.lease.rent` |  | Loyer |
+| `rooms` | float |  | Pièces |
+| `state` | selection |  | Statut |
+| `target_net` | monetary |  | Loyer net théorique |
+| `target_rent_id` | → `atrion.unit.target.rent` |  | Loyer théorique |
+| `tenant_id` | → `atrion.party` |  | Locataire |
+| `tenant_since` | date |  | Locataire depuis |
+| `unit_id` | → `atrion.unit` |  | Objet |
+| `unit_type_id` | → `atrion.master.unit.type` |  | Type d'objet |
+| `vacancy_reason_id` | → `atrion.master.vacancy.reason` |  | Motif de vacance |
+| `vacant_since` | date |  | Vacant depuis |
+
+
+## Formules cantonales
+
+Les formules officielles pour le loyer initial et les règles qui disent où elles sont obligatoires : par canton, district ou commune et par utilisation, avec un début et une fin.
+
+### atrion.lease.form
+
+atrion : formule cantonale de loyer initial. Module `atrion_lease_forms`, hérite de `atrion.master.locked.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `canton_id` | → `res.country.state` | oui | Canton |
+| `checksum` | char | oui | SHA-256: Du fichier officiel ; un autre n'est pas utilisé. |
+| `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `delivery` | selection | oui | Livraison: Si le fichier est livré avec atrion ou doit être déposé sur le serveur jusqu'à l'accord du canton. |
+| `file_name` | char | oui | Nom du fichier |
+| `file_state` | selection |  | Fichier sur ce serveur *(calculé)* |
+| `language` | selection | oui | Langue |
+| `locked` | boolean |  | Verrouillé: Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes. *(calculé)* |
+| `name` | char | oui | Nom |
+| `name_translations` | html |  | Traductions: Le nom dans chaque langue active. *(calculé)* |
+| `sequence` | integer |  | Séquence |
+| `source_url` | char | oui | Source |
+| `valid_from` | date | oui | Valable dès: Pour les baux signés dès ce jour. |
+| `valid_to` | date |  | Valable jusqu'au: Dernier jour de signature ; vide tant qu'il n'y a pas de version plus récente. |
+| `version` | char | oui | Version: Comme la formule ou le canton la nomme. |
+
+
+### atrion.lease.form.duty
+
+atrion : formule de loyer initial obligatoire. Module `atrion_lease_forms`, hérite de `atrion.master.locked.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `canton_id` | → `res.country.state` | oui | Canton |
+| `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `district_bfs` | integer |  | District (numéro OFS): Vide : tous les districts. |
+| `district_id` | → `l10n_ch.district` |  | District *(calculé)* |
+| `form_state` | selection |  | Formule aujourd'hui *(calculé)* |
+| `locked` | boolean |  | Verrouillé: Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes. *(calculé)* |
+| `municipality_bfs` | integer |  | Commune (numéro OFS): Vide : toutes les communes. |
+| `municipality_id` | → `l10n_ch.municipality` |  | Commune *(calculé)* |
+| `name` | char | oui | Nom |
+| `name_translations` | html |  | Traductions: Le nom dans chaque langue active. *(calculé)* |
+| `rooms_from` | integer |  | Pièces de: Les demi-pièces ne comptent pas : 3.5 pièces font 3. |
+| `rooms_to` | integer |  | Pièces à |
+| `sequence` | integer |  | Séquence |
+| `source` | char | oui | Source juridique |
+| `source_url` | char | oui | Source |
+| `usage_id` | → `atrion.master.unit.usage` | oui | Utilisation |
+| `valid_from` | date |  | Signé dès: Premier jour de signature ; vide : avant le début de la liste d'atrion. |
+| `valid_to` | date |  | Signé jusqu'au: Dernier jour de signature ; vide : jusqu'à ce que le canton le change. |
+| `yearly` | boolean |  | Décidé chaque année |
+
+
+## Documents
+
+Les fichiers eux-mêmes se trouvent dans `documents.document` d'Odoo. atrion ajoute le type de document, le lien avec les enregistrements, les documents requis et manquants, les modèles avec leurs versions validées et les annexes.
+
+### atrion.document.type
+
+atrion : type de document. Module `atrion_documents`, hérite de `atrion.master.locked.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `allow_building` | boolean |  | Bâtiment |
+| `allow_lease` | boolean |  | Bail |
+| `allow_mandate` | boolean |  | Mandat |
+| `allow_party` | boolean |  | Partie |
+| `allow_property` | boolean |  | Immeuble |
+| `allow_unit` | boolean |  | Objet |
+| `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `has_validity` | boolean |  | A une validité: Les documents de ce type ont en général une date de fin, p. ex. un contrat ou une police d’assurance. |
+| `locked` | boolean |  | Verrouillé: Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes. *(calculé)* |
+| `name` | char | oui | Nom |
+| `name_translations` | html |  | Traductions: Le nom dans chaque langue active. *(calculé)* |
+| `needs_level` | selection |  | Nécessite: L’enregistrement auquel un document reçu doit être classé, p. ex. une résiliation à un objet; vide: n’importe lequel. |
+| `needs_party` | boolean |  | Nécessite une partie: P. ex. une résiliation, mais pas une police d’assurance. |
+| `retention_years` | integer | oui | Conservation (années): Années complètes pendant lesquelles un document est conservé après sa date, sa validité et son classement ; la durée du mandat s’applique si elle est plus longue. 0 : conservé définitivement. |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.document.link
+
+atrion : enregistrement auquel appartient un document. Module `atrion_documents`, hérite de `atrion.history.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `company_id` | → `res.company` |  | Entreprise |
+| `document_id` | → `documents.document` | oui | Document |
+| `name` | char |  | Nom *(calculé)* |
+| `res_id` | many2one_reference | oui | Enregistrement |
+| `res_model` | char | oui | Modèle |
+
+
+### atrion.document.target
+
+atrion: document requis. Module `atrion_documents`, hérite de `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `document_type_id` | → `atrion.document.type` | oui | Type de document |
+| `has_validity` | boolean |  | A une validité: Les documents de ce type ont en général une date de fin, p. ex. un contrat ou une police d’assurance. *(calculé)* |
+| `kind` | selection | oui | Type d’enregistrement |
+| `notice_days` | integer | oui | Préavis (jours): Nombre de jours avant la fin de validité à partir duquel atrion demande le document suivant. |
+| `sequence` | integer |  | Séquence |
+
+
+### atrion.document.gap
+
+atrion: document manquant. Module `atrion_documents`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `company_id` | → `res.company` |  | Entreprise |
+| `deadline` | date |  | Délai |
+| `document_id` | → `documents.document` |  | Dernier document |
+| `document_type_id` | → `atrion.document.type` |  | Type de document |
+| `kind` | selection |  | Type d’enregistrement |
+| `mandate_id` | → `atrion.mandate` |  | Mandat |
+| `property_id` | → `atrion.property` |  | Immeuble |
+| `record_name` | char |  | Enregistrement *(calculé)* |
+| `requestee_id` | → `res.partner` |  | Demandé à |
+| `res_id` | integer |  | ID de l’enregistrement |
+| `state` | selection |  | Statut |
+| `target_id` | → `atrion.document.target` |  | Document requis |
+| `valid_until` | date |  | Valable jusqu'au |
+
+
+### atrion.document.template
+
+atrion : modèle de document. Module `atrion_documents`, hérite de `atrion.archive.mixin`, `atrion.document.template.content`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `body_de` | html |  | Texte (allemand): HTML. Un champ est <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>, une section affichée seulement si KEY a une valeur ou est vrai est <div class="o_atrion_section" data-oe-expression="KEY">…</div> ; les clés viennent de document_template.placeholders. |
+| `body_en` | html |  | Texte (anglais): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `body_fr` | html |  | Texte (français): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `body_it` | html |  | Texte (italien): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `document_type_id` | → `atrion.document.type` | oui | Type de document |
+| `enclosure_ids` | ⇄ `atrion.document.enclosure` |  | Annexes: Fichiers PDF qui suivent le texte, p. ex. les conditions générales ; le texte les cite avec le champ document.enclosures. |
+| `layout` | selection | oui | Mise en page |
+| `lease_type_ids` | ⇄ `atrion.master.lease.type` |  | Pour les types de bail: Les baux pour lesquels le modèle est proposé ; vide : tous. |
+| `model` | selection | oui | Modèle pour: Le type d'enregistrement qui remplit le modèle ; il détermine les champs. |
+| `name` | char | oui | Nom |
+| `released_version_id` | → `atrion.document.template.version` |  | En usage *(calculé)* |
+| `state` | selection | oui | Statut |
+| `subject_de` | char |  | Objet (allemand): Titre du document ; à défaut, le nom. |
+| `subject_en` | char |  | Objet (anglais): Titre du document ; à défaut, le nom. |
+| `subject_fr` | char |  | Objet (français): Titre du document ; à défaut, le nom. |
+| `subject_it` | char |  | Objet (italien): Titre du document ; à défaut, le nom. |
+| `version` | integer | oui | Version: Numéro du texte de travail ; une modification après la validation commence le suivant. |
+| `version_ids` | ⇇ `atrion.document.template.version` |  | Versions validées |
+
+
+### atrion.document.template.version
+
+atrion : version validée d'un modèle de document. Module `atrion_documents`, hérite de `atrion.document.template.content`, `atrion.history.mixin`, `atrion.never.delete.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `body_de` | html |  | Texte (allemand): HTML. Un champ est <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>, une section affichée seulement si KEY a une valeur ou est vrai est <div class="o_atrion_section" data-oe-expression="KEY">…</div> ; les clés viennent de document_template.placeholders. |
+| `body_en` | html |  | Texte (anglais): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `body_fr` | html |  | Texte (français): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `body_it` | html |  | Texte (italien): Comme le texte allemand ; s'il est vide, le texte allemand est utilisé. |
+| `document_type_id` | → `atrion.document.type` | oui | Type de document |
+| `enclosure_ids` | ⇄ `atrion.document.enclosure` |  | Annexes: Fichiers PDF qui suivent le texte, p. ex. les conditions générales ; le texte les cite avec le champ document.enclosures. |
+| `layout` | selection | oui | Mise en page |
+| `model` | selection | oui | Modèle pour: Le type d'enregistrement qui remplit le modèle ; il détermine les champs. |
+| `name` | char | oui | Nom |
+| `number` | integer | oui | Version |
+| `subject_de` | char |  | Objet (allemand): Titre du document ; à défaut, le nom. |
+| `subject_en` | char |  | Objet (anglais): Titre du document ; à défaut, le nom. |
+| `subject_fr` | char |  | Objet (français): Titre du document ; à défaut, le nom. |
+| `subject_it` | char |  | Objet (italien): Titre du document ; à défaut, le nom. |
+| `template_id` | → `atrion.document.template` | oui | Modèle |
+
+
+### atrion.document.enclosure
+
+atrion : annexe de documents générés. Module `atrion_documents`, hérite de `atrion.archive.mixin`, `atrion.public.id.mixin`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `edition` | char | oui | Édition: Année ou date de l'édition, p. ex. 2026. |
+| `file` | binary | oui | Fichier (PDF) |
+| `in_use` | boolean |  | En usage: Un modèle validé l'utilise : elle ne change plus. *(calculé)* |
+| `language` | selection |  | Langue: Seulement pour les textes dans cette langue ; vide : pour tous. |
+| `name` | char | oui | Titre |
+| `pages` | integer |  | Pages |
+| `version_ids` | ⇄ `atrion.document.template.version` |  | Versions validées qui l'utilisent |
+
+
+## Protection des données
+
+Une demande d'une personne concernée : renseignements ou effacement, avec délai, vérification de l'identité et clôture.
+
+### atrion.privacy.request
+
+atrion : demande d’une personne concernée. Module `atrion_privacy`, hérite de `atrion.archive.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `active` | boolean |  | Actif |
+| `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
+| `contact_id` | → `res.partner` | oui | Personne: Le contact qui fait la demande, une personne ou une entreprise. |
+| `date_closed` | date |  | Clôturé le: Jour où la réponse a été envoyée ou la demande refusée. |
+| `date_due` | date |  | À traiter jusqu’au: 30 jours après la réception ; plus tard uniquement si la personne en a été informée. |
+| `date_received` | date | oui | Reçue le |
+| `document_id` | → `documents.document` |  | Renseignements |
+| `identity_by_id` | → `res.users` |  | Identité vérifiée par |
+| `identity_check` | selection |  | Identité vérifiée au moyen de: Comment il a été vérifié que la demande vient de la personne. |
+| `identity_date` | date |  | Identité vérifiée le |
+| `kind` | selection | oui | Type: Ce que la personne demande : des renseignements, ou la rectification ou l’effacement de données. |
+| `note` | text |  | Remarque |
+| `number` | char | oui | Numéro |
+| `refusal_reason` | text |  | Motif du refus |
+| `result` | text |  | Résultat: Ce qui a été rectifié ou effacé, et ce qui reste pour quelle raison. |
+| `sent_by` | selection |  | Mode d’envoi |
+| `state` | selection | oui | Statut |
+| `user_id` | → `res.users` | oui | Responsable: Reçoit l’activité à échéance. |
 
 
 ## Données de base
@@ -323,18 +1320,31 @@ Toutes les listes de sélection ont les mêmes champs issus de `atrion.master.mi
 
 | Modèle | Description | Modifiable |
 |---|---|---|
+| `atrion.master.allocation.key` | atrion : clé de répartition | non, verrouillée |
+| `atrion.master.ancillary.cost` | atrion : frais accessoire | non, verrouillée |
+| `atrion.master.ancillary.room.type` | atrion : type d'annexe | non, verrouillée |
 | `atrion.master.bank.usage` | atrion : utilisation du compte bancaire | non, verrouillée |
 | `atrion.master.communication.type` | atrion : type de communication | non, verrouillée |
 | `atrion.master.community.type` | atrion : type de communauté | non, verrouillée |
+| `atrion.master.equipment` | équipement d'un objet | non, verrouillée |
+| `atrion.master.external.number.kind` | atrion : type de numéro externe | non, verrouillée |
+| `atrion.master.fit.out.standard` | standard d'aménagement | non, verrouillée |
 | `atrion.master.floor` | atrion : étage | non, verrouillée |
+| `atrion.master.lease.termination.reason` | motif de résiliation d’un bail | non, verrouillée |
+| `atrion.master.lease.type` | type de bail | non, verrouillée |
 | `atrion.master.management.scope` | atrion : type de gérance | non, verrouillée |
-| `atrion.master.mandate.state` | atrion : statut de mandat | non, verrouillée |
 | `atrion.master.mandate.type` | atrion : type de mandat | non, verrouillée |
 | `atrion.master.membership.end.reason` | atrion : motif de fin d'affiliation | non, verrouillée |
 | `atrion.master.membership.role` | atrion : rôle dans la partie | non, verrouillée |
+| `atrion.master.mortgage.type` | atrion : type d’hypothèque | non, verrouillée |
 | `atrion.master.notification.channel` | atrion : canal de notification | non, verrouillée |
+| `atrion.master.ownership.form` | atrion : forme de propriété | non, verrouillée |
 | `atrion.master.party.type` | atrion : type de partie | non, verrouillée |
 | `atrion.master.property.type` | atrion : type d'immeuble | non, verrouillée |
+| `atrion.master.relation.end.reason` | atrion : motif de fin d'une relation | non, verrouillée |
+| `atrion.master.relation.type` | atrion : type de relation | non, verrouillée |
+| `atrion.master.rent.component` | atrion : composante du loyer | non, verrouillée |
+| `atrion.master.shared.facility` | atrion : usage commun | non, verrouillée |
 | `atrion.master.termination.reason` | atrion : motif de résiliation | non, verrouillée |
 | `atrion.master.unit.type` | atrion : type d'objet | non, verrouillée |
 | `atrion.master.unit.usage` | atrion : utilisation | non, verrouillée |
@@ -346,6 +1356,7 @@ Champs communs :
 |---|---|---|---|
 | `active` | boolean |  | Actif |
 | `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
+| `default_source` | selection |  | Valeur par défaut de: D’où vient la valeur d’un objet s’il n’y a pas de dérogation ; sans valeur par défaut, elle est saisie par objet. |
 | `locked` | boolean |  | Verrouillé: Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes. *(calculé)* |
 | `name` | char | oui | Nom |
 | `name_translations` | html |  | Traductions: Le nom dans chaque langue active. *(calculé)* |
@@ -424,7 +1435,12 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
+| `active` | boolean |  | Actif |
 | `l10n_ch_bfs_number` | integer |  | Numéro OFS du canton: Numéro du canton dans la liste officielle des communes de l'Office fédéral de la statistique, p. ex. 1 pour Zurich. |
+| `l10n_ch_canton_name` | char |  | Nom du canton: Nom du canton dans la langue de l’utilisateur. Vide hors de Suisse. *(calculé)* |
+| `l10n_ch_district_ids` | ⇇ `l10n_ch.district` |  | Districts |
+| `l10n_ch_emblem_url` | char |  | Armoiries du canton: Chemin des armoiries (SVG). Vide hors de Suisse et tant que les armoiries sont désactivées dans les paramètres. *(calculé)* |
+| `l10n_ch_municipality_ids` | ⇇ `l10n_ch.municipality` |  | Communes |
 
 
 ### l10n_ch.locality.run
@@ -433,6 +1449,8 @@ Mise à jour des localités ou communes suisses. Module `l10n_ch_locality`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
+| `correction_pending` | boolean |  | Adresses pas encore corrigées: Actif jusqu'à la fin du passage sur toutes les adresses, afin que la prochaine mise à jour le rattrape. |
+| `count_addresses` | integer |  | Autres adresses corrigées: Adresses d'autres enregistrements que les contacts (l10n_ch.address.mixin), par exemple des immeubles. |
 | `count_archived` | integer |  | Plus valable |
 | `count_created` | integer |  | Nouveaux |
 | `count_partners` | integer |  | Contacts corrigés |
@@ -532,13 +1550,14 @@ Les modèles de l'app atrion API pour les clients, les clés, OAuth et les limit
 
 ### atrion.api.client
 
-atrion : client API. Module `atrion_api`, hérite de `atrion.history.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion : client API. Module `atrion_api, atrion_privacy`, hérite de `atrion.history.mixin`, `atrion.privacy.recipient.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `access` | selection | oui | Accès: Lecture seule : uniquement les opérations qui ne modifient rien, avec des jetons en lecture seule. |
 | `active` | boolean |  | Actif |
 | `all_mandates` | boolean |  | Tous les mandats: Tous les mandats, y compris ceux créés ultérieurement (reprise et exploitation). |
+| `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `code` | char | oui | Nom court: 3 à 32 caractères : lettres minuscules, chiffres et traits d'union, p. ex. abacus-export. |
 | `expires_at` | date | oui | Client valable jusqu'au: Au plus un an à l'avance. Ensuite, le client est désactivé et ses jetons supprimés. |
 | `expires_soon` | boolean |  | Expire bientôt *(calculé)* |
@@ -549,6 +1568,10 @@ atrion : client API. Module `atrion_api`, hérite de `atrion.history.mixin`, `ma
 | `oauth_client_ids` | ⇇ `atrion.oauth.client` |  | Accès OAuth |
 | `oauth_scopes` | selection | oui | Portées OAuth: Ce à quoi donnent accès les jetons obtenus via client_credentials. |
 | `purpose` | text | oui | Objet |
+| `recipient_area` | selection |  | Zone au lieu d’un État: Lorsque le destinataire ne s’engage que pour une zone, ou pour aucune. |
+| `recipient_country_id` | → `res.country` |  | Traitement des données en: L’État dans lequel le destinataire traite des données personnelles ; les renseignements à la personne l’indiquent. |
+| `recipient_incomplete` | boolean |  | État ou garantie manquants *(calculé)* |
+| `recipient_safeguard` | char |  | Garantie à l’étranger: Ce qui protège les données hors de Suisse, par exemple un niveau de protection adéquat de l’État (annexe 1 OPDo) ou des clauses contractuelles types. |
 | `responsible_id` | → `res.users` | oui | Responsable API |
 | `user_id` | → `res.users` | oui | Utilisateur technique |
 
@@ -561,6 +1584,7 @@ atrion : client OAuth. Module `atrion_api`, hérite de `atrion.history.mixin`.
 |---|---|---|---|
 | `active` | boolean |  | Actif: Inactif : aucun nouveau jeton. |
 | `api_client_id` | → `atrion.api.client` |  | Client API |
+| `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `client_id` | char | oui | ID client |
 | `client_uri` | char |  | Site web |
 | `confidential` | boolean |  | Avec secret: Le client s'authentifie avec un secret (client_secret_post ou client_secret_basic) ; sans secret, il s'agit d'un client public avec PKCE. |
@@ -583,6 +1607,7 @@ atrion : modèle de client OAuth. Module `atrion_api`, hérite de `atrion.histor
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
+| `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `confidential` | boolean |  | Avec secret |
 | `name` | char | oui | Nom |
 | `note` | text |  | Remarque |
@@ -598,6 +1623,7 @@ atrion : application connectée. Module `atrion_api`, hérite de `atrion.history
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `apikey_id` | integer |  | Jeton d'accès |
+| `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `client_id` | → `atrion.oauth.client` | oui | Application |
 | `expires_at` | datetime | oui | Valable jusqu'au |
 | `last_used_at` | datetime |  | Dernier renouvellement |

@@ -1,10 +1,10 @@
 ---
-description: "Saisir un bail dans atrion : objet, locataire et conditions, lier la place de parc et activer les deux."
+description: "Saisir un bail avec l'assistant d'atrion : objets, locataire, conditions, loyer et garantie en un seul passage, puis activer le bail."
 ---
 
 # Saisir un bail
 
-Vous choisissez l'objet, le locataire et le début du bail ; atrion propose le type de bail, le délai et les termes de résiliation.
+L'assistant vous guide à travers tout ce dont un bail a besoin, même lorsqu'une place de parc ou un local de bricolage en fait partie.
 
 ## Qui peut le faire
 
@@ -12,29 +12,38 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Étapes
 
-1. Ouvrez **Gérance › Baux › Baux** et cliquez sur **Nouveau**. Choisissez l'**Objet**, le **Locataire** et le **Début du bail**. Pour une durée déterminée, indiquez **Durée déterminée jusqu'au**. Enregistrez avec **Enregistrer** : le bail a maintenant un numéro et reste un brouillon.
+1. Ouvrez **Gérance › Baux › Saisir un bail**, ou cliquez sur **Saisir un bail** dans l'objet. Choisissez le début du bail et l'objet. Vous choisissez les places de parc et les locaux annexes sous **Avec ces objets** : chaque objet reçoit son propre bail, lié au bail principal. **Suivant** mène à l'étape suivante.
 
-    ![Bail en brouillon](../../../assets/screenshots/mietvertrag-erfassen/01-entwurf.png)
+    ![Choisir les objets](../../../assets/screenshots/mietvertrag-erfassen/01-objekte.png)
 
-2. Dans l'onglet **Conditions**, vérifiez le délai de résiliation, les termes de résiliation et la durée minimale. Cochez **Logement de la famille** si c'est le cas.
+2. Choisissez une **Partie existante**, ou saisissez de nouveaux locataires avec **Personnes ou entreprise**. Dès deux personnes, atrion crée la communauté avec ses membres.
 
-    ![Conditions d'un bail](../../../assets/screenshots/mietvertrag-erfassen/02-konditionen.png)
+    ![Choisir le locataire](../../../assets/screenshots/mietvertrag-erfassen/02-mietpartei.png)
 
-3. Si une place de parc ou un local de bricolage en fait partie, saisissez un bail à part et choisissez le bail de l'appartement sous **Bail principal** dans l'onglet **Objet**.
+3. Vérifiez le type de bail, la durée déterminée, la durée minimale, le délai et les termes de résiliation. atrion les propose. Cochez **Logement de la famille** si c'est le cas.
 
-    ![Bail d'une place de parc avec son bail principal](../../../assets/screenshots/mietvertrag-erfassen/03-verknuepft.png)
+    ![Vérifier les conditions](../../../assets/screenshots/mietvertrag-erfassen/03-konditionen.png)
 
-4. Ouvrez le bail de l'appartement et cliquez sur **Activer**. Les baux liés sont activés en même temps, tous ou aucun.
+4. Vérifiez le loyer de chaque objet ; atrion propose le loyer théorique. Nommez chaque frais accessoire, par acompte ou au forfait. **Dernier brut** affiche le dernier loyer pour comparaison.
 
-    ![Bail actif avec une place de parc liée](../../../assets/screenshots/mietvertrag-erfassen/04-aktiv.png)
+    ![Loyer et frais accessoires](../../../assets/screenshots/mietvertrag-erfassen/04-mietzins.png)
+
+5. Saisissez la garantie si vous en avez convenu une. L'option TVA n'apparaît que si l'immeuble est soumis à l'option.
+
+    ![Saisir la garantie](../../../assets/screenshots/mietvertrag-erfassen/05-kaution.png)
+
+6. Vérifiez le tout et cliquez sur **Activer**, ou sur **Enregistrer comme brouillon** s'il manque encore quelque chose.
+
+    ![Résumé avant l'activation](../../../assets/screenshots/mietvertrag-erfassen/06-zusammenfassung.png)
 
 ## Remarques
 
-- S'il manque quelque chose lors de l'activation, atrion affiche tout en une fois.
+- Si vous fermez l'assistant, un brouillon subsiste dès l'étape **Objets**. Vous reprenez depuis le bail avec **Continuer dans l’assistant**.
+- S'il manque quelque chose lors de l'activation, atrion affiche tout en une fois. Les baux liés sont activés ensemble, tous ou aucun.
 - À l'activation, la vacance de l'objet se termine la veille du début du bail. Si l'objet est déjà loué, atrion indique le bail existant.
 - Le numéro se compose du numéro de l'objet et d'un numéro courant : **12/101-3** est le troisième bail de l'objet 12/101. Il n'est jamais réattribué.
 - Dès **Actif**, l'objet, le type de bail et le début du bail sont verrouillés. Vous les modifiez avec **Modifier les données de base** en indiquant le motif.
 - Lors de l'activation, le bail reprend la désignation, les locaux annexes et l'usage commun [de l'objet](../bestand/objekt-mietvertrag.md). Les modifications ultérieures de l'objet ne changent pas le bail, sauf si vous cliquez sur **Reprendre à nouveau de l'objet**.
 - Le numéro de locataire de l'ancien système figure sous **Ancien numéro de locataire** ; la recherche trouve le bail grâce à lui.
 - Un atrion Administrator retire un brouillon saisi par erreur avec **Supprimer la saisie erronée**.
-- Par l'interface : `lease_create`, `lease_update` et `lease_activate`.
+- Par l'interface : `lease_capture`, `lease_create`, `lease_update` et `lease_activate`.

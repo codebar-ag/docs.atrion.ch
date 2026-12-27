@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: add44f1
+quelle: fb9c036
 description: "Die App Mietverträge von atrion: ein Vertrag je Objekt mit Mietpartei, Konditionen, verknüpften Verträgen und Bürgschaften."
 ---
 
@@ -21,7 +21,7 @@ Die App kommt mit [atrion](../atrion.md), du installierst sie nicht einzeln.
 
 | Funktion | Wo |
 |---|---|
-| [Mietvertrag erfassen](mietvertrag-erfassen.md) | **Verwaltung › Mietverträge › Mietverträge** |
+| [Mietvertrag erfassen](mietvertrag-erfassen.md) | **Verwaltung › Mietverträge › Mietvertrag erfassen** |
 | [Mietpartei und Bürgschaft](mietpartei.md) | Reiter **Mietpartei** im Mietvertrag |
 | [Mietzins](mietzins.md) | Reiter **Mietzins** im Mietvertrag, **Verwaltung › Mietverträge › Vertragsmietzinse** |
 | [Mietzinsbasis](mietzinsbasis.md) | Beim Mietzins, **Verwaltung › Mietverträge › Mietzinsbasen** |

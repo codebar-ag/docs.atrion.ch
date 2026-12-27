@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: add44f1
+quelle: fb9c036
 description: "L'app Contratti di locazione di atrion: un contratto per oggetto con conduttore, condizioni, contratti collegati e fideiussioni."
 ---
 
@@ -21,7 +21,7 @@ L'app è inclusa in [atrion](../atrion.md), non la installi separatamente.
 
 | Funzione | Dove |
 |---|---|
-| [Inserire un contratto di locazione](mietvertrag-erfassen.md) | **Amministrazione › Contratti di locazione › Contratti di locazione** |
+| [Inserire un contratto di locazione](mietvertrag-erfassen.md) | **Amministrazione › Contratti di locazione › Registra contratto** |
 | [Conduttore e fideiussione](mietpartei.md) | Scheda **Conduttore** del contratto |
 | [Pigione](mietzins.md) | Scheda **Pigione** del contratto, **Amministrazione › Contratti di locazione › Pigioni dei contratti** |
 | [Base della pigione](mietzinsbasis.md) | Presso la pigione, **Amministrazione › Contratti di locazione › Basi delle pigioni** |

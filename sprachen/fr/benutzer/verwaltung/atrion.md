@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: ea9e743
+quelle: fb9c036
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -45,6 +45,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Gérances](organisation/verwaltungen.md) | **Gérance › Mandats › Gérances** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **Gérance › Mandats › Gérances › Nouveau** |
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
+| [Baux : partie locataire, loyer, garantie de loyer, résiliation, état locatif](mietvertraege/index.md) | **Gérance › Baux** |
 | [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Clés et numéros** de l'objet |

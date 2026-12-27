@@ -606,9 +606,9 @@
   "formular-anfangsmietzins": {
     "eingabe": "f072251484c3377b0284fd395d31633574fd2f3e534435807f48ad0d2d5cd07a",
     "screenshots": {
-      "01-hinweis.png": "aa740e7a8c55953f31b7ccf0b242ff2618062ddb46c81518fa231084da9489be",
-      "02-formular.png": "7404f9ed689e8870e74be0001d7f54cfe207102fbfe25f45e995f6ce845eb12e",
-      "03-uebergabe.png": "31a0d05e7aafe9da07588e79ef45d9a795d8df4f72b4559b9ba2588ce92a4aea"
+      "01-hinweis.png": "2538bf7442c1674e8abed317203cb9304829ab3170c48cc85e504f3416dfb3c6",
+      "02-formular.png": "5c9c218f4113b5426ffaa3592498477294f31e3b515c1642cb1525a8fccb7bbf",
+      "03-uebergabe.png": "fa196a7689efe74af9d7a112f91454f206ba866cec4008113d5feeb9ecf33796"
     }
   },
   "gruppieren": {
@@ -660,11 +660,11 @@
     }
   },
   "kaution": {
-    "eingabe": "7a2b3f506dbcf03952cf370751248ea8cc490067c376f971c51bf6e6528ff473",
+    "eingabe": "703b79b2606f2ce8fdd38385b4b98603c771a06a9ae4f5e113d7bb21acdd8ccc",
     "screenshots": {
-      "01-vereinbart.png": "c225ba7a89171d32d0dc4c89237a2e86f7bdde5952f1ef477ed91fcc483f8395",
-      "02-zahlung.png": "44585e3f30935af55fdbe7908bcc15b588b7ce0b886bd56d087a806aad0bec93",
-      "03-freigeben.png": "a1c4c6e1db211dc89390b81af9ce042f569b90a035cb26e91d3ebdb895af421d"
+      "01-vereinbart.png": "8ac9728d3ebd01561c450ff480c12ff0fc35c76dab13d74a9f6c024efb35b2aa",
+      "02-zahlung.png": "64ddd27d1b3296068cdc91c80175e7eb75a05dcfab345359546f62c99ca0f1fa",
+      "03-freigeben.png": "fd5c177f56c93c2a304bb7a2c5c2933fd6e50d23189345798ab75cb519f9be16"
     }
   },
   "ki-kosten": {
@@ -848,65 +848,67 @@
     }
   },
   "mieterspiegel": {
-    "eingabe": "a226675aae8a33002b208d894fe192d06444932dc95d09ecceb6d540f6702c6b",
+    "eingabe": "8de60dd1496a822f1c402fc07a310cf71ee07214ee8ea00ccf65b287f762f0b9",
     "screenshots": {
-      "01-liste.png": "abd77cf9a3db1ed37f5615e14d8f8c7ebdf8435aaf6e5eb637f50ff599851b00",
-      "02-stichtag.png": "a06348d680e55e8352fc4775321a516e313d1a512482334d0e871b5598b4b443",
-      "03-vertragsmietzins.png": "6ab7d27192aeb30cb7c52d97ee6fb1e463e885b5176516a84d2c279b2d1a594c"
+      "01-liste.png": "488d3e8afaab7bf24e82e198f89bc2c55d489b04ca3abe79502652aefb43e06d",
+      "02-stichtag.png": "a88af28d0c854f0ea64a9c1eabb04a2e3386a52d4bbee7d31a00fb0a5162c126",
+      "03-vertragsmietzins.png": "10eeab1f24443bd43f5e8bb015bd71af5b579c0d5d89150515a9397b0eb74f03"
     }
   },
   "mietpartei": {
-    "eingabe": "5e339a8d6b021e0500a83f9e57c062226b859a253071d24e33b3719d6262c7f5",
+    "eingabe": "f38b3fe3ac37c165db32a0de3ad83799635a0733a55deab9336f4c88be9a7122",
     "screenshots": {
-      "01-reiter.png": "a91670bf85466b843943546dfef499758dfda393c80423e1320e270a37829f0f",
-      "02-wechsel.png": "fc107ca2b67f82813ae2cddb01a22a22336def8a1a8c55dd0314785f6faf34d3",
-      "03-buergschaft.png": "e27ae20317eb60350a83a3175ec87455d44e10b2547f3d2398c452d0e1e70ea7"
+      "01-reiter.png": "a2e8d700481b03c663aee6766d30da26ac5354ed506e5e66d2c07450f5b38a19",
+      "02-wechsel.png": "6f44d1658b356ad7632d625fcf87c2acb33090693697ef36a6c22ff75b535b40",
+      "03-buergschaft.png": "922bdb6ff452dd2c596c2405b826dcbdda2203f91ecee7ef8888031eb8ae1ea8"
     }
   },
   "mietvertrag-drucken": {
     "eingabe": "e7e7cdcca0cfb27eb81def38d26f59cd5837d0bd418af557cb0837ca3af66b84",
     "screenshots": {
       "01-vorlage.png": "014a5d15b22696946ca2740966eaa53697a3bb49cdfd33dad9ec6db88cd979a0",
-      "02-erzeugen.png": "7750109e801aca55ffca488dc164930dea0a875090b809f4e200515c9673e0ea"
+      "02-erzeugen.png": "411c54d2064d5f6273e6f4cff434e56a0fe5bda5d60e0231fcdaa3f3986f6e53"
     }
   },
   "mietvertrag-erfassen": {
-    "eingabe": "9fdf38bd1cbec28fade18fcd94927da1e5c361ed60de02531ef951c0e32dec65",
+    "eingabe": "e75c20e80b2b2a7b05d31f739dc72af43410312f18bc2b71e3ec292b7cf1c35f",
     "screenshots": {
-      "01-entwurf.png": "e64255e5825f389fa31e7a90dd0c3479705d3631076708810d1fc036d17635c0",
-      "02-konditionen.png": "0303ad8c478e0e22d9fbe448924ad36a6cba8f66aa3da378e020e264d29f9714",
-      "03-verknuepft.png": "42130d1779bf858491fc220d669578ddd8936d37f1c44a0dd7ebcdde7a3a641e",
-      "04-aktiv.png": "b48c23812c715f918b07bd79b6c34f7ff59efbda02513210f4d473555141f239"
+      "01-objekte.png": "8a792310042b945fb39d1063d0c96d307a9a1b3c18932d18bbdd489bf1ebca29",
+      "02-mietpartei.png": "3cbfb27a7f552ae8b9ce1089741cc476aef64ed74424338acd28dab0a85496a9",
+      "03-konditionen.png": "11375d01ac97716b988480ae28ab7af4fbb8e3951785fb3df7574a8c9d6bf9fe",
+      "04-mietzins.png": "48f092ea99f264dc69f43e673dee62e363d539d418331ce9cba112c11a7c560c",
+      "05-kaution.png": "d5adbd08d68848cfaf00aad402adbb63e03f8d4fec7cf440029c414034f84d12",
+      "06-zusammenfassung.png": "d46e4cf95ae9377f963fc5a0689f03298ab6869f70a75bcad440c80733b59178"
     }
   },
   "mietvertrag-kuendigen": {
-    "eingabe": "e8d472b6cf6c5599c5db331f460f524b75ccd141d8db3e30812fbc787c54cc0f",
+    "eingabe": "dd00f439048e4b252a86a725859ab66636a1a6608de4ebea26acc175773b38f1",
     "screenshots": {
-      "01-kuendigen.png": "bcc48d406fc9cf1f7a245255e40bfb48d637c96e0c3acf710d4e1615ff81b609",
-      "02-gekuendigt.png": "f3d7cc0d896be6a78039abd71b7c10dc00204b1781a42834401b1dca0742f12c",
-      "03-auszug.png": "1b00c050e5e668621d445db748b3c2a4d525f4ad5d7090c9ff9447162301354a"
+      "01-kuendigen.png": "09cbfbf81ad69df9b12ef7a5a854c43ac0e51435109a84a5053fcb58f51b6615",
+      "02-gekuendigt.png": "37f1d835f0e2b53bdfdba9ed527220c10762fbb70d92cbafbe4d4555081d39f2",
+      "03-auszug.png": "6a16ab4c7f2e634e13b30337703377c9cba4d64824e1b9eb86e7c542a7143d77"
     }
   },
   "mietzins": {
-    "eingabe": "c1bb7bce9ec821196055413e885f84b2d1d1029e8ea00de4a0bb209cb05bcd5e",
+    "eingabe": "a6aabb430f15837ba19223edb68dbf2cf3b35c63378a68ebc013055034d877c8",
     "screenshots": {
-      "01-reiter.png": "a84cc5b90dc9a2cf5186564a4d5e0243aa3e0f33c89b1c21fea25a5000440644",
-      "02-neuer-mietzins.png": "ce1ab9f2ca882a68a1757abb97886b05415f173b399c94f51a9d48ff561db569",
-      "03-definitiv.png": "a2910aac2c05d9863ff8d7cdc9979e32beddb1f60a7730e87ac3b92bf4a49af2"
+      "01-reiter.png": "bd825fec9fb141a870d53a262e01791f3b0ee582a9b4dcb930b300a086a4f9c7",
+      "02-neuer-mietzins.png": "dc31514c3da551d49a80dc49105e0f9ec94e0892ede84d39e9269f9dd7d3334b",
+      "03-definitiv.png": "69aa67d422a6f2abfe70b54a840e927bb33a19fdb2acbf73448cee34a729f43b"
     }
   },
   "mietzinsbasis": {
-    "eingabe": "41202f5d27b3f64eabb1f40fce6a3be62aa2bd6d65bf61afcd3054ddd6a756cd",
+    "eingabe": "850401a6e0bdbf87d6ac59cf729dbfde5f71590ef1ea4fb961c444d990b63236",
     "screenshots": {
-      "01-basis.png": "5fdb4066bc4a1c13dc50304ce3b7d7ea5549876712a9f57dfd3241e29fde7a2d",
-      "02-liste.png": "080599c2a45ff42db92a9cc2622a9fdf0a788eabb1f2c7d709167f7e194d66cd"
+      "01-basis.png": "ebf446d74f14329c9b294633e9b76335982ad7b16feac4f97f335d224aebc98a",
+      "02-liste.png": "6800b1588411874cd196d70c84b481fdc7b17608af723a48beef612a49299c2f"
     }
   },
   "mwst-option": {
-    "eingabe": "48d8cefbba0e2540114fe133f3c1620c4e86e2dd24f8261486c5372a7623c82e",
+    "eingabe": "df541d35630d7278ea3d671deae16f083a7cd5148460ae93c0a2002340d7fe20",
     "screenshots": {
-      "01-mietvertrag.png": "51d261d789bcb83cad7d4516b875ee3a3ffcf3652a28ae74b3e366d249da32cb",
-      "02-anteil.png": "c5009b004ba15fd734f5a452f744d74f8e7e28b497451fe933cf7c7275b9ccc8"
+      "01-mietvertrag.png": "a04c2cf46287370dddb75194bd42aee1bb90a74efe3e936970f5afd457b4a195",
+      "02-anteil.png": "35a8d0cd2582fde53bc98a4e660ef8f170ca7bfdbc0137f492a3140a04f991bd"
     }
   },
   "oauth-client-anlegen": {
@@ -1093,11 +1095,11 @@
     }
   },
   "pruefungen-einstellen": {
-    "eingabe": "b731dc817c69f86bbd2ce5b327c220c6abb629221ea4f5a3585b03902ee413f6",
+    "eingabe": "9acc7fefb8f026d1e9143adf50e077e3618252ab545903e11e24086fe94c1eaa",
     "screenshots": {
-      "01-liste.png": "8d0517c9bf1da941c952f61d515f2749490eaef12b872673330e0f78aa2c68e3",
-      "02-auswahl.png": "3d00579ed7b02e57f35c9c46601f9db760e35a8a5b0381653c57929003f185ca",
-      "03-pruefung.png": "86fcb0c4579c03daf9d209d10a638e41bfa84eaa5595f594ce98da395f2a631c"
+      "01-liste.png": "c9b773e0647b0e8e2727f3c1049ca15de4ede42443a89132e4911d53ed1afc34",
+      "02-auswahl.png": "19a0d75a9758795d9a0905bb07cc2ec7bf5045f89f61a34829a5b6b5b9faa38e",
+      "03-pruefung.png": "c35d681b40a18b978dcdf61f72ba283d7dd5a1a6db3aa6c0b960ca6ce728ac18"
     }
   },
   "rate-limits": {
