@@ -1,0 +1,25 @@
+---
+description: "atrion API lease_archive (POST /leases/{id}/archive): Archivia un contratto di locazione."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_archive
+
+`POST /api/atrion/v1/leases/{id}/archive`
+
+Archivia un contratto di locazione. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `lease_archive` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `lease.archive` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |

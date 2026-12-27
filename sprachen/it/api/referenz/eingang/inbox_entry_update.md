@@ -30,7 +30,7 @@ Modifica campi della voce della posta in arrivo. I campi omessi restano invariat
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `name` | string |  | Nome del file con la sua estensione. In caso di modifica, null fa ricreare il nome ad atrion. |
-| `document_type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo di documento: id o codice di atrion.document.type, p. es. termination. |
+| `document_type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Tipo di documento: id o codice di atrion.document.type, p. es. termination. |
 | `mandate` | Valore: id o codice |  | Mandato. |
 | `property` | Valore: id o codice |  | Immobile; il suo mandato ne deriva. |
 | `building` | Valore: id o codice |  | Edificio; immobile e mandato ne derivano. |

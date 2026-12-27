@@ -27,4 +27,4 @@ Listet die Platzhalter auf, die eine Vorlage für eine Art von Datensatz verwend
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | ja | Art des Datensatzes, für den die Vorlage gilt. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | ja | Art des Datensatzes, für den die Vorlage gilt. |

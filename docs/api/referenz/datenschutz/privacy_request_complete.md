@@ -1,0 +1,33 @@
+---
+description: "atrion API privacy_request_complete (POST /privacy_requests/{id}/complete): Schliesst ein Begehren ab, sobald die Antwort versandt ist."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# privacy_request_complete
+
+`POST /api/atrion/v1/privacy_requests/{id}/complete`
+
+Schliesst ein Begehren ab, sobald die Antwort versandt ist. Es braucht eine geprüfte Identität und je nach Art die dafür erstellte Auskunft (contact.data_report mit request) oder das Ergebnis: Eine Berichtigung oder Löschung nennt, was getan wurde; eine Löschung braucht den anonymisierten Kontakt oder einen Bestreitungsvermerk.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `privacy_request_complete` |
+| Recht | atrion_privacy.group_person_export |
+| Art | schreibend |
+| Operation | `privacy_request.complete` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `sent_by` | string: `post`, `registered`, `email`, `portal`, `handed` | ja | Wie die Antwort versandt wurde. |
+| `date` | date |  | Tag, an dem die Antwort versandt wurde; Standard heute. |
+| `result` | string |  | Bei einer Berichtigung oder Löschung: was getan wurde und was aus welchem Grund bleibt. |

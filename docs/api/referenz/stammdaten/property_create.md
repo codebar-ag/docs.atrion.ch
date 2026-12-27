@@ -53,3 +53,4 @@ Legt eine Liegenschaft an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `lease_notice_dates` | string |  | Ortsübliche Kündigungstermine, z. B. 31.3., 30.9.; für neue Verträge vorgeschlagen anstelle der Termine der Vertragsart. |

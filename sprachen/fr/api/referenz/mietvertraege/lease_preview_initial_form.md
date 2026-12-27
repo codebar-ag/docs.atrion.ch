@@ -1,0 +1,31 @@
+---
+description: "atrion API lease_preview_initial_form (POST /leases/{id}/preview_initial_form): Remplit la formule officielle de loyer initial d'un bail et renvoie le PDF …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_preview_initial_form
+
+`POST /api/atrion/v1/leases/{id}/preview_initial_form`
+
+Remplit la formule officielle de loyer initial d'un bail et renvoie le PDF ou tout ce qui manque. N'enregistre rien ; lease.file_initial_form la classe.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `lease_preview_initial_form` |
+| Droit | atrion User |
+| Type | lecture |
+| Opération | `lease.preview_initial_form` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `language` | string: `de`, `fr` |  | Langue de la formule lorsque le canton en a plusieurs ; par défaut la première. |

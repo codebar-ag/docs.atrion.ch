@@ -26,4 +26,4 @@ Searches document types by filter, free text and sort. Returns one page and a cu
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[code]`, `filter[name]`, `filter[allow_mandate]`, `filter[allow_property]`, `filter[allow_building]`, `filter[allow_unit]`, `filter[allow_party]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[code]`, `filter[name]`, `filter[allow_mandate]`, `filter[allow_property]`, `filter[allow_building]`, `filter[allow_unit]`, `filter[allow_lease]`, `filter[allow_party]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.

@@ -1,0 +1,31 @@
+---
+description: "atrion API lease_hand_over_initial_form (POST /leases/{id}/hand_over_initial_form): Registra il giorno in cui i conduttori hanno ricevuto il modulo …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_hand_over_initial_form
+
+`POST /api/atrion/v1/leases/{id}/hand_over_initial_form`
+
+Registra il giorno in cui i conduttori hanno ricevuto il modulo ufficiale, al più tardi alla consegna dell'oggetto. Il modulo deve essere archiviato presso il contratto.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `lease_hand_over_initial_form` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `lease.hand_over_initial_form` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `date` | date | sì | Giorno in cui i conduttori hanno ricevuto il modulo, non nel futuro. |

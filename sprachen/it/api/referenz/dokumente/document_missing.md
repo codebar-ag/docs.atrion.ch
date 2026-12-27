@@ -28,7 +28,7 @@ Elenca i documenti che i record devono avere (document_target) e che mancano, so
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `record` | object |  | Solo questo record: un mandato, un immobile o un oggetto. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | sì | Tipo di record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
 | `record.id` | string | sì | Id (UUID) del record. |
 | `mandate` | uuid |  | Solo questo mandato, con tutti i suoi record. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Solo questo stato. |

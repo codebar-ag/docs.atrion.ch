@@ -1,0 +1,31 @@
+---
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Imposta, modifica o rimuove la menzione di contestazione di un contatto (art."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# contact_set_dispute_note
+
+`POST /api/atrion/v1/contacts/{id}/set_dispute_note`
+
+Imposta, modifica o rimuove la menzione di contestazione di un contatto (art. 32 cpv. 3 LPD): per dati la cui esattezza non può essere provata, o che devono essere conservati benché la persona ne chieda la cancellazione.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `contact_set_dispute_note` |
+| Diritto | atrion_privacy.group_person_export |
+| Tipo | scrittura |
+| Operazione | `contact.set_dispute_note` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `note` | string o null | sì | Che cosa contesta la persona; null rimuove la menzione. |

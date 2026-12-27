@@ -912,7 +912,7 @@ atrion: garanzia di un contratto di locazione. Modulo `atrion_contracts`, eredit
 |---|---|---|---|
 | `account_number` | char |  | IBAN o conto |
 | `active` | boolean |  | Attivo |
-| `amount_agreed` | monetary | sì | Importo concordato: Per un'abitazione al massimo tre pigioni lorde dei contratti coperti. |
+| `amount_agreed` | monetary | sì | Importo concordato: Per le abitazioni al massimo tre pigioni lorde dei contratti coperti; le quote sociali di una cooperativa non contano. |
 | `amount_landlord` | monetary |  | Al locatore |
 | `amount_paid` | monetary |  | Importo prestato |
 | `amount_tenant` | monetary |  | Al conduttore |
@@ -935,7 +935,7 @@ atrion: garanzia di un contratto di locazione. Modulo `atrion_contracts`, eredit
 | `property_id` | → `atrion.property` |  | Immobile |
 | `state` | selection |  | Stato |
 | `tenant_id` | → `atrion.party` |  | Conduttore: Il conduttore di oggi; prima dell’inizio il primo, dopo la fine l’ultimo. *(calcolato)* |
-| `to_release` | boolean |  | Garanzia da liberare: Il contratto è terminato e quanto prestato non è ancora liberato. *(calcolato)* |
+| `to_release` | boolean |  | Garanzia da liberare: Il contratto è terminato e quanto prestato non è ancora liberato. Le quote sociali sono rimborsate secondo lo statuto della cooperativa. *(calcolato)* |
 | `unit_id` | → `atrion.unit` |  | Oggetto *(calcolato)* |
 
 

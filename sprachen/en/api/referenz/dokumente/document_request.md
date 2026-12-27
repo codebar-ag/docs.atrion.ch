@@ -28,7 +28,7 @@ Asks a contact by e-mail for a missing document. The contact uploads it over a l
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `record` | object | yes | The mandate, property or unit that lacks the document. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | yes | Kind of record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
 | `record.id` | string | yes | Id (UUID) of the record. |
 | `type` | Value: id or code | yes | Document type, one of document.missing. |
 | `contact` | uuid | yes | Contact who is asked, by e-mail. |

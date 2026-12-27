@@ -30,7 +30,7 @@ Modifie des champs de l'entrée de l'application Entrée. Les champs omis resten
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `name` | string |  | Nom du fichier avec son extension. Lors d'une modification, null laisse atrion former à nouveau le nom. |
-| `document_type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Type de document : id ou code d'atrion.document.type, p. ex. termination. |
+| `document_type` | Valeur : id ou code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Type de document : id ou code d'atrion.document.type, p. ex. termination. |
 | `mandate` | Valeur : id ou code |  | Mandat. |
 | `property` | Valeur : id ou code |  | Immeuble ; son mandat en découle. |
 | `building` | Valeur : id ou code |  | Bâtiment ; son immeuble et son mandat en découlent. |

@@ -1,0 +1,25 @@
+---
+description: "atrion API privacy_request_archive (POST /privacy_requests/{id}/archive): Archive une demande de protection des données."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# privacy_request_archive
+
+`POST /api/atrion/v1/privacy_requests/{id}/archive`
+
+Archive une demande de protection des données. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `privacy_request_archive` |
+| Droit | atrion_privacy.group_person_export |
+| Type | écriture |
+| Opération | `privacy_request.archive` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |

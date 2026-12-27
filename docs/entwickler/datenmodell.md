@@ -912,7 +912,7 @@ atrion: Kaution eines Mietvertrags. Modul `atrion_contracts`, erbt `atrion.chose
 |---|---|---|---|
 | `account_number` | char |  | IBAN oder Konto |
 | `active` | boolean |  | Aktiv |
-| `amount_agreed` | monetary | ja | Vereinbarter Betrag: Bei Wohnräumen höchstens drei Bruttomietzinse der abgedeckten Verträge. |
+| `amount_agreed` | monetary | ja | Vereinbarter Betrag: Bei Wohnungen höchstens drei Bruttomietzinse der abgedeckten Verträge; Anteilscheine einer Genossenschaft zählen nicht mit. |
 | `amount_landlord` | monetary |  | An die Vermieterschaft |
 | `amount_paid` | monetary |  | Geleisteter Betrag |
 | `amount_tenant` | monetary |  | An die Mietpartei |
@@ -935,7 +935,7 @@ atrion: Kaution eines Mietvertrags. Modul `atrion_contracts`, erbt `atrion.chose
 | `property_id` | → `atrion.property` |  | Liegenschaft |
 | `state` | selection |  | Status |
 | `tenant_id` | → `atrion.party` |  | Mietpartei: Die Mietpartei heute; vor Mietbeginn die erste, nach Mietende die letzte. *(berechnet)* |
-| `to_release` | boolean |  | Kaution freizugeben: Der Mietvertrag ist beendet und das Geleistete noch nicht freigegeben. *(berechnet)* |
+| `to_release` | boolean |  | Kaution freizugeben: Der Mietvertrag ist beendet und das Geleistete noch nicht freigegeben. Anteilscheine werden nach den Statuten der Genossenschaft zurückbezahlt. *(berechnet)* |
 | `unit_id` | → `atrion.unit` |  | Objekt *(berechnet)* |
 
 

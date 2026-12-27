@@ -28,6 +28,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Ci sono cinque tipi: garanzia in contanti, conto di garanzia, garanzia bancaria, assicurazione della garanzia e quota sociale.
 - Per i locali d'abitazione sono ammesse al massimo tre pigioni mensili (art. 257e CO). atrion calcola con la pigione lorda e rifiuta importi superiori.
+- Le quote sociali di una cooperativa d'abitazione non contano per il limite, perché sono capitale della cooperativa e non una garanzia. Vengono rimborsate secondo gli statuti; il filtro **Quote sociali da rimborsare** le mostra dopo la fine del contratto.
 - La garanzia appartiene al contratto principale e può coprire anche i contratti collegati. In tal caso le loro pigioni lorde contano per il limite.
 - Il denaro va depositato su un conto bancario intestato al conduttore. Per questo atrion mostra un avviso per la garanzia in contanti.
 - Tutte le garanzie si trovano sotto **Amministrazione › Contratti di locazione › Garanzie locative**. I filtri **Garanzia in sospeso** e **Garanzia da liberare** mostrano dove c'è qualcosa da fare.

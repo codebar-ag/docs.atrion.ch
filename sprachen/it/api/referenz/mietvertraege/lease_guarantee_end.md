@@ -1,0 +1,31 @@
+---
+description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Termina una fideiussione in un certo giorno."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_guarantee_end
+
+`POST /api/atrion/v1/lease_guarantees/{id}/end`
+
+Termina una fideiussione in un certo giorno. Resta nella cronologia del contratto.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `lease_guarantee_end` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `lease_guarantee.end` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `date_end` | date | sì | Ultimo giorno della fideiussione. |

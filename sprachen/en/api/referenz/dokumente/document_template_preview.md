@@ -28,7 +28,7 @@ Fills the working text of a template, also a draft, or its released version with
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `record` | string | yes | Id of the record to fill it with: a mandate, property, unit or party, by the template. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party or the mandate. |
+| `record` | string | yes | Id of the record to fill it with: a mandate, property, unit, lease or party, by the template. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party, the tenant or the mandate. |
 | `mandate` | uuid |  | Mandate whose letterhead it gets; needed only for a template for a party. |
 | `released` | boolean |  | True: the released version instead of the working text. |

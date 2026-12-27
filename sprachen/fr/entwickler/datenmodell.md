@@ -912,7 +912,7 @@ atrion : garantie d'un bail. Module `atrion_contracts`, hérite de `atrion.chose
 |---|---|---|---|
 | `account_number` | char |  | IBAN ou compte |
 | `active` | boolean |  | Actif |
-| `amount_agreed` | monetary | oui | Montant convenu: Pour un logement, au plus trois loyers bruts des baux couverts. |
+| `amount_agreed` | monetary | oui | Montant convenu: Pour les habitations, au plus trois loyers bruts des baux couverts ; les parts sociales d'une coopérative ne comptent pas. |
 | `amount_landlord` | monetary |  | Au bailleur |
 | `amount_paid` | monetary |  | Montant fourni |
 | `amount_tenant` | monetary |  | Au locataire |
@@ -935,7 +935,7 @@ atrion : garantie d'un bail. Module `atrion_contracts`, hérite de `atrion.chose
 | `property_id` | → `atrion.property` |  | Immeuble |
 | `state` | selection |  | Statut |
 | `tenant_id` | → `atrion.party` |  | Locataire: Le locataire aujourd’hui ; avant le début du bail le premier, après sa fin le dernier. *(calculé)* |
-| `to_release` | boolean |  | Garantie à libérer: Le bail est terminé et ce qui a été fourni n'est pas encore libéré. *(calculé)* |
+| `to_release` | boolean |  | Garantie à libérer: Le bail a pris fin et ce qui a été fourni n'est pas encore libéré. Les parts sociales sont remboursées selon les statuts de la coopérative. *(calculé)* |
 | `unit_id` | → `atrion.unit` |  | Objet *(calculé)* |
 
 

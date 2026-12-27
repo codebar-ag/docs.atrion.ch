@@ -9,12 +9,18 @@ People and companies with their further addresses and the relations between them
 
 | Tool | Type | Right | What it does |
 |---|---|---|---|
+| `contact_address_list` | reading | atrion User | Lists tenants, owners and members with the recipient block of a letter (Swiss Post), as PDF or CSV, for the mandates the user sees. ([REST](../../api/referenz/kontakte/contact_address_list.md)) |
+| `contact_anonymise` | writing | atrion Administrator | Erases the personal data of a contact for good (art. ([REST](../../api/referenz/kontakte/contact_anonymise.md)) |
+| `contact_anonymise_preview` | reading | atrion Administrator | Shows what anonymising a contact would empty, what stays and why, and every reason that keeps it from being anonymised (running lease, retention of a mandate). ([REST](../../api/referenz/kontakte/contact_anonymise_preview.md)) |
 | `contact_archive` | writing | atrion Administrator | Archives a contact. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
+| `contact_birthday_list` | reading | l10n_ch_person.group_personal_data | Lists the birthdays of tenants, owners and members in a period, as PDF or CSV, for the mandates the user sees. ([REST](../../api/referenz/kontakte/contact_birthday_list.md)) |
 | `contact_create` | writing | atrion User | Creates a contact. ([REST](../../api/referenz/kontakte/contact_create.md)) |
+| `contact_data_report` | writing | atrion_privacy.group_person_export | Creates the complete information about a person under art. ([REST](../../api/referenz/kontakte/contact_data_report.md)) |
 | `contact_merge` | writing | atrion Administrator | Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted. ([REST](../../api/referenz/kontakte/contact_merge.md)) |
 | `contact_move` | writing | atrion User | Moves a contact to a new main address from a date on. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | reading | atrion User | Reads one contact by its id with all fields the API shows. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | reading | atrion User | Searches contacts by filter, free text and sort. ([REST](../../api/referenz/kontakte/contact_search.md)) |
+| `contact_set_dispute_note` | writing | atrion_privacy.group_person_export | Sets, changes or removes the dispute note of a contact (art. ([REST](../../api/referenz/kontakte/contact_set_dispute_note.md)) |
 | `contact_update` | writing | atrion User | Changes fields of a contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
 | `contact_update_from_zefix` | writing | atrion User | Updates a company from ZEFIX, the central business name index of the Swiss commercial registers: by its UID, else by its name when exactly one entry carries exactly that name. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | writing | atrion User | Archives an address. ([REST](../../api/referenz/kontakte/address_archive.md)) |

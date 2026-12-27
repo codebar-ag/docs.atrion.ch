@@ -1,0 +1,31 @@
+---
+description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Beendet eine Bürgschaft an einem Tag."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_guarantee_end
+
+`POST /api/atrion/v1/lease_guarantees/{id}/end`
+
+Beendet eine Bürgschaft an einem Tag. Sie bleibt im Verlauf des Mietvertrags.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `lease_guarantee_end` |
+| Recht | atrion User |
+| Art | schreibend |
+| Operation | `lease_guarantee.end` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `date_end` | date | ja | Letzter Tag der Bürgschaft. |

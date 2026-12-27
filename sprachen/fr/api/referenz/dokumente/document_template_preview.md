@@ -28,7 +28,7 @@ Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version va
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `record` | string | oui | Id de l'enregistrement qui le remplit : un mandat, un immeuble, un objet ou une partie, selon le modèle. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie ou du mandat. |
+| `record` | string | oui | Id de l'enregistrement qui le remplit : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie, du locataire ou du mandat. |
 | `mandate` | uuid |  | Mandat dont il porte l'en-tête ; nécessaire seulement pour un modèle destiné à une partie. |
 | `released` | boolean |  | True : la version validée au lieu du texte de travail. |

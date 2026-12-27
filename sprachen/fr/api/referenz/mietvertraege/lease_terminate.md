@@ -1,0 +1,42 @@
+---
+description: "atrion API lease_terminate (POST /leases/{id}/terminate): Résilie un bail actif avec les baux liés indiqués, tous ou aucun : la partie locataire et …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_terminate
+
+`POST /api/atrion/v1/leases/{id}/terminate`
+
+Résilie un bail actif avec les baux liés indiqués, tous ou aucun : la partie locataire et l'occupation de l'objet prennent fin à date_end. L'auteur de la résiliation, le jour de réception, la formule officielle et le consentement ne peuvent être inconnus ou omis que si date_end est dans le passé, avec une justification. Pour les baux liés qui continuent seuls, voir termination_hint dans la réponse. Annuler avec lease.withdraw_termination.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `lease_terminate` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `lease.terminate` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | oui | Qui résilie. unknown seulement si le bail a déjà pris fin. |
+| `date_sent` | date |  | Jour de l'envoi ; le délai de congé court dès ce jour tant que date_received est ouvert. |
+| `date_received` | date |  | Jour de la réception ; en cas d'accord mutuel, le jour de l'accord. |
+| `date_received_partner` | date |  | Logement de famille résilié par le bailleur : jour de réception par le conjoint ou partenaire (art. 266n CO). |
+| `kind` | string: `ordinary`, `extraordinary`, `early_return` |  | Type de résiliation. |
+| `date_end` | date | oui | Dernier jour du bail. |
+| `reason` | Valeur : id ou code (`relocation`, `dwelling_too_small`, `dwelling_too_large`, `rent_too_high`, `home_purchase`, `separation`, `care_home`, `death`, `defects`, `business_closed`, `own_use`, `renovation`, `sale`, `payment_default`, `breach_of_duty`, `important_reason`, `bankruptcy`, `other`, `unknown`) | oui | Motif : id ou code de atrion.master.lease.termination.reason. |
+| `justification` | string |  | Pourquoi le bail prend fin un autre jour qu'un terme ordinaire, ou pourquoi des détails d'une résiliation passée sont inconnus ; obligatoire dans ce cas. |
+| `official_form` | string: `yes`, `no`, `unknown` |  | Si le bailleur a utilisé la formule officielle du canton (habitations, locaux commerciaux et ce qui y est lié). no est refusé, la résiliation serait nulle. |
+| `partner_consent` | string: `yes`, `no`, `unknown` |  | Logement de famille résilié par le locataire : si le conjoint ou partenaire consent. no est refusé. |
+| `linked_leases` | Liste de uuid |  | Baux liés qui prennent fin le même jour ; aucun sans indication. lease.termination_proposal les indique. |

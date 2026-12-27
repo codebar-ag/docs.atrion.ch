@@ -28,7 +28,7 @@ Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, co
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `template` | uuid | sì | Modello rilasciato; valgono il suo tipo di documento e il suo layout. |
-| `record` | string | sì | Id del record per cui viene creato: un mandato, un immobile, un oggetto o una parte, secondo il modello. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte o del mandato. |
+| `record` | string | sì | Id del record per cui viene creato: secondo il modello un mandato, un immobile, un oggetto, un contratto o una parte. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte, del conduttore o del mandato. |
 | `date` | date |  | Data del documento; predefinita oggi. |
 | `mandate` | uuid |  | Mandato a cui appartiene il documento di una parte e di cui porta la carta intestata; obbligatorio per una parte. |

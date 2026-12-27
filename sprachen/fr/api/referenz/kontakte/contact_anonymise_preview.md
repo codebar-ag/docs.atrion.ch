@@ -1,0 +1,25 @@
+---
+description: "atrion API contact_anonymise_preview (POST /contacts/{id}/anonymise_preview): Montre ce que l'anonymisation d'un contact viderait, ce qui reste et pourquoi, …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# contact_anonymise_preview
+
+`POST /api/atrion/v1/contacts/{id}/anonymise_preview`
+
+Montre ce que l'anonymisation d'un contact viderait, ce qui reste et pourquoi, et chaque raison qui l'empêche (bail en cours, conservation d'un mandat). Ne modifie rien.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `contact_anonymise_preview` |
+| Droit | atrion Administrator |
+| Type | lecture |
+| Opération | `contact.anonymise_preview` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |

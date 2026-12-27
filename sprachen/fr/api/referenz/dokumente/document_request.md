@@ -28,7 +28,7 @@ Demande un document manquant à un contact par e-mail. Le contact le dépose au 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `record` | object | oui | Le mandat, l'immeuble ou l'objet auquel manque le document. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | oui | Type d'enregistrement. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | oui | Type d'enregistrement. |
 | `record.id` | string | oui | Id (UUID) de l'enregistrement. |
 | `type` | Valeur : id ou code | oui | Type de document, l'un de ceux de document.missing. |
 | `contact` | uuid | oui | Contact auquel la demande est envoyée par e-mail. |
