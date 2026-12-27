@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mietverträge** und klicke auf **Neu**. Wähle das **Objekt**, die **Mietpartei** und den **Mietbeginn**. Ist der Vertrag befristet, setzt du **Befristet bis**. Speichere mit **Speichern**: Der Vertrag hat jetzt eine Nummer und ist ein Entwurf.
+1. Öffne **Verwaltung › Mietverträge › Mietverträge** und klicke auf **Neu**. Wähle das **Objekt**, die **Mietpartei** und den **Mietbeginn**. Ist der Vertrag befristet, setzt du **Befristet bis**. Speichere mit **Speichern**: Der Vertrag hat jetzt eine Nummer und ist ein Entwurf.
 
     ![Mietvertrag im Entwurf](../../../assets/screenshots/mietvertrag-erfassen/01-entwurf.png)
 
@@ -31,6 +31,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 ## Hinweise
 
 - Fehlt beim Aktivieren etwas, zeigt atrion alles auf einmal.
+- Beim Aktivieren endet der Leerstand des Objekts am Tag vor dem Mietbeginn. Ist das Objekt schon vermietet, nennt atrion den bestehenden Vertrag.
 - Die Nummer besteht aus der Nummer des Objekts und einer Laufnummer: **12/101-3** ist der dritte Vertrag des Objekts 12/101. Sie wird nie neu vergeben.
 - Ab **Aktiv** sind Objekt, Vertragsart und Mietbeginn gesperrt. Du änderst sie mit **Stammdaten ändern** und nennst den Grund.
 - Beim Aktivieren übernimmt der Vertrag Bezeichnung, Nebenräume und Mitbenützung [vom Objekt](../bestand/objekt-mietvertrag.md). Spätere Änderungen am Objekt ändern den Vertrag nicht, ausser du klickst auf **Erneut vom Objekt übernehmen**.

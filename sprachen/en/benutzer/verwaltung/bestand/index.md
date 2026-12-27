@@ -88,13 +88,13 @@ In the **Finances** tab of the property, under **Financing**, you record its mor
 
 ## Vacancy and occupancy
 
-From its creation until it is closed, every unit is occupied exactly once every day. As long as there are no leases, that is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting».
+From its creation until it is closed, every unit is occupied exactly once every day. Either an active [lease](../mietvertraege/index.md) occupies it, or it is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting». When you activate a lease, the vacancy ends on the day before the lease starts. After the end of the lease it begins again. So you change it only where no lease is running.
 
 - **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
 - **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
 - **Archive** (atrion Administrator): in the dialog **Archive unit**, from a day, today or earlier, with a reason; you confirm with **Archive** again. The occupancy ends the day before; the unit is then «ended» and archived. The reason shows on the unit under **End reason**.
 
-Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», later «let», «notice given», «lease in preparation», after archiving «ended»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day, and its units are «ended» from the next day, also before they are archived. The filter **Ended** shows them.
+Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», «lease in preparation», «let», «notice given», after archiving «ended»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day, and its units are «ended» from the next day, also before they are archived. The filter **Ended** shows them.
 
 ## GWR
 
