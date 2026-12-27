@@ -1,0 +1,31 @@
+---
+description: "atrion API lease_form_duty_check (POST /op/lease_form_duty.check): Sagt, ob ein an einem Tag unterzeichneter Mietvertrag dieses Objekts das amtliche …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_form_duty_check
+
+`POST /api/atrion/v1/op/lease_form_duty.check`
+
+Sagt, ob ein an einem Tag unterzeichneter Mietvertrag dieses Objekts das amtliche Formular für den Anfangsmietzins braucht (Art. 270 Abs. 2 OR), und welches Formular das gültige ist. Ändert nichts.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `lease_form_duty_check` |
+| Recht | atrion User |
+| Art | lesend |
+| Operation | `lease_form_duty.check` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `unit` | uuid | ja | Objekt: seine Id. |
+| `date_signed` | date |  | Tag der Unterzeichnung des Mietvertrags; Standard heute. Er entscheidet, nicht der Beginn. |

@@ -29,9 +29,9 @@ Crée un modèle de document. Avec dry_run, la requête vérifie seulement et re
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `name` | string | oui | Nom du modèle. |
-| `document_type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | oui | Type des documents créés à partir de lui. |
+| `document_type` | Valeur : id ou code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | oui | Type des documents créés à partir de lui. |
 | `layout` | string: `letter`, `contract`, `list` |  | Mise en page : letter (lettre), contract (contrat) ou list (liste). |
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | oui | Type d'enregistrement qui le remplit ; fixe après la validation. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | oui | Type d'enregistrement qui le remplit ; fixe après la validation. |
 | `subject_de` | string |  | Titre en allemand ; sans lui, le nom. |
 | `body_de` | string |  | Texte allemand en HTML. Champ : <span class="o_atrion_placeholder" data-oe-expression="KEY"></span> ; paragraphe affiché seulement si KEY a une valeur ou s'applique : <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Clés : document_template.placeholders. |
 | `subject_fr` | string |  | Titre en français ; sans lui, le nom. |
@@ -40,3 +40,5 @@ Crée un modèle de document. Avec dry_run, la requête vérifie seulement et re
 | `body_it` | string |  | Texte italien en HTML ; s'il est vide, le texte allemand est utilisé. |
 | `subject_en` | string |  | Titre en anglais ; sans lui, le nom. |
 | `body_en` | string |  | Texte anglais en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `enclosures` | Liste de Valeur : id ou code |  | Annexes qui suivent le texte : ids de document_enclosure. Le texte les mentionne avec le champ document.enclosures. |
+| `lease_types` | Liste de Valeur : id ou code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Pour un modèle de bail : les types de bail pour lesquels il est proposé, par id ou code ; vide : tous. |

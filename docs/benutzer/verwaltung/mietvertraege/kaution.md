@@ -28,6 +28,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Es gibt fünf Arten: Barkaution, Kautionskonto, Bankgarantie, Kautionsversicherung und Anteilschein.
 - Bei Wohnräumen sind höchstens drei Monatszinse erlaubt (Art. 257e OR). atrion rechnet mit dem Bruttomietzins und lehnt mehr ab.
+- Anteilscheine einer Wohnbaugenossenschaft zählen nicht zur Obergrenze, denn sie sind Kapital der Genossenschaft und keine Sicherheit. Zurückbezahlt werden sie nach den Statuten; der Filter **Anteilscheine zurückzuzahlen** zeigt sie nach dem Ende des Vertrags.
 - Die Kaution steht am Hauptvertrag und kann die verknüpften Verträge mit abdecken. Dann zählen ihre Bruttomietzinse zur Obergrenze.
 - Geld gehört auf ein Bankkonto auf den Namen der Mietpartei. Darum zeigt atrion bei der Barkaution einen Hinweis.
 - Alle Kautionen stehen unter **Verwaltung › Mietverträge › Kautionen**. Die Filter **Kaution ausstehend** und **Kaution freizugeben** zeigen, wo etwas zu tun ist.

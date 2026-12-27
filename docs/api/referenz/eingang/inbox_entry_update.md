@@ -30,7 +30,7 @@ description: "atrion API inbox_entry_update (PATCH /inbox_entries/{id}): Ändert
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `name` | string |  | Dateiname mit Endung. Beim Ändern lässt null atrion den Namen neu bilden. |
-| `document_type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. termination. |
+| `document_type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. termination. |
 | `mandate` | Wert: Id oder Code |  | Mandat. |
 | `property` | Wert: Id oder Code |  | Liegenschaft; ihr Mandat ergibt sich daraus. |
 | `building` | Wert: Id oder Code |  | Gebäude; Liegenschaft und Mandat ergeben sich daraus. |

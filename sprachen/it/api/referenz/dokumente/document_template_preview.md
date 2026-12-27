@@ -28,7 +28,7 @@ Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione 
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `record` | string | sì | Id del record che lo riempie: un mandato, un immobile, un oggetto o una parte, secondo il modello. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte o del mandato. |
+| `record` | string | sì | Id del record con cui viene compilato: secondo il modello un mandato, un immobile, un oggetto, un contratto o una parte. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte, del conduttore o del mandato. |
 | `mandate` | uuid |  | Mandato di cui porta la carta intestata; necessario solo per un modello per una parte. |
 | `released` | boolean |  | True: la versione rilasciata invece del testo di lavoro. |

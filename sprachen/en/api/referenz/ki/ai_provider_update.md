@@ -41,3 +41,6 @@ Changes fields of an AI provider. Fields left out stay as they are.
 | `ocr_model` | string |  | Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | The provider may receive values from records. Only with a data processing agreement. |
 | `sequence` | integer |  | Sequence |
+| `recipient_country` | Value: id or code |  | The country in which the recipient processes personal data; the information about a person names it. |
+| `recipient_area` | string: `eea_ch`, `open` |  | Where the recipient commits itself to an area only, or to none. |
+| `recipient_safeguard` | string |  | What protects the data outside Switzerland, for example the adequacy of the country (annex 1 DPO) or standard contractual clauses. |

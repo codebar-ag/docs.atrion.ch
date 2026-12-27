@@ -27,4 +27,4 @@ Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | oui | Type d'enregistrement auquel le modèle est destiné. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | oui | Type d'enregistrement auquel le modèle est destiné. |

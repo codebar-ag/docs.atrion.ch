@@ -1,0 +1,34 @@
+---
+description: "atrion API lease_deadlines (POST /op/lease.deadlines): Listet die Fristen der aktiven Mietverträge auf: den Tag, auf den gekündigt wurde, das Ende einer …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# lease_deadlines
+
+`POST /api/atrion/v1/op/lease.deadlines`
+
+Listet die Fristen der aktiven Mietverträge auf: den Tag, auf den gekündigt wurde, das Ende einer Befristung und einer Mindestdauer. Höchstens 500, die nächste zuerst; total zählt alle.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `lease_deadlines` |
+| Recht | atrion User |
+| Art | lesend |
+| Operation | `lease.deadlines` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `date_from` | date |  | Fristen ab diesem Tag; Standard heute. |
+| `date_until` | date |  | Fristen bis zu diesem Tag. |
+| `kinds` | Liste von string: `terminated`, `fixed_end`, `min_end_tenant`, `min_end_landlord` |  | Nur diese Arten. |
+| `mandate` | uuid |  | Nur Mietverträge dieses Mandats. |
+| `property` | uuid |  | Nur Mietverträge dieser Liegenschaft. |

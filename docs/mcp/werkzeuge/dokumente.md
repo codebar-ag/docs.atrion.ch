@@ -14,6 +14,7 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_create` | schreibend | atrion User | Legt ein Dokument an. ([REST](../../api/referenz/dokumente/document_create.md)) |
 | `document_download` | lesend | atrion User | Gibt die Datei eines Dokuments zurück, die aktuelle Fassung oder die von atrion erzeugte, in Base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | schreibend | atrion User | Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/A ab, mit der Referenz auf der Seite, seiner Art und den Datensätzen, zu denen es gehört. ([REST](../../api/referenz/dokumente/document_generate.md)) |
+| `document_generate_many` | schreibend | atrion User | Erzeugt bis zu 20 Dokumente auf einmal, alle oder keines, z. B. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
 | `document_link` | schreibend | atrion User | Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lesend | atrion User | Listet die Dokumente, die Datensätze haben sollen (document_target) und die fehlen, abgelaufen sind, bald ablaufen oder angefordert wurden. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lesend | atrion User | Liest ein Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_read.md)) |
@@ -29,6 +30,11 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_template_release` | schreibend | atrion Administrator | Gibt den Arbeitstext einer Vorlage frei: Ab jetzt entstehen Dokumente daraus. ([REST](../../api/referenz/dokumente/document_template_release.md)) |
 | `document_template_search` | lesend | atrion User | Sucht Dokumentvorlagen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_template_search.md)) |
 | `document_template_update` | schreibend | atrion User | Ändert Felder der Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
+| `document_enclosure_archive` | schreibend | atrion Administrator | Archiviert eine Beilage. ([REST](../../api/referenz/dokumente/document_enclosure_archive.md)) |
+| `document_enclosure_create` | schreibend | atrion User | Legt eine Beilage an. ([REST](../../api/referenz/dokumente/document_enclosure_create.md)) |
+| `document_enclosure_read` | lesend | atrion User | Liest eine Beilage über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_enclosure_read.md)) |
+| `document_enclosure_search` | lesend | atrion User | Sucht Beilagen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_enclosure_search.md)) |
+| `document_enclosure_update` | schreibend | atrion User | Ändert Felder der Beilage. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | schreibend | atrion Administrator | Archiviert ein benötigtes Dokument. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | schreibend | atrion Administrator | Legt ein benötigtes Dokument an. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
 | `document_target_read` | lesend | atrion User | Liest ein benötigtes Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_target_read.md)) |

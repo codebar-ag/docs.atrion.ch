@@ -55,6 +55,7 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 | `property_read` | lettura | atrion User | Legge un immobile tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/property_read.md)) |
 | `property_search` | lettura | atrion User | Cerca gli immobili per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/property_search.md)) |
 | `property_update` | scrittura | atrion User | Modifica campi dell'immobile. ([REST](../../api/referenz/stammdaten/property_update.md)) |
+| `property_vat_share` | lettura | atrion User | Quota optata di un immobile in un giorno di riferimento per l'imposta precedente, per superficie e per pigione netta. ([REST](../../api/referenz/stammdaten/property_vat_share.md)) |
 | `street_read` | lettura | atrion User | Legge una via della Posta tramite l'id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lettura | atrion User | Cerca vie per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | scrittura | atrion User | Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |

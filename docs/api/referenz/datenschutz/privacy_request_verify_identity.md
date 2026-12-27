@@ -1,0 +1,32 @@
+---
+description: "atrion API privacy_request_verify_identity (POST /privacy_requests/{id}/verify_identity): Hält fest, wie die Identität der Person geprüft wurde."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# privacy_request_verify_identity
+
+`POST /api/atrion/v1/privacy_requests/{id}/verify_identity`
+
+Hält fest, wie die Identität der Person geprüft wurde. Erst dann wird die Auskunft für das Begehren erstellt und das Begehren abgeschlossen.
+
+| Eigenschaft | Wert |
+|---|---|
+| MCP-Werkzeug | `privacy_request_verify_identity` |
+| Recht | atrion_privacy.group_person_export |
+| Art | schreibend |
+| Operation | `privacy_request.verify_identity` Version 1 |
+
+## Parameter
+
+| Name | Ort | Pflicht | Beschreibung |
+|---|---|---|---|
+| `id` | Pfad | ja | Id des Datensatzes. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+
+## Eingabe
+
+| Feld | Typ | Pflicht | Beschreibung |
+|---|---|---|---|
+| `identity_check` | string: `id_document`, `known`, `callback`, `login`, `other` | ja | Wie die Identität geprüft wurde. |
+| `date` | date |  | Tag der Prüfung; Standard heute. |

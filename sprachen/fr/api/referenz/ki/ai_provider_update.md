@@ -41,3 +41,6 @@ Modifie des champs du fournisseur d'IA. Les champs omis restent inchangés.
 | `ocr_model` | string |  | Modèle de Mistral qui lit les scans et les photos (Document AI) : mistral-ocr-latest chez Mistral, chez Azure Foundry le nom du déploiement, p. ex. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Le fournisseur peut recevoir des valeurs des enregistrements. Uniquement avec un contrat de sous-traitance des données. |
 | `sequence` | integer |  | Séquence |
+| `recipient_country` | Valeur : id ou code |  | L'État dans lequel le destinataire traite des données personnelles ; les renseignements sur une personne le mentionnent. |
+| `recipient_area` | string: `eea_ch`, `open` |  | Lorsque le destinataire ne s'engage que pour une zone, ou pour aucune. |
+| `recipient_safeguard` | string |  | Ce qui protège les données hors de Suisse, par exemple le niveau de protection adéquat de l'État (annexe 1 OPDo) ou des clauses contractuelles types. |

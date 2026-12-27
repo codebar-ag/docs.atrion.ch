@@ -27,4 +27,4 @@ Elenca i segnaposto che un modello per un tipo di record può usare.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.party` | sì | Tipo di record per cui vale il modello. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | sì | Tipo di record per cui vale il modello. |

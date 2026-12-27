@@ -41,3 +41,6 @@ description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Ändert 
 | `ocr_model` | string |  | Modell von Mistral, das Scans und Fotos liest (Document AI): mistral-ocr-latest bei Mistral, bei Azure Foundry der Name der Bereitstellung, z. B. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Der Provider darf Werte aus Datensätzen erhalten. Nur mit einem Vertrag zur Auftragsbearbeitung. |
 | `sequence` | integer |  | Reihenfolge |
+| `recipient_country` | Wert: Id oder Code |  | Der Staat, in dem der Empfänger Personendaten bearbeitet; die Auskunft über eine Person nennt ihn. |
+| `recipient_area` | string: `eea_ch`, `open` |  | Wo sich der Empfänger nur auf ein Gebiet festlegt oder auf keines. |
+| `recipient_safeguard` | string |  | Was die Daten ausserhalb der Schweiz schützt, zum Beispiel ein angemessener Datenschutz des Staates (Anhang 1 DSV) oder Standardvertragsklauseln. |

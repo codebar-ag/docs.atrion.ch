@@ -28,7 +28,7 @@ Richiede per e-mail a un contatto un documento mancante. Il contatto lo carica t
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `record` | object | sì | Il mandato, l'immobile o l'oggetto a cui manca il documento. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | sì | Tipo di record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
 | `record.id` | string | sì | Id (UUID) del record. |
 | `type` | Valore: id o codice | sì | Tipo di documento, uno di quelli di document.missing. |
 | `contact` | uuid | sì | Contatto a cui si invia la richiesta per e-mail. |

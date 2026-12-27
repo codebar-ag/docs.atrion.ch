@@ -28,7 +28,7 @@ Liste les documents que des enregistrements doivent avoir (document_target) et q
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `record` | object |  | Uniquement cet enregistrement : un mandat, un immeuble ou un objet. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | oui | Type d'enregistrement. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | oui | Type d'enregistrement. |
 | `record.id` | string | oui | Id (UUID) de l'enregistrement. |
 | `mandate` | uuid |  | Uniquement ce mandat, avec tous ses enregistrements. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Uniquement ce statut. |

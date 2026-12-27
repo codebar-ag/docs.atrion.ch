@@ -44,6 +44,8 @@ Modifica campi dell'oggetto. I campi omessi restano invariati.
 | `rooms` | number |  | Locali a passi di 0.5, p. es. 3.5. |
 | `area_m2` | number |  | Superficie locabile in m². |
 | `room_height` | number |  | Altezza del locale in m. |
+| `fit_out_standard` | Valore: id o codice (`simple`, `average`, `upscale`, `luxury`) |  | Standard di finitura: id o codice di atrion.master.fit.out.standard, per es. upscale. |
+| `equipment` | Elenco di Valore: id o codice (`dishwasher`, `washing_tower`, `balcony`, `terrace`, `garden_seating`, `lift`, `parquet`, `underfloor_heating`, `fireplace`, `wheelchair`) |  | Dotazione, l'elenco completo: id o codici di atrion.master.equipment, per es. dishwasher. Filtro: = oggetti che lo hanno (più condizioni: tutte), in: almeno uno di essi. |
 | `ewid` | integer |  | Identificatore federale dell'abitazione (REA), da 1 a 999, univoco nell'edificio; solo per tipi di oggetto con EWID. |
 | `physical_number` | string |  | Numero fisico dell'abitazione (REA). |
 | `admin_number` | string |  | Numero amministrativo dell'abitazione (REA). |

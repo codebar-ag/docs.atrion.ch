@@ -55,6 +55,7 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 | `property_read` | lecture | atrion User | Lit un immeuble par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/property_read.md)) |
 | `property_search` | lecture | atrion User | Recherche les immeubles par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/property_search.md)) |
 | `property_update` | écriture | atrion User | Modifie des champs de l'immeuble. ([REST](../../api/referenz/stammdaten/property_update.md)) |
+| `property_vat_share` | lecture | atrion User | Part soumise à l'option d'un immeuble à une date de référence pour l'impôt préalable, selon la surface et selon le loyer net. ([REST](../../api/referenz/stammdaten/property_vat_share.md)) |
 | `street_read` | lecture | atrion User | Lit une rue de la Poste par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/street_read.md)) |
 | `street_search` | lecture | atrion User | Recherche des rues par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/street_search.md)) |
 | `occupancy_split_vacancy` | écriture | atrion User | Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif. ([REST](../../api/referenz/stammdaten/occupancy_split_vacancy.md)) |
