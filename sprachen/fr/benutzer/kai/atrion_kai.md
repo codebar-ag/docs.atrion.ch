@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.0.0
-quelle: bc67a64
+quelle: 7aa9210
 description: "Ce que fait KAI : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -28,6 +28,7 @@ Cherchez *atrion KAI* sous **Apps** et installez-la. Elle dépend de `atrion_ai`
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
 | Copier la réponse ou la marquer **Utile** ou **Pas correct** | sous la réponse |
 | Chercher dans toutes les sources, avec thème, type et date | **KAI › Sources** |
+| Voir ce qui a été demandé et ce qui est resté sans réponse | **KAI › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **KAI › Configuration** |
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
@@ -49,6 +50,8 @@ Le fichier de connaissances est chiffré. Sans la clé sur le serveur, il ne s'o
 
 ## Droits
 
-Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Personne d'autre ne voit vos questions. Seul **atrion Administrator** voit la configuration.
+Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans KAI, vous ne voyez que vos propres questions. Seul **atrion Administrator** voit la configuration.
+
+L'audit consigne tout ce qui se passe avec KAI, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les recherches et les sources ouvertes. **KAI › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 
 Avec une question, la question et les passages trouvés partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. N'écrivez pas de noms de locataires dans une question si elle n'en a pas besoin.

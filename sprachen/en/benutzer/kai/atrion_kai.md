@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.0.0
-quelle: bc67a64
+quelle: 7aa9210
 description: "What KAI can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use KAI over MCP."
 ---
 
@@ -28,6 +28,7 @@ Search for *atrion KAI* under **Apps** and install it. It depends on `atrion_ai`
 | Look at the quote of a source, open its page or the original | click a number in the answer |
 | Copy an answer or mark it as **Helpful** or **Not right** | below the answer |
 | Search all sources, with topic, kind and date | **KAI › Sources** |
+| See what was asked and what stayed open | **KAI › Log** |
 | Choose the model and replace the knowledge file | **KAI › Configuration** |
 
 Every question has a short title and a number, for example **#2 Höhe der Mietkaution**.
@@ -49,6 +50,8 @@ The knowledge file is encrypted. Without the key on the server it cannot be open
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. Only you see your questions. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In KAI you see only your own questions. Only **atrion Administrator** sees the configuration.
+
+The audit logs everything that happens with KAI, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, searches and opened sources. **KAI › Log** shows these entries. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
 With a question, the question and the passages found go to the chosen provider. As long as no model is chosen, nothing goes out. Leave the names of tenants out of a question if it does not need them.

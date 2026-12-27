@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.0.0
-quelle: bc67a64
+quelle: 7aa9210
 description: "Was KAI kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und KAI über MCP nutzen."
 ---
 
@@ -28,6 +28,7 @@ Unter **Apps** nach *atrion KAI* suchen und installieren. Hängt an `atrion_ai`.
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
 | Antwort kopieren oder als **Hilfreich** oder **Stimmt nicht** markieren | unter der Antwort |
 | Alle Quellen durchsuchen, mit Thema, Art und Stand | **KAI › Quellen** |
+| Sehen, was gefragt wurde und was offen blieb | **KAI › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **KAI › Konfiguration** |
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Mietkaution**.
@@ -49,6 +50,8 @@ Die Wissensdatei ist verschlüsselt. Ohne den Schlüssel auf dem Server lässt s
 
 ## Rechte
 
-Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. Deine Fragen siehst nur du. Die Konfiguration sieht nur **atrion Administrator**.
+Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In KAI siehst du nur deine eigenen Fragen. Die Konfiguration sieht nur **atrion Administrator**.
+
+Das Audit protokolliert alles, was mit KAI geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, Suchen und geöffnete Quellen. **KAI › Protokoll** zeigt diese Einträge. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
 
 Mit einer Frage gehen die Frage und die gefundenen Stellen an den gewählten Provider. Solange kein Modell gewählt ist, geht nichts hinaus. Schreibe keine Namen von Mieter:innen in eine Frage, wenn es sie nicht braucht.

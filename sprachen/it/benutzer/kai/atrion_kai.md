@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.0.0
-quelle: bc67a64
+quelle: 7aa9210
 description: "Che cosa fa KAI: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -28,6 +28,7 @@ Cerca *atrion KAI* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo pa
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
 | Copiare la risposta o segnarla come **Utile** o **Non corretto** | sotto la risposta |
 | Cercare in tutte le fonti, con tema, tipo e data | **KAI › Fonti** |
+| Vedere cosa è stato chiesto e cosa è rimasto aperto | **KAI › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **KAI › Configurazione** |
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
@@ -49,6 +50,8 @@ Il file delle conoscenze è cifrato. Senza la chiave sul server non si apre.
 
 ## Diritti
 
-Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. Le tue domande le vedi solo tu. Solo **atrion Administrator** vede la configurazione.
+Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In KAI vedi solo le tue domande. Solo **atrion Administrator** vede la configurazione.
+
+L'audit registra tutto ciò che accade con KAI, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, le ricerche e le fonti aperte. **KAI › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 
 Con una domanda, la domanda e i passaggi trovati vanno al fornitore scelto. Finché non è scelto un modello, non esce nulla. Non scrivere nomi di inquilini in una domanda se non servono.
