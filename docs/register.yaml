@@ -682,6 +682,21 @@
   sichten:
   - atrion_contracts.view_lease_form_tenant
   screenshots: assets/screenshots/mietpartei
+- funktion: modul.atrion_privacy
+  seite: benutzer/administration/datenschutz/atrion_privacy
+  modul: atrion_privacy
+- funktion: administration.auskunft-erteilen
+  seite: benutzer/administration/datenschutz/auskunft-erteilen
+  modul: atrion_privacy
+  sichten:
+  - atrion_privacy.view_privacy_request_form
+  screenshots: assets/screenshots/auskunft-erteilen
+- funktion: administration.adress-und-geburtstagsliste
+  seite: benutzer/administration/datenschutz/adress-und-geburtstagsliste
+  modul: atrion_privacy
+  sichten:
+  - atrion_privacy.view_contact_list_wizard_form
+  screenshots: assets/screenshots/adress-und-geburtstagsliste
 - funktion: mietvertraege.mietzins
   seite: benutzer/verwaltung/mietvertraege/mietzins
   modul: atrion_contracts
@@ -710,6 +725,30 @@
   - atrion_contracts.view_lease_form_vat
   - atrion_contracts.view_vat_share_wizard_form
   screenshots: assets/screenshots/mwst-option
+- funktion: datenschutz.kontakt-anonymisieren
+  seite: benutzer/administration/datenschutz/kontakt-anonymisieren
+  modul: atrion_privacy
+  sichten:
+  - atrion_privacy.view_anonymise_wizard_form
+  - atrion_privacy.view_dispute_note_wizard_form
+  screenshots: assets/screenshots/kontakt-anonymisieren
+- funktion: mietvertraege.mietvertrag-drucken
+  seite: benutzer/verwaltung/mietvertraege/mietvertrag-drucken
+  modul: atrion_documents
+  sichten:
+  - atrion_documents.view_lease_form_documents
+  - atrion_documents.view_document_enclosure_form
+  screenshots: assets/screenshots/mietvertrag-drucken
+- funktion: modul.atrion_lease_forms
+  seite: benutzer/verwaltung/mietvertraege/atrion_lease_forms
+  modul: atrion_lease_forms
+- funktion: mietvertraege.formular-anfangsmietzins
+  seite: benutzer/verwaltung/mietvertraege/formular-anfangsmietzins
+  modul: atrion_lease_forms
+  sichten:
+  - atrion_lease_forms.view_lease_form_initial_form
+  - atrion_lease_forms.view_lease_initial_form_wizard_form
+  screenshots: assets/screenshots/formular-anfangsmietzins
 - funktion: mietvertraege.mietzinsbasis
   seite: benutzer/verwaltung/mietvertraege/mietzinsbasis
   modul: atrion_contracts

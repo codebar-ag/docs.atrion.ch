@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 065bd62
 description: "atrion Documents: file the documents of your mandates, find them everywhere and generate PDFs from your own templates."
 ---
 
@@ -26,6 +26,7 @@ The app needs Odoo Enterprise with the **Documents** app. Install it under **App
 | [Missing documents](fehlende-dokumente.md) | **Management › Portfolio › Missing documents**, **Overview** and **Documents** tab |
 | [Generate a document](dokument-erzeugen.md) | **Generate** button in the **Documents** tab |
 | [Document templates](dokumentvorlagen.md) | **Documents** app, **Templates** |
+| [Print a lease](../mietvertraege/mietvertrag-drucken.md) | **Print lease** button in the lease |
 | [Letterhead](briefkopf.md) | **Management › Mandates › Management units**, **Letterhead** tab |
 
 Connected programs and AI assistants work with the same documents and rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).

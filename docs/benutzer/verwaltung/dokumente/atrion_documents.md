@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 065bd62
 description: "atrion Dokumente: Dokumente der Mandate ablegen, überall wiederfinden und aus eigenen Vorlagen als PDF erzeugen."
 ---
 
@@ -26,6 +26,7 @@ Die App braucht Odoo Enterprise mit der App **Dokumente**. Installiere sie unter
 | [Fehlende Dokumente](fehlende-dokumente.md) | **Verwaltung › Portfolio › Fehlende Dokumente**, **Übersicht** und Reiter **Dokumente** |
 | [Dokument erzeugen](dokument-erzeugen.md) | Knopf **Erzeugen** im Reiter **Dokumente** |
 | [Dokumentvorlagen](dokumentvorlagen.md) | App **Dokumente**, **Vorlagen** |
+| [Mietvertrag drucken](../mietvertraege/mietvertrag-drucken.md) | Knopf **Mietvertrag drucken** im Mietvertrag |
 | [Briefkopf](briefkopf.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Briefkopf** |
 
 Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit denselben Dokumenten und Rechten.

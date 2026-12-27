@@ -22,4 +22,7 @@ Un appartamento e il suo posteggio sono due contratti. Il contratto del posteggi
 [**Opzione IVA** Optare per un contratto e vedere la quota dell'immobile.](mwst-option.md)
 [**Disdire un contratto di locazione** Calcolare la scadenza, registrare uscita e successore.](mietvertrag-kuendigen.md)
 [**Specchietto locativo** Chi affitta che cosa, a quale pigione, e che cosa è sfitto.](mieterspiegel.md)
+[**Stampare un contratto di locazione** Compilare il tuo modello, controllarlo e archiviarlo.](mietvertrag-drucken.md)
+[**Modulo per la pigione iniziale** Verificare se è obbligatorio, compilarlo e consegnarlo.](formular-anfangsmietzins.md)
+[**App Moduli per la pigione iniziale** Dove il modulo è obbligatorio, compilarlo e diritti.](atrion_lease_forms.md)
 </div>

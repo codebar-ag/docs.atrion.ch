@@ -124,6 +124,9 @@ nav = [
         { "MWST-Option" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
         { "Mietvertrag kündigen" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
         { "Mieterspiegel" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
+        { "Mietvertrag drucken" = "benutzer/verwaltung/mietvertraege/mietvertrag-drucken.md" },
+        { "Formular zum Anfangsmietzins" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
+        { "App Formulare Anfangsmietzins" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",
@@ -197,6 +200,13 @@ nav = [
         { "Audit-Auszug für eine Person" = "benutzer/administration/audit/audit-auszug-person.md" },
         { "Integrität prüfen" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Audit einstellen" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
+      { "Datenschutz" = [
+        "benutzer/administration/datenschutz/index.md",
+        { "App Datenschutz" = "benutzer/administration/datenschutz/atrion_privacy.md" },
+        { "Auskunft erteilen" = "benutzer/administration/datenschutz/auskunft-erteilen.md" },
+        { "Kontakt anonymisieren" = "benutzer/administration/datenschutz/kontakt-anonymisieren.md" },
+        { "Adress- und Geburtstagsliste" = "benutzer/administration/datenschutz/adress-und-geburtstagsliste.md" },
       ] },
       { "KI" = [
         "benutzer/administration/ki/index.md",

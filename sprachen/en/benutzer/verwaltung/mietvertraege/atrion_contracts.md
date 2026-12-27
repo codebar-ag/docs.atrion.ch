@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 38fc874
+quelle: add44f1
 description: "The Leases app of atrion: one lease per unit with its tenant, terms, linked leases and guarantees."
 ---
 
@@ -29,6 +29,7 @@ The app comes with [atrion](../atrion.md), you do not install it separately.
 | [VAT option](mwst-option.md) | **Terms** tab of the lease, **Finances** tab of the property |
 | [Terminate a lease](mietvertrag-kuendigen.md) | **Terminate** button in the lease |
 | [Rent roll](mieterspiegel.md) | **Management › Leases › Rent roll**, button on mandate and property |
+| [Print a lease](mietvertrag-drucken.md) | **Print lease** button in the lease |
 
 The **Leases** button on a mandate, property, unit and contact opens the matching leases.
 

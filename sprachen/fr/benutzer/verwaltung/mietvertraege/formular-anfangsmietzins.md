@@ -1,0 +1,40 @@
+---
+description: "Remplir la formule officielle de loyer initial avec atrion : où elle est obligatoire, quels cantons et jusqu'à quand la remettre."
+---
+
+# Formule de loyer initial
+
+Dans certains cantons, le nouveau locataire d'un logement doit recevoir la formule officielle de loyer initial. Sans elle, le loyer initial est nul. atrion sait où elle est obligatoire et la remplit.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator** remplissent les formules, pour les mandats qu'elles voient.
+
+## Étapes
+
+1. Ouvrez le bail. Si la formule est obligatoire et manque, un avis figure en haut. Dans l'onglet **Conditions**, cliquez sur **Remplir la formule**.
+
+    ![Avis de formule manquante](../../../assets/screenshots/formular-anfangsmietzins/01-hinweis.png)
+
+2. Vérifiez le **Loyer précédent** et motivez une hausse. S'il manque une donnée, atrion l'indique. **Aperçu** montre la formule, **Remplir et classer** la classe avec le bail.
+
+    ![Remplir et vérifier la formule](../../../assets/screenshots/formular-anfangsmietzins/02-formular.png)
+
+3. Remettez la formule au plus tard à la remise de l'objet, cliquez sur **Formule remise** et saisissez le jour.
+
+    ![Saisir la remise de la formule](../../../assets/screenshots/formular-anfangsmietzins/03-uebergabe.png)
+
+## Cantons
+
+| Canton | Formule dans atrion |
+|---|---|
+| Bâle-Ville | Fournie |
+| Fribourg, Lucerne, Neuchâtel, Zoug, Zurich | Préparée, le fichier manque encore |
+| Berne, Genève, Vaud | L'obligation est affichée, vous remplissez la formule à la main |
+
+## Remarques
+
+- Le jour de la signature détermine si la formule est obligatoire et quelle version compte.
+- Si le loyer initial change après le remplissage, atrion le signale.
+- L'obligation par canton, district et commune figure sous **Données de base › Parc immobilier › Formule de loyer initial obligatoire**. Vous ne la gérez pas vous-même.
+- Vérifiez la formule remplie avant de la signer.

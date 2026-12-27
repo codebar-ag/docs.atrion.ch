@@ -22,4 +22,7 @@ Eine Wohnung und ihr Einstellplatz sind zwei Verträge. Der Vertrag des Einstell
 [**MWST-Option** Vertrag optieren und den Anteil der Liegenschaft ansehen.](mwst-option.md)
 [**Mietvertrag kündigen** Termin berechnen, Auszug und Nachfolge erfassen.](mietvertrag-kuendigen.md)
 [**Mieterspiegel** Wer mietet was, zu welchem Mietzins, und was steht leer.](mieterspiegel.md)
+[**Mietvertrag drucken** Deine Vorlage füllen, prüfen und ablegen.](mietvertrag-drucken.md)
+[**Formular zum Anfangsmietzins** Prüfen, ob es nötig ist, ausfüllen und übergeben.](formular-anfangsmietzins.md)
+[**App Formulare Anfangsmietzins** Wo das Formular Pflicht ist, ausfüllen und Rechte.](atrion_lease_forms.md)
 </div>

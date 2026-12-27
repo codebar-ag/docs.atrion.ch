@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 065bd62
 description: "atrion Documenti: archiviare i documenti dei mandati, ritrovarli ovunque e generare PDF dai propri modelli."
 ---
 
@@ -26,6 +26,7 @@ L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. Installala sotto **
 | [Documenti mancanti](fehlende-dokumente.md) | **Amministrazione › Patrimonio immobiliare › Documenti mancanti**, **Panoramica** e scheda **Documenti** |
 | [Generare un documento](dokument-erzeugen.md) | Pulsante **Generare** nella scheda **Documenti** |
 | [Modelli di documenti](dokumentvorlagen.md) | App **Documenti**, **Modelli** |
+| [Stampare un contratto di locazione](../mietvertraege/mietvertrag-drucken.md) | Pulsante **Stampare il contratto** nel contratto |
 | [Carta intestata](briefkopf.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Carta intestata** |
 
 I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).

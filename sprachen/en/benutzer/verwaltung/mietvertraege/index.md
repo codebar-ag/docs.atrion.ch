@@ -22,4 +22,7 @@ A flat and its parking space are two leases. The lease of the parking space is l
 [**VAT option** Opt a lease and see the share of the property.](mwst-option.md)
 [**Terminate a lease** Work out the date, record the move-out and the successor.](mietvertrag-kuendigen.md)
 [**Rent roll** Who rents what, at which rent, and what is vacant.](mieterspiegel.md)
+[**Print a lease** Fill, check and file your template.](mietvertrag-drucken.md)
+[**Form for the initial rent** Check whether it is required, fill it and hand it over.](formular-anfangsmietzins.md)
+[**Initial rent forms app** Where the form is required, filling it and access rights.](atrion_lease_forms.md)
 </div>
