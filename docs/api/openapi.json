@@ -53869,7 +53869,7 @@
              },
              "type": {
               "title": "Kind",
-              "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+              "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
               "anyOf": [
                {
                 "type": "string",
@@ -53895,7 +53895,7 @@
              },
              "amount_agreed": {
               "title": "Agreed amount",
-              "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+              "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
               "anyOf": [
                {
                 "type": "number"
@@ -54066,7 +54066,7 @@
              "to_release": {
               "type": "boolean",
               "title": "Deposit to release",
-              "description": "Whether the lease has ended and what was provided is not released yet."
+              "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
              },
              "import_source": {
               "title": "Import source",
@@ -54259,12 +54259,12 @@
            "share": "Share certificate"
           },
           "title": "Kind",
-          "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
+          "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
          },
          "amount_agreed": {
           "type": "number",
           "title": "Agreed amount",
-          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused."
+          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count."
          },
          "date_paid": {
           "type": "string",
@@ -54525,7 +54525,7 @@
           },
           "type": {
            "title": "Kind",
-           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
            "anyOf": [
             {
              "type": "string",
@@ -54551,7 +54551,7 @@
           },
           "amount_agreed": {
            "title": "Agreed amount",
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
            "anyOf": [
             {
              "type": "number"
@@ -54722,7 +54722,7 @@
           "to_release": {
            "type": "boolean",
            "title": "Deposit to release",
-           "description": "Whether the lease has ended and what was provided is not released yet."
+           "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
           },
           "import_source": {
            "title": "Import source",
@@ -55033,7 +55033,7 @@
           },
           "type": {
            "title": "Kind",
-           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
            "anyOf": [
             {
              "type": "string",
@@ -55059,7 +55059,7 @@
           },
           "amount_agreed": {
            "title": "Agreed amount",
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
            "anyOf": [
             {
              "type": "number"
@@ -55230,7 +55230,7 @@
           "to_release": {
            "type": "boolean",
            "title": "Deposit to release",
-           "description": "Whether the lease has ended and what was provided is not released yet."
+           "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
           },
           "import_source": {
            "title": "Import source",
@@ -55390,12 +55390,12 @@
            "share": "Share certificate"
           },
           "title": "Kind",
-          "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
+          "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
          },
          "amount_agreed": {
           "type": "number",
           "title": "Agreed amount",
-          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused."
+          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count."
          },
          "date_paid": {
           "type": "string",
@@ -55663,7 +55663,7 @@
             },
             "type": {
              "title": "Kind",
-             "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+             "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
              "anyOf": [
               {
                "type": "string",
@@ -55689,7 +55689,7 @@
             },
             "amount_agreed": {
              "title": "Agreed amount",
-             "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+             "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
              "anyOf": [
               {
                "type": "number"
@@ -55860,7 +55860,7 @@
             "to_release": {
              "type": "boolean",
              "title": "Deposit to release",
-             "description": "Whether the lease has ended and what was provided is not released yet."
+             "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
             },
             "import_source": {
              "title": "Import source",
@@ -56202,7 +56202,7 @@
           },
           "type": {
            "title": "Kind",
-           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
            "anyOf": [
             {
              "type": "string",
@@ -56228,7 +56228,7 @@
           },
           "amount_agreed": {
            "title": "Agreed amount",
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
            "anyOf": [
             {
              "type": "number"
@@ -56399,7 +56399,7 @@
           "to_release": {
            "type": "boolean",
            "title": "Deposit to release",
-           "description": "Whether the lease has ended and what was provided is not released yet."
+           "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
           },
           "import_source": {
            "title": "Import source",
@@ -56742,7 +56742,7 @@
           },
           "type": {
            "title": "Kind",
-           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
            "anyOf": [
             {
              "type": "string",
@@ -56768,7 +56768,7 @@
           },
           "amount_agreed": {
            "title": "Agreed amount",
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
            "anyOf": [
             {
              "type": "number"
@@ -56939,7 +56939,7 @@
           "to_release": {
            "type": "boolean",
            "title": "Deposit to release",
-           "description": "Whether the lease has ended and what was provided is not released yet."
+           "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
           },
           "import_source": {
            "title": "Import source",
@@ -57271,7 +57271,7 @@
           },
           "type": {
            "title": "Kind",
-           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+           "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
            "anyOf": [
             {
              "type": "string",
@@ -57297,7 +57297,7 @@
           },
           "amount_agreed": {
            "title": "Agreed amount",
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
            "anyOf": [
             {
              "type": "number"
@@ -57468,7 +57468,7 @@
           "to_release": {
            "type": "boolean",
            "title": "Deposit to release",
-           "description": "Whether the lease has ended and what was provided is not released yet."
+           "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
           },
           "import_source": {
            "title": "Import source",
@@ -120452,12 +120452,12 @@
              "share": "Share certificate"
             },
             "title": "Kind",
-            "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
+            "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit."
            },
            "amount_agreed": {
             "type": "number",
             "title": "Agreed amount",
-            "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused."
+            "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count."
            },
            "date_paid": {
             "type": "string",
@@ -122822,7 +122822,7 @@
                },
                "type": {
                 "title": "Kind",
-                "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
+                "description": "Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit.",
                 "anyOf": [
                  {
                   "type": "string",
@@ -122848,7 +122848,7 @@
                },
                "amount_agreed": {
                 "title": "Agreed amount",
-                "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused.",
+                "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
                 "anyOf": [
                  {
                   "type": "number"
@@ -123019,7 +123019,7 @@
                "to_release": {
                 "type": "boolean",
                 "title": "Deposit to release",
-                "description": "Whether the lease has ended and what was provided is not released yet."
+                "description": "Whether the lease has ended and what was provided is not released yet. Never for share certificates, which are repaid as the statutes of the cooperative say."
                },
                "import_source": {
                 "title": "Import source",

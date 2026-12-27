@@ -30,8 +30,8 @@ Legt eine Kaution an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 |---|---|---|---|
 | `lease` | Wert: Id oder Code | ja | Mietvertrag: seine Id. Die Kaution steht beim Hauptvertrag, nie bei einem mit ihm verknüpften Vertrag. |
 | `covered_leases` | Liste von Wert: Id oder Code |  | Mit diesem verknüpfte Verträge, welche die Kaution auch abdeckt, z. B. jener des Parkplatzes: ihre Ids. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | ja | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
-| `amount_agreed` | number | ja | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | ja | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
+| `amount_agreed` | number | ja | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. Anteilscheine zählen nicht mit. |
 | `date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |

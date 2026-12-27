@@ -30,8 +30,8 @@ Crée une garantie de loyer. Avec dry_run, la requête vérifie seulement et ren
 |---|---|---|---|
 | `lease` | Valeur : id ou code | oui | Bail : son id. La garantie se trouve sur le bail principal, jamais sur un bail qui lui est lié. |
 | `covered_leases` | Liste de Valeur : id ou code |  | Baux liés à celui-ci que la garantie couvre aussi, p. ex. celui de la place de parc : leurs ids. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | oui | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |
-| `amount_agreed` | number | oui | Montant convenu en CHF, supérieur à 0. Pour les habitations, toutes les garanties non encore libérées s'élèvent ensemble à trois loyers bruts au plus des baux couverts (art. 257e al. 2 CO) ; un montant supérieur est refusé. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | oui | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale d'une coopérative d'habitation : capital de la coopérative, pas une sûreté). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |
+| `amount_agreed` | number | oui | Montant convenu en CHF, supérieur à 0. Pour les habitations, toutes les garanties non encore libérées s'élèvent ensemble à trois loyers bruts au plus des baux couverts (art. 257e al. 2 CO) ; un montant supérieur est refusé. Les parts sociales ne comptent pas. |
 | `date_paid` | date |  | Jour du dernier paiement ou de la garantie. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `amount_paid` | number |  | Montant fourni jusqu'ici en CHF, au plus le montant convenu. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `institution` | Valeur : id ou code |  | Banque ou assurance, une partie : son id. |

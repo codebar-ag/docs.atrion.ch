@@ -28,6 +28,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 - There are five kinds: cash deposit, deposit account, bank guarantee, deposit insurance and share certificate.
 - For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more.
+- Share certificates of a housing cooperative do not count towards the limit, because they are capital of the cooperative and no security. They are repaid as the statutes say; the filter **Share certificates to repay** shows them after the end of the lease.
 - The deposit belongs to the main lease and can also cover the linked leases. Their gross rents then count towards the limit.
 - Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.
 - All deposits are under **Management › Leases › Deposits**. The filters **Deposit outstanding** and **Deposit to release** show where something needs doing.

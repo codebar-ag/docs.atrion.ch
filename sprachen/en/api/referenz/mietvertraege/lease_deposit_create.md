@@ -30,8 +30,8 @@ Creates a lease deposit. With dry_run it only checks and returns all errors.
 |---|---|---|---|
 | `lease` | Value: id or code | yes | Lease: its id. The deposit stands at the main lease, never at a lease linked to it. |
 | `covered_leases` | List of Value: id or code |  | Leases linked to this one that the deposit covers too, e.g. that of the parking space: their ids. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | yes | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |
-| `amount_agreed` | number | yes | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | yes | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |
+| `amount_agreed` | number | yes | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count. |
 | `date_paid` | date |  | Day of the last payment, or of the guarantee. Give a new payment with lease_deposit.pay. |
 | `amount_paid` | number |  | Amount provided so far in CHF, at most the agreed one. Give a new payment with lease_deposit.pay. |
 | `institution` | Value: id or code |  | Bank or insurance, a party: its id. |

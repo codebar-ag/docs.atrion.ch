@@ -30,8 +30,8 @@ description: "atrion API lease_deposit_update (PATCH /lease_deposits/{id}): Änd
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `covered_leases` | Liste von Wert: Id oder Code |  | Mit diesem verknüpfte Verträge, welche die Kaution auch abdeckt, z. B. jener des Parkplatzes: ihre Ids. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
-| `amount_agreed` | number |  | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
+| `amount_agreed` | number |  | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. Anteilscheine zählen nicht mit. |
 | `date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |

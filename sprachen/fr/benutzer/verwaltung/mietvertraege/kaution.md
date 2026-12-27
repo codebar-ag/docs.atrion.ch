@@ -28,6 +28,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 - Il existe cinq genres : garantie en espèces, compte de garantie, garantie bancaire, assurance de garantie et part sociale.
 - Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage.
+- Les parts sociales d'une coopérative d'habitation ne comptent pas dans la limite, car elles sont du capital de la coopérative et non une sûreté. Elles sont remboursées selon les statuts ; le filtre **Parts sociales à rembourser** les affiche après la fin du bail.
 - La garantie appartient au bail principal et peut aussi couvrir les baux liés. Leurs loyers bruts comptent alors pour la limite.
 - L'argent doit être déposé sur un compte bancaire au nom du locataire. C'est pourquoi atrion affiche une remarque pour une garantie en espèces.
 - Toutes les garanties se trouvent sous **Gérance › Baux › Garanties de loyer**. Les filtres **Garantie en suspens** et **Garantie à libérer** montrent où il faut agir.

@@ -912,7 +912,7 @@ atrion: deposit of a lease. Module `atrion_contracts`, inherits `atrion.chosen.m
 |---|---|---|---|
 | `account_number` | char |  | IBAN or account |
 | `active` | boolean |  | Active |
-| `amount_agreed` | monetary | yes | Agreed amount: For living space at most three gross rents of the covered leases. |
+| `amount_agreed` | monetary | yes | Agreed amount: For living space at most three gross rents of the covered leases; share certificates of a cooperative do not count. |
 | `amount_landlord` | monetary |  | To the landlord |
 | `amount_paid` | monetary |  | Amount provided |
 | `amount_tenant` | monetary |  | To the tenant |
@@ -935,7 +935,7 @@ atrion: deposit of a lease. Module `atrion_contracts`, inherits `atrion.chosen.m
 | `property_id` | → `atrion.property` |  | Property |
 | `state` | selection |  | Status |
 | `tenant_id` | → `atrion.party` |  | Tenant: The tenant party today; before the start of the lease the first one, after its end the last one. *(computed)* |
-| `to_release` | boolean |  | Deposit to release: The lease has ended and what was provided is not released yet. *(computed)* |
+| `to_release` | boolean |  | Deposit to release: The lease has ended and what was provided is not released yet. Share certificates are repaid as the statutes of the cooperative say. *(computed)* |
 | `unit_id` | → `atrion.unit` |  | Unit *(computed)* |
 
 
