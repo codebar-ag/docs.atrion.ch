@@ -1094,10 +1094,11 @@ atrion: kantonales Formular Anfangsmietzins. Modul `atrion_lease_forms`, erbt `a
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
 | `active` | boolean |  | Aktiv |
+| `approved_on` | date |  | Genehmigt am: Tag, an dem der Kanton das eigene Formular von atrion genehmigt hat; vorher wird es nicht verwendet. |
 | `canton_id` | → `res.country.state` | ja | Kanton |
 | `checksum` | char | ja | SHA-256: Der amtlichen Datei; eine andere wird nicht verwendet. |
 | `code` | char | ja | Code: Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. |
-| `delivery` | selection | ja | Lieferung: Ob die Datei mit atrion kommt oder auf den Server gelegt werden muss, bis der Kanton zustimmt. |
+| `delivery` | selection | ja | Lieferung: Ob die Datei mit atrion kommt, bis zur Zustimmung des Kantons auf den Server gelegt werden muss oder ein eigenes Formular von atrion ist, das der Kanton genehmigen muss. |
 | `file_name` | char | ja | Dateiname |
 | `file_state` | selection |  | Datei auf diesem Server *(berechnet)* |
 | `language` | selection | ja | Sprache |

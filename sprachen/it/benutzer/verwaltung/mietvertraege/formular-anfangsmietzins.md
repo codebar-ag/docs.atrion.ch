@@ -29,8 +29,9 @@ I moduli li compilano le persone con il ruolo **atrion User** o **atrion Adminis
 | Cantone | Modulo in atrion |
 |---|---|
 | Basilea Città | Fornito |
-| Friburgo, Lucerna, Neuchâtel, Zugo, Zurigo | Preparato, il file manca ancora |
-| Berna, Ginevra, Vaud | L'obbligo viene mostrato, il modulo lo compili a mano |
+| Berna, Friburgo, Lucerna, Zugo, Zurigo | Preparato, il file manca ancora |
+| Neuchâtel | Preparato per i contratti firmati fino al 16 settembre 2026. Per quelli successivi compili a mano la nuova versione del Cantone |
+| Ginevra, Vaud | Modulo proprio di atrion per il 2027. atrion lo compila solo quando il Cantone lo ha approvato; fino ad allora ne compili a mano uno approvato |
 
 ## Note
 

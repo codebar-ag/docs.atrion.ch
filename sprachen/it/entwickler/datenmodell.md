@@ -1094,10 +1094,11 @@ atrion: modulo cantonale per la pigione iniziale. Modulo `atrion_lease_forms`, e
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
+| `approved_on` | date |  | Approvato il: Giorno in cui il Cantone ha approvato il modulo proprio di atrion; prima non viene utilizzato. |
 | `canton_id` | → `res.country.state` | sì | Cantone |
 | `checksum` | char | sì | SHA-256: Del file ufficiale; un altro non viene usato. |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
-| `delivery` | selection | sì | Fornitura: Se il file arriva con atrion o va messo sul server finché il Cantone non acconsente. |
+| `delivery` | selection | sì | Fornitura: Se il file è fornito con atrion, deve essere messo sul server finché il Cantone non acconsente, oppure è un modulo proprio di atrion che il Cantone deve approvare. |
 | `file_name` | char | sì | Nome del file |
 | `file_state` | selection |  | File su questo server *(calcolato)* |
 | `language` | selection | sì | Lingua |
