@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: add44f1
+quelle: fb9c036
 description: "L'app Baux d'atrion : un bail par objet avec son locataire, ses conditions, ses baux liés et ses cautionnements."
 ---
 
@@ -21,7 +21,7 @@ L'app est fournie avec [atrion](../atrion.md), vous ne l'installez pas séparém
 
 | Fonction | Où |
 |---|---|
-| [Saisir un bail](mietvertrag-erfassen.md) | **Gérance › Baux › Baux** |
+| [Saisir un bail](mietvertrag-erfassen.md) | **Gérance › Baux › Saisir un bail** |
 | [Locataire et cautionnement](mietpartei.md) | Onglet **Locataire** du bail |
 | [Loyer](mietzins.md) | Onglet **Loyer** du bail, **Gérance › Baux › Loyers des baux** |
 | [Base du loyer](mietzinsbasis.md) | Avec le loyer, **Gérance › Baux › Bases des loyers** |

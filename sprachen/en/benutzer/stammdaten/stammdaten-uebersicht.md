@@ -47,15 +47,23 @@ People with the **atrion Administrator** role. With the **atrion User** role you
 | Parties | Party types | Person, company or community | no |
 | Parties | Relation end reasons | Why a relation ends | no |
 | Portfolio | Allocation keys | Area and value quota; the share by which a unit carries the costs of its property | no |
+| Portfolio | Ancillary costs | Heating, hot water, caretaking and more that a lease names | no |
+| Portfolio | Document types | Contract, plan, minutes and more, with the retention period | no |
 | Portfolio | Equipment | Balcony, dishwasher, parquet and more | no |
 | Portfolio | Fit-out standards | How a unit is fitted out, from simple to luxurious | no |
 | Portfolio | Floors | Floor of a unit | no |
+| Portfolio | Form required for the initial rent | Where the official form is required, per canton, district or municipality | no |
+| Portfolio | Forms for the initial rent | The official forms of the cantons | no |
 | Portfolio | Forms of ownership | Sole ownership, co-ownership, condominium and more | no |
 | Portfolio | Kinds of ancillary rooms | Cellar compartment, attic compartment and more | no |
 | Portfolio | Kinds of external numbers | Meter reading, electricity, gas, water, fibre (OTO) | no |
 | Portfolio | Kinds of mortgages | Fixed-rate mortgage, variable mortgage, SARON mortgage; for the **Financing** tab of the property | no |
+| Portfolio | Lease types | Residential, commercial, parking and other types of a lease | no |
 | Portfolio | Property types | Residential, commercial, mixed and more | no |
+| Portfolio | Rent components | Net rent, payments on account, flat rate and other parts of a rent | no |
+| Portfolio | Required documents | Which documents a mandate, a property or a unit needs | yes |
 | Portfolio | Shared facilities | Laundry room, bicycle cellar, garden and more | no |
+| Portfolio | Termination reasons of leases | Why a lease ends | no |
 | Portfolio | Unit types | Apartment, office, parking space and more | no |
 | Portfolio | Unit usages | What a unit is used for | no |
 | Portfolio | Vacancy reasons | Why a unit is vacant | no |

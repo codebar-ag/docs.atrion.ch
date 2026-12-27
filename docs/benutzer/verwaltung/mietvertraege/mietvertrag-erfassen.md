@@ -1,10 +1,10 @@
 ---
-description: "Einen Mietvertrag in atrion erfassen: Objekt, Mietpartei und Konditionen, dazu den Einstellplatz verknüpfen und beide aktivieren."
+description: "Einen Mietvertrag mit dem Assistenten in atrion erfassen: Objekte, Mietpartei, Konditionen, Mietzins und Kaution in einem Durchgang."
 ---
 
 # Mietvertrag erfassen
 
-Du wählst Objekt, Mietpartei und Mietbeginn; Vertragsart, Kündigungsfrist und Kündigungstermine schlägt atrion vor.
+Der Assistent führt dich durch alles, was ein Mietvertrag braucht, auch wenn ein Einstellplatz oder ein Bastelraum dazugehört.
 
 ## Wer darf das
 
@@ -12,29 +12,38 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mietverträge › Mietverträge** und klicke auf **Neu**. Wähle das **Objekt**, die **Mietpartei** und den **Mietbeginn**. Ist der Vertrag befristet, setzt du **Befristet bis**. Speichere mit **Speichern**: Der Vertrag hat jetzt eine Nummer und ist ein Entwurf.
+1. Öffne **Verwaltung › Mietverträge › Mietvertrag erfassen**, oder klicke am Objekt auf **Mietvertrag erfassen**. Wähle den Mietbeginn und das Objekt. Einstellplätze und Nebenräume wählst du unter **Mit diesen Objekten**: Jedes Objekt erhält einen eigenen Vertrag, verknüpft mit dem Hauptvertrag. Mit **Weiter** kommst du zum nächsten Schritt.
 
-    ![Mietvertrag im Entwurf](../../../assets/screenshots/mietvertrag-erfassen/01-entwurf.png)
+    ![Objekte wählen](../../../assets/screenshots/mietvertrag-erfassen/01-objekte.png)
 
-2. Prüfe im Reiter **Konditionen** die Kündigungsfrist, die Kündigungstermine und die Mindestdauer. Bei einer **Familienwohnung** setzt du den Haken.
+2. Wähle eine **Bestehende Partei**, oder erfasse mit **Personen oder Firma** neue Mieterinnen und Mieter. Ab zwei Personen legt atrion die Gemeinschaft mit ihren Mitgliedern an.
 
-    ![Konditionen eines Mietvertrags](../../../assets/screenshots/mietvertrag-erfassen/02-konditionen.png)
+    ![Mietpartei wählen](../../../assets/screenshots/mietvertrag-erfassen/02-mietpartei.png)
 
-3. Gehört ein Einstellplatz oder Bastelraum dazu, erfasst du dafür einen eigenen Vertrag und wählst im Reiter **Objekt** unter **Hauptvertrag** den Vertrag der Wohnung.
+3. Prüfe Vertragsart, Befristung, Mindestdauer, Kündigungsfrist und Kündigungstermine. atrion schlägt sie vor. Bei einer **Familienwohnung** setzt du den Haken.
 
-    ![Vertrag eines Einstellplatzes mit seinem Hauptvertrag](../../../assets/screenshots/mietvertrag-erfassen/03-verknuepft.png)
+    ![Konditionen prüfen](../../../assets/screenshots/mietvertrag-erfassen/03-konditionen.png)
 
-4. Öffne den Vertrag der Wohnung und klicke auf **Aktivieren**. Verknüpfte Verträge werden mit aktiviert, alle oder keiner.
+4. Prüfe den Mietzins je Objekt; atrion schlägt den Soll-Mietzins vor. Nenne die Nebenkosten einzeln, akonto oder pauschal. Unter **Letzte brutto** steht zum Vergleich der letzte Mietzins.
 
-    ![Aktiver Mietvertrag mit verknüpftem Einstellplatz](../../../assets/screenshots/mietvertrag-erfassen/04-aktiv.png)
+    ![Mietzins und Nebenkosten](../../../assets/screenshots/mietvertrag-erfassen/04-mietzins.png)
+
+5. Trage die Kaution ein, wenn ihr eine vereinbart habt. Die MWST-Option erscheint nur, wenn die Liegenschaft optiert ist.
+
+    ![Kaution eintragen](../../../assets/screenshots/mietvertrag-erfassen/05-kaution.png)
+
+6. Prüfe alles und klicke auf **Aktivieren**, oder auf **Als Entwurf speichern**, wenn noch etwas fehlt.
+
+    ![Zusammenfassung vor dem Aktivieren](../../../assets/screenshots/mietvertrag-erfassen/06-zusammenfassung.png)
 
 ## Hinweise
 
-- Fehlt beim Aktivieren etwas, zeigt atrion alles auf einmal.
+- Schliesst du den Assistenten, bleibt ab dem Schritt **Objekte** ein Entwurf. Du fährst am Vertrag mit **Im Assistenten weiterfahren** fort.
+- Fehlt beim Aktivieren etwas, zeigt atrion alles auf einmal. Verknüpfte Verträge werden zusammen aktiviert, alle oder keiner.
 - Beim Aktivieren endet der Leerstand des Objekts am Tag vor dem Mietbeginn. Ist das Objekt schon vermietet, nennt atrion den bestehenden Vertrag.
 - Die Nummer besteht aus der Nummer des Objekts und einer Laufnummer: **12/101-3** ist der dritte Vertrag des Objekts 12/101. Sie wird nie neu vergeben.
 - Ab **Aktiv** sind Objekt, Vertragsart und Mietbeginn gesperrt. Du änderst sie mit **Stammdaten ändern** und nennst den Grund.
 - Beim Aktivieren übernimmt der Vertrag Bezeichnung, Nebenräume und Mitbenützung [vom Objekt](../bestand/objekt-mietvertrag.md). Spätere Änderungen am Objekt ändern den Vertrag nicht, ausser du klickst auf **Erneut vom Objekt übernehmen**.
 - Die Mieternummer aus dem bisherigen System steht unter **Bisherige Mieternummer**; du findest den Vertrag damit über die Suche.
 - Einen irrtümlich erfassten Entwurf entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
-- Über die Schnittstelle: `lease_create`, `lease_update` und `lease_activate`.
+- Über die Schnittstelle: `lease_capture`, `lease_create`, `lease_update` und `lease_activate`.
