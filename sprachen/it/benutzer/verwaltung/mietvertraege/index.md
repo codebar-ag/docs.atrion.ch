@@ -18,4 +18,8 @@ Un appartamento e il suo posteggio sono due contratti. Il contratto del posteggi
 [**Conduttore e fideiussione** Chi affitta, chi risponde, dove va la posta e che cosa vale in caso di cambio.](mietpartei.md)
 [**Pigione** Pigione netta e spese accessorie, oggi e in anticipo.](mietzins.md)
 [**Base della pigione** Tasso di riferimento, indice, livello dei costi e riserva.](mietzinsbasis.md)
+[**Garanzia locativa** Concordata, prestata e liberata.](kaution.md)
+[**Opzione IVA** Optare per un contratto e vedere la quota dell'immobile.](mwst-option.md)
+[**Disdire un contratto di locazione** Calcolare la scadenza, registrare uscita e successore.](mietvertrag-kuendigen.md)
+[**Specchietto locativo** Chi affitta che cosa, a quale pigione, e che cosa è sfitto.](mieterspiegel.md)
 </div>

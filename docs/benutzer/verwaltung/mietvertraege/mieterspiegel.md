@@ -1,0 +1,31 @@
+---
+description: "Mieterspiegel in atrion: alle Objekte einer Liegenschaft oder eines Mandats mit Mietpartei, Mietzins und Leerstand an einem Stichtag."
+---
+
+# Mieterspiegel
+
+Der Mieterspiegel zeigt an einem Stichtag, wer wo mietet, was es kostet und was leer steht.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Mandaten, die sie sehen.
+
+## Schritte
+
+1. Öffne **Verwaltung › Mietverträge › Mieterspiegel**. Jedes Objekt steht einmal da, mit Mietpartei, Nettomiete, Nebenkosten und Bruttomiete. Leere Objekte zeigen den Grund und seit wann.
+
+    ![Mieterspiegel einer Liegenschaft](../../../assets/screenshots/mieterspiegel/01-liste.png)
+
+2. Mit **Stichtag** wählst du einen anderen Tag, auch in der Vergangenheit oder Zukunft, und auf Wunsch ein Mandat oder eine Liegenschaft.
+
+    ![Stichtag des Mieterspiegels wählen](../../../assets/screenshots/mieterspiegel/02-stichtag.png)
+
+3. Am Mandat und an der Liegenschaft zeigt **Vertragsmietzins pro Monat** die Summe von heute. Ein Klick öffnet den Mieterspiegel dazu.
+
+    ![Vertragsmietzins an der Liegenschaft](../../../assets/screenshots/mieterspiegel/03-vertragsmietzins.png)
+
+## Hinweise
+
+- Die Liste zeigt auch die Differenz zum [Soll-Mietzins](../bestand/soll-mietzins.md), den Preis pro m² und Jahr und den Referenzzinssatz. Der Filter **Unter dem Soll-Mietzins** zeigt, wo du weniger verlangst.
+- Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**.
+- Ein KI-Assistent beantwortet mit `lease_rent_roll` Fragen wie «Wer wohnt in 12/101 und seit wann?».

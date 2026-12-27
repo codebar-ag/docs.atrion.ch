@@ -123,6 +123,10 @@ nav = [
         { "Conduttore e fideiussione" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
         { "Pigione" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
         { "Base della pigione" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
+        { "Garanzia locativa" = "benutzer/verwaltung/mietvertraege/kaution.md" },
+        { "Opzione IVA" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
+        { "Disdire un contratto di locazione" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
+        { "Specchietto locativo" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
       ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",

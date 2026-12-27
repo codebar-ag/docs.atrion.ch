@@ -120,6 +120,10 @@ nav = [
         { "Mietpartei und Bürgschaft" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
         { "Mietzins" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
         { "Mietzinsbasis" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
+        { "Kaution" = "benutzer/verwaltung/mietvertraege/kaution.md" },
+        { "MWST-Option" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
+        { "Mietvertrag kündigen" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
+        { "Mieterspiegel" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
       ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",

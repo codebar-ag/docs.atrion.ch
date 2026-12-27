@@ -1,0 +1,34 @@
+---
+description: "Keep the deposit of a lease in atrion: agreed amount, payment, bank or insurance and release after the move-out."
+---
+
+# Deposit
+
+For every lease you see which security is agreed, provided and released.
+
+## Who can do this
+
+People with the **atrion User** or **atrion Administrator** role, for the mandates they see.
+
+## Steps
+
+1. Open the lease and the **Deposit** tab and click **Add deposit**. Choose the kind, enter the agreed amount and name the bank with the IBAN or the insurance with the policy number.
+
+    ![Add a deposit](../../../assets/screenshots/kaution/01-vereinbart.png)
+
+2. Once the money has arrived, click **Enter payment** and enter the date and amount. The status changes to **Partly provided** or **Provided**.
+
+    ![Enter the payment of a deposit](../../../assets/screenshots/kaution/02-zahlung.png)
+
+3. After the move-out, click **Release deposit** and split the deposit between tenant and landlord. Together they make up the amount provided.
+
+    ![Release a deposit](../../../assets/screenshots/kaution/03-freigeben.png)
+
+## Notes
+
+- There are five kinds: cash deposit, deposit account, bank guarantee, deposit insurance and share certificate.
+- For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more.
+- The deposit belongs to the main lease and can also cover the linked leases. Their gross rents then count towards the limit.
+- Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.
+- All deposits are under **Management › Leases › Deposits**. The filters **Deposit outstanding** and **Deposit to release** show where something needs doing.
+- You undo a mistaken release with **Take back release** and state the reason.

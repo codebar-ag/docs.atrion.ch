@@ -1,0 +1,41 @@
+---
+description: "Résilier un bail dans atrion : prochain terme selon le délai et les termes, logement de la famille, départ, retrait et successeur."
+---
+
+# Résilier un bail
+
+Vous indiquez quand la résiliation a été reçue, et atrion calcule le prochain terme possible.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour les mandats qu'elles voient.
+
+## Étapes
+
+1. Ouvrez le bail et cliquez sur **Résilier**. Sous **Résilié par**, choisissez qui résilie et indiquez **Reçue le**. atrion propose le terme : avec un délai de trois mois et des termes à fin mars, juin et septembre, une réception le 15 avril donne le 30 septembre. Les baux liés figurent sous **Résilier aussi**.
+
+    ![Résilier un bail](../../../assets/screenshots/mietvertrag-kuendigen/01-kuendigen.png)
+
+2. Cliquez sur **Résilier le bail**. La résiliation figure dans l'onglet **Conditions**.
+
+    ![Bail résilié](../../../assets/screenshots/mietvertrag-kuendigen/02-gekuendigt.png)
+
+3. Avec **Départ**, vous saisissez le jour de la restitution et la nouvelle adresse. **Saisir le successeur** ouvre un nouveau bail pour l'objet, qui commence le lendemain.
+
+    ![Départ avec nouvelle adresse](../../../assets/screenshots/mietvertrag-kuendigen/03-auszug.png)
+
+## Remarques
+
+| Règle | Ce que fait atrion |
+|---|---|
+| Délai minimal : 3 mois pour les logements, 6 mois pour les locaux commerciaux, 2 semaines pour les places de parc louées séparément (art. 266c à 266e CO) | Propose le délai et refuse un délai plus court |
+| Le bailleur résilie avec la formule officielle du canton (art. 266l CO) | Demande si elle a été utilisée |
+| Logement de la famille : si le locataire résilie, le partenaire donne son consentement (art. 266m CO) | Exige le consentement |
+| Logement de la famille : si le bailleur résilie, la résiliation est notifiée séparément aux deux (art. 266n CO) | Exige les deux dates de réception |
+
+- Un terme plus proche est possible, mais il faut une justification.
+- Tant que le bail est en cours, vous annulez la résiliation avec **Retirer la résiliation** en indiquant le motif.
+- Si un bail lié continue seul, une remarque figure sur les deux baux.
+- Si les termes de résiliation usuels diffèrent, saisissez-les sur l'immeuble.
+- Sous **Gérance › Baux › Échéances**, vous voyez toutes les dates à venir : baux résiliés, baux à durée déterminée et fin des durées minimales.
+- atrion ne crée pas encore la lettre de résiliation ni la formule officielle.

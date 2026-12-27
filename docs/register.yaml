@@ -689,6 +689,27 @@
   - atrion_contracts.view_lease_form_rents
   - atrion_contracts.view_lease_rent_wizard_form
   screenshots: assets/screenshots/mietzins
+- funktion: mietvertraege.kaution
+  seite: benutzer/verwaltung/mietvertraege/kaution
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_form_deposit
+  - atrion_contracts.view_lease_deposit_form
+  screenshots: assets/screenshots/kaution
+- funktion: mietvertraege.mietvertrag-kuendigen
+  seite: benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_terminate_wizard_form
+  - atrion_contracts.view_lease_move_out_wizard_form
+  screenshots: assets/screenshots/mietvertrag-kuendigen
+- funktion: mietvertraege.mwst-option
+  seite: benutzer/verwaltung/mietvertraege/mwst-option
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_lease_form_vat
+  - atrion_contracts.view_vat_share_wizard_form
+  screenshots: assets/screenshots/mwst-option
 - funktion: mietvertraege.mietzinsbasis
   seite: benutzer/verwaltung/mietvertraege/mietzinsbasis
   modul: atrion_contracts
@@ -696,3 +717,10 @@
   - atrion_contracts.view_lease_rent_form_basis
   - atrion_contracts.view_lease_rent_basis_list
   screenshots: assets/screenshots/mietzinsbasis
+- funktion: mietvertraege.mieterspiegel
+  seite: benutzer/verwaltung/mietvertraege/mieterspiegel
+  modul: atrion_contracts
+  sichten:
+  - atrion_contracts.view_rent_roll_list
+  - atrion_contracts.view_rent_roll_wizard_form
+  screenshots: assets/screenshots/mieterspiegel
