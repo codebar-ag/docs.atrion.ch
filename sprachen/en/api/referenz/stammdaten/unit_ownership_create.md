@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_ownership_create (POST /unit_ownerships): Creates a owner of a unit."
+description: "atrion API unit_ownership_create (POST /unit_ownerships): Creates an owner of a unit."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_ownership_create (POST /unit_ownerships): Creates 
 
 `POST /api/atrion/v1/unit_ownerships`
 
-Creates a owner of a unit. With dry_run it only checks and returns all errors.
+Creates an owner of a unit. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|

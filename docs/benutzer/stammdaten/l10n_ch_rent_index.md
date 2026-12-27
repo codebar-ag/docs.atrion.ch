@@ -19,13 +19,13 @@ Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert. Die Referenz
 
 ## Funktionen
 
-**Administration › Stammdaten › Register › Referenzzinssatz** zeigt jeden Satz mit dem Tag, ab dem er gilt.
+**Stammdaten › Register › Referenzzinssatz** zeigt jeden Satz mit dem Tag, ab dem er gilt.
 
 ![Liste der Referenzzinssätze](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
 Nach jeder Bekanntgabe erinnert eine Aktivität den zuständigen Administrator der Einstellungen. Bleibt der Satz gleich, öffnet er den neusten Eintrag und klickt auf **Unverändert bestätigen**. Ändert er sich, erfasst er mit **Neu** den Satz und **Gültig ab**.
 
-**Administration › Stammdaten › Register › Landesindex der Konsumentenpreise** zeigt den Index je Monat und Indexbasis. Vergleiche nur Werte derselben Indexbasis; atrion rechnet nicht um.
+**Stammdaten › Register › Landesindex der Konsumentenpreise** zeigt den Index je Monat und Indexbasis. Vergleiche nur Werte derselben Indexbasis; atrion rechnet nicht um.
 
 ![Liste des Landesindex](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 

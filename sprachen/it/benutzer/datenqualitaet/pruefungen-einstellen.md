@@ -1,5 +1,5 @@
 ---
-description: "Stabilire quali controlli funzionano e con quale frequenza, e avviare subito uno o più controlli."
+description: "Nell'app Qualità dei dati, stabilire quali controlli funzionano e con quale frequenza, e avviare subito uno o più controlli."
 ---
 
 # Impostare i controlli
@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion Administrator**. Gli **atrion User** vedono i c
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Monitoraggio › Controlli**. La tabella mostra ogni controllo con categoria, fonte, intervallo, ultima esecuzione e numero di risultati attivi. L'interruttore **Attivo** attiva o disattiva un controllo direttamente nella tabella.
+1. Apri **Qualità dei dati › Configurazione › Controlli**. La tabella mostra ogni controllo con categoria, fonte, intervallo, ultima esecuzione e numero di risultati attivi. L'interruttore **Attivo** attiva o disattiva un controllo direttamente nella tabella.
 
-    ![Apri Amministrazione di sistema › Monitoraggio › Controlli](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
+    ![Apri Qualità dei dati › Configurazione › Controlli](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 
 2. Per avviare subito dei controlli, selezionali con le caselle a sinistra e clicca in alto su **Controlla ora**. Vengono eseguiti in background, anche quelli disattivati; i loro risultati compaiono non appena sono terminati.
 

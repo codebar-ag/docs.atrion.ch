@@ -5,7 +5,7 @@ description: "atrion MCP tools for Management units, teams and users: every tool
 
 # Management units, teams and users
 
-Management units, teams and which people work for which management unit (Administration › Access). The input fields are on the linked REST page.
+Management units, teams and which people work for which management unit (Permissions app). The input fields are on the linked REST page.
 
 | Tool | Type | Right | What it does |
 |---|---|---|---|

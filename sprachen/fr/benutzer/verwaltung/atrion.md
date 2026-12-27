@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 04a4eee
+quelle: fcf6a94
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -15,8 +15,9 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
-| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Parc immobilier** (mandats, immeubles, bâtiments, objets et qualité des données), **PPE** (immeubles en PPE et propriétaires des objets) et **Contacts** (contacts et parties) |
-| **Administration** | **Données de base** (les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, et les **Registres** officiels de la Suisse), **Accès** (qui voit quoi, utilisateurs, équipes et gérances), **Interfaces** (API, MCP et IA), **Surveillance** (contrôles, contrôle préalable et audit) et **Paramètres** ; chaque personne ne voit que ce pour quoi elle a un droit |
+| **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets), **PPE** (immeubles en PPE et propriétaires des objets), **Contacts** (contacts et parties) et **Paramètres** |
+| **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
+| **Données de base** | Les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation
 
@@ -27,22 +28,22 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | Fonction | Où |
 |---|---|
 | [Vue d'ensemble](uebersicht.md) | **Gérance › Vue d'ensemble**, la page d'accueil de l'app |
-| [Trouver des mandats](mandate/mandate-finden.md) | **Gérance › Parc immobilier › Mandats** |
-| [Créer un mandat](mandate/mandat-anlegen.md) | **Gérance › Parc immobilier › Mandats › Nouveau** |
+| [Trouver des mandats](mandate/mandate-finden.md) | **Gérance › Mandats › Mandats** |
+| [Créer un mandat](mandate/mandat-anlegen.md) | **Gérance › Mandats › Mandats › Nouveau** |
 | [Activer un mandat](mandate/mandat-aktivieren.md) | Bouton **Activer** dans le mandat ; pour atrion User **Demander l'activation** |
 | [Résilier un mandat](mandate/mandat-kuendigen.md) | Boutons **Résilier** et **Révoquer la résiliation** dans le mandat |
 | [Archiver un mandat](mandate/mandat-archivieren.md) | Boutons **Archiver** et **Réactiver** dans le mandat |
-| [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | **Gérance › Parc immobilier › Qualité des données**, **Reprendre** et **Écarter** aussi pour plusieurs constats sélectionnés |
-| [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Administration › Surveillance › Contrôles** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
+| [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats**, **Reprendre** et **Écarter** aussi pour plusieurs constats sélectionnés |
+| [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Configuration › Contrôles** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
-| [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** |
+| [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** ; depuis l'app **Contacts** avec **Ouvrir dans atrion** |
 | [Tenir un contact à jour](kontakte-und-parteien/kontakt-pflegen.md) | **Gérance › Contacts › Contacts**, champs **E-mail**, **Téléphone** et **Site web**, onglets **Autres moyens de communication** et **Adresses** |
 | [Personnes de contact d'une entreprise](kontakte-und-parteien/ansprechpersonen.md) | Onglet **Personnes de contact** d'une entreprise, bouton **Ajouter une personne de contact** |
 | [Relations entre contacts](kontakte-und-parteien/beziehungen.md) | Onglet **Relations** d'un contact, boutons **Ajouter une relation**, **Terminer** et **Corriger** |
 | [Saisir une partie](kontakte-und-parteien/partei-anlegen.md) | **Gérance › Contacts › Parties › Nouveau** |
 | [Consulter les parties](kontakte-und-parteien/parteien.md) | **Gérance › Contacts › Parties** |
-| [Gérances](organisation/verwaltungen.md) | **Administration › Accès › Gérances** |
-| [Créer une gérance](organisation/verwaltung-anlegen.md) | **Administration › Accès › Gérances › Nouveau** |
+| [Gérances](organisation/verwaltungen.md) | **Gérance › Mandats › Gérances** |
+| [Créer une gérance](organisation/verwaltung-anlegen.md) | **Gérance › Mandats › Gérances › Nouveau** |
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
 | [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
@@ -52,15 +53,15 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriétaires** de l'objet, onglet **Lots PPE** et bouton **Quotes-parts** de l'immeuble, **Gérance › PPE** |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, filtres **Sans EGID** et **Sans EWID** dans le **Parc immobilier** |
 | [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
-| [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Administration › Accès › Qui voit quoi**, la page d'accueil de l'app |
-| [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Administration › Accès › Équipes › Nouveau** |
-| [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Administration › Accès › Gérances**, onglet **Utilisateurs** |
-| [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Administration › Accès › Utilisateurs** |
+| [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Autorisations › Qui voit quoi**, la page d'accueil de l'app |
+| [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
+| [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Gérance › Mandats › Gérances**, onglet **Utilisateurs** |
+| [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
 | [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes (atrion Administrator) |
-| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Administration › Données de base › Contacts, Mandats, Parties, Parc immobilier** (atrion Administrator) |
-| [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Administration › Données de base ›** liste **› Nouveau** |
-| [Numéros postaux, communes, districts et rues](../stammdaten/l10n_ch_locality.md) | **Administration › Données de base › Registres**, en lecture seule |
-| [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Administration › Données de base › Registres › Répertoire des banques**, en lecture seule |
+| [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties, Parc immobilier** (atrion Administrator) |
+| [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
+| [Numéros postaux, communes, districts et rues](../stammdaten/l10n_ch_locality.md) | **Données de base › Registres**, en lecture seule |
+| [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Données de base › Registres › Répertoire des banques**, en lecture seule |
 | [Consulter l'historique](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Onglet **Historique** dans chaque enregistrement d'atrion |
 
 En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par exemple dans un mandat à la gérance, aux propriétaires, aux immeubles, bâtiments, objets et objets vacants, dans une partie à ses contacts, immeubles et mandats, et dans un contact à ses parties et immeubles. Chaque bouton indique le nombre ; s'il n'y a qu'un seul enregistrement, il l'ouvre directement.
@@ -88,6 +89,6 @@ atrion saute les numéros déjà attribués. L'entreprise qui gère est l'entrep
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations et des propriétaires d'objets, supprimer des hypothèques et des dérogations de clés saisies par erreur, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser l'app **Administration**, y compris **API** et **MCP** avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations et des propriétaires d'objets, supprimer des hypothèques et des dérogations de clés saisies par erreur, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Avec atrion, le compte de l'administration reçoit aussi **Audit : Administration**, afin de voir tout l'audit avec sa configuration. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

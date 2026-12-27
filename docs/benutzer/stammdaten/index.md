@@ -1,10 +1,10 @@
 ---
-description: "Die Stammdaten in atrion: alle Auswahllisten für Kontakte, Mandate und Parteien ansehen und pflegen."
+description: "Die App Stammdaten in atrion: alle Auswahllisten für Kontakte, Mandate und Parteien ansehen und pflegen."
 ---
 
 # Stammdaten
 
-Unter **Administration › Stammdaten** stehen die Listen, aus denen du in atrion auswählst, zum Beispiel Mandatsarten, Rechtsformen oder Rollen in einer Partei. Unter **Register** stehen die amtlichen Verzeichnisse der Schweiz: Postleitzahlen, Gemeinden, Bezirke, der Bankenstamm, der Referenzzinssatz und der Landesindex.
+In der App **Stammdaten** stehen die Listen, aus denen du in atrion auswählst, zum Beispiel Mandatsarten, Rechtsformen oder Rollen in einer Partei. Unter **Register** stehen die amtlichen Verzeichnisse der Schweiz: Postleitzahlen, Gemeinden, Bezirke, der Bankenstamm, der Referenzzinssatz und der Landesindex.
 
 <div class="atrion-karten" markdown>
 [**Stammdaten im Überblick** Alle Listen, wofür sie dienen und welche du selbst pflegst.](stammdaten-uebersicht.md)

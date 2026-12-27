@@ -1,0 +1,42 @@
+---
+description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Modifica campi del provider di IA."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# ai_provider_update
+
+`PATCH /api/atrion/v1/ai_providers/{id}`
+
+Modifica campi del provider di IA. I campi omessi restano invariati.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `ai_provider_update` |
+| Diritto | atrion Administrator |
+| Tipo | scrittura |
+| Operazione | `ai_provider.update` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `name` | string |  | Nome |
+| `kind` | string: `openai`, `anthropic`, `compatible` |  | Interfaccia del provider. Compatibile con OpenAI: ogni servizio con l'interfaccia OpenAI (Ollama, Qwen, server propri) a un indirizzo HTTPS pubblico. |
+| `url` | string |  | Indirizzo dell'API senza / alla fine, p. es. https://api.openai.com/v1. |
+| `chat_model` | string |  | Modello di chat |
+| `embedding_model` | string |  | Modello di embedding |
+| `embedding_dimensions` | integer |  | Lunghezza dei vettori del modello di embedding, p. es. 1536. |
+| `speech_model` | string |  | Modello che legge testi ad alta voce, p. es. tts-1. |
+| `transcription_model` | string |  | Modello che trasforma il parlato in testo, p. es. whisper-1. |
+| `image_model` | string |  | Modello che crea o legge immagini, p. es. gpt-image-2. |
+| `personal_data_allowed` | boolean |  | Il provider può ricevere valori dei record. Solo con un contratto per il trattamento dei dati su incarico. |
+| `sequence` | integer |  | Sequenza |

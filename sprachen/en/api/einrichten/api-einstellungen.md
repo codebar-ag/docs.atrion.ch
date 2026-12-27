@@ -12,9 +12,13 @@ People with the **atrion Administrator** role and access to the settings.
 
 ## Steps
 
-1. Open **Administration › Interfaces › API › Settings**. Under **REST API** you find the link to the **OpenAPI** description, set under **Client credentials token** how long a program's token is valid, and open the **Rate limits**. Save.
+1. Open **API › Configuration › Settings**. Under **REST API** you find the link to the **OpenAPI** description, set under **Client credentials token** how long a program's token is valid, and open the **Rate limits**. Save.
 
-    ![Open Administration › Interfaces › API › Settings](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
+    ![Open API › Configuration › Settings](../../assets/screenshots/api-einstellungen/01-einstellungen.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245956?dnt=1&title=0&byline=0&portrait=0" title="Video: API settings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Notes
 

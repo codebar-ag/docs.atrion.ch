@@ -46,7 +46,7 @@ Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto 
 - Una nuova sovrascrittura della stessa chiave termina quella in corso il giorno prima. Quando una sovrascrittura termina, vale di nuovo il valore predefinito. Lo storico rimane.
 - Un valore non è mai negativo e **Fino al** non precede **Dal**.
 - Una sovrascrittura non viene cancellata, riceve una data **Fino al**. Solo un atrion Administrator cancella una registrazione errata.
-- Le chiavi di ripartizione si trovano in **Amministrazione di sistema › Dati di base › Patrimonio immobiliare › Chiavi di ripartizione**. L'elenco è bloccato; altre chiavi, per esempio per TV, riscaldamento o ascensore, seguiranno.
+- Le chiavi di ripartizione si trovano in **Dati di base › Patrimonio immobiliare › Chiavi di ripartizione**. L'elenco è bloccato; altre chiavi, per esempio per TV, riscaldamento o ascensore, seguiranno.
 - Tramite l'interfaccia: `unit_read` restituisce con `allocation_keys` ogni chiave con il valore di oggi, il predefinito e se è sovrascritta. Con `key_overrides` su `unit_create`, `unit_create_many` e `unit_update` registri le sovrascritture; le voci con `id` ne modificano una, l'interfaccia non ne cancella nessuna. Le chiavi le leggi con `master_allocation_key_search`.
 
 ## Proprietà

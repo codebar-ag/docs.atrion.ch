@@ -12,13 +12,17 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Administration › Access › Teams**. The list shows every team with responsible person, clerk, members, management units and the number of its mandates. Click **New**.
+1. Open **Permissions › Teams**. The list shows every team with responsible person, clerk, members, management units and the number of its mandates. Click **New**.
 
-    ![Open Administration › Access › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
+    ![Open Permissions › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 
 2. Enter **Name** and **Code**, as well as the team's **Phone** and **E-mail**. Under **People**, choose the **Responsible**, the **Clerk** and further **Members**. In the **Management units** tab you add the management units the team works for. Save with the cloud icon.
 
     ![Enter name, code and the people of the team](../../../assets/screenshots/team-anlegen/02-formular.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251461?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a team" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Notes
 

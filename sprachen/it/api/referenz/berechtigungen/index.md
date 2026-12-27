@@ -5,7 +5,7 @@ description: "Riferimento dell'API di atrion: Amministrazioni, team e utenti. Og
 
 # Amministrazioni, team e utenti
 
-Amministrazioni, team e quali persone lavorano per quale amministrazione (Amministrazione di sistema › Accesso).
+Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).
 
 <div class="atrion-karten" markdown>
 [**management_unit_search** `GET /management_units` Cerca le amministrazioni per filtro, testo libero e ordinamento.](management_unit_search.md)

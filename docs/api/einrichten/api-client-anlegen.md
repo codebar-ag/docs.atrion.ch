@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Administration › Schnittstellen › API › API-Clients**. Die Liste zeigt alle Programme, die mit atrion verbunden sind. Klicke **Neu**.
+1. Öffne die App **API › API-Clients**. Die Liste zeigt alle Programme, die mit atrion verbunden sind. Klicke **Neu**.
 
-    ![Öffne Administration › Schnittstellen › API › API-Clients](../../assets/screenshots/api-client-anlegen/01-liste.png)
+    ![Öffne die App API › API-Clients](../../assets/screenshots/api-client-anlegen/01-liste.png)
 
 2. Gib dem Client einen **Namen**, einen **Kurznamen** (Kleinbuchstaben, Ziffern und Bindestriche) und beschreibe, wofür er da ist. Wähle den **Zugriff** (**Nur lesen** oder Lesen und Schreiben), welche **Mandate** er sieht oder **Alle Mandate**, bis wann er gültig ist (**Client gültig bis**) und unter **OAuth-Scopes**, ob er **REST**, **MCP** oder **REST und MCP** nutzt. Speichere.
 
@@ -23,6 +23,10 @@ Personen mit der Rolle **atrion Administrator**.
 3. Klicke **Client-Secret erzeugen**. Das Fenster zeigt die **Client-ID** und das **Client-Geheimnis**. Kopiere das Geheimnis sofort und gib es sicher weiter: atrion zeigt es nur dieses eine Mal.
 
     ![Klicke Client-Secret erzeugen](../../assets/screenshots/api-client-anlegen/03-schluessel.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167524?dnt=1&title=0&byline=0&portrait=0" title="Video: API-Client anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

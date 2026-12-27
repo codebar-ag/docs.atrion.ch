@@ -5,7 +5,7 @@ description: "atrion API reference: Management units, teams and users. Every ope
 
 # Management units, teams and users
 
-Management units, teams and which people work for which management unit (Administration › Access).
+Management units, teams and which people work for which management unit (Permissions app).
 
 <div class="atrion-karten" markdown>
 [**management_unit_search** `GET /management_units` Searches management units by filter, free text and sort.](management_unit_search.md)

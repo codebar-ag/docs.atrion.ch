@@ -12,15 +12,19 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo **atrio
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Accesso › Amministrazioni**. L'elenco mostra ogni amministrazione con codice e nome.
+1. Apri **Amministrazione › Mandati › Amministrazioni**. L'elenco mostra ogni amministrazione con codice e nome.
 
-    ![Apri Amministrazione di sistema › Accesso › Amministrazioni](../../../assets/screenshots/verwaltungen/01-liste.png)
+    ![Apri Amministrazione › Mandati › Amministrazioni](../../../assets/screenshots/verwaltungen/01-liste.png)
 
 2. Apri un'amministrazione. Vedi nome, codice, indirizzo, la società di amministrazione, nelle schede **Utenti** e **Team** chi lavora per essa e, nella scheda **Traduzioni**, il nome in tutte le lingue.
 
     ![Apri un'amministrazione](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250487?dnt=1&title=0&byline=0&portrait=0" title="Video: Amministrazioni" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
+
 ## Note
 
 - Ogni mandato appartiene esattamente a un'amministrazione. Se ce n'è una sola, atrion la compila per i nuovi mandati.
-- Le amministrazioni fanno parte dell'organizzazione della tua azienda. Determinano chi vede quali mandati. Per questo si trovano sotto **Accesso** e non sotto **Dati di base**.
+- Le amministrazioni fanno parte dell'organizzazione della tua azienda. Per questo si trovano nell'app **Amministrazione** e non sotto **Dati di base**.

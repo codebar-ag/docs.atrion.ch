@@ -21,7 +21,7 @@ Searches documents by filter, free text and sort. Returns one page and a cursor 
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `text` | query |  | Free text, searched in the name of the document. |
+| `text` | query |  | Free text, searched in the name, the text of the file, the reference, the type, the sender and the records. |
 | `sort` | query |  | Field to sort by; a leading minus sorts descending. |
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |

@@ -19,13 +19,13 @@ Viene installata automaticamente con [atrion](../verwaltung/atrion.md). I tassi 
 
 ## Funzioni
 
-**Amministrazione di sistema › Dati di base › Registri › Tasso di riferimento** mostra ogni tasso con il giorno da cui vale.
+**Dati di base › Registri › Tasso di riferimento** mostra ogni tasso con il giorno da cui vale.
 
 ![Elenco dei tassi di riferimento](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
 Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**. Se cambia, registra il tasso e il suo primo giorno con **Nuovo**.
 
-**Amministrazione di sistema › Dati di base › Registri › Indice dei prezzi al consumo** mostra l'indice per mese e base. Confronta solo valori della stessa base; atrion non converte.
+**Dati di base › Registri › Indice dei prezzi al consumo** mostra l'indice per mese e base. Confronta solo valori della stessa base; atrion non converte.
 
 ![Elenco dell'indice dei prezzi al consumo](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 

@@ -1,0 +1,33 @@
+---
+description: "atrion API document_target_create (POST /document_targets): Crée un document requis."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_target_create
+
+`POST /api/atrion/v1/document_targets`
+
+Crée un document requis. Avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_target_create` |
+| Droit | atrion Administrator |
+| Type | écriture |
+| Opération | `document_target.create` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `kind` | string: `mandate`, `property`, `unit` | oui | Type d'enregistrement qui doit avoir le document : mandat, immeuble ou objet. |
+| `type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | oui | Type de document : id ou code d'atrion.document.type, p. ex. insurance. |
+| `notice_days` | integer |  | Jours avant la fin de validité à partir desquels le document est considéré comme arrivant à échéance ; par défaut 60. |

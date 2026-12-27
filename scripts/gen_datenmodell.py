@@ -109,7 +109,7 @@ TEXT = {
             ("Kontakte", "Kontakte sind Odoos `res.partner`. atrion fügt Felder mit dem Präfix `atrion_` hinzu und führt "
                          "Kommunikationswege in einem eigenen Modell."),
             ("Organisation", "Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. "
-                             "Verwaltungen teilen sie in Einheiten. Teams (Administration › Zugriff) betreuen Mandate."),
+                             "Verwaltungen teilen sie in Einheiten. Teams (App Berechtigungen) betreuen Mandate."),
             ("Import", "Ein Importlauf fasst alle Schreibvorgänge einer Übernahme aus einem Vorsystem zusammen und lässt sich "
                        "rückgängig machen.")],
         "kopf": ["Feld", "Typ", "Pflicht", "Bedeutung"], "ja": "ja", "berechnet": "berechnet",
@@ -154,7 +154,7 @@ TEXT = {
             ("Contacts", "Contacts are Odoo's `res.partner`. atrion adds fields with the prefix `atrion_` and keeps "
                          "communication channels in a model of its own."),
             ("Organisation", "The management company is the one `res.company` with `atrion_is_management_company`. "
-                             "Management units divide it. Teams (Administration › Access) look after mandates."),
+                             "Management units divide it. Teams (Permissions app) look after mandates."),
             ("Import", "An import run groups all writes of a migration from a previous system and can be undone.")],
         "kopf": ["Field", "Type", "Required", "Meaning"], "ja": "yes", "berechnet": "computed",
         "odoo": "Odoo model. Only the fields atrion and its modules add or change are listed here.",
@@ -198,7 +198,7 @@ TEXT = {
             ("Contacts", "Les contacts sont les `res.partner` d'Odoo. atrion ajoute des champs avec le préfixe `atrion_` "
                          "et gère les moyens de communication dans un modèle propre."),
             ("Organisation", "La société de gérance est l'unique `res.company` avec `atrion_is_management_company`. "
-                             "Les gérances la divisent en unités. Les équipes (Administration › Accès) s'occupent des mandats."),
+                             "Les gérances la divisent en unités. Les équipes (app Autorisations) s'occupent des mandats."),
             ("Import", "Un import regroupe toutes les écritures d'une reprise depuis un ancien système et peut être annulé.")],
         "kopf": ["Champ", "Type", "Obligatoire", "Signification"], "ja": "oui", "berechnet": "calculé",
         "odoo": "Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient figurent ici.",
@@ -241,7 +241,7 @@ TEXT = {
             ("Contatti", "I contatti sono i `res.partner` di Odoo. atrion aggiunge campi con il prefisso `atrion_` e "
                          "gestisce i canali di comunicazione in un modello proprio."),
             ("Organizzazione", "La società di amministrazione è l'unica `res.company` con `atrion_is_management_company`. "
-                               "Le amministrazioni la suddividono in unità. I team (Amministrazione di sistema › Accesso) seguono i mandati."),
+                               "Le amministrazioni la suddividono in unità. I team (app Autorizzazioni) seguono i mandati."),
             ("Importazione", "Un'importazione raggruppa tutte le scritture di una migrazione da un sistema precedente e si può annullare.")],
         "kopf": ["Campo", "Tipo", "Obbligatorio", "Significato"], "ja": "sì", "berechnet": "calcolato",
         "odoo": "Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.",

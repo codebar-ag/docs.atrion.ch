@@ -1,10 +1,10 @@
 ---
-description: "Data Checks: atrion checks contacts, bank accounts, addresses and buildings in the background and lists what someone should look at."
+description: "The Data Checks app: atrion checks contacts, bank accounts, addresses and buildings in the background and lists what someone should look at."
 ---
 
 # Data Checks
 
-atrion checks your data in the background, for example addresses against the street directory of Swiss Post or buildings against the GWR. Whatever stands out appears as a **finding** under **Management › Portfolio › Data Checks**. You look at it, apply a proposal or dismiss it.
+atrion checks your data in the background, for example addresses against the street directory of Swiss Post or buildings against the GWR. Whatever stands out appears as a **finding** in the **Data Checks** app. You look at it, apply a proposal or dismiss it.
 
 <div class="atrion-karten" markdown>
 [**Working on findings** Look at findings, apply a proposal or dismiss a finding.](befunde-bearbeiten.md)

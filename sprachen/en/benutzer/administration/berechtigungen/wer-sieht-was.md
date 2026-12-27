@@ -20,7 +20,7 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Administration › Access › Who sees what**. The page asks you to set a user in the search.
+1. Open the **Permissions** app. It opens on **Who sees what** and asks you to set a user in the search.
 
     ![Who sees what without a user](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 

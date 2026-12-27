@@ -12,12 +12,16 @@ Alle Personen, die Kontakte bearbeiten dürfen.
 
 ## Schritte
 
-1. Öffne unter **Verwaltung › Kontakte › Kontakte** einen Kontakt oder klicke **Neu**. Schalte oben **Firma** ein, zum Beispiel für einen Verein ohne Mehrwertsteuernummer. Ohne den Schalter ist der Kontakt eine Person.
+1. Öffne in der App **Kontakte** einen Kontakt oder klicke **Neu**. Wähle oben **Person** oder **Firma**, zum Beispiel **Firma** für einen Verein ohne Mehrwertsteuernummer.
 
-    ![Der Schalter Firma oben im Kontakt](../../../assets/screenshots/firma-oder-person/01-schalter.png)
+    ![Öffne in der App Kontakte einen Kontakt oder klicke Neu](../../../assets/screenshots/firma-oder-person/01-schalter.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160005?dnt=1&title=0&byline=0&portrait=0" title="Video: Firma oder Person wählen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 
 - Trägst du eine Mehrwertsteuernummer ein, wird der Kontakt automatisch zur Firma.
-- Im Kontaktformular der anderen Apps, zum Beispiel in der Buchhaltung, wählst du oben **Person** oder **Firma**.
+- In **Verwaltung › Kontakte › Kontakte** heisst derselbe Schalter **Firma**.
 - Auch beim Import kannst du angeben, ob ein Kontakt eine Firma ist.

@@ -27,5 +27,5 @@ Les personnes ayant le rôle **atrion Administrator**.
 ## Remarques
 
 - **Révoquer la résiliation** remet un mandat résilié au statut **Actif**. La fin et le motif sont supprimés.
-- Vous tenez à jour les motifs de résiliation sous **Administration › Données de base › Mandats › Motifs de résiliation**.
+- Vous tenez à jour les motifs de résiliation sous **Données de base › Mandats › Motifs de résiliation**.
 - Le filtre **Fin dans moins de 90 jours** de la liste des mandats montre quels mandats prennent bientôt fin.

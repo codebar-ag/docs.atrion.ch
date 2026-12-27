@@ -32,7 +32,7 @@ Crée un document. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `content` | string |  | Le fichier en base64. Lors d'une modification, il devient la nouvelle version ; les précédentes sont conservées. |
 | `media_type` | string |  | Type de média du fichier, p. ex. application/pdf ; reconnu à partir du fichier s'il est omis. |
 | `name` | string | oui | Nom du fichier avec son extension, p. ex. Hausordnung.pdf. |
-| `type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | oui | Type de document : id ou code de atrion.document.type, p. ex. house_rules. |
+| `type` | Valeur : id ou code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) | oui | Type de document : id ou code de atrion.document.type, p. ex. house_rules. |
 | `date` | date |  | Date du document ; par défaut aujourd'hui. |
 | `valid_until` | date |  | Dernier jour de validité du document. |
 | `sender` | Valeur : id ou code |  | Partie qui a envoyé le document : son id. |

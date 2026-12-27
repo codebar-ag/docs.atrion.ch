@@ -21,9 +21,9 @@ Installed automatically with [atrion](../atrion.md). On installation every exist
 
 | Feature | Where |
 |---|---|
-| [Enter an address](kontakt-anlegen.md) | Contact in **Management › Contacts › Contacts**; in the other apps tab **Swiss address** |
+| [Enter an address](kontakt-anlegen.md) | Contact in **Management › Contacts › Contacts**; in **Contacts** tab **Swiss address** |
 | [Maintain further addresses](kontakt-pflegen.md) | Contact, tab **Addresses** |
-| [View address types](../../stammdaten/stammdaten-ansehen.md) | **Administration › Master data › Contacts › Address types** |
+| [View address types](../../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts › Address types** |
 
 What the app brings:
 

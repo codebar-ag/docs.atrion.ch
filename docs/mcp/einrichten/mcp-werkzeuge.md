@@ -12,9 +12,13 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Administration › Schnittstellen › MCP › MCP-Werkzeuge**. Jede Zeile ist ein Werkzeug, zum Beispiel einen Kontakt suchen oder ein Mandat anlegen, mit Version, Recht und Beschreibung.
+1. Öffne **MCP › MCP-Werkzeuge**. Jede Zeile ist ein Werkzeug, zum Beispiel einen Kontakt suchen oder ein Mandat anlegen, mit Version, Recht und Beschreibung.
 
-    ![Öffne Administration › Schnittstellen › MCP › MCP-Werkzeuge](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
+    ![Öffne MCP › MCP-Werkzeuge](../../assets/screenshots/mcp-werkzeuge/01-liste.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255167630?dnt=1&title=0&byline=0&portrait=0" title="Video: MCP-Werkzeuge" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

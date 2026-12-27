@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 
 ## Schritte
 
-1. Öffne **Administration › Schnittstellen › API**. Unten auf der **Übersicht** stehen die Knöpfe **Aufrufe** und **Verbindungen**.
+1. Öffne die App **API**. Unten auf der **Übersicht** stehen die Knöpfe **Aufrufe** und **Verbindungen**.
 
-    ![Öffne Administration › Schnittstellen › API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
+    ![Öffne die App API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
 2. Klicke **Aufrufe**. atrion öffnet das Audit-Protokoll mit den **REST-Aufrufen** der letzten 7 Tage: Zeitstempel, Adresse, Ergebnis, Person und Kanal. Fehler sind rot. Mit dem Suchfeld grenzt du weiter ein.
 
@@ -30,4 +30,4 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 - Die Aufrufe eines einzelnen Programms öffnest du mit dem Knopf **Aufrufe** oben in seinem [API-Client](api-client-anlegen.md).
 - Die Protokolle enthalten keine Tokens und keine Inhalte der Anfragen.
 - Aufrufe von KI-Assistenten stehen unter [MCP-Aufrufe nachvollziehen](../../mcp/einrichten/mcp-protokolle.md).
-- Die Liste ist Teil des [Audits](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Wer das Recht **Audit: Lesen** hat, findet dort unter **Administration › Überwachung › Audit › Protokolle** auch, was Personen in der Oberfläche getan haben.
+- Die Liste ist Teil des [Audits](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Wer das Recht **Audit: Lesen** hat, findet dort unter **Audit › Protokolle** auch, was Personen in der Oberfläche getan haben.

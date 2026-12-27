@@ -21,9 +21,9 @@ Installata automaticamente con [atrion](../atrion.md).
 
 | Funzione | Dove |
 |---|---|
-| [Inserire i dati aziendali](kontakt-anlegen.md) | Contatto in **Amministrazione › Contatti › Contatti**, scheda **Azienda**; nelle altre app accanto alla funzione |
+| [Inserire i dati aziendali](kontakt-anlegen.md) | Contatto in **Amministrazione › Contatti › Contatti**, scheda **Azienda**; in **Contatti** accanto alla funzione |
 | [Vedere i dati aziendali](kontakt-ansehen.md) | Contatto, scheda **Azienda** |
-| [Vedere le forme giuridiche](../../stammdaten/stammdaten-ansehen.md) | **Amministrazione di sistema › Dati di base › Contatti › Forme giuridiche** |
+| [Vedere le forme giuridiche](../../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti › Forme giuridiche** |
 
 Cosa porta l'app:
 

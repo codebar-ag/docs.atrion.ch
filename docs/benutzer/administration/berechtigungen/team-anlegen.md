@@ -12,13 +12,17 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Administration › Zugriff › Teams**. Die Liste zeigt jedes Team mit Verantwortung, Sachbearbeitung, Mitgliedern, Verwaltungen und der Zahl seiner Mandate. Klicke **Neu**.
+1. Öffne **Berechtigungen › Teams**. Die Liste zeigt jedes Team mit Verantwortung, Sachbearbeitung, Mitgliedern, Verwaltungen und der Zahl seiner Mandate. Klicke **Neu**.
 
-    ![Öffne Administration › Zugriff › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
+    ![Öffne Berechtigungen › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 
 2. Trage **Name** und **Code** ein, dazu **Telefon** und **E-Mail** des Teams. Wähle unter **Personen** die **Verantwortung**, die **Sachbearbeitung** und weitere **Mitglieder**. Im Reiter **Verwaltungen** fügst du die Verwaltungen hinzu, für die das Team arbeitet. Speichere mit **Speichern**.
 
     ![Trage Name, Code und die Personen des Teams ein](../../../assets/screenshots/team-anlegen/02-formular.png)
+
+<!-- video -->
+<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243661?dnt=1&title=0&byline=0&portrait=0" title="Video: Team anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<!-- /video -->
 
 ## Hinweise
 

@@ -34,12 +34,12 @@ Juste après l'installation, l'application charge le répertoire des banques pou
 
 | Fonction | Où |
 |---|---|
-| Consulter et rechercher les banques par IID, nom ou BIC, avec fusions, siège principal et comptes bancaires | **Administration › Données de base › Registres › Répertoire des banques** |
-| Journal des mises à jour, lancer une mise à jour à la main | **Administration › Données de base › Registres › Sources › Répertoire des banques** |
+| Consulter et rechercher les banques par IID, nom ou BIC, avec fusions, siège principal et comptes bancaires | **Données de base › Registres › Répertoire des banques** |
+| Journal des mises à jour, lancer une mise à jour à la main | **Registres suisses › Sources › Répertoire des banques** |
 | Banque à partir de l'IBAN, avec avis | Compte bancaire d'un contact dans **Gérance › Contacts › Contacts**, onglet **Banque** |
-| Trouver les comptes bancaires avec une banque fusionnée, non valable ou inconnue et les QR-IBAN | Filtres dans la liste Odoo des comptes bancaires (**Contacts › Configuration › Comptes bancaires**, avec atrion uniquement en mode développeur) |
+| Trouver les comptes bancaires avec une banque fusionnée, non valable ou inconnue et les QR-IBAN | Filtres dans la liste Odoo des comptes bancaires (**Contacts › Configuration › Comptes bancaires**) |
 
-Avec atrion, tout se trouve sous **Administration › Données de base › Registres** : les banques et, uniquement pour les administrateurs des paramètres, **Sources**, avec les mises à jour des **Localités et communes** et du **Répertoire des banques**, et les **Paramètres**. Sans atrion, **Registres suisses** est une app à part sur la page d'accueil.
+Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. Elle a deux menus : **Sources**, avec les mises à jour des **Localités et communes**, de l'**Indice des prix à la consommation** et du **Répertoire des banques** et avec le **Taux d'intérêt de référence**, et **Paramètres**. atrion ne fait que lister les banques sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
 Le répertoire des banques est en lecture seule : seule la mise à jour le modifie. Les banques qui disparaissent ou fusionnent sont archivées, jamais supprimées. Les programmes connectés et les assistants d'IA lisent le répertoire via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md) ; l'outil `bank_lookup_iban` indique la banque et l'avis pour un IBAN sans rien enregistrer.
 
@@ -63,4 +63,4 @@ Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter le répertoire des banques ; la banque est remplie sur chaque compte bancaire saisi |
-| **Administrateur des paramètres** | En plus, sous **Sources**, consulter le journal des mises à jour et lancer une mise à jour, et modifier les paramètres |
+| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour et lancer une mise à jour, et modifier les paramètres |

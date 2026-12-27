@@ -1,0 +1,35 @@
+---
+description: "atrion API ai_use_update (PATCH /ai_uses/{id}): Modifie des champs de l'utilisation de l'IA."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# ai_use_update
+
+`PATCH /api/atrion/v1/ai_uses/{id}`
+
+Modifie des champs de l'utilisation de l'IA. Les champs omis restent inchangés.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `ai_use_update` |
+| Droit | atrion Administrator |
+| Type | écriture |
+| Opération | `ai_use.update` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `id` | chemin | oui | Id de l'enregistrement. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `provider` | Valeur : id ou code |  | Fournisseur |
+| `model` | string |  | Modèle propre à l'utilisation ; vide : le modèle du fournisseur. |
+| `daily_limit` | integer |  | Nombre maximal d'appels d'atrion au fournisseur par jour, pour une utilisation avec by_atrion. |
+| `active` | boolean |  | Activée |

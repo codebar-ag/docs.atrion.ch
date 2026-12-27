@@ -21,7 +21,7 @@ Sucht Dokumente nach Filter, Freitext und Sortierung. Gibt eine Seite und einen 
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Freitext, gesucht im Namen des Dokuments. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen, im Text der Datei, in der Referenz, der Art, dem Absender und den Datensätzen. |
 | `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |

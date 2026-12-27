@@ -33,14 +33,14 @@ Juste après l'installation, l'app charge les numéros postaux et les communes p
 
 | Fonction | Où |
 |---|---|
-| Consulter et rechercher les numéros postaux par numéro, localité, commune ou canton | **Administration › Données de base › Registres › Numéros postaux** |
-| Consulter les communes avec district, canton, localités et fusions | **Administration › Données de base › Registres › Communes** |
-| Consulter les districts | **Administration › Données de base › Registres › Districts** |
-| Consulter et rechercher les rues de La Poste par nom, numéro postal, localité ou canton ; une rue s'ouvre avec ses numéros de bâtiment | **Administration › Données de base › Registres › Rues** |
-| Journal des mises à jour, lancer une mise à jour à la main | **Administration › Données de base › Registres › Sources › Localités et communes** |
+| Consulter et rechercher les numéros postaux par numéro, localité, commune ou canton | **Données de base › Registres › Numéros postaux** |
+| Consulter les communes avec district, canton, localités et fusions | **Données de base › Registres › Communes** |
+| Consulter les districts | **Données de base › Registres › Districts** |
+| Consulter et rechercher les rues de La Poste par nom, numéro postal, localité ou canton ; une rue s'ouvre avec ses numéros de bâtiment | **Données de base › Registres › Rues** |
+| Journal des mises à jour, lancer une mise à jour à la main | **Registres suisses › Sources › Localités et communes** |
 | Localité, canton et commune à partir du numéro postal | Adresse d'un contact dans **Gérance › Contacts › Contacts** |
 
-Avec atrion, tout se trouve sous **Administration › Données de base › Registres** : les registres et, uniquement pour les administrateurs des paramètres, **Sources**, avec les mises à jour des **Localités et communes** et du **Répertoire des banques**, et les **Paramètres**. Sans atrion, **Registres suisses** est une app à part sur la page d'accueil.
+Seuls les administrateurs des paramètres voient l'application **Registres suisses** sur l'écran d'accueil. Elle a deux menus : **Sources**, avec les mises à jour des **Localités et communes**, de l'**Indice des prix à la consommation** et du **Répertoire des banques** et avec le **Taux d'intérêt de référence**, et **Paramètres**. atrion ne fait que lister les registres sous **Données de base › Registres** ; la mise à jour se fait uniquement dans **Registres suisses**.
 
 Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les entrées qui disparaissent sont archivées, jamais supprimées, afin que les anciennes adresses gardent leur référence. Les programmes connectés et les assistants d'IA lisent les numéros postaux et les communes via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md).
 
@@ -64,4 +64,4 @@ Une mise à jour s'interrompt sans rien modifier si le nouveau fichier contient 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter les numéros postaux, les communes, les districts et les rues |
-| **Administrateur des paramètres** | En plus, sous **Sources**, consulter le journal des mises à jour et lancer une mise à jour, et modifier les paramètres |
+| **Administrateur des paramètres** | En plus, dans l'application **Registres suisses**, consulter le journal des mises à jour et lancer une mise à jour, et modifier les paramètres |

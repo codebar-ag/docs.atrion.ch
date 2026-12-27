@@ -32,7 +32,7 @@ description: "atrion API document_update (PATCH /documents/{id}): Ändert Felder
 | `content` | string |  | Die Datei in Base64. Beim Ändern wird sie zur neuen Fassung; die früheren bleiben erhalten. |
 | `media_type` | string |  | Medientyp der Datei, z. B. application/pdf; ohne Angabe aus der Datei erkannt. |
 | `name` | string |  | Dateiname mit Endung, z. B. Hausordnung.pdf. |
-| `type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. house_rules. |
+| `type` | Wert: Id oder Code (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. house_rules. |
 | `date` | date |  | Datum des Dokuments; Standard heute. |
 | `valid_until` | date |  | Letzter Tag, an dem das Dokument gilt. |
 | `sender` | Wert: Id oder Code |  | Partei, die das Dokument geschickt hat: ihre Id. |

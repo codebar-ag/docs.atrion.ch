@@ -1,0 +1,36 @@
+---
+description: "Trovare i documenti mancanti in atrion: cosa manca o scade in immobili, mandati e oggetti, e richiederlo per e-mail."
+---
+
+# Documenti mancanti
+
+atrion mostra quali documenti mancano, sono scaduti o scadono presto. Li richiedi con pochi clic.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandati che vedono. Quali documenti servono lo decide **atrion Administrator**.
+
+## Passaggi
+
+1. Apri **Amministrazione › Patrimonio immobiliare › Documenti mancanti**. L'elenco mostra per mandato, immobile e oggetto cosa manca o scade. Anche la **Panoramica** conta i documenti aperti di ogni mandato.
+
+    ![Elenco dei documenti mancanti](../../../assets/screenshots/fehlende-dokumente/01-liste.png)
+
+2. Nel record stesso si trovano in cima alla scheda **Documenti**. Fai clic su **Richiedi**.
+
+    ![Documenti mancanti nella scheda](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
+
+3. Scegli il contatto sotto **Richiedi a**, controlla il numero di giorni e fai clic su **Richiedi**. Il contatto riceve un'e-mail con un link e vi carica il documento. atrion lo archivia nel posto giusto.
+
+    ![Richiedere un documento](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
+
+4. Quali documenti servono lo decidi sotto **Dati di base › Patrimonio immobiliare › Documenti richiesti**. Il **Preavviso (giorni)** stabilisce quanto prima della scadenza atrion avvisa.
+
+    ![Documenti richiesti](../../../assets/screenshots/fehlende-dokumente/04-benoetigte-dokumente.png)
+
+## Note
+
+- All'inizio ogni immobile ha bisogno di una polizza assicurativa e di un estratto del registro fondiario.
+- Passato il termine, atrion ricorda la richiesta al contatto una volta.
+- Quando un documento scade, il team del mandato riceve un compito.
+- Tramite l'interfaccia: `document_missing` e `document_request`.

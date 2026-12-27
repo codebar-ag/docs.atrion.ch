@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_archive (POST /master_industries/{id}/archive): Archives a industry or occupation."
+description: "atrion API master_industry_archive (POST /master_industries/{id}/archive): Archives an industry or occupation."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_archive (POST /master_industries/{id}/a
 
 `POST /api/atrion/v1/master_industries/{id}/archive`
 
-Archives a industry or occupation. It stays stored and can be restored; nothing is deleted.
+Archives an industry or occupation. It stays stored and can be restored; nothing is deleted.
 
 | Property | Value |
 |---|---|

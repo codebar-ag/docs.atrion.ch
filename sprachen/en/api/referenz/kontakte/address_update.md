@@ -1,5 +1,5 @@
 ---
-description: "atrion API address_update (PATCH /addresses/{id}): Changes fields of a address."
+description: "atrion API address_update (PATCH /addresses/{id}): Changes fields of an address."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API address_update (PATCH /addresses/{id}): Changes fields 
 
 `PATCH /api/atrion/v1/addresses/{id}`
 
-Changes fields of a address. Fields left out stay as they are.
+Changes fields of an address. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|

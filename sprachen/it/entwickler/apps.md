@@ -29,6 +29,7 @@ Tutti i moduli di atrion da [core.atrion.ch](https://github.com/codebar-ag/core.
 | `atrion_api` | API e MCP (due app) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | AI | `atrion`, `atrion_api` | [Amministrazione › AI](../benutzer/administration/ki/atrion_ai.md) |
 | `atrion_documents` | Documenti | `atrion_properties`, `documents`, `report_weasyprint` | [Documenti](../benutzer/verwaltung/dokumente/atrion_documents.md) |
+| `atrion_inbox` | Posta in arrivo | `atrion_documents`, `atrion_ai` | [Posta in arrivo](../benutzer/verwaltung/eingang/atrion_inbox.md) |
 | `report_weasyprint` | WeasyPrint: PDF | `web` | Crea i PDF nel formato di archiviazione; nessuna funzione propria |
 | `atrion_feedback` | atrion Feedback | `web`, `base_setup` | [Collaborare](../benutzer/im-alltag/zusammenarbeiten/atrion_feedback.md) |
 | `atrion_theme` | atrion Theme | `web`, `web_enterprise`, `auth_totp` | Colori, carattere e favicon dell'interfaccia; nessuna funzione propria |

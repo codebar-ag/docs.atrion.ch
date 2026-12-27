@@ -1,0 +1,36 @@
+---
+description: "atrion API document_request (POST /op/document.request): Demande un document manquant à un contact par e-mail."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_request
+
+`POST /api/atrion/v1/op/document.request`
+
+Demande un document manquant à un contact par e-mail. Le contact le dépose au moyen d'un lien ; il est ensuite classé dans l'enregistrement avec son type. atrion envoie un rappel avant la fin du délai.
+
+| Propriété | Valeur |
+|---|---|
+| Outil MCP | `document_request` |
+| Droit | atrion User |
+| Type | écriture |
+| Opération | `document.request` version 1 |
+
+## Paramètres
+
+| Nom | Emplacement | Obligatoire | Description |
+|---|---|---|---|
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+
+## Entrée
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `record` | object | oui | Le mandat, l'immeuble ou l'objet auquel manque le document. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `party` | oui | Type d'enregistrement. |
+| `record.id` | string | oui | Id (UUID) de l'enregistrement. |
+| `type` | Valeur : id ou code | oui | Type de document, l'un de ceux de document.missing. |
+| `contact` | uuid | oui | Contact auquel la demande est envoyée par e-mail. |
+| `days` | integer |  | Jours jusqu'au délai ; par défaut 14. |
+| `message` | string |  | Une remarque dans l'e-mail. |

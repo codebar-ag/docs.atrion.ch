@@ -1,0 +1,43 @@
+---
+description: "atrion API inbox_entry_update (PATCH /inbox_entries/{id}): Modifica campi della voce della posta in arrivo."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# inbox_entry_update
+
+`PATCH /api/atrion/v1/inbox_entries/{id}`
+
+Modifica campi della voce della posta in arrivo. I campi omessi restano invariati.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `inbox_entry_update` |
+| Diritto | atrion_inbox.group_inbox |
+| Tipo | scrittura |
+| Operazione | `inbox_entry.update` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
+
+## Input
+
+| Campo | Tipo | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `name` | string |  | Nome del file con la sua estensione. In caso di modifica, null fa ricreare il nome ad atrion. |
+| `document_type` | Valore: id o codice (`rental_contract`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`) |  | Tipo di documento: id o codice di atrion.document.type, p. es. termination. |
+| `mandate` | Valore: id o codice |  | Mandato. |
+| `property` | Valore: id o codice |  | Immobile; il suo mandato ne deriva. |
+| `building` | Valore: id o codice |  | Edificio; immobile e mandato ne derivano. |
+| `unit` | Valore: id o codice |  | Oggetto; edificio, immobile e mandato ne derivano. |
+| `scope` | string: `mandate`, `property` |  | property o mandate: il documento riguarda l'insieme, anche se il suo tipo di solito richiede un oggetto. |
+| `party` | Valore: id o codice |  | Parte a cui appartiene il documento, p. es. il locatario. |
+| `sender` | Valore: id o codice |  | Parte che ha inviato il documento. |
+| `date` | date |  | Data del documento. |
+| `valid_until` | date |  | Ultimo giorno di validità del documento. |
+| `new_version_of` | Valore: id o codice |  | Documento di cui questo file è una nuova versione: viene archiviato lì e non serve altro. |

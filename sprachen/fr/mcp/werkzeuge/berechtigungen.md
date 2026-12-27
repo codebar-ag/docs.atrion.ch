@@ -5,7 +5,7 @@ description: "Outils MCP d'atrion pour Gérances, équipes et utilisateurs : cha
 
 # Gérances, équipes et utilisateurs
 
-Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès). Les champs d'entrée figurent sur la page REST liée.
+Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations). Les champs d'entrée figurent sur la page REST liée.
 
 | Outil | Type | Droit | Ce qu'il fait |
 |---|---|---|---|

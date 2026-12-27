@@ -20,7 +20,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Administration › Accès › Qui voit quoi**. La page vous demande de choisir un utilisateur dans la recherche.
+1. Ouvrez l'app **Autorisations**. Elle s'ouvre sur **Qui voit quoi** et vous demande de choisir un utilisateur dans la recherche.
 
     ![Qui voit quoi sans utilisateur](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 

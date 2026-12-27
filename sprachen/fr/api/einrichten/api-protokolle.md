@@ -12,9 +12,9 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 
 ## Étapes
 
-1. Ouvre **Administration › Interfaces › API**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
+1. Ouvre l'app **API**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
 
-    ![Ouvre Administration › Interfaces › API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
+    ![Ouvre l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
 2. Clique sur **Appels**. atrion ouvre le journal d'audit avec les **Appels REST** des 7 derniers jours : horodatage, adresse, résultat, personne et canal. Les erreurs sont en rouge. Le champ de recherche permet d'affiner.
 
@@ -30,4 +30,4 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 - Les appels d'un seul programme s'ouvrent avec le bouton **Appels** en haut de son [client API](api-client-anlegen.md).
 - Les journaux ne contiennent ni jetons ni contenu des requêtes.
 - Les appels des assistants IA se trouvent sous [Retracer les appels MCP](../../mcp/einrichten/mcp-protokolle.md).
-- La liste fait partie de l'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Qui a le droit **Audit : Lecture** y trouve aussi, sous **Administration › Surveillance › Audit › Journaux**, ce que les personnes ont fait dans l'interface.
+- La liste fait partie de l'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Qui a le droit **Audit : Lecture** y trouve aussi, sous **Audit › Journaux**, ce que les personnes ont fait dans l'interface.

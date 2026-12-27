@@ -21,9 +21,9 @@ Wird mit [atrion](../atrion.md) automatisch installiert.
 
 | Funktion | Wo |
 |---|---|
-| [Firmendaten erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**, Reiter **Firma**; in den anderen Apps bei der Funktion |
+| [Firmendaten erfassen](kontakt-anlegen.md) | Kontakt in **Verwaltung › Kontakte › Kontakte**, Reiter **Firma**; in **Kontakte** bei der Funktion |
 | [Firmendaten ansehen](kontakt-ansehen.md) | Kontakt, Reiter **Firma** |
-| [Rechtsformen ansehen](../../stammdaten/stammdaten-ansehen.md) | **Administration › Stammdaten › Kontakte › Rechtsformen** |
+| [Rechtsformen ansehen](../../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte › Rechtsformen** |
 
 Was die App mitbringt:
 

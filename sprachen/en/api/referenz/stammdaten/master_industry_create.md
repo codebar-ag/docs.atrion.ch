@@ -1,5 +1,5 @@
 ---
-description: "atrion API master_industry_create (POST /master_industries): Creates a industry or occupation."
+description: "atrion API master_industry_create (POST /master_industries): Creates an industry or occupation."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API master_industry_create (POST /master_industries): Creat
 
 `POST /api/atrion/v1/master_industries`
 
-Creates a industry or occupation. With dry_run it only checks and returns all errors.
+Creates an industry or occupation. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|

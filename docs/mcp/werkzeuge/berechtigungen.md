@@ -5,7 +5,7 @@ description: "MCP-Werkzeuge von atrion für Verwaltungen, Teams und Benutzer: je
 
 # Verwaltungen, Teams und Benutzer
 
-Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (Administration › Zugriff). Die Eingabefelder stehen auf der verlinkten REST-Seite.
+Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen). Die Eingabefelder stehen auf der verlinkten REST-Seite.
 
 | Werkzeug | Art | Recht | Was es tut |
 |---|---|---|---|

@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione di sistema › Accesso › Chi vede cosa**. La pagina ti chiede di scegliere un utente nella ricerca.
+1. Apri l'app **Autorizzazioni**. Si apre su **Chi vede cosa** e ti chiede di scegliere un utente nella ricerca.
 
     ![Chi vede cosa senza utente](../../../assets/screenshots/wer-sieht-was/01-leer.png)
 

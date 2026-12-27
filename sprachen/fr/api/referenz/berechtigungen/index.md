@@ -5,7 +5,7 @@ description: "Référence de l'API atrion : Gérances, équipes et utilisateurs.
 
 # Gérances, équipes et utilisateurs
 
-Gérances, équipes et quelles personnes travaillent pour quelle gérance (Administration › Accès).
+Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).
 
 <div class="atrion-karten" markdown>
 [**management_unit_search** `GET /management_units` Recherche les gérances par filtre, texte libre et tri.](management_unit_search.md)

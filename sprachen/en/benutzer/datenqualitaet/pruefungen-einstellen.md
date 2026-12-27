@@ -1,5 +1,5 @@
 ---
-description: "Set which checks run and how often, and run one or more checks right away."
+description: "In the Data Checks app, set which checks run and how often, and run one or more checks right away."
 ---
 
 # Setting up the checks
@@ -12,9 +12,9 @@ People with the role **atrion Administrator**. **atrion User** see the checks bu
 
 ## Steps
 
-1. Open **Administration › Monitoring › Checks**. The table shows each check with category, source, interval, last run and the number of active findings. The **Active** switch turns a check on or off right in the table.
+1. Open **Data Checks › Configuration › Checks**. The table shows each check with category, source, interval, last run and the number of active findings. The **Active** switch turns a check on or off right in the table.
 
-    ![Open Administration › Monitoring › Checks](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
+    ![Open Data Checks › Configuration › Checks](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 
 2. To run checks right away, select them with the boxes on the left and click **Check now** at the top. They run in the background, even switched-off ones; their findings appear as soon as they are done.
 

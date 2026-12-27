@@ -19,13 +19,13 @@ Installed automatically with [atrion](../verwaltung/atrion.md). The reference in
 
 ## Features
 
-**Administration › Master data › Registers › Reference interest rate** shows every rate with the day it applies from.
+**Master data › Registers › Reference interest rate** shows every rate with the day it applies from.
 
 ![List of reference interest rates](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
 After every announcement an activity reminds the responsible Settings administrator. If the rate stays the same, they open the latest entry and click **Confirm unchanged**. If it changes, they enter the rate and **Valid from** with **New**.
 
-**Administration › Master data › Registers › Consumer price index** shows the index per month and index base. Compare only values on the same index base; atrion does not convert them.
+**Master data › Registers › Consumer price index** shows the index per month and index base. Compare only values on the same index base; atrion does not convert them.
 
 ![List of the consumer price index](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 

@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Administration › Accès › Gérances**, puis la gérance et l’onglet **En-tête**. Indiquez **Logo**, couleurs, **Police**, **Expéditeur**, **Pied de page**, **Lieu** et le côté de la **Fenêtre d’adresse** selon vos enveloppes.
+1. Ouvrez **Gérance › Mandats › Gérances**, puis la gérance et l’onglet **En-tête**. Indiquez **Logo**, couleurs, **Police**, **Expéditeur**, **Pied de page**, **Lieu** et le côté de la **Fenêtre d’adresse** selon vos enveloppes.
 
     ![Onglet En-tête d’une gérance](../../../assets/screenshots/briefkopf/01-reiter.png)
 
