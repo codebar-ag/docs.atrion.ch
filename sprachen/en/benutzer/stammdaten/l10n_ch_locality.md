@@ -1,13 +1,13 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.19.0
-quelle: 7b7a11a
-description: "Localities and municipalities: official Swiss postcodes, municipalities, districts and streets in atrion, kept current, with correct addresses."
+version: 20.0.1.29.0
+quelle: f0594a4
+description: "Localities and municipalities: official Swiss postcodes, municipalities, districts, cantons and streets in atrion, kept current."
 ---
 
 # Localities and municipalities
 
-The official postcodes, localities, municipalities and districts of Switzerland and Liechtenstein, up to date every month, and on request the street directory of Swiss Post.
+The official postcodes, localities, municipalities and districts of Switzerland and Liechtenstein, up to date every month, plus the 26 cantons and on request the street directory of Swiss Post.
 
 ## Purpose
 
@@ -36,11 +36,14 @@ Right after installation the app loads the postcodes and municipalities for the 
 | View and search postcodes by postcode, locality, municipality or canton | **Master data › Registers › Postcodes** |
 | View municipalities with district, canton, localities and mergers | **Master data › Registers › Municipalities** |
 | View districts | **Master data › Registers › Districts** |
+| View the 26 cantons with BFS number and abbreviation; a canton opens with its municipalities and districts | **Master data › Registers › Cantons** |
 | View and search the streets of Swiss Post by name, postcode, locality or canton; a street opens with its house numbers | **Master data › Registers › Streets** |
 | Log of the updates, start an update by hand | **Swiss registers › Sources › Localities and municipalities** |
 | Locality, canton and municipality from the postcode | Address of a contact in **Management › Contacts › Contacts** |
 
 Only Settings administrators see the app **Swiss registers** on the home screen. It has two menus: **Sources** with the updates of **Localities and municipalities**, of the **Consumer price index** and of the **Bank master**, and with the **Reference interest rate**, and **Settings**. atrion only lists the registers under **Master data › Registers**; updating happens in **Swiss registers** only.
+
+Each canton exists exactly once. Its name appears in the language of the person working, and the search finds it in any language, for example with «Genève» or «Genf».
 
 The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
 
@@ -53,6 +56,7 @@ Under **Settings › Swiss registers**, block **Localities and municipalities**:
 | **Update automatically** | Update on or off (on by default), daily, weekly or monthly (monthly by default), with the date of the next update |
 | **Update now** | Starts the update right away |
 | **Updates** | The log of all runs, for each run with the counts **New**, **Changed**, **No longer valid** and **Unchanged**; for the street directory of Swiss Post, streets and house numbers count too |
+| **Show the canton emblems** | Shows the coat of arms next to the canton in the registers (off by default). The law restricts the use of coats of arms; clarify it before you switch them on |
 
 In the block **Street directory of Swiss Post** you switch on the update of the streets, house numbers and PO box postcodes of Swiss Post and enter the technical user and password you get from Swiss Post. Without the street directory atrion checks no streets and house numbers: the [data check](../datenqualitaet/index.md) **Postal addresses** and the address check through the API then report an error instead of reporting every address as unknown.
 
@@ -63,5 +67,5 @@ An update stops without changing anything if the new file holds clearly fewer en
 
 | Role | May |
 |---|---|
-| **atrion User** | View postcodes, municipalities, districts and streets |
+| **atrion User** | View postcodes, municipalities, districts, cantons and streets |
 | **Settings administrator** | In addition, in the app **Swiss registers**, view the log of the updates and start an update, and change the settings |
