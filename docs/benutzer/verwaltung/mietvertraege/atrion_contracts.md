@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 38fc874
+quelle: add44f1
 description: "Die App Mietverträge von atrion: ein Vertrag je Objekt mit Mietpartei, Konditionen, verknüpften Verträgen und Bürgschaften."
 ---
 
@@ -29,6 +29,7 @@ Die App kommt mit [atrion](../atrion.md), du installierst sie nicht einzeln.
 | [MWST-Option](mwst-option.md) | Reiter **Konditionen** im Mietvertrag, Reiter **Finanzen** der Liegenschaft |
 | [Mietvertrag kündigen](mietvertrag-kuendigen.md) | Knopf **Kündigen** im Mietvertrag |
 | [Mieterspiegel](mieterspiegel.md) | **Verwaltung › Mietverträge › Mieterspiegel**, Knopf an Mandat und Liegenschaft |
+| [Mietvertrag drucken](mietvertrag-drucken.md) | Knopf **Mietvertrag drucken** im Mietvertrag |
 
 Der Knopf **Mietverträge** an Mandat, Liegenschaft, Objekt und Kontakt öffnet die passenden Verträge.
 

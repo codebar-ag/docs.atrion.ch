@@ -127,6 +127,9 @@ nav = [
         { "VAT option" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
         { "Terminate a lease" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
         { "Rent roll" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
+        { "Print a lease" = "benutzer/verwaltung/mietvertraege/mietvertrag-drucken.md" },
+        { "Form for the initial rent" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
+        { "Initial rent forms app" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
@@ -200,6 +203,13 @@ nav = [
         { "Audit extract for a person" = "benutzer/administration/audit/audit-auszug-person.md" },
         { "Checking integrity" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Configuring the audit" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
+      { "Data protection" = [
+        "benutzer/administration/datenschutz/index.md",
+        { "Data protection app" = "benutzer/administration/datenschutz/atrion_privacy.md" },
+        { "Give information" = "benutzer/administration/datenschutz/auskunft-erteilen.md" },
+        { "Anonymise a contact" = "benutzer/administration/datenschutz/kontakt-anonymisieren.md" },
+        { "Address and birthday list" = "benutzer/administration/datenschutz/adress-und-geburtstagsliste.md" },
       ] },
       { "AI" = [
         "benutzer/administration/ki/index.md",

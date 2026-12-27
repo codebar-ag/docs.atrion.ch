@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 38fc874
+quelle: add44f1
 description: "L'app Contratti di locazione di atrion: un contratto per oggetto con conduttore, condizioni, contratti collegati e fideiussioni."
 ---
 
@@ -29,6 +29,7 @@ L'app è inclusa in [atrion](../atrion.md), non la installi separatamente.
 | [Opzione IVA](mwst-option.md) | Scheda **Condizioni** del contratto, scheda **Finanze** dell'immobile |
 | [Disdire un contratto di locazione](mietvertrag-kuendigen.md) | Pulsante **Disdire** nel contratto |
 | [Specchietto locativo](mieterspiegel.md) | **Amministrazione › Contratti di locazione › Specchietto locativo**, pulsante su mandato e immobile |
+| [Stampare un contratto di locazione](mietvertrag-drucken.md) | Pulsante **Stampare il contratto** nel contratto |
 
 Il pulsante **Contratti di locazione** su mandato, immobile, oggetto e contatto apre i contratti corrispondenti.
 

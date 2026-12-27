@@ -12,6 +12,7 @@ Personen einladen, Rechte setzen, Teams und Verwaltungen zuweisen, Passwörter z
 [**Berechtigungen** Teams anlegen und festlegen, wer für welche Verwaltung arbeitet.](berechtigungen/index.md)
 [**Passwort einer Person zurücksetzen** Für eine Person ein neues Passwort setzen oder ihr einen Link zum Zurücksetzen senden.](passwort-fuer-andere-zuruecksetzen.md)
 [**Audit** Nachvollziehen, wer was angesehen und geändert hat.](audit/index.md)
+[**Datenschutz** Auskunft über die Daten einer Person erteilen, Adress- und Geburtstagslisten erstellen.](datenschutz/index.md)
 [**KI** KI-Provider, ihre Schlüssel und den Token-Verbrauch verwalten.](ki/index.md)
 </div>
 

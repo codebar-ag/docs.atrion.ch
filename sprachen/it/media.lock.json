@@ -15,6 +15,13 @@
       "sha256": "11d4da58654699a35621bebbb0576f378904130122667514b13baf8a7f3b0c11"
     }
   },
+  "adress-und-geburtstagsliste": {
+    "eingabe": "ecc1023a67fc837553a5cb51aa3f3b541b4fb4848a4051ab70f559e4e275820a",
+    "screenshots": {
+      "01-adressliste.png": "95120d2f31d934b57d6f984809d090fb08af32fbfbca93836cac1658b381ad55",
+      "02-geburtstagsliste.png": "b56e8a148cd6d90a70c8e2d73d51ed67408a69f7cdb0a2070477c687bcfc67ff"
+    }
+  },
   "aenderungen-nachvollziehen": {
     "eingabe": "634c9beda9e964b7a986054612465f01210cfe93006cf52131ce0977144defb3",
     "screenshots": {
@@ -241,6 +248,15 @@
     "vimeo": {
       "id": "1255250934",
       "sha256": "c1275798e34ba5fd8e28a68e9b28bd989378b697c005b78e0f22c7cbb33d9086"
+    }
+  },
+  "auskunft-erteilen": {
+    "eingabe": "9d58f63817d27b94a2815661d2cf566131c704288d6b1bf51ee9996cf060839f",
+    "screenshots": {
+      "01-begehren.png": "241dc1f4b6d4905c8ca04cecb1f80f400d7a5c01ac36de7968cec600fdbc9205",
+      "02-identitaet.png": "77c0be879302eb91996dd8fd275402f143eaba53572afb91248c6ad1cab68739",
+      "03-auskunft.png": "4f03b6dfbb443d4a9bb52e6ada9caf4ceb62fd24e69d6259b3ff36363bf7e697",
+      "04-abschliessen.png": "fac55b0aa7e9b38ecbb0a84c70f2ba23cf718befd2b4919fb0ef09adc1f56bb1"
     }
   },
   "ausstattung": {
@@ -587,6 +603,14 @@
       "sha256": "8f3b81f5b237a0a667290dc58990772383600c0439d81c343f908ec8494bcdcd"
     }
   },
+  "formular-anfangsmietzins": {
+    "eingabe": "f072251484c3377b0284fd395d31633574fd2f3e534435807f48ad0d2d5cd07a",
+    "screenshots": {
+      "01-hinweis.png": "aa740e7a8c55953f31b7ccf0b242ff2618062ddb46c81518fa231084da9489be",
+      "02-formular.png": "7404f9ed689e8870e74be0001d7f54cfe207102fbfe25f45e995f6ce845eb12e",
+      "03-uebergabe.png": "31a0d05e7aafe9da07588e79ef45d9a795d8df4f72b4559b9ba2588ce92a4aea"
+    }
+  },
   "gruppieren": {
     "eingabe": "39b2858aab2663f7d1b042e515cd3f56c0277897dbe18223cde458c3c9cfdad0",
     "screenshots": {
@@ -656,6 +680,14 @@
     "screenshots": {
       "01-liste.png": "e3f2c46c05846c9305ce5679e11c5480ea381247ecd74e4d5d2ebc400cb02fa6",
       "02-formular.png": "54aebe39117b8cbdecfa7b6ed592a40088c460c37eb7921704992b48a99a3015"
+    }
+  },
+  "kontakt-anonymisieren": {
+    "eingabe": "22e5372d389c35d36022010d5972e2ceea665d509c62ee97166dd15af82eb2e8",
+    "screenshots": {
+      "01-begehren.png": "7874a5612765ff3f2123a298a9dc9b8b6f2280ea2e9a24ed0bb117a906796be7",
+      "02-vorschau.png": "4a0419d30f197e30ce40e9c882a8ac433ae691651a009233ac4bd346dc4f7d35",
+      "03-ergebnis.png": "df6f5d615de2c554340df56c14e3768f4510933ccbd6c0daccb3a98dc1c7b0b6"
     }
   },
   "kontakt-ansehen": {
@@ -829,6 +861,13 @@
       "01-reiter.png": "a91670bf85466b843943546dfef499758dfda393c80423e1320e270a37829f0f",
       "02-wechsel.png": "fc107ca2b67f82813ae2cddb01a22a22336def8a1a8c55dd0314785f6faf34d3",
       "03-buergschaft.png": "e27ae20317eb60350a83a3175ec87455d44e10b2547f3d2398c452d0e1e70ea7"
+    }
+  },
+  "mietvertrag-drucken": {
+    "eingabe": "e7e7cdcca0cfb27eb81def38d26f59cd5837d0bd418af557cb0837ca3af66b84",
+    "screenshots": {
+      "01-vorlage.png": "014a5d15b22696946ca2740966eaa53697a3bb49cdfd33dad9ec6db88cd979a0",
+      "02-erzeugen.png": "7750109e801aca55ffca488dc164930dea0a875090b809f4e200515c9673e0ea"
     }
   },
   "mietvertrag-erfassen": {
