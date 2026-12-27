@@ -1,5 +1,5 @@
 ---
-description: "L'app Qualité des données : atrion contrôle en arrière-plan les contacts, les comptes bancaires, les adresses et les bâtiments, et liste ce qu'il faut examiner."
+description: "L'app Qualité des données : atrion contrôle en arrière-plan contacts, comptes bancaires, adresses, bâtiments et baux, et liste ce qu'il faut examiner."
 ---
 
 # Qualité des données
@@ -29,6 +29,9 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Bâtiments et objets | **Objets** | Pièces ou surface différentes du logement dans le RegBL. | RegBL |
 | Bâtiments et objets | **EGRID** | EGRID de l'immeuble manquant ou différent de la mensuration officielle. | RegBL |
 | Bâtiments et objets | **Quotes-parts** | Immeubles en PPE dont les quotes-parts des objets ne totalisent pas 1000 ‰. | |
+| Baux | **Loyer définitif** | Baux actifs sans loyer, ou avec un loyer provisoire seulement. | |
+| Baux | **Base du loyer** | Taux d'intérêt de référence, état de l'indice ou niveau des coûts manquant. | |
+| Baux | **Durée déterminée échue** | La durée déterminée est échue, sans résiliation et sans bail ultérieur pour l'objet. Un brouillon compte comme bail ultérieur. | |
 | Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |
 | Contacts | **Doublons possibles** | Contacts avec le même nom et la même adresse. | |
