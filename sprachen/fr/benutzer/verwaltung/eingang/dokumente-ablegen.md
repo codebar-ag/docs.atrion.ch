@@ -1,10 +1,10 @@
 ---
-description: "Classer des documents dans l’entrée d’atrion : les déposer, les vérifier dans la liste Traiter, les reconnaître à nouveau et les classer."
+description: "Classer des documents dans l’entrée d’atrion : les téléverser, les vérifier dans la liste Traiter, les reconnaître à nouveau et les classer."
 ---
 
 # Classer des documents
 
-Déposez des documents dans l’**Entrée**. atrion les lit. Sous **Traiter**, vous voyez ce qui est prêt et où il manque quelque chose.
+Téléversez des documents dans l’**Entrée**. atrion les lit. Sous **Traiter**, vous voyez ce qui est prêt et où il manque quelque chose.
 
 ## Qui peut le faire
 
@@ -12,11 +12,11 @@ Les personnes ayant le rôle **atrion Entrée: classer**. Elles classent dans le
 
 ## Étapes
 
-1. Ouvrez **Entrée** et déposez les fichiers sur **Déposer des documents ici**. En dessous, vous voyez ce qu’ils deviennent. **Traiter** vous mène à la liste.
+1. Ouvrez **Entrée** et cliquez sur **Téléverser**. Déposez les fichiers sur **Déposer des documents ici**, ou cliquez dessus et choisissez-les. Une fois tous les fichiers téléversés, la fenêtre se ferme et les documents figurent dans la liste **Traiter**.
 
-    ![Déposer des documents dans l’entrée](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Téléverser des documents dans l’entrée](../../../assets/screenshots/dokumente-ablegen/01-hochladen.png)
 
-2. Sous **Entrée › Traiter** figurent tous les documents qui ne sont pas encore classés. Le **Statut** indique où ils en sont. Sélectionnez les documents au statut **Prêt** avec les cases à gauche et cliquez sur **Classer**.
+2. Dans la liste **Traiter** figurent tous les documents qui ne sont pas encore classés. Le **Statut** indique où ils en sont. Sélectionnez les documents au statut **Prêt** avec les cases à gauche et cliquez sur **Classer**.
 
     ![La liste Traiter avec le statut de chaque document](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 

@@ -1,10 +1,10 @@
 ---
-description: "Dokumente im Eingang von atrion ablegen: hineinziehen, in der Liste Verarbeiten prüfen, neu erkennen, ablegen und zurücknehmen."
+description: "Dokumente im Eingang von atrion ablegen: hochladen, in der Liste Verarbeiten prüfen, neu erkennen, ablegen und zurücknehmen."
 ---
 
 # Dokumente ablegen
 
-Zieh Dokumente in den **Eingang**. atrion liest sie. Unter **Verarbeiten** siehst du, was bereit ist und wo noch etwas fehlt.
+Lade Dokumente im **Eingang** hoch. atrion liest sie. Unter **Verarbeiten** siehst du, was bereit ist und wo noch etwas fehlt.
 
 ## Wer darf das
 
@@ -12,11 +12,11 @@ Personen mit der Rolle **atrion Eingang: Ablegen**. Sie legen bei den Mandaten a
 
 ## Schritte
 
-1. Öffne **Eingang** und zieh die Dateien auf **Dokumente hierher ziehen**. Darunter siehst du, was aus ihnen wird. Mit **Verarbeiten** kommst du zur Liste.
+1. Öffne **Eingang** und klicke auf **Hochladen**. Zieh die Dateien auf **Dokumente hierher ziehen** oder klicke darauf und wähle sie aus. Sind alle hochgeladen, schliesst sich das Fenster, und die Dokumente stehen in der Liste **Verarbeiten**.
 
-    ![Dokumente in den Eingang ziehen](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Dokumente im Eingang hochladen](../../../assets/screenshots/dokumente-ablegen/01-hochladen.png)
 
-2. Unter **Eingang › Verarbeiten** stehen alle Dokumente, die noch nicht abgelegt sind. Der **Status** sagt, wie weit sie sind. Wähle die Dokumente mit dem Status **Bereit** mit den Kästchen links aus und klicke auf **Ablegen**.
+2. In der Liste **Verarbeiten** stehen alle Dokumente, die noch nicht abgelegt sind. Der **Status** sagt, wie weit sie sind. Wähle die Dokumente mit dem Status **Bereit** mit den Kästchen links aus und klicke auf **Ablegen**.
 
     ![Die Liste Verarbeiten mit dem Status je Dokument](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 

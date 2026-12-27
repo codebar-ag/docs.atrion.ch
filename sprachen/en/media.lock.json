@@ -435,13 +435,13 @@
     }
   },
   "dokumente-ablegen": {
-    "eingabe": "98249597ee13ec1a6c73745614b8e8b969755de86856a43b5dc1b9c66dcc5dad",
+    "eingabe": "d28877a1859e72e32fbad435d3c433b45e305173823e99da6e80fb61e4db7cdd",
     "screenshots": {
-      "01-eingang.png": "5631c1986c96fce574c40f6992a696aa3652dadcd3bb01319e0d2bef9278466d",
-      "02-verarbeiten.png": "23e986c9879d4891ab7cdd8ac15738af7fa61a500e3a1ea4319be2c289e1c636",
-      "03-partei-bestaetigen.png": "c6903d3f8cf0f58c978eb2a9f0fb8ec150397a4d7c2f5780289d2eef9850d6cf",
-      "04-bereit.png": "5de5961a911e1618b597e5aeb72fb11f56c920c4b56700aef43459de0516805d",
-      "05-abgelegt.png": "ef16af2e9e3b172e40c9ee9ba7d064198ee85ea489e16c13950cd869d9a1eeaa"
+      "01-hochladen.png": "470fd61c1280d7342e2940687c1673ab22f3050374ec94a8eb9ecfe1cd4a75a0",
+      "02-verarbeiten.png": "704c719bd76d07a3c83758db209283d646f518283d88a6e300f71846ccf1560b",
+      "03-partei-bestaetigen.png": "b1e80d9e56b064a28ff58f47b51fa970fc08517c12e0e152ceec73f4268202a9",
+      "04-bereit.png": "5c62f184dbd18c16bab0afae62dae9451c45aa53581dece8667da20c6c47b793",
+      "05-abgelegt.png": "0c496d5f116306e12575f65fc52636f3cdfada79ced8121a2cb206fe2ea7ff31"
     }
   },
   "dokumente-finden": {

@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 7c2b65d
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 
@@ -21,7 +21,7 @@ L'app ha bisogno delle app [Documenti](../dokumente/atrion_documents.md) e [IA](
 
 | Funzione | Dove |
 |---|---|
-| [Archiviare documenti](dokumente-ablegen.md) | **Posta in arrivo** e **Posta in arrivo › Elabora** |
+| [Archiviare documenti](dokumente-ablegen.md) | **Posta in arrivo › Elabora** |
 | [Regole della posta in arrivo](eingang-regeln.md) | **Posta in arrivo › Regole** |
 | [Configurare la posta in arrivo](eingang-einrichten.md) | **Posta in arrivo › Configurazione** e **IA › Utilizzi** |
 
