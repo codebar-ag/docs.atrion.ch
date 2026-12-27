@@ -15,7 +15,7 @@ L'app tient chaque bail d'un mandat avec tout ce qui en fait partie. Aucun objet
 
 ## Installation
 
-Installez-la sous **Apps** avec *atrion Leases*. Elle a besoin de l'app [atrion](../atrion.md).
+L'app est fournie avec [atrion](../atrion.md), vous ne l'installez pas séparément.
 
 ## Fonctions
 

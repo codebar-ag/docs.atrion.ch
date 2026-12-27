@@ -15,7 +15,7 @@ L'app gestisce ogni contratto di locazione di un mandato con tutto ciò che ne f
 
 ## Installazione
 
-Installala sotto **App** con *atrion Leases*. Richiede l'app [atrion](../atrion.md).
+L'app è inclusa in [atrion](../atrion.md), non la installi separatamente.
 
 ## Funzioni
 

@@ -15,7 +15,7 @@ The app keeps every lease of a mandate with everything that belongs to it. No un
 
 ## Installation
 
-Install it under **Apps** as *atrion Leases*. It needs the [atrion](../atrion.md) app.
+The app comes with [atrion](../atrion.md), you do not install it separately.
 
 ## Features
 

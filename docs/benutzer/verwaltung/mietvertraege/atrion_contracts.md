@@ -15,7 +15,7 @@ Die App führt jeden Mietvertrag eines Mandats mit allem, was dazugehört. Kein 
 
 ## Installation
 
-Installiere sie unter **Apps** mit *atrion Leases*. Sie braucht die App [atrion](../atrion.md).
+Die App kommt mit [atrion](../atrion.md), du installierst sie nicht einzeln.
 
 ## Funktionen
 
