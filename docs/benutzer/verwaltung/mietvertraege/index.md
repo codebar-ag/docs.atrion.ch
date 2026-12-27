@@ -18,4 +18,8 @@ Eine Wohnung und ihr Einstellplatz sind zwei Verträge. Der Vertrag des Einstell
 [**Mietpartei und Bürgschaft** Wer mietet, wer haftet, wohin die Post geht und was bei einem Wechsel gilt.](mietpartei.md)
 [**Mietzins** Nettomiete und Nebenkosten, heute und im Voraus.](mietzins.md)
 [**Mietzinsbasis** Referenzzinssatz, Index, Kostenstand und Vorbehalt.](mietzinsbasis.md)
+[**Kaution** Vereinbart, geleistet und freigegeben.](kaution.md)
+[**MWST-Option** Vertrag optieren und den Anteil der Liegenschaft ansehen.](mwst-option.md)
+[**Mietvertrag kündigen** Termin berechnen, Auszug und Nachfolge erfassen.](mietvertrag-kuendigen.md)
+[**Mieterspiegel** Wer mietet was, zu welchem Mietzins, und was steht leer.](mieterspiegel.md)
 </div>

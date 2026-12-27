@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne den Mietvertrag und den Reiter **Mietzins**. Du siehst alle früheren, heutigen und künftigen Mietzinse mit Netto, Nebenkosten und Brutto.
+1. Öffne den Mietvertrag und den Reiter **Mietzins**. Du siehst alle früheren, heutigen und künftigen Mietzinse mit Nettomiete, Bruttomiete und Status.
 
     ![Reiter Mietzins im Mietvertrag](../../../assets/screenshots/mietzins/01-reiter.png)
 
@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
     ![Neuer Mietzins mit Nebenkosten](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 
-3. Prüfe den Mietzins und klicke auf **Definitiv setzen**.
+3. Prüfe den Mietzins und klicke in der Zeile auf das Häkchen **Definitiv setzen**.
 
     ![Definitiver Mietzins](../../../assets/screenshots/mietzins/03-definitiv.png)
 
@@ -28,7 +28,8 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Alle Mietzinse deiner Mandate stehen unter **Verwaltung › Mietverträge › Vertragsmietzinse**, auf Wunsch nur die provisorischen.
 - Definitiv geht erst, wenn jede Position der Nebenkosten einzeln genannt ist. Was der Vertrag nicht einzeln nennt, darfst du nicht separat verrechnen.
-- Einen definitiven Mietzins änderst du nur mit **Korrigieren** und nennst den Grund.
+- Einen definitiven Mietzins änderst du nur mit dem Stift **Korrigieren** in der Zeile und nennst den Grund.
+- Nebenkosten, Fälligkeit und die Differenz zum Soll-Mietzins blendest du mit dem Symbol rechts im Kopf der Liste ein.
 - Künftige Mietzinse erfasst du im Voraus, zum Beispiel für eine Staffelmiete. Sie gilt nur, wenn der Vertrag mindestens drei Jahre dauert und der Mietzins höchstens einmal im Jahr steigt (Art. 269c OR). atrion warnt, wenn etwas davon fehlt.
 - Eine Erhöhung in atrion zu erfassen, ersetzt das amtliche Formular nicht.
 - Weicht der Mietzins vom [Soll-Mietzins](../bestand/soll-mietzins.md) des Objekts ab, zeigt atrion die Differenz.

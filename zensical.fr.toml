@@ -123,6 +123,10 @@ nav = [
         { "Locataire et cautionnement" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
         { "Loyer" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
         { "Base du loyer" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
+        { "Garantie de loyer" = "benutzer/verwaltung/mietvertraege/kaution.md" },
+        { "Option TVA" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
+        { "Résilier un bail" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
+        { "État locatif" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",

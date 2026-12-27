@@ -1,0 +1,34 @@
+---
+description: "Gestire la garanzia locativa di un contratto in atrion: importo concordato, pagamento, banca o assicurazione e liberazione dopo l'uscita."
+---
+
+# Garanzia locativa
+
+Per ogni contratto vedi quale garanzia è concordata, prestata e liberata.
+
+## Chi può farlo
+
+Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandati che vedono.
+
+## Passaggi
+
+1. Apri il contratto e la scheda **Garanzia locativa** e fai clic su **Aggiungere una garanzia**. Scegli il tipo, inserisci l'importo concordato e indica la banca con l'IBAN o l'assicurazione con il numero di polizza.
+
+    ![Aggiungere una garanzia locativa](../../../assets/screenshots/kaution/01-vereinbart.png)
+
+2. Quando il denaro è arrivato, fai clic su **Inserire un pagamento** e inserisci data e importo. Lo stato passa a **Prestata in parte** o **Prestata**.
+
+    ![Inserire il pagamento di una garanzia](../../../assets/screenshots/kaution/02-zahlung.png)
+
+3. Dopo l'uscita fai clic su **Liberare la garanzia** e ripartisci la garanzia tra conduttore e locatore. Insieme danno l'importo prestato.
+
+    ![Liberare una garanzia](../../../assets/screenshots/kaution/03-freigeben.png)
+
+## Note
+
+- Ci sono cinque tipi: garanzia in contanti, conto di garanzia, garanzia bancaria, assicurazione della garanzia e quota sociale.
+- Per i locali d'abitazione sono ammesse al massimo tre pigioni mensili (art. 257e CO). atrion calcola con la pigione lorda e rifiuta importi superiori.
+- La garanzia appartiene al contratto principale e può coprire anche i contratti collegati. In tal caso le loro pigioni lorde contano per il limite.
+- Il denaro va depositato su un conto bancario intestato al conduttore. Per questo atrion mostra un avviso per la garanzia in contanti.
+- Tutte le garanzie si trovano sotto **Amministrazione › Contratti di locazione › Garanzie locative**. I filtri **Garanzia in sospeso** e **Garanzia da liberare** mostrano dove c'è qualcosa da fare.
+- Annulli una liberazione errata con **Annullare la liberazione** e indichi il motivo.
