@@ -35,6 +35,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 - Un terme plus proche est possible, mais il faut une justification.
 - Tant que le bail est en cours, vous annulez la résiliation avec **Retirer la résiliation** en indiquant le motif.
+- Si un bail est déjà terminé, par exemple un bail repris de l'ancien système, vous le saisissez comme brouillon et cliquez sur **Saisir comme terminé**. Cela fonctionne aussi si l'objet est déjà reloué : le bail ne l'occupe que jusqu'à son dernier jour. S'il chevauche un autre bail, atrion le refuse et nomme ce dernier.
 - Si un bail lié continue seul, une remarque figure sur les deux baux.
 - Si les termes de résiliation usuels diffèrent, saisissez-les sur l'immeuble.
 - Sous **Gérance › Baux › Échéances**, vous voyez toutes les dates à venir : baux résiliés, baux à durée déterminée et fin des durées minimales.

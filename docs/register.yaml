@@ -296,6 +296,9 @@
   - atrion_quality.view_quality_check_list
   - atrion_quality.view_quality_check_form
   screenshots: assets/screenshots/pruefungen-einstellen
+- funktion: modul.atrion_kai
+  seite: benutzer/kai/atrion_kai
+  modul: atrion_kai
 - funktion: modul.atrion_ai
   seite: benutzer/administration/ki/atrion_ai
   modul: atrion_ai

@@ -8,7 +8,7 @@ description: "atrion API lease_terminate (POST /leases/{id}/terminate): Kündigt
 
 `POST /api/atrion/v1/leases/{id}/terminate`
 
-Kündigt einen aktiven Mietvertrag mit den angegebenen verknüpften Verträgen, alle oder keinen: Mietpartei und Belegung des Objekts enden an date_end. Wer gekündigt hat, Eingangstag, amtliches Formular und Zustimmung dürfen nur unbekannt sein oder fehlen, wenn date_end in der Vergangenheit liegt, mit einer Begründung. Zu verknüpften Verträgen, die allein weiterlaufen, siehe termination_hint in der Antwort. Rückgängig mit lease.withdraw_termination.
+Kündigt einen aktiven Mietvertrag mit den angegebenen verknüpften Verträgen, alle oder keinen: Mietpartei und Belegung des Objekts enden an date_end. Ein Mietvertrag im Entwurf, dessen date_end in der Vergangenheit liegt, wird in einem Schritt aktiviert und gekündigt: Er belegt das Objekt nur von date_start bis date_end und lässt sich darum auch erfassen, wenn das Objekt seither wieder vermietet ist; was lease.activate verlangt, ist auch hier nötig. Wer gekündigt hat, Eingangstag, amtliches Formular und Zustimmung dürfen nur unbekannt sein oder fehlen, wenn date_end in der Vergangenheit liegt, mit einer Begründung. Zu verknüpften Verträgen, die allein weiterlaufen, siehe termination_hint in der Antwort. Rückgängig mit lease.withdraw_termination.
 
 | Eigenschaft | Wert |
 |---|---|
