@@ -23,9 +23,9 @@ Le persone con entrambi i ruoli: **atrion Administrator** e **atrion Posta in ar
 ## Note
 
 - atrion archivia automaticamente solo se tutto è univoco. Altrimenti il documento aspetta sotto **Da verificare**.
-- Un documento che riporta solo il nome di un mandato lo verifica sempre una persona. Viene archiviato automaticamente solo se contiene anche il numero del mandato o se atrion trova l'immobile, per esempio dall'indirizzo. I contratti di amministrazione e le procure senza numero di mandato li verifichi quindi tu.
+- Un documento che riporta solo il nome di un mandato lo verifica sempre una persona. Viene archiviato automaticamente solo se contiene anche il numero del mandato, un conto, l'IDI o l'indirizzo e-mail del proprietario, o se atrion trova l'immobile, per esempio dall'indirizzo. Un numero cliente da solo non basta. I contratti di amministrazione e le procure senza numero di mandato li verifichi quindi tu.
 - I tipi di documento con una parte, come la disdetta e il contratto di locazione, li verifica sempre una persona.
 - Lascia dapprima un tipo di documento su **Verificare sempre** e guarda quante volte le proposte sono giuste. Cambia solo se era sbagliato al massimo un documento su cento.
-- Il tuo partner di hosting può misurare prima il riconoscimento, con una serie di prova di 148 documenti inventati e il tuo provider di IA.
+- Il tuo partner di hosting può misurare prima il riconoscimento, con una serie di prova di 162 documenti inventati e il tuo provider di IA.
 - Riceve il compito solo chi vede il mandato del documento.
 - Tramite l'interfaccia: `inbox_rule_search`, `inbox_rule_read` e `inbox_rule_update`.

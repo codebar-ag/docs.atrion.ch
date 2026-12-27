@@ -43,6 +43,7 @@ Personen mit der Rolle **atrion Eingang: Ablegen**. Sie legen bei den Mandaten a
 
 ## Hinweise
 
+- atrion merkt sich das Konto und die Kundennummer der Dokumente, die du ablegst. Das nächste Dokument mit derselben Nummer schlägt es beim selben Mandat vor.
 - Hat atrion ein Dokument schlecht gelesen, klicke auf **Neu erkennen**, im Dokument oder in der Liste für mehrere auf einmal. atrion liest es dann gründlicher. Was du selbst eingetragen hast, bleibt.
 - Wählst du in der Liste auch Dokumente aus, die nicht bereit sind, legt atrion nur die anderen ab und nennt die übrigen mit dem Grund.
 - Geeignet sind PDF, Scans und Fotos in Deutsch, Französisch und Italienisch. Andere Dateien legst du ab, ohne dass atrion sie liest.

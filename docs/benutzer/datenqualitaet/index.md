@@ -1,5 +1,5 @@
 ---
-description: "Die App Datenqualität: atrion prüft Kontakte, Bankverbindungen, Adressen und Gebäude im Hintergrund und listet, was jemand ansehen sollte."
+description: "Die App Datenqualität: atrion prüft Kontakte, Bankverbindungen, Adressen, Gebäude und Mietverträge im Hintergrund und listet, was jemand ansehen sollte."
 ---
 
 # Datenqualität
@@ -29,6 +29,9 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Gebäude und Objekte | **Objekte** | Zimmer oder Fläche anders als die Wohnung im GWR. | GWR |
 | Gebäude und Objekte | **EGRID** | EGRID der Liegenschaft fehlt oder weicht von der amtlichen Vermessung ab. | GWR |
 | Gebäude und Objekte | **Wertquoten** | Liegenschaften im Stockwerkeigentum, deren Wertquoten der Objekte nicht 1000 ‰ ergeben. | |
+| Mietverträge | **Definitiver Mietzins** | Aktive Mietverträge ohne Mietzins oder nur mit einem provisorischen. | |
+| Mietverträge | **Mietzinsbasis** | Referenzzinssatz, Indexstand oder Kostenstand fehlt. | |
+| Mietverträge | **Befristung abgelaufen** | Die Befristung ist vorbei, ohne Kündigung und ohne späteren Vertrag für das Objekt. Ein Entwurf zählt als späterer Vertrag. | |
 | Kontakte | **Telefon und E-Mail** | Ungültige Nummern und Adressen, oben im Kontakt wie unter **Weitere Kommunikation**, oder nicht im Format, das atrion verwendet. | |
 | Kontakte | **Personen** | Verstorbene, die noch Mitglied oder Eigentümer sind, abgelaufene Aufenthaltsbewilligungen. | |
 | Kontakte | **Mögliche Dubletten** | Kontakte mit gleichem Namen und gleicher Adresse. | |

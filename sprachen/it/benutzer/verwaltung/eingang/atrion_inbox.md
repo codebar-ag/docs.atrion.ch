@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 7c2b65d
+quelle: cd84485
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 
@@ -26,6 +26,18 @@ L'app ha bisogno delle app [Documenti](../dokumente/atrion_documents.md) e [IA](
 | [Configurare la posta in arrivo](eingang-einrichten.md) | **Posta in arrivo › Configurazione** e **IA › Utilizzi** |
 
 Sotto **Posta in arrivo › Elabora** vedi ciò che è ancora aperto. Togli il filtro **Aperto** dalla ricerca per trovare tutto ciò che è arrivato, anche i documenti archiviati. I programmi collegati e gli assistenti IA lavorano con la stessa posta in arrivo e gli stessi diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
+
+## Da cosa atrion riconosce il mandato
+
+| Nel documento | atrion trova |
+|---|---|
+| Indirizzo, numero dell'immobile o EGID | l'immobile e il suo mandato |
+| Numero del mandato | il mandato |
+| IBAN, numero di conto, IDI o indirizzo e-mail del proprietario | il mandato, se il dato è registrato nel contatto |
+| Nome del proprietario, anche in un altro ordine | il mandato; lo verifica una persona |
+| Conto o numero cliente di un documento precedente | il mandato in cui hai archiviato il documento precedente |
+
+Se un numero porta a più mandati, non dice più nulla e scegli tu.
 
 ## Impostazioni
 
@@ -54,6 +66,7 @@ I documenti in arrivo contengono dati personali. atrion li tratta così:
 - **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconoscere i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Un provider che ti serve solo per altri utilizzi non riceve documenti. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
 - **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia i tuoi dati di base. Il file stesso lo riceve solo il provider scelto per **Leggere scansioni e foto**.
 - **Cosa registra atrion.** Il **Consumo di token** mostra per ogni chiamata momento, modello, numero di token e durata. atrion non vi salva né domanda né risposta.
+- **Cosa ricorda atrion.** Per ogni documento in arrivo atrion salva il conto e il numero cliente che vi figurano. Così trova il mandato dei documenti successivi.
 - **Documenti scartati.** Un documento scartato si trova nel cestino dell'app **Documenti** e viene eliminato lì dopo il periodo impostato.
 
 Un testo in un documento non può dare ordini ad atrion: l'IA legge soltanto e non esegue nulla. Viene ripreso solo ciò che si trova parola per parola nel documento.

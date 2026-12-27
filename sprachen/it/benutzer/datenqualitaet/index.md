@@ -1,5 +1,5 @@
 ---
-description: "L'app Qualità dei dati: atrion controlla in background contatti, conti bancari, indirizzi ed edifici ed elenca ciò che va guardato."
+description: "L'app Qualità dei dati: atrion controlla in background contatti, conti bancari, indirizzi, edifici e contratti ed elenca ciò che va guardato."
 ---
 
 # Qualità dei dati
@@ -29,6 +29,9 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 | Edifici e oggetti | **Oggetti** | Locali o superficie diversi dall'abitazione nel REA. | REA |
 | Edifici e oggetti | **EGRID** | EGRID dell'immobile mancante o diverso dalla misurazione ufficiale. | REA |
 | Edifici e oggetti | **Quote di valore** | Immobili in PPP le cui quote di valore degli oggetti non sommano a 1000 ‰. | |
+| Contratti di locazione | **Pigione definitiva** | Contratti attivi senza pigione, o solo con una provvisoria. | |
+| Contratti di locazione | **Base della pigione** | Manca il tasso di riferimento, lo stato dell'indice o il livello dei costi. | |
+| Contratti di locazione | **Durata determinata scaduta** | La durata determinata è scaduta, senza disdetta e senza un contratto successivo per l'oggetto. Una bozza conta come contratto successivo. | |
 | Contatti | **Telefono ed e-mail** | Numeri e indirizzi non validi, in alto nel contatto come sotto **Altri recapiti**, o non nel formato che atrion usa. | |
 | Contatti | **Persone** | Persone decedute ancora membri o proprietari, permessi di dimora scaduti. | |
 | Contatti | **Possibili doppioni** | Contatti con lo stesso nome e lo stesso indirizzo. | |

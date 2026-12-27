@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 7c2b65d
+quelle: cd84485
 description: "atrion Eingang: eingehende Dokumente lesen, erkennen und am richtigen Mandat ablegen, mit klaren Regeln für den Datenschutz."
 ---
 
@@ -26,6 +26,18 @@ Die App braucht die Apps [Dokumente](../dokumente/atrion_documents.md) und [KI](
 | [Eingang einrichten](eingang-einrichten.md) | **Eingang › Konfiguration** und **KI › Verwendungen** |
 
 Unter **Eingang › Verarbeiten** siehst du, was noch offen ist. Entferne den Filter **Offen** in der Suche, dann findest du alles, was je eingegangen ist, auch Abgelegtes. Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit demselben Eingang und denselben Rechten.
+
+## Woran atrion das Mandat erkennt
+
+| Im Dokument steht | atrion findet |
+|---|---|
+| Adresse, Nummer der Liegenschaft oder EGID | die Liegenschaft und ihr Mandat |
+| Nummer des Mandats | das Mandat |
+| IBAN, Kontonummer, UID oder E-Mail-Adresse des Eigentümers | das Mandat, wenn die Angabe beim Kontakt erfasst ist |
+| Name des Eigentümers, auch in anderer Reihenfolge | das Mandat; eine Person prüft es |
+| Konto oder Kundennummer aus einem früheren Dokument | das Mandat, bei dem du das frühere Dokument abgelegt hast |
+
+Führt eine Nummer zu mehreren Mandaten, sagt sie nichts mehr, und du wählst selbst.
 
 ## Einstellungen
 
@@ -54,6 +66,7 @@ Eingehende Dokumente enthalten Personendaten. atrion geht so damit um:
 - **KI nur mit deiner Freigabe.** Einen KI-Provider fragt atrion erst, wenn du ihn unter **KI › Verwendungen** für **Dokumente erkennen** wählst und er für Personendaten freigegeben ist. Ein Provider, den du nur für andere Verwendungen brauchst, erhält keine Dokumente. Gib einen Provider nur frei, wenn du mit ihm einen Vertrag zur Auftragsbearbeitung hast.
 - **Was der Provider erhält.** Den Text des Dokuments und die Liste der Dokumentarten. Deine Stammdaten schickt atrion nicht. Die Datei selbst erhält nur der Provider, den du für **Scans und Fotos lesen** gewählt hast.
 - **Was atrion festhält.** Der **Token-Verbrauch** zeigt je Aufruf Zeitpunkt, Modell, Anzahl Tokens und Dauer. Frage und Antwort speichert atrion dort nicht.
+- **Was atrion sich merkt.** Zu jedem Dokument im Eingang speichert atrion das Konto und die Kundennummer, die darin stehen. Damit findet es bei späteren Dokumenten das Mandat.
 - **Verworfenes.** Ein verworfenes Dokument liegt im Papierkorb der App **Dokumente** und wird dort nach der eingestellten Frist gelöscht.
 
 Ein Text in einem Dokument kann atrion nichts befehlen: Die KI liest nur und führt nichts aus. Übernommen wird nur, was wörtlich im Dokument steht.

@@ -43,6 +43,7 @@ Le persone con il ruolo **atrion Posta in arrivo: archiviare**. Archiviano nei m
 
 ## Note
 
+- atrion ricorda il conto e il numero cliente dei documenti che archivi. Per il documento successivo con lo stesso numero propone lo stesso mandato.
 - Se atrion ha letto male un documento, fai clic su **Riconosci di nuovo**, nel documento o nell'elenco per più documenti insieme. atrion lo legge allora più a fondo. Ciò che hai inserito tu resta.
 - Se nell'elenco selezioni anche documenti non pronti, atrion archivia solo gli altri e nomina i restanti con il motivo.
 - Vanno bene PDF, scansioni e foto in tedesco, francese e italiano. Puoi archiviare anche altri file; atrion non li legge.
