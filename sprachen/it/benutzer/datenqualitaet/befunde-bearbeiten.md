@@ -20,12 +20,9 @@ Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e
 
     ![Un risultato con Apri il record, Applica e Scartare](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546844?dnt=1&title=0&byline=0&portrait=0" title="Video: Gestire i risultati" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Note
 
+- La colonna **Prossimo passo** dice cosa fare. **Applicabile**: atrion ha esattamente una proposta sicura, basta **Applica**. **Scelta necessaria**: sono possibili più risultati; **Scegli** li mostra con la loro corrispondenza e prendi quello giusto. **Completare a mano**: non c'è una proposta, correggi tu il record. Puoi filtrare e raggruppare per questa colonna.
 - Se un'esecuzione successiva non trova più il problema, il risultato è **Risolto**. Se il problema torna, il risultato torna attivo.
 - Un risultato scartato resta scartato, anche se il controllo continua a trovare il problema. **Riattivare** lo ripristina.
 - **Applica** c'è solo quando il controllo ha una proposta, per esempio la grafia della Posta, un IDI da ZEFIX o un EGID dal REA. atrion la applica con la stessa funzione che useresti a mano e registra la modifica nella cronologia.

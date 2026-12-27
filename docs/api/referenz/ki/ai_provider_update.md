@@ -30,13 +30,14 @@ description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Ändert 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `name` | string |  | Name |
-| `kind` | string: `openai`, `anthropic`, `compatible` |  | Schnittstelle des Providers. OpenAI-kompatibel: jeder Dienst mit der OpenAI-Schnittstelle (Ollama, Qwen, eigene Server) unter einer öffentlichen HTTPS-Adresse. |
-| `url` | string |  | Adresse der API ohne / am Ende, z. B. https://api.openai.com/v1. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Schnittstelle des Providers. OpenAI-kompatibel: jeder Dienst mit der OpenAI-Schnittstelle (Mistral, Ollama, Qwen, eigene Server) unter einer öffentlichen HTTPS-Adresse. Azure Foundry: eine Ressource mit irgendeinem ihrer Modelle. |
+| `url` | string |  | Adresse der API ohne / am Ende, z. B. https://api.openai.com/v1. Bei Azure Foundry irgendeine Adresse der Ressource, z. B. https://example.services.ai.azure.com. |
 | `chat_model` | string |  | Chat-Modell |
 | `embedding_model` | string |  | Embedding-Modell |
 | `embedding_dimensions` | integer |  | Länge der Vektoren des Embedding-Modells, z. B. 1536. |
 | `speech_model` | string |  | Modell, das Texte vorliest, z. B. tts-1. |
 | `transcription_model` | string |  | Modell, das Sprache in Text umwandelt, z. B. whisper-1. |
 | `image_model` | string |  | Modell, das Bilder erzeugt oder liest, z. B. gpt-image-2. |
+| `ocr_model` | string |  | Modell von Mistral, das Scans und Fotos liest (Document AI): mistral-ocr-latest bei Mistral, bei Azure Foundry der Name der Bereitstellung, z. B. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Der Provider darf Werte aus Datensätzen erhalten. Nur mit einem Vertrag zur Auftragsbearbeitung. |
 | `sequence` | integer |  | Reihenfolge |

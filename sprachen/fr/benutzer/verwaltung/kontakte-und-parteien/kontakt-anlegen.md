@@ -20,13 +20,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Pour une personne, laissez l'interrupteur Entreprise désactivé et saisissez prénom et nom](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248459?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Créer un contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Remarques
 
 - atrion compose la formule d'appel, par exemple « Chère Nina », à partir du genre, du titre et du nom.
-- Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros dans l'onglet **Autres moyens de communication**, les autres adresses (facture, correspondance) dans l'onglet **Adresses**, les coordonnées bancaires dans l'onglet **Banque**.
+- Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros et adresses (facture, correspondance) dans l'onglet **Adresses et communication**, les coordonnées bancaires dans l'onglet **Banque**.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.

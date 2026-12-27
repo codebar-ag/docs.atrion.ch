@@ -12,17 +12,13 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; termine di ricerca, lingua, canale di notifica, e-mail, telefono e sito web a destra. Altri numeri sono nella scheda **Altri recapiti**.
+1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; termine di ricerca, lingua, canale di notifica, e-mail, telefono e sito web a destra. Altri numeri sono nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**.
 
     ![Apri Amministrazione › Contatti › Contatti e fai clic sul contatto](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 
-2. La scheda **Parti** mostra di quali parti il contatto è membro, con ruolo, quota e date.
+2. Nella scheda **Relazioni**, **Parti** mostra di quali parti il contatto è membro, con ruolo, quota e date.
 
-    ![La scheda Parti mostra di quali parti il contatto è membro](../../../assets/screenshots/kontakt-ansehen/02-parteien.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250435?dnt=1&title=0&byline=0&portrait=0" title="Video: Consultare un contatto" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Parti mostra di quali parti il contatto è membro](../../../assets/screenshots/kontakt-ansehen/02-parteien.png)
 
 ## Note
 

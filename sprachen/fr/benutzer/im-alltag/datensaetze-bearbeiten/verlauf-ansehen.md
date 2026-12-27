@@ -18,6 +18,7 @@ Toutes les personnes qui voient l'enregistrement. Tu ne vois que les champs que 
 
 ## Remarques
 
+- Sous les modifications se trouvent, repliés, **Système** (qui a créé l'enregistrement et quand) et, pour les enregistrements importés, **Import** (ancien système et ancien numéro). Un clic les ouvre.
 - Une modification apparaît dans l'historique environ une minute après l'enregistrement.
 - Si quelqu'un modifie le même enregistrement plusieurs fois en une étape, il y a une seule ligne avec la première ancienne et la dernière nouvelle valeur.
 - L'historique provient de l'[audit](../../administration/audit/audit_trail.md) et ne peut pas être modifié. Qui a le droit **Audit : Lecture** trouve toutes les entrées sous [Retracer les modifications](../../administration/audit/aenderungen-nachvollziehen.md).

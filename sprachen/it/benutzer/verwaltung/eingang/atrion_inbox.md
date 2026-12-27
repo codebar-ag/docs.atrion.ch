@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: fda0f8e
+quelle: 91c879d
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 
@@ -21,17 +21,18 @@ L'app ha bisogno delle app [Documenti](../dokumente/atrion_documents.md) e [IA](
 
 | Funzione | Dove |
 |---|---|
-| [Archiviare documenti](dokumente-ablegen.md) | **Posta in arrivo › Documenti** |
+| [Archiviare documenti](dokumente-ablegen.md) | **Posta in arrivo** e **Posta in arrivo › Elabora** |
 | [Regole della posta in arrivo](eingang-regeln.md) | **Posta in arrivo › Regole** |
 | [Configurare la posta in arrivo](eingang-einrichten.md) | **Posta in arrivo › Configurazione** e **IA › Utilizzi** |
 
-Sotto **Posta in arrivo › Tutte le voci** trovi tutto ciò che è arrivato, anche i documenti archiviati e scartati. I programmi collegati e gli assistenti IA lavorano con la stessa posta in arrivo e gli stessi diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
+Sotto **Posta in arrivo › Elabora** vedi ciò che è ancora aperto. Togli il filtro **Aperto** dalla ricerca per trovare tutto ciò che è arrivato, anche i documenti archiviati. I programmi collegati e gli assistenti IA lavorano con la stessa posta in arrivo e gli stessi diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
 
 ## Impostazioni
 
 | Impostazione | Dove | All'inizio |
 |---|---|---|
 | Provider, modello e chiamate al giorno | **IA › Utilizzi**, **Riconoscere i documenti** | nessun provider: compili tu i dati |
+| Leggere scansioni e foto | **IA › Utilizzi**, **Leggere scansioni e foto** | nessun provider: atrion le legge sul tuo server |
 | Indirizzo per e-mail e scanner | **Posta in arrivo › Configurazione** | vuoto: non arrivano e-mail |
 | Archiviare automaticamente, compito per una persona | **Posta in arrivo › Regole** | **Verificare sempre**, nessun compito |
 
@@ -49,9 +50,9 @@ Un documento nella posta in arrivo non appartiene ancora a nessun mandato. Perci
 
 I documenti in arrivo contengono dati personali. atrion li tratta così:
 
-- **Lettura sul proprio server.** Il riconoscimento del testo e il confronto con i dati di base avvengono sul tuo server. Nulla lascia atrion.
+- **Lettura sul proprio server.** Il riconoscimento del testo e il confronto con i dati di base avvengono sul tuo server. Nulla lascia atrion. Solo se scegli un provider per **Leggere scansioni e foto**, è lui a leggere scansioni e foto.
 - **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconoscere i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Un provider che ti serve solo per altri utilizzi non riceve documenti. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
-- **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia immagini, file né i tuoi dati di base.
+- **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia i tuoi dati di base. Il file stesso lo riceve solo il provider scelto per **Leggere scansioni e foto**.
 - **Cosa registra atrion.** Il **Consumo di token** mostra per ogni chiamata momento, modello, numero di token e durata. atrion non vi salva né domanda né risposta.
 - **Documenti scartati.** Un documento scartato si trova nel cestino dell'app **Documenti** e viene eliminato lì dopo il periodo impostato.
 

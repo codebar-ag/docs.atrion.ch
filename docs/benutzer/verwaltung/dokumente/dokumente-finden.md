@@ -22,6 +22,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Hinweise
 
+- In der App **Dokumente** stehen die Mandate nach ihrer Nummer geordnet, darunter ihre Liegenschaften. Dokumente, die nur zu einer Partei gehören, liegen unter **Parteien ohne Mandat**. Was noch im Eingang wartet, siehst du nur in der App **Eingang**.
 - Ein Mandat zeigt auch die Dokumente seiner Liegenschaften, eine Liegenschaft die ihrer Gebäude und Objekte.
 - Im Reiter grenzt du die Liste mit **Alle**, **Hinzugefügt** und **Erzeugt** ein.
 - Mit den Pfeiltasten gehst du zum nächsten Dokument, mit Escape schliesst du die Ansicht.

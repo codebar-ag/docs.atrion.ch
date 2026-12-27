@@ -18,6 +18,7 @@ Everyone who can see the record. You only see the fields you can also read in th
 
 ## Notes
 
+- Below the changes, collapsed, are **System** (who created the record and when) and, on imported records, **Import** (legacy system and old number). A click opens them.
 - A change appears in the history about a minute after saving.
 - If someone changes the same record several times in one step, there is one row with the first old and the last new value.
 - The history comes from the [audit](../../administration/audit/audit_trail.md) and cannot be changed. Anyone with the **Audit: Read** right finds all entries under [Tracing changes](../../administration/audit/aenderungen-nachvollziehen.md).

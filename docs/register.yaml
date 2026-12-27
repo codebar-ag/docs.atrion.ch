@@ -289,7 +289,6 @@
   - atrion_quality.view_quality_finding_list
   - atrion_quality.view_quality_finding_form
   screenshots: assets/screenshots/befunde-bearbeiten
-  vimeo: "1256545347"
 - funktion: datenqualitaet.pruefungen-einstellen
   seite: benutzer/datenqualitaet/pruefungen-einstellen
   modul: atrion
@@ -300,6 +299,13 @@
 - funktion: modul.atrion_ai
   seite: benutzer/administration/ki/atrion_ai
   modul: atrion_ai
+- funktion: ki.ki-kosten
+  seite: benutzer/administration/ki/ki-kosten
+  modul: atrion_ai
+  sichten:
+  - atrion_ai.view_ai_price_form
+  - atrion_ai.view_ai_closing_form
+  screenshots: assets/screenshots/ki-kosten
 - funktion: modul.atrion
   seite: benutzer/verwaltung/atrion
   modul: atrion
@@ -382,14 +388,12 @@
   - atrion_parties.view_atrion_contact_list
   - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-anlegen
-  vimeo: "1255159901"
 - funktion: kontakte-und-parteien.kontakt-pflegen
   seite: benutzer/verwaltung/kontakte-und-parteien/kontakt-pflegen
   modul: atrion
   sichten:
   - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-pflegen
-  vimeo: "1255159930"
 - funktion: kontakte-und-parteien.ansprechpersonen
   seite: benutzer/verwaltung/kontakte-und-parteien/ansprechpersonen
   modul: atrion
@@ -489,7 +493,6 @@
   sichten:
   - atrion_parties.view_atrion_contact_form
   screenshots: assets/screenshots/kontakt-ansehen
-  vimeo: "1255159950"
 - funktion: kontakte-und-parteien.firma-oder-person
   seite: benutzer/verwaltung/kontakte-und-parteien/firma-oder-person
   modul: partner_company_manual

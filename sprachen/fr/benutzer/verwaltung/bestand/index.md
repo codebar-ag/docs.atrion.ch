@@ -35,7 +35,7 @@ Le loyer théorique, ce que le bail nomme en plus de l'objet, et les numéros qu
 
 ## Clés
 
-L'onglet **Clés** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés** (auparavant dans l'onglet **Autres**, qui n'existe plus). Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon, ensuite avec **Modifier les données de base**.
+L'onglet **Clés et numéros** de l'objet indique la part des frais de son immeuble que l'objet supporte. atrion fournit deux clés de répartition : **Surface** et **Quote-part**. Chaque clé reprend sa valeur de l'objet : vous saisissez la surface une seule fois sous **Situation et taille**, et la **Quote-part** figure en haut de l'onglet **Clés et numéros**. Vous modifiez la quote-part à cet endroit tant que l'immeuble est en brouillon, ensuite avec **Modifier les données de base**.
 
 Le tableau indique pour chaque clé d'où vient sa valeur (**Valeur par défaut de**), la **Valeur aujourd’hui** et, sous **Dérogation**, depuis quand une dérogation s'applique. Les lignes avec dérogation sont jaunes. La barre **Part de l'immeuble** montre la part que l'objet supporte aujourd'hui, par exemple « 12.4 % de 612 m² ».
 
@@ -51,15 +51,15 @@ Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **D
 
 ## Propriété
 
-Dans l'onglet **Rapports de propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+Dans l'onglet **Propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Si la partie n'existe pas encore, choisissez dans la fenêtre un contact sous **Ou choisir un contact**, ou créez-en un ; atrion en forme la partie. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
 ## Propriété par étages
 
-Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**, la communauté des propriétaires par étages possède l'immeuble et chaque objet a en plus ses propres propriétaires. La quote-part reste sur l'objet (onglet **Clés**) ; ensemble, les quotes-parts d'un immeuble totalisent 1000 ‰.
+Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**, la communauté des propriétaires par étages possède l'immeuble et chaque objet a en plus ses propres propriétaires. La quote-part reste sur l'objet (onglet **Clés et numéros**) ; ensemble, les quotes-parts d'un immeuble totalisent 1000 ‰.
 
-**Dans l'objet**, onglet **Propriétaires** :
+**Dans l'objet**, onglet **Propriété** :
 
 - **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
@@ -67,7 +67,7 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **PPE › Propriétaires**, avec les filtres **Mandats choisis**, **Valable aujourd'hui** et **Y habite**. **PPE › Immeubles** affiche tous les immeubles en PPE avec la somme des quotes-parts et le nombre d'objets sans propriétaire ; ce qui manque encore est en jaune.
 
-**Dans l'immeuble**, onglet **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation : le propriétaire y habite, sinon le statut de l'objet, par exemple vacant. Tant que des objets n'ont pas de propriétaire, saisissez-les l'un après l'autre avec **Ajouter les propriétaires objet par objet** : **Ajouter et objet suivant** ouvre aussitôt le suivant. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
+**Dans l'immeuble**, onglet **Propriété**, sous **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation : le propriétaire y habite, sinon le statut de l'objet, par exemple vacant. Tant que des objets n'ont pas de propriétaire, saisissez-les l'un après l'autre avec **Ajouter les propriétaires objet par objet** : **Ajouter et objet suivant** ouvre aussitôt le suivant. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
 
 **Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
 
@@ -77,7 +77,7 @@ Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble sup
 
 ## Financement
 
-Dans l'onglet **Financement** de l'immeuble, vous saisissez ses hypothèques, à titre d'information seulement : atrion ne comptabilise rien. Chaque hypothèque est une ligne avec **Prêteur** (une partie, par exemple la banque), **Type** (hypothèque à taux fixe, hypothèque variable ou hypothèque SARON), **Montant**, **Taux d’intérêt (%)**, **Dès** et **Jusqu'au**, ainsi que **Délai de résiliation (mois)**, **Gage immobilier** et **Remarque**. Sous la liste figurent le total des montants et **Hypothèques aujourd’hui** : le total des hypothèques en cours aujourd'hui.
+Dans l'onglet **Finances** de l'immeuble, sous **Financement**, vous saisissez ses hypothèques, à titre d'information seulement : atrion ne comptabilise rien. Chaque hypothèque est une ligne avec **Prêteur** (une partie, par exemple la banque), **Type** (hypothèque à taux fixe, hypothèque variable ou hypothèque SARON), **Montant**, **Taux d’intérêt (%)**, **Dès** et **Jusqu'au**, ainsi que **Délai de résiliation (mois)**, **Gage immobilier** et **Remarque**. Sous la liste figurent le total des montants et **Hypothèques aujourd’hui** : le total des hypothèques en cours aujourd'hui.
 
 - Une hypothèque remboursée ou remplacée reçoit une date **Jusqu'au**. Elle reste grisée dans la liste, l'historique est ainsi conservé.
 - Le montant doit être supérieur à 0, le taux d'intérêt se situe entre -5 et 25 %, le délai de résiliation n'est pas négatif et **Jusqu'au** n'est pas antérieur à **Dès**. Sans délai de résiliation, le champ reste vide.
@@ -112,16 +112,16 @@ Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses
 |---|---|---|
 | Objet, en haut | **Position** | Gauche, milieu, droite, etc. ; elle entre dans le nom |
 | Objet, en haut | **Surface (m²)** | La surface louable ; la clé de répartition **Surface** la reprend |
-| Objet, **RegBL** | **EWID** | Identificateur fédéral de logement, de 1 à 999, au sein de l'EGID du bâtiment |
-| Objet, **RegBL** | **Numéro physique** et **Numéro administratif de logement** | Les numéros de logement tels que le RegBL les tient. Selon la règle de l'Office fédéral de la statistique, un logement réuni ou divisé reçoit un nouvel EWID et un nouveau numéro administratif |
+| Objet, **Clés et numéros** | **EWID** | Identificateur fédéral de logement, de 1 à 999, au sein de l'EGID du bâtiment |
+| Objet, **Clés et numéros** | **Numéro physique** et **Numéro administratif de logement** | Les numéros de logement tels que le RegBL les tient. Selon la règle de l'Office fédéral de la statistique, un logement réuni ou divisé reçoit un nouvel EWID et un nouveau numéro administratif |
 | Objet, **Bail** | **Désignation dans le bail** | Si le champ est vide, c'est le nom de l'objet qui vaut |
 | Objet, **Bail** | **Locaux annexes** et **Usage commun** | Les locaux que le locataire utilise seul, par exemple une cave, et ceux qu'il partage, par exemple la buanderie |
-| Objet, **Clés** | **Quote-part (‰)** | Part de la propriété par étages, en pour mille |
-| Immeuble, propriété | **Forme de propriété** | Comme au registre foncier. atrion la propose d'après les parties qui possèdent l'immeuble aujourd'hui : une partie, propriété individuelle ; plusieurs, copropriété ; une communauté héréditaire ou une société simple, propriété commune. Si le registre foncier indique autre chose, modifiez-la |
-| Immeuble, TVA | **Option effective (art. 22 LTVA)** | Les loyers sont imposés par une option effective |
-| Immeuble, TVA | **Option pour tout l'immeuble (100 %)** | L'option vaut pour tous les objets, la part d'impôt préalable est de 100 % |
-| **Import** | **Source d'import**, **Ancien numéro**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. L'onglet n'apparaît que pour les enregistrements importés |
-| **Système** | ID, création et modification | Qui a créé l'enregistrement et qui l'a modifié en dernier, et quand |
+| Objet, **Clés et numéros** | **Quote-part (‰)** | Part de la propriété par étages, en pour mille |
+| Immeuble, **Propriété** | **Forme de propriété** | Comme au registre foncier. atrion la propose d'après les parties qui possèdent l'immeuble aujourd'hui : une partie, propriété individuelle ; plusieurs, copropriété ; une communauté héréditaire ou une société simple, propriété commune. Si le registre foncier indique autre chose, modifiez-la |
+| Immeuble, **Finances** | **Option effective (art. 22 LTVA)** | Les loyers sont imposés par une option effective |
+| Immeuble, **Finances** | **Option pour tout l'immeuble (100 %)** | L'option vaut pour tous les objets, la part d'impôt préalable est de 100 % |
+| **Historique**, **Import** | **Source d'import**, **Ancien numéro**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. La section est repliée sous les modifications, seulement pour les enregistrements importés |
+| **Historique**, **Système** | ID, création et modification | Qui a créé l'enregistrement et qui l'a modifié en dernier, et quand |
 | **Historique** | | Chaque modification avec la personne, le canal, la valeur avant et après, la plus récente en premier. Une modification apparaît environ une minute après l'enregistrement |
 
 ## Statut

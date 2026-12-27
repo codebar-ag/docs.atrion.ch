@@ -12,7 +12,7 @@ For the AI, people with the role **atrion Administrator**. For the e-mail addres
 
 ## Steps
 
-1. Open **AI › Uses** and choose **Recognise documents**. Choose the **Provider** and the **Model**. Only providers that may receive personal data are offered. **Calls per day** limits how often atrion asks it.
+1. Open **AI › Uses** and choose **Recognise documents**. Choose the **Provider** and the **Model**. Only providers that may receive personal data are offered. **Calls per day** limits how often atrion asks it. If many poor scans or photos come in, also choose a provider with an OCR model for **Read scans and photos**; it then receives the file.
 
     ![The use Recognise documents](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 

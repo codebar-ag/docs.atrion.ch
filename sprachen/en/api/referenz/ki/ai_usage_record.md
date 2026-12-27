@@ -8,7 +8,7 @@ description: "atrion API ai_usage_record (POST /op/ai_usage.record): Logs one ca
 
 `POST /api/atrion/v1/op/ai_usage.record`
 
-Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about. atrion removes keys and tokens from the texts, cuts them and empties them after the days set in AI › Settings (or keeps only the counts). Only atrion Administrator, the same right as ai_use.credentials.
+Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about. atrion removes keys and tokens from the texts, cuts them and empties them after the days set in AI › Settings (or keeps only the counts). The costs follow from the price list of atrion. Only atrion Administrator, the same right as ai_use.credentials.
 
 | Property | Value |
 |---|---|
@@ -31,7 +31,10 @@ Logs one call of an AI provider a client made itself: use, provider, model and t
 | `provider` | uuid | yes | Id of the provider that was called, as ai_use.credentials gave it. |
 | `model` | string | yes | The model that answered. |
 | `input_tokens` | integer | yes | Tokens of the question, cached ones included, as the provider counted them. |
+| `cache_read_tokens` | integer |  | Part of input_tokens the provider read from its cache (OpenAI: cached_tokens, Anthropic: cache_read_input_tokens); they have a price of their own. |
+| `cache_write_tokens` | integer |  | Part of input_tokens the provider wrote to its cache (OpenAI: cache_write_tokens, Anthropic: cache_creation_input_tokens). |
 | `output_tokens` | integer |  | Tokens of the answer (thinking included); 0 for an embedding. |
+| `pages` | integer |  | Pages the provider read, for a model that charges per page (Mistral OCR: pages_processed). |
 | `called_at` | date-time |  | When the provider was called (ISO 8601); empty: now. |
 | `source` | string |  | The app or function that called, e.g. importer. |
 | `status` | string: `ok`, `error` |  | ok: the provider answered; error: it did not (an error status, no answer, a timeout). |

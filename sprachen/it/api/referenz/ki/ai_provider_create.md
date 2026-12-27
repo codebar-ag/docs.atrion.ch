@@ -30,13 +30,14 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 |---|---|---|---|
 | `api_key` | string |  | Chiave del provider, solo in ingresso: viene salvata cifrata e non è più mostrata. |
 | `name` | string | sì | Nome |
-| `kind` | string: `openai`, `anthropic`, `compatible` |  | Interfaccia del provider. Compatibile con OpenAI: ogni servizio con l'interfaccia OpenAI (Ollama, Qwen, server propri) a un indirizzo HTTPS pubblico. |
-| `url` | string |  | Indirizzo dell'API senza / alla fine, p. es. https://api.openai.com/v1. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interfaccia del provider. Compatibile con OpenAI: qualsiasi servizio con l'interfaccia di OpenAI (Mistral, Ollama, Qwen, server propri) a un indirizzo HTTPS pubblico. Azure Foundry: una risorsa con uno qualsiasi dei suoi modelli. |
+| `url` | string |  | Indirizzo dell'API senza / alla fine, p. es. https://api.openai.com/v1. Per Azure Foundry un qualsiasi indirizzo della risorsa, p. es. https://example.services.ai.azure.com. |
 | `chat_model` | string |  | Modello di chat |
 | `embedding_model` | string |  | Modello di embedding |
 | `embedding_dimensions` | integer |  | Lunghezza dei vettori del modello di embedding, p. es. 1536. |
 | `speech_model` | string |  | Modello che legge testi ad alta voce, p. es. tts-1. |
 | `transcription_model` | string |  | Modello che trasforma il parlato in testo, p. es. whisper-1. |
 | `image_model` | string |  | Modello che crea o legge immagini, p. es. gpt-image-2. |
+| `ocr_model` | string |  | Modello di Mistral che legge scansioni e foto (Document AI): mistral-ocr-latest presso Mistral, presso Azure Foundry il nome della distribuzione, p. es. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Il provider può ricevere valori dei record. Solo con un contratto per il trattamento dei dati su incarico. |
 | `sequence` | integer |  | Sequenza |

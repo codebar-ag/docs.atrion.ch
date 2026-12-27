@@ -8,7 +8,7 @@ description: "atrion API ai_usage_record (POST /op/ai_usage.record): Protokollie
 
 `POST /api/atrion/v1/op/ai_usage.record`
 
-Protokolliert einen Aufruf eines KI-Providers, den ein Client selbst gemacht hat: Verwendung, Provider, Modell und die Tokens von Frage und Antwort, dazu, falls der Client sie schickt, Status, Dauer, Frage, Antwort, Fehler und den Datensatz, um den es ging. atrion entfernt Schlüssel und Tokens aus den Texten, kürzt sie und leert sie nach den Tagen unter KI › Einstellungen (oder behält nur die Zahlen). Nur atrion Administrator, dasselbe Recht wie bei ai_use.credentials.
+Protokolliert einen Aufruf eines KI-Providers, den ein Client selbst gemacht hat: Verwendung, Provider, Modell und die Tokens von Frage und Antwort, dazu, falls der Client sie schickt, Status, Dauer, Frage, Antwort, Fehler und den Datensatz, um den es ging. atrion entfernt Schlüssel und Tokens aus den Texten, kürzt sie und leert sie nach den Tagen unter KI › Einstellungen (oder behält nur die Zahlen). Die Kosten ergeben sich aus der Preisliste von atrion. Nur atrion Administrator, dasselbe Recht wie bei ai_use.credentials.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -31,7 +31,10 @@ Protokolliert einen Aufruf eines KI-Providers, den ein Client selbst gemacht hat
 | `provider` | uuid | ja | Id des aufgerufenen Providers, wie ai_use.credentials sie gab. |
 | `model` | string | ja | Das Modell, das geantwortet hat. |
 | `input_tokens` | integer | ja | Tokens der Frage, auch zwischengespeicherte, wie der Provider sie gezählt hat. |
+| `cache_read_tokens` | integer |  | Teil von input_tokens, den der Provider aus seinem Cache gelesen hat (OpenAI: cached_tokens, Anthropic: cache_read_input_tokens); er hat einen eigenen Preis. |
+| `cache_write_tokens` | integer |  | Teil von input_tokens, den der Provider in seinen Cache geschrieben hat (OpenAI: cache_write_tokens, Anthropic: cache_creation_input_tokens). |
 | `output_tokens` | integer |  | Tokens der Antwort (Denken inbegriffen); 0 bei einem Embedding. |
+| `pages` | integer |  | Seiten, die der Provider gelesen hat, bei einem Modell mit Preis je Seite (Mistral OCR: pages_processed). |
 | `called_at` | date-time |  | Wann der Provider aufgerufen wurde (ISO 8601); leer: jetzt. |
 | `source` | string |  | App oder Funktion, die aufgerufen hat, z. B. importer. |
 | `status` | string: `ok`, `error` |  | ok: Der Provider hat geantwortet; error: Er hat nicht geantwortet (Fehlerstatus, keine Antwort, Zeitüberschreitung). |

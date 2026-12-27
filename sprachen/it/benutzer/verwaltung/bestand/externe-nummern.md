@@ -4,7 +4,7 @@ description: "Numeri esterni di un oggetto in atrion: numeri della ditta di lett
 
 # Numeri esterni di un oggetto
 
-Nella scheda **Numeri esterni** di un oggetto tieni i numeri che altri danno all'oggetto, ad esempio la ditta di lettura dei contatori, l'azienda elettrica o la presa in fibra ottica (OTO-ID).
+Sotto **Numeri esterni** nella scheda **Chiavi e numeri** di un oggetto tieni i numeri che altri danno all'oggetto, ad esempio la ditta di lettura dei contatori, l'azienda elettrica o la presa in fibra ottica (OTO-ID).
 
 ## Chi può farlo
 
@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri l'oggetto sotto **Amministrazione › Patrimonio immobiliare › Oggetti** e scegli la scheda **Numeri esterni**.
+1. Apri l'oggetto sotto **Amministrazione › Patrimonio immobiliare › Oggetti** e scegli la scheda **Chiavi e numeri**. I **Numeri esterni** sono in basso.
 
-    ![Scheda Numeri esterni di un oggetto](../../../assets/screenshots/externe-nummern/01-reiter.png)
+    ![Numeri esterni di un oggetto](../../../assets/screenshots/externe-nummern/01-reiter.png)
 
 2. Fai clic su **Aggiungi riga**. Sotto **Fornitore** scegli chi ha assegnato il numero, poi il **Tipo** (lettura contatori, elettricità, gas, acqua o fibra ottica (OTO)), inserisci il **Numero** e la data **Dal**. Salva con **Salva**.
 

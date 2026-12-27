@@ -3253,18 +3253,20 @@
              },
              "kind": {
               "title": "Kind",
-              "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+              "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "openai",
                  "anthropic",
+                 "azure",
                  "compatible"
                 ],
                 "x-atrion-labels": {
                  "openai": "OpenAI",
                  "anthropic": "Anthropic",
+                 "azure": "Azure Foundry",
                  "compatible": "OpenAI-compatible"
                 }
                },
@@ -3275,7 +3277,7 @@
              },
              "url": {
               "title": "Address",
-              "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+              "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
               "anyOf": [
                {
                 "type": "string",
@@ -3355,6 +3357,19 @@
              "image_model": {
               "title": "Image model",
               "description": "Model that creates or reads images, e.g. gpt-image-2.",
+              "anyOf": [
+               {
+                "type": "string",
+                "maxLength": 100
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "ocr_model": {
+              "title": "OCR model",
+              "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
               "anyOf": [
                {
                 "type": "string",
@@ -3521,6 +3536,7 @@
              "speech_model",
              "transcription_model",
              "image_model",
+             "ocr_model",
              "personal_data_allowed",
              "status",
              "checked_at",
@@ -3635,21 +3651,23 @@
           "enum": [
            "openai",
            "anthropic",
+           "azure",
            "compatible"
           ],
           "x-atrion-labels": {
            "openai": "OpenAI",
            "anthropic": "Anthropic",
+           "azure": "Azure Foundry",
            "compatible": "OpenAI-compatible"
           },
           "title": "Kind",
-          "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address."
+          "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models."
          },
          "url": {
           "type": "string",
           "maxLength": 2048,
           "title": "Address",
-          "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1."
+          "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com."
          },
          "chat_model": {
           "type": "string",
@@ -3687,6 +3705,12 @@
           "maxLength": 100,
           "title": "Image model",
           "description": "Model that creates or reads images, e.g. gpt-image-2."
+         },
+         "ocr_model": {
+          "type": "string",
+          "maxLength": 100,
+          "title": "OCR model",
+          "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512."
          },
          "personal_data_allowed": {
           "type": "boolean",
@@ -3769,18 +3793,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -3791,7 +3817,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -3871,6 +3897,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -4037,6 +4076,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -4158,18 +4198,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -4180,7 +4222,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -4260,6 +4302,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -4426,6 +4481,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -4508,21 +4564,23 @@
           "enum": [
            "openai",
            "anthropic",
+           "azure",
            "compatible"
           ],
           "x-atrion-labels": {
            "openai": "OpenAI",
            "anthropic": "Anthropic",
+           "azure": "Azure Foundry",
            "compatible": "OpenAI-compatible"
           },
           "title": "Kind",
-          "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address."
+          "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models."
          },
          "url": {
           "type": "string",
           "maxLength": 2048,
           "title": "Address",
-          "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1."
+          "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com."
          },
          "chat_model": {
           "type": "string",
@@ -4560,6 +4618,12 @@
           "maxLength": 100,
           "title": "Image model",
           "description": "Model that creates or reads images, e.g. gpt-image-2."
+         },
+         "ocr_model": {
+          "type": "string",
+          "maxLength": 100,
+          "title": "OCR model",
+          "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512."
          },
          "personal_data_allowed": {
           "type": "boolean",
@@ -4651,18 +4715,20 @@
             },
             "kind": {
              "title": "Kind",
-             "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+             "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
              "anyOf": [
               {
                "type": "string",
                "enum": [
                 "openai",
                 "anthropic",
+                "azure",
                 "compatible"
                ],
                "x-atrion-labels": {
                 "openai": "OpenAI",
                 "anthropic": "Anthropic",
+                "azure": "Azure Foundry",
                 "compatible": "OpenAI-compatible"
                }
               },
@@ -4673,7 +4739,7 @@
             },
             "url": {
              "title": "Address",
-             "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+             "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
              "anyOf": [
               {
                "type": "string",
@@ -4753,6 +4819,19 @@
             "image_model": {
              "title": "Image model",
              "description": "Model that creates or reads images, e.g. gpt-image-2.",
+             "anyOf": [
+              {
+               "type": "string",
+               "maxLength": 100
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "ocr_model": {
+             "title": "OCR model",
+             "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
              "anyOf": [
               {
                "type": "string",
@@ -4919,6 +4998,7 @@
             "speech_model",
             "transcription_model",
             "image_model",
+            "ocr_model",
             "personal_data_allowed",
             "status",
             "checked_at",
@@ -5045,18 +5125,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -5067,7 +5149,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -5147,6 +5229,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -5313,6 +5408,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -5434,18 +5530,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -5456,7 +5554,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -5536,6 +5634,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -5702,6 +5813,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -5823,18 +5935,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -5845,7 +5959,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -5925,6 +6039,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -6091,6 +6218,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -6234,18 +6362,20 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address.",
+           "description": "Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "OpenAI",
               "anthropic": "Anthropic",
+              "azure": "Azure Foundry",
               "compatible": "OpenAI-compatible"
              }
             },
@@ -6256,7 +6386,7 @@
           },
           "url": {
            "title": "Address",
-           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1.",
+           "description": "Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com.",
            "anyOf": [
             {
              "type": "string",
@@ -6336,6 +6466,19 @@
           "image_model": {
            "title": "Image model",
            "description": "Model that creates or reads images, e.g. gpt-image-2.",
+           "anyOf": [
+            {
+             "type": "string",
+             "maxLength": 100
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "ocr_model": {
+           "title": "OCR model",
+           "description": "Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512.",
            "anyOf": [
             {
              "type": "string",
@@ -6502,6 +6645,7 @@
           "speech_model",
           "transcription_model",
           "image_model",
+          "ocr_model",
           "personal_data_allowed",
           "status",
           "checked_at",
@@ -6619,6 +6763,24 @@
       "description": "Filter on model; other operators as filter[model][<operator>]: =. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[day]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on day; other operators as filter[day][<operator>]: >=, <. Several values for 'in' separated by commas."
+     },
+     {
+      "name": "filter[cost_state]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on cost_state; other operators as filter[cost_state][<operator>]: =. Several values for 'in' separated by commas."
+     },
+     {
       "name": "filter[user]",
       "in": "query",
       "required": false,
@@ -6684,6 +6846,8 @@
         "-called_at",
         "total_tokens",
         "-total_tokens",
+        "day",
+        "-day",
         "duration_ms",
         "-duration_ms",
         "id",
@@ -6694,6 +6858,8 @@
         "-called_at": "-called_at",
         "total_tokens": "total_tokens",
         "-total_tokens": "-total_tokens",
+        "day": "day",
+        "-day": "-day",
         "duration_ms": "duration_ms",
         "-duration_ms": "-duration_ms",
         "id": "id",
@@ -6789,17 +6955,19 @@
              },
              "kind": {
               "title": "Kind",
-              "description": "Chat: questions and answers. Embedding: texts as vectors.",
+              "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "chat",
-                 "embedding"
+                 "embedding",
+                 "ocr"
                 ],
                 "x-atrion-labels": {
                  "chat": "Chat",
-                 "embedding": "Embedding"
+                 "embedding": "Embedding",
+                 "ocr": "Text recognition"
                 }
                },
                {
@@ -6863,9 +7031,51 @@
                }
               ]
              },
+             "cache_read_tokens": {
+              "title": "Tokens read from the cache",
+              "description": "Part of the input tokens, with a price of their own.",
+              "anyOf": [
+               {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "cache_write_tokens": {
+              "title": "Tokens written to the cache",
+              "description": "Part of the input tokens, with a price of their own.",
+              "anyOf": [
+               {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "output_tokens": {
               "title": "Output tokens",
               "description": "Output tokens",
+              "anyOf": [
+               {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "pages": {
+              "title": "Pages",
+              "description": "Pages of documents a provider read.",
               "anyOf": [
                {
                 "type": "integer",
@@ -6885,6 +7095,39 @@
                 "type": "integer",
                 "minimum": -2147483648,
                 "maximum": 2147483647
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "day": {
+              "title": "Billing day",
+              "description": "Day of the call in Switzerland. A call reported after its month was closed counts in the next open month.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "cost_state": {
+              "title": "Costs",
+              "description": "No price: the price list has none for the provider, model and day.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "priced",
+                 "missing"
+                ],
+                "x-atrion-labels": {
+                 "priced": "Calculated",
+                 "missing": "No price"
+                }
                },
                {
                 "type": "null"
@@ -7035,6 +7278,39 @@
               "title": "Content removed",
               "description": "Content removed"
              },
+             "purchase_cost": {
+              "description": "What the provider charges for the call in CHF, without the markup; null without a price.",
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "markup_percent": {
+              "description": "Markup on the price of the provider in percent, of the price the call was calculated with; null without a price.",
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "cost": {
+              "description": "Costs of the call in CHF with the markup, fixed when it was made; null when the price list has no price for its model (cost_state missing).",
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "record_id": {
               "description": "Id of the record the call was about: its UUID, or the number of an entry of a Swiss register.",
               "anyOf": [
@@ -7054,8 +7330,13 @@
              "provider",
              "model",
              "input_tokens",
+             "cache_read_tokens",
+             "cache_write_tokens",
              "output_tokens",
+             "pages",
              "total_tokens",
+             "day",
+             "cost_state",
              "user",
              "client",
              "source",
@@ -7220,17 +7501,19 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Chat: questions and answers. Embedding: texts as vectors.",
+           "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "chat",
-              "embedding"
+              "embedding",
+              "ocr"
              ],
              "x-atrion-labels": {
               "chat": "Chat",
-              "embedding": "Embedding"
+              "embedding": "Embedding",
+              "ocr": "Text recognition"
              }
             },
             {
@@ -7294,9 +7577,51 @@
             }
            ]
           },
+          "cache_read_tokens": {
+           "title": "Tokens read from the cache",
+           "description": "Part of the input tokens, with a price of their own.",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cache_write_tokens": {
+           "title": "Tokens written to the cache",
+           "description": "Part of the input tokens, with a price of their own.",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "output_tokens": {
            "title": "Output tokens",
            "description": "Output tokens",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "pages": {
+           "title": "Pages",
+           "description": "Pages of documents a provider read.",
            "anyOf": [
             {
              "type": "integer",
@@ -7316,6 +7641,39 @@
              "type": "integer",
              "minimum": -2147483648,
              "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "day": {
+           "title": "Billing day",
+           "description": "Day of the call in Switzerland. A call reported after its month was closed counts in the next open month.",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cost_state": {
+           "title": "Costs",
+           "description": "No price: the price list has none for the provider, model and day.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "priced",
+              "missing"
+             ],
+             "x-atrion-labels": {
+              "priced": "Calculated",
+              "missing": "No price"
+             }
             },
             {
              "type": "null"
@@ -7466,6 +7824,39 @@
            "title": "Content removed",
            "description": "Content removed"
           },
+          "purchase_cost": {
+           "description": "What the provider charges for the call in CHF, without the markup; null without a price.",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "markup_percent": {
+           "description": "Markup on the price of the provider in percent, of the price the call was calculated with; null without a price.",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cost": {
+           "description": "Costs of the call in CHF with the markup, fixed when it was made; null when the price list has no price for its model (cost_state missing).",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "record_id": {
            "description": "Id of the record the call was about: its UUID, or the number of an entry of a Swiss register.",
            "anyOf": [
@@ -7485,8 +7876,13 @@
           "provider",
           "model",
           "input_tokens",
+          "cache_read_tokens",
+          "cache_write_tokens",
           "output_tokens",
+          "pages",
           "total_tokens",
+          "day",
+          "cost_state",
           "user",
           "client",
           "source",
@@ -7704,17 +8100,19 @@
              },
              "kind": {
               "title": "Kind",
-              "description": "Chat: questions and answers. Embedding: texts as vectors.",
+              "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "chat",
-                 "embedding"
+                 "embedding",
+                 "ocr"
                 ],
                 "x-atrion-labels": {
                  "chat": "Chat",
-                 "embedding": "Embedding"
+                 "embedding": "Embedding",
+                 "ocr": "Text recognition"
                 }
                },
                {
@@ -7812,7 +8210,7 @@
              },
              "ready": {
               "type": "boolean",
-              "title": "Ready",
+              "title": "Ready to use",
               "description": "On, a provider chosen and reachable, a model and, where needed, a key."
              },
              "not_ready_reason": {
@@ -8044,17 +8442,19 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Chat: questions and answers. Embedding: texts as vectors.",
+           "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "chat",
-              "embedding"
+              "embedding",
+              "ocr"
              ],
              "x-atrion-labels": {
               "chat": "Chat",
-              "embedding": "Embedding"
+              "embedding": "Embedding",
+              "ocr": "Text recognition"
              }
             },
             {
@@ -8152,7 +8552,7 @@
           },
           "ready": {
            "type": "boolean",
-           "title": "Ready",
+           "title": "Ready to use",
            "description": "On, a provider chosen and reachable, a model and, where needed, a key."
           },
           "not_ready_reason": {
@@ -8421,17 +8821,19 @@
             },
             "kind": {
              "title": "Kind",
-             "description": "Chat: questions and answers. Embedding: texts as vectors.",
+             "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
              "anyOf": [
               {
                "type": "string",
                "enum": [
                 "chat",
-                "embedding"
+                "embedding",
+                "ocr"
                ],
                "x-atrion-labels": {
                 "chat": "Chat",
-                "embedding": "Embedding"
+                "embedding": "Embedding",
+                "ocr": "Text recognition"
                }
               },
               {
@@ -8529,7 +8931,7 @@
             },
             "ready": {
              "type": "boolean",
-             "title": "Ready",
+             "title": "Ready to use",
              "description": "On, a provider chosen and reachable, a model and, where needed, a key."
             },
             "not_ready_reason": {
@@ -39322,6 +39724,15 @@
       "description": "Filter on state; other operators as filter[state][<operator>]: =, in. Several values for 'in' separated by commas."
      },
      {
+      "name": "filter[status]",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter on status; other operators as filter[status][<operator>]: =, in. Several values for 'in' separated by commas."
+     },
+     {
       "name": "filter[source]",
       "in": "query",
       "required": false,
@@ -39441,6 +39852,8 @@
         "-name",
         "state",
         "-state",
+        "status",
+        "-status",
         "date",
         "-date",
         "filed_at",
@@ -39455,6 +39868,8 @@
         "-name": "-name",
         "state": "state",
         "-state": "-state",
+        "status": "status",
+        "-status": "-status",
         "date": "date",
         "-date": "-date",
         "filed_at": "filed_at",
@@ -39535,7 +39950,7 @@
               ]
              },
              "state": {
-              "title": "Status",
+              "title": "State of the work",
               "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
               "anyOf": [
                {
@@ -39550,6 +39965,30 @@
                  "processing": "In progress",
                  "check": "To check",
                  "failed": "Error",
+                 "filed": "Filed"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "status": {
+              "title": "Status",
+              "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+              "anyOf": [
+               {
+                "type": "string",
+                "enum": [
+                 "processing",
+                 "ready",
+                 "check",
+                 "filed"
+                ],
+                "x-atrion-labels": {
+                 "processing": "In progress",
+                 "ready": "Ready",
+                 "check": "To check",
                  "filed": "Filed"
                 }
                },
@@ -39938,6 +40377,18 @@
                }
               ]
              },
+             "reading_model": {
+              "title": "Read by",
+              "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
              "ai_model": {
               "title": "Recognised by",
               "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -40108,6 +40559,7 @@
              "name",
              "file_name",
              "state",
+             "status",
              "source",
              "sender_email",
              "subject",
@@ -40125,6 +40577,7 @@
              "date",
              "valid_until",
              "new_version_of",
+             "reading_model",
              "ai_model",
              "filing",
              "corrected",
@@ -40308,7 +40761,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -40323,6 +40776,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -40711,6 +41188,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -40881,6 +41370,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -40898,6 +41388,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -41027,7 +41518,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -41042,6 +41533,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -41430,6 +41945,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -41600,6 +42127,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -41617,6 +42145,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -41931,7 +42460,7 @@
              ]
             },
             "state": {
-             "title": "Status",
+             "title": "State of the work",
              "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
              "anyOf": [
               {
@@ -41946,6 +42475,30 @@
                 "processing": "In progress",
                 "check": "To check",
                 "failed": "Error",
+                "filed": "Filed"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
+            "status": {
+             "title": "Status",
+             "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+             "anyOf": [
+              {
+               "type": "string",
+               "enum": [
+                "processing",
+                "ready",
+                "check",
+                "filed"
+               ],
+               "x-atrion-labels": {
+                "processing": "In progress",
+                "ready": "Ready",
+                "check": "To check",
                 "filed": "Filed"
                }
               },
@@ -42334,6 +42887,18 @@
               }
              ]
             },
+            "reading_model": {
+             "title": "Read by",
+             "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ]
+            },
             "ai_model": {
              "title": "Recognised by",
              "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -42504,6 +43069,7 @@
             "name",
             "file_name",
             "state",
+            "status",
             "source",
             "sender_email",
             "subject",
@@ -42521,6 +43087,7 @@
             "date",
             "valid_until",
             "new_version_of",
+            "reading_model",
             "ai_model",
             "filing",
             "corrected",
@@ -42655,7 +43222,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -42670,6 +43237,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -43058,6 +43649,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -43228,6 +43831,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -43245,6 +43849,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -43374,7 +43979,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -43389,6 +43994,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -43777,6 +44406,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -43947,6 +44588,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -43964,6 +44606,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -44013,8 +44656,8 @@
   "/inbox_entries/{id}/retry": {
    "post": {
     "operationId": "inbox_entry_retry",
-    "summary": "Reads and recognises a document of the inbox once more in the background, for example after an error.",
-    "description": "Reads and recognises a document of the inbox once more in the background, for example after an error. Data already given stay.",
+    "summary": "Reads and recognises a document of the inbox once more in the background, more thoroughly than the first time: after an error or when its text or data are wrong.",
+    "description": "Reads and recognises a document of the inbox once more in the background, more thoroughly than the first time: after an error or when its text or data are wrong. Data already given stay.",
     "tags": [
      "inbox_entry"
     ],
@@ -44093,7 +44736,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -44108,6 +44751,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -44496,6 +45163,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -44666,6 +45345,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -44683,6 +45363,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -44812,7 +45493,7 @@
            ]
           },
           "state": {
-           "title": "Status",
+           "title": "State of the work",
            "description": "processing: atrion reads it; check: a person files it; failed: retry or file by hand; filed: it is a document of its records.",
            "anyOf": [
             {
@@ -44827,6 +45508,30 @@
               "processing": "In progress",
               "check": "To check",
               "failed": "Error",
+              "filed": "Filed"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "status": {
+           "title": "Status",
+           "description": "What a person sees: processing; ready: nothing is missing or in doubt, inbox_entry.file files it; check: a person looks at it, after an error too; filed.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "processing",
+              "ready",
+              "check",
+              "filed"
+             ],
+             "x-atrion-labels": {
+              "processing": "In progress",
+              "ready": "Ready",
+              "check": "To check",
               "filed": "Filed"
              }
             },
@@ -45215,6 +45920,18 @@
             }
            ]
           },
+          "reading_model": {
+           "title": "Read by",
+           "description": "Model of the AI provider that read the scan; empty: atrion read it itself.",
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "ai_model": {
            "title": "Recognised by",
            "description": "Model of the AI provider that recognised the data; empty: none did.",
@@ -45385,6 +46102,7 @@
           "name",
           "file_name",
           "state",
+          "status",
           "source",
           "sender_email",
           "subject",
@@ -45402,6 +46120,7 @@
           "date",
           "valid_until",
           "new_version_of",
+          "reading_model",
           "ai_model",
           "filing",
           "corrected",
@@ -73411,7 +74130,7 @@
    "post": {
     "operationId": "ai_usage_record",
     "summary": "Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about.",
-    "description": "Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about. atrion removes keys and tokens from the texts, cuts them and empties them after the days set in AI › Settings (or keeps only the counts). Only atrion Administrator, the same right as ai_use.credentials.",
+    "description": "Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about. atrion removes keys and tokens from the texts, cuts them and empties them after the days set in AI › Settings (or keeps only the counts). The costs follow from the price list of atrion. Only atrion Administrator, the same right as ai_use.credentials.",
     "tags": [
      "ai_usage"
     ],
@@ -73447,11 +74166,32 @@
           "maximum": 2000000000,
           "description": "Tokens of the question, cached ones included, as the provider counted them."
          },
+         "cache_read_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000000,
+          "description": "Part of input_tokens the provider read from its cache (OpenAI: cached_tokens, Anthropic: cache_read_input_tokens); they have a price of their own.",
+          "default": 0
+         },
+         "cache_write_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000000,
+          "description": "Part of input_tokens the provider wrote to its cache (OpenAI: cache_write_tokens, Anthropic: cache_creation_input_tokens).",
+          "default": 0
+         },
          "output_tokens": {
           "type": "integer",
           "minimum": 0,
           "maximum": 2000000000,
           "description": "Tokens of the answer (thinking included); 0 for an embedding.",
+          "default": 0
+         },
+         "pages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000000,
+          "description": "Pages the provider read, for a model that charges per page (Mistral OCR: pages_processed).",
           "default": 0
          },
          "called_at": {
@@ -73608,17 +74348,19 @@
           },
           "kind": {
            "title": "Kind",
-           "description": "Chat: questions and answers. Embedding: texts as vectors.",
+           "description": "Chat: questions and answers. Embedding: texts as vectors. Text recognition: the text of scans and photos.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "chat",
-              "embedding"
+              "embedding",
+              "ocr"
              ],
              "x-atrion-labels": {
               "chat": "Chat",
-              "embedding": "Embedding"
+              "embedding": "Embedding",
+              "ocr": "Text recognition"
              }
             },
             {
@@ -73682,9 +74424,51 @@
             }
            ]
           },
+          "cache_read_tokens": {
+           "title": "Tokens read from the cache",
+           "description": "Part of the input tokens, with a price of their own.",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cache_write_tokens": {
+           "title": "Tokens written to the cache",
+           "description": "Part of the input tokens, with a price of their own.",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "output_tokens": {
            "title": "Output tokens",
            "description": "Output tokens",
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -2147483648,
+             "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "pages": {
+           "title": "Pages",
+           "description": "Pages of documents a provider read.",
            "anyOf": [
             {
              "type": "integer",
@@ -73704,6 +74488,39 @@
              "type": "integer",
              "minimum": -2147483648,
              "maximum": 2147483647
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "day": {
+           "title": "Billing day",
+           "description": "Day of the call in Switzerland. A call reported after its month was closed counts in the next open month.",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cost_state": {
+           "title": "Costs",
+           "description": "No price: the price list has none for the provider, model and day.",
+           "anyOf": [
+            {
+             "type": "string",
+             "enum": [
+              "priced",
+              "missing"
+             ],
+             "x-atrion-labels": {
+              "priced": "Calculated",
+              "missing": "No price"
+             }
             },
             {
              "type": "null"
@@ -73854,6 +74671,39 @@
            "title": "Content removed",
            "description": "Content removed"
           },
+          "purchase_cost": {
+           "description": "What the provider charges for the call in CHF, without the markup; null without a price.",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "markup_percent": {
+           "description": "Markup on the price of the provider in percent, of the price the call was calculated with; null without a price.",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "cost": {
+           "description": "Costs of the call in CHF with the markup, fixed when it was made; null when the price list has no price for its model (cost_state missing).",
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
           "record_id": {
            "description": "Id of the record the call was about: its UUID, or the number of an entry of a Swiss register.",
            "anyOf": [
@@ -73873,8 +74723,13 @@
           "provider",
           "model",
           "input_tokens",
+          "cache_read_tokens",
+          "cache_write_tokens",
           "output_tokens",
+          "pages",
           "total_tokens",
+          "day",
+          "cost_state",
           "user",
           "client",
           "source",
@@ -74005,14 +74860,16 @@
              "enum": [
               "openai",
               "anthropic",
+              "azure",
               "compatible"
              ],
              "x-atrion-labels": {
               "openai": "openai",
               "anthropic": "anthropic",
+              "azure": "azure",
               "compatible": "compatible"
              },
-             "description": "Interface of the provider."
+             "description": "Interface of the provider at url. A resource of Azure Foundry gives compatible or, for Claude, anthropic."
             },
             "url": {
              "type": "string",

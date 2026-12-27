@@ -8,7 +8,7 @@ description: "atrion API ai_usage_record (POST /op/ai_usage.record): Enregistre 
 
 `POST /api/atrion/v1/op/ai_usage.record`
 
-Enregistre un appel d'un fournisseur d'IA fait par un client lui-même : utilisation, fournisseur, modèle et jetons de la question et de la réponse, ainsi que, si le client les envoie, statut, durée, question, réponse, erreur et l'enregistrement concerné. atrion supprime les clés et jetons des textes, les raccourcit et les vide après le nombre de jours défini sous IA › Paramètres (ou ne garde que les nombres). Uniquement atrion Administrator, le même droit que pour ai_use.credentials.
+Enregistre un appel d'un fournisseur d'IA fait par un client lui-même : utilisation, fournisseur, modèle et jetons de la question et de la réponse, ainsi que, si le client les envoie, statut, durée, question, réponse, erreur et l'enregistrement concerné. atrion supprime les clés et jetons des textes, les raccourcit et les vide après le nombre de jours défini sous IA › Paramètres (ou ne garde que les nombres). Les coûts découlent de la liste des prix d'atrion. Seulement atrion Administrator, le même droit que pour ai_use.credentials.
 
 | Propriété | Valeur |
 |---|---|
@@ -31,7 +31,10 @@ Enregistre un appel d'un fournisseur d'IA fait par un client lui-même : utilisa
 | `provider` | uuid | oui | Id du fournisseur appelé, tel que donné par ai_use.credentials. |
 | `model` | string | oui | Le modèle qui a répondu. |
 | `input_tokens` | integer | oui | Jetons de la question, y compris ceux du cache, tels que comptés par le fournisseur. |
+| `cache_read_tokens` | integer |  | Partie de input_tokens que le fournisseur a lue dans son cache (OpenAI : cached_tokens, Anthropic : cache_read_input_tokens) ; elle a son propre prix. |
+| `cache_write_tokens` | integer |  | Partie de input_tokens que le fournisseur a écrite dans son cache (OpenAI : cache_write_tokens, Anthropic : cache_creation_input_tokens). |
 | `output_tokens` | integer |  | Jetons de la réponse (réflexion comprise) ; 0 pour un embedding. |
+| `pages` | integer |  | Pages lues par le fournisseur, pour un modèle facturé à la page (Mistral OCR : pages_processed). |
 | `called_at` | date-time |  | Moment de l'appel au fournisseur (ISO 8601) ; vide : maintenant. |
 | `source` | string |  | Application ou fonction qui a appelé, p. ex. importer. |
 | `status` | string: `ok`, `error` |  | ok : le fournisseur a répondu ; error : il n'a pas répondu (statut d'erreur, aucune réponse, délai dépassé). |

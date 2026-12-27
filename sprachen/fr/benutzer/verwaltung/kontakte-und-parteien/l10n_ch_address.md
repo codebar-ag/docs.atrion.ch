@@ -22,7 +22,7 @@ Installée automatiquement avec [atrion](../atrion.md). À l'installation, chaqu
 | Fonction | Où |
 |---|---|
 | [Saisir une adresse](kontakt-anlegen.md) | Contact dans **Gérance › Contacts › Contacts** ; dans **Contacts** onglet **Adresse suisse** |
-| [Gérer d'autres adresses](kontakt-pflegen.md) | Contact, onglet **Adresses** |
+| [Gérer d'autres adresses](kontakt-pflegen.md) | Contact, onglet **Adresses et communication** |
 | [Consulter les types d'adresse](../../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts › Types d'adresse** |
 
 Ce que l'app apporte :

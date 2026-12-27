@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fcf6a94
+quelle: 91c879d
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -37,7 +37,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione › Controlli** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
-| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, campi **E-mail**, **Telefono** e **Sito web**, schede **Altri recapiti** e **Indirizzi** |
+| [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, campi **E-mail**, **Telefono** e **Sito web**, scheda **Indirizzi e comunicazione** |
 | [Persone di contatto di un'azienda](kontakte-und-parteien/ansprechpersonen.md) | Scheda **Persone di contatto** di un'azienda, pulsante **Aggiungi persona di contatto** |
 | [Relazioni tra contatti](kontakte-und-parteien/beziehungen.md) | Scheda **Relazioni** di un contatto, pulsanti **Aggiungi relazione**, **Termina** e **Correggi** |
 | [Registrare una parte](kontakte-und-parteien/partei-anlegen.md) | **Amministrazione › Contatti › Parti › Nuovo** |
@@ -47,10 +47,10 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
 | [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
-| [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Numeri esterni** dell'oggetto |
-| [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi** dell'oggetto e dell'immobile |
-| [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanziamento** dell'immobile, solo a titolo informativo |
-| [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietari** dell'oggetto, scheda **Unità PPP** e pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
+| [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Chiavi e numeri** dell'oggetto |
+| [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi e numeri** dell'oggetto, scheda **Chiavi** dell'immobile |
+| [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanze** dell'immobile, solo a titolo informativo |
+| [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietà** dell'oggetto e dell'immobile, pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
