@@ -35,7 +35,7 @@ La pigione teorica, ciò che il contratto nomina oltre all'oggetto, e i numeri c
 
 ## Chiavi
 
-La scheda **Chiavi** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi** (prima nella scheda **Altro**, che non esiste più). Modifichi la quota di valore lì finché l'immobile è in bozza, poi con **Modificare i dati di base**.
+La scheda **Chiavi e numeri** dell'oggetto mostra con quale quota l'oggetto sostiene i costi del suo immobile. atrion fornisce due chiavi di ripartizione: **Superficie** e **Quota di valore**. Ogni chiave riprende il suo valore dall'oggetto: la superficie la registri una sola volta in **Posizione e dimensioni**, la **Quota di valore** si trova in alto nella scheda **Chiavi e numeri**. Modifichi la quota di valore lì finché l'immobile è in bozza, poi con **Modificare i dati di base**.
 
 La tabella mostra per ogni chiave da dove viene il suo valore (**Predefinito da**), il **Valore oggi** e, sotto **Sovrascritto**, da quando vale una sovrascrittura. Le righe sovrascritte sono gialle. La barra **Quota dell'immobile** mostra quale parte sostiene oggi l'oggetto, per esempio «12.4 % di 612 m²».
 
@@ -51,15 +51,15 @@ Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto 
 
 ## Proprietà
 
-Nella scheda **Rapporti di proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
+Nella scheda **Proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
 
 Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Se la parte non esiste ancora, nella finestra scegli un contatto in **Oppure scegli un contatto** o ne crei uno nuovo; atrion ne forma la parte. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
 ## Proprietà per piani
 
-Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la comunione dei comproprietari per piani possiede l'immobile e ogni oggetto ha inoltre i propri proprietari. La quota di valore resta sull'oggetto (scheda **Chiavi**); insieme le quote di valore di un immobile sommano a 1000 ‰.
+Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la comunione dei comproprietari per piani possiede l'immobile e ogni oggetto ha inoltre i propri proprietari. La quota di valore resta sull'oggetto (scheda **Chiavi e numeri**); insieme le quote di valore di un immobile sommano a 1000 ‰.
 
-**Nell'oggetto**, scheda **Proprietari**:
+**Nell'oggetto**, scheda **Proprietà**:
 
 - **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota**, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per un dodicesimo. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
@@ -67,7 +67,7 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 
 I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **PPP › Proprietari**, con i filtri **Mandati scelti**, **Valido oggi** e **Ci abita**. **PPP › Immobili** mostra tutti gli immobili in PPP con la somma delle quote di valore e il numero di oggetti senza proprietario; ciò che manca ancora è in giallo.
 
-**Nell'immobile**, scheda **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo: il proprietario ci abita, altrimenti lo stato dell'oggetto, per esempio sfitto. Finché ci sono oggetti senza proprietario, li inserisci uno dopo l'altro con **Aggiungi i proprietari oggetto per oggetto**: **Aggiungi e oggetto successivo** apre subito il prossimo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
+**Nell'immobile**, scheda **Proprietà**, sotto **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo: il proprietario ci abita, altrimenti lo stato dell'oggetto, per esempio sfitto. Finché ci sono oggetti senza proprietario, li inserisci uno dopo l'altro con **Aggiungi i proprietari oggetto per oggetto**: **Aggiungi e oggetto successivo** apre subito il prossimo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
 
 **I membri della comunione dei comproprietari per piani** non li gestisci a mano: derivano dai proprietari degli oggetti. Chi possiede un oggetto diventa membro quel giorno; chi non ne possiede più nessuno esce, con il motivo vendita. La parte indica da dove vengono i suoi membri e atrion rifiuta le modifiche manuali.
 
@@ -77,7 +77,7 @@ I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile ca
 
 ## Finanziamento
 
-Nella scheda **Finanziamento** dell'immobile registri le sue ipoteche, solo a titolo informativo: atrion non contabilizza nulla. Ogni ipoteca è una riga con **Mutuante** (una parte, per esempio la banca), **Tipo** (ipoteca a tasso fisso, ipoteca variabile o ipoteca SARON), **Importo**, **Tasso d’interesse (%)**, **Dal** e **Fino al**, oltre a **Termine di disdetta (mesi)**, **Pegno immobiliare** e **Osservazione**. Sotto l'elenco trovi la somma degli importi e **Ipoteche oggi**: la somma delle ipoteche in corso oggi.
+Nella scheda **Finanze** dell'immobile, sotto **Finanziamento**, registri le sue ipoteche, solo a titolo informativo: atrion non contabilizza nulla. Ogni ipoteca è una riga con **Mutuante** (una parte, per esempio la banca), **Tipo** (ipoteca a tasso fisso, ipoteca variabile o ipoteca SARON), **Importo**, **Tasso d’interesse (%)**, **Dal** e **Fino al**, oltre a **Termine di disdetta (mesi)**, **Pegno immobiliare** e **Osservazione**. Sotto l'elenco trovi la somma degli importi e **Ipoteche oggi**: la somma delle ipoteche in corso oggi.
 
 - Un'ipoteca rimborsata o sostituita riceve una data **Fino al**. Resta in grigio nell'elenco, così lo storico rimane.
 - L'importo deve essere maggiore di 0, il tasso d'interesse è compreso tra -5 e 25 %, il termine di disdetta non è negativo e **Fino al** non precede **Dal**. Senza termine di disdetta il campo resta vuoto.
@@ -112,16 +112,16 @@ Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restan
 |---|---|---|
 | Oggetto, in alto | **Posizione** | Sinistra, centro, destra e così via; entra nel nome |
 | Oggetto, in alto | **Superficie (m²)** | La superficie affittabile; la chiave di ripartizione **Superficie** la riprende |
-| Oggetto, **REA** | **EWID** | Identificatore federale dell'abitazione, da 1 a 999, all'interno dell'EGID dell'edificio |
-| Oggetto, **REA** | **Numero fisico** e **Numero amministrativo d'abitazione** | I numeri d'abitazione come li tiene il REA. Secondo la regola dell'Ufficio federale di statistica, un'abitazione unita o divisa riceve un nuovo EWID e un nuovo numero amministrativo |
+| Oggetto, **Chiavi e numeri** | **EWID** | Identificatore federale dell'abitazione, da 1 a 999, all'interno dell'EGID dell'edificio |
+| Oggetto, **Chiavi e numeri** | **Numero fisico** e **Numero amministrativo d'abitazione** | I numeri d'abitazione come li tiene il REA. Secondo la regola dell'Ufficio federale di statistica, un'abitazione unita o divisa riceve un nuovo EWID e un nuovo numero amministrativo |
 | Oggetto, **Contratto di locazione** | **Designazione nel contratto** | Se il campo è vuoto vale il nome dell'oggetto |
 | Oggetto, **Contratto di locazione** | **Locali accessori** e **Uso comune** | I locali che l'inquilino usa da solo, per esempio una cantina, e quelli che condivide, per esempio la lavanderia |
-| Oggetto, **Chiavi** | **Quota di valore (‰)** | Quota della proprietà per piani, in per mille |
-| Immobile, proprietà | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
-| Immobile, IVA | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |
-| Immobile, IVA | **Opzione per tutto l'immobile (100 %)** | L'opzione vale per tutti gli oggetti, la quota d'imposta precedente è del 100 % |
-| **Importazione** | **Fonte d'importazione**, **Numero precedente**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La scheda appare solo per i record importati |
-| **Sistema** | ID, creazione e modifica | Chi ha creato il record e chi l'ha modificato per ultimo, e quando |
+| Oggetto, **Chiavi e numeri** | **Quota di valore (‰)** | Quota della proprietà per piani, in per mille |
+| Immobile, **Proprietà** | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
+| Immobile, **Finanze** | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |
+| Immobile, **Finanze** | **Opzione per tutto l'immobile (100 %)** | L'opzione vale per tutti gli oggetti, la quota d'imposta precedente è del 100 % |
+| **Cronologia**, **Importazione** | **Fonte d'importazione**, **Numero precedente**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La sezione è chiusa sotto le modifiche, solo per i record importati |
+| **Cronologia**, **Sistema** | ID, creazione e modifica | Chi ha creato il record e chi l'ha modificato per ultimo, e quando |
 | **Cronologia** | | Ogni modifica con la persona, il canale, il valore prima e dopo, la più recente per prima. Una modifica appare circa un minuto dopo il salvataggio |
 
 ## Stato

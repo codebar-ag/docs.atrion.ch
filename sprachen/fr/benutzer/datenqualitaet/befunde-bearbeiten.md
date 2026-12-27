@@ -20,12 +20,9 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 
     ![Un constat avec Ouvrir l'enregistrement, Reprendre et Écarter](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256546436?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Traiter les constats" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Remarques
 
+- La colonne **Prochaine étape** dit ce qu'il faut faire. **Peut être repris** : atrion a exactement une proposition sûre, **Reprendre** suffit. **Choix nécessaire** : plusieurs résultats sont possibles ; **Choisir** les montre avec leur concordance et vous prenez le bon. **Compléter à la main** : il n'y a pas de proposition, vous corrigez l'enregistrement vous-même. Vous pouvez filtrer et regrouper par cette colonne.
 - Si une exécution ultérieure ne trouve plus le problème, le constat est **Réglé**. S'il revient, le constat redevient actif.
 - Un constat écarté reste écarté, même si le contrôle trouve encore le problème. **Réactiver** le rétablit.
 - **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.

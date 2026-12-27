@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: fda0f8e
+quelle: 91c879d
 description: "atrion Inbox: read incoming documents, recognise them and file them at the right mandate, with clear rules for data protection."
 ---
 
@@ -21,17 +21,18 @@ The app needs the apps [Documents](../dokumente/atrion_documents.md) and [AI](..
 
 | Feature | Where |
 |---|---|
-| [File documents](dokumente-ablegen.md) | **Inbox › Documents** |
+| [File documents](dokumente-ablegen.md) | **Inbox** and **Inbox › Process** |
 | [Rules for the inbox](eingang-regeln.md) | **Inbox › Rules** |
 | [Set up the inbox](eingang-einrichten.md) | **Inbox › Configuration** and **AI › Uses** |
 
-Under **Inbox › All entries** you find everything that ever came in, filed and discarded documents included. Connected programs and AI assistants work with the same inbox and the same rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).
+Under **Inbox › Process** you see what is still open. Remove the filter **Not filed yet** in the search to find everything that ever came in, filed documents included. Connected programs and AI assistants work with the same inbox and the same rights through the [atrion API](../../../api/index.md) and [MCP](../../../mcp/index.md).
 
 ## Settings
 
 | Setting | Where | At the start |
 |---|---|---|
 | Provider, model and calls per day | **AI › Uses**, **Recognise documents** | no provider: you fill in the details yourself |
+| Read scans and photos | **AI › Uses**, **Read scans and photos** | no provider: atrion reads them on your server |
 | Address for e-mails and scanner | **Inbox › Configuration** | empty: no e-mails arrive |
 | File automatically, task for a person | **Inbox › Rules** | **Always check**, no task |
 
@@ -49,9 +50,9 @@ A document in the inbox does not belong to any mandate yet. That is why only peo
 
 Incoming documents contain personal data. This is how atrion handles it:
 
-- **Reading on your own server.** Text recognition and the comparison with the master data run on your server. Nothing leaves atrion.
+- **Reading on your own server.** Text recognition and the comparison with the master data run on your server. Nothing leaves atrion. Only if you choose a provider for **Read scans and photos** does it read the scans and photos.
 - **AI only with your approval.** atrion asks an AI provider only once you choose it for **Recognise documents** under **AI › Uses** and it is approved for personal data. A provider you only need for other uses receives no documents. Approve a provider only if you have a data processing agreement with it.
-- **What the provider receives.** The text of the document and the list of document types. atrion does not send pictures, files or your master data.
+- **What the provider receives.** The text of the document and the list of document types. atrion does not send your master data. Only the provider you chose for **Read scans and photos** receives the file itself.
 - **What atrion records.** The **Token usage** shows the time, model, number of tokens and duration of every call. atrion does not store the question and the answer there.
 - **Discarded documents.** A discarded document is in the trash of the **Documents** app and is deleted there after the period you set.
 

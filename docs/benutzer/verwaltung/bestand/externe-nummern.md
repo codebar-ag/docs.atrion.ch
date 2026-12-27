@@ -4,7 +4,7 @@ description: "Externe Nummern eines Objekts in atrion: Nummern der Ablesefirma, 
 
 # Externe Nummern eines Objekts
 
-Im Reiter **Externe Nummern** eines Objekts führst du die Nummern, die andere dem Objekt geben, zum Beispiel die Ablesefirma, das Elektrizitätswerk oder die Glasfaserdose (OTO-ID).
+Unter **Externe Nummern** im Reiter **Schlüssel und Nummern** eines Objekts führst du die Nummern, die andere dem Objekt geben, zum Beispiel die Ablesefirma, das Elektrizitätswerk oder die Glasfaserdose (OTO-ID).
 
 ## Wer darf das
 
@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne das Objekt unter **Verwaltung › Portfolio › Objekte** und wähle den Reiter **Externe Nummern**.
+1. Öffne das Objekt unter **Verwaltung › Portfolio › Objekte** und wähle den Reiter **Schlüssel und Nummern**. Unten stehen die **Externe Nummern**.
 
-    ![Reiter Externe Nummern eines Objekts](../../../assets/screenshots/externe-nummern/01-reiter.png)
+    ![Externe Nummern eines Objekts](../../../assets/screenshots/externe-nummern/01-reiter.png)
 
 2. Klicke **Zeile hinzufügen**. Wähle unter **Anbieter**, wer die Nummer vergeben hat, dann die **Art** (Ablesung, Strom, Gas, Wasser oder Glasfaser (OTO)), trage die **Nummer** und das Datum **Ab** ein. Speichere mit **Speichern**.
 

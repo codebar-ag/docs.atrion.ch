@@ -20,12 +20,9 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die s
 
     ![Ein Befund mit Zum Datensatz, Übernehmen und Verwerfen](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256545347?dnt=1&title=0&byline=0&portrait=0" title="Video: Befunde bearbeiten" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Hinweise
 
+- Die Spalte **Nächster Schritt** sagt, was zu tun ist. **Übernehmbar**: atrion hat genau einen sicheren Vorschlag, **Übernehmen** genügt. **Auswahl nötig**: Mehrere Treffer kommen in Frage; mit **Auswählen** siehst du sie mit ihrer Übereinstimmung und wählst den richtigen. **Von Hand ergänzen**: Es gibt keinen Vorschlag, du korrigierst den Datensatz selbst. Danach kannst du filtern und gruppieren.
 - Findet ein späterer Lauf das Problem nicht mehr, ist der Befund **Erledigt**. Kommt es wieder, ist er wieder aktiv.
 - Ein verworfener Befund bleibt verworfen, auch wenn die Prüfung das Problem weiter findet. Mit **Reaktivieren** holst du ihn zurück.
 - **Übernehmen** gibt es nur, wo die Prüfung einen Vorschlag hat, zum Beispiel die Schreibweise der Post, eine UID aus ZEFIX oder eine EGID aus dem GWR. atrion übernimmt ihn mit derselben Funktion, die du auch von Hand ausführen würdest, und hält die Änderung im Verlauf fest.

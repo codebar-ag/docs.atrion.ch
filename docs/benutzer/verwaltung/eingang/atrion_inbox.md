@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: fda0f8e
+quelle: 91c879d
 description: "atrion Eingang: eingehende Dokumente lesen, erkennen und am richtigen Mandat ablegen, mit klaren Regeln für den Datenschutz."
 ---
 
@@ -21,17 +21,18 @@ Die App braucht die Apps [Dokumente](../dokumente/atrion_documents.md) und [KI](
 
 | Funktion | Wo |
 |---|---|
-| [Dokumente ablegen](dokumente-ablegen.md) | **Eingang › Dokumente** |
+| [Dokumente ablegen](dokumente-ablegen.md) | **Eingang** und **Eingang › Verarbeiten** |
 | [Regeln für den Eingang](eingang-regeln.md) | **Eingang › Regeln** |
 | [Eingang einrichten](eingang-einrichten.md) | **Eingang › Konfiguration** und **KI › Verwendungen** |
 
-Unter **Eingang › Alle Einträge** findest du alles, was je eingegangen ist, auch Abgelegtes und Verworfenes. Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit demselben Eingang und denselben Rechten.
+Unter **Eingang › Verarbeiten** siehst du, was noch offen ist. Entferne den Filter **Offen** in der Suche, dann findest du alles, was je eingegangen ist, auch Abgelegtes. Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../../api/index.md) und [MCP](../../../mcp/index.md) mit demselben Eingang und denselben Rechten.
 
 ## Einstellungen
 
 | Einstellung | Wo | Am Anfang |
 |---|---|---|
 | Provider, Modell und Aufrufe pro Tag | **KI › Verwendungen**, **Dokumente erkennen** | kein Provider: du füllst die Angaben selbst aus |
+| Scans und Fotos lesen | **KI › Verwendungen**, **Scans und Fotos lesen** | kein Provider: atrion liest sie auf deinem Server |
 | Adresse für E-Mails und Scanner | **Eingang › Konfiguration** | leer: es kommen keine E-Mails an |
 | Automatisch ablegen, Aufgabe für eine Person | **Eingang › Regeln** | **Immer prüfen**, keine Aufgabe |
 
@@ -49,9 +50,9 @@ Ein Dokument im Eingang gehört noch zu keinem Mandat. Darum sieht es nur, wer d
 
 Eingehende Dokumente enthalten Personendaten. atrion geht so damit um:
 
-- **Lesen auf dem eigenen Server.** Texterkennung und Vergleich mit den Stammdaten laufen auf deinem Server. Dabei verlässt nichts atrion.
+- **Lesen auf dem eigenen Server.** Texterkennung und Vergleich mit den Stammdaten laufen auf deinem Server. Dabei verlässt nichts atrion. Nur wenn du für **Scans und Fotos lesen** einen Provider wählst, liest er die Scans und Fotos.
 - **KI nur mit deiner Freigabe.** Einen KI-Provider fragt atrion erst, wenn du ihn unter **KI › Verwendungen** für **Dokumente erkennen** wählst und er für Personendaten freigegeben ist. Ein Provider, den du nur für andere Verwendungen brauchst, erhält keine Dokumente. Gib einen Provider nur frei, wenn du mit ihm einen Vertrag zur Auftragsbearbeitung hast.
-- **Was der Provider erhält.** Den Text des Dokuments und die Liste der Dokumentarten. Bilder, Dateien und deine Stammdaten schickt atrion nicht.
+- **Was der Provider erhält.** Den Text des Dokuments und die Liste der Dokumentarten. Deine Stammdaten schickt atrion nicht. Die Datei selbst erhält nur der Provider, den du für **Scans und Fotos lesen** gewählt hast.
 - **Was atrion festhält.** Der **Token-Verbrauch** zeigt je Aufruf Zeitpunkt, Modell, Anzahl Tokens und Dauer. Frage und Antwort speichert atrion dort nicht.
 - **Verworfenes.** Ein verworfenes Dokument liegt im Papierkorb der App **Dokumente** und wird dort nach der eingestellten Frist gelöscht.
 

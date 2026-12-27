@@ -20,12 +20,9 @@ People with the role **atrion User**. They see the findings of their chosen mand
 
     ![A finding with Go to record, Apply and Dismiss](../../assets/screenshots/befunde-bearbeiten/02-befund.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1256545830?dnt=1&title=0&byline=0&portrait=0" title="Video: Working on findings" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Notes
 
+- The column **Next step** says what to do. **Can be applied**: atrion has exactly one safe proposal, **Apply** is enough. **Choice needed**: several matches are possible; **Choose** shows them with their match, and you pick the right one. **Complete by hand**: there is no proposal, you correct the record yourself. You can filter and group by it.
 - If a later run no longer finds the problem, the finding is **Done**. If it comes back, the finding is active again.
 - A dismissed finding stays dismissed, even if the check keeps finding the problem. **Reactivate** brings it back.
 - **Apply** is only there when the check has a proposal, for example the spelling of Swiss Post, a UID from ZEFIX or an EGID from the GWR. atrion applies it with the same function you would run by hand and records the change in the history.

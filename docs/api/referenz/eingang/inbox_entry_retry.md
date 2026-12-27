@@ -1,5 +1,5 @@
 ---
-description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Liest und erkennt ein Dokument des Eingangs im Hintergrund noch einmal, zum Beispiel nach …"
+description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Liest und erkennt ein Dokument des Eingangs im Hintergrund noch einmal, gründlicher als beim …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Lie
 
 `POST /api/atrion/v1/inbox_entries/{id}/retry`
 
-Liest und erkennt ein Dokument des Eingangs im Hintergrund noch einmal, zum Beispiel nach einem Fehler. Bereits erfasste Angaben bleiben.
+Liest und erkennt ein Dokument des Eingangs im Hintergrund noch einmal, gründlicher als beim ersten Mal: nach einem Fehler oder wenn Text oder Daten falsch sind. Bereits gesetzte Angaben bleiben.
 
 | Eigenschaft | Wert |
 |---|---|

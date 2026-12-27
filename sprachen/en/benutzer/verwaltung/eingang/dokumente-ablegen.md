@@ -1,10 +1,10 @@
 ---
-description: "File documents in the atrion inbox: drag them in, check the suggestions, choose the party or unit and take a document back."
+description: "File documents in the atrion inbox: drag them in, check them in the list Process, recognise them again, file and take back."
 ---
 
 # File documents
 
-Drag documents into the inbox. atrion reads them and shows where they belong. You choose what is still open.
+Drag documents into the **Inbox**. atrion reads them. **Process** shows what is ready and where something is missing.
 
 ## Who can do this
 
@@ -12,24 +12,39 @@ People with the role **atrion Inbox: File**. They file at the mandates they see.
 
 ## Steps
 
-1. Open **Inbox** and drag the files onto **Drag documents here**. **To check** lists what is waiting for you. Choose a document: in the middle you see it with the marked passages, on the right the details. If several units fit, choose one with a click.
+1. Open **Inbox** and drag the files onto **Drag documents here**. Below you see what becomes of them. **Process** takes you to the list.
 
-    ![A work report in the inbox with two possible units](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Drag documents into the inbox](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
 
-2. You always confirm a party yourself. Compare the name in the document with the suggestion and click it.
+2. **Inbox › Process** lists all documents that are not filed yet. The **Status** says how far they are. Select the documents with the status **Ready** with the boxes on the left and click **File**.
 
-    ![Confirm the party of a termination](../../../assets/screenshots/dokumente-ablegen/02-partei-bestaetigen.png)
+    ![The list Process with the status of each document](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 
-3. When everything is there, it says **Ready to file**. Check the name and click **File document**. The document gets a reference and is in the **Documents** tab of the mandate, the property and the unit.
+3. If something is missing, click the document. On the left you see it with the marked passages, on the right the details. If several units fit, choose one with a click. You always confirm a party yourself: compare the name in the document with the suggestion and click it.
 
-    ![A termination is ready to file](../../../assets/screenshots/dokumente-ablegen/03-bereit.png)
+    ![Confirm the party of a termination](../../../assets/screenshots/dokumente-ablegen/03-partei-bestaetigen.png)
 
-4. **Filed** shows the latest documents and whether atrion filed them (**Automatic**) or a person checked them (**Checked**). If something is in the wrong place, click **Take back**. The document is in the inbox again and keeps its reference.
+4. When everything is there, it says **Ready to file**. Check the name and click **File document**. The document gets a reference and is in the **Documents** tab of the mandate, the property and the unit.
 
-    ![A document filed automatically](../../../assets/screenshots/dokumente-ablegen/04-abgelegt.png)
+    ![A termination is ready to file](../../../assets/screenshots/dokumente-ablegen/04-bereit.png)
+
+5. If something is in the wrong place, remove the filter in the search, open the filed document and click **Take back**. It is under **Process** again and keeps its reference.
+
+    ![A document filed automatically](../../../assets/screenshots/dokumente-ablegen/05-abgelegt.png)
+
+## The status
+
+| Status | What it means |
+|---|---|
+| **In progress** | atrion is still reading the document or waits for the AI provider. |
+| **To check** | A detail is missing or in doubt. The list says which one. |
+| **Ready** | Everything is there and clear. You can file it. |
+| **Filed** | The document is at the mandate. |
 
 ## Notes
 
+- If atrion read a document badly, click **Recognise again**, in the document or in the list for several at once. atrion then reads it more thoroughly. What you entered yourself stays.
+- If you also select documents in the list that are not ready, atrion files only the others and names the rest with the reason.
 - PDFs, scans and photos in German, French and Italian work best. You can file other files too; atrion does not read them.
 - If a document concerns the whole property and not one unit, click the suggestion for it at the unit.
 - If the document carries a reference of atrion, for example a signed contract, atrion offers **New version of**. The reference stays, and so do the earlier versions.

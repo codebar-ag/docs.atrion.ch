@@ -1191,7 +1191,7 @@ def kontakt_pflegen(a):
                                                "zip": "8002", "city": "Zürich"}])
     a.gehe(f"/odoo/atrion-contacts/{kontakt}", ".o_form_view .o_form_sheet")
     a.bild("kontakt-pflegen", 1, "formular")
-    p.locator(".o_notebook .nav-link[name=communication]").click(); a.ruhe(600)
+    p.locator(".o_notebook .nav-link[name=addresses]").click(); a.ruhe(600)
     p.locator("div[name=atrion_communication_ids]").locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
     zeile = p.locator("div[name=atrion_communication_ids] .o_selected_row")
     zeile.locator("div[name=communication_type_id] input").fill(a.datenname("atrion_master_data.master_communication_type_mobile")[:4])
@@ -1199,7 +1199,7 @@ def kontakt_pflegen(a):
     zeile.locator("div[name=value] input").fill("+41 79 000 00 12"); a.ruhe(600)
     a.bild("kontakt-pflegen", 2, "kommunikation")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
-    p.locator(".o_notebook .nav-link[name=addresses]").click(); a.ruhe(800)
+    p.locator("div[name=atrion_address_ids], .o_notebook").last.scroll_into_view_if_needed(); a.ruhe(800)
     a.bild("kontakt-pflegen", 3, "adressen")
 
 
@@ -1210,7 +1210,7 @@ def kontakt_ansehen(a):
     p.locator(".o_data_row:has-text('Ruth Beispiel') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("kontakt-ansehen", 1, "formular")
-    reiter = p.locator(".o_notebook .nav-link[name=parties]")
+    reiter = p.locator(".o_notebook .nav-link[name=relations]")
     if reiter.count():
         reiter.first.click(); a.ruhe(800)
         a.bild("kontakt-ansehen", 2, "parteien")
@@ -1435,37 +1435,34 @@ def briefkopf(a):
     a.bild("briefkopf", 1, "reiter")
 
 
-def eingang(a, *zustaende):
-    """Öffnet den Eingang und wartet, bis die Dokumente mit diesen Zuständen da sind."""
-    a.gehe("/odoo/atrion-inbox", ".o_atrion_inbox")
-    for zustand in zustaende:
-        a.page.locator(f"[data-state={zustand}] .o_atrion_inbox_entry").first.wait_for()
-    a.ruhe(1200)
-
-
 def eingang_dokument(a, name, zustand="check"):
-    """Wählt ein Dokument der Demodaten im Eingang, erkannt an seiner Datei."""
-    eintrag = a.rpc("atrion.inbox.entry", "search", [[["file_name", "=", name], ["state", "=", zustand]]], {"limit": 1})[0]
-    a.page.locator(f".o_atrion_inbox_entry[data-id='{eintrag}']").click()
+    """Öffnet ein Dokument der Demodaten aus der Liste «Verarbeiten», erkannt an seiner Datei."""
+    eintrag = a.rpc("atrion.inbox.entry", "search_read", [[["file_name", "=", name], ["state", "=", zustand]], ["display_name"]],
+                    {"limit": 1})[0]
+    a.gehe("/odoo/atrion-inbox-entry", ".o_list_view .o_data_row")
+    if zustand == "filed":  # der Filter «Offen» blendet Abgelegtes aus
+        a.page.locator(".o_searchview .o_facet_remove").first.click(); a.ruhe(800)
+    a.page.locator(".o_data_row", has_text=eintrag["display_name"]).locator("td.o_data_cell").first.click()
+    a.page.locator(".o_atrion_inbox_data").wait_for()
     a.page.locator(".o_atrion_inbox_page img").first.wait_for(); a.ruhe(1500)
 
 
 @seite
 def dokumente_ablegen(a):
     p = a.neu()
-    eingang(a, "check", "filed")
-    eingang_dokument(a, "Rapport 4036.pdf")
-    p.locator("[data-field=unit_id]").hover(); a.ruhe(400)
+    a.gehe("/odoo/atrion-inbox", ".o_atrion_inbox_drop"); a.ruhe(800)
     a.bild("dokumente-ablegen", 1, "eingang")
+    a.gehe("/odoo/atrion-inbox-entry", ".o_list_view .o_data_row"); a.ruhe(800)
+    a.bild("dokumente-ablegen", 2, "verarbeiten")
     eingang_dokument(a, "Kündigung.pdf")
     p.locator("[data-field=party_id]").hover(); a.ruhe(400)
-    a.bild("dokumente-ablegen", 2, "partei-bestaetigen")
+    a.bild("dokumente-ablegen", 3, "partei-bestaetigen")
     p.locator("[data-field=party_id] .o_atrion_inbox_choices button").first.click(); a.ruhe(1200)
     p.locator(".o_atrion_inbox_actions .btn-primary:not([disabled])").wait_for()
-    a.bild("dokumente-ablegen", 3, "bereit")
+    a.bild("dokumente-ablegen", 4, "bereit")
     p.locator(".o_atrion_inbox_actions .btn-primary").click(); a.ruhe(2500)
     eingang_dokument(a, "Police 2027.pdf", "filed")
-    a.bild("dokumente-ablegen", 4, "abgelegt")
+    a.bild("dokumente-ablegen", 5, "abgelegt")
 
 
 @seite
@@ -1492,6 +1489,19 @@ def eingang_einrichten(a):
     p.locator("div[name=atrion_inbox_alias_name] input").fill(L("dokumente")); a.ruhe(600)
     a.bild("eingang-einrichten", 2, "adresse")
     a.verwerfen()
+
+
+@seite
+def ki_kosten(a):
+    a.neu()
+    a.gehe("/odoo/ai", ".o_atrion_ai_table"); a.ruhe(1000)
+    a.bild("ki-kosten", 1, "uebersicht")
+    preis = a.rpc("atrion.ai.price", "search", [[["model", "=", "modell-gross"]]], {"limit": 1})[0]
+    a.gehe(f"/odoo/ai-prices/{preis}", ".o_form_view .o_form_sheet"); a.ruhe(800)
+    a.bild("ki-kosten", 2, "preis")
+    beleg = a.rpc("atrion.ai.closing", "search", [[]], {"limit": 1})[0]
+    a.gehe(f"/odoo/ai-monthly-receipts/{beleg}", ".o_form_view .o_data_row"); a.ruhe(800)
+    a.bild("ki-kosten", 3, "monatsbeleg")
 
 
 @seite
@@ -1531,7 +1541,8 @@ def externe_nummern(a):
         a.rpc("atrion.unit.external.number", "create", [{"unit_id": wohnung, "kind_id": ablesung, "number": "A-100200",
                                                           "date_start": "2024-01-01"}])
     a.gehe(f"/odoo/atrion-units/{wohnung}", ".o_form_view .o_form_sheet")
-    reiter(a, "external_numbers")
+    reiter(a, "keys")
+    p.locator("div[name=external_number_ids]").evaluate("e => e.scrollIntoView({block: 'center'})"); a.ruhe(600)
     a.bild("externe-nummern", 1, "reiter")
     nummern = p.locator("div[name=external_number_ids]")
     nummern.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(800)
@@ -1566,7 +1577,7 @@ def verlauf_ansehen(a):
     a.gehe("/odoo/atrion-contacts", ".o_list_view")
     p.locator(".o_data_row:has-text('Muster Immobilien AG') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
-    p.locator(".o_notebook .nav-link", has_text=T("History", "atrion")).first.click(); a.ruhe(1500)
+    reiter(a, "audit_history"); a.ruhe(1500)
     p.locator(".o_notebook .tab-pane.active table").last.scroll_into_view_if_needed(); a.ruhe(800)
     a.bild("verlauf-ansehen", 1, "verlauf")
 

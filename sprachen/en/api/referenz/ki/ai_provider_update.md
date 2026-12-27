@@ -30,13 +30,14 @@ Changes fields of an AI provider. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | string |  | Name |
-| `kind` | string: `openai`, `anthropic`, `compatible` |  | Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Ollama, Qwen, own servers) at a public HTTPS address. |
-| `url` | string |  | Address of the API without / at the end, e.g. https://api.openai.com/v1. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models. |
+| `url` | string |  | Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com. |
 | `chat_model` | string |  | Chat model |
 | `embedding_model` | string |  | Embedding model |
 | `embedding_dimensions` | integer |  | Length of the vectors of the embedding model, e.g. 1536. |
 | `speech_model` | string |  | Model that reads texts aloud, e.g. tts-1. |
 | `transcription_model` | string |  | Model that turns speech into text, e.g. whisper-1. |
 | `image_model` | string |  | Model that creates or reads images, e.g. gpt-image-2. |
+| `ocr_model` | string |  | Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | The provider may receive values from records. Only with a data processing agreement. |
 | `sequence` | integer |  | Sequence |

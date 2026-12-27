@@ -14,7 +14,7 @@ Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli,
 [**inbox_entry_update** `PATCH /inbox_entries/{id}` Modifica campi della voce della posta in arrivo.](inbox_entry_update.md)
 [**inbox_entry_archive** `POST /inbox_entries/{id}/archive` Archivia una voce della posta in arrivo.](inbox_entry_archive.md)
 [**inbox_entry_file** `POST /inbox_entries/{id}/file` Archivia un documento della posta in arrivo nei suoi record, con un riferimento.](inbox_entry_file.md)
-[**inbox_entry_retry** `POST /inbox_entries/{id}/retry` Legge e riconosce ancora una volta in background un documento della posta in arrivo, per esempio dopo un errore.](inbox_entry_retry.md)
+[**inbox_entry_retry** `POST /inbox_entries/{id}/retry` Legge e riconosce ancora una volta in background un documento della posta in arrivo, più a fondo della prima volta: dopo un errore o se il testo o i dati sono sbagliati.](inbox_entry_retry.md)
 [**inbox_entry_take_back** `POST /inbox_entries/{id}/take_back` Riprende un documento archiviato nella posta in arrivo, per esempio se è stato archiviato nel mandato sbagliato: nessun record lo mostra più, il suo riferimento resta.](inbox_entry_take_back.md)
 [**inbox_rule_search** `GET /inbox_rules` Cerca le regole della posta in arrivo per filtro, testo libero e ordinamento.](inbox_rule_search.md)
 [**inbox_rule_read** `GET /inbox_rules/{id}` Legge una regola della posta in arrivo tramite il suo id, con tutti i campi che l'API mostra.](inbox_rule_read.md)

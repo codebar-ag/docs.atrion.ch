@@ -16,17 +16,13 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri il contatto sotto Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con l'icona della nuvola.
+2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con l'icona della nuvola.
 
-    ![Aggiungi una riga nella scheda Altri recapiti](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+    ![Aggiungi una riga sotto Altri recapiti](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
-3. Nella scheda **Indirizzi** registri altri indirizzi, ad esempio per la corrispondenza o le fatture, ciascuno con **Valido dal** e **Valido fino al**.
+3. In alto nella stessa scheda registri altri indirizzi, ad esempio per la corrispondenza o le fatture, ciascuno con **Valido dal** e **Valido fino al**.
 
-    ![Registra altri indirizzi nella scheda Indirizzi](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250418?dnt=1&title=0&byline=0&portrait=0" title="Video: Aggiornare un contatto" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Registra altri indirizzi nella stessa scheda](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
 ## Note
 

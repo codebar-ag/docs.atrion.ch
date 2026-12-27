@@ -22,6 +22,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Note
 
+- Nell'app **Documenti** i mandati sono ordinati per numero, con sotto i loro immobili. I documenti che appartengono solo a una parte si trovano in **Parti senza mandato**. Ciò che aspetta ancora nella posta in arrivo lo vedi solo nell'app **Posta in arrivo**.
 - Un mandato mostra anche i documenti dei suoi immobili, un immobile quelli dei suoi edifici e oggetti.
 - Nella scheda limiti l'elenco con **Tutti**, **Aggiunto** e **Generato**.
 - I tasti freccia portano al documento successivo, Esc chiude la vista.

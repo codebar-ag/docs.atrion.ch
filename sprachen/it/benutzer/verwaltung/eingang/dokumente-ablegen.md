@@ -1,10 +1,10 @@
 ---
-description: "Archiviare documenti nella posta in arrivo di atrion: trascinarli, verificare le proposte, scegliere parte o oggetto e riprenderli."
+description: "Archiviare documenti nella posta in arrivo di atrion: trascinarli, verificarli nell'elenco Elabora, riconoscerli di nuovo e archiviarli."
 ---
 
 # Archiviare documenti
 
-Trascina i documenti nella posta in arrivo. atrion li legge e mostra dove vanno. Tu scegli ciò che è ancora aperto.
+Trascina i documenti nella **Posta in arrivo**. atrion li legge. Sotto **Elabora** vedi cosa è pronto e dove manca qualcosa.
 
 ## Chi può farlo
 
@@ -12,24 +12,39 @@ Le persone con il ruolo **atrion Posta in arrivo: archiviare**. Archiviano nei m
 
 ## Passaggi
 
-1. Apri **Posta in arrivo** e trascina i file su **Trascina qui i documenti**. Sotto **Da verificare** c'è ciò che ti aspetta. Scegli un documento: al centro lo vedi con i passaggi evidenziati, a destra i dati. Se corrispondono più oggetti, ne scegli uno con un clic.
+1. Apri **Posta in arrivo** e trascina i file su **Trascina qui i documenti**. Sotto vedi che cosa ne è. Con **Elabora** arrivi all'elenco.
 
-    ![Un rapporto di lavoro nella posta in arrivo con due oggetti possibili](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Trascinare documenti nella posta in arrivo](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
 
-2. Una parte la confermi sempre tu. Confronta il nome nel documento con la proposta e fai clic su di essa.
+2. Sotto **Posta in arrivo › Elabora** ci sono tutti i documenti non ancora archiviati. Lo **Stato** dice a che punto sono. Seleziona i documenti con lo stato **Pronto** con le caselle a sinistra e fai clic su **Archivia**.
 
-    ![Confermare la parte di una disdetta](../../../assets/screenshots/dokumente-ablegen/02-partei-bestaetigen.png)
+    ![L'elenco Elabora con lo stato di ogni documento](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 
-3. Quando c'è tutto, compare **Pronto da archiviare**. Verifica il nome e fai clic su **Archivia**. Il documento riceve un riferimento ed è nella scheda **Documenti** del mandato, dell'immobile e dell'oggetto.
+3. Se manca qualcosa, fai clic sul documento. A sinistra lo vedi con i passaggi evidenziati, a destra i dati. Se corrispondono più oggetti, ne scegli uno con un clic. Una parte la confermi sempre tu: confronta il nome nel documento con la proposta e fai clic su di essa.
 
-    ![Una disdetta è pronta da archiviare](../../../assets/screenshots/dokumente-ablegen/03-bereit.png)
+    ![Confermare la parte di una disdetta](../../../assets/screenshots/dokumente-ablegen/03-partei-bestaetigen.png)
 
-4. Sotto **Archiviato** vedi gli ultimi documenti e se li ha archiviati atrion (**Automatico**) o se li ha verificati una persona (**Verificato**). Se qualcosa è nel posto sbagliato, fai clic su **Riprendere**. Il documento torna nella posta in arrivo e mantiene il suo riferimento.
+4. Quando c'è tutto, compare **Pronto da archiviare**. Verifica il nome e fai clic su **Archivia**. Il documento riceve un riferimento ed è nella scheda **Documenti** del mandato, dell'immobile e dell'oggetto.
 
-    ![Un documento archiviato automaticamente](../../../assets/screenshots/dokumente-ablegen/04-abgelegt.png)
+    ![Una disdetta è pronta da archiviare](../../../assets/screenshots/dokumente-ablegen/04-bereit.png)
+
+5. Se qualcosa è nel posto sbagliato, togli il filtro nella ricerca, apri il documento archiviato e fai clic su **Riprendere**. È di nuovo sotto **Elabora** e mantiene il suo riferimento.
+
+    ![Un documento archiviato automaticamente](../../../assets/screenshots/dokumente-ablegen/05-abgelegt.png)
+
+## Lo stato
+
+| Stato | Che cosa significa |
+|---|---|
+| **In corso** | atrion sta ancora leggendo il documento o aspetta il provider di IA. |
+| **Da verificare** | Un dato manca o è incerto. L'elenco dice quale. |
+| **Pronto** | C'è tutto ed è chiaro. Puoi archiviarlo. |
+| **Archiviato** | Il documento è nel mandato. |
 
 ## Note
 
+- Se atrion ha letto male un documento, fai clic su **Riconosci di nuovo**, nel documento o nell'elenco per più documenti insieme. atrion lo legge allora più a fondo. Ciò che hai inserito tu resta.
+- Se nell'elenco selezioni anche documenti non pronti, atrion archivia solo gli altri e nomina i restanti con il motivo.
 - Vanno bene PDF, scansioni e foto in tedesco, francese e italiano. Puoi archiviare anche altri file; atrion non li legge.
 - Se un documento riguarda tutto l'immobile e non un oggetto, fai clic sulla proposta corrispondente alla riga dell'oggetto.
 - Se il documento porta un riferimento di atrion, per esempio un contratto firmato, atrion propone **Nuova versione di**. Il riferimento resta, e anche le versioni precedenti.

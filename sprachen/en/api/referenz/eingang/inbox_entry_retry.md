@@ -1,5 +1,5 @@
 ---
-description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Reads and recognises a document of the inbox once more in the background, for example after …"
+description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Reads and recognises a document of the inbox once more in the background, more thoroughly …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Rea
 
 `POST /api/atrion/v1/inbox_entries/{id}/retry`
 
-Reads and recognises a document of the inbox once more in the background, for example after an error. Data already given stay.
+Reads and recognises a document of the inbox once more in the background, more thoroughly than the first time: after an error or when its text or data are wrong. Data already given stay.
 
 | Property | Value |
 |---|---|

@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fcf6a94
+quelle: 91c879d
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -37,7 +37,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration › Checks** (atrion Administrator), **Check now** button for the selected checks |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
-| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, fields **Email**, **Phone** and **Website**, tabs **Further communication** and **Addresses** |
+| [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, fields **Email**, **Phone** and **Website**, tab **Addresses and communication** |
 | [Contact persons of a company](kontakte-und-parteien/ansprechpersonen.md) | **Contact persons** tab of a company, button **Add contact person** |
 | [Relations between contacts](kontakte-und-parteien/beziehungen.md) | **Relations** tab of a contact, buttons **Add relation**, **End** and **Correct** |
 | [Recording a party](kontakte-und-parteien/partei-anlegen.md) | **Management › Contacts › Parties › New** |
@@ -47,10 +47,10 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
 | [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
-| [External numbers of a unit](bestand/externe-nummern.md) | **External numbers** tab in the unit |
-| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys** tab in the unit and in the property |
-| [Mortgages of a property](bestand/index.md#financing) | **Financing** tab in the property, for information only |
-| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Owners** tab in the unit, **Condominium units** tab and **Value quotas** button in the property, **Management › Condominiums** |
+| [External numbers of a unit](bestand/externe-nummern.md) | **Keys and numbers** tab in the unit |
+| [Allocation keys of a unit: area, value quota, overrides](bestand/index.md#keys) | **Keys and numbers** tab in the unit, **Keys** tab in the property |
+| [Mortgages of a property](bestand/index.md#financing) | **Finances** tab in the property, for information only |
+| [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Ownership** tab in the unit and in the property, **Value quotas** button in the property, **Management › Condominiums** |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
 | [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |

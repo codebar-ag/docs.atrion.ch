@@ -20,13 +20,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Lass den Schalter Firma für eine Person aus und trage im Reiter Person Vorname und Nachname ein, für eine Firm](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159901?dnt=1&title=0&byline=0&portrait=0" title="Video: Kontakt anlegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Hinweise
 
 - Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.
-- **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern im Reiter **Weitere Kommunikation**, weitere Adressen (Rechnung, Korrespondenz) im Reiter **Adressen**, Bankverbindungen im Reiter **Bank**.
+- **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern und Adressen (Rechnung, Korrespondenz) im Reiter **Adressen und Kommunikation**, Bankverbindungen im Reiter **Bank**.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.

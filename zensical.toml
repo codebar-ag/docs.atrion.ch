@@ -188,6 +188,7 @@ nav = [
       { "KI" = [
         "benutzer/administration/ki/index.md",
         { "KI" = "benutzer/administration/ki/atrion_ai.md" },
+        { "KI-Kosten ansehen" = "benutzer/administration/ki/ki-kosten.md" },
       ] },
     ] },
   ] },

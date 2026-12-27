@@ -264,7 +264,7 @@ if "atrion.mandate" in env:
 
         admin.group_ids = [(4, env.ref("atrion_inbox.group_inbox").id)]
         provider = env["atrion.ai.provider"].create({"name": "KI-Provider Beispiel", "kind": "compatible", "url": "https://ki.example.ch/v1",
-                                                     "chat_model": "modell-gross", "personal_data_allowed": True})
+                                                     "chat_model": "modell-gross", "ocr_model": "modell-ocr", "personal_data_allowed": True})
         env.ref("atrion_ai.cron_check_providers").active = False  # es gibt ihn nicht: er bleibt «erreichbar»
         provider.status = "reachable"
         env.ref("atrion_inbox.use_documents").provider_id = provider
@@ -301,6 +301,48 @@ if "atrion.mandate" in env:
             with patch.object(type(env["atrion.ai.use"]), "_atrion_ask", return_value=(antwort, "Demo")):
                 while eingang.state == "processing":
                     eingang._atrion_do_step()
+
+# KI: Preise, die Aufrufe des laufenden Jahres und Monatsbelege, damit die Übersicht etwas zeigt. Alles erfunden.
+if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
+    import calendar
+    import datetime
+    import random
+
+    zufall = random.Random(7)
+    heute = datetime.date.today()
+    provider = env["atrion.ai.provider"].search([("name", "=", "KI-Provider Beispiel")], limit=1)
+    env["ir.config_parameter"].sudo().set_float("atrion_ai.markup_percent", 20)
+    preis = {"provider_id": provider.id, "valid_from": f"{heute.year}-01-01", "currency": "USD", "chf_rate": 0.8}
+    env["atrion.ai.price"].create([
+        {**preis, "model": "modell-gross", "input_price": 4, "cache_read_price": 0.4, "cache_write_price": 5, "output_price": 16},
+        {**preis, "model": "modell-klein", "input_price": 0.5, "cache_read_price": 0.05, "output_price": 2},
+        {**preis, "model": "modell-ocr", "page_price": 3}])
+    dokumente, lesen = env.ref("atrion_inbox.use_documents"), env.ref("atrion_inbox.use_reading")
+    importer = env.ref("atrion_ai.use_import_assist")
+    aufrufe = []
+    for monat in range(1, heute.month + 1):
+        tage = heute.day - 1 if monat == heute.month else calendar.monthrange(heute.year, monat)[1]
+        for tag in range(1, tage + 1):
+            werktag = datetime.date(heute.year, monat, tag).weekday() < 5
+            for _ in range(round((8 if werktag else 1) * (0.3 + monat / 12) * (0.6 + zufall.random() * 0.8))):
+                basis = {"called_at": datetime.datetime(heute.year, monat, tag, 6 + zufall.randrange(11), zufall.randrange(60)),
+                         "provider_id": provider.id, "duration_ms": 1500 + zufall.randrange(7000)}
+                if zufall.random() < 0.65:
+                    aufrufe.append({**basis, "use_id": lesen.id, "model": "modell-ocr", "source": "inbox", "user_id": 1,
+                                    "pages": 1 + zufall.randrange(6)})
+                    aufrufe.append({**basis, "use_id": dokumente.id, "model": "modell-gross", "source": "inbox", "user_id": 1,
+                                    "input_tokens": 5200 + zufall.randrange(9000), "cache_read_tokens": 1800,
+                                    "output_tokens": 700 + zufall.randrange(1500)})
+                else:
+                    fehler = zufall.random() < 0.03
+                    aufrufe.append({**basis, "use_id": importer.id, "model": "modell-klein", "source": "importer", "user_id": admin.id,
+                                    "status": "error" if fehler else "ok", "error": "HTTP 503" if fehler else False,
+                                    "input_tokens": 0 if fehler else 2400 + zufall.randrange(4000),
+                                    "output_tokens": 0 if fehler else 300 + zufall.randrange(700)})
+    env["atrion.ai.usage"].search([]).unlink()
+    env["atrion.ai.usage"].create(aufrufe)
+    for monat in range(1, heute.month - 1):
+        env["atrion.ai.closing"].with_context(lang="de_CH")._atrion_close(datetime.date(heute.year, monat, 1))
 
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()

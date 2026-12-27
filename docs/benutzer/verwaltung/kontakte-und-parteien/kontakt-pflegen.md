@@ -16,17 +16,13 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne den Kontakt unter Verwaltung › Kontakte › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Weitere Nummern und Adressen, zum Beispiel eine zweite Mobilnummer oder ein Fax, erfasst du im Reiter **Weitere Kommunikation**: Klicke **Zeile hinzufügen**, wähle die **Art** (zum Beispiel Mobile) und trage die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
+2. Weitere Nummern und Adressen, zum Beispiel eine zweite Mobilnummer oder ein Fax, erfasst du im Reiter **Adressen und Kommunikation** unter **Weitere Kommunikation**: Klicke **Zeile hinzufügen**, wähle die **Art** (zum Beispiel Mobile) und trage die Nummer oder E-Mail-Adresse ein. Speichere mit **Speichern**.
 
-    ![Im Reiter Weitere Kommunikation eine Zeile hinzufügen](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+    ![Unter Weitere Kommunikation eine Zeile hinzufügen](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
-3. Im Reiter **Adressen** erfasst du weitere Adressen, zum Beispiel für Korrespondenz oder Rechnungen, jeweils mit **Gültig ab** und **Gültig bis**.
+3. Im selben Reiter erfasst du oben weitere Adressen, zum Beispiel für Korrespondenz oder Rechnungen, jeweils mit **Gültig ab** und **Gültig bis**.
 
-    ![Im Reiter Adressen weitere Adressen erfassen](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255159930?dnt=1&title=0&byline=0&portrait=0" title="Video: Kontakt pflegen" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Im selben Reiter weitere Adressen erfassen](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
 ## Hinweise
 

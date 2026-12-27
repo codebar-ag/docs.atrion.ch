@@ -1,10 +1,10 @@
 ---
-description: "Classer des documents dans l’entrée d’atrion : les déposer, vérifier les propositions, choisir la partie ou l’objet et reprendre un classement."
+description: "Classer des documents dans l’entrée d’atrion : les déposer, les vérifier dans la liste Traiter, les reconnaître à nouveau et les classer."
 ---
 
 # Classer des documents
 
-Déposez des documents dans l’entrée. atrion les lit et montre où ils doivent aller. Vous choisissez ce qui reste ouvert.
+Déposez des documents dans l’**Entrée**. atrion les lit. Sous **Traiter**, vous voyez ce qui est prêt et où il manque quelque chose.
 
 ## Qui peut le faire
 
@@ -12,24 +12,39 @@ Les personnes ayant le rôle **atrion Entrée: classer**. Elles classent dans le
 
 ## Étapes
 
-1. Ouvrez **Entrée** et déposez les fichiers sur **Déposer des documents ici**. Sous **À vérifier** figure ce qui vous attend. Choisissez un document : au milieu, vous le voyez avec les passages marqués, à droite les indications. Si plusieurs objets correspondent, choisissez-en un d’un clic.
+1. Ouvrez **Entrée** et déposez les fichiers sur **Déposer des documents ici**. En dessous, vous voyez ce qu’ils deviennent. **Traiter** vous mène à la liste.
 
-    ![Un rapport de travail dans l’entrée avec deux objets possibles](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
+    ![Déposer des documents dans l’entrée](../../../assets/screenshots/dokumente-ablegen/01-eingang.png)
 
-2. Vous confirmez toujours vous-même une partie. Comparez le nom dans le document avec la proposition et cliquez dessus.
+2. Sous **Entrée › Traiter** figurent tous les documents qui ne sont pas encore classés. Le **Statut** indique où ils en sont. Sélectionnez les documents au statut **Prêt** avec les cases à gauche et cliquez sur **Classer**.
 
-    ![Confirmer la partie d’une résiliation](../../../assets/screenshots/dokumente-ablegen/02-partei-bestaetigen.png)
+    ![La liste Traiter avec le statut de chaque document](../../../assets/screenshots/dokumente-ablegen/02-verarbeiten.png)
 
-3. Quand tout est là, **Prêt à classer** s’affiche. Vérifiez le nom et cliquez sur **Classer**. Le document reçoit une référence et figure dans l’onglet **Documents** du mandat, de l’immeuble et de l’objet.
+3. S’il manque quelque chose, cliquez sur le document. À gauche, vous le voyez avec les passages marqués, à droite les indications. Si plusieurs objets correspondent, choisissez-en un d’un clic. Vous confirmez toujours vous-même une partie : comparez le nom dans le document avec la proposition et cliquez dessus.
 
-    ![Une résiliation est prête à classer](../../../assets/screenshots/dokumente-ablegen/03-bereit.png)
+    ![Confirmer la partie d’une résiliation](../../../assets/screenshots/dokumente-ablegen/03-partei-bestaetigen.png)
 
-4. Sous **Classé**, vous voyez les derniers documents et si atrion les a classés (**Automatique**) ou si une personne les a vérifiés (**Vérifié**). Si quelque chose est au mauvais endroit, cliquez sur **Reprendre**. Le document revient dans l’entrée et garde sa référence.
+4. Quand tout est là, **Prêt à classer** s’affiche. Vérifiez le nom et cliquez sur **Classer**. Le document reçoit une référence et figure dans l’onglet **Documents** du mandat, de l’immeuble et de l’objet.
 
-    ![Un document classé automatiquement](../../../assets/screenshots/dokumente-ablegen/04-abgelegt.png)
+    ![Une résiliation est prête à classer](../../../assets/screenshots/dokumente-ablegen/04-bereit.png)
+
+5. Si quelque chose est au mauvais endroit, retirez le filtre dans la recherche, ouvrez le document classé et cliquez sur **Reprendre**. Il revient sous **Traiter** et garde sa référence.
+
+    ![Un document classé automatiquement](../../../assets/screenshots/dokumente-ablegen/05-abgelegt.png)
+
+## Le statut
+
+| Statut | Ce qu’il signifie |
+|---|---|
+| **En cours** | atrion lit encore le document ou attend le fournisseur d’IA. |
+| **À vérifier** | Une indication manque ou est incertaine. La liste dit laquelle. |
+| **Prêt** | Tout est là et sans ambiguïté. Vous pouvez le classer. |
+| **Classé** | Le document est dans le mandat. |
 
 ## Remarques
 
+- Si atrion a mal lu un document, cliquez sur **Reconnaître à nouveau**, dans le document ou dans la liste pour plusieurs à la fois. atrion le lit alors plus à fond. Ce que vous avez saisi vous-même reste.
+- Si vous sélectionnez aussi des documents qui ne sont pas prêts, atrion ne classe que les autres et nomme le reste avec le motif.
 - Les PDF, scans et photos en allemand, français et italien conviennent le mieux. Vous pouvez aussi classer d’autres fichiers ; atrion ne les lit pas.
 - Si un document concerne tout l’immeuble et non un objet, cliquez sur la proposition correspondante à la ligne de l’objet.
 - Si le document porte une référence d’atrion, par exemple un contrat signé, atrion propose **Nouvelle version de**. La référence reste, les versions précédentes aussi.
