@@ -18,4 +18,8 @@ A flat and its parking space are two leases. The lease of the parking space is l
 [**Tenant and guarantee** Who rents, who is liable, where the mail goes and what applies to a change.](mietpartei.md)
 [**Rent** Net rent and ancillary costs, today and in advance.](mietzins.md)
 [**Rent basis** Reference interest rate, index, cost level and reservation.](mietzinsbasis.md)
+[**Deposit** Agreed, provided and released.](kaution.md)
+[**VAT option** Opt a lease and see the share of the property.](mwst-option.md)
+[**Terminate a lease** Work out the date, record the move-out and the successor.](mietvertrag-kuendigen.md)
+[**Rent roll** Who rents what, at which rent, and what is vacant.](mieterspiegel.md)
 </div>

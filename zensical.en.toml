@@ -123,6 +123,10 @@ nav = [
         { "Tenant and guarantee" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
         { "Rent" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
         { "Rent basis" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
+        { "Deposit" = "benutzer/verwaltung/mietvertraege/kaution.md" },
+        { "VAT option" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
+        { "Terminate a lease" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
+        { "Rent roll" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",

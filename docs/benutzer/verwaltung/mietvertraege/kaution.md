@@ -1,0 +1,34 @@
+---
+description: "Die Kaution eines Mietvertrags in atrion führen: vereinbarter Betrag, Zahlung, Bank oder Versicherung und Freigabe nach dem Auszug."
+---
+
+# Kaution
+
+Zu jedem Vertrag siehst du, welche Sicherheit vereinbart, geleistet und freigegeben ist.
+
+## Wer darf das
+
+Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Mandaten, die sie sehen.
+
+## Schritte
+
+1. Öffne den Mietvertrag und den Reiter **Kaution** und klicke auf **Kaution hinzufügen**. Wähle die Art, trage den vereinbarten Betrag ein und nenne die Bank mit der IBAN oder die Versicherung mit der Policennummer.
+
+    ![Kaution hinzufügen](../../../assets/screenshots/kaution/01-vereinbart.png)
+
+2. Ist das Geld da, klickst du auf **Zahlung eintragen** und trägst Datum und Betrag ein. Der Status wechselt auf **Teilweise geleistet** oder **Geleistet**.
+
+    ![Zahlung einer Kaution eintragen](../../../assets/screenshots/kaution/02-zahlung.png)
+
+3. Nach dem Auszug klickst du auf **Kaution freigeben** und teilst die Kaution auf Mietpartei und Vermieterschaft auf. Beides zusammen ergibt den geleisteten Betrag.
+
+    ![Kaution freigeben](../../../assets/screenshots/kaution/03-freigeben.png)
+
+## Hinweise
+
+- Es gibt fünf Arten: Barkaution, Kautionskonto, Bankgarantie, Kautionsversicherung und Anteilschein.
+- Bei Wohnräumen sind höchstens drei Monatszinse erlaubt (Art. 257e OR). atrion rechnet mit dem Bruttomietzins und lehnt mehr ab.
+- Die Kaution steht am Hauptvertrag und kann die verknüpften Verträge mit abdecken. Dann zählen ihre Bruttomietzinse zur Obergrenze.
+- Geld gehört auf ein Bankkonto auf den Namen der Mietpartei. Darum zeigt atrion bei der Barkaution einen Hinweis.
+- Alle Kautionen stehen unter **Verwaltung › Mietverträge › Kautionen**. Die Filter **Kaution ausstehend** und **Kaution freizugeben** zeigen, wo etwas zu tun ist.
+- Eine irrtümliche Freigabe nimmst du mit **Freigabe zurücknehmen** zurück und nennst den Grund.

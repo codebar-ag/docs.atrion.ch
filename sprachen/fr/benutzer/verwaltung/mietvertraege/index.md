@@ -18,4 +18,8 @@ Un appartement et sa place de parc sont deux baux. Le bail de la place de parc e
 [**Locataire et cautionnement** Qui loue, qui répond, où va le courrier et ce qui vaut lors d'un changement.](mietpartei.md)
 [**Loyer** Loyer net et frais accessoires, aujourd'hui et à l'avance.](mietzins.md)
 [**Base du loyer** Taux de référence, indice, niveau des coûts et réserve.](mietzinsbasis.md)
+[**Garantie de loyer** Convenue, fournie et libérée.](kaution.md)
+[**Option TVA** Opter pour un bail et voir la part de l'immeuble.](mwst-option.md)
+[**Résilier un bail** Calculer le terme, saisir le départ et le successeur.](mietvertrag-kuendigen.md)
+[**État locatif** Qui loue quoi, à quel loyer, et ce qui est vacant.](mieterspiegel.md)
 </div>

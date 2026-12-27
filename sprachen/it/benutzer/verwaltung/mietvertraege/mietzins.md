@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Passaggi
 
-1. Apri il contratto e la scheda **Pigione**. Vedi tutte le pigioni passate, attuali e future con pigione netta, spese accessorie e pigione lorda.
+1. Apri il contratto e la scheda **Pigione**. Vedi tutte le pigioni passate, attuali e future con pigione netta, pigione lorda e stato.
 
     ![Scheda Pigione del contratto](../../../assets/screenshots/mietzins/01-reiter.png)
 
@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
     ![Nuova pigione con spese accessorie](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 
-3. Controlla la pigione e fai clic su **Rendi definitiva**.
+3. Controlla la pigione e fai clic sul segno di spunta **Rendi definitiva** nella riga.
 
     ![Pigione definitiva](../../../assets/screenshots/mietzins/03-definitiv.png)
 
@@ -28,7 +28,8 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Tutte le pigioni dei tuoi mandati si trovano sotto **Amministrazione › Contratti di locazione › Pigioni dei contratti**, se vuoi solo quelle provvisorie.
 - Una pigione diventa definitiva solo quando ogni voce delle spese accessorie è indicata. Ciò che il contratto non indica singolarmente non può essere fatturato separatamente.
-- Modifichi una pigione definitiva solo con **Correggi** e indichi il motivo.
+- Modifichi una pigione definitiva solo con la matita **Correggi** nella riga e indichi il motivo.
+- L'icona a destra nell'intestazione dell'elenco mostra le spese accessorie, la scadenza e la differenza dalla pigione teorica.
 - Inserisci le pigioni future in anticipo, ad esempio per una pigione scalare. Vale solo se il contratto dura almeno tre anni e la pigione aumenta al massimo una volta all'anno (art. 269c CO). atrion avvisa se manca una di queste condizioni.
 - Inserire un aumento in atrion non sostituisce il modulo ufficiale.
 - Se la pigione si discosta dalla [pigione teorica](../bestand/soll-mietzins.md) dell'oggetto, atrion mostra la differenza.

@@ -1,0 +1,34 @@
+---
+description: "Tenir la garantie de loyer d'un bail dans atrion : montant convenu, paiement, banque ou assurance et libération après le départ."
+---
+
+# Garantie de loyer
+
+Pour chaque bail, vous voyez quelle sûreté est convenue, fournie et libérée.
+
+## Qui peut le faire
+
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour les mandats qu'elles voient.
+
+## Étapes
+
+1. Ouvrez le bail et l'onglet **Garantie de loyer** et cliquez sur **Ajouter une garantie**. Choisissez le genre, saisissez le montant convenu et indiquez la banque avec l'IBAN ou l'assurance avec le numéro de police.
+
+    ![Ajouter une garantie de loyer](../../../assets/screenshots/kaution/01-vereinbart.png)
+
+2. Quand l'argent est arrivé, cliquez sur **Saisir un paiement** et indiquez la date et le montant. Le statut passe à **Partiellement fournie** ou **Fournie**.
+
+    ![Saisir le paiement d'une garantie](../../../assets/screenshots/kaution/02-zahlung.png)
+
+3. Après le départ, cliquez sur **Libérer la garantie** et répartissez la garantie entre le locataire et le bailleur. Les deux ensemble donnent le montant fourni.
+
+    ![Libérer une garantie](../../../assets/screenshots/kaution/03-freigeben.png)
+
+## Remarques
+
+- Il existe cinq genres : garantie en espèces, compte de garantie, garantie bancaire, assurance de garantie et part sociale.
+- Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage.
+- La garantie appartient au bail principal et peut aussi couvrir les baux liés. Leurs loyers bruts comptent alors pour la limite.
+- L'argent doit être déposé sur un compte bancaire au nom du locataire. C'est pourquoi atrion affiche une remarque pour une garantie en espèces.
+- Toutes les garanties se trouvent sous **Gérance › Baux › Garanties de loyer**. Les filtres **Garantie en suspens** et **Garantie à libérer** montrent où il faut agir.
+- Vous annulez une libération erronée avec **Annuler la libération** en indiquant le motif.

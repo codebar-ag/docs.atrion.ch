@@ -1367,8 +1367,9 @@ def mietvertrag(a, nummer, mietpartei, **werte):
     lid = a.rpc("atrion.property", "search_read", [[["number", "=", nummer.split("/")[0]]], ["atrion_uuid", "state"]])[0]
     if lid["state"] == "draft":
         op(a, "property.activate", id=lid["atrion_uuid"])
-    return op(a, "lease.create", unit=objekt(a, nummer), date_start=time.strftime("%Y-05-01"),
-              tenant={"party": {"id": uuid(a, "atrion.party", ["name", "=", mietpartei])}}, **werte)
+    partei = a.rpc("atrion.party", "search_read", [[["name", "=", mietpartei]], ["atrion_uuid"]])
+    mieter = {"party": {"id": partei[0]["atrion_uuid"]}} if partei else {"contact": {"id": uuid(a, "res.partner", ["name", "=", mietpartei])}}
+    return op(a, "lease.create", unit=objekt(a, nummer), date_start=time.strftime("%Y-05-01"), tenant=mieter, **werte)
 
 
 def mietvertrag_oeffnen(a, vertrag, reiter=""):
@@ -1425,9 +1426,12 @@ def mietpartei(a):
     a.bild("mietpartei", 3, "buergschaft")
 
 
-def vermietet(a, nummer="101/2", mietpartei="Ruth und Peter Beispiel"):
+def vermietet(a, nummer="101/2", mietpartei="Ruth und Peter Beispiel", netto=1720, akonto=210, **werte):
     """Ein aktiver Mietvertrag mit definitivem Mietzins, benannten Nebenkosten und Mietzinsbasis."""
-    vertrag = mietvertrag(a, nummer, mietpartei)
+    vertrag = mietvertrag(a, nummer, mietpartei, **werte)
+    if not a.rpc("atrion.lease.rent", "search_count", [[["lease_id.atrion_uuid", "=", vertrag["id"]]]]):  # Objekt ohne Soll-Mietzins
+        op(a, "rent.create", lease=vertrag["id"], date_start=time.strftime("%Y-05-01"),
+           components=[{"component": "net", "amount": netto}, {"component": "advance_heating_ancillary", "amount": akonto}])
     zins = {"id": uuid(a, "atrion.lease.rent", ["lease_id.atrion_uuid", "=", vertrag["id"]])}
     jahr = int(time.strftime("%Y"))
     op(a, "rent.correct", id=zins["id"], reference_rate=1.5, index_month=f"{jahr}-02-01", index_base_month=f"{jahr - 1}-12-01", index_value=100.6, cost_date=f"{jahr}-02-28",
@@ -1481,6 +1485,93 @@ def mietzinsbasis(a):
     a.gehe("/odoo/atrion-lease-rent-bases", ".o_list_view")
     p.locator(".o_searchview .o_facet_remove").last.click(); a.ruhe(1000)
     a.bild("mietzinsbasis", 2, "liste")
+
+
+@seite
+def kaution(a):
+    p = a.neu()
+    vertrag = vermietet(a, "201/1", "Ruth und Peter Beispiel")
+    mietvertrag_oeffnen(a, vertrag, "deposit")
+    p.locator("button[name=action_add_deposit]").click(); p.locator(".modal div[name=amount_agreed]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=amount_agreed] input").fill("4500"); p.locator(".modal div[name=amount_agreed] input").press("Tab")
+    p.locator(".modal div[name=account_number] input").fill("CH93 0076 2011 6238 5295 7"); p.locator(".modal div[name=account_number] input").press("Tab"); a.ruhe(500)
+    a.bild("kaution", 1, "vereinbart")
+    def speichern():
+        p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+    speichern()
+    p.locator("div[name=deposit_ids] button[name=action_pay]:visible").first.click(); p.locator(".modal div[name=amount]:visible").wait_for(); a.ruhe(600)
+    a.bild("kaution", 2, "zahlung")
+    speichern()
+    p.locator("div[name=deposit_ids] button[name=action_release]:visible").first.click(); p.locator(".modal div[name=amount_landlord]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=amount_landlord] input").fill("350"); p.locator(".modal div[name=amount_landlord] input").press("Tab"); a.ruhe(700)
+    a.bild("kaution", 3, "freigeben")
+
+
+@seite
+def mwst_option(a):
+    p = a.neu()
+    jahr = time.strftime("%Y")
+    lid = uuid(a, "atrion.property", ["number", "=", "102"])
+    op(a, "property.update", id=lid, vat_option_start=f"{jahr}-01-01")
+    flaechen = {"102/1": 180, "102/2": 120, "102/3": 95}
+    for nummer, m2 in flaechen.items():
+        op(a, "unit.update", id=objekt(a, nummer), area_m2=m2)
+    vertrag = vermietet(a, "102/1", "Hauswartung Frei GmbH", 3900, 450)
+    vermietet(a, "102/3", "Lea Muster", 2400, 260, vat_option_start=None)
+    mietvertrag_oeffnen(a, vertrag, "terms")
+    p.locator("div[name=vat_option_start]").scroll_into_view_if_needed(); a.ruhe(500)
+    a.bild("mwst-option", 1, "mietvertrag")
+    nr = a.rpc("atrion.property", "search", [[["number", "=", "102"]]])[0]
+    a.gehe(f"/odoo/atrion-properties/{nr}", ".o_form_view .o_form_sheet")
+    p.locator(".o_notebook .nav-link[name=finances]").click(); a.ruhe(700)
+    p.locator("button[name=action_vat_share]").click(); p.locator(".modal div[name=line_ids]").wait_for(); a.ruhe(800)
+    a.bild("mwst-option", 2, "anteil")
+
+
+@seite
+def mietvertrag_kuendigen(a):
+    p = a.neu()
+    vertrag = vermietet(a, "201/2", "Nina Mustermieterin")
+    mietvertrag_oeffnen(a, vertrag, "terms")
+    p.locator("button[name=action_terminate]:visible").click(); p.locator(".modal div[name=date_received]").wait_for(); a.ruhe(700)
+    p.locator(".modal div[name=reason_id] input").click(); p.locator(".o-autocomplete--dropdown-menu li").first.click(); a.ruhe(500)
+    datum_setzen(a, "date_received", time.strftime("%Y-%m-01"))
+    p.locator(".modal .modal-title").click(); a.ruhe(700)
+    a.bild("mietvertrag-kuendigen", 1, "kuendigen")
+    p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1000)
+    p.locator(".o_notebook .nav-link[name=terms]").click(); a.ruhe(500)
+    p.locator("div[name=termination_ids]").scroll_into_view_if_needed(); p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("mietvertrag-kuendigen", 2, "gekuendigt")
+    p.locator("button[name=action_move_out]:visible").click(); p.locator(".modal div[name=street]").wait_for(); a.ruhe(600)
+    datum_setzen(a, "date_returned", f"{int(time.strftime('%Y')) + 1}-03-31")
+    for feld, wert in (("street", "Musterweg"), ("house_number", "7"), ("zip", "4051"), ("city", "Basel")):
+        p.locator(f".modal div[name={feld}] input").fill(wert); p.locator(f".modal div[name={feld}] input").press("Tab"); a.ruhe(200)
+    p.locator(".modal .modal-title").click(); a.ruhe(400)
+    a.bild("mietvertrag-kuendigen", 3, "auszug")
+
+
+@seite
+def mieterspiegel(a):
+    p = a.neu()
+    for nummer, wer, netto, akonto in (("301/1", "Ruth und Peter Beispiel", 1650, 210), ("301/2", "Lea Muster", 1480, 190), ("301/4", "Nina Mustermieterin", 1920, 240)):
+        vermietet(a, nummer, wer, netto, akonto)
+    for nummer, zimmer, m2 in (("301/1", 3.5, 78), ("301/2", 2.5, 62), ("301/3", 3.5, 80), ("301/4", 4.5, 98)):
+        op(a, "unit.update", id=objekt(a, nummer), rooms=zimmer, area_m2=m2)
+    a.gehe("/odoo/atrion-rent-roll", ".o_list_view")
+    p.locator("button[name=action_choose_day]:visible").click(); p.locator(".modal div[name=property_id]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=property_id] input").fill("301"); p.locator(".o-autocomplete--dropdown-menu li", has_text="301").first.click(); a.ruhe(500)
+    a.bild("mieterspiegel", 2, "stichtag")
+    p.locator(".modal button[name=action_show]").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1200)
+    if not p.locator(".o_data_row").count():
+        p.locator(".o_group_header").first.click(); a.ruhe(800)
+    a.bild("mieterspiegel", 1, "liste")
+    nr = a.rpc("atrion.property", "search", [[["number", "=", "301"]]])[0]
+    a.gehe(f"/odoo/atrion-properties/{nr}", ".o_form_view .o_form_sheet")
+    knopf = p.locator("button[name=action_open_rent_roll]:visible")
+    if not knopf.count():  # auf schmalen Bildschirmen im Menü «Mehr»
+        p.locator(".o-form-buttonbox .o_button_more, .o_button_more").first.click()
+    knopf.first.wait_for(); knopf.first.hover(); a.ruhe(700)
+    a.bild("mieterspiegel", 3, "vertragsmietzins")
 
 
 @seite

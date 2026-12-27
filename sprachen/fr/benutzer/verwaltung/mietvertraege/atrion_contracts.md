@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 091227d
+quelle: 38fc874
 description: "L'app Baux d'atrion : un bail par objet avec son locataire, ses conditions, ses baux liés et ses cautionnements."
 ---
 
@@ -25,6 +25,10 @@ L'app est fournie avec [atrion](../atrion.md), vous ne l'installez pas séparém
 | [Locataire et cautionnement](mietpartei.md) | Onglet **Locataire** du bail |
 | [Loyer](mietzins.md) | Onglet **Loyer** du bail, **Gérance › Baux › Loyers des baux** |
 | [Base du loyer](mietzinsbasis.md) | Avec le loyer, **Gérance › Baux › Bases des loyers** |
+| [Garantie de loyer](kaution.md) | Onglet **Garantie de loyer** du bail, **Gérance › Baux › Garanties de loyer** |
+| [Option TVA](mwst-option.md) | Onglet **Conditions** du bail, onglet **Finances** de l'immeuble |
+| [Résilier un bail](mietvertrag-kuendigen.md) | Bouton **Résilier** du bail |
+| [État locatif](mieterspiegel.md) | **Gérance › Baux › État locatif**, bouton sur le mandat et l'immeuble |
 
 Le bouton **Baux** d'un mandat, d'un immeuble, d'un objet et d'un contact ouvre les baux correspondants.
 
