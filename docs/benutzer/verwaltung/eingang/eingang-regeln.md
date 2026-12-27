@@ -23,6 +23,7 @@ Personen, die beide Rollen haben: **atrion Administrator** und **atrion Eingang:
 ## Hinweise
 
 - Automatisch legt atrion nur ab, wenn alles eindeutig ist. Sonst wartet das Dokument unter **Prüfen**.
+- Nennt ein Dokument nur den Namen eines Mandats, prüft es immer eine Person. Automatisch abgelegt wird es erst, wenn auch die Mandatsnummer darin steht oder atrion die Liegenschaft findet, zum Beispiel über die Adresse. Verwaltungsverträge und Vollmachten ohne Mandatsnummer prüfst du deshalb selbst.
 - Dokumentarten mit einer Partei, zum Beispiel Kündigung und Mietvertrag, prüft immer eine Person.
 - Lass eine Dokumentart zuerst eine Weile auf **Immer prüfen** und schau, wie oft die Vorschläge stimmen. Stelle erst um, wenn höchstens eines von hundert Dokumenten falsch war.
 - Dein Hosting-Partner kann die Erkennung vorher messen, mit einem Testsatz aus 148 erfundenen Dokumenten und deinem KI-Provider.
