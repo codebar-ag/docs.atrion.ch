@@ -29,8 +29,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator** remplis
 | Canton | Formule dans atrion |
 |---|---|
 | Bâle-Ville | Fournie |
-| Fribourg, Lucerne, Neuchâtel, Zoug, Zurich | Préparée, le fichier manque encore |
-| Berne, Genève, Vaud | L'obligation est affichée, vous remplissez la formule à la main |
+| Berne, Fribourg, Lucerne, Zoug, Zurich | Préparée, le fichier manque encore |
+| Neuchâtel | Préparée pour les baux signés jusqu'au 16 septembre 2026. Pour les baux ultérieurs, vous remplissez à la main la nouvelle version du canton |
+| Genève, Vaud | Formule propre à atrion pour 2027. atrion ne la remplit qu'une fois approuvée par le canton ; d'ici là, vous en remplissez une approuvée à la main |
 
 ## Remarques
 

@@ -1094,10 +1094,11 @@ atrion : formule cantonale de loyer initial. Module `atrion_lease_forms`, hérit
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `active` | boolean |  | Actif |
+| `approved_on` | date |  | Approuvé le: Jour où le canton a approuvé la formule propre d'atrion; elle n'est pas utilisée avant. |
 | `canton_id` | → `res.country.state` | oui | Canton |
 | `checksum` | char | oui | SHA-256: Du fichier officiel ; un autre n'est pas utilisé. |
 | `code` | char | oui | Code: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. |
-| `delivery` | selection | oui | Livraison: Si le fichier est livré avec atrion ou doit être déposé sur le serveur jusqu'à l'accord du canton. |
+| `delivery` | selection | oui | Livraison: Si le fichier est livré avec atrion, doit être placé sur le serveur jusqu'à l'accord du canton, ou est une formule propre à atrion que le canton doit approuver. |
 | `file_name` | char | oui | Nom du fichier |
 | `file_state` | selection |  | Fichier sur ce serveur *(calculé)* |
 | `language` | selection | oui | Langue |
