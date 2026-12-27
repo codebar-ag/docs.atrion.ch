@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.0.0
-quelle: 7aa9210
+quelle: 0272daf
 description: "Was KAI kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und KAI über MCP nutzen."
 ---
 
