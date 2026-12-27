@@ -169,6 +169,10 @@ nav = [
         { "Creating a management unit" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "KAI" = [
+      "benutzer/kai/index.md",
+      { "KAI" = "benutzer/kai/atrion_kai.md" },
+    ] },
     { "Data Checks" = [
       "benutzer/datenqualitaet/index.md",
       { "Working on findings" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },

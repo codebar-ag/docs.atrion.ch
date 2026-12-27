@@ -169,6 +169,10 @@ nav = [
         { "Créer une gérance" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
+    { "KAI" = [
+      "benutzer/kai/index.md",
+      { "KAI" = "benutzer/kai/atrion_kai.md" },
+    ] },
     { "Qualité des données" = [
       "benutzer/datenqualitaet/index.md",
       { "Traiter les constats" = "benutzer/datenqualitaet/befunde-bearbeiten.md" },
