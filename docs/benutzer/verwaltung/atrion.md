@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: ea9e743
+quelle: fb9c036
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -46,6 +46,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Verwaltungen](organisation/verwaltungen.md) | **Verwaltung › Mandate › Verwaltungen** |
 | [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **Verwaltung › Mandate › Verwaltungen › Neu** |
 | [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
+| [Mietverträge: Mietpartei, Mietzins, Kaution, Kündigung, Mieterspiegel](mietvertraege/index.md) | **Verwaltung › Mietverträge** |
 | [Soll-Mietzins](bestand/soll-mietzins.md) | Reiter **Mietzins** im Objekt, **Verwaltung › Portfolio › Mietzinse** |
 | [Objekt für den Mietvertrag](bestand/objekt-mietvertrag.md) | Reiter **Mietvertrag** im Objekt: Bezeichnung, Nebenräume, Mitbenützung, Notiz |
 | [Externe Nummern eines Objekts](bestand/externe-nummern.md) | Reiter **Schlüssel und Nummern** im Objekt |

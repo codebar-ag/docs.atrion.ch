@@ -9,7 +9,7 @@ Bezeichnung, Hilfe und Modellname stehen in jeder Sprache der Doku (de, en, fr, 
 """
 import json
 
-EIGENE = ('atrion', 'atrion_base', 'atrion_master_data', 'atrion_parties', 'atrion_mandates', 'atrion_properties',
+EIGENE = ('atrion', 'atrion_base', 'atrion_master_data', 'atrion_parties', 'atrion_mandates', 'atrion_properties', 'atrion_contracts', 'atrion_lease_forms', 'atrion_documents', 'atrion_inbox', 'atrion_privacy', 'l10n_ch_rent_index',
           'atrion_quality', 'atrion_api', 'atrion_ai', 'atrion_precheck', 'atrion_feedback', 'partner_company_manual',
           'l10n_ch_person', 'l10n_ch_company', 'l10n_ch_address', 'l10n_ch_locality', 'l10n_ch_bank_master',
           'l10n_ch_register', 'l10n_ch_zefix', 'l10n_ch_gwr')

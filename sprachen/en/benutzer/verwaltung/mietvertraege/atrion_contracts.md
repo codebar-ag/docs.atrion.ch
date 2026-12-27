@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: add44f1
+quelle: fb9c036
 description: "The Leases app of atrion: one lease per unit with its tenant, terms, linked leases and guarantees."
 ---
 
@@ -21,7 +21,7 @@ The app comes with [atrion](../atrion.md), you do not install it separately.
 
 | Function | Where |
 |---|---|
-| [Record a lease](mietvertrag-erfassen.md) | **Management › Leases › Leases** |
+| [Record a lease](mietvertrag-erfassen.md) | **Management › Leases › Enter lease** |
 | [Tenant and guarantee](mietpartei.md) | **Tenant** tab of the lease |
 | [Rent](mietzins.md) | **Rent** tab of the lease, **Management › Leases › Rents of the leases** |
 | [Rent basis](mietzinsbasis.md) | With the rent, **Management › Leases › Rent bases** |

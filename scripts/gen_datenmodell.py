@@ -24,7 +24,15 @@ KOPF = "<!-- Erzeugt von scripts/gen_datenmodell.py aus docs/entwickler/datenmod
 # Abschnitte: Modelle; Titel und Einleitung je Sprache in TEXT["kern"]
 KERN = [["atrion.mandate"], ["atrion.party", "atrion.party.membership"],
         ["res.partner", "atrion.communication", "res.partner.bank"],
-        ["res.company", "atrion.management.unit", "atrion.team", "res.users"], ["atrion.import.run"]]
+        ["res.company", "atrion.management.unit", "atrion.team", "res.users"],
+        ["atrion.property", "atrion.building", "atrion.unit", "atrion.property.ownership", "atrion.unit.ownership", "atrion.unit.target.rent",
+         "atrion.unit.target.rent.line", "atrion.unit.ancillary.room", "atrion.unit.external.number", "atrion.unit.key.override", "atrion.property.mortgage"],
+        ["atrion.lease", "atrion.lease.tenancy", "atrion.lease.rent", "atrion.lease.rent.line", "atrion.lease.rent.cost", "atrion.lease.deposit",
+         "atrion.lease.guarantee", "atrion.lease.termination", "atrion.lease.room", "atrion.lease.deadline", "atrion.occupancy", "atrion.rent.roll"],
+        ["atrion.lease.form", "atrion.lease.form.duty"],
+        ["atrion.document.type", "atrion.document.link", "atrion.document.target", "atrion.document.gap", "atrion.document.template",
+         "atrion.document.template.version", "atrion.document.enclosure"],
+        ["atrion.privacy.request"]]
 SCHNITTSTELLE = ["atrion.api.client", "atrion.api.client.key", "atrion.oauth.client", "atrion.oauth.client.template",
                  "atrion.oauth.grant", "atrion.oauth.code", "atrion.rate.limit", "atrion.idempotency"]
 # Register der Schweiz (l10n_ch_locality, l10n_ch_bank_master): Titel und Einleitung je Sprache in TEXT["register"]
@@ -92,15 +100,29 @@ KANTEN = [
     ("atrion.communication", "partner_id", "kontakt"),
     ("atrion.management.unit", "management_company_id", "verwaltungsfirma"),
     ("atrion.mandate", "team_id", "team"),
+    ("atrion.property", "mandate_id", "mandat"),
+    ("atrion.building", "property_id", "liegenschaft"),
+    ("atrion.unit", "property_id", "liegenschaft"),
+    ("atrion.unit", "building_id", "gebaeude"),
+    ("atrion.lease", "unit_id", "objekt"),
+    ("atrion.lease", "main_lease_id", "hauptvertrag"),
+    ("atrion.lease.tenancy", "lease_id", "vertrag"),
+    ("atrion.lease.tenancy", "party_id", "mietpartei"),
+    ("atrion.lease.rent", "lease_id", "vertrag"),
+    ("atrion.lease.deposit", "lease_id", "vertrag"),
+    ("atrion.lease.termination", "lease_id", "vertrag"),
+    ("atrion.privacy.request", "contact_id", "person"),
 ]
 TEXT = {
     "de": {
         "namen": {"atrion.mandate": "Mandat", "atrion.party": "Partei", "atrion.party.membership": "Mitgliedschaft",
                   "res.partner": "Kontakt", "atrion.communication": "Kommunikation", "res.company": "Firma",
-                  "atrion.management.unit": "Verwaltung", "atrion.team": "Team"},
+                  "atrion.management.unit": "Verwaltung", "atrion.team": "Team",
+                  "atrion.property": "Liegenschaft", "atrion.building": "Gebaeude", "atrion.unit": "Objekt", "atrion.lease": "Mietvertrag", "atrion.lease.tenancy": "Mietpartei", "atrion.lease.rent": "Mietzins", "atrion.lease.deposit": "Kaution", "atrion.lease.termination": "Kuendigung", "atrion.privacy.request": "Datenschutzbegehren"},
         "kanten": {"eigene_firma": "eigene Firma", "verwaltung": "Verwaltung", "rechtstraeger": "Rechtsträger",
                    "adresse": "Adresse", "partei": "Partei", "mitglied": "Mitglied", "kontakt": "Kontakt",
-                   "verwaltungsfirma": "Verwaltungsfirma", "team": "Team"},
+                   "verwaltungsfirma": "Verwaltungsfirma", "team": "Team",
+                   "mandat": "Mandat", "liegenschaft": "Liegenschaft", "gebaeude": "Gebäude", "objekt": "Objekt", "hauptvertrag": "Hauptvertrag", "vertrag": "Mietvertrag", "mietpartei": "Partei", "person": "Person"},
         "kern": [
             ("Mandate", "Ein Mandat ist eine verwaltete Liegenschaft. Jedes Mandat hat seine eigene Odoo-Firma "
                         "(`res.company`) für die Buchhaltung."),
@@ -110,22 +132,25 @@ TEXT = {
                          "Kommunikationswege in einem eigenen Modell."),
             ("Organisation", "Die Verwaltungsfirma ist die eine `res.company` mit `atrion_is_management_company`. "
                              "Verwaltungen teilen sie in Einheiten. Teams (App Berechtigungen) betreuen Mandate."),
-            ("Import", "Ein Importlauf fasst alle Schreibvorgänge einer Übernahme aus einem Vorsystem zusammen und lässt sich "
-                       "rückgängig machen.")],
+            ("Portfolio", "Eine Liegenschaft gehört zu einem Mandat, hat Gebäude und besteht aus Objekten. Eigentum, Soll-Mietzins und Verteilschlüssel sind Zeitscheiben mit Beginn und Ende."),
+            ("Mietverträge", "Ein Mietvertrag gilt für genau ein Objekt; `main_lease_id` verknüpft zum Beispiel einen Parkplatz mit der Wohnung. Mietpartei, Mietzins, Kaution, Bürgschaft und Kündigung sind eigene Modelle mit eigenem Verlauf. `atrion.occupancy` und `atrion.rent.roll` sind Ansichten der Datenbank: Sie zeigen, was aus Verträgen und Objekten folgt, und lassen sich nicht schreiben."),
+            ("Kantonale Formulare", "Die amtlichen Formulare für den Anfangsmietzins und die Regeln, wo sie Pflicht sind: je Kanton, Bezirk oder Gemeinde und Nutzung, mit Beginn und Ende."),
+            ("Dokumente", "Die Dateien selbst liegen in Odoos `documents.document`. atrion ergänzt Dokumentart, Bezug zu Datensätzen, benötigte und fehlende Dokumente, Vorlagen mit freigegebenen Versionen und Beilagen."),
+            ("Datenschutz", "Ein Begehren einer betroffenen Person: Auskunft oder Löschung, mit Frist, Identitätsprüfung und Abschluss.")],
         "kopf": ["Feld", "Typ", "Pflicht", "Bedeutung"], "ja": "ja", "berechnet": "berechnet",
         "odoo": "Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.",
         "modul": "Modul", "erbt": "erbt",
-        "desc": "Das Datenmodell von atrion: Mandate, Parteien, Kontakte, Stammdaten und Schnittstelle mit allen Feldern, erzeugt aus dem Code.",
+        "desc": "Das Datenmodell von atrion: Mandate, Portfolio, Mietverträge, Parteien, Stammdaten und Schnittstelle mit allen Feldern, erzeugt aus dem Code.",
         "titel": "Datenmodell",
         "intro": "Die Modelle, die atrion zu Odoo hinzufügt, mit allen eigenen Feldern. Felder von Odoo selbst stehen "
                  "nicht hier. Wie atrion auf Odoo aufbaut, steht unter [atrion und Odoo](aufbau.md).",
         "ueberblick": "Überblick",
         "ueberblick_text": "Die wichtigsten Verweise (`many2one`). Mandat ist `atrion.mandate`, Partei `atrion.party`, "
                            "Mitgliedschaft `atrion.party.membership`, Kontakt `res.partner`, Firma `res.company`, "
-                           "Verwaltung `atrion.management.unit`. Ein Mandat hat als Rechtsträger entweder einen "
-                           "Kontakt oder eine Partei.",
+                           "Verwaltung `atrion.management.unit`. Rechtsträger eines Mandats "
+                           "ist immer eine Partei.",
         "import": "**Importschlüssel.** Jedes fachliche Modell erbt `atrion.import.mixin` mit `import_source`, "
-                  "`import_internal_key`, `import_reference`, `import_date` und `import_run_id`. Bei `res.partner` "
+                  "`import_internal_key` und `import_reference`. Bei `res.partner` "
                   "und `res.partner.bank` heissen sie `atrion_import_…`. Die Tabellen unten lassen sie weg.",
         "stamm": "## Stammdaten\n\nAlle Auswahllisten haben dieselben Felder aus `atrion.master.mixin`. "
                  "Gesperrte Listen (`atrion.master.locked.mixin`) kommen mit atrion und lassen sich nicht ändern; "
@@ -142,10 +167,12 @@ TEXT = {
     "en": {
         "namen": {"atrion.mandate": "Mandate", "atrion.party": "Party", "atrion.party.membership": "Membership",
                   "res.partner": "Contact", "atrion.communication": "Communication", "res.company": "Company",
-                  "atrion.management.unit": "ManagementUnit", "atrion.team": "Team"},
+                  "atrion.management.unit": "ManagementUnit", "atrion.team": "Team",
+                  "atrion.property": "Property", "atrion.building": "Building", "atrion.unit": "Unit", "atrion.lease": "Lease", "atrion.lease.tenancy": "Tenancy", "atrion.lease.rent": "Rent", "atrion.lease.deposit": "Deposit", "atrion.lease.termination": "Termination", "atrion.privacy.request": "PrivacyRequest"},
         "kanten": {"eigene_firma": "own company", "verwaltung": "management unit", "rechtstraeger": "legal owner",
                    "adresse": "address", "partei": "party", "mitglied": "member", "kontakt": "contact",
-                   "verwaltungsfirma": "management company", "team": "team"},
+                   "verwaltungsfirma": "management company", "team": "team",
+                   "mandat": "mandate", "liegenschaft": "property", "gebaeude": "building", "objekt": "unit", "hauptvertrag": "main lease", "vertrag": "lease", "mietpartei": "party", "person": "person"},
         "kern": [
             ("Mandates", "A mandate is a managed property. Every mandate has its own Odoo company "
                          "(`res.company`) for accounting."),
@@ -155,21 +182,25 @@ TEXT = {
                          "communication channels in a model of its own."),
             ("Organisation", "The management company is the one `res.company` with `atrion_is_management_company`. "
                              "Management units divide it. Teams (Permissions app) look after mandates."),
-            ("Import", "An import run groups all writes of a migration from a previous system and can be undone.")],
+            ("Portfolio", "A property belongs to a mandate, has buildings and consists of units. Ownership, target rent and allocation keys are time slices with a start and an end."),
+            ("Leases", "A lease covers exactly one unit; `main_lease_id` links a parking space to the apartment, for example. Tenancy, rent, deposit, guarantee and termination are models of their own with their own history. `atrion.occupancy` and `atrion.rent.roll` are database views: they show what follows from leases and units and cannot be written."),
+            ("Cantonal forms", "The official forms for the initial rent and the rules on where they are required: per canton, district or municipality and usage, with a start and an end."),
+            ("Documents", "The files themselves are in Odoo's `documents.document`. atrion adds the document type, the link to records, required and missing documents, templates with released versions and enclosures."),
+            ("Data protection", "A request of a data subject: information or erasure, with deadline, identity check and completion.")],
         "kopf": ["Field", "Type", "Required", "Meaning"], "ja": "yes", "berechnet": "computed",
         "odoo": "Odoo model. Only the fields atrion and its modules add or change are listed here.",
         "modul": "Module", "erbt": "inherits",
-        "desc": "The atrion data model: mandates, parties, contacts, master data and interface with all fields, generated from the code.",
+        "desc": "The atrion data model: mandates, portfolio, leases, parties, master data and interface with all fields, generated from the code.",
         "titel": "Data model",
         "intro": "The models atrion adds to Odoo, with all their own fields. Fields of Odoo itself are not listed "
                  "here. How atrion builds on Odoo is described under [atrion and Odoo](aufbau.md).",
         "ueberblick": "Overview",
         "ueberblick_text": "The most important references (`many2one`). Mandate is `atrion.mandate`, party `atrion.party`, "
                            "membership `atrion.party.membership`, contact `res.partner`, company `res.company`, "
-                           "management unit `atrion.management.unit`. A mandate has either a contact or a party as "
-                           "its legal owner.",
+                           "management unit `atrion.management.unit`. The legal owner of a mandate is always "
+                           "a party.",
         "import": "**Import keys.** Every business model inherits `atrion.import.mixin` with `import_source`, "
-                  "`import_internal_key`, `import_reference`, `import_date` and `import_run_id`. On `res.partner` "
+                  "`import_internal_key` and `import_reference`. On `res.partner` "
                   "and `res.partner.bank` they are called `atrion_import_…`. The tables below leave them out.",
         "stamm": "## Master data\n\nAll selection lists have the same fields from `atrion.master.mixin`. "
                  "Locked lists (`atrion.master.locked.mixin`) come with atrion and cannot be changed; "
@@ -186,10 +217,12 @@ TEXT = {
     "fr": {
         "namen": {"atrion.mandate": "Mandat", "atrion.party": "Partie", "atrion.party.membership": "Affiliation",
                   "res.partner": "Contact", "atrion.communication": "Communication", "res.company": "Entreprise",
-                  "atrion.management.unit": "Gerance", "atrion.team": "Equipe"},
+                  "atrion.management.unit": "Gerance", "atrion.team": "Equipe",
+                  "atrion.property": "Immeuble", "atrion.building": "Batiment", "atrion.unit": "Objet", "atrion.lease": "Bail", "atrion.lease.tenancy": "PartieLocataire", "atrion.lease.rent": "Loyer", "atrion.lease.deposit": "Garantie", "atrion.lease.termination": "Resiliation", "atrion.privacy.request": "DemandeProtection"},
         "kanten": {"eigene_firma": "propre entreprise", "verwaltung": "gérance", "rechtstraeger": "titulaire",
                    "adresse": "adresse", "partei": "partie", "mitglied": "membre", "kontakt": "contact",
-                   "verwaltungsfirma": "société de gérance", "team": "équipe"},
+                   "verwaltungsfirma": "société de gérance", "team": "équipe",
+                   "mandat": "mandat", "liegenschaft": "immeuble", "gebaeude": "bâtiment", "objekt": "objet", "hauptvertrag": "bail principal", "vertrag": "bail", "mietpartei": "partie", "person": "personne"},
         "kern": [
             ("Mandats", "Un mandat est un immeuble géré. Chaque mandat a sa propre entreprise Odoo "
                         "(`res.company`) pour la comptabilité."),
@@ -199,20 +232,24 @@ TEXT = {
                          "et gère les moyens de communication dans un modèle propre."),
             ("Organisation", "La société de gérance est l'unique `res.company` avec `atrion_is_management_company`. "
                              "Les gérances la divisent en unités. Les équipes (app Autorisations) s'occupent des mandats."),
-            ("Import", "Un import regroupe toutes les écritures d'une reprise depuis un ancien système et peut être annulé.")],
+            ("Parc immobilier", "Un immeuble appartient à un mandat, comprend des bâtiments et se compose d'objets. La propriété, le loyer théorique et les clés de répartition sont des tranches de temps avec un début et une fin."),
+            ("Baux", "Un bail porte sur un seul objet ; `main_lease_id` relie par exemple une place de parc à l'appartement. Partie locataire, loyer, garantie de loyer, cautionnement et résiliation sont des modèles propres avec leur propre historique. `atrion.occupancy` et `atrion.rent.roll` sont des vues de la base de données : elles montrent ce qui découle des baux et des objets et ne peuvent pas être modifiées."),
+            ("Formules cantonales", "Les formules officielles pour le loyer initial et les règles qui disent où elles sont obligatoires : par canton, district ou commune et par utilisation, avec un début et une fin."),
+            ("Documents", "Les fichiers eux-mêmes se trouvent dans `documents.document` d'Odoo. atrion ajoute le type de document, le lien avec les enregistrements, les documents requis et manquants, les modèles avec leurs versions validées et les annexes."),
+            ("Protection des données", "Une demande d'une personne concernée : renseignements ou effacement, avec délai, vérification de l'identité et clôture.")],
         "kopf": ["Champ", "Type", "Obligatoire", "Signification"], "ja": "oui", "berechnet": "calculé",
         "odoo": "Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient figurent ici.",
         "modul": "Module", "erbt": "hérite de",
-        "desc": "Le modèle de données d'atrion : mandats, parties, contacts, données de base et interface avec tous les champs, généré à partir du code.",
+        "desc": "Le modèle de données d'atrion : mandats, parc, baux, parties, données de base et interface avec tous les champs, généré du code.",
         "titel": "Modèle de données",
         "intro": "Les modèles qu'atrion ajoute à Odoo, avec tous leurs champs propres. Les champs d'Odoo lui-même ne "
                  "figurent pas ici. La façon dont atrion s'appuie sur Odoo est décrite sous [atrion et Odoo](aufbau.md).",
         "ueberblick": "Vue d'ensemble",
         "ueberblick_text": "Les références les plus importantes (`many2one`). Mandat est `atrion.mandate`, partie `atrion.party`, "
                            "affiliation `atrion.party.membership`, contact `res.partner`, entreprise `res.company`, "
-                           "gérance `atrion.management.unit`. Un mandat a pour titulaire soit un contact, soit une partie.",
+                           "gérance `atrion.management.unit`. Le titulaire d'un mandat est toujours une partie.",
         "import": "**Clés d'import.** Chaque modèle métier hérite de `atrion.import.mixin` avec `import_source`, "
-                  "`import_internal_key`, `import_reference`, `import_date` et `import_run_id`. Pour `res.partner` "
+                  "`import_internal_key` et `import_reference`. Pour `res.partner` "
                   "et `res.partner.bank`, ils s'appellent `atrion_import_…`. Les tableaux ci-dessous les omettent.",
         "stamm": "## Données de base\n\nToutes les listes de sélection ont les mêmes champs issus de `atrion.master.mixin`. "
                  "Les listes verrouillées (`atrion.master.locked.mixin`) sont livrées avec atrion et ne peuvent pas être modifiées ; "
@@ -229,10 +266,12 @@ TEXT = {
     "it": {
         "namen": {"atrion.mandate": "Mandato", "atrion.party": "Parte", "atrion.party.membership": "Appartenenza",
                   "res.partner": "Contatto", "atrion.communication": "Comunicazione", "res.company": "Azienda",
-                  "atrion.management.unit": "Amministrazione", "atrion.team": "Team"},
+                  "atrion.management.unit": "Amministrazione", "atrion.team": "Team",
+                  "atrion.property": "Immobile", "atrion.building": "Edificio", "atrion.unit": "Oggetto", "atrion.lease": "Contratto", "atrion.lease.tenancy": "Conduttore", "atrion.lease.rent": "Pigione", "atrion.lease.deposit": "Garanzia", "atrion.lease.termination": "Disdetta", "atrion.privacy.request": "RichiestaProtezione"},
         "kanten": {"eigene_firma": "azienda propria", "verwaltung": "amministrazione", "rechtstraeger": "titolare",
                    "adresse": "indirizzo", "partei": "parte", "mitglied": "membro", "kontakt": "contatto",
-                   "verwaltungsfirma": "società di amministrazione", "team": "team"},
+                   "verwaltungsfirma": "società di amministrazione", "team": "team",
+                   "mandat": "mandato", "liegenschaft": "immobile", "gebaeude": "edificio", "objekt": "oggetto", "hauptvertrag": "contratto principale", "vertrag": "contratto", "mietpartei": "parte", "person": "persona"},
         "kern": [
             ("Mandati", "Un mandato è un immobile amministrato. Ogni mandato ha la propria azienda Odoo "
                         "(`res.company`) per la contabilità."),
@@ -242,20 +281,24 @@ TEXT = {
                          "gestisce i canali di comunicazione in un modello proprio."),
             ("Organizzazione", "La società di amministrazione è l'unica `res.company` con `atrion_is_management_company`. "
                                "Le amministrazioni la suddividono in unità. I team (app Autorizzazioni) seguono i mandati."),
-            ("Importazione", "Un'importazione raggruppa tutte le scritture di una migrazione da un sistema precedente e si può annullare.")],
+            ("Patrimonio immobiliare", "Un immobile appartiene a un mandato, ha edifici e si compone di oggetti. Proprietà, pigione teorica e chiavi di ripartizione sono intervalli di tempo con un inizio e una fine."),
+            ("Contratti di locazione", "Un contratto vale per un solo oggetto; `main_lease_id` collega per esempio un posteggio all'appartamento. Conduttore, pigione, garanzia locativa, fideiussione e disdetta sono modelli propri con la propria cronologia. `atrion.occupancy` e `atrion.rent.roll` sono viste del database: mostrano ciò che risulta da contratti e oggetti e non si possono scrivere."),
+            ("Moduli cantonali", "I moduli ufficiali per la pigione iniziale e le regole che dicono dove sono obbligatori: per Cantone, distretto o comune e per utilizzo, con un inizio e una fine."),
+            ("Documenti", "I file stessi si trovano in `documents.document` di Odoo. atrion aggiunge il tipo di documento, il legame con i record, i documenti richiesti e mancanti, i modelli con le versioni approvate e gli allegati."),
+            ("Protezione dei dati", "Una richiesta di una persona interessata: informazione o cancellazione, con termine, verifica dell'identità e chiusura.")],
         "kopf": ["Campo", "Tipo", "Obbligatorio", "Significato"], "ja": "sì", "berechnet": "calcolato",
         "odoo": "Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.",
         "modul": "Modulo", "erbt": "eredita",
-        "desc": "Il modello di dati di atrion: mandati, parti, contatti, dati di base e interfaccia con tutti i campi, generato dal codice.",
+        "desc": "Il modello di dati di atrion: mandati, immobili, contratti, parti, dati di base e interfaccia con tutti i campi, generato dal codice.",
         "titel": "Modello di dati",
         "intro": "I modelli che atrion aggiunge a Odoo, con tutti i loro campi. I campi di Odoo stesso non figurano "
                  "qui. Come atrion si basa su Odoo è descritto in [atrion e Odoo](aufbau.md).",
         "ueberblick": "Panoramica",
         "ueberblick_text": "I riferimenti più importanti (`many2one`). Mandato è `atrion.mandate`, parte `atrion.party`, "
                            "appartenenza `atrion.party.membership`, contatto `res.partner`, azienda `res.company`, "
-                           "amministrazione `atrion.management.unit`. Un mandato ha come titolare un contatto o una parte.",
+                           "amministrazione `atrion.management.unit`. Il titolare di un mandato è sempre una parte.",
         "import": "**Chiavi di importazione.** Ogni modello di business eredita `atrion.import.mixin` con `import_source`, "
-                  "`import_internal_key`, `import_reference`, `import_date` e `import_run_id`. Per `res.partner` "
+                  "`import_internal_key` e `import_reference`. Per `res.partner` "
                   "e `res.partner.bank` si chiamano `atrion_import_…`. Le tabelle qui sotto li omettono.",
         "stamm": "## Dati di base\n\nTutti gli elenchi di selezione hanno gli stessi campi di `atrion.master.mixin`. "
                  "Gli elenchi bloccati (`atrion.master.locked.mixin`) sono forniti con atrion e non si possono modificare; "
@@ -295,7 +338,7 @@ def seite(dm, code):
     offen = [n for n in listen if n not in gesperrt]
     teile = [f'---\ndescription: "{t["desc"]}"\n---\n', KOPF, f"# {t['titel']}\n", t["intro"] + "\n",
              f"## {t['ueberblick']}\n", t["ueberblick_text"] + "\n", diagramm(dm), t["import"] + "\n"]
-    for (titel, intro), modelle in zip(t["kern"], KERN):
+    for (titel, intro), modelle in zip(t["kern"], KERN, strict=True):
         teile.append(f"## {titel}\n\n{intro}\n")
         teile += [modell_md(m, dm[m]) for m in modelle if m in dm]
     beispiel = dm[gesperrt[0]] if gesperrt else dm[offen[0]]

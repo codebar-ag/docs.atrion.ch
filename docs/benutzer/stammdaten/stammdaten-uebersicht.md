@@ -51,14 +51,22 @@ Personen mit der Rolle **atrion Administrator**. Personen mit der Rolle **atrion
 | Portfolio | Arten von Nebenräumen | Kellerabteil, Estrichabteil und weitere | nein |
 | Portfolio | Ausbaustandards | Wie ein Objekt ausgebaut ist, von einfach bis luxuriös | nein |
 | Portfolio | Ausstattung | Balkon, Geschirrspüler, Parkett und weitere | nein |
+| Portfolio | Benötigte Dokumente | Welche Dokumente ein Mandat, eine Liegenschaft oder ein Objekt braucht | ja |
+| Portfolio | Dokumentarten | Vertrag, Plan, Protokoll und weitere, mit der Dauer der Aufbewahrung | nein |
 | Portfolio | Eigentumsformen | Alleineigentum, Miteigentum, Stockwerkeigentum und weitere | nein |
+| Portfolio | Formulare Anfangsmietzins | Die amtlichen Formulare der Kantone | nein |
+| Portfolio | Formularpflicht Anfangsmietzins | Wo das amtliche Formular Pflicht ist, je Kanton, Bezirk oder Gemeinde | nein |
 | Portfolio | Geschosse | Geschoss eines Objekts | nein |
+| Portfolio | Kündigungsgründe der Mietverträge | Warum ein Mietvertrag endet | nein |
 | Portfolio | Leerstandsgründe | Warum ein Objekt leer steht | nein |
 | Portfolio | Liegenschaftsarten | Wohnen, Gewerbe, gemischt und weitere | nein |
+| Portfolio | Mietzinskomponenten | Nettomiete, Akonto, Pauschale und weitere Teile eines Mietzinses | nein |
 | Portfolio | Mitbenützung | Waschküche, Velokeller, Garten und weitere | nein |
+| Portfolio | Nebenkosten | Heizung, Warmwasser, Hauswartung und weitere, die ein Mietvertrag nennt | nein |
 | Portfolio | Nutzungen | Wofür ein Objekt genutzt wird | nein |
 | Portfolio | Objektarten | Wohnung, Büro, Parkplatz und weitere | nein |
 | Portfolio | Verteilschlüssel | Fläche und Wertquote; nach welchem Anteil ein Objekt die Kosten seiner Liegenschaft trägt | nein |
+| Portfolio | Vertragsarten | Wohnen, Geschäft, Parkplatz und weitere Arten eines Mietvertrags | nein |
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255160220?dnt=1&title=0&byline=0&portrait=0" title="Video: Stammdaten im Überblick" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

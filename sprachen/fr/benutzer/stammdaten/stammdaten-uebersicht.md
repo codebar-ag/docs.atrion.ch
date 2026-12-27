@@ -47,14 +47,22 @@ Les personnes ayant le rôle **atrion Administrator**. Avec le rôle **atrion Us
 | Parties | Types de relation | Curatelle, procuration, mariage et autres relations entre contacts | non |
 | Parties | Motifs de fin de relation | Pourquoi une relation prend fin | non |
 | Parc immobilier | Clés de répartition | Surface et quote-part ; la part des frais de l'immeuble que supporte un objet | non |
+| Parc immobilier | Composantes du loyer | Loyer net, acompte, forfait et autres parties d'un loyer | non |
+| Parc immobilier | Documents requis | Quels documents il faut pour un mandat, un immeuble ou un objet | oui |
 | Parc immobilier | Équipement | Balcon, lave-vaisselle, parquet et plus | non |
 | Parc immobilier | Étages | Étage d'un objet | non |
 | Parc immobilier | Formes de propriété | Propriété individuelle, copropriété, PPE et plus | non |
+| Parc immobilier | Formule de loyer initial obligatoire | Où la formule officielle est obligatoire, par canton, district ou commune | non |
+| Parc immobilier | Formules de loyer initial | Les formules officielles des cantons | non |
+| Parc immobilier | Frais accessoires | Chauffage, eau chaude, conciergerie et autres frais cités dans un bail | non |
+| Parc immobilier | Motifs de résiliation des baux | Pourquoi un bail prend fin | non |
 | Parc immobilier | Motifs de vacance | Pourquoi un objet est vacant | non |
 | Parc immobilier | Standards d'aménagement | Comment un objet est aménagé, de simple à luxueux | non |
 | Parc immobilier | Types d'annexes | Cave, galetas et plus | non |
 | Parc immobilier | Types d'immeuble | Habitation, commerce, mixte et plus | non |
 | Parc immobilier | Types d'objet | Appartement, bureau, place de parc et plus | non |
+| Parc immobilier | Types de bail | Habitation, commerce, place de parc et autres types de bail | non |
+| Parc immobilier | Types de documents | Contrat, plan, procès-verbal et plus, avec la durée de conservation | non |
 | Parc immobilier | Types de numéros externes | Relevé, électricité, gaz, eau, fibre optique (OTO) | non |
 | Parc immobilier | Types d’hypothèques | Hypothèque à taux fixe, hypothèque variable, hypothèque SARON ; pour l'onglet **Financement** de l'immeuble | non |
 | Parc immobilier | Usage commun | Buanderie, local à vélos, jardin et plus | non |
