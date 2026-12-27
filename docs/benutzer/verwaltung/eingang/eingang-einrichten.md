@@ -12,7 +12,7 @@ Für die KI Personen mit der Rolle **atrion Administrator**. Für die E-Mail-Adr
 
 ## Schritte
 
-1. Öffne **KI › Verwendungen** und wähle **Dokumente erkennen**. Wähle den **Provider** und das **Modell**. Zur Auswahl stehen nur Provider, die Personendaten erhalten dürfen. **Aufrufe pro Tag** begrenzt, wie oft atrion ihn fragt.
+1. Öffne **KI › Verwendungen** und wähle **Dokumente erkennen**. Wähle den **Provider** und das **Modell**. Zur Auswahl stehen nur Provider, die Personendaten erhalten dürfen. **Aufrufe pro Tag** begrenzt, wie oft atrion ihn fragt. Kommen viele schlechte Scans oder Fotos, wähle auch für **Scans und Fotos lesen** einen Provider mit einem OCR-Modell; er erhält dann die Datei.
 
     ![Die Verwendung Dokumente erkennen](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 

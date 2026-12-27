@@ -18,6 +18,7 @@ Tutte le persone che vedono il record. Vedi solo i campi che puoi leggere anche 
 
 ## Note
 
+- Sotto le modifiche si trovano, chiusi, **Sistema** (chi ha creato il record e quando) e, per i record importati, **Importazione** (vecchio sistema e vecchio numero). Un clic li apre.
 - Una modifica compare nella cronologia circa un minuto dopo il salvataggio.
 - Se qualcuno modifica lo stesso record più volte in un passaggio, c'è una sola riga con il primo valore precedente e l'ultimo nuovo.
 - La cronologia proviene dall'[audit](../../administration/audit/audit_trail.md) e non può essere modificata. Chi ha il diritto **Audit: Lettura** trova tutte le voci in [Ricostruire le modifiche](../../administration/audit/aenderungen-nachvollziehen.md).

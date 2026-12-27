@@ -16,17 +16,13 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open the contact under Management › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Further numbers and addresses, for example a second mobile number or a fax, go in the **Further communication** tab: click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
+2. Further numbers and addresses, for example a second mobile number or a fax, go in the **Addresses and communication** tab under **Further communication**: click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
 
-    ![Add a line in the Further communication tab](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
+    ![Add a line under Further communication](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
-3. In the **Addresses** tab you record further addresses, for example for correspondence or invoices, each with **Valid from** and **Valid until**.
+3. At the top of the same tab you record further addresses, for example for correspondence or invoices, each with **Valid from** and **Valid until**.
 
-    ![Record further addresses in the Addresses tab](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
-
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245470?dnt=1&title=0&byline=0&portrait=0" title="Video: Maintaining a contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Record further addresses in the same tab](../../../assets/screenshots/kontakt-pflegen/03-adressen.png)
 
 ## Notes
 

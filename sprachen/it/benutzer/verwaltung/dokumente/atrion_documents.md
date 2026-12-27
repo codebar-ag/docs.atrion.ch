@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: fda0f8e
+quelle: 91c879d
 description: "atrion Documenti: archiviare i documenti dei mandati, ritrovarli ovunque e generare PDF dai propri modelli."
 ---
 

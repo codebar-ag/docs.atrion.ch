@@ -12,7 +12,7 @@ Pour l’IA, les personnes ayant le rôle **atrion Administrator**. Pour l’adr
 
 ## Étapes
 
-1. Ouvrez **IA › Utilisations** et choisissez **Reconnaître les documents**. Choisissez le **Fournisseur** et le **Modèle**. Seuls les fournisseurs qui peuvent recevoir des données personnelles sont proposés. **Appels par jour** limite le nombre de fois où atrion l’interroge.
+1. Ouvrez **IA › Utilisations** et choisissez **Reconnaître les documents**. Choisissez le **Fournisseur** et le **Modèle**. Seuls les fournisseurs qui peuvent recevoir des données personnelles sont proposés. **Appels par jour** limite le nombre de fois où atrion l’interroge. Si beaucoup de mauvais scans ou de photos arrivent, choisissez aussi un fournisseur avec un modèle OCR pour **Lire les scans et les photos** ; il reçoit alors le fichier.
 
     ![L’utilisation Reconnaître les documents](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 

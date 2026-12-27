@@ -1,19 +1,19 @@
 ---
 modul: atrion_ai
-version: 20.0.1.1.0
-quelle: fda0f8e
-description: "The AI app: manage AI providers and their keys, choose the uses and follow the token usage of every AI call."
+version: 20.0.1.4.0
+quelle: 91c879d
+description: "The AI app: manage AI providers and their keys, choose the uses and follow the costs and token usage of every AI call."
 ---
 
 # AI
 
-Here you decide which AI atrion and its programs use, and see how many tokens that takes.
+Here you decide which AI atrion and its programs use, and see what it costs.
 
 ## Purpose
 
-Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
+Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic, Azure Foundry or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
 
-Programs call the provider themselves and report the tokens used to atrion after every call. atrion itself asks an AI only for the use **Recognise documents** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for it that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
+Programs call the provider themselves and report the tokens used to atrion after every call. atrion itself asks an AI only for the uses **Recognise documents** and **Read scans and photos** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for them that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
 
 ## Installation
 
@@ -25,13 +25,20 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 
 | Feature | Where |
 |---|---|
+| [See the AI costs](ki-kosten.md): the provider's price, markup and total, per year, month and call | **AI › Overview** |
+| Prices per provider and model with rate and markup | **AI › Prices** |
+| Receipts per month as PDF and Excel | **AI › Monthly receipts** |
 | Add providers, check them and set their key | **AI › Providers** |
 | Choose provider and model for each use, switch a use on and off | **AI › Uses** |
 | See, add up and analyse the token usage of each call, as a list, pivot or graph | **AI › Token usage** |
 | See the details of a call: question, answer, error, duration and record | **AI › Token usage**, open a call |
 | Trace when which program read a key | **AI › Key reads** |
 
-In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens and the average duration. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
+**Azure Foundry.** Choose the interface **Azure Foundry** on the provider and paste any address of your resource, also the long one from the Azure portal; atrion recognises the resource. As the model, enter the name of the deployment in Azure. This works with all models of the resource, for example from OpenAI, Mistral or Anthropic. Set the key with **Set key**, then check the provider with **Check**.
+
+**OCR model.** A model that reads scans and photos, for example Mistral Document AI, goes under **OCR model** on the provider. It is used once you choose the provider for **Read scans and photos** under **AI › Uses**.
+
+In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens, the provider's price, the markup and the costs in CHF. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
 
 Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
 
@@ -49,8 +56,8 @@ If a use has no provider of its own and none works, it shows the reason of the f
 
 ## Settings
 
-Under **AI › Settings** you set how long a delivered key is valid, how often a person may read it per hour, after how many reads in ten minutes the administration is warned and, under **Token usage**, for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status.
+Under **AI › Settings** you set how long a delivered key is valid, how often a person may read it per hour, after how many reads in ten minutes the administration is warned and, under **Token usage**, for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup in percent** under **Costs** for new prices.
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage, the costs and the prices with the markup. Only people with administrator rights in Odoo enter prices and close months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.

@@ -20,13 +20,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![For a person, leave the Company switch off and enter first and last name in the Person tab](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245408?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a contact" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Notes
 
 - atrion builds the salutation, for example "Dear Nina", from gender, title and name.
-- You enter **Email**, **Phone** and **Website** directly in the form, further numbers in the **Further communication** tab, further addresses (invoice, correspondence) in the **Addresses** tab, bank details in the **Bank** tab.
+- You enter **Email**, **Phone** and **Website** directly in the form, further numbers and addresses (invoice, correspondence) in the **Addresses and communication** tab, bank details in the **Bank** tab.
 - Date of birth, nationality and other personal details are only visible to people with the corresponding right.
 - atrion assigns the contact number (for example K-10028) when saving.

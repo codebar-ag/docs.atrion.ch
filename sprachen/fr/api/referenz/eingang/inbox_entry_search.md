@@ -26,4 +26,4 @@ Recherche les entrées de l'application Entrée par filtre, texte libre et tri. 
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
-**Filtres :** `filter[name]`, `filter[state]`, `filter[source]`, `filter[sender_email]`, `filter[document_type]`, `filter[mandate]`, `filter[property]`, `filter[party]`, `filter[date]`, `filter[filing]`, `filter[corrected]`, `filter[received_at]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[name]`, `filter[state]`, `filter[status]`, `filter[source]`, `filter[sender_email]`, `filter[document_type]`, `filter[mandate]`, `filter[property]`, `filter[party]`, `filter[date]`, `filter[filing]`, `filter[corrected]`, `filter[received_at]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

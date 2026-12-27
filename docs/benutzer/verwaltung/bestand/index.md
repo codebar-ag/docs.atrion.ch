@@ -35,7 +35,7 @@ Den Soll-Mietzins, was der Mietvertrag ausser dem Objekt nennt und welche Nummer
 
 ## Schlüssel
 
-Der Reiter **Schlüssel** im Objekt zeigt, mit welchem Anteil das Objekt die Kosten seiner Liegenschaft trägt. atrion bringt zwei Verteilschlüssel mit: **Fläche** und **Wertquote**. Jeder Schlüssel übernimmt seinen Wert aus dem Objekt: die Fläche erfasst du einmal unter **Lage und Grösse**, die **Wertquote** steht oben im Reiter **Schlüssel** (bisher im Reiter **Weiteres**, den es nicht mehr gibt). Die Wertquote änderst du dort, solange die Liegenschaft im Entwurf ist, danach mit **Stammdaten ändern**.
+Der Reiter **Schlüssel und Nummern** im Objekt zeigt, mit welchem Anteil das Objekt die Kosten seiner Liegenschaft trägt. atrion bringt zwei Verteilschlüssel mit: **Fläche** und **Wertquote**. Jeder Schlüssel übernimmt seinen Wert aus dem Objekt: die Fläche erfasst du einmal unter **Lage und Grösse**, die **Wertquote** steht oben im Reiter **Schlüssel und Nummern**. Die Wertquote änderst du dort, solange die Liegenschaft im Entwurf ist, danach mit **Stammdaten ändern**.
 
 Die Tabelle zeigt je Schlüssel, woher sein Wert kommt (**Vorgabe aus**), den **Wert heute** und unter **Übersteuert**, seit wann eine Übersteuerung gilt. Übersteuerte Zeilen sind gelb. Der Balken **Anteil an der Liegenschaft** zeigt, welchen Teil das Objekt heute trägt, zum Beispiel «12.4 % von 612 m²».
 
@@ -51,15 +51,15 @@ Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übe
 
 ## Eigentum
 
-Im Reiter **Eigentumsverhältnisse** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
+Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
 
 Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Gibt es die Partei noch nicht, wählst du im Dialog unter **Oder Kontakt wählen** einen Kontakt oder legst dort einen neuen an; atrion bildet daraus die Partei. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
 
 ## Stockwerkeigentum
 
-Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt die Stockwerkeigentümergemeinschaft die Liegenschaft, und jedes Objekt hat zusätzlich eigene Eigentümer. Die Wertquote bleibt am Objekt (Reiter **Schlüssel**); zusammen ergeben die Wertquoten einer Liegenschaft 1000 ‰.
+Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt die Stockwerkeigentümergemeinschaft die Liegenschaft, und jedes Objekt hat zusätzlich eigene Eigentümer. Die Wertquote bleibt am Objekt (Reiter **Schlüssel und Nummern**); zusammen ergeben die Wertquoten einer Liegenschaft 1000 ‰.
 
-**Im Objekt**, Reiter **Eigentümer**:
+**Im Objekt**, Reiter **Eigentum**:
 
 - **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil**, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu einem Zwölftel. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
@@ -67,7 +67,7 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 
 Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, die als Fehlerfassung gelöscht wird. Alle Eigentümer findest du unter **StWE › Eigentümer**, mit den Filtern **Gewählte Mandate**, **Heute gültig** und **Wohnt selbst**. **StWE › Liegenschaften** zeigt alle Liegenschaften im Stockwerkeigentum mit der Summe der Wertquoten und der Zahl der Objekte ohne Eigentümer; was noch fehlt, ist gelb.
 
-**In der Liegenschaft**, Reiter **Stockwerkeinheiten**: Die Hausansicht zeigt die Geschosse von oben nach unten, je Objekt die Eigentümer und die Wertquote; ein Objekt ohne Eigentümer ist markiert. Darunter steht eine Tabelle mit Eigentümer, seit wann, Adresse und Verwendung: **wohnt selbst** oder sonst der Status des Objekts, zum Beispiel **Leerstand**. Solange Objekte ohne Eigentümer da sind, erfasst du sie mit **Eigentümer Objekt für Objekt hinzufügen** der Reihe nach: **Hinzufügen und nächstes Objekt** öffnet gleich das nächste. Die Schaltfläche **Wertquoten** oben zeigt die Summe der Wertquoten der aktiven Objekte; ergibt sie nicht 1000 ‰, ist sie gelb und heisst **⚠ Wertquoten**. Die Prüfung **Wertquoten** in der App [Datenqualität](../../datenqualitaet/index.md) findet solche Liegenschaften jede Woche.
+**In der Liegenschaft**, Reiter **Eigentum**, unter **Stockwerkeinheiten**: Die Hausansicht zeigt die Geschosse von oben nach unten, je Objekt die Eigentümer und die Wertquote; ein Objekt ohne Eigentümer ist markiert. Darunter steht eine Tabelle mit Eigentümer, seit wann, Adresse und Verwendung: **wohnt selbst** oder sonst der Status des Objekts, zum Beispiel **Leerstand**. Solange Objekte ohne Eigentümer da sind, erfasst du sie mit **Eigentümer Objekt für Objekt hinzufügen** der Reihe nach: **Hinzufügen und nächstes Objekt** öffnet gleich das nächste. Die Schaltfläche **Wertquoten** oben zeigt die Summe der Wertquoten der aktiven Objekte; ergibt sie nicht 1000 ‰, ist sie gelb und heisst **⚠ Wertquoten**. Die Prüfung **Wertquoten** in der App [Datenqualität](../../datenqualitaet/index.md) findet solche Liegenschaften jede Woche.
 
 **Die Mitglieder der Stockwerkeigentümergemeinschaft** pflegst du nicht von Hand: Sie ergeben sich aus den Eigentümern der Objekte. Wer ein Objekt besitzt, wird an diesem Tag Mitglied; wer keines mehr besitzt, scheidet aus, mit dem Grund Verkauf. In der Partei steht, woher die Mitglieder kommen, und atrion lehnt Änderungen von Hand ab.
 
@@ -77,7 +77,7 @@ Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, di
 
 ## Finanzierung
 
-Im Reiter **Finanzierung** der Liegenschaft hältst du ihre Hypotheken fest, nur zur Information: atrion bucht dabei nichts. Jede Hypothek ist eine Zeile mit **Geldgeber** (eine Partei, zum Beispiel die Bank), **Art** (Festhypothek, variable Hypothek oder SARON-Hypothek), **Betrag**, **Zinssatz (%)**, **Ab** und **Bis**, dazu **Kündigungsfrist (Monate)**, **Grundpfand** und **Bemerkung**. Unter der Liste steht die Summe der Beträge, daneben **Hypotheken heute**: die Summe der Hypotheken, die heute laufen.
+Im Reiter **Finanzen** der Liegenschaft hältst du unter **Finanzierung** ihre Hypotheken fest, nur zur Information: atrion bucht dabei nichts. Jede Hypothek ist eine Zeile mit **Geldgeber** (eine Partei, zum Beispiel die Bank), **Art** (Festhypothek, variable Hypothek oder SARON-Hypothek), **Betrag**, **Zinssatz (%)**, **Ab** und **Bis**, dazu **Kündigungsfrist (Monate)**, **Grundpfand** und **Bemerkung**. Unter der Liste steht die Summe der Beträge, daneben **Hypotheken heute**: die Summe der Hypotheken, die heute laufen.
 
 - Eine zurückbezahlte oder abgelöste Hypothek bekommt ein Datum **Bis**. Sie bleibt grau in der Liste, so bleibt der Verlauf erhalten.
 - Der Betrag muss grösser als 0 sein, der Zinssatz liegt zwischen -5 und 25 %, die Kündigungsfrist ist nicht negativ, und **Bis** liegt nicht vor **Ab**. Ohne Kündigungsfrist bleibt das Feld leer.
@@ -112,16 +112,16 @@ Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt 
 |---|---|---|
 | Objekt, oben | **Lage** | Links, Mitte, rechts und so weiter; fliesst in den Namen ein |
 | Objekt, oben | **Fläche (m²)** | Die vermietbare Fläche; der Verteilschlüssel **Fläche** übernimmt sie |
-| Objekt, **GWR** | **EWID** | Eidgenössischer Wohnungsidentifikator, 1 bis 999, innerhalb der EGID des Gebäudes |
-| Objekt, **GWR** | **Physische** und **Administrative Wohnungsnummer** | Die Wohnungsnummern, wie sie das GWR führt. Eine zusammengelegte oder geteilte Wohnung bekommt nach der Regel des Bundesamts für Statistik eine neue EWID und eine neue administrative Nummer |
+| Objekt, **Schlüssel und Nummern** | **EWID** | Eidgenössischer Wohnungsidentifikator, 1 bis 999, innerhalb der EGID des Gebäudes |
+| Objekt, **Schlüssel und Nummern** | **Physische** und **Administrative Wohnungsnummer** | Die Wohnungsnummern, wie sie das GWR führt. Eine zusammengelegte oder geteilte Wohnung bekommt nach der Regel des Bundesamts für Statistik eine neue EWID und eine neue administrative Nummer |
 | Objekt, **Mietvertrag** | **Bezeichnung im Mietvertrag** | Leer gilt der Name des Objekts |
 | Objekt, **Mietvertrag** | **Nebenräume** und **Mitbenützung** | Räume, die die Mieterschaft allein benützt, zum Beispiel ein Kellerabteil, und Räume, die sie teilt, zum Beispiel die Waschküche |
-| Objekt, **Schlüssel** | **Wertquote (‰)** | Anteil am Stockwerkeigentum in Promille |
-| Liegenschaft, **Eigentumsverhältnisse** | **Eigentumsform** | Wie im Grundbuch. atrion schlägt sie aus den Parteien vor, denen die Liegenschaft heute gehört: eine Partei Alleineigentum, mehrere Miteigentum, eine Erbengemeinschaft oder einfache Gesellschaft Gesamteigentum. Sagt das Grundbuch etwas anderes, änderst du sie |
-| Liegenschaft, MWST | **Echt optiert (Art. 22 MWSTG)** | Die Mieten werden mit einer echten Option versteuert |
-| Liegenschaft, MWST | **Ganze Liegenschaft optiert (100 %)** | Die Option gilt für alle Objekte, der Vorsteueranteil ist 100 % |
-| **Import** | **Importquelle**, **Alte Nummer**, **Interne Importkennung** | Woher ein importierter Datensatz kommt: das Altsystem, die Nummer, die dort sichtbar war, und seine Kennung im Altsystem. Der Reiter erscheint nur bei importierten Datensätzen |
-| **System** | ID, erstellt und geändert | Wer den Datensatz wann angelegt und zuletzt geändert hat |
+| Objekt, **Schlüssel und Nummern** | **Wertquote (‰)** | Anteil am Stockwerkeigentum in Promille |
+| Liegenschaft, **Eigentum** | **Eigentumsform** | Wie im Grundbuch. atrion schlägt sie aus den Parteien vor, denen die Liegenschaft heute gehört: eine Partei Alleineigentum, mehrere Miteigentum, eine Erbengemeinschaft oder einfache Gesellschaft Gesamteigentum. Sagt das Grundbuch etwas anderes, änderst du sie |
+| Liegenschaft, **Finanzen** | **Echt optiert (Art. 22 MWSTG)** | Die Mieten werden mit einer echten Option versteuert |
+| Liegenschaft, **Finanzen** | **Ganze Liegenschaft optiert (100 %)** | Die Option gilt für alle Objekte, der Vorsteueranteil ist 100 % |
+| **Verlauf**, **Import** | **Importquelle**, **Alte Nummer**, **Interne Importkennung** | Woher ein importierter Datensatz kommt: das Altsystem, die Nummer, die dort sichtbar war, und seine Kennung im Altsystem. Der Abschnitt steht zugeklappt unter den Änderungen, nur bei importierten Datensätzen |
+| **Verlauf**, **System** | ID, erstellt und geändert | Wer den Datensatz wann angelegt und zuletzt geändert hat |
 | **Verlauf** | | Jede Änderung mit Person, Kanal, Wert vorher und nachher, die neueste zuerst. Eine Änderung erscheint etwa eine Minute nach dem Speichern |
 
 ## Status

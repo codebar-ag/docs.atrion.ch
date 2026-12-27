@@ -35,7 +35,7 @@ The target rent, what the lease names besides the unit, and which numbers others
 
 ## Keys
 
-The **Keys** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys** tab (it used to be in the **More** tab, which no longer exists). You change the value quota there while the property is in draft, afterwards with **Change master data**.
+The **Keys and numbers** tab in the unit shows the share by which the unit carries the costs of its property. atrion comes with two allocation keys: **Area** and **Value quota**. Each key takes its value from the unit: you enter the area once under **Location and size**, and the **Value quota** is at the top of the **Keys and numbers** tab. You change the value quota there while the property is in draft, afterwards with **Change master data**.
 
 The table shows for each key where its value comes from (**Default from**), the **Value today** and, under **Overridden**, since when an override applies. Overridden lines are yellow. The bar **Share of the property** shows which part the unit carries today, for example “12.4 % of 612 m²”.
 
@@ -51,15 +51,15 @@ If the share of a unit must differ from the default, add a line under **Override
 
 ## Ownership
 
-In the tab **Ownership structure** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
 ## Condominium
 
-If the property belongs to a mandate of the type **Condominium**, the community of condominium owners owns the property, and each unit also has owners of its own. The value quota stays on the unit (**Keys** tab); together the value quotas of a property add up to 1000 ‰.
+If the property belongs to a mandate of the type **Condominium**, the community of condominium owners owns the property, and each unit also has owners of its own. The value quota stays on the unit (**Keys and numbers** tab); together the value quotas of a property add up to 1000 ‰.
 
-**In the unit**, **Owners** tab:
+**In the unit**, **Ownership** tab:
 
 - **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
@@ -67,7 +67,7 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Condominiums › Owners**, with the filters **Chosen mandates**, **Valid today** and **Lives there**. **Condominiums › Real estate** lists all properties in condominium ownership with the sum of the value quotas and the number of units without an owner; what is still missing is yellow.
 
-**In the property**, **Condominium units** tab: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use: **lives there**, or else the status of the unit, for example **Vacant**. While units have no owner, add them one after the other with **Add owners unit by unit**: **Add and next unit** opens the next one right away. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
+**In the property**, **Ownership** tab, under **Condominium units**: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use: **lives there**, or else the status of the unit, for example **Vacant**. While units have no owner, add them one after the other with **Add owners unit by unit**: **Add and next unit** opens the next one right away. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
 
 **The members of the community of condominium owners** are not maintained by hand: they follow from the owners of the units. Whoever owns a unit becomes a member on that day; whoever no longer owns one leaves, with the reason sale. The party says where its members come from, and atrion refuses changes by hand.
 
@@ -77,7 +77,7 @@ Owners of units are never deleted, except with a property that is deleted as cap
 
 ## Financing
 
-In the **Financing** tab of the property you record its mortgages, for information only: atrion books nothing. Each mortgage is a line with **Lender** (a party, for example the bank), **Kind** (fixed-rate mortgage, variable mortgage or SARON mortgage), **Amount**, **Interest rate (%)**, **From** and **Until**, plus **Notice period (months)**, **Collateral** and **Note**. Below the list you see the total of the amounts and **Mortgages today**: the total of the mortgages running today.
+In the **Finances** tab of the property, under **Financing**, you record its mortgages, for information only: atrion books nothing. Each mortgage is a line with **Lender** (a party, for example the bank), **Kind** (fixed-rate mortgage, variable mortgage or SARON mortgage), **Amount**, **Interest rate (%)**, **From** and **Until**, plus **Notice period (months)**, **Collateral** and **Note**. Below the list you see the total of the amounts and **Mortgages today**: the total of the mortgages running today.
 
 - A mortgage that is repaid or replaced gets an **Until** date. It stays in the list in grey, so the history is kept.
 - The amount must be greater than 0, the interest rate lies between -5 and 25 %, the notice period is not negative, and **Until** is not before **From**. Without a notice period the field stays empty.
@@ -112,16 +112,16 @@ If the GWR does not answer, atrion changes nothing and tells you; answers are ke
 |---|---|---|
 | Unit, top | **Position** | Left, middle, right and so on; it becomes part of the name |
 | Unit, top | **Area (m²)** | The lettable area; the allocation key **Area** takes it over |
-| Unit, **GWR** | **EWID** | Federal dwelling id, 1 to 999, within the building's EGID |
-| Unit, **GWR** | **Physical** and **Administrative dwelling number** | The dwelling numbers as the GWR keeps them. By the rule of the Federal Statistical Office, a merged or split dwelling gets a new EWID and a new administrative number |
+| Unit, **Keys and numbers** | **EWID** | Federal dwelling id, 1 to 999, within the building's EGID |
+| Unit, **Keys and numbers** | **Physical** and **Administrative dwelling number** | The dwelling numbers as the GWR keeps them. By the rule of the Federal Statistical Office, a merged or split dwelling gets a new EWID and a new administrative number |
 | Unit, **Lease** | **Name in the lease** | When empty, the name of the unit applies |
 | Unit, **Lease** | **Ancillary rooms** and **Shared use** | Rooms the tenant uses alone, for example a cellar compartment, and rooms the tenant shares, for example the laundry room |
-| Unit, **Keys** | **Value quota (‰)** | Share in the condominium, per mille |
-| Property, ownership | **Form of ownership** | As in the land register. atrion proposes it from the parties that own the property today: one party sole ownership, several co-ownership, a community of heirs or a simple partnership joint ownership. If the land register says otherwise, change it |
-| Property, VAT | **Genuine option (art. 22 VAT Act)** | The rents are taxed by a genuine option |
-| Property, VAT | **Opted for the whole property (100 %)** | The option covers every unit, the input tax share is 100 % |
-| **Import** | **Import source**, **Import reference**, **Internal import key** | Where an imported record comes from: the legacy system, the number people saw there and its key in that system. The tab only appears on imported records |
-| **System** | ID, created and changed | Who created the record and last changed it, and when |
+| Unit, **Keys and numbers** | **Value quota (‰)** | Share in the condominium, per mille |
+| Property, **Ownership** | **Form of ownership** | As in the land register. atrion proposes it from the parties that own the property today: one party sole ownership, several co-ownership, a community of heirs or a simple partnership joint ownership. If the land register says otherwise, change it |
+| Property, **Finances** | **Genuine option (art. 22 VAT Act)** | The rents are taxed by a genuine option |
+| Property, **Finances** | **Opted for the whole property (100 %)** | The option covers every unit, the input tax share is 100 % |
+| **History**, **Import** | **Import source**, **Import reference**, **Internal import key** | Where an imported record comes from: the legacy system, the number people saw there and its key in that system. The section is collapsed below the changes, only on imported records |
+| **History**, **System** | ID, created and changed | Who created the record and last changed it, and when |
 | **History** | | Every change with person, channel, value before and after, newest first. A change appears about a minute after saving |
 
 ## Status

@@ -26,4 +26,4 @@ Sucht Einträge des Token-Verbrauchs nach Filter, Freitext und Sortierung. Gibt 
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[called_at]`, `filter[use]`, `filter[kind]`, `filter[provider]`, `filter[model]`, `filter[user]`, `filter[client]`, `filter[source]`, `filter[status]`, `filter[record_model]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[called_at]`, `filter[use]`, `filter[kind]`, `filter[provider]`, `filter[model]`, `filter[day]`, `filter[cost_state]`, `filter[user]`, `filter[client]`, `filter[source]`, `filter[status]`, `filter[record_model]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

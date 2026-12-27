@@ -26,4 +26,4 @@ Searches inbox entries by filter, free text and sort. Returns one page and a cur
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[name]`, `filter[state]`, `filter[source]`, `filter[sender_email]`, `filter[document_type]`, `filter[mandate]`, `filter[property]`, `filter[party]`, `filter[date]`, `filter[filing]`, `filter[corrected]`, `filter[received_at]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[name]`, `filter[state]`, `filter[status]`, `filter[source]`, `filter[sender_email]`, `filter[document_type]`, `filter[mandate]`, `filter[property]`, `filter[party]`, `filter[date]`, `filter[filing]`, `filter[corrected]`, `filter[received_at]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.

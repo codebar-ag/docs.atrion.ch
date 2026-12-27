@@ -22,6 +22,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Notes
 
+- In the **Documents** app the mandates stand in the order of their number, with their properties below. Documents that belong only to a party are under **Parties without mandate**. What still waits in the inbox you see only in the **Inbox** app.
 - A mandate also shows the documents of its properties, a property those of its buildings and units.
 - In the tab you narrow the list with **All**, **Added** and **Generated**.
 - The arrow keys take you to the next document, Escape closes the view.

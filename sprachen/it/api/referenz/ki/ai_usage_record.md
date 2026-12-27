@@ -8,7 +8,7 @@ description: "atrion API ai_usage_record (POST /op/ai_usage.record): Registra un
 
 `POST /api/atrion/v1/op/ai_usage.record`
 
-Registra una chiamata a un provider di IA fatta da un client stesso: utilizzo, provider, modello e token di domanda e risposta e, se il client li invia, stato, durata, domanda, risposta, errore e il record interessato. atrion rimuove chiavi e token dai testi, li accorcia e li svuota dopo i giorni impostati in IA › Impostazioni (o conserva solo i numeri). Solo atrion Administrator, lo stesso diritto di ai_use.credentials.
+Registra una chiamata a un provider di IA fatta da un client stesso: utilizzo, provider, modello e token di domanda e risposta e, se il client li invia, stato, durata, domanda, risposta, errore e il record interessato. atrion rimuove chiavi e token dai testi, li accorcia e li svuota dopo i giorni impostati in IA › Impostazioni (o conserva solo i numeri). I costi derivano dal listino di atrion. Solo atrion Administrator, lo stesso diritto di ai_use.credentials.
 
 | Proprietà | Valore |
 |---|---|
@@ -31,7 +31,10 @@ Registra una chiamata a un provider di IA fatta da un client stesso: utilizzo, p
 | `provider` | uuid | sì | Id del provider chiamato, come fornito da ai_use.credentials. |
 | `model` | string | sì | Il modello che ha risposto. |
 | `input_tokens` | integer | sì | Token della domanda, inclusi quelli in cache, come li ha contati il provider. |
+| `cache_read_tokens` | integer |  | Parte di input_tokens che il provider ha letto dalla sua cache (OpenAI: cached_tokens, Anthropic: cache_read_input_tokens); ha un prezzo proprio. |
+| `cache_write_tokens` | integer |  | Parte di input_tokens che il provider ha scritto nella sua cache (OpenAI: cache_write_tokens, Anthropic: cache_creation_input_tokens). |
 | `output_tokens` | integer |  | Token della risposta (ragionamento incluso); 0 per un embedding. |
+| `pages` | integer |  | Pagine lette dal provider, per un modello con prezzo per pagina (Mistral OCR: pages_processed). |
 | `called_at` | date-time |  | Quando è stato chiamato il provider (ISO 8601); vuoto: adesso. |
 | `source` | string |  | App o funzione che ha chiamato, p. es. importer. |
 | `status` | string: `ok`, `error` |  | ok: il provider ha risposto; error: non ha risposto (stato di errore, nessuna risposta, tempo scaduto). |

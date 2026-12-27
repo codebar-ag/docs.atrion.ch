@@ -20,13 +20,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Per una persona lascia spento l'interruttore Ditta e inserisci nome e cognome](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250376?dnt=1&title=0&byline=0&portrait=0" title="Video: Creare un contatto" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
-
 ## Note
 
 - atrion compone la formula di saluto, ad esempio «Gentile Nina», da genere, titolo e nome.
-- Inserisci **E-mail**, **Telefono** e **Sito web** direttamente nel modulo, altri numeri nella scheda **Altri recapiti**, altri indirizzi (fattura, corrispondenza) nella scheda **Indirizzi**, le coordinate bancarie nella scheda **Banca**.
+- Inserisci **E-mail**, **Telefono** e **Sito web** direttamente nel modulo, altri numeri e indirizzi (fattura, corrispondenza) nella scheda **Indirizzi e comunicazione**, le coordinate bancarie nella scheda **Banca**.
 - Data di nascita, nazionalità e altri dati personali sono visibili solo alle persone con il diritto corrispondente.
 - atrion assegna il numero di contatto (ad esempio K-10028) al salvataggio.

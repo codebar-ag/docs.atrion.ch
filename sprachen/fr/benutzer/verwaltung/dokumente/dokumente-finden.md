@@ -22,6 +22,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Remarques
 
+- Dans l’application **Documents**, les mandats sont classés par numéro, avec leurs immeubles en dessous. Les documents qui n’appartiennent qu’à une partie se trouvent sous **Parties sans mandat**. Ce qui attend encore dans l’entrée n’apparaît que dans l’application **Entrée**.
 - Un mandat montre aussi les documents de ses immeubles, un immeuble ceux de ses bâtiments et de ses objets.
 - Dans l’onglet, vous limitez la liste avec **Tous**, **Ajouté** et **Généré**.
 - Les touches fléchées mènent au document suivant, Échap ferme la vue.

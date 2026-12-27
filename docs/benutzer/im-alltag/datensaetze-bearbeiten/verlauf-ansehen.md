@@ -18,6 +18,7 @@ Alle, die den Datensatz sehen dürfen. Du siehst nur die Felder, die du auch im 
 
 ## Hinweise
 
+- Unter den Änderungen stehen zugeklappt **System** (wer den Datensatz wann angelegt hat) und, bei importierten Datensätzen, **Import** (Altsystem und alte Nummer). Ein Klick öffnet sie.
 - Eine Änderung erscheint im Verlauf etwa eine Minute nach dem Speichern.
 - Ändert jemand denselben Datensatz in einem Schritt mehrmals, steht eine Zeile mit dem ersten alten und dem letzten neuen Wert da.
 - Der Verlauf kommt aus dem [Audit](../../administration/audit/audit_trail.md) und lässt sich nicht ändern. Wer das Recht **Audit: Lesen** hat, findet alle Einträge unter [Änderungen nachvollziehen](../../administration/audit/aenderungen-nachvollziehen.md).

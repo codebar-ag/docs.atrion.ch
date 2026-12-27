@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: fda0f8e
+quelle: 91c879d
 description: "atrion Entrée : lire les documents reçus, les reconnaître et les classer dans le bon mandat, avec des règles claires de protection des données."
 ---
 
@@ -21,17 +21,18 @@ L’application a besoin des applications [Documents](../dokumente/atrion_docume
 
 | Fonction | Où |
 |---|---|
-| [Classer des documents](dokumente-ablegen.md) | **Entrée › Documents** |
+| [Classer des documents](dokumente-ablegen.md) | **Entrée** et **Entrée › Traiter** |
 | [Règles de l’entrée](eingang-regeln.md) | **Entrée › Règles** |
 | [Configurer l’entrée](eingang-einrichten.md) | **Entrée › Configuration** et **IA › Utilisations** |
 
-Sous **Entrée › Toutes les entrées**, vous trouvez tout ce qui est arrivé, y compris ce qui est classé ou rejeté. Les programmes connectés et les assistants d’IA travaillent avec la même entrée et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).
+Sous **Entrée › Traiter**, vous voyez ce qui est encore ouvert. Retirez le filtre **Ouvert** de la recherche pour trouver tout ce qui est arrivé, y compris ce qui est classé. Les programmes connectés et les assistants d’IA travaillent avec la même entrée et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).
 
 ## Paramètres
 
 | Paramètre | Où | Au début |
 |---|---|---|
 | Fournisseur, modèle et appels par jour | **IA › Utilisations**, **Reconnaître les documents** | aucun fournisseur : vous remplissez les indications vous-même |
+| Lire les scans et les photos | **IA › Utilisations**, **Lire les scans et les photos** | aucun fournisseur : atrion les lit sur votre serveur |
 | Adresse pour les e-mails et le scanner | **Entrée › Configuration** | vide : aucun e-mail n’arrive |
 | Classer automatiquement, tâche pour une personne | **Entrée › Règles** | **Toujours vérifier**, aucune tâche |
 
@@ -49,9 +50,9 @@ Un document dans l’entrée n’appartient encore à aucun mandat. C’est pour
 
 Les documents reçus contiennent des données personnelles. Voici comment atrion les traite :
 
-- **Lecture sur votre propre serveur.** La reconnaissance du texte et la comparaison avec les données de base se font sur votre serveur. Rien ne quitte atrion.
+- **Lecture sur votre propre serveur.** La reconnaissance du texte et la comparaison avec les données de base se font sur votre serveur. Rien ne quitte atrion. Ce n’est que si vous choisissez un fournisseur pour **Lire les scans et les photos** qu’il lit les scans et les photos.
 - **IA seulement avec votre accord.** atrion n’interroge un fournisseur d’IA que si vous le choisissez pour **Reconnaître les documents** sous **IA › Utilisations** et s’il est autorisé pour les données personnelles. Un fournisseur dont vous n’avez besoin que pour d’autres utilisations ne reçoit aucun document. N’autorisez un fournisseur que si vous avez avec lui un contrat de sous-traitance des données.
-- **Ce que reçoit le fournisseur.** Le texte du document et la liste des types de documents. atrion n’envoie ni images, ni fichiers, ni vos données de base.
+- **Ce que reçoit le fournisseur.** Le texte du document et la liste des types de documents. atrion n’envoie pas vos données de base. Seul le fournisseur choisi pour **Lire les scans et les photos** reçoit le fichier lui-même.
 - **Ce qu’atrion enregistre.** La **Consommation de jetons** montre pour chaque appel le moment, le modèle, le nombre de jetons et la durée. atrion n’y enregistre ni la question ni la réponse.
 - **Documents rejetés.** Un document rejeté se trouve dans la corbeille de l’application **Documents** et y est supprimé après le délai défini.
 
