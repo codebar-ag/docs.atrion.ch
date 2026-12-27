@@ -1094,10 +1094,11 @@ atrion: cantonal form for the initial rent. Module `atrion_lease_forms`, inherit
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
+| `approved_on` | date |  | Approved on: Day the canton approved atrion's own form; not used before. |
 | `canton_id` | → `res.country.state` | yes | Canton |
 | `checksum` | char | yes | SHA-256: Of the official file; another one is not used. |
 | `code` | char | yes | Code: Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `delivery` | selection | yes | Delivery: Whether the file comes with atrion, or has to be put on the server until the canton agrees. |
+| `delivery` | selection | yes | Delivery: Whether the file comes with atrion, has to be put on the server until the canton agrees, or is a form of atrion's own the canton has to approve. |
 | `file_name` | char | yes | File name |
 | `file_state` | selection |  | File on this server *(computed)* |
 | `language` | selection | yes | Language |

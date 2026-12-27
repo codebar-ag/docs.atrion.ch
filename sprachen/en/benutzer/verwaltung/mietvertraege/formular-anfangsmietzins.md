@@ -29,8 +29,9 @@ People with the **atrion User** or **atrion Administrator** role fill the forms,
 | Canton | Form in atrion |
 |---|---|
 | Basel-Stadt | Supplied |
-| Fribourg, Lucerne, Neuchâtel, Zug, Zurich | Prepared, the file is still missing |
-| Bern, Geneva, Vaud | The requirement is shown, you fill the form by hand |
+| Bern, Fribourg, Lucerne, Zug, Zurich | Prepared, the file is still missing |
+| Neuchâtel | Prepared for leases signed until 16 September 2026. For later ones you fill in the canton's new version by hand |
+| Geneva, Vaud | atrion's own form for 2027. atrion fills it in only once the canton has approved it; until then you fill in an approved one by hand |
 
 ## Notes
 

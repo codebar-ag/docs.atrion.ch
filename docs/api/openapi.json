@@ -57944,18 +57944,20 @@
              },
              "form_state": {
               "title": "Form today",
-              "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server) or no_form.",
+              "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server), not_approved (atrion's own, the canton has not approved it yet) or no_form.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "ready",
                  "file_missing",
+                 "not_approved",
                  "no_form"
                 ],
                 "x-atrion-labels": {
                  "ready": "Available",
                  "file_missing": "File missing",
+                 "not_approved": "Not approved yet",
                  "no_form": "No form"
                 }
                },
@@ -58297,18 +58299,20 @@
           },
           "form_state": {
            "title": "Form today",
-           "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server) or no_form.",
+           "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server), not_approved (atrion's own, the canton has not approved it yet) or no_form.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "ready",
               "file_missing",
+              "not_approved",
               "no_form"
              ],
              "x-atrion-labels": {
               "ready": "Available",
               "file_missing": "File missing",
+              "not_approved": "Not approved yet",
               "no_form": "No form"
              }
             },
@@ -58691,18 +58695,33 @@
              },
              "delivery": {
               "title": "Delivery",
-              "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server.",
+              "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server; approval: a form of atrion's own, which the canton has to approve.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "delivered",
-                 "consent"
+                 "consent",
+                 "approval"
                 ],
                 "x-atrion-labels": {
                  "delivered": "With atrion",
-                 "consent": "Only with the consent of the canton"
+                 "consent": "Only with the consent of the canton",
+                 "approval": "atrion's own, approved by the canton"
                 }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "approved_on": {
+              "title": "Approved on",
+              "description": "Day the canton approved atrion's own form; null: not yet.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
                },
                {
                 "type": "null"
@@ -58711,17 +58730,19 @@
              },
              "file_state": {
               "title": "File on this server",
-              "description": "ready: the file is on this server; missing.",
+              "description": "ready: the file is on this server; missing; not_approved: atrion's own form, not to be used yet.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "ready",
-                 "missing"
+                 "missing",
+                 "not_approved"
                 ],
                 "x-atrion-labels": {
                  "ready": "Available",
-                 "missing": "Missing"
+                 "missing": "Missing",
+                 "not_approved": "Not approved yet"
                 }
                },
                {
@@ -58754,6 +58775,7 @@
              "valid_from",
              "valid_to",
              "delivery",
+             "approved_on",
              "file_state",
              "source_url"
             ]
@@ -58984,18 +59006,33 @@
           },
           "delivery": {
            "title": "Delivery",
-           "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server.",
+           "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server; approval: a form of atrion's own, which the canton has to approve.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "delivered",
-              "consent"
+              "consent",
+              "approval"
              ],
              "x-atrion-labels": {
               "delivered": "With atrion",
-              "consent": "Only with the consent of the canton"
+              "consent": "Only with the consent of the canton",
+              "approval": "atrion's own, approved by the canton"
              }
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "approved_on": {
+           "title": "Approved on",
+           "description": "Day the canton approved atrion's own form; null: not yet.",
+           "anyOf": [
+            {
+             "type": "string",
+             "format": "date"
             },
             {
              "type": "null"
@@ -59004,17 +59041,19 @@
           },
           "file_state": {
            "title": "File on this server",
-           "description": "ready: the file is on this server; missing.",
+           "description": "ready: the file is on this server; missing; not_approved: atrion's own form, not to be used yet.",
            "anyOf": [
             {
              "type": "string",
              "enum": [
               "ready",
-              "missing"
+              "missing",
+              "not_approved"
              ],
              "x-atrion-labels": {
               "ready": "Available",
-              "missing": "Missing"
+              "missing": "Missing",
+              "not_approved": "Not approved yet"
              }
             },
             {
@@ -59047,6 +59086,7 @@
           "valid_from",
           "valid_to",
           "delivery",
+          "approved_on",
           "file_state",
           "source_url"
          ]
@@ -124258,18 +124298,20 @@
               },
               "form_state": {
                "title": "Form today",
-               "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server) or no_form.",
+               "description": "Whether atrion can fill the form today: ready, file_missing (known, but the file is not on this server), not_approved (atrion's own, the canton has not approved it yet) or no_form.",
                "anyOf": [
                 {
                  "type": "string",
                  "enum": [
                   "ready",
                   "file_missing",
+                  "not_approved",
                   "no_form"
                  ],
                  "x-atrion-labels": {
                   "ready": "Available",
                   "file_missing": "File missing",
+                  "not_approved": "Not approved yet",
                   "no_form": "No form"
                  }
                 },
@@ -124336,11 +124378,13 @@
              "enum": [
               "ready",
               "file_missing",
+              "not_approved",
               "no_form"
              ],
              "x-atrion-labels": {
               "ready": "ready",
               "file_missing": "file_missing",
+              "not_approved": "not_approved",
               "no_form": "no_form"
              }
             },
@@ -124478,18 +124522,33 @@
              },
              "delivery": {
               "title": "Delivery",
-              "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server.",
+              "description": "delivered: the file comes with atrion; consent: the canton has not agreed yet, the file has to be put on the server; approval: a form of atrion's own, which the canton has to approve.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "delivered",
-                 "consent"
+                 "consent",
+                 "approval"
                 ],
                 "x-atrion-labels": {
                  "delivered": "With atrion",
-                 "consent": "Only with the consent of the canton"
+                 "consent": "Only with the consent of the canton",
+                 "approval": "atrion's own, approved by the canton"
                 }
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "approved_on": {
+              "title": "Approved on",
+              "description": "Day the canton approved atrion's own form; null: not yet.",
+              "anyOf": [
+               {
+                "type": "string",
+                "format": "date"
                },
                {
                 "type": "null"
@@ -124498,17 +124557,19 @@
              },
              "file_state": {
               "title": "File on this server",
-              "description": "ready: the file is on this server; missing.",
+              "description": "ready: the file is on this server; missing; not_approved: atrion's own form, not to be used yet.",
               "anyOf": [
                {
                 "type": "string",
                 "enum": [
                  "ready",
-                 "missing"
+                 "missing",
+                 "not_approved"
                 ],
                 "x-atrion-labels": {
                  "ready": "Available",
-                 "missing": "Missing"
+                 "missing": "Missing",
+                 "not_approved": "Not approved yet"
                 }
                },
                {
@@ -124541,6 +124602,7 @@
              "valid_from",
              "valid_to",
              "delivery",
+             "approved_on",
              "file_state",
              "source_url"
             ]

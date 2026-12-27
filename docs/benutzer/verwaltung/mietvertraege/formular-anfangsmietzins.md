@@ -29,8 +29,9 @@ Formulare füllen Personen mit der Rolle **atrion User** oder **atrion Administr
 | Kanton | Formular in atrion |
 |---|---|
 | Basel-Stadt | Mitgeliefert |
-| Freiburg, Luzern, Neuenburg, Zug, Zürich | Vorbereitet, die Datei fehlt noch |
-| Bern, Genf, Waadt | Pflicht wird angezeigt, das Formular füllst du von Hand aus |
+| Bern, Freiburg, Luzern, Zug, Zürich | Vorbereitet, die Datei fehlt noch |
+| Neuenburg | Vorbereitet für Verträge, die bis am 16. September 2026 unterzeichnet sind. Für spätere füllst du die neue Fassung des Kantons von Hand aus |
+| Genf, Waadt | Eigenes Formular von atrion für 2027. atrion füllt es erst aus, wenn der Kanton es genehmigt hat; bis dahin füllst du ein genehmigtes von Hand aus |
 
 ## Hinweise
 
