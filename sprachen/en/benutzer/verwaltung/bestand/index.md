@@ -31,6 +31,7 @@ The target rent, what the lease names besides the unit, and which numbers others
 [**Target rent** Net rent and ancillary costs per unit, for many units at once and as a list.](soll-mietzins.md)
 [**Unit for the lease** Name in the lease, ancillary rooms, shared use and note for the lease.](objekt-mietvertrag.md)
 [**External numbers** Numbers of the meter reading company, for electricity, gas, water and the fibre outlet (OTO).](externe-nummern.md)
+[**Fit-out and equipment** Fit-out standard, balcony, dishwasher and more, also as a filter.](ausstattung.md)
 </div>
 
 ## Keys

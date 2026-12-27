@@ -31,6 +31,7 @@ La pigione teorica, ciò che il contratto nomina oltre all'oggetto, e i numeri c
 [**Pigione teorica** Pigione netta e spese accessorie per oggetto, per molti oggetti insieme e come elenco.](soll-mietzins.md)
 [**Oggetto per il contratto di locazione** Designazione, locali accessori, uso comune e nota per il contratto.](objekt-mietvertrag.md)
 [**Numeri esterni** Numeri della ditta di lettura, per elettricità, gas, acqua e la presa in fibra ottica (OTO).](externe-nummern.md)
+[**Finiture e dotazione** Standard di finitura, balcone, lavastoviglie e altro, anche come filtro.](ausstattung.md)
 </div>
 
 ## Chiavi

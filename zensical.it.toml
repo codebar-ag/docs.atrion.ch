@@ -114,6 +114,7 @@ nav = [
         { "Pigione teorica" = "benutzer/verwaltung/bestand/soll-mietzins.md" },
         { "Oggetto per il contratto di locazione" = "benutzer/verwaltung/bestand/objekt-mietvertrag.md" },
         { "Numeri esterni di un oggetto" = "benutzer/verwaltung/bestand/externe-nummern.md" },
+        { "Finiture e dotazione" = "benutzer/verwaltung/bestand/ausstattung.md" },
       ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",

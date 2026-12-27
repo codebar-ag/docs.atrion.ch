@@ -31,6 +31,7 @@ Le loyer théorique, ce que le bail nomme en plus de l'objet, et les numéros qu
 [**Loyer théorique** Loyer net et frais accessoires par objet, pour plusieurs objets à la fois et en liste.](soll-mietzins.md)
 [**Objet pour le bail** Désignation, annexes, usage commun et note pour le bail.](objekt-mietvertrag.md)
 [**Numéros externes** Numéros de l'entreprise de relevé, pour l'électricité, le gaz, l'eau et la prise de fibre optique (OTO).](externe-nummern.md)
+[**Aménagement et équipement** Standard d'aménagement, balcon, lave-vaisselle et plus, aussi comme filtre.](ausstattung.md)
 </div>
 
 ## Clés

@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 91c879d
+quelle: ea9e743
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -48,6 +48,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Chiavi e numeri** dell'oggetto |
+| [Finiture e dotazione di un oggetto](bestand/ausstattung.md) | Sezione **Finiture** dell'oggetto, filtri in **Amministrazione › Patrimonio immobiliare › Oggetti** |
 | [Chiavi di ripartizione di un oggetto: superficie, quota di valore, sovrascritture](bestand/index.md#chiavi) | Scheda **Chiavi e numeri** dell'oggetto, scheda **Chiavi** dell'immobile |
 | [Ipoteche di un immobile](bestand/index.md#finanziamento) | Scheda **Finanze** dell'immobile, solo a titolo informativo |
 | [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietà** dell'oggetto e dell'immobile, pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
