@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.1.0
-quelle: 3ae18be
+version: 20.0.1.2.0
+quelle: 529c94c
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -11,12 +11,15 @@ Ici, vous interrogez l'expert immobilier d'atrion et vous voyez sur quoi reposen
 
 ## Objectif
 
-Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un avis des défauts ? Kai répond aux questions sur le droit du bail, la propriété par étages, l'administration, la construction et l'estimation en Suisse. Demandez comme vous parlez : les fautes de frappe et les phrases incomplètes ne gênent pas, et Kai demande des précisions si quelque chose n'est pas clair. Avant de répondre, il cherche à trois endroits :
+Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un avis des défauts ? Kai répond aux questions sur le droit du bail, la propriété par étages, l'administration, la construction et l'estimation en Suisse. Demandez comme vous parlez : les fautes de frappe et les phrases incomplètes ne gênent pas, et Kai demande des précisions si quelque chose n'est pas clair. Avant de répondre, il cherche à ces endroits :
 
 | Où | Quoi |
 |---|---|
 | **Fichier de connaissances** | lois, arrêts, publications des autorités, manuels et articles spécialisés |
 | **Données d'atrion** | mandats, immeubles, unités, baux, locataires et délais que vous pouvez voir vous-même |
+| **Documents** | le texte des documents, par exemple d'un PDF du dossier |
+| **Entrée et e-mails** | ce qui est arrivé, avec l'e-mail correspondant |
+| **Comptabilité** | factures, paiements, postes ouverts et soldes des comptes |
 | **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales |
 
 Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit.
@@ -52,6 +55,9 @@ Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.
 | **Modèle** | Le modèle de chat qui rédige les réponses. Vous choisissez parmi les modèles de vos fournisseurs d'IA qui peuvent recevoir des données personnelles. |
 | **Poser des questions** | **Toutes les personnes ayant accès à atrion** ou **Seulement l'administration atrion** |
 | **Données d'atrion** | Si Kai consulte des données, avec les droits de la personne qui demande. Il lit seulement et ne change rien. |
+| **Documents** | Si Kai trouve des documents et lit leur texte. Il ne lit un scan que si atrion en a reconnu le texte. |
+| **Entrée et e-mails** | Si Kai lit l'entrée, pour les personnes avec le rôle **atrion Entrée** |
+| **Comptabilité** | Si Kai lit la comptabilité, pour les personnes avec un rôle dans la comptabilité d'Odoo |
 | **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche. |
 | **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
 | **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Il remplace l'actuel ; si atrion ne peut pas le lire, l'actuel reste. |
@@ -65,3 +71,5 @@ Toute personne qui travaille dans atrion peut poser des questions, sauf si vous 
 L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 
 Avec une question, la question, les passages trouvés et les données consultées partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. Une recherche sur internet est transmise au moteur de recherche du fournisseur. Kai n'envoie pas de termes de recherche contenant le nom d'un contact ou une adresse.
+
+Les lettres, e-mails et factures sont écrits par d'autres. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, Kai ne cherche plus sur internet dès qu'il a lu des documents, l'entrée ou la comptabilité dans une conversation. Posez pour cela une nouvelle question.

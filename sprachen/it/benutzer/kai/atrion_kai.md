@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.1.0
-quelle: 3ae18be
+version: 20.0.1.2.0
+quelle: 529c94c
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -11,12 +11,15 @@ Qui chiedi all'esperto immobiliare di atrion e vedi su che cosa si basano le sue
 
 ## Scopo
 
-Quanto può essere alta una cauzione? Quale termine vale per la notifica dei difetti? Kai risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Chiedi come parli: errori di battitura e frasi a metà non disturbano, e Kai chiede precisazioni se qualcosa non è chiaro. Prima di rispondere cerca in tre posti:
+Quanto può essere alta una cauzione? Quale termine vale per la notifica dei difetti? Kai risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Chiedi come parli: errori di battitura e frasi a metà non disturbano, e Kai chiede precisazioni se qualcosa non è chiaro. Prima di rispondere cerca in questi posti:
 
 | Dove | Che cosa |
 |---|---|
 | **File delle conoscenze** | leggi, sentenze, pubblicazioni delle autorità, manuali e articoli specialistici |
 | **Dati di atrion** | mandati, immobili, unità, contratti di locazione, inquilini e termini che puoi vedere tu stesso |
+| **Documenti** | il testo dei documenti, per esempio di un PDF nel dossier |
+| **Posta in arrivo ed e-mail** | ciò che è arrivato, con la relativa e-mail |
+| **Contabilità** | fatture, pagamenti, partite aperte e saldi dei conti |
 | **Internet** | se il resto non basta, per esempio per i tassi attuali o i moduli cantonali |
 
 Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice.
@@ -52,6 +55,9 @@ Assistenti IA come Claude possono interrogare Kai tramite [MCP](../../mcp/index.
 | **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi fornitori di IA che possono ricevere dati personali. |
 | **Fare domande** | **Tutte le persone con accesso ad atrion** o **Solo l'amministrazione atrion** |
 | **Dati di atrion** | Se Kai consulta dati, con i diritti della persona che chiede. Legge soltanto e non modifica nulla. |
+| **Documenti** | Se Kai trova documenti e ne legge il testo. Legge una scansione solo se atrion ne ha riconosciuto il testo. |
+| **Posta in arrivo ed e-mail** | Se Kai legge la posta in arrivo, per le persone con il ruolo **atrion Posta in arrivo** |
+| **Contabilità** | Se Kai legge la contabilità, per le persone con un ruolo nella contabilità di Odoo |
 | **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il fornitore addebita ogni ricerca. |
 | **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
 | **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Sostituisce quello attuale; se atrion non può leggerlo, resta quello attuale. |
@@ -65,3 +71,5 @@ Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amminist
 L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 
 Con una domanda, la domanda, i passaggi trovati e i dati consultati vanno al fornitore scelto. Finché non è scelto un modello, non esce nulla. Una ricerca in internet passa al motore di ricerca del fornitore. Kai non invia termini di ricerca con il nome di un contatto o un indirizzo.
+
+Lettere, e-mail e fatture sono scritte da altri. Perché un testo non possa indurre Kai a scrivere i tuoi dati in un motore di ricerca, Kai non cerca più in internet appena ha letto documenti, la posta in arrivo o la contabilità in una conversazione. Fai per questo una nuova domanda.

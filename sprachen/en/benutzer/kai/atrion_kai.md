@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.1.0
-quelle: 3ae18be
+version: 20.0.1.2.0
+quelle: 529c94c
 description: "What Kai can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use Kai over MCP."
 ---
 
@@ -11,12 +11,15 @@ Here you ask atrion's real estate expert and see what the answers are based on.
 
 ## Purpose
 
-How high may a deposit be? Which deadline applies to a notice of defects? Kai answers questions about tenancy law, condominium ownership, administration, construction and valuation in Switzerland. Ask the way you speak: typos and half sentences do not matter, and Kai asks back when something is unclear. Before it answers, it looks in three places:
+How high may a deposit be? Which deadline applies to a notice of defects? Kai answers questions about tenancy law, condominium ownership, administration, construction and valuation in Switzerland. Ask the way you speak: typos and half sentences do not matter, and Kai asks back when something is unclear. Before it answers, it looks in these places:
 
 | Where | What |
 |---|---|
 | **Knowledge file** | laws, rulings, publications of the authorities, textbooks and specialist articles |
 | **Data of atrion** | mandates, properties, units, leases, tenants and deadlines that you may see yourself |
+| **Documents** | the text of documents, for example of a PDF in the file of a property |
+| **Inbox and e-mails** | what came in, with its e-mail |
+| **Accounting** | invoices, payments, open items and account balances |
 | **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms |
 
 Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so.
@@ -52,6 +55,9 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 | **Model** | The chat model that writes the answers. You choose from the models of your providers under **AI › Providers** that may receive personal data. |
 | **Ask questions** | **Every atrion User** or **Only atrion Administrators** |
 | **Data of atrion** | Whether Kai looks up data, with the rights of the person who asks. It only reads and changes nothing. |
+| **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
+| **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
+| **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
 | **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
 | **Replace knowledge.sqlite** | Loads a new knowledge file. It replaces the current one; if atrion cannot read it, the current one stays. |
@@ -65,3 +71,5 @@ Everyone who works in atrion may ask, unless you limit it to the administrators.
 The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
 With a question, the question, the passages found and the data looked up go to the chosen provider. As long as no model is chosen, nothing goes out. A search on the internet goes on to the search engine of the provider. Kai does not send search terms with the name of a contact or an address.
+
+Letters, e-mails and invoices are written by others. So that a text in them cannot make Kai put your data into a search engine, Kai no longer searches the internet once it has read documents, the inbox or the accounting in a conversation. Ask a new question for that.

@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.1.0
-quelle: 3ae18be
+version: 20.0.1.2.0
+quelle: 529c94c
 description: "Was Kai kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und Kai über MCP nutzen."
 ---
 
@@ -11,12 +11,15 @@ Hier fragst du den Immobilienexperten von atrion und siehst, worauf seine Antwor
 
 ## Zweck
 
-Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai beantwortet Fragen zu Mietrecht, Stockwerkeigentum, Verwaltung, Bau und Bewertung in der Schweiz. Frag, wie du sprichst: Tippfehler und halbe Sätze stören nicht, und Kai fragt zurück, wenn etwas unklar ist. Bevor er antwortet, sucht er an drei Orten:
+Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai beantwortet Fragen zu Mietrecht, Stockwerkeigentum, Verwaltung, Bau und Bewertung in der Schweiz. Frag, wie du sprichst: Tippfehler und halbe Sätze stören nicht, und Kai fragt zurück, wenn etwas unklar ist. Bevor er antwortet, sucht er an diesen Orten:
 
 | Woher | Was |
 |---|---|
 | **Wissensdatei** | Gesetze, Urteile, Veröffentlichungen von Behörden, Lehrmittel und Fachartikel |
 | **Daten von atrion** | Mandate, Liegenschaften, Einheiten, Mietverträge, Mieter und Fristen, die du selbst sehen darfst |
+| **Dokumente** | der Text von Dokumenten, zum Beispiel aus einem PDF im Dossier |
+| **Eingang und E-Mails** | was hereingekommen ist, und die E-Mail dazu |
+| **Buchhaltung** | Rechnungen, Zahlungen, offene Posten und Kontosaldi |
 | **Internet** | wenn das andere nicht reicht, zum Beispiel für aktuelle Zinssätze oder kantonale Formulare |
 
 Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das.
@@ -52,6 +55,9 @@ KI-Assistenten wie Claude können Kai über [MCP](../../mcp/index.md) fragen, mi
 | **Modell** | Das Chatmodell, das die Antworten schreibt. Zur Auswahl stehen die Modelle deiner Provider unter **KI › Provider**, die Personendaten erhalten dürfen. |
 | **Fragen stellen** | **Alle mit atrion Zugang** oder **Nur atrion Administration** |
 | **Daten von atrion** | Ob Kai Daten nachschlägt, mit den Rechten der Person, die fragt. Er liest nur und ändert nichts. |
+| **Dokumente** | Ob Kai Dokumente findet und ihren Text liest. Einen Scan liest er nur, wenn atrion den Text darin erkannt hat. |
+| **Eingang und E-Mails** | Ob Kai den Eingang liest, für Personen mit der Rolle **atrion Eingang** |
+| **Buchhaltung** | Ob Kai die Buchhaltung liest, für Personen mit einer Rolle in der Buchhaltung von Odoo |
 | **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche. |
 | **Kai über MCP** | Ob KI-Assistenten Kai fragen dürfen |
 | **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Sie ersetzt die bisherige; kann atrion sie nicht lesen, bleibt die bisherige. |
@@ -65,3 +71,5 @@ Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administr
 Das Audit protokolliert alles, was mit Kai geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, nachgeschlagene Daten, Suchen und geöffnete Quellen. **Kai › Protokoll** zeigt diese Einträge. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
 
 Mit einer Frage gehen die Frage, die gefundenen Stellen und die nachgeschlagenen Daten an den gewählten Provider. Solange kein Modell gewählt ist, geht nichts hinaus. Eine Suche im Internet geht weiter an die Suchmaschine des Providers. Suchbegriffe mit dem Namen eines Kontakts oder einer Adresse sendet Kai nicht.
+
+Briefe, E-Mails und Rechnungen schreiben andere. Damit ein Text darin Kai nicht dazu bringt, deine Daten in eine Suchmaschine zu schreiben, sucht Kai nicht mehr im Internet, sobald er in einem Gespräch Dokumente, den Eingang oder die Buchhaltung gelesen hat. Stell dafür eine neue Frage.
