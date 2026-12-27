@@ -1,0 +1,41 @@
+<svg class="atrion-illustration" viewBox="0 0 708 116" role="img" aria-labelledby="ia-mietvertrag-titel ia-mietvertrag-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-mietvertrag-titel">Il percorso di un oggetto attraverso un contratto</title>
+  <desc id="ia-mietvertrag-text">Sfitto, poi contratto in preparazione, affittato, disdetto e, dopo la partenza, di nuovo sfitto o subito il locatario seguente.</desc>
+  <g transform="translate(2 4)">
+    <rect class="ai-karte" width="126" height="108" rx="14"/>
+    <rect class="ai-neutral-flaeche" x="8" y="18" width="110" height="26" rx="13"/>
+    <text class="ai-text" x="63" y="35.5" font-size="12.5" font-weight="600" text-anchor="middle">Sfitto</text>
+    <text class="ai-leise" x="63" y="68" font-size="12.5" text-anchor="middle">Oggetto libero</text>
+  </g>
+  <path class="ai-pfeil" d="M132.2 58 H142.2 M137.2 53 L142.2 58 L137.2 63"/>
+  <g transform="translate(146.5 4)">
+    <rect class="ai-karte" width="126" height="108" rx="14"/>
+    <rect class="ai-warn-flaeche" x="8" y="18" width="110" height="26" rx="13"/>
+    <text class="ai-warn" x="63" y="35.5" font-size="12.5" font-weight="600" text-anchor="middle">In preparazione</text>
+    <text class="ai-leise" x="63" y="68" font-size="12.5" text-anchor="middle">Contratto inserito</text>
+  </g>
+  <path class="ai-pfeil" d="M276.7 58 H286.7 M281.7 53 L286.7 58 L281.7 63"/>
+  <g transform="translate(291 4)">
+    <rect class="ai-karte-stark" width="126" height="108" rx="14"/>
+    <rect class="ai-akzent" x="14" y="0" width="98" height="3" rx="1.5"/>
+    <rect class="ai-ok-flaeche" x="8" y="18" width="110" height="26" rx="13"/>
+    <text class="ai-ok" x="63" y="35.5" font-size="12.5" font-weight="600" text-anchor="middle">Affittato</text>
+    <text class="ai-leise" x="63" y="68" font-size="12.5" text-anchor="middle">Dall'inizio</text>
+  </g>
+  <path class="ai-pfeil" d="M421.2 58 H431.2 M426.2 53 L431.2 58 L426.2 63"/>
+  <g transform="translate(435.5 4)">
+    <rect class="ai-karte" width="126" height="108" rx="14"/>
+    <rect class="ai-warn-flaeche" x="8" y="18" width="110" height="26" rx="13"/>
+    <text class="ai-warn" x="63" y="35.5" font-size="12.5" font-weight="600" text-anchor="middle">Disdetto</text>
+    <text class="ai-leise" x="63" y="68" font-size="12.5" text-anchor="middle">Fino all'ultimo</text>
+    <text class="ai-leise" x="63" y="86" font-size="12.5" text-anchor="middle">giorno</text>
+  </g>
+  <path class="ai-pfeil" d="M565.7 58 H575.7 M570.7 53 L575.7 58 L570.7 63"/>
+  <g transform="translate(580 4)">
+    <rect class="ai-karte" width="126" height="108" rx="14"/>
+    <rect class="ai-neutral-flaeche" x="8" y="18" width="110" height="26" rx="13"/>
+    <text class="ai-text" x="63" y="35.5" font-size="12.5" font-weight="600" text-anchor="middle">Sfitto</text>
+    <text class="ai-leise" x="63" y="68" font-size="12.5" text-anchor="middle">O subito il</text>
+    <text class="ai-leise" x="63" y="86" font-size="12.5" text-anchor="middle">seguente</text>
+  </g>
+</svg>

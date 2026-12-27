@@ -8,8 +8,14 @@ Ein Mietvertrag verbindet genau ein Objekt mit genau einer Mietpartei. Aus ihm w
 
 Eine Wohnung und ihr Einstellplatz sind zwei Verträge. Der Vertrag des Einstellplatzes ist mit dem **Hauptvertrag** der Wohnung verknüpft und hat dieselbe Mietpartei.
 
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "mietvertrag-verlauf.svg"
+</figure>
+
 <div class="atrion-karten" markdown>
 [**App Mietverträge** Was die App kann, Installation, Einstellungen und Rechte.](atrion_contracts.md)
 [**Mietvertrag erfassen** Objekt, Mietpartei und Konditionen erfassen und den Vertrag aktivieren.](mietvertrag-erfassen.md)
 [**Mietpartei und Bürgschaft** Wer mietet, wer haftet, wohin die Post geht und was bei einem Wechsel gilt.](mietpartei.md)
+[**Mietzins** Nettomiete und Nebenkosten, heute und im Voraus.](mietzins.md)
+[**Mietzinsbasis** Referenzzinssatz, Index, Kostenstand und Vorbehalt.](mietzinsbasis.md)
 </div>

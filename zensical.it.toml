@@ -121,6 +121,8 @@ nav = [
         { "App Contratti di locazione" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
         { "Inserire un contratto di locazione" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
         { "Conduttore e fideiussione" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+        { "Pigione" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
+        { "Base della pigione" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
       ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",

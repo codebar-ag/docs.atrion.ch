@@ -121,6 +121,8 @@ nav = [
         { "Leases app" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
         { "Record a lease" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
         { "Tenant and guarantee" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+        { "Rent" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
+        { "Rent basis" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",

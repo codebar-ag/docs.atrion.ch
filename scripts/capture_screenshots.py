@@ -1425,6 +1425,70 @@ def mietpartei(a):
     a.bild("mietpartei", 3, "buergschaft")
 
 
+def vermietet(a, nummer="101/2", mietpartei="Ruth und Peter Beispiel"):
+    """Ein aktiver Mietvertrag mit definitivem Mietzins, benannten Nebenkosten und Mietzinsbasis."""
+    vertrag = mietvertrag(a, nummer, mietpartei)
+    zins = {"id": uuid(a, "atrion.lease.rent", ["lease_id.atrion_uuid", "=", vertrag["id"]])}
+    jahr = int(time.strftime("%Y"))
+    op(a, "rent.correct", id=zins["id"], reference_rate=1.5, index_month=f"{jahr}-02-01", index_base_month=f"{jahr - 1}-12-01", index_value=100.6, cost_date=f"{jahr}-02-28",
+       ancillary_costs=[{"cost": k, "billing": "advance"} for k in ("heating", "hot_water", "caretaking")])
+    op(a, "rent.set_definitive", id=zins["id"])
+    op(a, "lease.activate", id=vertrag["id"])
+    return vertrag
+
+
+def datum_setzen(a, feld, tag):
+    a.page.locator(f".modal div[name={feld}] :is(input, button)").first.click(); a.ruhe(200)  # ein gesetztes Datum steht als Knopf da
+    eingabe = a.page.locator(f".modal div[name={feld}] input").first
+    eingabe.fill(time.strftime(a.datumsformat(), time.strptime(tag, "%Y-%m-%d"))); eingabe.press("Tab"); a.ruhe(400)
+
+
+def neuer_mietzins(a, betrag="950"):
+    p = a.page
+    p.locator("button[name=action_add_rent]").click(); p.locator(".modal div[name=line_ids] .o_data_row").first.wait_for(); a.ruhe(600)
+    datum_setzen(a, "date_start", time.strftime("%Y-10-01"))
+    p.locator(".modal div[name=line_ids] .o_data_row td[name=amount]").first.click()
+    zelle = p.locator(".modal div[name=line_ids] .o_data_row td[name=amount] input").first
+    zelle.fill(betrag); zelle.press("Tab"); a.ruhe(300)
+    p.locator(".modal .modal-title").click(); a.ruhe(600)
+
+
+@seite
+def mietzins(a):
+    p = a.neu()
+    vertrag = vermietet(a, "101/4", "Nina Mustermieterin")
+    mietvertrag_oeffnen(a, vertrag, "rent")
+    a.bild("mietzins", 1, "reiter")
+    neuer_mietzins(a)
+    a.bild("mietzins", 2, "neuer-mietzins")
+    p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1000)
+    p.locator("div[name=rent_ids] button[name=action_set_definitive]:visible").first.click(); a.ruhe(1500)
+    p.locator("div[name=rent_ids] .o_list_renderer").evaluate("e => { e.scrollLeft = e.scrollWidth }")
+    p.mouse.move(720, 890); a.ruhe(300)
+    a.bild("mietzins", 3, "definitiv")
+
+
+@seite
+def mietzinsbasis(a):
+    p = a.neu()
+    vertrag = vermietet(a, "101/3", "Lea Muster")
+    mietvertrag_oeffnen(a, vertrag, "rent")
+    neuer_mietzins(a, "1450")
+    p.locator(".modal div[name=reference_rate_possible] input").fill("1.75"); p.locator(".modal div[name=reference_rate_possible] input").press("Tab")
+    p.locator(".modal div[name=reference_rate_possible]").scroll_into_view_if_needed(); a.ruhe(600)
+    a.bild("mietzinsbasis", 1, "basis")
+    p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+    a.gehe("/odoo/atrion-lease-rent-bases", ".o_list_view")
+    p.locator(".o_searchview .o_facet_remove").last.click(); a.ruhe(1000)
+    a.bild("mietzinsbasis", 2, "liste")
+
+
+@seite
+
+
+@seite
+
+
 @seite
 def soll_mietzins(a):
     p = a.neu()

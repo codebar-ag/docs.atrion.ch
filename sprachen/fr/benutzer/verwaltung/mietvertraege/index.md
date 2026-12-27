@@ -8,8 +8,14 @@ Un bail relie exactement un objet à exactement une partie locataire. Il indique
 
 Un appartement et sa place de parc sont deux baux. Le bail de la place de parc est lié au **Bail principal** de l'appartement et a le même locataire.
 
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "mietvertrag-verlauf.svg"
+</figure>
+
 <div class="atrion-karten" markdown>
 [**App Baux** Ce que fait l'app, installation, paramètres et droits.](atrion_contracts.md)
 [**Saisir un bail** Saisir l'objet, le locataire et les conditions, puis activer le bail.](mietvertrag-erfassen.md)
 [**Locataire et cautionnement** Qui loue, qui répond, où va le courrier et ce qui vaut lors d'un changement.](mietpartei.md)
+[**Loyer** Loyer net et frais accessoires, aujourd'hui et à l'avance.](mietzins.md)
+[**Base du loyer** Taux de référence, indice, niveau des coûts et réserve.](mietzinsbasis.md)
 </div>

@@ -121,6 +121,8 @@ nav = [
         { "App Baux" = "benutzer/verwaltung/mietvertraege/atrion_contracts.md" },
         { "Saisir un bail" = "benutzer/verwaltung/mietvertraege/mietvertrag-erfassen.md" },
         { "Locataire et cautionnement" = "benutzer/verwaltung/mietvertraege/mietpartei.md" },
+        { "Loyer" = "benutzer/verwaltung/mietvertraege/mietzins.md" },
+        { "Base du loyer" = "benutzer/verwaltung/mietvertraege/mietzinsbasis.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",

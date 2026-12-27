@@ -8,8 +8,14 @@ A lease connects exactly one unit with exactly one tenant party. From it atrion 
 
 A flat and its parking space are two leases. The lease of the parking space is linked to the **Main lease** of the flat and has the same tenant.
 
+<figure class="atrion-abbildung" markdown="0">
+--8<-- "mietvertrag-verlauf.svg"
+</figure>
+
 <div class="atrion-karten" markdown>
 [**Leases app** What the app does, installation, settings and access rights.](atrion_contracts.md)
 [**Record a lease** Record unit, tenant and terms and activate the lease.](mietvertrag-erfassen.md)
 [**Tenant and guarantee** Who rents, who is liable, where the mail goes and what applies to a change.](mietpartei.md)
+[**Rent** Net rent and ancillary costs, today and in advance.](mietzins.md)
+[**Rent basis** Reference interest rate, index, cost level and reservation.](mietzinsbasis.md)
 </div>

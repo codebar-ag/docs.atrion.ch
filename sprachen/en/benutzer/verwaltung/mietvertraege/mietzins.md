@@ -1,0 +1,35 @@
+---
+description: "Keep the rent of a lease in atrion: net rent, ancillary costs one by one, due months and stepped rent, today and in advance."
+---
+
+# Rent
+
+atrion knows for every day which rent applies and what it consists of.
+
+## Who can do this
+
+People with the **atrion User** or **atrion Administrator** role, for the mandates they see.
+
+## Steps
+
+1. Open the lease and the **Rent** tab. You see all past, current and future rents with net rent, ancillary costs and gross rent.
+
+    ![Rent tab of the lease](../../../assets/screenshots/mietzins/01-reiter.png)
+
+2. Click **New rent**, set **Valid from** and enter the amounts per month. Below, name every item of the ancillary costs one by one, for example heating, hot water or caretaking, each **On account** or **Flat rate**. The previous rent ends on the day before.
+
+    ![New rent with ancillary costs](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
+
+3. Check the rent and click **Set as definitive**.
+
+    ![Definitive rent](../../../assets/screenshots/mietzins/03-definitiv.png)
+
+## Notes
+
+- All rents of your mandates are under **Management › Leases › Rents of the leases**, on request only the provisional ones.
+- A rent can only become definitive once every item of the ancillary costs is named one by one. What the lease does not name individually may not be charged separately.
+- You change a definitive rent only with **Correct** and state the reason.
+- You record future rents in advance, for example for a stepped rent. It is only valid if the lease runs for at least three years and the rent rises at most once a year (art. 269c CO). atrion warns you if one of these is missing.
+- Recording an increase in atrion does not replace the official form.
+- If the rent differs from the [target rent](../bestand/soll-mietzins.md) of the unit, atrion shows the difference.
+- Through the interface: `rent_create`, `rent_set_definitive` and `rent_correct`.
