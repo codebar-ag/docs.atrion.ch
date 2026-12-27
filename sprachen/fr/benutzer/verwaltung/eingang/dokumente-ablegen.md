@@ -43,6 +43,7 @@ Les personnes ayant le rôle **atrion Entrée: classer**. Elles classent dans le
 
 ## Remarques
 
+- atrion retient le compte et le numéro de client des documents que vous classez. Il propose le même mandat pour le document suivant avec le même numéro.
 - Si atrion a mal lu un document, cliquez sur **Reconnaître à nouveau**, dans le document ou dans la liste pour plusieurs à la fois. atrion le lit alors plus à fond. Ce que vous avez saisi vous-même reste.
 - Si vous sélectionnez aussi des documents qui ne sont pas prêts, atrion ne classe que les autres et nomme le reste avec le motif.
 - Les PDF, scans et photos en allemand, français et italien conviennent le mieux. Vous pouvez aussi classer d’autres fichiers ; atrion ne les lit pas.
