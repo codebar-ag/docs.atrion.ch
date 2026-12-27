@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.0
-quelle: 91c879d
+quelle: 065bd62
 description: "atrion Documents : classer les documents des mandats, les retrouver partout et générer des PDF à partir de vos propres modèles."
 ---
 
@@ -26,6 +26,7 @@ L’application a besoin d’Odoo Enterprise avec l’application **Documents**.
 | [Documents manquants](fehlende-dokumente.md) | **Gérance › Parc immobilier › Documents manquants**, **Vue d’ensemble** et onglet **Documents** |
 | [Générer un document](dokument-erzeugen.md) | Bouton **Générer** dans l’onglet **Documents** |
 | [Modèles de documents](dokumentvorlagen.md) | Application **Documents**, **Modèles** |
+| [Imprimer un bail](../mietvertraege/mietvertrag-drucken.md) | Bouton **Imprimer le bail** du bail |
 | [En-tête](briefkopf.md) | **Gérance › Mandats › Gérances**, onglet **En-tête** |
 
 Les programmes connectés et les assistants d’IA travaillent avec les mêmes documents et les mêmes droits par l’[API d’atrion](../../../api/index.md) et [MCP](../../../mcp/index.md).

@@ -127,6 +127,9 @@ nav = [
         { "Opzione IVA" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
         { "Disdire un contratto di locazione" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
         { "Specchietto locativo" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
+        { "Stampare un contratto di locazione" = "benutzer/verwaltung/mietvertraege/mietvertrag-drucken.md" },
+        { "Modulo per la pigione iniziale" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
+        { "App Moduli per la pigione iniziale" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",
@@ -200,6 +203,13 @@ nav = [
         { "Estratto di audit per una persona" = "benutzer/administration/audit/audit-auszug-person.md" },
         { "Verificare l'integrità" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Configurare l'audit" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
+      { "Protezione dei dati" = [
+        "benutzer/administration/datenschutz/index.md",
+        { "App Protezione dei dati" = "benutzer/administration/datenschutz/atrion_privacy.md" },
+        { "Fornire l'informazione" = "benutzer/administration/datenschutz/auskunft-erteilen.md" },
+        { "Anonimizzare un contatto" = "benutzer/administration/datenschutz/kontakt-anonymisieren.md" },
+        { "Elenco degli indirizzi e dei compleanni" = "benutzer/administration/datenschutz/adress-und-geburtstagsliste.md" },
       ] },
       { "IA" = [
         "benutzer/administration/ki/index.md",

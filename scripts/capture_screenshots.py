@@ -1349,8 +1349,8 @@ def ausstattung(a):
     a.bild("ausstattung", 2, "filter")
 
 
-def op(a, name, **werte):
-    return a.rpc("atrion.operation", "execute", [name, werte])
+def op(a, funktion, /, **werte):
+    return a.rpc("atrion.operation", "execute", [funktion, werte])
 
 
 def uuid(a, modell, *domain):
@@ -1442,6 +1442,7 @@ def vermietet(a, nummer="101/2", mietpartei="Ruth und Peter Beispiel", netto=172
 
 
 def datum_setzen(a, feld, tag):
+    a.page.mouse.move(5, 5); a.ruhe(300)  # der Hinweis über dem vorigen Datum verdeckt sonst das Feld
     a.page.locator(f".modal div[name={feld}] :is(input, button)").first.click(); a.ruhe(200)  # ein gesetztes Datum steht als Knopf da
     eingabe = a.page.locator(f".modal div[name={feld}] input").first
     eingabe.fill(time.strftime(a.datumsformat(), time.strptime(tag, "%Y-%m-%d"))); eingabe.press("Tab"); a.ruhe(400)
@@ -1574,10 +1575,175 @@ def mieterspiegel(a):
     a.bild("mieterspiegel", 3, "vertragsmietzins")
 
 
+def beispiel_pdf():
+    """Eine leere A4-Seite als PDF, für Beilagen."""
+    teile = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>", b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]>>"]
+    pdf, stellen = b"%PDF-1.4\n", []
+    for nr, teil in enumerate(teile, 1):
+        stellen.append(len(pdf))
+        pdf += b"%d 0 obj" % nr + teil + b"endobj\n"
+    tabelle = b"xref\n0 4\n0000000000 65535 f \n" + b"".join(b"%010d 00000 n \n" % x for x in stellen)
+    return pdf + tabelle + b"trailer<</Size 4/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(pdf)
+
+
+@seite
+def mietvertrag_drucken(a):
+    p = a.neu()
+    wert = lambda k: f'<span class="o_atrion_placeholder" data-oe-expression="{k}"></span>'  # noqa: E731
+    text = (f"<h2>Parteien</h2><p>Vermieterschaft: {wert('landlord.name')}<br>Mietpartei: {wert('tenant.members')}</p>"
+            f"<h2>Mietobjekt</h2><p>{wert('lease.unit_name')}, Vertrag {wert('lease.number')}</p>"
+            f"<h2>Mietbeginn</h2><p>{wert('lease.date_start')}</p>")
+    beilage = a.rpc("atrion.document.enclosure", "create", [{"name": "Allgemeine Bedingungen", "edition": "2026", "file": base64.b64encode(beispiel_pdf()).decode()}])
+    vorlagen = [op(a, "document_template.create", name=name, document_type="rental_contract", model="atrion.lease", layout="contract",
+                   subject_de=name, lease_types=[art],
+                   body_de=text + (f"<h2>Beilagen</h2><p>{wert('document.enclosures')}</p>" if art == "residential" else "") + f"<p>{wert('tenant.signatures')}</p>") for name, art in (("Mietvertrag Wohnung", "residential"), ("Mietvertrag Einstellplatz", "parking"))]
+    nr = a.rpc("atrion.document.template", "search", [[["name", "=", "Mietvertrag Wohnung"]]])
+    a.rpc("atrion.document.template", "write", [nr, {"enclosure_ids": [[6, 0, [beilage] if isinstance(beilage, int) else beilage]]}])
+    for vorlage in vorlagen:
+        op(a, "document_template.release", id=vorlage["id"])
+    haupt = vermietet(a, "101/1", "Ruth und Peter Beispiel", 1850, 240)
+    platz = mietvertrag(a, "101/5", "Ruth und Peter Beispiel")
+    op(a, "lease.update", id=platz["id"], main_lease=haupt["id"])
+    aktion = xmlid_id(a, "atrion_documents.action_document_template")
+    a.gehe(f"/odoo/action-{aktion}/{nr[0]}", ".o_form_view .o_form_sheet"); a.ruhe(1200)
+    a.bild("mietvertrag-drucken", 1, "vorlage")
+    mietvertrag_oeffnen(a, haupt)
+    p.locator("button[name=action_print_lease]:visible").click(); p.locator(".modal div[name=template_id]").first.wait_for(); a.ruhe(800)
+    p.locator(".modal div[name=linked_ids] .o_boolean_toggle").first.click(); a.ruhe(500)
+    p.locator(".modal button[name=action_preview]").click(); p.locator(".modal div[name=pdf] iframe, .modal .o_atrion_template_pdf iframe").first.wait_for(timeout=60000); a.ruhe(4000)
+    a.bild("mietvertrag-drucken", 2, "erzeugen")
+
+
+@seite
+def formular_anfangsmietzins(a):
+    p = a.neu()
+    mandat = uuid(a, "atrion.mandate", ["number", "=", "1001"])  # Basel-Stadt: dort liefert atrion das Formular mit
+    haus = op(a, "property.create", mandate=mandat, number="104", type="residential", street="Beispielstrasse", house_number="25", zip="4057", city="Basel",
+              date_start=time.strftime("%Y-01-01"))
+    kanton = a.rpc("res.country.state", "search", [[["code", "=", "BS"], ["country_id.code", "=", "CH"]]])[0]
+    a.rpc("atrion.property", "write", [a.rpc("atrion.property", "search", [[["number", "=", "104"]]]), {"canton_id": kanton}],
+          {"context": {"l10n_ch_locality_skip": True}})  # die Demodatenbank hat kein Ortschaftenverzeichnis
+    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76)
+    einheit = a.rpc("atrion.mandate", "read", [[a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]], ["management_unit_id"]])[0]["management_unit_id"][0]
+    absender = a.rpc("res.partner", "create", [{"name": "Bewirtschaftung Zürich", "is_company": True, "street_name": "Musterstrasse", "street_number": "1", "zip": "8000", "city": "Zürich"}])
+    a.rpc("atrion.management.unit", "write", [[einheit], {"partner_id": absender if isinstance(absender, int) else absender[0]}])
+    if not a.rpc("l10n_ch.price.index", "search_count", [[["month", "=", "2021-02-01"]]]):
+        a.rpc("l10n_ch.price.index", "create", [{"month": "2021-02-01", "base_month": "2020-12-01", "value": 100.3}])
+    vertrag = vermietet(a, "104/1", "Nina Mustermieterin", 1640, 180)
+    index = a.rpc("l10n_ch.price.index", "search", [[["month", "=", "2021-02-01"]]])[0]
+    op(a, "lease.update", id=vertrag["id"], initial_form_previous_index=index)
+    mietvertrag_oeffnen(a, vertrag, "terms")
+    a.bild("formular-anfangsmietzins", 1, "hinweis")
+    p.locator("button[name=action_fill_initial_form]:visible").click(); p.locator(".modal div[name=initial_form_increase_reason]").wait_for(); a.ruhe(800)
+    for feld, wert in (("initial_form_previous_net", "1540"), ("initial_form_previous_advance", "180"), ("initial_form_previous_rate", "1.50")):
+        ziel = p.locator(f".modal div[name={feld}] input"); ziel.fill(wert); ziel.press("Tab"); a.ruhe(300)
+    datum_setzen(a, "initial_form_previous_since", "2021-04-01")
+    datum_setzen(a, "initial_form_previous_until", time.strftime("%Y-04-30"))
+    datum_setzen(a, "initial_form_previous_cost_level", "2021-02-28")
+    ziel = p.locator(".modal div[name=initial_form_increase_reason] :is(input, textarea)").first
+    ziel.fill({"de": "Neue Küche", "en": "New kitchen", "fr": "Nouvelle cuisine", "it": "Nuova cucina"}[SPRACHE["code"]]); ziel.press("Tab"); a.ruhe(500)
+    p.locator(".modal button[name=action_preview]").click(); a.ruhe(5000)
+    a.bild("formular-anfangsmietzins", 2, "formular")
+    p.locator(".modal button[name=action_file]").click(); p.locator(".modal").wait_for(state="detached", timeout=60000); a.ruhe(1000)
+    mietvertrag_oeffnen(a, vertrag, "terms")
+    p.locator("button[name=action_hand_over_initial_form]:visible").click(); p.locator(".modal div[name=date]").wait_for(); a.ruhe(700)
+    a.bild("formular-anfangsmietzins", 3, "uebergabe")
+
+
+def begehren(a, person, art=None):
+    """Ein erfasstes Begehren des Datenschutzes, offen im Formular."""
+    p = a.page
+    a.gehe("/odoo/atrion-privacy-requests", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
+    if art:
+        feld = p.locator("div[name=kind] select")
+        if feld.count():
+            feld.select_option(f'"{art}"')
+        else:  # Auswahl als Suchfeld
+            p.locator("div[name=kind] input").click(); a.ruhe(300)
+            p.locator(".o_select_menu_menu [data-choice-index], .o-dropdown--menu .o-dropdown-item").nth({"access": 0, "rectification": 1, "erasure": 2}[art]).click()
+        a.ruhe(300)
+    a.auswahl("contact_id", person)
+    p.locator(".o_form_button_save").click()
+    p.locator("button[name=action_verify_identity]").wait_for(); p.mouse.move(720, 890); a.ruhe(1500)
+
+
+@seite
+def kontakt_anonymisieren(a):
+    p = a.neu()
+    a.rpc("ir.config_parameter", "set_str", ["atrion_privacy.anonymise", "True"])
+    person = "Karl Vorlage"  # erfunden und nirgends verwendet, sonst lehnt atrion ab
+    op(a, "contact.create", name=person, first_name="Karl", last_name="Vorlage", is_company=False)
+    k = a.rpc("res.partner", "search", [[["name", "=", person]]])
+    a.rpc("res.partner", "write", [k, {"l10n_ch_date_of_birth": "1961-06-23", "phone": "+41 44 555 01 23", "email": "karl.vorlage@example.com"}])
+    begehren(a, person, "erasure")
+    a.bild("kontakt-anonymisieren", 1, "begehren")
+    p.locator("button[name=action_verify_identity]").click()
+    p.locator(".modal div[name=identity_check] input[type=radio]").first.check(); a.ruhe(500)
+    p.locator(".modal button[name=action_apply]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+    p.locator("button[name=action_anonymise]").click(); p.locator(".modal div[name=preview_html]").wait_for(); a.ruhe(1000)
+    p.locator(".modal div[name=number] input").fill(a.rpc("res.partner", "read", [k, ["ref"]])[0]["ref"]); p.locator(".modal div[name=number] input").press("Tab"); a.ruhe(500)
+    a.bild("kontakt-anonymisieren", 2, "vorschau")
+    p.locator(".modal button[name=action_apply]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
+    p.mouse.move(720, 890); a.ruhe(300)
+    a.bild("kontakt-anonymisieren", 3, "ergebnis")
+
+
+def person_mit_daten(a):
+    """Eine erfundene Person mit Adresse und Geburtsdatum, für Auskunft und Listen."""
+    monat = time.strftime("%m")  # die Geburtstagsliste schlägt den laufenden Monat vor
+    geburt = {"Lea Muster": "1988-04-12", "Marco Bianchi": f"1979-{monat}-23", "Ruth Beispiel": f"1956-{monat}-03", "Peter Beispiel": f"1954-{monat}-17"}
+    for name, datum in geburt.items():
+        for k in a.rpc("res.partner", "search", [[["name", "=", name]]]):
+            a.rpc("res.partner", "write", [[k], {"l10n_ch_date_of_birth": datum}])
+    return a.rpc("res.partner", "search", [[["name", "=", "Lea Muster"]]])[0]
+
+
 @seite
 
 
 @seite
+def auskunft_erteilen(a):
+    p = a.neu()
+    person_mit_daten(a)
+    def dialog_ok():
+        p.locator(".modal button[name=action_apply]:visible").click()
+    a.gehe("/odoo/atrion-privacy-requests", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1000)
+    a.auswahl("contact_id", "Lea Muster")
+    p.locator(".o_form_button_save").click()
+    p.locator("button[name=action_verify_identity]").wait_for(); p.mouse.move(720, 890); a.ruhe(1500)
+    a.bild("auskunft-erteilen", 1, "begehren")
+    p.locator("button[name=action_verify_identity]").click()
+    p.locator(".modal div[name=identity_check] input[type=radio]").first.check(); a.ruhe(500)
+    a.bild("auskunft-erteilen", 2, "identitaet")
+    dialog_ok(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+    p.locator("button[name=action_data_report]").click(); p.locator(".modal div[name=language]").wait_for(); a.ruhe(500)
+    dialog_ok(); p.locator(".modal div[name=file]").wait_for(timeout=60000); a.ruhe(800)
+    a.bild("auskunft-erteilen", 3, "auskunft")
+    p.locator(".modal .modal-footer button:visible").first.click(); p.locator(".modal").wait_for(state="detached")
+    p.reload(); p.locator("button[name=action_complete]").click()
+    p.locator(".modal div[name=sent_by] input[type=radio]").nth(1).check(); a.ruhe(500)
+    a.bild("auskunft-erteilen", 4, "abschliessen")
+    dialog_ok(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+
+
+@seite
+
+
+@seite
+def adress_und_geburtstagsliste(a):
+    p = a.neu()
+    person_mit_daten(a)
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    for nr, menue, name in ((1, "menu_address_list", "adressliste"), (2, "menu_birthday_list", "geburtstagsliste")):
+        p.locator(f"[data-menu-xmlid='atrion_privacy.{menue}']").first.click()
+        p.locator(".modal div[name=file_format]").wait_for(); a.ruhe(500)
+        p.locator(".modal button[name=action_apply]").click()
+        p.locator(".modal div[name=file]").wait_for(timeout=60000); a.ruhe(800)
+        a.bild("adress-und-geburtstagsliste", nr, name)
+        p.locator(".modal .modal-footer button[special=cancel], .modal .modal-footer .btn-secondary").last.click()
+        p.locator(".modal").wait_for(state="detached")
 
 
 @seite

@@ -1,0 +1,42 @@
+<svg class="atrion-illustration" viewBox="0 0 708 176" role="img" aria-labelledby="ia-auskunft-titel ia-auskunft-text" xmlns="http://www.w3.org/2000/svg">
+  <title id="ia-auskunft-titel">Auskunft erteilen in vier Schritten</title>
+  <desc id="ia-auskunft-text">Begehren erfassen, Identität prüfen, Auskunft erstellen, übergeben und abschliessen, alles innert 30 Tagen nach dem Eingang.</desc>
+  <g transform="translate(2 4)">
+    <rect class="ai-karte" width="158" height="126" rx="14"/>
+    <circle class="ai-marke" cx="30" cy="30" r="15"/>
+    <text class="ai-marke-text" x="30" y="35.5" font-size="15" text-anchor="middle">1</text>
+    <text class="ai-titel" x="14" y="70" font-size="15">Erfassen</text>
+    <text class="ai-leise" x="14" y="92" font-size="13">Wer fragt, und seit</text>
+    <text class="ai-leise" x="14" y="110" font-size="13">wann?</text>
+  </g>
+  <path class="ai-pfeil" d="M167 67 H177 M172 62 L177 67 L172 72"/>
+  <g transform="translate(184 4)">
+    <rect class="ai-karte" width="158" height="126" rx="14"/>
+    <circle class="ai-marke" cx="30" cy="30" r="15"/>
+    <text class="ai-marke-text" x="30" y="35.5" font-size="15" text-anchor="middle">2</text>
+    <text class="ai-titel" x="14" y="70" font-size="15">Identität prüfen</text>
+    <text class="ai-leise" x="14" y="92" font-size="13">Ist es wirklich</text>
+    <text class="ai-leise" x="14" y="110" font-size="13">diese Person?</text>
+  </g>
+  <path class="ai-pfeil" d="M349 67 H359 M354 62 L359 67 L354 72"/>
+  <g transform="translate(366 4)">
+    <rect class="ai-karte" width="158" height="126" rx="14"/>
+    <circle class="ai-marke" cx="30" cy="30" r="15"/>
+    <text class="ai-marke-text" x="30" y="35.5" font-size="15" text-anchor="middle">3</text>
+    <text class="ai-titel" x="14" y="70" font-size="15">Erstellen</text>
+    <text class="ai-leise" x="14" y="92" font-size="13">PDF mit allen</text>
+    <text class="ai-leise" x="14" y="110" font-size="13">Angaben</text>
+  </g>
+  <path class="ai-pfeil" d="M531 67 H541 M536 62 L541 67 L536 72"/>
+  <g transform="translate(548 4)">
+    <rect class="ai-karte" width="158" height="126" rx="14"/>
+    <circle class="ai-marke" cx="30" cy="30" r="15"/>
+    <text class="ai-marke-text" x="30" y="35.5" font-size="15" text-anchor="middle">4</text>
+    <text class="ai-titel" x="14" y="70" font-size="15">Abschliessen</text>
+    <text class="ai-leise" x="14" y="92" font-size="13">Übergeben und</text>
+    <text class="ai-leise" x="14" y="110" font-size="13">festhalten</text>
+  </g>
+  <path class="ai-pfeil" d="M3 152 H240 M468 152 H705 M3 146 V158 M705 146 V158"/>
+  <rect class="ai-warn-flaeche" x="252" y="139" width="204" height="26" rx="13"/>
+  <text class="ai-warn" x="354" y="156.5" font-size="13" font-weight="600" text-anchor="middle">30 Tage ab dem Eingang</text>
+</svg>

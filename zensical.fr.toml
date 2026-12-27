@@ -127,6 +127,9 @@ nav = [
         { "Option TVA" = "benutzer/verwaltung/mietvertraege/mwst-option.md" },
         { "Résilier un bail" = "benutzer/verwaltung/mietvertraege/mietvertrag-kuendigen.md" },
         { "État locatif" = "benutzer/verwaltung/mietvertraege/mieterspiegel.md" },
+        { "Imprimer un bail" = "benutzer/verwaltung/mietvertraege/mietvertrag-drucken.md" },
+        { "Formule de loyer initial" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
+        { "App Formules de loyer initial" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
@@ -200,6 +203,13 @@ nav = [
         { "Extrait d'audit pour une personne" = "benutzer/administration/audit/audit-auszug-person.md" },
         { "Contrôler l'intégrité" = "benutzer/administration/audit/integritaet-pruefen.md" },
         { "Configurer l'audit" = "benutzer/administration/audit/audit-einstellungen.md" },
+      ] },
+      { "Protection des données" = [
+        "benutzer/administration/datenschutz/index.md",
+        { "App Protection des données" = "benutzer/administration/datenschutz/atrion_privacy.md" },
+        { "Fournir les renseignements" = "benutzer/administration/datenschutz/auskunft-erteilen.md" },
+        { "Anonymiser un contact" = "benutzer/administration/datenschutz/kontakt-anonymisieren.md" },
+        { "Listes d'adresses et d'anniversaires" = "benutzer/administration/datenschutz/adress-und-geburtstagsliste.md" },
       ] },
       { "IA" = [
         "benutzer/administration/ki/index.md",
