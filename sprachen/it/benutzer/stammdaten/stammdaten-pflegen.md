@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Apri l'elenco in Dati di base, ad esempio Contatti › Settori e professioni](../../assets/screenshots/stammdaten-pflegen/01-liste.png)
 
-2. Fai clic su **Nuovo** e inserisci **Nome** e **Codice**. La scheda **Traduzioni** mostra il nome in tutte le lingue. Salva con l'icona della nuvola.
+2. Fai clic su **Nuovo** e inserisci **Nome** e **Codice**. La scheda **Traduzioni** mostra il nome in tutte le lingue. Salva con **Salva**.
 
     ![Fai clic su Nuovo e inserisci nome e codice](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 

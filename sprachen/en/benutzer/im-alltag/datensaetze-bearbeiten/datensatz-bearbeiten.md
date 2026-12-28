@@ -16,7 +16,7 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![In the list, click New at the top left](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Fill in the fields. atrion saves automatically when you leave the form; the cloud icon next to the title saves immediately.
+2. Fill in the fields. atrion saves automatically when you leave the form; **Save** next to the title saves immediately.
 
     ![Fill in the fields](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 

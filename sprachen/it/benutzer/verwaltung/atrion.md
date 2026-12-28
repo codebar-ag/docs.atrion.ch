@@ -35,6 +35,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
 | [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati**, **Applica** e **Scartare** anche per più risultati selezionati |
 | [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
+| [Modificare i dati di base di un mandato attivo](mandate/mandat-anlegen.md#note) | Pulsante **Modificare i dati di base** nel mandato |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
 | [Aggiornare un contatto](kontakte-und-parteien/kontakt-pflegen.md) | **Amministrazione › Contatti › Contatti**, campi **E-mail**, **Telefono** e **Sito web**, scheda **Indirizzi e comunicazione** |
@@ -84,6 +85,6 @@ Le impostazioni di lavoro, per esempio la numerazione, si trovano in **Amministr
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, assegnare team a un mandato, consultare i **Registri** in **Dati di base**; vede i mandati dei propri team (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio mandati in bozza, parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

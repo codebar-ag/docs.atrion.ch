@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Apri Autorizzazioni › Utenti](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. Nella scheda **Team** aggiungi un team con **Aggiungi riga** e scegli il **Ruolo** della persona in esso. **Rimuovi** nella riga la toglie dal team. Salva con l'icona della nuvola.
+2. Nella scheda **Team** aggiungi un team con **Aggiungi riga** e scegli il **Ruolo** della persona in esso. **Rimuovi** nella riga la toglie dal team. Salva con **Salva**.
 
     ![Team di una persona con il suo ruolo](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
 

@@ -22,7 +22,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Membres avec leur rôle](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
 
-4. Dans l'onglet **Gérances**, ajoutez les gérances pour lesquelles l'équipe travaille : ses membres voient alors tous leurs mandats. Dans l'onglet **Mandats**, affectez-la à des mandats isolés. Enregistrez avec l'icône de nuage.
+4. Dans l'onglet **Gérances**, ajoutez les gérances pour lesquelles l'équipe travaille : ses membres voient alors tous leurs mandats. Dans l'onglet **Mandats**, affectez-la à des mandats isolés. Enregistrez avec **Enregistrer**.
 
     ![Gérances pour lesquelles l'équipe travaille](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 

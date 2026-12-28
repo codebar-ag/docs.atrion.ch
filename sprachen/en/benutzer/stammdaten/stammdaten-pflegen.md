@@ -16,7 +16,7 @@ People with the **atrion Administrator** role.
 
     ![Open the list in Master data, for example Contacts › Industries and occupations](../../assets/screenshots/stammdaten-pflegen/01-liste.png)
 
-2. Click **New** and enter **Name** and **Code**. The **Translations** tab shows the name in all languages. Save with the cloud icon.
+2. Click **New** and enter **Name** and **Code**. The **Translations** tab shows the name in all languages. Save with **Save**.
 
     ![Click New and enter name and code](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 

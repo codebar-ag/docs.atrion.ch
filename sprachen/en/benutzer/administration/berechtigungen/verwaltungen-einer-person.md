@@ -16,7 +16,7 @@ People with the **atrion Administrator** role.
 
     ![Open Permissions › Users](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. In the **Teams** tab, add a team with **Add a line** and choose the **Role** of the person in it. **Remove** in the row takes them out of the team. Save with the cloud icon.
+2. In the **Teams** tab, add a team with **Add a line** and choose the **Role** of the person in it. **Remove** in the row takes them out of the team. Save with **Save**.
 
     ![Teams of a person with their role](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
 

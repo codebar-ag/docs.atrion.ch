@@ -36,4 +36,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Verwaltung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
 - **MWST-Option** ist die Vorgabe für neue Liegenschaften des Mandats; geführt wird die Option je Liegenschaft. **MWST-pflichtig** heisst, dass die Buchhaltung des Mandats im MWST-Register eingetragen ist.
 - In der Buchhaltung folgt die Firma des Mandats diesen Angaben: Ist das Mandat nicht **MWST-pflichtig**, stehen auf seinen Rechnungen keine MWST und es gibt keine MWST-Abrechnungen. Sonst gilt die **MWST-Abrechnungsperiode**, ohne andere Angabe vierteljährlich. Bei einem aktiven Mandat änderst du sie mit **Stammdaten ändern**.
+- Ein irrtümlich erfasstes Mandat löscht ein **atrion Administrator** mit **Fehlerfassung löschen**, solange es im Entwurf ist und weder Liegenschaften noch Dokumente hat. Seine Firma bleibt archiviert erhalten.
 - Wie du das Mandat danach aktivierst: [Mandat aktivieren](mandat-aktivieren.md).

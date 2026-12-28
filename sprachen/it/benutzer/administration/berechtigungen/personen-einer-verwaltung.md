@@ -16,7 +16,7 @@ Solo le persone con il ruolo **atrion Administrator** assegnano team a un'ammini
 
     ![Apri Amministrazione › Mandati › Amministrazioni](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. Nella scheda **Team** aggiungi team con **Aggiungi riga** o li rimuovi. Per ogni team vedi chi è responsabile e chi ne fa parte. Salva con l'icona della nuvola.
+2. Nella scheda **Team** aggiungi team con **Aggiungi riga** o li rimuovi. Per ogni team vedi chi è responsabile e chi ne fa parte. Salva con **Salva**.
 
     ![Team di un'amministrazione](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
 

@@ -12,13 +12,13 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
 ## Passaggi
 
-1. Appena modifichi un campo, accanto al titolo compaiono l'icona della nuvola (salva) e la **×** (scarta).
+1. Appena modifichi un campo, accanto al titolo compaiono i pulsanti **Salva** e **Scarta**.
 
-    ![Appena modifichi un campo, accanto al titolo compaiono l'icona della nuvola e la ×](../../../assets/screenshots/aenderungen-verwerfen/01-geaendert.png)
+    ![Appena modifichi un campo, accanto al titolo compaiono i pulsanti Salva e Scarta](../../../assets/screenshots/aenderungen-verwerfen/01-geaendert.png)
 
-2. Fai clic su **×**. Il modulo mostra di nuovo lo stato salvato.
+2. Fai clic su **Scarta**. Il modulo mostra di nuovo lo stato salvato.
 
-    ![Fai clic su ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
+    ![Fai clic su Scarta](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249890?dnt=1&title=0&byline=0&portrait=0" title="Video: Scartare le modifiche" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

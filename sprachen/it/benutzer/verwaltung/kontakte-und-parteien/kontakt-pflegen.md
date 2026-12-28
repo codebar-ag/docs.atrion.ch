@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri il contatto sotto Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con l'icona della nuvola.
+2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con **Salva**.
 
     ![Aggiungi una riga sotto Altri recapiti](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 

@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez Autorisations › Utilisateurs](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. Dans l'onglet **Équipes**, ajoutez une équipe avec **Ajouter une ligne** et choisissez le **Rôle** de la personne dans cette équipe. **Retirer** dans la ligne la retire de l'équipe. Enregistrez avec l'icône de nuage.
+2. Dans l'onglet **Équipes**, ajoutez une équipe avec **Ajouter une ligne** et choisissez le **Rôle** de la personne dans cette équipe. **Retirer** dans la ligne la retire de l'équipe. Enregistrez avec **Enregistrer**.
 
     ![Équipes d'une personne avec son rôle](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
 

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Apri Amministrazione › Mandati › Amministrazioni e fai clic su Nuovo](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
-2. Inserisci il **Nome**, ad esempio «Amministrazione Basilea». Il **Codice** puoi impostarlo tu, ad esempio «BS»; se lo lasci vuoto, l'amministrazione riceve il prossimo numero libero al salvataggio. Se serve, scegli l'**Indirizzo** e la **Società di amministrazione** e salva con l'icona della nuvola.
+2. Inserisci il **Nome**, ad esempio «Amministrazione Basilea». Il **Codice** puoi impostarlo tu, ad esempio «BS»; se lo lasci vuoto, l'amministrazione riceve il prossimo numero libero al salvataggio. Se serve, scegli l'**Indirizzo** e la **Società di amministrazione** e salva con **Salva**.
 
     ![Inserisci nome e codice](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 

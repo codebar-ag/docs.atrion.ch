@@ -16,7 +16,7 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Dans la liste, cliquez en haut à gauche sur Nouveau](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Remplissez les champs. atrion enregistre automatiquement lorsque vous quittez le formulaire ; l'icône de nuage à côté du titre enregistre immédiatement.
+2. Remplissez les champs. atrion enregistre automatiquement lorsque vous quittez le formulaire ; **Enregistrer** à côté du titre enregistre immédiatement.
 
     ![Remplissez les champs](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
