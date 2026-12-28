@@ -20,12 +20,12 @@ The entries run in order, each in its own savepoint: a failed entry does not sto
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `entries` | List of object | yes |  |
 | `dry_run_session` | string |  | Only with dry_run: the same key in every batch of one test run. A later batch then finds as duplicates the contacts an earlier one would have created. |
+| `entries` | List of object | yes |  |

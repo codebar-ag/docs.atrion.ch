@@ -8,12 +8,12 @@ description: "atrion API membership_correct (POST /memberships/{id}/correct): Ko
 
 `POST /api/atrion/v1/memberships/{id}/correct`
 
-Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit einem Pflichtvermerk. Nur atrion Administrator.
+Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit einem Pflichtvermerk.
 
 | Eigenschaft | Wert |
 |---|---|
 | MCP-Werkzeug | `membership_correct` |
-| Recht | atrion Administrator |
+| Recht | atrion User |
 | Art | schreibend |
 | Operation | `membership.correct` Version 1 |
 
@@ -22,15 +22,15 @@ Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit eine
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date_start` | date |  | Korrigierter Beginn. |
-| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
-| `share` | number oder null |  | Korrigierter Anteil. |
-| `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Korrigierte Rolle: Id oder Code von atrion.master.membership.role. |
-| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
 | `correction_note` | string | ja | Warum die Daten korrigiert werden. |
+| `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
+| `date_start` | date |  | Korrigierter Beginn. |
+| `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
+| `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Korrigierte Rolle: Id oder Code von atrion.master.membership.role. |
+| `share` | number oder null |  | Korrigierter Anteil. |

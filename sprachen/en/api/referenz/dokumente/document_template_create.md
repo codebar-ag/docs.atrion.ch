@@ -21,24 +21,24 @@ Creates a document template. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `name` | string | yes | Name of the template. |
-| `document_type` | Value: id or code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | yes | Type of the documents made from it. |
-| `layout` | string: `letter`, `contract`, `list` |  | Layout: letter, contract or list. |
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | yes | Kind of record it is filled with; fixed once released. |
-| `subject_de` | string |  | Title in German; without it the name. |
 | `body_de` | string |  | German text as HTML. Placeholder: <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>; section shown only when KEY has a value or holds: <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Keys: document_template.placeholders. |
-| `subject_fr` | string |  | Title in French; without it the name. |
-| `body_fr` | string |  | French text as HTML; when empty, the German one is used. |
-| `subject_it` | string |  | Title in Italian; without it the name. |
-| `body_it` | string |  | Italian text as HTML; when empty, the German one is used. |
-| `subject_en` | string |  | Title in English; without it the name. |
 | `body_en` | string |  | English text as HTML; when empty, the German one is used. |
+| `body_fr` | string |  | French text as HTML; when empty, the German one is used. |
+| `body_it` | string |  | Italian text as HTML; when empty, the German one is used. |
+| `document_type` | Value: id or code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | yes | Type of the documents made from it. |
 | `enclosures` | List of Value: id or code |  | Enclosures that follow the text: ids of document_enclosure. The text names them with the placeholder document.enclosures. |
+| `layout` | string: `letter`, `contract`, `list` |  | Layout: letter, contract or list. |
 | `lease_types` | List of Value: id or code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | For a template for leases: the lease types it is offered for, by id or code; empty: all. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | yes | Kind of record it is filled with; fixed once released. |
+| `name` | string | yes | Name of the template. |
+| `subject_de` | string |  | Title in German; without it the name. |
+| `subject_en` | string |  | Title in English; without it the name. |
+| `subject_fr` | string |  | Title in French; without it the name. |
+| `subject_it` | string |  | Title in Italian; without it the name. |

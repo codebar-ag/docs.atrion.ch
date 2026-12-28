@@ -21,14 +21,14 @@ Generates a document from a released template and files it at once as PDF/A, wit
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `template` | uuid | yes | Released template; its document type and layout apply. |
-| `record` | string | yes | Id of the record it is made for: a mandate, property, unit, lease or party, by the template. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party, the tenant or the mandate. |
 | `date` | date |  | Date of the document; default today. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party, the tenant or the mandate. |
 | `mandate` | uuid |  | Mandate the document of a party belongs to and whose letterhead it gets; required for a party. |
+| `record` | string | yes | Id of the record it is made for: a mandate, property, unit, lease or party, by the template. |
+| `template` | uuid | yes | Released template; its document type and layout apply. |

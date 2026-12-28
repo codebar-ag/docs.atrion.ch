@@ -21,23 +21,23 @@ Crea una garanzia locativa. Con dry_run verifica soltanto e restituisce tutti gl
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `lease` | Valore: id o codice | sì | Contratto: il suo id. La garanzia si trova sul contratto principale, mai su un contratto a esso collegato. |
-| `covered_leases` | Elenco di Valore: id o codice |  | Contratti collegati a questo che la garanzia copre anche, per es. quello del posteggio: i loro id. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | sì | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |
-| `amount_agreed` | number | sì | Importo concordato in CHF, maggiore di 0. Per i locali d'abitazione tutte le garanzie non ancora liberate ammontano insieme al massimo a tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); un importo maggiore viene rifiutato. Le quote sociali non contano. |
-| `date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia. Registrare un nuovo pagamento con lease_deposit.pay. |
-| `amount_paid` | number |  | Importo versato finora in CHF, al massimo quello concordato. Registrare un nuovo pagamento con lease_deposit.pay. |
-| `institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
 | `account_number` | string |  | IBAN o numero di conto; un IBAN viene verificato. |
-| `policy_number` | string |  | Numero della polizza o della garanzia. |
-| `note` | string |  | Nota interna. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `amount_agreed` | number | sì | Importo concordato in CHF, maggiore di 0. Per i locali d'abitazione tutte le garanzie non ancora liberate ammontano insieme al massimo a tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); un importo maggiore viene rifiutato. Le quote sociali non contano. |
+| `amount_paid` | number |  | Importo versato finora in CHF, al massimo quello concordato. Registrare un nuovo pagamento con lease_deposit.pay. |
+| `covered_leases` | Elenco di Valore: id o codice |  | Contratti collegati a questo che la garanzia copre anche, per es. quello del posteggio: i loro id. |
+| `date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
+| `lease` | Valore: id o codice | sì | Contratto: il suo id. La garanzia si trova sul contratto principale, mai su un contratto a esso collegato. |
+| `note` | string |  | Nota interna. |
+| `policy_number` | string |  | Numero della polizza o della garanzia. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | sì | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |

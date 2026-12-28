@@ -21,11 +21,11 @@ Les deux chiffres sur lesquels repose un loyer en Suisse, pour un jour : le taux
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date` | date | oui | Le jour à consulter. |
 | `base_month` | date |  | Base de l'indice des prix, pour le comparer à une valeur antérieure sur cette base ; sans indication, la base sur laquelle l'OFS publiait à l'époque. |
+| `date` | date | oui | Le jour à consulter. |

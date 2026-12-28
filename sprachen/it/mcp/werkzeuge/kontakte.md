@@ -12,7 +12,7 @@ Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per es
 | `contact_address_list` | lettura | atrion User | Elenca conduttori, proprietari e membri con il blocco indirizzo di una lettera (Posta svizzera), come PDF o CSV, per i mandati che l'utente vede. ([REST](../../api/referenz/kontakte/contact_address_list.md)) |
 | `contact_anonymise` | scrittura | atrion Administrator | Cancella definitivamente i dati personali di un contatto (art. ([REST](../../api/referenz/kontakte/contact_anonymise.md)) |
 | `contact_anonymise_preview` | lettura | atrion Administrator | Mostra che cosa svuoterebbe l'anonimizzazione di un contatto, che cosa resta e perché, e ogni motivo che la impedisce (contratto in corso, conservazione di un mandato). ([REST](../../api/referenz/kontakte/contact_anonymise_preview.md)) |
-| `contact_archive` | scrittura | atrion Administrator | Archivia un contatto. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
+| `contact_archive` | scrittura | atrion User | Archivia un contatto. ([REST](../../api/referenz/kontakte/contact_archive.md)) |
 | `contact_birthday_list` | lettura | l10n_ch_person.group_personal_data | Elenca i compleanni di conduttori, proprietari e membri in un periodo, come PDF o CSV, per i mandati che l'utente vede. ([REST](../../api/referenz/kontakte/contact_birthday_list.md)) |
 | `contact_create` | scrittura | atrion User | Crea un contatto. ([REST](../../api/referenz/kontakte/contact_create.md)) |
 | `contact_data_report` | scrittura | atrion_privacy.group_person_export | Crea le informazioni complete su una persona secondo l'art. ([REST](../../api/referenz/kontakte/contact_data_report.md)) |
@@ -28,9 +28,10 @@ Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per es
 | `address_read` | lettura | atrion User | Legge un indirizzo tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/kontakte/address_read.md)) |
 | `address_search` | lettura | atrion User | Cerca gli indirizzi per filtro, testo libero e ordinamento. ([REST](../../api/referenz/kontakte/address_search.md)) |
 | `address_update` | scrittura | atrion User | Modifica campi dell'indirizzo. ([REST](../../api/referenz/kontakte/address_update.md)) |
-| `relation_correct` | scrittura | atrion Administrator | Corregge a posteriori il tipo o le date di una relazione, con una nota obbligatoria. ([REST](../../api/referenz/kontakte/relation_correct.md)) |
+| `relation_correct` | scrittura | atrion User | Corregge a posteriori il tipo o le date di una relazione, con una nota obbligatoria. ([REST](../../api/referenz/kontakte/relation_correct.md)) |
 | `relation_create` | scrittura | atrion User | Crea una relazione. ([REST](../../api/referenz/kontakte/relation_create.md)) |
 | `relation_end` | scrittura | atrion User | Termina una relazione a una data, con un motivo. ([REST](../../api/referenz/kontakte/relation_end.md)) |
 | `relation_read` | lettura | atrion User | Legge una relazione tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/kontakte/relation_read.md)) |
 | `relation_search` | lettura | atrion User | Cerca le relazioni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/kontakte/relation_search.md)) |
 | `relation_update` | scrittura | atrion User | Modifica campi della relazione. ([REST](../../api/referenz/kontakte/relation_update.md)) |
+| `communication_normalize` | lettura | atrion User | Formatta e verifica numeri di telefono e indirizzi e-mail esattamente come fa atrion quando un contatto li salva: i numeri in E.164 secondo il paese, gli indirizzi e-mail in minuscolo. ([REST](../../api/referenz/kontakte/communication_normalize.md)) |

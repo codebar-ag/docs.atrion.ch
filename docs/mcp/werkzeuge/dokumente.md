@@ -20,10 +20,12 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_read` | lesend | atrion User | Liest ein Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_read.md)) |
 | `document_request` | schreibend | atrion User | Fordert ein fehlendes Dokument per E-Mail bei einem Kontakt an. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lesend | atrion User | Sucht Dokumente nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_search.md)) |
+| `document_text` | lesend | atrion User | Liest den Text eines Dokuments. ([REST](../../api/referenz/dokumente/document_text.md)) |
 | `document_unlink` | schreibend | atrion User | Entfernt Verknüpfungen eines Dokuments. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | schreibend | atrion User | Ändert Felder des Dokuments. ([REST](../../api/referenz/dokumente/document_update.md)) |
 | `document_template_archive` | schreibend | atrion Administrator | Archiviert eine Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | schreibend | atrion User | Legt eine Dokumentvorlage an. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
+| `document_template_delete_mistake` | schreibend | atrion Administrator | Löscht eine irrtümlich erfasste Dokumentvorlage endgültig: nur solange sie nie freigegeben war. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
 | `document_template_placeholders` | lesend | atrion User | Listet die Platzhalter auf, die eine Vorlage für eine Art von Datensatz verwenden darf. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | lesend | atrion User | Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegebene Version mit einem Datensatz und gibt das PDF zurück. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | lesend | atrion User | Liest eine Dokumentvorlage über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_template_read.md)) |
@@ -32,6 +34,7 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_template_update` | schreibend | atrion User | Ändert Felder der Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
 | `document_enclosure_archive` | schreibend | atrion Administrator | Archiviert eine Beilage. ([REST](../../api/referenz/dokumente/document_enclosure_archive.md)) |
 | `document_enclosure_create` | schreibend | atrion User | Legt eine Beilage an. ([REST](../../api/referenz/dokumente/document_enclosure_create.md)) |
+| `document_enclosure_delete_mistake` | schreibend | atrion Administrator | Löscht eine irrtümlich erfasste Beilage endgültig: nur solange keine Vorlage sie hat. ([REST](../../api/referenz/dokumente/document_enclosure_delete_mistake.md)) |
 | `document_enclosure_read` | lesend | atrion User | Liest eine Beilage über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_enclosure_read.md)) |
 | `document_enclosure_search` | lesend | atrion User | Sucht Beilagen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_enclosure_search.md)) |
 | `document_enclosure_update` | schreibend | atrion User | Ändert Felder der Beilage. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |

@@ -22,21 +22,21 @@ Terminates an active lease, with the linked leases given, all or none: its tenan
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | yes | Who terminates. unknown only when the lease has already ended. |
-| `date_sent` | date |  | Day it was sent; the notice period counts from it while date_received is open. |
+| `date_end` | date | yes | Last day of the lease. |
 | `date_received` | date |  | Day it arrived; by mutual agreement the day of the agreement. |
 | `date_received_partner` | date |  | Family home terminated by the landlord: day it arrived at the spouse or partner (Art. 266n OR). |
-| `kind` | string: `ordinary`, `extraordinary`, `early_return` |  | Kind of termination. |
-| `date_end` | date | yes | Last day of the lease. |
-| `reason` | Value: id or code (`relocation`, `dwelling_too_small`, `dwelling_too_large`, `rent_too_high`, `home_purchase`, `separation`, `care_home`, `death`, `defects`, `business_closed`, `own_use`, `renovation`, `sale`, `payment_default`, `breach_of_duty`, `important_reason`, `bankruptcy`, `other`, `unknown`) | yes | Reason: id or code of atrion.master.lease.termination.reason. |
+| `date_sent` | date |  | Day it was sent; the notice period counts from it while date_received is open. |
 | `justification` | string |  | Why the lease ends on another day than an ordinary one, or why details of a termination in the past are not known; required then. |
+| `kind` | string: `ordinary`, `extraordinary`, `early_return` |  | Kind of termination. |
+| `linked_leases` | List of uuid |  | Linked leases that end on the same day; none when left out. lease.termination_proposal names them. |
 | `official_form` | string: `yes`, `no`, `unknown` |  | Whether the landlord used the official form of the canton (dwellings, business premises and what is linked to them). no is refused, the termination would be void. |
 | `partner_consent` | string: `yes`, `no`, `unknown` |  | Family home terminated by the tenant: whether the spouse or partner consents. no is refused. |
-| `linked_leases` | List of uuid |  | Linked leases that end on the same day; none when left out. lease.termination_proposal names them. |
+| `reason` | Value: id or code (`relocation`, `dwelling_too_small`, `dwelling_too_large`, `rent_too_high`, `home_purchase`, `separation`, `care_home`, `death`, `defects`, `business_closed`, `own_use`, `renovation`, `sale`, `payment_default`, `breach_of_duty`, `important_reason`, `bankruptcy`, `other`, `unknown`) | yes | Reason: id or code of atrion.master.lease.termination.reason. |
+| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | yes | Who terminates. unknown only when the lease has already ended. |

@@ -22,14 +22,14 @@ Modifie des champs de l'utilisation de l'IA. Les champs omis restent inchangés.
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `provider` | Valeur : id ou code |  | Fournisseur |
-| `model` | string |  | Modèle propre à l'utilisation ; vide : le modèle du fournisseur. |
-| `daily_limit` | integer |  | Nombre maximal d'appels d'atrion au fournisseur par jour, pour une utilisation avec by_atrion. |
 | `active` | boolean |  | Activée |
+| `daily_limit` | integer |  | Combien de fois par jour au maximum atrion interroge le fournisseur, pour les clients (ai.ask) et pour lui-même. |
+| `model` | string |  | Modèle propre à l'utilisation ; vide : le modèle du fournisseur. |
+| `provider` | Valeur : id ou code |  | Fournisseur |

@@ -21,14 +21,14 @@ Erzeugt ein Dokument aus einer freigegebenen Vorlage und legt es sofort als PDF/
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `template` | uuid | ja | Freigegebene Vorlage; ihre Dokumentart und ihr Layout gelten. |
-| `record` | string | ja | Id des Datensatzes, für den es erstellt wird: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt, ein Mietvertrag oder eine Partei. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Standard: die Sprache der Partei, der Mietpartei oder des Mandats. |
 | `date` | date |  | Datum des Dokuments; Standard heute. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Standard: die Sprache der Partei, der Mietpartei oder des Mandats. |
 | `mandate` | uuid |  | Mandat, zu dem das Dokument einer Partei gehört und dessen Briefkopf es bekommt; bei einer Partei Pflicht. |
+| `record` | string | ja | Id des Datensatzes, für den es erstellt wird: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt, ein Mietvertrag oder eine Partei. |
+| `template` | uuid | ja | Freigegebene Vorlage; ihre Dokumentart und ihr Layout gelten. |

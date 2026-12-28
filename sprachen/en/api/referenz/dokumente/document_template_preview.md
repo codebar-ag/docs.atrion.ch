@@ -22,13 +22,13 @@ Fills the working text of a template, also a draft, or its released version with
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `record` | string | yes | Id of the record to fill it with: a mandate, property, unit, lease or party, by the template. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party, the tenant or the mandate. |
 | `mandate` | uuid |  | Mandate whose letterhead it gets; needed only for a template for a party. |
+| `record` | string | yes | Id of the record to fill it with: a mandate, property, unit, lease or party, by the template. |
 | `released` | boolean |  | True: the released version instead of the working text. |

@@ -21,24 +21,24 @@ Crée un modèle de document. Avec dry_run, la requête vérifie seulement et re
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `name` | string | oui | Nom du modèle. |
-| `document_type` | Valeur : id ou code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | oui | Type des documents créés à partir de lui. |
-| `layout` | string: `letter`, `contract`, `list` |  | Mise en page : letter (lettre), contract (contrat) ou list (liste). |
-| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | oui | Type d'enregistrement qui le remplit ; fixe après la validation. |
-| `subject_de` | string |  | Titre en allemand ; sans lui, le nom. |
 | `body_de` | string |  | Texte allemand en HTML. Champ : <span class="o_atrion_placeholder" data-oe-expression="KEY"></span> ; paragraphe affiché seulement si KEY a une valeur ou s'applique : <div class="o_atrion_section" data-oe-expression="KEY">…</div>. Clés : document_template.placeholders. |
-| `subject_fr` | string |  | Titre en français ; sans lui, le nom. |
-| `body_fr` | string |  | Texte français en HTML ; s'il est vide, le texte allemand est utilisé. |
-| `subject_it` | string |  | Titre en italien ; sans lui, le nom. |
-| `body_it` | string |  | Texte italien en HTML ; s'il est vide, le texte allemand est utilisé. |
-| `subject_en` | string |  | Titre en anglais ; sans lui, le nom. |
 | `body_en` | string |  | Texte anglais en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `body_fr` | string |  | Texte français en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `body_it` | string |  | Texte italien en HTML ; s'il est vide, le texte allemand est utilisé. |
+| `document_type` | Valeur : id ou code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | oui | Type des documents créés à partir de lui. |
 | `enclosures` | Liste de Valeur : id ou code |  | Annexes qui suivent le texte : ids de document_enclosure. Le texte les mentionne avec le champ document.enclosures. |
+| `layout` | string: `letter`, `contract`, `list` |  | Mise en page : letter (lettre), contract (contrat) ou list (liste). |
 | `lease_types` | Liste de Valeur : id ou code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Pour un modèle de bail : les types de bail pour lesquels il est proposé, par id ou code ; vide : tous. |
+| `model` | string: `atrion.mandate`, `atrion.property`, `atrion.unit`, `atrion.lease`, `atrion.party` | oui | Type d'enregistrement qui le remplit ; fixe après la validation. |
+| `name` | string | oui | Nom du modèle. |
+| `subject_de` | string |  | Titre en allemand ; sans lui, le nom. |
+| `subject_en` | string |  | Titre en anglais ; sans lui, le nom. |
+| `subject_fr` | string |  | Titre en français ; sans lui, le nom. |
+| `subject_it` | string |  | Titre en italien ; sans lui, le nom. |

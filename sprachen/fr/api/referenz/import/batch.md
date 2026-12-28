@@ -20,12 +20,12 @@ Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `entries` | Liste de object | oui |  |
 | `dry_run_session` | string |  | Uniquement avec dry_run : la même clé dans chaque lot d'un même essai. Un lot ultérieur reconnaît alors comme doublons les contacts qu'un lot précédent aurait créés. |
+| `entries` | Liste de object | oui |  |

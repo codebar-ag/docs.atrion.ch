@@ -22,7 +22,7 @@ description: "atrion API document_enclosure_update (PATCH /document_enclosures/{
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -30,6 +30,6 @@ description: "atrion API document_enclosure_update (PATCH /document_enclosures/{
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `content` | string |  | Das PDF in base64, ohne Kennwortschutz. Die Verwaltung hat das Recht, es zu verwenden; atrion liefert keine Texte von Dritten. |
-| `name` | string |  | Titel, wie das Dokument ihn nennt, z. B. Allgemeine Bedingungen. |
 | `edition` | string |  | Ausgabe, wie das Dokument sie nennt, z. B. 2026. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Nur für Texte in dieser Sprache; null: für alle. |
+| `name` | string |  | Titel, wie das Dokument ihn nennt, z. B. Allgemeine Bedingungen. |

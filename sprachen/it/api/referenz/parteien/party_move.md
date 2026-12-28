@@ -22,20 +22,20 @@ Trasferisce una parte a un nuovo indirizzo a partire da una data. Il vecchio ind
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `canton` | integer |  | Id del cantone (res.country.state). |
+| `care_of` | string |  | c/o. |
+| `city` | string | sì | Località. |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `date` | date |  | Giorno del trasloco; predefinito oggi. Il vecchio indirizzo principale termina il giorno prima. |
-| `street` | string | sì | Via. |
 | `house_number` | string |  | Numero civico. |
 | `house_number_suffix` | string |  | Complemento, per esempio a. |
+| `po_box` | string |  | Casella postale. |
+| `street` | string | sì | Via. |
 | `street2` | string |  | Seconda riga dell'indirizzo. |
 | `zip` | string | sì | NPA. |
-| `city` | string | sì | Località. |
-| `canton` | integer |  | Id del cantone (res.country.state). |
-| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `care_of` | string |  | c/o. |
-| `po_box` | string |  | Casella postale. |

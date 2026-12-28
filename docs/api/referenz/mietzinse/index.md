@@ -13,6 +13,7 @@ Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsume
 [**target_rent_create** `POST /target_rents` Legt einen Soll-Mietzins an.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Liest einen Soll-Mietzins über die Id, mit allen Feldern, die die API zeigt.](target_rent_read.md)
 [**target_rent_correct** `POST /target_rents/{id}/correct` Korrigiert Daten oder Beträge eines falsch erfassten Soll-Mietzinses, mit einem Vermerk, der Pflicht ist.](target_rent_correct.md)
+[**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Löscht einen irrtümlich erfassten Soll-Mietzins endgültig: Nichts verweist auf einen Soll-Mietzins.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Beendet einen Soll-Mietzins ohne neuen, z. B.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Sucht Referenzzinssätze nach Filter, Freitext und Sortierung.](reference_rate_search.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Liest einen Referenzzinssatz über die Id, mit allen Feldern, die die API zeigt.](reference_rate_read.md)

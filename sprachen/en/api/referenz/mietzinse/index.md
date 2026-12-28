@@ -13,6 +13,7 @@ Target rents of the units, the reference interest rate and the consumer price in
 [**target_rent_create** `POST /target_rents` Creates a target rent.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Reads one target rent by its id with all fields the API shows.](target_rent_read.md)
 [**target_rent_correct** `POST /target_rents/{id}/correct` Corrects the dates or amounts of a target rent captured wrongly, with a required note.](target_rent_correct.md)
+[**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Deletes a target rent captured by mistake, for good: nothing refers to a target rent.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Ends a target rent without a new one, e.g.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Searches reference rates by filter, free text and sort.](reference_rate_search.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Reads one mortgage reference interest rate by its id with all fields the API shows.](reference_rate_read.md)

@@ -21,7 +21,7 @@ Cerca le voci della posta in arrivo per filtro, testo libero e ordinamento. Rest
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `text` | query |  | Testo libero, cercato nel nome della voce della posta in arrivo. |
+| `text` | query |  | Testo libero, cercato nel nome, nel nome originale del file, nell'oggetto, nel mittente e nel testo del file. |
 | `sort` | query |  | Campo di ordinamento; un segno meno iniziale ordina in modo decrescente. |
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |

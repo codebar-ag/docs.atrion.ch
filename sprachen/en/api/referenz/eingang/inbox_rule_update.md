@@ -22,7 +22,7 @@ Changes fields of an inbox rule. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -30,5 +30,5 @@ Changes fields of an inbox rule. Fields left out stay as they are.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `filing` | string: `check`, `auto` |  | check: a person always files it; auto: atrion files it alone when everything is clear. |
-| `task_user` | Value: id or code |  | Who gets a task at every filed document. |
 | `task` | string |  | What is to do then. |
+| `task_user` | Value: id or code |  | Who gets a task at every filed document. |

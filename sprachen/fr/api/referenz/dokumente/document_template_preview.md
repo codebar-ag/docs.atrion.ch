@@ -22,13 +22,13 @@ Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version va
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `record` | string | oui | Id de l'enregistrement qui le remplit : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie, du locataire ou du mandat. |
 | `mandate` | uuid |  | Mandat dont il porte l'en-tête ; nécessaire seulement pour un modèle destiné à une partie. |
+| `record` | string | oui | Id de l'enregistrement qui le remplit : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |
 | `released` | boolean |  | True : la version validée au lieu du texte de travail. |

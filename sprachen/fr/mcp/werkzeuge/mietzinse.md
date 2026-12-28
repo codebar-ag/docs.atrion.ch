@@ -12,6 +12,7 @@ Loyers théoriques des objets, taux d'intérêt de référence et indice des pri
 | `target_rent_correct` | écriture | atrion User | Corrige les dates ou les montants d'un loyer théorique mal saisi, avec une note obligatoire. ([REST](../../api/referenz/mietzinse/target_rent_correct.md)) |
 | `target_rent_create` | écriture | atrion User | Crée un loyer théorique. ([REST](../../api/referenz/mietzinse/target_rent_create.md)) |
 | `target_rent_create_many` | écriture | atrion User | Crée jusqu'à 500 loyers théoriques en une fois, tous ou aucun, p. ex. ([REST](../../api/referenz/mietzinse/target_rent_create_many.md)) |
+| `target_rent_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un loyer théorique saisi par erreur : rien ne renvoie à un loyer théorique. ([REST](../../api/referenz/mietzinse/target_rent_delete_mistake.md)) |
 | `target_rent_end` | écriture | atrion User | Termine un loyer théorique sans en créer un nouveau, p. ex. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
 | `target_rent_read` | lecture | atrion User | Lit un loyer théorique par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
 | `target_rent_search` | lecture | atrion User | Recherche les loyers théoriques par filtre, texte libre et tri. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |

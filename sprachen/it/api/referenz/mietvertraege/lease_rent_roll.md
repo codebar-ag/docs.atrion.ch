@@ -21,17 +21,17 @@ Lo specchietto locativo in un giorno di riferimento: ogni oggetto con conduttore
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `at` | date |  | Giorno di riferimento, anche nel passato o nel futuro; predefinito oggi. |
-| `mandate` | uuid |  | Solo gli oggetti di questo mandato. |
-| `property` | uuid |  | Solo gli oggetti di questo immobile. |
-| `unit` | uuid |  | Solo questo oggetto. |
-| `text` | string |  | Solo gli oggetti il cui numero o conduttore contiene questo testo, per es. 12/101. |
-| `state` | string: `let`, `notice`, `vacant` |  | Solo gli oggetti con questo stato nel giorno di riferimento. |
 | `limit` | integer |  | Numero di oggetti da restituire; predefinito 50. |
+| `mandate` | uuid |  | Solo gli oggetti di questo mandato. |
 | `offset` | integer |  | Oggetti da saltare, per la pagina successiva. |
+| `property` | uuid |  | Solo gli oggetti di questo immobile. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Solo gli oggetti con questo stato nel giorno di riferimento. |
+| `text` | string |  | Solo gli oggetti il cui numero o conduttore contiene questo testo, per es. 12/101. |
+| `unit` | uuid |  | Solo questo oggetto. |

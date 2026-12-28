@@ -36,7 +36,7 @@ SEITEN = [
         "en": ("Parties and memberships", "Parties (person, company, community) and their members with role and share."),
         "fr": ("Parties et affiliations", "Parties (personne, entreprise, communauté) et leurs membres avec rôle et part."),
         "it": ("Parti e appartenenze", "Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.")}),
-    ("kontakte", ["contact", "address", "relation"], {
+    ("kontakte", ["contact", "address", "relation", "parties"], {
         "de": ("Kontakte, Adressen und Beziehungen", "Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihnen, zum Beispiel einer Beistandschaft."),
         "en": ("Contacts, addresses and relations", "People and companies with their further addresses and the relations between them, for example a deputyship."),
         "fr": ("Contacts, adresses et relations", "Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle."),
@@ -50,6 +50,15 @@ SEITEN = [
                "Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations)."),
         "it": ("Amministrazioni, team e utenti",
                "Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).")}),
+    ("portfolio", ["property", "building", "unit", "occupancy", "ownership", "unit_ownership", "properties"], {
+        "de": ("Portfolio",
+               "Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleich mit dem GWR."),
+        "en": ("Portfolio",
+               "Properties, buildings and units with occupancy and ownership, and the comparison with the GWR."),
+        "fr": ("Parc immobilier",
+               "Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la comparaison avec le RegBL."),
+        "it": ("Patrimonio immobiliare",
+               "Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il REA.")}),
     ("mietvertraege", ["lease", "lease_tenancy", "rent", "lease_deposit", "lease_guarantee", "lease_termination", "lease_form", "lease_form_duty"], {
         "de": ("Mietverträge", "Mietverträge erfassen, aktivieren und kündigen, mit Mietpartei, Mietzins, Kaution, Bürgschaft, Mieterspiegel, Fristen und amtlichem Formular."),
         "en": ("Leases", "Enter, activate and terminate leases, with tenant, rent, deposit, guarantee, rent roll, deadlines and official form."),
@@ -60,6 +69,15 @@ SEITEN = [
         "en": ("Rents", "Target rents of the units, the reference interest rate and the consumer price index."),
         "fr": ("Loyers", "Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation."),
         "it": ("Pigioni", "Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.")}),
+    ("buchhaltung", ["journal_entry", "journal_item", "payment"], {
+        "de": ("Buchhaltung",
+               "Rechnungen, Buchungen und Zahlungen eines Mandats lesen, mit Saldi und offenen Posten."),
+        "en": ("Accounting",
+               "Read the invoices, journal entries and payments of a mandate, with balances and open items."),
+        "fr": ("Comptabilité",
+               "Lire les factures, écritures et paiements d'un mandat, avec les soldes et les postes ouverts."),
+        "it": ("Contabilità",
+               "Leggere fatture, registrazioni e pagamenti di un mandato, con saldi e partite aperte.")}),
     ("dokumente", ["document", "document_template", "document_enclosure", "document_target"], {
         "de": ("Dokumente und Vorlagen", "Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen."),
         "en": ("Documents and templates", "File, find and download documents, generate them from templates and maintain the templates."),
@@ -75,16 +93,34 @@ SEITEN = [
         "en": ("Data protection", "Record, check, answer and complete the requests of data subjects."),
         "fr": ("Protection des données", "Saisir, vérifier, traiter et clôturer les demandes des personnes concernées."),
         "it": ("Protezione dei dati", "Registrare, verificare, evadere e chiudere le richieste delle persone interessate.")}),
-    ("ki", ["ai_provider", "ai_use", "ai_usage"], {
+    ("ki", ["ai", "ai_provider", "ai_use", "ai_usage"], {
         "de": ("KI", "KI-Provider, ihre Verwendungen und der Token-Verbrauch."),
         "en": ("AI", "AI providers, their uses and the token usage."),
         "fr": ("IA", "Les fournisseurs d'IA, leurs utilisations et la consommation de jetons."),
         "it": ("IA", "I provider di IA, i loro utilizzi e il consumo di token.")}),
-    ("import", ["batch"], {
-        "de": ("Import", "Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
-        "en": ("Import", "Batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),
-        "fr": ("Import", "Appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai."),
-        "it": ("Importazione", "Chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.")}),
+    ("kai", ["kai"], {
+        "de": ("Kai",
+               "Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit Quellen."),
+        "en": ("Kai",
+               "Ask Kai and search the knowledge of Swiss real estate management, with sources."),
+        "fr": ("Kai",
+               "Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, avec les sources."),
+        "it": ("Kai",
+               "Chiedere a Kai e cercare nel sapere sulla gestione immobiliare svizzera, con le fonti.")}),
+    ("einstellungen", ["setting"], {
+        "de": ("Einstellungen",
+               "Die Einstellungen von atrion lesen, ändern und zurücksetzen, auch für ein einzelnes Mandat."),
+        "en": ("Settings",
+               "Read, change and reset the settings of atrion, also for a single mandate."),
+        "fr": ("Paramètres",
+               "Lire, modifier et réinitialiser les paramètres d'atrion, aussi pour un seul mandat."),
+        "it": ("Impostazioni",
+               "Leggere, modificare e ripristinare le impostazioni di atrion, anche per un singolo mandato.")}),
+    ("import", ["import_run", "batch"], {
+        "de": ("Import", "Der Import einer Instanz mit Anfang und Ende und Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
+        "en": ("Import", "The import of an instance with start and end, and batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),
+        "fr": ("Import", "L'import d'une instance avec début et fin, et des appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai."),
+        "it": ("Importazione", "L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.")}),
     ("stammdaten", None, {
         "de": ("Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen."),
         "en": ("Master data", "The selection lists. Locked lists are only available for reading through REST."),

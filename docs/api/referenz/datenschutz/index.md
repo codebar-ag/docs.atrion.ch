@@ -14,6 +14,7 @@ Begehren betroffener Personen erfassen, prüfen, beantworten und abschliessen.
 [**privacy_request_update** `PATCH /privacy_requests/{id}` Ändert Felder des Datenschutzbegehrens.](privacy_request_update.md)
 [**privacy_request_archive** `POST /privacy_requests/{id}/archive` Archiviert ein Datenschutzbegehren.](privacy_request_archive.md)
 [**privacy_request_complete** `POST /privacy_requests/{id}/complete` Schliesst ein Begehren ab, sobald die Antwort versandt ist.](privacy_request_complete.md)
+[**privacy_request_delete_mistake** `POST /privacy_requests/{id}/delete_mistake` Löscht ein irrtümlich erfasstes Datenschutzbegehren endgültig: nur solange es nicht beantwortet ist.](privacy_request_delete_mistake.md)
 [**privacy_request_refuse** `POST /privacy_requests/{id}/refuse` Lehnt ein offenes Begehren mit einem Grund ab, zum Beispiel ohne Nachweis der Identität.](privacy_request_refuse.md)
 [**privacy_request_verify_identity** `POST /privacy_requests/{id}/verify_identity` Hält fest, wie die Identität der Person geprüft wurde.](privacy_request_verify_identity.md)
 </div>

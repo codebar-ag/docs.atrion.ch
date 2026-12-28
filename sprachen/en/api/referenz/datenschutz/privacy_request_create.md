@@ -21,16 +21,16 @@ Creates a privacy request. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `kind` | string: `access`, `rectification`, `erasure` |  | What the person asks for: information, or the correction or erasure of data. |
 | `contact` | Value: id or code | yes | The contact who asks, a person or a company. |
-| `date_received` | date |  | Received on |
 | `date_due` | date |  | 30 days after the receipt; later only when the person was told so. |
-| `responsible` | Value: id or code |  | Gets the due activity. |
+| `date_received` | date |  | Received on |
+| `kind` | string: `access`, `rectification`, `erasure` |  | What the person asks for: information, or the correction or erasure of data. |
 | `note` | string |  | Note |
+| `responsible` | Value: id or code |  | Gets the due activity. |

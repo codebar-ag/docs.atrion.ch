@@ -12,6 +12,7 @@ Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsume
 | `target_rent_correct` | schreibend | atrion User | Korrigiert Daten oder Beträge eines falsch erfassten Soll-Mietzinses, mit einem Vermerk, der Pflicht ist. ([REST](../../api/referenz/mietzinse/target_rent_correct.md)) |
 | `target_rent_create` | schreibend | atrion User | Legt einen Soll-Mietzins an. ([REST](../../api/referenz/mietzinse/target_rent_create.md)) |
 | `target_rent_create_many` | schreibend | atrion User | Legt bis zu 500 Soll-Mietzinse auf einmal an, alle oder keinen, z. B. ([REST](../../api/referenz/mietzinse/target_rent_create_many.md)) |
+| `target_rent_delete_mistake` | schreibend | atrion Administrator | Löscht einen irrtümlich erfassten Soll-Mietzins endgültig: Nichts verweist auf einen Soll-Mietzins. ([REST](../../api/referenz/mietzinse/target_rent_delete_mistake.md)) |
 | `target_rent_end` | schreibend | atrion User | Beendet einen Soll-Mietzins ohne neuen, z. B. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
 | `target_rent_read` | lesend | atrion User | Liest einen Soll-Mietzins über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
 | `target_rent_search` | lesend | atrion User | Sucht Soll-Mietzinse nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |

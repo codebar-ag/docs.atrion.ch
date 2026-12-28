@@ -22,11 +22,11 @@ Registra come è stata verificata l'identità della persona. Solo allora le info
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `identity_check` | string: `id_document`, `known`, `callback`, `login`, `other` | sì | Come è stata verificata l'identità. |
 | `date` | date |  | Giorno della verifica; predefinito oggi. |
+| `identity_check` | string: `id_document`, `known`, `callback`, `login`, `other` | sì | Come è stata verificata l'identità. |

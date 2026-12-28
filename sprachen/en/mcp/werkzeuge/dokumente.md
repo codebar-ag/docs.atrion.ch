@@ -20,10 +20,12 @@ File, find and download documents, generate them from templates and maintain the
 | `document_read` | reading | atrion User | Reads one document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_read.md)) |
 | `document_request` | writing | atrion User | Asks a contact by e-mail for a missing document. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | reading | atrion User | Searches documents by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_search.md)) |
+| `document_text` | reading | atrion User | Reads the text of a document, e.g. ([REST](../../api/referenz/dokumente/document_text.md)) |
 | `document_unlink` | writing | atrion User | Removes links of a document. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | writing | atrion User | Changes fields of a document. ([REST](../../api/referenz/dokumente/document_update.md)) |
 | `document_template_archive` | writing | atrion Administrator | Archives a document template. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | writing | atrion User | Creates a document template. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
+| `document_template_delete_mistake` | writing | atrion Administrator | Deletes a document template captured by mistake, for good: only while it was never released. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
 | `document_template_placeholders` | reading | atrion User | Lists the placeholders a template for a kind of record may use. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | reading | atrion User | Fills the working text of a template, also a draft, or its released version with a record and returns the PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | reading | atrion User | Reads one document template by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_template_read.md)) |
@@ -32,6 +34,7 @@ File, find and download documents, generate them from templates and maintain the
 | `document_template_update` | writing | atrion User | Changes fields of a document template. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
 | `document_enclosure_archive` | writing | atrion Administrator | Archives an enclosure. ([REST](../../api/referenz/dokumente/document_enclosure_archive.md)) |
 | `document_enclosure_create` | writing | atrion User | Creates an enclosure. ([REST](../../api/referenz/dokumente/document_enclosure_create.md)) |
+| `document_enclosure_delete_mistake` | writing | atrion Administrator | Deletes an enclosure captured by mistake, for good: only while no template has it. ([REST](../../api/referenz/dokumente/document_enclosure_delete_mistake.md)) |
 | `document_enclosure_read` | reading | atrion User | Reads one enclosure by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_enclosure_read.md)) |
 | `document_enclosure_search` | reading | atrion User | Searches document enclosures by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_enclosure_search.md)) |
 | `document_enclosure_update` | writing | atrion User | Changes fields of an enclosure. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
