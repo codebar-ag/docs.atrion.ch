@@ -21,7 +21,7 @@ Creates a document. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input

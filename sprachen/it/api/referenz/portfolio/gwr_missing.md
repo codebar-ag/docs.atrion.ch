@@ -21,13 +21,13 @@ L'elenco di controllo degli identificativi REA mancanti: edifici senza EGID e og
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `cursor` | string |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `kind` | string: `egid`, `ewid` |  | Solo edifici (egid) o solo oggetti (ewid). |
-| `limit` | integer |  | Al massimo questo numero di voci. |
+| `limit` | integer |  | Voci per pagina, al massimo 200. |
 | `mandate` | uuid |  | Solo questo mandato: il suo id. |
-| `offset` | integer |  | Saltare questo numero di voci. |

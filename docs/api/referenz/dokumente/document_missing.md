@@ -21,15 +21,15 @@ Listet die Dokumente, die Datensätze haben sollen (document_target) und die feh
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `limit` | integer |  | Anzahl Einträge in der Antwort; Standard 50. |
+| `cursor` | string |  | next_cursor der vorigen Seite, um die nächste zu holen. |
+| `limit` | integer |  | Einträge je Seite, höchstens 200. |
 | `mandate` | uuid |  | Nur dieses Mandat, mit allen seinen Datensätzen. |
-| `offset` | integer |  | Einträge, die ausgelassen werden, für die nächste Seite. |
 | `record` | object |  | Nur dieser Datensatz: ein Mandat, eine Liegenschaft oder ein Objekt. |
 | `record.id` | uuid | ja | Id des Datensatzes. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | ja | Art des Datensatzes. |

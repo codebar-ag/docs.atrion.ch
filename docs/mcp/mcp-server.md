@@ -13,7 +13,7 @@ description: "Der MCP-Server von atrion: KI-Assistenten wie Claude mit atrion ve
 
 ## Adresse
 
-Der MCP-Server läuft unter `/atrion/mcp` auf der Adresse deiner Instanz, zum Beispiel `https://kunde.atrion.ch/atrion/mcp`. Er spricht Streamable HTTP ohne Sitzungen: jede Nachricht ist ein JSON-RPC-`POST`.
+Der MCP-Server läuft unter `/atrion/mcp` auf der Adresse deiner Instanz, zum Beispiel `https://kunde.atrion.ch/atrion/mcp`. Er spricht Streamable HTTP ohne Sitzungen: jede Nachricht ist ein JSON-RPC-`POST`. Er versteht genau eine Fassung des Protokolls, `2026-07-28`: Jede Anfrage nennt sie in `params._meta` und in der Kopfzeile `MCP-Protocol-Version`. Einem älteren Client, der mit `initialize` beginnt, antwortet er mit `400` und nennt diese Fassung.
 
 ## Anmelden
 

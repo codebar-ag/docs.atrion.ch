@@ -13,7 +13,7 @@ Tramite il Model Context Protocol (MCP) un assistente di IA come Claude lavora d
 
 ## Indirizzo
 
-Il server MCP funziona sotto `/atrion/mcp` all'indirizzo della tua istanza, ad esempio `https://kunde.atrion.ch/atrion/mcp`. Parla Streamable HTTP senza sessioni: ogni messaggio è un `POST` JSON-RPC.
+Il server MCP funziona sotto `/atrion/mcp` all'indirizzo della tua istanza, ad esempio `https://kunde.atrion.ch/atrion/mcp`. Parla Streamable HTTP senza sessioni: ogni messaggio è un `POST` JSON-RPC. Parla una sola versione del protocollo, `2026-07-28`: ogni richiesta la indica in `params._meta` e nell'intestazione `MCP-Protocol-Version`. Un client più vecchio che inizia con `initialize` riceve `400` e il nome di questa versione.
 
 ## Autenticazione
 
