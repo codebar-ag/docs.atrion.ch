@@ -44,7 +44,7 @@ The app is part of every atrion installation, you do not install it separately. 
 
 Every question has a short title and a number, for example **#2 Höhe der Mietkaution**.
 
-You can leave the page while Kai is answering: the question stays, and the answer is there when you come back. If no answer comes, the reason stands below the question, with the button **Ask again**.
+Kai answers in the background, one question after another. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If no answer comes, the reason stands below the question, with the button **Ask again**.
 
 Kai shows short quotes of a source, never the whole document. If it is published on the web, a link leads to the original.
 
@@ -62,9 +62,21 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 | **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
 | **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
-| **Replace knowledge.sqlite** | Loads a new knowledge file. It replaces the current one; if atrion cannot read it, the current one stays. |
+| **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. If atrion cannot read the new one, nothing changes. |
+| **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. |
+
+**Configuration** also shows which knowledge file Kai uses: **Prepared** (when it was made), **Format**, **Embedding model** and the number of **Sources** and **Passages**. If you load several files one after the other without confirming, only the last new one and the one confirmed last stay.
 
 The knowledge file is encrypted. Without the key on the server it cannot be opened.
+
+Whoever runs the server does the same on the command line: show the state, load a file, confirm it or go back. With `--json` the result comes as JSON.
+
+```bash
+odoo atrion_kai -c odoo.conf -d <database> status
+odoo atrion_kai -c odoo.conf -d <database> load knowledge.sqlite
+odoo atrion_kai -c odoo.conf -d <database> confirm
+odoo atrion_kai -c odoo.conf -d <database> back
+```
 
 ## Access rights
 

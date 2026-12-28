@@ -44,7 +44,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
 
-Puoi lasciare la pagina mentre Kai risponde: la domanda resta e la risposta è lì quando torni. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
+Kai risponde in background, una domanda dopo l'altra. Se altre domande precedono la tua, questa aspetta un momento. Puoi lasciare la pagina: la domanda resta e la risposta è lì quando torni. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
 
 Di una fonte Kai mostra brevi citazioni, mai il documento intero. Se è pubblicata sul web, un link porta all'originale.
 
@@ -62,9 +62,21 @@ Assistenti IA come Claude possono interrogare Kai tramite [MCP](../../mcp/index.
 | **Contabilità** | Se Kai legge la contabilità, per le persone con un ruolo nella contabilità di Odoo |
 | **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il fornitore addebita ogni ricerca. |
 | **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
-| **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Sostituisce quello attuale; se atrion non può leggerlo, resta quello attuale. |
+| **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Kai lo usa subito, e quello precedente resta finché non confermi il nuovo. Se atrion non può leggere il nuovo, non cambia nulla. |
+| **Conferma il nuovo file**, **Torna al file precedente** | Compaiono dopo il caricamento. Confermare elimina il file precedente, tornare elimina quello nuovo. |
+
+**Configurazione** mostra anche quale file delle conoscenze usa Kai: **Preparato** (quando è stato creato), **Formato**, **Modello di embedding** e il numero di **Fonti** e **Passaggi**. Se carichi più file di seguito senza confermare, restano solo l'ultimo nuovo e l'ultimo confermato.
 
 Il file delle conoscenze è cifrato. Senza la chiave sul server non si apre.
+
+Chi gestisce il server fa lo stesso dalla riga di comando: mostrare lo stato, caricare un file, confermarlo o tornare indietro. Con `--json` il risultato è in formato JSON.
+
+```bash
+odoo atrion_kai -c odoo.conf -d <database> status
+odoo atrion_kai -c odoo.conf -d <database> load knowledge.sqlite
+odoo atrion_kai -c odoo.conf -d <database> confirm
+odoo atrion_kai -c odoo.conf -d <database> back
+```
 
 ## Diritti
 
