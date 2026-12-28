@@ -20,7 +20,7 @@ All modules of atrion from [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `l10n_ch_rent_index` | Rent indexes | `base_setup`, `l10n_ch_register`, `mail` | [Master data](../benutzer/stammdaten/l10n_ch_rent_index.md) |
 | `l10n_ch_zefix` | Companies from ZEFIX | `base_setup`, `l10n_ch_company`, `l10n_ch_register` | [Data Checks](../benutzer/datenqualitaet/index.md) (UID proposal) |
 | `l10n_ch_gwr` | Buildings and dwellings from the GWR | `base` | [Portfolio › GWR](../benutzer/verwaltung/bestand/index.md#gwr) |
-| `atrion_base` | Management (foundation), Permissions | `atrion_precheck`, `audit_trail`, `l10n_ch`, `l10n_ch_person`, `mail` | [Permissions](../benutzer/administration/berechtigungen/index.md), [Management units](../benutzer/verwaltung/organisation/verwaltungen.md) |
+| `atrion_base` | Management (foundation), Permissions | `atrion_precheck`, `audit_trail`, `l10n_ch`, `l10n_ch_person`, `mail`, `rpc`, `web_enterprise` | [Permissions](../benutzer/administration/berechtigungen/index.md), [Management units](../benutzer/verwaltung/organisation/verwaltungen.md) |
 | `atrion_settings` | Settings | `atrion_base` | [Settings](../benutzer/verwaltung/atrion_settings.md) |
 | `atrion_master_data` | Master data | `atrion_settings`, `contacts`, `l10n_ch_address`, `l10n_ch_bank_master`, `l10n_ch_company`, `l10n_ch_locality`, `l10n_ch_rent_index`, `l10n_ch_zefix` | [Master data](../benutzer/stammdaten/stammdaten-uebersicht.md) |
 | `atrion_parties` | Contacts and parties | `atrion_master_data`, `base_address_extended`, `partner_company_manual`, `phone_validation` | [Contacts and parties](../benutzer/verwaltung/kontakte-und-parteien/index.md) |
@@ -28,8 +28,8 @@ All modules of atrion from [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `atrion_properties` | Portfolio | `analytic`, `atrion_mandates`, `l10n_ch_gwr` | [Portfolio](../benutzer/verwaltung/bestand/index.md), [Overview](../benutzer/verwaltung/uebersicht.md) |
 | `atrion_contracts` | Leases | `atrion_properties` | [Leases](../benutzer/verwaltung/mietvertraege/atrion_contracts.md) |
 | `atrion_quality` | Data Checks | `atrion_contracts` | [Data Checks](../benutzer/datenqualitaet/index.md) |
-| `atrion` | atrion (installs the area modules) | `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
-| `atrion_accounting` | atrion Accounting (installs itself) | `account_bank_statement_extract`, `account_invoice_extract`, `atrion_mandates`, `l10n_ch_reports` | VAT liability and VAT period from the mandate; no features of its own |
+| `atrion` | atrion (installs the area modules) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
+| `atrion_accounting` | atrion Accounting | `account_bank_statement_extract`, `account_invoice_extract`, `account_iso20022`, `accountant`, `atrion_mandates`, `l10n_ch_reports` | VAT liability and VAT period from the mandate; no features of its own |
 | `atrion_api` | API and MCP (two apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | AI | `atrion`, `atrion_api`, `report_weasyprint` | [Administration › AI](../benutzer/administration/ki/atrion_ai.md) |
 | `atrion_kai` | Kai | `atrion_ai` | [Kai](../benutzer/kai/atrion_kai.md) |

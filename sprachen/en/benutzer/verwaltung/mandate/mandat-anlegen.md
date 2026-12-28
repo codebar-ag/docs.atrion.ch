@@ -34,5 +34,5 @@ People with the **atrion User** or **atrion Administrator** role.
 - A contact or party can be the legal owner of only one mandate.
 - If the end of the mandate is already fixed, enter **End of management** and the **Termination reason** when creating it. The mandate then starts as terminated (**atrion Administrator** only).
 - **Opted for VAT** is the default for new properties of the mandate; the option itself is kept per property. **Liable for VAT** means that the bookkeeping of the mandate is registered for VAT.
-- With the accounting of Odoo Enterprise, the company of the mandate follows these details: if the mandate is not liable for VAT, its invoices have no VAT and there are no VAT returns. Otherwise the **VAT period** applies, quarterly unless you choose another. For an active mandate, change it with **Change master data**.
+- In accounting, the company of the mandate follows these details: if the mandate is not liable for VAT, its invoices have no VAT and there are no VAT returns. Otherwise the **VAT period** applies, quarterly unless you choose another. For an active mandate, change it with **Change master data**.
 - How to activate the mandate afterwards: [Activating a mandate](mandat-aktivieren.md).
