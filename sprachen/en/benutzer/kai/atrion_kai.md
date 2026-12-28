@@ -28,7 +28,7 @@ Newer and binding sources count more than older ones. If the law has changed sin
 
 ## Installation
 
-The app is part of every atrion installation, you do not install it separately. Your hosting partner first sets the key of the knowledge file on the server. Kai then needs two things, both under **Kai › Configuration**: the knowledge file and a model. While one of them is missing, the start page says **Kai is not set up yet**.
+The app is part of every atrion installation, you do not install it separately. Your hosting partner first sets the key of the knowledge file on the server. For Kai to answer two questions at the same time, Odoo needs `max_cron_threads` of at least 3 there. Kai then needs two things, both under **Kai › Configuration**: the knowledge file and a model. While one of them is missing, the start page says **Kai is not set up yet**.
 
 ## Features
 
@@ -44,7 +44,7 @@ The app is part of every atrion installation, you do not install it separately. 
 
 Every question has a short title and a number, for example **#2 Höhe der Mietkaution**.
 
-Kai answers in the background, one question after another. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If no answer comes, the reason stands below the question, with the button **Ask again**.
+Kai answers in the background, up to two questions at the same time. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If atrion cannot be reached for a moment, for example during a restart, the page keeps waiting and shows the answer as soon as it is there. If no answer comes, the reason stands below the question, with the button **Ask again**.
 
 Kai shows short quotes of a source, never the whole document. If it is published on the web, a link leads to the original.
 
@@ -62,12 +62,12 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 | **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
 | **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
-| **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. If atrion cannot read the new one, nothing changes. |
-| **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. |
+| **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. atrion first checks the whole file and tries a search in it. If that does not work, nothing changes. |
+| **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. Both apply only to the file you see: if somebody loaded another one meanwhile, reload the page and look again. |
 
 **Configuration** also shows which knowledge file Kai uses: **Prepared** (when it was made), **Format**, **Embedding model** and the number of **Sources** and **Passages**. If you load several files one after the other without confirming, only the last new one and the one confirmed last stay.
 
-The knowledge file is encrypted. Without the key on the server it cannot be opened.
+The knowledge file is encrypted. Without the key on the server it cannot be opened. If the key is to change, confirm the new file first; only then does your hosting partner change the key: the previous file still needs the old one. After the change, Kai answers again as soon as a file with the new key is loaded.
 
 Whoever runs the server does the same on the command line: show the state, load a file, confirm it or go back. With `--json` the result comes as JSON.
 
@@ -80,7 +80,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and the rating of an answer can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
 The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
