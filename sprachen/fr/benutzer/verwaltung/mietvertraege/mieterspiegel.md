@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Étapes
 
-1. Ouvrez **Gérance › Baux › État locatif**. Chaque objet figure une seule fois, avec locataire, loyer net, frais accessoires et loyer brut. Les objets vacants indiquent le motif et depuis quand.
+1. Ouvrez **Gérance › Baux › État locatif**. Chaque objet figure une seule fois, avec locataire, loyer net, frais accessoires et loyer brut. Les objets vacants indiquent le motif.
 
     ![État locatif d'un immeuble](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
@@ -26,6 +26,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Remarques
 
-- La liste montre aussi l'écart avec le [loyer théorique](../bestand/soll-mietzins.md), le prix par m² et par an et le taux de référence. Le filtre **Sous le loyer théorique** montre où vous demandez moins.
+- Un objet où habite son propriétaire porte le statut **Habité par le propriétaire** et ne compte pas comme vacant.
+- L'icône à droite dans l'en-tête de la liste affiche la surface, l'écart avec le [loyer théorique](../bestand/soll-mietzins.md), le prix par m² et par an et le taux de référence. Le filtre **Sous le loyer théorique** montre où vous demandez moins.
 - Pour Excel, sélectionnez les lignes, puis **Actions › Exporter**.
 - Avec `lease_rent_roll`, un assistant IA répond à des questions comme « Qui habite au 12/101, et depuis quand ? ».

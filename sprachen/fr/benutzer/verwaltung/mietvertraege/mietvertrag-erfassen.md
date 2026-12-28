@@ -38,12 +38,13 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Remarques
 
-- Si vous fermez l'assistant, un brouillon subsiste dès l'étape **Objets**. Vous reprenez depuis le bail avec **Continuer dans l’assistant**.
+- Dès l'étape **Objets**, le bail est enregistré comme brouillon. Avec **Fermer, garder le brouillon**, vous continuez plus tard : depuis le bail avec **Continuer dans l’assistant**, ou depuis l'objet avec **Saisir un bail**. **Supprimer le brouillon** l'efface avec toutes les saisies.
+- Un bail actif sans loyer compte pour zéro franc dans l'état locatif. Le récapitulatif nomme ces baux avant l'activation.
 - S'il manque quelque chose lors de l'activation, atrion affiche tout en une fois. Les baux liés sont activés ensemble, tous ou aucun.
 - À l'activation, la vacance de l'objet se termine la veille du début du bail. Si l'objet est déjà loué, atrion indique le bail existant.
 - Le numéro se compose du numéro de l'objet et d'un numéro courant : **12/101-3** est le troisième bail de l'objet 12/101. Il n'est jamais réattribué.
 - Dès **Actif**, l'objet, le type de bail et le début du bail sont verrouillés. Vous les modifiez avec **Modifier les données de base** en indiquant le motif.
 - Lors de l'activation, le bail reprend la désignation, les locaux annexes et l'usage commun [de l'objet](../bestand/objekt-mietvertrag.md). Les modifications ultérieures de l'objet ne changent pas le bail, sauf si vous cliquez sur **Reprendre à nouveau de l'objet**.
 - Le numéro de locataire de l'ancien système figure sous **Ancien numéro de locataire** ; la recherche trouve le bail grâce à lui.
-- Un atrion Administrator retire un brouillon saisi par erreur avec **Supprimer la saisie erronée**.
+- Vous supprimez dans l'assistant un brouillon que vous avez saisi vous-même. Tout autre brouillon est retiré par un atrion Administrator avec **Supprimer la saisie erronée**.
 - Par l'interface : `lease_capture`, `lease_create`, `lease_update` et `lease_activate`.

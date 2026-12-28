@@ -28,7 +28,7 @@ Les sources récentes et contraignantes comptent plus que les anciennes. Si la l
 
 ## Installation
 
-Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. Kai a ensuite besoin de deux choses, toutes deux sous **Kai › Configuration** : le fichier de connaissances et un modèle.
+Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. Kai a ensuite besoin de deux choses, toutes deux sous **Kai › Configuration** : le fichier de connaissances et un modèle. Tant que l'un manque, la page d'accueil indique **Kai n'est pas encore configuré**.
 
 ## Fonctions
 

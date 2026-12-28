@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
     ![Onglet Loyer du bail](../../../assets/screenshots/mietzins/01-reiter.png)
 
-2. Cliquez sur **Nouveau loyer**, indiquez **Valable dès** et saisissez les montants par mois. En dessous, nommez chaque poste des frais accessoires, par exemple chauffage, eau chaude ou conciergerie, en **Acompte** ou en **Forfait**. Le loyer précédent se termine la veille.
+2. Cliquez sur **Nouveau loyer**, vérifiez **Valable dès** (le premier du mois prochain est proposé) et saisissez les montants par mois. En dessous, nommez chaque poste des frais accessoires, par exemple chauffage, eau chaude ou conciergerie, en **Acompte** ou en **Forfait**. Le loyer précédent se termine la veille.
 
     ![Nouveau loyer avec frais accessoires](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 

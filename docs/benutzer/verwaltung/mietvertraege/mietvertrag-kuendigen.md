@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne den Mietvertrag und klicke auf **Kündigen**. Wähle unter **Gekündigt durch**, wer kündigt, und trage **Eingegangen am** ein. atrion schlägt den Termin vor: Bei einer Frist von drei Monaten und den Terminen Ende März, Juni und September ergibt der Eingang am 15. April den 30. September. Verknüpfte Verträge stehen unter **Auch kündigen**.
+1. Öffne den Mietvertrag und klicke auf **Kündigen**. Wähle unter **Gekündigt durch**, wer kündigt, und prüfe **Eingegangen am**: Dort steht der heutige Tag. atrion schlägt den Termin vor: Bei einer Frist von drei Monaten und den Terminen Ende März, Juni und September ergibt der Eingang am 15. April den 30. September. Verknüpfte Verträge stehen unter **Auch kündigen**.
 
     ![Mietvertrag kündigen](../../../assets/screenshots/mietvertrag-kuendigen/01-kuendigen.png)
 
@@ -34,6 +34,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 | Familienwohnung: Kündigt die Vermieterschaft, geht die Kündigung an beide getrennt (Art. 266n OR) | Verlangt beide Eingangsdaten |
 
 - Ein früherer Termin ist möglich, braucht aber eine Begründung.
+- Bis zum letzten Tag steht der Vertrag auf **Gekündigt**, danach auf **Beendet**. Der Filter **Gekündigt, ohne Nachfolge** zeigt, wofür du noch eine Mietpartei suchst. Gibt es schon einen nächsten Vertrag, führt **Nachfolge öffnen** dorthin.
 - Solange der Vertrag läuft, nimmst du die Kündigung mit **Kündigung zurückziehen** zurück und nennst den Grund.
 - Hat ein Mietvertrag bereits geendet, zum Beispiel aus dem Altsystem, erfasst du ihn als Entwurf und klickst auf **Als beendet erfassen**. Das geht auch, wenn das Objekt schon wieder vermietet ist: Der Vertrag belegt es nur bis zu seinem letzten Tag. Überschneidet er sich mit einem anderen Mietvertrag, lehnt atrion ab und nennt diesen.
 - Läuft ein verknüpfter Vertrag allein weiter, steht an beiden Verträgen ein Hinweis.

@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
     ![Reiter Mietzins im Mietvertrag](../../../assets/screenshots/mietzins/01-reiter.png)
 
-2. Klicke auf **Neuer Mietzins**, setze **Gültig ab** und trage die Beträge pro Monat ein. Darunter nennst du jede Position der Nebenkosten einzeln, zum Beispiel Heizung, Warmwasser oder Hauswartung, je **Akonto** oder **Pauschal**. Der bisherige Mietzins endet am Tag davor.
+2. Klicke auf **Neuer Mietzins**, prüfe **Gültig ab** (vorgeschlagen ist der Erste des nächsten Monats) und trage die Beträge pro Monat ein. Darunter nennst du jede Position der Nebenkosten einzeln, zum Beispiel Heizung, Warmwasser oder Hauswartung, je **Akonto** oder **Pauschal**. Der bisherige Mietzins endet am Tag davor.
 
     ![Neuer Mietzins mit Nebenkosten](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 

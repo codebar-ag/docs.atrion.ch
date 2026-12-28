@@ -28,7 +28,7 @@ Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cam
 
 ## Installazione
 
-Cerca *atrion Kai* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Poi Kai ha bisogno di due cose, entrambe sotto **Kai › Configurazione**: il file delle conoscenze e un modello.
+Cerca *atrion Kai* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Poi Kai ha bisogno di due cose, entrambe sotto **Kai › Configurazione**: il file delle conoscenze e un modello. Finché ne manca una, la pagina iniziale indica **Kai non è ancora configurato**.
 
 ## Funzioni
 

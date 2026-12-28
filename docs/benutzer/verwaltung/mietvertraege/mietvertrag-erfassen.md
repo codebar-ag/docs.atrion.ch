@@ -38,12 +38,13 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Hinweise
 
-- Schliesst du den Assistenten, bleibt ab dem Schritt **Objekte** ein Entwurf. Du fährst am Vertrag mit **Im Assistenten weiterfahren** fort.
+- Ab dem Schritt **Objekte** ist der Vertrag als Entwurf gespeichert. Mit **Schliessen, Entwurf behalten** machst du später weiter: am Vertrag mit **Im Assistenten weiterfahren** oder am Objekt mit **Mietvertrag erfassen**. Mit **Entwurf verwerfen** löschst du ihn mit allem, was du eingegeben hast.
+- Ein aktiver Vertrag ohne Mietzins zählt im Mieterspiegel mit null Franken. Die Zusammenfassung nennt solche Verträge, bevor du aktivierst.
 - Fehlt beim Aktivieren etwas, zeigt atrion alles auf einmal. Verknüpfte Verträge werden zusammen aktiviert, alle oder keiner.
 - Beim Aktivieren endet der Leerstand des Objekts am Tag vor dem Mietbeginn. Ist das Objekt schon vermietet, nennt atrion den bestehenden Vertrag.
 - Die Nummer besteht aus der Nummer des Objekts und einer Laufnummer: **12/101-3** ist der dritte Vertrag des Objekts 12/101. Sie wird nie neu vergeben.
 - Ab **Aktiv** sind Objekt, Vertragsart und Mietbeginn gesperrt. Du änderst sie mit **Stammdaten ändern** und nennst den Grund.
 - Beim Aktivieren übernimmt der Vertrag Bezeichnung, Nebenräume und Mitbenützung [vom Objekt](../bestand/objekt-mietvertrag.md). Spätere Änderungen am Objekt ändern den Vertrag nicht, ausser du klickst auf **Erneut vom Objekt übernehmen**.
 - Die Mieternummer aus dem bisherigen System steht unter **Bisherige Mieternummer**; du findest den Vertrag damit über die Suche.
-- Einen irrtümlich erfassten Entwurf entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
+- Einen Entwurf, den du selbst erfasst hast, verwirfst du im Assistenten. Jeden anderen entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
 - Über die Schnittstelle: `lease_capture`, `lease_create`, `lease_update` und `lease_activate`.

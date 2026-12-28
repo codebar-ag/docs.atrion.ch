@@ -46,7 +46,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione › Mandati › Amministrazioni › Nuovo** |
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
 | [Contratti di locazione: conduttore, pigione, garanzia, disdetta, specchietto locativo](mietvertraege/index.md) | **Amministrazione › Contratti di locazione** |
-| [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni** |
+| [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni teoriche** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
 | [Numeri esterni di un oggetto](bestand/externe-nummern.md) | Scheda **Chiavi e numeri** dell'oggetto |
 | [Finiture e dotazione di un oggetto](bestand/ausstattung.md) | Sezione **Finiture** dell'oggetto, filtri in **Amministrazione › Patrimonio immobiliare › Oggetti** |
