@@ -20,7 +20,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator** remplis
 
     ![Remplir et vérifier la formule](../../../assets/screenshots/formular-anfangsmietzins/02-formular.png)
 
-3. Remettez la formule au plus tard à la remise de l'objet, cliquez sur **Formule remise** et saisissez le jour.
+3. Remettez la formule au plus tard à la remise de l'objet, cliquez sur **Formule remise** et saisissez le jour. Si atrion a rempli la formule, ce jour ne peut pas précéder celui du remplissage.
 
     ![Saisir la remise de la formule](../../../assets/screenshots/formular-anfangsmietzins/03-uebergabe.png)
 
@@ -36,6 +36,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator** remplis
 ## Remarques
 
 - Le jour de la signature détermine si la formule est obligatoire et quelle version compte.
-- Si le loyer initial change après le remplissage, atrion le signale.
+- Si une indication de la formule change après le remplissage, celle-ci est **Dépassée** : le début, l'objet, les locataires, le loyer précédent ou nouveau, ou vos indications comme le motif. Remplissez-la alors à nouveau avant de la remettre. La nouvelle adresse d'une personne ne compte pas.
+- Si vous classez plus tard une autre formule, vous devez la remettre aussi et saisir le jour.
 - L'obligation par canton, district et commune figure sous **Données de base › Parc immobilier › Formule de loyer initial obligatoire**. Vous ne la gérez pas vous-même.
 - Vérifiez la formule remplie avant de la signer.
