@@ -375,5 +375,25 @@
     "en": "Settings",
     "fr": "Paramètres",
     "it": "Impostazioni"
+  },
+  {
+    "msgid": "atrion: AI provider",
+    "de": "atrion: KI-Provider",
+    "en": "atrion: AI provider",
+    "fr": "atrion : fournisseur d'IA",
+    "it": "atrion: provider di IA",
+    "nicht": {
+      "de": [
+        "KI-Anbieter"
+      ],
+      "fr": [
+        "prestataires? d['’]IA",
+        "providers? d['’]IA"
+      ],
+      "it": [
+        "fornitor[ei] (?:di |d['’])?IA",
+        "provider IA"
+      ]
+    }
   }
 ]
