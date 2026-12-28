@@ -20,7 +20,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
     ![Documents manquants dans l’onglet](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
 
-3. Choisissez le contact sous **Demander à**, vérifiez le nombre de jours et cliquez sur **Demander**. Le contact reçoit un e-mail avec un lien et y dépose le document. atrion le classe au bon endroit.
+3. Choisissez le contact sous **Demander à**, vérifiez le délai sous **Délai de** et cliquez sur **Demander**. Le contact reçoit un e-mail avec un lien et y dépose le document. atrion le classe au bon endroit.
 
     ![Demander un document](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
 

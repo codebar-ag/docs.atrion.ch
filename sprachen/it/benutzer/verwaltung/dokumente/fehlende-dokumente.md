@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
     ![Documenti mancanti nella scheda](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
 
-3. Scegli il contatto sotto **Richiedi a**, controlla il numero di giorni e fai clic su **Richiedi**. Il contatto riceve un'e-mail con un link e vi carica il documento. atrion lo archivia nel posto giusto.
+3. Scegli il contatto sotto **Richiedi a**, controlla il termine sotto **Termine entro** e fai clic su **Richiedi**. Il contatto riceve un'e-mail con un link e vi carica il documento. atrion lo archivia nel posto giusto.
 
     ![Richiedere un documento](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
 

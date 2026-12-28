@@ -42,7 +42,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
-Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
+Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Kaution**.
 
 Kai répond en arrière-plan, à deux questions au plus en même temps. Si d'autres questions précèdent la vôtre, elle attend un moment. Vous pouvez quitter la page : la question reste, et la réponse est là quand vous revenez. Si atrion est brièvement inaccessible, par exemple lors d'un redémarrage, la page continue d'attendre et affiche la réponse dès qu'elle est là. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
 

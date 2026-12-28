@@ -42,7 +42,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
 
-Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
+Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Kaution**.
 
 Kai risponde in background, fino a due domande contemporaneamente. Se altre domande precedono la tua, questa aspetta un momento. Puoi lasciare la pagina: la domanda resta e la risposta è lì quando torni. Se atrion non è raggiungibile per un momento, per esempio durante un riavvio, la pagina continua ad aspettare e mostra la risposta appena c'è. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
 

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustifi
 
     ![La panoramica dei costi dell'IA di un anno](../../../assets/screenshots/ki-kosten/01-uebersicht.png)
 
-2. Apri **IA › Prezzi** e scegli un modello. A sinistra c'è il prezzo del provider per 1 milione di token nella sua valuta, a destra ciò che viene fatturato con **Cambio in CHF** e **Ricarico (%)**. Inserisci un nuovo prezzo con **Nuovo**: provider, modello esattamente come nel **Consumo di token**, **Valido dal**, valuta, cambio, ricarico e prezzi. Per un modello che legge documenti vale il prezzo per **1000 pagine**.
+2. Apri **IA › Prezzi** e scegli un modello. A sinistra c'è il **Prezzo del provider per 1 milione di token** nella sua valuta, a destra ciò che viene fatturato con **Cambio in CHF** e **Ricarico (%)**. Inserisci un nuovo prezzo con **Nuovo**: provider, modello esattamente come nel **Consumo di token**, **Valido dal**, valuta, cambio, ricarico e prezzi. Per un modello che legge documenti vale il prezzo per **1000 pagine**.
 
     ![Un prezzo con cambio e ricarico](../../../assets/screenshots/ki-kosten/02-preis.png)
 
