@@ -55,4 +55,4 @@ Change le propriétaire d'un objet en propriété par étages : termine la propr
 | `successor.owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `successor.owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `successor.owner_occupied` | boolean |  | Le nouveau propriétaire habite l'objet. |
-| `successor.share` | number ou null |  | Part ; par défaut la part terminée. |
+| `successor.share` | object ou null |  | Part sous forme de fraction ; par défaut la part terminée. |

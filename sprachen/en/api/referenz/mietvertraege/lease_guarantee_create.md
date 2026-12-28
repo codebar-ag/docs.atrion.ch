@@ -31,6 +31,7 @@ Creates a guarantee of a lease. With dry_run it only checks and returns all erro
 | `amount` | number |  | Up to which amount in CHF; 0 when no amount is agreed. |
 | `date_end` | date |  | Last day; null while open. |
 | `date_start` | date |  | First day; default the start of the lease. |
+| `end_reason` | Value: id or code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) |  | Why it ends or ended: id or code of atrion.master.guarantee.end.reason; with date_end by default agreed. |
 | `guarantor` | object | yes | Who guarantees: exactly one of party (an existing one by id or the data of a new one) and contact, which stands for its own party. Neither the tenant nor a jointly liable member of it. |
 | `guarantor.contact` | object |  | An existing contact (id) or the data of a new one. |
 | `guarantor.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |

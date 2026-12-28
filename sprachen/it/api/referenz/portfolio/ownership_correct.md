@@ -33,4 +33,6 @@ Corregge quota, date, locatore o motivo di fine di una proprietà registrata in 
 | `date_start` | date |  | Inizio corretto. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
 | `is_lessor` | boolean |  | Locatore corretto. |
-| `share` | number |  | Quota corretta. |
+| `share` | object |  | Quota corretta come frazione. |
+| `share.denominator` | integer | sì | Numero in basso, per es. 3. |
+| `share.numerator` | integer | sì | Numero in alto, per es. 1. |

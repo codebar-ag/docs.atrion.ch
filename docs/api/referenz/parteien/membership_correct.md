@@ -33,4 +33,4 @@ Korrigiert Daten, Anteil oder Rolle einer Mitgliedschaft nachträglich, mit eine
 | `date_start` | date |  | Korrigierter Beginn. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
 | `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Korrigierte Rolle: Id oder Code von atrion.master.membership.role. |
-| `share` | number oder null |  | Korrigierter Anteil. |
+| `share` | object oder null |  | Korrigierter Anteil als Bruch; null entfernt ihn. |

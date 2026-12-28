@@ -15,5 +15,6 @@ Create, search and change mandates and take them through their life cycle.
 [**mandate_activate** `POST /mandates/{id}/activate` Activates a mandate in draft after checking its basic data (name, address, start).](mandate_activate.md)
 [**mandate_archive** `POST /mandates/{id}/archive` Archives a mandate.](mandate_archive.md)
 [**mandate_reactivate** `POST /mandates/{id}/reactivate` Takes back a termination, or brings an archived mandate back to active.](mandate_reactivate.md)
+[**mandate_request_activation** `POST /mandates/{id}/request_activation` Asks the administrators responsible for its teams, otherwise every one, to check and activate a mandate in draft: a to-do for each.](mandate_request_activation.md)
 [**mandate_terminate** `POST /mandates/{id}/terminate` Terminates an active mandate: it stays active until date_end.](mandate_terminate.md)
 </div>

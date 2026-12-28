@@ -31,6 +31,7 @@ Crea una fideiussione di un contratto. Con dry_run verifica soltanto e restituis
 | `amount` | number |  | Fino a quale importo in CHF; 0 se non è concordato alcun importo. |
 | `date_end` | date |  | Ultimo giorno; null finché è aperta. |
 | `date_start` | date |  | Primo giorno; predefinito l'inizio del contratto. |
+| `end_reason` | Valore: id o codice (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) |  | Perché termina o è terminata: id o codice di atrion.master.guarantee.end.reason; con date_end il predefinito è agreed. |
 | `guarantor` | object | sì | Chi garantisce: esattamente uno tra party (una esistente per id o i dati di una nuova) e contact, che rappresenta la propria parte. Né il conduttore né un suo membro solidalmente responsabile. |
 | `guarantor.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
 | `guarantor.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |

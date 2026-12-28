@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open Management › Mandates › Mandates and click New](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Under **Basic data**, choose the **Mandate type** (for example Rental property or Condominium), the **Management unit** and, with the [Permissions](../../administration/berechtigungen/index.md) app, the **Team** that looks after the mandate. **Start of management** is today; you can change it.
+2. Under **Basic data**, choose the **Mandate type** (for example Rental property or Condominium), the **Management unit** and, with the [Permissions](../../administration/berechtigungen/index.md) app, the **Teams** that look after the mandate beside those of its management unit; their members see it. **Start of management** is today; you can change it.
 
     ![Under Basic data, choose mandate type, management unit and team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 

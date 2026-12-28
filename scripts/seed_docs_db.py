@@ -117,11 +117,7 @@ if "atrion.mandate" in env:
 
     einheiten = {c: wert("atrion.management.unit", c, n) for c, n in
                  [("ZH", "Bewirtschaftung Zürich"), ("BE", "Bewirtschaftung Bern"), ("STW", "Stockwerkeigentum")]}
-    # Jutta und Max bewirtschaften die Verwaltungen
-    for user, einheit in [(admin, "ZH"), (leute["Jutta Musterfrau"], "ZH"), (leute["Eva Schneider"], "BE")]:
-        if "user_ids" in einheiten[einheit]._fields:
-            einheiten[einheit].user_ids = [(4, user.id)]
-    # Teams: wer ein Mandat betreut
+    # Teams: wer die Mandate einer Verwaltung betreut und sieht
     teams = {}
     if "atrion.team" in env:
         Team = env["atrion.team"].with_context(active_test=False)
@@ -130,10 +126,13 @@ if "atrion.mandate" in env:
                 ("ZH-L", "Team Zürichsee", "STW", leute["Jutta Musterfrau"], admin, "+41 44 000 10 20"),
                 ("BE-M", "Team Bern", "BE", leute["Eva Schneider"], leute["Eva Schneider"], "+41 31 000 10 30")]:
             team = Team.search([("code", "=", code)], limit=1) or Team.create({
-                "code": code, "name": name, "responsible_user_id": verantwortlich.id,
-                "clerk_user_id": sachbearbeitung.id, "member_ids": [(6, 0, (verantwortlich | sachbearbeitung).ids)],
+                "code": code, "name": name,
                 "phone": telefon, "email": f"{code.lower()}@project-atrion.example.ch",
                 "management_unit_ids": [(6, 0, einheiten[einheit].ids)]})
+            for user, rolle in {sachbearbeitung: "clerk", verantwortlich: "responsible"}.items():
+                if user not in team.user_ids:
+                    env["atrion.team.member"].create({"team_id": team.id, "user_id": user.id,
+                                                      "role_id": env.ref(f"atrion_base.master_team_role_{rolle}").id})
             teams[code] = team
     # Rechte: Max ist atrion Administrator, Jutta atrion User
     leute["Jutta Musterfrau"].group_ids = [(4, env.ref("atrion_base.group_user").id)]
@@ -195,8 +194,8 @@ if "atrion.mandate" in env:
         uuid = op("mandate.create", {"number": nummer, "type": typ, "date_start": start,
                                      "management_unit": einheiten[einheit].id, "legal_owner": owner})["id"]
         rec = Mandat.search([("atrion_uuid", "=", uuid)])
-        if team in teams and "team_id" in rec._fields:
-            rec.team_id = teams[team]
+        if team in teams:
+            rec.team_ids = teams[team]
         if status in ("active", "terminated", "archived"):
             op("mandate.activate", {"id": rec.atrion_uuid})
         if status in ("terminated", "archived"):

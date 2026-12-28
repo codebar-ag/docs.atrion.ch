@@ -44,7 +44,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `name` | string |  | Name. Nur für eine neue Person oder Firma ohne contact_id (der Name des neuen Kontakts). Eine Person oder Firma trägt den Namen ihres Kontakts; der Name einer Gemeinschaft wird aus ihren aktuellen Mitgliedern und ihrer Art gebildet und kann nicht angegeben werden. |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |

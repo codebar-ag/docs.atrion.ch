@@ -35,4 +35,4 @@ Legt eine Mitgliedschaft an. Mit dry_run wird nur geprüft, und alle Fehler komm
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `party` | Wert: Id oder Code | ja | Partei |
 | `role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rolle: Id oder Code von atrion.master.membership.role; Standard member. |
-| `share` | number |  | Bruchteil zwischen 0 und 1, zum Beispiel eine Miteigentumsquote. |
+| `share` | object oder null |  | Anteil als Bruch wie im Grundbuch, z. B. 1/3 oder 50/1000; höchstens das Ganze, 1/1. |

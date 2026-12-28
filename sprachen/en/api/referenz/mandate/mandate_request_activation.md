@@ -1,0 +1,25 @@
+---
+description: "atrion API mandate_request_activation (POST /mandates/{id}/request_activation): Asks the administrators responsible for its teams, otherwise every one, to …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# mandate_request_activation
+
+`POST /api/atrion/v1/mandates/{id}/request_activation`
+
+Asks the administrators responsible for its teams, otherwise every one, to check and activate a mandate in draft: a to-do for each. One request per person at a time.
+
+| Property | Value |
+|---|---|
+| MCP tool | `mandate_request_activation` |
+| Right | atrion User |
+| Type | writing |
+| Operation | `mandate.request_activation` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `id` | path | yes | Id of the record. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |

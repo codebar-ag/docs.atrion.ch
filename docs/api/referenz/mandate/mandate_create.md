@@ -33,7 +33,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `legal_owner` | object |  | Wem die Liegenschaft gehört, immer eine Partei: genau eines von party (eine Person, Firma oder Gemeinschaft) und contact, der für seine eigene Personen- oder Firmenpartei steht (gefunden oder angelegt). Eine spätere Änderung wird im Verlauf festgehalten. |
 | `legal_owner.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |
@@ -60,7 +60,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
 | `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Ändert nur im Entwurf. |
-| `team` | Wert: Id oder Code |  | Team, das das Mandat betreut: Id von atrion.team. |
+| `teams` | Liste von Wert: Id oder Code |  | Teams, die das Mandat betreuen, neben denen seiner Verwaltung; ihre Mitglieder sehen es. Die ganze Liste der Ids; einzeln: team.attach und team.detach. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Warum das Mandat endet: Id oder Code von atrion.master.termination.reason; beim Anlegen nur zusammen mit date_end. |
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) | ja | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
 | `vat_liable` | boolean |  | Die Buchhaltung des Mandats ist für die Mehrwertsteuer registriert (mit vat_number). |

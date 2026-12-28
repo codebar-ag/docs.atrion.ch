@@ -55,4 +55,4 @@ Ends an ownership on a day with a reason, for a sale or an inheritance, optional
 | `successor.owner.party.name` | string |  | Name; for a community composed from the members when left out. |
 | `successor.owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `successor.owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
-| `successor.share` | number or null |  | Share; default the ended share. |
+| `successor.share` | object or null |  | Share as a fraction; default the ended share. |

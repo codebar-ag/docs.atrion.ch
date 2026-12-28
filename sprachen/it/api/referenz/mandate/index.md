@@ -15,5 +15,6 @@ Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita
 [**mandate_activate** `POST /mandates/{id}/activate` Attiva un mandato in bozza dopo aver verificato i suoi dati di base (nome, indirizzo, inizio).](mandate_activate.md)
 [**mandate_archive** `POST /mandates/{id}/archive` Archivia un mandato.](mandate_archive.md)
 [**mandate_reactivate** `POST /mandates/{id}/reactivate` Ritira una disdetta, o riporta attivo un mandato archiviato.](mandate_reactivate.md)
+[**mandate_request_activation** `POST /mandates/{id}/request_activation` Chiede agli amministratori responsabili dei suoi team, altrimenti a tutti, di verificare e attivare un mandato in bozza: un'attività per ciascuno.](mandate_request_activation.md)
 [**mandate_terminate** `POST /mandates/{id}/terminate` Disdice un mandato attivo: resta attivo fino a date_end.](mandate_terminate.md)
 </div>

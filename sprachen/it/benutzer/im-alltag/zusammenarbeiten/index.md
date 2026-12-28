@@ -7,7 +7,7 @@ description: "Messaggi, attività, allegati e messaggi diretti: lavorare con alt
 Messaggi, attività, allegati e messaggi diretti.
 
 <div class="atrion-karten" markdown>
-[**App atrion Feedback** Segnalare un problema o un desiderio con un'immagine, direttamente da atrion.](atrion_feedback.md)
+[**App Feedback** Segnalare un problema o un desiderio con un'immagine, direttamente da atrion.](feedback_widget.md)
 [**Messaggi e note** Scrivere messaggi su un record o tenere note interne.](chatter.md)
 [**Pianificare attività** Pianificare un compito con scadenza su un record.](aktivitaeten.md)
 [**Seguire record** Essere avvisati di modifiche e messaggi su un record.](folgen.md)

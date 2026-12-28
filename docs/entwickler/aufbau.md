@@ -52,7 +52,7 @@ flowchart TB
 | `atrion_inbox` | Eingang: Dokumente lesen, zuordnen und ablegen. |
 | `atrion_privacy` | Auskunft, Berichtigung und Löschung nach Datenschutzgesetz, Adress- und Geburtstagslisten. |
 | `atrion_setup` | Der Befehl `odoo atrion_setup`: richtet eine Instanz aus Umgebungsvariablen ein. |
-| `atrion_theme`, `atrion_feedback` | Erscheinungsbild und Rückmeldungen aus der Oberfläche. |
+| `atrion_theme`, `feedback_widget` | Erscheinungsbild und Rückmeldungen aus der Oberfläche. |
 
 Jedes Bereichsmodul hängt nur vom vorherigen ab und kennt keine Modelle eines späteren Bereichs. Die technischen Namen tragen deshalb ihren Bereich: XML-IDs wie `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` oder `atrion_mandates.view_mandate_form`, Python-Importe wie `odoo.addons.atrion_base.operations`. Die Modelle behalten ihre Namen (`atrion.mandate`, `atrion.party` …).
 

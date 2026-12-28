@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corrige le montant, les dates ou la remarque d'un cautionnement mal saisi, avec …"
+description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corrige le montant, les dates, le motif de fin ou la note d'un cautionnement mal …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/co
 
 `POST /api/atrion/v1/lease_guarantees/{id}/correct`
 
-Corrige le montant, les dates ou la remarque d'un cautionnement mal saisi, avec une note obligatoire. Pour une autre caution, terminer celui-ci et en créer un nouveau.
+Corrige le montant, les dates, le motif de fin ou la note d'un cautionnement mal saisi, avec une note obligatoire. Pour une autre caution, terminer celui-ci et en créer un nouveau.
 
 | Propriété | Valeur |
 |---|---|
@@ -32,4 +32,5 @@ Corrige le montant, les dates ou la remarque d'un cautionnement mal saisi, avec 
 | `correction_note` | string | oui | Pourquoi la correction est faite. |
 | `date_end` | date ou null |  | Dernier jour corrigé ; null le rouvre. |
 | `date_start` | date |  | Premier jour corrigé. |
+| `end_reason` | Valeur : id ou code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) ou null |  | Motif de fin corrigé. |
 | `note` | string ou null |  | Remarque corrigée ; null la supprime. |

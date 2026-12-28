@@ -44,5 +44,4 @@ Crée une gérance. Avec dry_run, la requête vérifie seulement et renvoie tout
 | `letterhead_window` | string: `right`, `left` |  | Côté de la fenêtre des enveloppes ; SN 010130 autorise les deux. |
 | `name` | string | oui | Nom |
 | `sequence` | integer |  | Séquence |
-| `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance. |
-| `users` | Liste de Valeur : id ou code |  | Les atrion User qui voient les mandats de cette gérance. |
+| `teams` | Liste de Valeur : id ou code |  | Les équipes qui travaillent pour cette gérance ; leurs membres voient ses mandats. |

@@ -33,4 +33,4 @@ Ends a membership on a date with a reason, optionally with a successor. The memb
 | `successor` | object |  | Who takes over from the day after date_end. Needed when the party would otherwise fall below its minimum: every party keeps at least one member, a community as many as its kind asks for. |
 | `successor.contact_id` | uuid | yes | Id of the contact who takes over. |
 | `successor.role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Role: id or code; default the role of the ended membership. |
-| `successor.share` | number or null |  | Share 0 to 1. |
+| `successor.share` | object or null |  | Share as a fraction as in the land register, e.g. 1/3 or 50/1000; at most the whole, 1/1. |

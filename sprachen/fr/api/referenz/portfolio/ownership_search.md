@@ -27,4 +27,4 @@ Recherche les propriétés par filtre, texte libre et tri. Renvoie une page et u
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : uniquement la propriété de ce jour, p. ex. à qui appartenait l'immeuble le 1er janvier. |
 
-**Filtres :** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

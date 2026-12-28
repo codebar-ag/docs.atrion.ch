@@ -32,4 +32,6 @@ Corrige la part, les dates ou le motif de fin d'une propriété d'objet saisie d
 | `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
 | `date_start` | date |  | Début corrigé. |
 | `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
-| `share` | number |  | Part corrigée. |
+| `share` | object |  | Part corrigée sous forme de fraction. |
+| `share.denominator` | integer | oui | Nombre du bas, p. ex. 3. |
+| `share.numerator` | integer | oui | Nombre du haut, p. ex. 1. |

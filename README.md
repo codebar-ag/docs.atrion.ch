@@ -94,7 +94,7 @@ Mit dem lokalen Docker-Setup von core.atrion.ch geht es auch ohne eigenen Odoo-C
 
 ```bash
 docker exec core-docs-odoo-1 odoo -d odoo_atrion_docs --without-demo=all --load-language=de_CH,en_GB,fr_CH,it_IT \
-  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,atrion_feedback,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
+  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,feedback_widget,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
   --stop-after-init --no-http --http-port 8099
 ```
 

@@ -29,6 +29,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - If someone moves into or out of a flat share, change the members of the [party](../kontakte-und-parteien/parteien.md) with the date. The lease stays the same.
 - Members of a community are jointly liable. If something else was agreed, untick **Joint liability** in the draft.
 - Whoever is liable as a tenant cannot also guarantee.
+- **End** ends a guarantee on a day with the reason, for example because the lessor releases it; it stays in the history. You correct amount, dates or reason with **Correct** and a note.
 - If the tenant of the main lease changes, the linked leases go along. If you remove one from the list, it keeps its tenant and is no longer linked.
 - Letters and invoices go to the address of the tenant. Under **Letters to** and **Invoices to** you choose the unit or a contact instead.
-- Through the interface: `lease_change_tenant` and `lease_guarantee_create`.
+- Through the interface: `lease_change_tenant`, `lease_guarantee_create` and `lease_guarantee_end`.

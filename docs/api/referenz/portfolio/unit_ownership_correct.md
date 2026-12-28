@@ -32,4 +32,6 @@ Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums a
 | `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
 | `date_start` | date |  | Korrigierter Beginn. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
-| `share` | number |  | Korrigierter Anteil. |
+| `share` | object |  | Korrigierter Anteil als Bruch. |
+| `share.denominator` | integer | ja | Untere Zahl, z. B. 3. |
+| `share.numerator` | integer | ja | Obere Zahl, z. B. 1. |

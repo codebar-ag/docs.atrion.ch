@@ -44,7 +44,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `members` | Elenco di object |  | Membri di una nuova comunione. |
 | `name` | string |  | Nome. Solo per una nuova persona o azienda senza contact_id (il nome del nuovo contatto). Una persona o azienda porta il nome del suo contatto; il nome di una comunione è formato dai suoi membri attuali e dal suo tipo e non può essere indicato. |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |

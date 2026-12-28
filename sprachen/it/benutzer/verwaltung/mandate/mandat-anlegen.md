@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri Amministrazione › Mandati › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), il **Team** che segue il mandato. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
+2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), i **Team** che seguono il mandato oltre a quelli della sua amministrazione; i loro membri lo vedono. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
 
     ![Sotto Dati di base scegli tipo di mandato, amministrazione e team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 

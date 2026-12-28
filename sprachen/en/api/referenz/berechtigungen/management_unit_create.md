@@ -44,5 +44,4 @@ Creates a management unit. With dry_run it only checks and returns all errors.
 | `letterhead_window` | string: `right`, `left` |  | Side of the window of the envelopes; SN 010130 allows both. |
 | `name` | string | yes | Name |
 | `sequence` | integer |  | Sequence |
-| `teams` | List of Value: id or code |  | The teams that work for this management unit. |
-| `users` | List of Value: id or code |  | atrion Users who see the mandates of this management unit. |
+| `teams` | List of Value: id or code |  | The teams that work for this unit; their members see its mandates. |

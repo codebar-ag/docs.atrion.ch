@@ -41,7 +41,7 @@ SEITEN = [
         "en": ("Contacts, addresses and relations", "People and companies with their further addresses and the relations between them, for example a deputyship."),
         "fr": ("Contacts, adresses et relations", "Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle."),
         "it": ("Contatti, indirizzi e relazioni", "Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.")}),
-    ("berechtigungen", ["management_unit", "team", "atrion_user"], {
+    ("berechtigungen", ["management_unit", "team", "team_member", "atrion_user"], {
         "de": ("Verwaltungen, Teams und Benutzer",
                "Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen)."),
         "en": ("Management units, teams and users",
@@ -88,6 +88,11 @@ SEITEN = [
         "en": ("Inbox", "Put documents into the inbox, check, file and take them back, and the rules per document type."),
         "fr": ("Entrée", "Déposer des documents dans l'entrée, les vérifier, les classer et les reprendre, avec les règles par type de document."),
         "it": ("Posta in arrivo", "Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli, con le regole per tipo di documento.")}),
+    ("datenqualitaet", ["quality_check", "quality_finding"], {
+        "de": ("Datenqualität", "Datenprüfungen ausführen und ihre Befunde lesen, übernehmen oder verwerfen."),
+        "en": ("Data quality", "Run data checks and read, take or dismiss their findings."),
+        "fr": ("Qualité des données", "Exécuter les contrôles des données et lire, reprendre ou écarter leurs constats."),
+        "it": ("Qualità dei dati", "Eseguire i controlli dei dati e leggere, accettare o scartare i loro risultati.")}),
     ("datenschutz", ["privacy_request"], {
         "de": ("Datenschutz", "Begehren betroffener Personen erfassen, prüfen, beantworten und abschliessen."),
         "en": ("Data protection", "Record, check, answer and complete the requests of data subjects."),

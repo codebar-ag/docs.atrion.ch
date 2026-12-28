@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corregge importo, date o nota di una fideiussione registrata male, con una nota …"
+description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corregge importo, date, motivo della fine o nota di una fideiussione registrata in …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/co
 
 `POST /api/atrion/v1/lease_guarantees/{id}/correct`
 
-Corregge importo, date o nota di una fideiussione registrata male, con una nota obbligatoria. Per un altro fideiussore terminare questa e crearne una nuova.
+Corregge importo, date, motivo della fine o nota di una fideiussione registrata in modo errato, con una nota obbligatoria. Per un altro fideiussore terminare questa e crearne una nuova.
 
 | Proprietà | Valore |
 |---|---|
@@ -32,4 +32,5 @@ Corregge importo, date o nota di una fideiussione registrata male, con una nota 
 | `correction_note` | string | sì | Perché viene corretto. |
 | `date_end` | date o null |  | Ultimo giorno corretto; null lo riapre. |
 | `date_start` | date |  | Primo giorno corretto. |
+| `end_reason` | Valore: id o codice (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) o null |  | Motivo della fine corretto. |
 | `note` | string o null |  | Nota corretta; null la rimuove. |

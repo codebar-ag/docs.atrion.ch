@@ -7,7 +7,7 @@ description: "Messages, activities, attachments and direct messages: working tog
 Messages, activities, attachments and direct messages.
 
 <div class="atrion-karten" markdown>
-[**atrion Feedback app** Report a problem or a wish with a picture, straight from atrion.](atrion_feedback.md)
+[**Feedback app** Report a problem or a wish with a picture, straight from atrion.](feedback_widget.md)
 [**Messages and notes** Write messages on a record or keep internal notes.](chatter.md)
 [**Scheduling activities** Schedule a task with a due date on a record.](aktivitaeten.md)
 [**Following records** Get notified about changes and messages on a record.](folgen.md)

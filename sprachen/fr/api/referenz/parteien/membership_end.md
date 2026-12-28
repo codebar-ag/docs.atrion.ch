@@ -33,4 +33,4 @@ Termine une affiliation à une date avec un motif, éventuellement avec un succe
 | `successor` | object |  | Qui reprend dès le lendemain de date_end. Nécessaire lorsque la partie passerait sinon sous son minimum : chaque partie garde au moins un membre, une communauté autant que son type le demande. |
 | `successor.contact_id` | uuid | oui | Id du contact qui reprend. |
 | `successor.role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle : id ou code ; par défaut le rôle de l'affiliation terminée. |
-| `successor.share` | number ou null |  | Part de 0 à 1. |
+| `successor.share` | object ou null |  | Part sous forme de fraction comme au registre foncier, p. ex. 1/3 ou 50/1000 ; au plus le tout, 1/1. |

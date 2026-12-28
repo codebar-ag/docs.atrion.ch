@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role. Only **atrion 
 
     ![Open Management › Mandates › Management units](../../../assets/screenshots/verwaltungen/01-liste.png)
 
-2. Open a management unit. You see name, code, address, the management company, in the **Users** and **Teams** tabs who works for it and, in the **Translations** tab, the name in all languages.
+2. Open a management unit. You see name, code, address, the management company, in the **Teams** tab who works for it and, in the **Translations** tab, the name in all languages.
 
     ![Open a management unit](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 

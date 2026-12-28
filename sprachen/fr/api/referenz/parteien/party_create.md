@@ -44,7 +44,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `name` | string |  | Nom. Uniquement pour une nouvelle personne ou entreprise sans contact_id (le nom du nouveau contact). Une personne ou entreprise porte le nom de son contact ; le nom d'une communauté est formé de ses membres actuels et de son type et ne peut pas être indiqué. |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |

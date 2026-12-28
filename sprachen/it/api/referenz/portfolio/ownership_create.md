@@ -58,4 +58,6 @@ Crea una proprietà. Con dry_run verifica soltanto e restituisce tutti gli error
 | `owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `property` | Valore: id o codice | sì | Immobile posseduto: il suo id. |
-| `share` | number | sì | Quota come frazione superiore a 0 fino a 1, p. es. 0.5; ogni giorno la somma delle quote è al massimo 1. |
+| `share` | object | sì | Quota come frazione come nel registro fondiario, per es. 1/3; in ogni giorno la somma delle quote non supera l'intero. |
+| `share.denominator` | integer | sì | Numero in basso, per es. 3. |
+| `share.numerator` | integer | sì | Numero in alto, per es. 1. |

@@ -55,4 +55,4 @@ Termine une propriété à un jour donné avec un motif, pour une vente ou une s
 | `successor.owner.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
 | `successor.owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `successor.owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
-| `successor.share` | number ou null |  | Part ; par défaut la part terminée. |
+| `successor.share` | object ou null |  | Part sous forme de fraction ; par défaut la part terminée. |

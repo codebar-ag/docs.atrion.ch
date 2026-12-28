@@ -31,6 +31,7 @@ Legt eine Bürgschaft eines Mietvertrags an. Mit dry_run wird nur geprüft, und 
 | `amount` | number |  | Bis zu welchem Betrag in CHF; 0, wenn kein Betrag vereinbart ist. |
 | `date_end` | date |  | Letzter Tag; null, solange offen. |
 | `date_start` | date |  | Erster Tag; Standard der Beginn des Mietvertrags. |
+| `end_reason` | Wert: Id oder Code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) |  | Warum sie endet oder geendet hat: Id oder Code aus atrion.master.guarantee.end.reason; mit date_end ist der Standard agreed. |
 | `guarantor` | object | ja | Wer bürgt: genau eines von party (eine bestehende über die Id oder die Daten einer neuen) und contact, der für seine eigene Partei steht. Weder die Mietpartei noch eines ihrer solidarisch haftenden Mitglieder. |
 | `guarantor.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
 | `guarantor.contact.allow_duplicate` | boolean |  | Auch anlegen, wenn ein Kontakt mit demselben Namen besteht. |

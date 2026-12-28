@@ -8,7 +8,7 @@ description: "atrion API gwr_missing (POST /op/gwr.missing): Die Prüfliste der 
 
 `POST /api/atrion/v1/op/gwr.missing`
 
-Die Prüfliste der fehlenden GWR-Kennungen: Gebäude ohne EGID und Objekte ohne EWID (wo ihre Art eine hat) von Liegenschaften im Entwurf oder aktiv, je mit ihrem offenen Vorschlag aus building.gwr_lookup oder unit.gwr_suggest. Einen Vorschlag mit gwr.take übernehmen, mit gwr.dismiss verwerfen.
+Die Prüfliste fehlender GWR-Ids: Gebäude ohne EGID und Objekte ohne EWID (wo ihre Art eine hat) von Liegenschaften im Entwurf oder aktiv, je mit dem offenen Vorschlag aus building.gwr_lookup oder unit.gwr_suggest. Einen Vorschlag übernimmt gwr.take, quality_finding.ignore verwirft ihn.
 
 | Eigenschaft | Wert |
 |---|---|

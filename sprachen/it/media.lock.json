@@ -1037,15 +1037,6 @@
     "screenshots": {
       "01-liste.png": "b5e7218cfec7ddf67c19e8fb537798837c220a31a275e5d35287da69824b63fa",
       "02-benutzer.png": "7d47f7da34f81a43124eac401548b132fca9ba34a837f96f14cee079e7d412a8"
-    },
-    "video": {
-      "datei": "personen-einer-verwaltung.mp4",
-      "eingabe": "2e513ce79f87d2958e1ff2794d84622db82c352a51d8b6a96c88981c2123ec83",
-      "sha256": "e08f5fb654d3778b9f27242b8b7a02c61835e9cfb60e511df3178eb35d0881ce"
-    },
-    "vimeo": {
-      "id": "1255250961",
-      "sha256": "e08f5fb654d3778b9f27242b8b7a02c61835e9cfb60e511df3178eb35d0881ce"
     }
   },
   "posteingang": {
@@ -1242,15 +1233,6 @@
     "screenshots": {
       "01-liste.png": "8c4816b30836e6a030906fb8ea7bff33f00efddf871f3f5a548f1e02fc4f0d23",
       "02-formular.png": "e1ad113f423557682df08f885eeebd0f34b97cb765cdba1abc87f483f75e1959"
-    },
-    "video": {
-      "datei": "team-anlegen.mp4",
-      "eingabe": "a1d20b55f5da8cb38d701d77d0c73565404a432c24139fc4e9adafd744d382be",
-      "sha256": "aacb112d519f6be41900af3d20d3d59d8dbde95a1ffcb8d46c9250c0a8d12ca5"
-    },
-    "vimeo": {
-      "id": "1255251056",
-      "sha256": "aacb112d519f6be41900af3d20d3d59d8dbde95a1ffcb8d46c9250c0a8d12ca5"
     }
   },
   "uebersicht": {
@@ -1321,15 +1303,6 @@
     "screenshots": {
       "01-liste.png": "dd1ebb18d890546564ba53696fae4438d18d35125fc806076f8a5e7980c76b0b",
       "02-verwaltungen.png": "bf6b58292d427713fa2231ac4e0d1557d10d2fd121c71f368001861777ebba21"
-    },
-    "video": {
-      "datei": "verwaltungen-einer-person.mp4",
-      "eingabe": "c69f129b399cf3cfb7b5ef14097980a8acfa54af377fce90c70d2d8eaabcf6e8",
-      "sha256": "ef9349903bf225efb3ec1d6bd31fff6c029c4732c1fdf59f610789843f77699f"
-    },
-    "vimeo": {
-      "id": "1255250986",
-      "sha256": "ef9349903bf225efb3ec1d6bd31fff6c029c4732c1fdf59f610789843f77699f"
     }
   },
   "vorpruefung": {

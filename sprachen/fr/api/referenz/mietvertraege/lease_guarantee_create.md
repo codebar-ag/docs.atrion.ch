@@ -31,6 +31,7 @@ Crée un cautionnement d'un bail. Avec dry_run, la requête vérifie seulement e
 | `amount` | number |  | Jusqu'à quel montant en CHF ; 0 si aucun montant n'est convenu. |
 | `date_end` | date |  | Dernier jour ; null tant qu'il est ouvert. |
 | `date_start` | date |  | Premier jour ; par défaut le début du bail. |
+| `end_reason` | Valeur : id ou code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) |  | Pourquoi il prend ou a pris fin : id ou code de atrion.master.guarantee.end.reason ; avec date_end, par défaut agreed. |
 | `guarantor` | object | oui | Qui se porte caution : exactement l'un de party (un existant par id ou les données d'un nouveau) et contact, qui représente sa propre partie. Ni le locataire ni l'un de ses membres solidairement responsables. |
 | `guarantor.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `guarantor.contact.allow_duplicate` | boolean |  | Créer même si un contact portant le même nom existe. |

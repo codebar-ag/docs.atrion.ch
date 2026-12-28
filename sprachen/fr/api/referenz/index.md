@@ -18,6 +18,7 @@ Toutes les opérations de l'API REST, par domaine. Chaque opération existe auss
 [**Comptabilité** Lire les factures, écritures et paiements d'un mandat, avec les soldes et les postes ouverts.](buchhaltung/index.md)
 [**Documents et modèles** Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles.](dokumente/index.md)
 [**Entrée** Déposer des documents dans l'entrée, les vérifier, les classer et les reprendre, avec les règles par type de document.](eingang/index.md)
+[**Qualité des données** Exécuter les contrôles des données et lire, reprendre ou écarter leurs constats.](datenqualitaet/index.md)
 [**Protection des données** Saisir, vérifier, traiter et clôturer les demandes des personnes concernées.](datenschutz/index.md)
 [**IA** Les fournisseurs d'IA, leurs utilisations et la consommation de jetons.](ki/index.md)
 [**Kai** Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, avec les sources.](kai/index.md)

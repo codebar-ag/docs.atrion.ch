@@ -32,4 +32,6 @@ Corregge quota, date o motivo della fine di una proprietà di un oggetto registr
 | `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
 | `date_start` | date |  | Inizio corretto. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
-| `share` | number |  | Quota corretta. |
+| `share` | object |  | Quota corretta come frazione. |
+| `share.denominator` | integer | sì | Numero in basso, per es. 3. |
+| `share.numerator` | integer | sì | Numero in alto, per es. 1. |

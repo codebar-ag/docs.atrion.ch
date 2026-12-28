@@ -55,4 +55,4 @@ Termina una proprietà in un giorno con un motivo, per una vendita o una success
 | `successor.owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
 | `successor.owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `successor.owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
-| `successor.share` | number o null |  | Quota; per default la quota terminata. |
+| `successor.share` | object o null |  | Quota come frazione; predefinita la quota terminata. |

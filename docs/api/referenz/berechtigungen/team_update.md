@@ -29,15 +29,12 @@ description: "atrion API team_update (PATCH /teams/{id}): Ändert Felder des Tea
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `clerk_user` | Wert: Id oder Code |  | Sachbearbeitung |
 | `code` | string |  | Fester Kurzschlüssel des Teams, z. B. seine Nummer in Rimo (``verwgebiet``). |
 | `email` | string |  | E-Mail |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `management_units` | Liste von Wert: Id oder Code |  | Die Verwaltungen, für die das Team arbeitet. |
-| `members` | Liste von Wert: Id oder Code |  | Mitglieder |
+| `management_units` | Liste von Wert: Id oder Code |  | Das Team arbeitet für jedes Mandat dieser Verwaltungen. |
 | `name` | string |  | Name |
 | `phone` | string |  | Telefon |
-| `responsible_user` | Wert: Id oder Code |  | Verantwortung |
 | `sequence` | integer |  | Reihenfolge |

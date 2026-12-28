@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Met fin à un cautionnement à un jour donné."
+description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Met fin à un cautionnement à une date, avec un motif."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): 
 
 `POST /api/atrion/v1/lease_guarantees/{id}/end`
 
-Met fin à un cautionnement à un jour donné. Il reste dans l'historique du bail.
+Met fin à un cautionnement à une date, avec un motif. Il reste dans l'historique du bail.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,3 +29,4 @@ Met fin à un cautionnement à un jour donné. Il reste dans l'historique du bai
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `date_end` | date | oui | Dernier jour du cautionnement. |
+| `end_reason` | Valeur : id ou code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) | oui | Pourquoi il prend fin : id ou code, p. ex. released ou lease_ended. |

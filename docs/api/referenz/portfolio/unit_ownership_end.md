@@ -55,4 +55,4 @@ Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentu
 | `successor.owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `successor.owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `successor.owner_occupied` | boolean |  | Der neue Eigentümer wohnt selbst im Objekt. |
-| `successor.share` | number oder null |  | Anteil; Standard der beendete Anteil. |
+| `successor.share` | object oder null |  | Anteil als Bruch; Standard ist der beendete Anteil. |

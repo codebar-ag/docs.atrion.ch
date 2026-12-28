@@ -52,7 +52,7 @@ flowchart TB
 | `atrion_inbox` | Posta in arrivo: leggere, assegnare e archiviare i documenti. |
 | `atrion_privacy` | Informazione, rettifica e cancellazione secondo la legge sulla protezione dei dati, elenchi di indirizzi e compleanni. |
 | `atrion_setup` | Il comando `odoo atrion_setup`: configura un'istanza a partire da variabili d'ambiente. |
-| `atrion_theme`, `atrion_feedback` | Aspetto, e feedback dall'interfaccia. |
+| `atrion_theme`, `feedback_widget` | Aspetto, e feedback dall'interfaccia. |
 
 Ogni modulo di ambito dipende solo dal precedente e non conosce nessun modello di un ambito successivo. I nomi tecnici portano quindi il loro ambito: ID XML come `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` o `atrion_mandates.view_mandate_form`, import Python come `odoo.addons.atrion_base.operations`. I modelli mantengono i loro nomi (`atrion.mandate`, `atrion.party` …).
 

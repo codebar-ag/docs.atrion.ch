@@ -58,4 +58,6 @@ Crée une propriété. Avec dry_run, la requête vérifie seulement et renvoie t
 | `owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `property` | Valeur : id ou code | oui | Immeuble détenu : son id. |
-| `share` | number | oui | Part sous forme de fraction supérieure à 0 jusqu'à 1, p. ex. 0.5 ; chaque jour, la somme des parts est au plus 1. |
+| `share` | object | oui | Part sous forme de fraction comme au registre foncier, p. ex. 1/3 ; chaque jour, le total des parts ne dépasse pas le tout. |
+| `share.denominator` | integer | oui | Nombre du bas, p. ex. 3. |
+| `share.numerator` | integer | oui | Nombre du haut, p. ex. 1. |

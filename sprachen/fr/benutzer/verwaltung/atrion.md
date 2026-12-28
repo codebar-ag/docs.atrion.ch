@@ -16,7 +16,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 | App sur la page d'accueil | Ce qu'elle contient |
 |---|---|
 | **Gérance** | **Vue d'ensemble** (l'app s'ouvre dessus), **Mandats** (gérances et mandats), **Parc immobilier** (immeubles, bâtiments, objets), **Baux**, **PPE** (immeubles en PPE et propriétaires des objets), **Contacts** (contacts et parties) et **Paramètres** |
-| **Autorisations** | Qui voit quoi, les équipes, et quelles personnes travaillent pour quelle gérance ; uniquement pour atrion Administrator |
+| **Autorisations** | Qui voit quoi, les équipes, leurs membres et les mandats dont elles s'occupent ; uniquement pour atrion Administrator |
 | **Données de base** | Les listes de sélection pour les contacts, les mandats, les parties et le parc immobilier, par ordre alphabétique, et sous **Registres** les répertoires officiels de la Suisse |
 
 ## Installation

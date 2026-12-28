@@ -1,14 +1,14 @@
 ---
-description: "L'app Autorizzazioni in atrion: creare team e decidere quali persone lavorano per quale amministrazione e ne vedono i mandati."
+description: "L'app Autorizzazioni in atrion: creare team, aggiungere persone con il loro ruolo e definire quali mandati un team segue e quindi vede."
 ---
 
 # Autorizzazioni
 
-L'app **Autorizzazioni** fa parte di atrion ed è aperta solo ad atrion Administrator. Qui crei team e decidi chi lavora per quale amministrazione e quindi vede quali mandati.
+L'app **Autorizzazioni** fa parte di atrion ed è aperta solo ad atrion Administrator. I team determinano chi vede quali mandati: una persona è in un team con un ruolo, e il team è assegnato a un'amministrazione o a un mandato.
 
 <div class="atrion-karten" markdown>
-[**Chi vede cosa** Verificare quali mandati una persona vede, segue soltanto o non vede.](wer-sieht-was.md)
-[**Creare un team** Creare un team con responsabile, addetto, membri e amministrazioni.](team-anlegen.md)
-[**Persone di un'amministrazione** Decidere chi lavora per un'amministrazione e ne vede i mandati.](personen-einer-verwaltung.md)
-[**Amministrazioni e team di una persona** Assegnare amministrazioni e team a una persona.](verwaltungen-einer-person.md)
+[**Chi vede cosa** Verificare quali mandati vede una persona e perché.](wer-sieht-was.md)
+[**Creare un team** Creare un team con membri, ruoli, amministrazioni e mandati.](team-anlegen.md)
+[**Chi lavora per un'amministrazione** Assegnare team a un'amministrazione o a un singolo mandato.](personen-einer-verwaltung.md)
+[**Team di una persona** Aggiungere una persona a team e scegliere il suo ruolo.](verwaltungen-einer-person.md)
 </div>

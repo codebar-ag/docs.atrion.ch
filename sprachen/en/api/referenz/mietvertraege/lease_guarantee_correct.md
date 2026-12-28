@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corrects amount, dates or note of a guarantee captured wrongly, with a required note."
+description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Corrects amount, dates, end reason or note of a guarantee captured wrongly, with a …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/co
 
 `POST /api/atrion/v1/lease_guarantees/{id}/correct`
 
-Corrects amount, dates or note of a guarantee captured wrongly, with a required note. For another guarantor end it and create a new one.
+Corrects amount, dates, end reason or note of a guarantee captured wrongly, with a required note. For another guarantor end it and create a new one.
 
 | Property | Value |
 |---|---|
@@ -32,4 +32,5 @@ Corrects amount, dates or note of a guarantee captured wrongly, with a required 
 | `correction_note` | string | yes | Why it is corrected. |
 | `date_end` | date or null |  | Corrected last day; null opens it again. |
 | `date_start` | date |  | Corrected first day. |
+| `end_reason` | Value: id or code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) or null |  | Corrected end reason. |
 | `note` | string or null |  | Corrected note; null removes it. |
