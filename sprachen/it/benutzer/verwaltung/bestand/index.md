@@ -130,7 +130,7 @@ Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restan
 Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta avanti con i pulsanti:
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
-- **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per ogni persona responsabile dei suoi team che è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
+- **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per ogni persona responsabile dei team del mandato e della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
 - **Terminare**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare l'inserimento errato**: solo in bozza e senza registrazioni, con il conto analitico.

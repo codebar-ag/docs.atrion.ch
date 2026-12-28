@@ -8,7 +8,7 @@ Decide which teams work for a management unit or a single mandate and therefore 
 
 ## Who can do this
 
-People with the **atrion Administrator** role.
+Only people with the **atrion Administrator** role attach teams to a management unit. An **atrion User** can also attach teams to a mandate, for the mandates they see.
 
 ## Steps
 
@@ -24,4 +24,5 @@ People with the **atrion Administrator** role.
 
 - Members with the **atrion User** role then see all mandates of the management unit, new ones too, or only the one mandate, from their next page load. In addition they see the mandates in draft they opened themselves.
 - **atrion Administrator** always sees all mandates.
+- If you archive a management unit, its teams still see its mandates. To end that, remove the teams.
 - You can also change the same assignment on the [team](team-anlegen.md). Who is in the team you decide there or [on the person](verwaltungen-einer-person.md).

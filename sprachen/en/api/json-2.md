@@ -12,7 +12,7 @@ Data of atrion changes in three ways only: in the web interface, through the [RE
 
 | Data | Table | `/json/2` | Use instead |
 |---|---|---|---|
-| Everything atrion itself brings: mandates, parties, properties, buildings, units, leases, inbox, AI, settings | all `atrion.*` | refused | REST API, MCP, web interface |
+| Everything atrion itself brings: mandates, parties, properties, buildings, units, leases, inbox, AI, settings, teams and their members | all `atrion.*` | refused | REST API, MCP, web interface |
 | Contacts with their addresses | `res.partner` | refused | REST API, MCP, web interface |
 | Bank accounts of the contacts | `res.partner.bank` | refused | REST API, MCP, web interface |
 | Companies: every mandate has its own | `res.company` | refused | REST API, MCP, web interface |

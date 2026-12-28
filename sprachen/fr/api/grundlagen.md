@@ -47,7 +47,7 @@ Chaque opération a une version. Sans indication, la plus récente s'applique. A
 
 ## ID
 
-REST et MCP désignent chaque enregistrement par un UUID, par exemple `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Cela vaut pour les contacts, adresses, communications, comptes bancaires, parties, affiliations, relations, mandats, immeubles, bâtiments, objets, équipes, utilisateurs, sociétés ainsi que les fournisseurs, utilisations et consommations d'IA : dans les chemins, champs, références, filtres, résultats de l'appel groupé et `candidates` d'un doublon possible. Un nombre à cet endroit est refusé (`422`). Les valeurs des listes de données de base, unités de gestion, pays et registres suisses gardent leur numéro.
+REST et MCP désignent chaque enregistrement par un UUID, par exemple `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. Cela vaut pour les contacts, adresses, communications, comptes bancaires, parties, affiliations, relations, mandats, immeubles, bâtiments, objets, équipes, membres des équipes, utilisateurs, sociétés ainsi que les fournisseurs, utilisations et consommations d'IA : dans les chemins, champs, références, filtres, résultats de l'appel groupé et `candidates` d'un doublon possible. Un nombre à cet endroit est refusé (`422`). Les valeurs des listes de données de base, unités de gestion, pays et registres suisses gardent leur numéro.
 
 Un enregistrement que tu ne peux pas voir et un enregistrement inexistant donnent la même réponse. Un ID ne révèle donc ni combien d'enregistrements existent ni lesquels. L'interface web continue d'afficher les numéros d'Odoo dans ses adresses.
 

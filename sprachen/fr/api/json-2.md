@@ -12,7 +12,7 @@ Les données d'atrion ne changent que par trois voies : l'interface web, l'[API 
 
 | Données | Table | `/json/2` | À la place |
 |---|---|---|---|
-| Tout ce qu'atrion apporte lui-même : mandats, parties, immeubles, bâtiments, objets, baux, entrée, IA, paramètres | toutes les `atrion.*` | refusé | API REST, MCP, interface web |
+| Tout ce qu'atrion apporte lui-même : mandats, parties, immeubles, bâtiments, objets, baux, entrée, IA, paramètres, équipes et leurs membres | toutes les `atrion.*` | refusé | API REST, MCP, interface web |
 | Contacts avec leurs adresses | `res.partner` | refusé | API REST, MCP, interface web |
 | Comptes bancaires des contacts | `res.partner.bank` | refusé | API REST, MCP, interface web |
 | Sociétés : chaque mandat a la sienne | `res.company` | refusé | API REST, MCP, interface web |

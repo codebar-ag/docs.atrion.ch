@@ -8,7 +8,7 @@ Voir ce que les contrôles ont trouvé et régler chaque constat : corriger l'en
 
 ## Qui peut le faire
 
-Les personnes avec le rôle **atrion User**. Elles voient les constats des mandats choisis et les constats sans mandat, par exemple sur un contact.
+Les personnes avec le rôle **atrion User**. Elles voient les constats des mandats qu'elles peuvent voir et les constats sans mandat, par exemple sur un contact.
 
 ## Étapes
 
@@ -28,6 +28,7 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 - **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.
 - Pour traiter plusieurs constats à la fois, cochez-les dans la liste et cliquez en haut sur **Reprendre** ou **Écarter**. atrion indique combien il en a repris ou écartés ; les constats sans proposition restent ouverts.
 - Dans un constat, **Reprendre** est mis en évidence s'il y a une proposition, sinon **Ouvrir l'enregistrement**.
-- La liste s'ouvre avec le filtre **Mes mandats** : les constats des mandats dont vous êtes responsable, gestionnaire ou membre de l'équipe, les constats des mandats sans équipe et les constats sans mandat. Retirez-le avec **×** pour tout voir.
+- La liste s'ouvre avec le filtre **Mes mandats** : les constats des mandats dont s'occupe une de vos équipes, directement ou par la gérance, les constats des mandats sans équipe (leur gérance n'en a pas non plus) et les constats sans mandat. Retirez-le avec **×** pour tout voir.
+- La liste s'ouvre aussi avec le filtre **Mandats choisis** : elle montre les constats des mandats choisis dans le sélecteur de sociétés en haut à droite et les constats sans mandat. Si seule la société de gérance ou toutes les entrées y sont choisies, la liste s'ouvre sans ce filtre. Sans lui, vous voyez les constats de tous les mandats que vous pouvez voir.
 - Les filtres **Actif**, **Écarté** et **Réglé** et les catégories restreignent la liste. Sous **Regrouper par**, vous trouvez **Catégorie**, **Contrôle**, **Problème** et **Mandat**.
 - Les identifiants RegBL manquants des bâtiments et des objets apparaissent ici comme constats du contrôle **Identifiants RegBL manquants**.

@@ -35,6 +35,7 @@ People with the **atrion Administrator** role.
 ## Notes
 
 - The page only shows. You change rights through the teams.
+- The company switcher at the top right does not change what a person may see. A mandate chosen there only sets the filter **Chosen mandates** in lists such as **Mandates**, **Properties**, **Units** or **Findings**; without it the person sees everything from all mandates they may see.
 - As in the [Overview](../../verwaltung/uebersicht.md), the **Active** filter is already set; remove it to check ended and archived mandates too.
 - For a person with the **atrion Administrator** role each management unit shows **Administrator**: they see all mandates.
 - **×** next to **User** in the search takes the person out again so you can set another one.

@@ -27,4 +27,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 ## Hinweise
 
 - Jedes Mandat gehört zu genau einer Verwaltung. Gibt es nur eine, setzt atrion sie bei neuen Mandaten selbst ein.
+- Welche Teams für eine Verwaltung arbeiten, legt atrion Administrator fest, siehe [Wer für eine Verwaltung arbeitet](../../administration/berechtigungen/personen-einer-verwaltung.md). Auch die Teams einer archivierten Verwaltung sehen deren Mandate.
 - Die Verwaltungen gehören zur Organisation deines Unternehmens. Darum stehen sie in der App **Verwaltung** und nicht unter **Stammdaten**.
