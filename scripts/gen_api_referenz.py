@@ -125,7 +125,7 @@ SEITEN = [
         "de": ("Import", "Der Import einer Instanz mit Anfang und Ende und Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf."),
         "en": ("Import", "The import of an instance with start and end, and batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run."),
         "fr": ("Import", "L'import d'une instance avec début et fin, et des appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai."),
-        "it": ("Importazione", "L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.")}),
+        "it": ("Importazione", "L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come esecuzione di prova.")}),
     ("stammdaten", None, {
         "de": ("Stammdaten", "Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen."),
         "en": ("Master data", "The selection lists. Locked lists are only available for reading through REST."),

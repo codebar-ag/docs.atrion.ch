@@ -15,7 +15,7 @@ The audit answers questions from auditors, owners and data protection: who chang
 
 ## Installation
 
-Search for *Audit* under **Apps** and install it. The pre-check installs it as the first module, so that every further installation is logged. The database needs PostgreSQL 19 or newer and its own database role for the audit; the pre-check checks both. If Odoo connects with full database rights, the installation sets up the role itself, otherwise your hosting partner does it.
+The audit is part of every atrion installation, you do not install it separately. The pre-check installs it as the first module, so that every further installation is logged. The database needs PostgreSQL 19 or newer and its own database role for the audit; the pre-check checks both. If Odoo connects with full database rights, the installation sets up the role itself, otherwise your hosting partner does it.
 
 In operation Odoo works with a second role that may only read the log and add to it. Your hosting partner names it in `odoo.conf`, in the section `[audit_trail]`, as `app_role`. The pre-check compares what this role may really do on the log with what is intended, and reports every difference.
 

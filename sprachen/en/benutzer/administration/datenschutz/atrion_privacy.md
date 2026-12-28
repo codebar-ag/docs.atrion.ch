@@ -15,7 +15,7 @@ Every person may find out which data you process about them. The app compiles it
 
 ## Installation
 
-The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md). The app is part of every atrion installation, you do not install it separately.
+The app is part of every atrion installation, you do not install it separately. It builds on the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md).
 
 ## Features
 

@@ -15,7 +15,7 @@ Die App prüft bei jedem Mietvertrag, ob am Ort des Objekts das amtliche Formula
 
 ## Installation
 
-Die App braucht die Apps [Mietverträge](atrion_contracts.md) und [Dokumente](../dokumente/atrion_documents.md). Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Sie baut auf den Apps [Mietverträge](atrion_contracts.md) und [Dokumente](../dokumente/atrion_documents.md) auf.
 
 ## Funktionen
 

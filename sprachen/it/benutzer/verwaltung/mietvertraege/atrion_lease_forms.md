@@ -15,7 +15,7 @@ Per ogni contratto l'app verifica se nel luogo dell'oggetto il modulo ufficiale 
 
 ## Installazione
 
-L'app richiede le app [Contratti di locazione](atrion_contracts.md) e [Documenti](../dokumente/atrion_documents.md). L'app fa parte di ogni installazione di atrion, non la installi separatamente.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Si basa sulle app [Contratti di locazione](atrion_contracts.md) e [Documenti](../dokumente/atrion_documents.md).
 
 ## Funzioni
 

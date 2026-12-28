@@ -36,7 +36,7 @@ flowchart TB
 | `l10n_ch_person`, `l10n_ch_company`, `l10n_ch_address` | Dati personali, dati aziendali e indirizzi svizzeri con i codici ufficiali; senza logica atrion, per ogni istanza Odoo svizzera. |
 | `l10n_ch_locality` | Numeri postali ufficiali (swisstopo), comuni e distretti (UST), confrontati ogni mese; località, cantone e comune seguono il numero postale. Indipendente da atrion. |
 | `l10n_ch_bank_master` | Anagrafica bancaria di SIX, confrontata ogni mese; la banca di un conto bancario deriva dall'IBAN. Indipendente da atrion. |
-| `atrion_base` | Ruoli, amministrazioni, team, il mandato con la sua azienda e chi lo vede, le operazioni e le sessioni di prova. |
+| `atrion_base` | Ruoli, amministrazioni, team, il mandato con la sua azienda e chi lo vede, le operazioni e le sessioni delle esecuzioni di prova. |
 | `atrion_settings` | Impostazioni aziendali in un solo posto: valore predefinito, valore dell'istanza e, dove ha senso, un valore proprio per mandato. |
 | `atrion_master_data` | Gli elenchi di selezione (dati di base) e i registri svizzeri. |
 | `atrion_parties` | Contatti, parti, appartenenze e relazioni. |
@@ -86,4 +86,4 @@ Il [riferimento REST](../api/referenz/index.md) e gli [strumenti MCP](../mcp/wer
 
 ## Importazione
 
-I dati di un sistema precedente arrivano tramite l'API dall'importatore di atrion, un normale client API. Ogni modello aziendale porta chiavi di importazione (`import_source`, `import_internal_key`, `import_reference`) affinché un record resti collegato alla sua origine; atrion stesso non cerca mai tramite esse. Una sessione di prova (`dry_run_session`) tiene insieme una prova in più gruppi. C'è una sola importazione per istanza; atrion ne rifiuta una seconda. atrion non ha esecuzioni di importazione annullabili né un azzeramento di tutti i dati aziendali. I dettagli sono nelle [basi dell'API](../api/grundlagen.md) e nel [modello di dati](datenmodell.md).
+I dati di un sistema precedente arrivano tramite l'API dall'importatore di atrion, un normale client API. Ogni modello aziendale porta chiavi di importazione (`import_source`, `import_internal_key`, `import_reference`) affinché un record resti collegato alla sua origine; atrion stesso non cerca mai tramite esse. Una sessione (`dry_run_session`) tiene insieme un'esecuzione di prova in più gruppi. C'è una sola importazione per istanza; atrion ne rifiuta una seconda. atrion non ha esecuzioni di importazione annullabili né un azzeramento di tutti i dati aziendali. I dettagli sono nelle [basi dell'API](../api/grundlagen.md) e nel [modello di dati](datenmodell.md).

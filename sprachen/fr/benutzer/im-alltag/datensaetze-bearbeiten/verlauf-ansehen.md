@@ -8,13 +8,13 @@ Voir qui a modifié quoi sur un enregistrement et quand, et ce qui lui est arriv
 
 ## Qui peut le faire
 
-Toutes les personnes qui voient l'enregistrement. Tu ne vois que les champs que tu peux aussi lire dans le formulaire. Tous les enregistrements d'atrion ont l'onglet **Historique**, par exemple les mandats, les contacts, les parties, les immeubles et les données de base.
+Toutes les personnes qui voient l'enregistrement. Vous ne voyez que les champs que vous pouvez aussi lire dans le formulaire. Tous les enregistrements d'atrion ont l'onglet **Historique**, par exemple les mandats, les contacts, les parties, les immeubles et les données de base.
 
 ## Étapes
 
-1. Ouvre l'enregistrement et choisis l'onglet **Historique**. La modification la plus récente est en haut. Chaque ligne indique quand et par qui quelque chose a été modifié, par quel **Canal** (par exemple l'interface, l'API ou MCP), quel **Champ** avec **Avant** et **Après**, et sous **Déclenché par** quelle autre opération a provoqué la modification. Les événements comme l'activation d'un mandat figurent aussi dans l'historique.
+1. Ouvrez l'enregistrement et choisissez l'onglet **Historique**. La modification la plus récente est en haut. Chaque ligne indique quand et par qui quelque chose a été modifié, par quel **Canal** (par exemple l'interface, l'API ou MCP), quel **Champ** avec **Avant** et **Après**, et sous **Déclenché par** quelle autre opération a provoqué la modification. Les événements comme l'activation d'un mandat figurent aussi dans l'historique.
 
-    ![Ouvre l'enregistrement et choisis l'onglet Historique](../../../assets/screenshots/verlauf-ansehen/01-verlauf.png)
+    ![Ouvrez l'enregistrement et choisissez l'onglet Historique](../../../assets/screenshots/verlauf-ansehen/01-verlauf.png)
 
 ## Remarques
 

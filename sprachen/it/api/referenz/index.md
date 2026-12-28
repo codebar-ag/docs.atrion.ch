@@ -23,6 +23,6 @@ Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come
 [**IA** I provider di IA, i loro utilizzi e il consumo di token.](ki/index.md)
 [**Kai** Chiedere a Kai e cercare nel sapere sulla gestione immobiliare svizzera, con le fonti.](kai/index.md)
 [**Impostazioni** Leggere, modificare e ripristinare le impostazioni di atrion, anche per un singolo mandato.](einstellungen/index.md)
-[**Importazione** L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.](import/index.md)
+[**Importazione** L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come esecuzione di prova.](import/index.md)
 [**Dati di base** Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten/index.md)
 </div>

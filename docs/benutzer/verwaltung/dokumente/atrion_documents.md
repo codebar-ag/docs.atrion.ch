@@ -15,7 +15,7 @@ Verträge, Pläne, Protokolle und Briefe gehören zu einem Mandat, einer Liegens
 
 ## Installation
 
-Die App braucht Odoo Enterprise mit der App **Dokumente**. Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Darum hat jedes Mandat und jede Liegenschaft einen eigenen Ordner; du musst keinen anlegen. Für das PDF braucht der Server das Programm WeasyPrint; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob es da ist.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Darum hat jedes Mandat und jede Liegenschaft einen eigenen Ordner; du musst keinen anlegen. Für das PDF braucht der Server das Programm WeasyPrint; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob es da ist.
 
 ## Funktionen
 

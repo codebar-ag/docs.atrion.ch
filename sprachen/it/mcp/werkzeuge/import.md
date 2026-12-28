@@ -5,7 +5,7 @@ description: "Strumenti MCP di atrion per Importazione: ogni strumento con tipo,
 
 # Importazione
 
-L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova. I campi di input si trovano sulla pagina REST collegata.
+L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come esecuzione di prova. I campi di input si trovano sulla pagina REST collegata.
 
 | Strumento | Tipo | Diritto | Cosa fa |
 |---|---|---|---|

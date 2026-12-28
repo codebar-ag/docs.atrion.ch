@@ -15,7 +15,7 @@ Toute personne peut savoir quelles données vous traitez à son sujet. L'app les
 
 ## Installation
 
-L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et de l'[API](../../../api/index.md). L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Elle s'appuie sur l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et sur l'[API](../../../api/index.md).
 
 ## Fonctions
 

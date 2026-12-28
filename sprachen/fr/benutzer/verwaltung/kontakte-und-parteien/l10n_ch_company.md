@@ -31,7 +31,7 @@ Ce que l'app apporte :
 - **Numéro du registre du commerce**, par exemple CH-020.3.012.345-6.
 - **Forme juridique** de la liste officielle de 38 formes juridiques avec leur code à quatre chiffres, par exemple la société anonyme (0106). Pour chacune, on voit si elle est inscrite au registre du commerce.
 
-Dans la recherche des contacts, tu trouves une entreprise par son IDE et regroupes par forme juridique.
+Dans la recherche des contacts, vous trouvez une entreprise par son IDE et regroupez par forme juridique.
 
 ## Paramètres
 
