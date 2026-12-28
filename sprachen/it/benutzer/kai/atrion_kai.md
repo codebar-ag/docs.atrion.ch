@@ -28,7 +28,7 @@ Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cam
 
 ## Installazione
 
-L'app fa parte di ogni installazione di atrion, non la installi separatamente. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Poi Kai ha bisogno di due cose, entrambe sotto **Kai › Configurazione**: il file delle conoscenze e un modello. Finché ne manca una, la pagina iniziale indica **Kai non è ancora configurato**.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Il tuo partner di hosting imposta prima la chiave del file delle conoscenze sul server. Perché Kai risponda a due domande contemporaneamente, Odoo ha bisogno lì di `max_cron_threads` di almeno 3. Poi Kai ha bisogno di due cose, entrambe sotto **Kai › Configurazione**: il file delle conoscenze e un modello. Finché ne manca una, la pagina iniziale indica **Kai non è ancora configurato**.
 
 ## Funzioni
 
@@ -44,7 +44,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
 
-Kai risponde in background, una domanda dopo l'altra. Se altre domande precedono la tua, questa aspetta un momento. Puoi lasciare la pagina: la domanda resta e la risposta è lì quando torni. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
+Kai risponde in background, fino a due domande contemporaneamente. Se altre domande precedono la tua, questa aspetta un momento. Puoi lasciare la pagina: la domanda resta e la risposta è lì quando torni. Se atrion non è raggiungibile per un momento, per esempio durante un riavvio, la pagina continua ad aspettare e mostra la risposta appena c'è. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
 
 Di una fonte Kai mostra brevi citazioni, mai il documento intero. Se è pubblicata sul web, un link porta all'originale.
 
@@ -62,12 +62,12 @@ Assistenti IA come Claude possono interrogare Kai tramite [MCP](../../mcp/index.
 | **Contabilità** | Se Kai legge la contabilità, per le persone con un ruolo nella contabilità di Odoo |
 | **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il fornitore addebita ogni ricerca. |
 | **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
-| **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Kai lo usa subito, e quello precedente resta finché non confermi il nuovo. Se atrion non può leggere il nuovo, non cambia nulla. |
-| **Conferma il nuovo file**, **Torna al file precedente** | Compaiono dopo il caricamento. Confermare elimina il file precedente, tornare elimina quello nuovo. |
+| **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Kai lo usa subito, e quello precedente resta finché non confermi il nuovo. atrion controlla prima tutto il file e vi fa una ricerca di prova. Se non riesce, non cambia nulla. |
+| **Conferma il nuovo file**, **Torna al file precedente** | Compaiono dopo il caricamento. Confermare elimina il file precedente, tornare elimina quello nuovo. Entrambi valgono solo per il file che vedi: se nel frattempo qualcuno ne ha caricato un altro, ricarica la pagina e controlla di nuovo. |
 
 **Configurazione** mostra anche quale file delle conoscenze usa Kai: **Preparato** (quando è stato creato), **Formato**, **Modello di embedding** e il numero di **Fonti** e **Passaggi**. Se carichi più file di seguito senza confermare, restano solo l'ultimo nuovo e l'ultimo confermato.
 
-Il file delle conoscenze è cifrato. Senza la chiave sul server non si apre.
+Il file delle conoscenze è cifrato. Senza la chiave sul server non si apre. Se la chiave deve cambiare, conferma prima il nuovo file; solo dopo il tuo partner di hosting cambia la chiave: il file precedente ha ancora bisogno di quella vecchia. Dopo il cambio Kai risponde di nuovo appena è caricato un file con la nuova chiave.
 
 Chi gestisce il server fa lo stesso dalla riga di comando: mostrare lo stato, caricare un file, confermarlo o tornare indietro. Con `--json` il risultato è in formato JSON.
 
@@ -80,7 +80,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Diritti
 
-Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Solo **atrion Administrator** vede la configurazione.
+Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Se ne possono modificare solo il titolo, l'archiviazione e la valutazione di una risposta, anche tramite le interfacce di Odoo. Tutto il resto lo scrive solo Kai. Solo **atrion Administrator** vede la configurazione.
 
 L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 

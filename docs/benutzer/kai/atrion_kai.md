@@ -28,7 +28,7 @@ Neuere und verbindliche Quellen zählen mehr als ältere. Hat sich das Gesetz se
 
 ## Installation
 
-Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Dein Hosting-Partner setzt vorher den Schlüssel der Wissensdatei auf dem Server. Danach braucht Kai zwei Dinge, beide unter **Kai › Konfiguration**: die Wissensdatei und ein Modell. Solange eines davon fehlt, steht auf der Startseite **Kai ist noch nicht eingerichtet**.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Dein Hosting-Partner setzt vorher den Schlüssel der Wissensdatei auf dem Server. Damit Kai zwei Fragen gleichzeitig beantwortet, braucht Odoo dort `max_cron_threads` von mindestens 3. Danach braucht Kai zwei Dinge, beide unter **Kai › Konfiguration**: die Wissensdatei und ein Modell. Solange eines davon fehlt, steht auf der Startseite **Kai ist noch nicht eingerichtet**.
 
 ## Funktionen
 
@@ -44,7 +44,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Kaution**.
 
-Kai antwortet im Hintergrund, eine Frage nach der anderen. Sind vor deiner noch andere Fragen an der Reihe, wartet sie kurz. Du kannst die Seite verlassen: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
+Kai antwortet im Hintergrund, auf bis zu zwei Fragen gleichzeitig. Sind vor deiner noch andere Fragen an der Reihe, wartet sie kurz. Du kannst die Seite verlassen: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Ist atrion kurz nicht erreichbar, zum Beispiel bei einem Neustart, wartet die Seite weiter und zeigt die Antwort, sobald sie da ist. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
 
 Von einer Quelle zeigt Kai kurze Zitate, nie das ganze Dokument. Ist sie im Web veröffentlicht, führt ein Link zum Original.
 
@@ -62,12 +62,12 @@ KI-Assistenten wie Claude können Kai über [MCP](../../mcp/index.md) fragen, mi
 | **Buchhaltung** | Ob Kai die Buchhaltung liest, für Personen mit einer Rolle in der Buchhaltung von Odoo |
 | **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche. |
 | **Kai über MCP** | Ob KI-Assistenten Kai fragen dürfen |
-| **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Kai antwortet sofort damit, die bisherige bleibt, bis du die neue bestätigst. Kann atrion die neue nicht lesen, ändert sich nichts. |
-| **Neue Datei bestätigen**, **Zurück zur bisherigen Datei** | Erscheinen nach dem Laden. Bestätigen löscht die bisherige Datei, zurück löscht die neue. |
+| **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Kai antwortet sofort damit, die bisherige bleibt, bis du die neue bestätigst. atrion prüft sie vorher ganz und sucht probeweise darin. Klappt das nicht, ändert sich nichts. |
+| **Neue Datei bestätigen**, **Zurück zur bisherigen Datei** | Erscheinen nach dem Laden. Bestätigen löscht die bisherige Datei, zurück löscht die neue. Beides gilt nur für die Datei, die du siehst: Hat inzwischen jemand eine andere geladen, lädst du die Seite neu und schaust nochmals. |
 
 Unter **Konfiguration** steht auch, welche Wissensdatei Kai verwendet: **Erstellt** (wann sie erstellt wurde), **Format**, **Embedding-Modell** und die Anzahl **Quellen** und **Stellen**. Lädst du mehrere Dateien nacheinander, ohne zu bestätigen, bleiben nur die letzte neue und die zuletzt bestätigte.
 
-Die Wissensdatei ist verschlüsselt. Ohne den Schlüssel auf dem Server lässt sie sich nicht öffnen.
+Die Wissensdatei ist verschlüsselt. Ohne den Schlüssel auf dem Server lässt sie sich nicht öffnen. Soll der Schlüssel wechseln, bestätige zuerst die neue Datei, erst danach wechselt dein Hosting-Partner den Schlüssel: Die bisherige Datei braucht noch den alten. Nach dem Wechsel antwortet Kai wieder, sobald eine Datei mit dem neuen Schlüssel geladen ist.
 
 Wer den Server betreibt, macht dasselbe auf der Kommandozeile: Stand zeigen, Datei laden, bestätigen oder zurückgehen. Mit `--json` kommt das Ergebnis als JSON.
 
@@ -80,7 +80,7 @@ odoo atrion_kai -c odoo.conf -d <datenbank> back
 
 ## Rechte
 
-Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Die Konfiguration sieht nur **atrion Administrator**.
+Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv und die Bewertung einer Antwort, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
 
 Das Audit protokolliert alles, was mit Kai geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, nachgeschlagene Daten, Suchen und geöffnete Quellen. **Kai › Protokoll** zeigt diese Einträge. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
 
