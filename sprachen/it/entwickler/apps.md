@@ -18,7 +18,7 @@ Tutti i moduli di atrion da [core.atrion.ch](https://github.com/codebar-ag/core.
 | `l10n_ch_bank_master` | Anagrafica bancaria | `base_setup` | [Dati di base](../benutzer/stammdaten/l10n_ch_bank_master.md) |
 | `l10n_ch_rent_index` | Indici delle pigioni | `base_setup`, `mail`, `l10n_ch_register` | [Dati di base](../benutzer/stammdaten/l10n_ch_rent_index.md) |
 | `l10n_ch_zefix` | Aziende da ZEFIX | `base_setup`, `l10n_ch_company`, `l10n_ch_register` | [Qualità dei dati](../benutzer/datenqualitaet/index.md) (proposta di IDI) |
-| `l10n_ch_gwr` | Edifici e abitazioni dal REA | `base` | [Patrimonio immobiliare › GWR](../benutzer/verwaltung/bestand/index.md#gwr) |
+| `l10n_ch_gwr` | Edifici e abitazioni dal REA | `base` | [Patrimonio immobiliare › REA](../benutzer/verwaltung/bestand/index.md#rea) |
 | `atrion_base` | Amministrazione (base), Autorizzazioni | `mail`, `l10n_ch`, `audit_trail`, `atrion_precheck`, `l10n_ch_person` | [Autorizzazioni](../benutzer/administration/berechtigungen/index.md), [Amministrazioni](../benutzer/verwaltung/organisation/verwaltungen.md) |
 | `atrion_master_data` | Dati di base | `atrion_base`, `contacts`, `l10n_ch_company`, `l10n_ch_address`, `l10n_ch_locality`, `l10n_ch_bank_master`, `l10n_ch_rent_index`, `l10n_ch_zefix` | [Dati di base](../benutzer/stammdaten/stammdaten-uebersicht.md) |
 | `atrion_parties` | Contatti e parti | `atrion_master_data`, `phone_validation`, `base_address_extended`, `partner_company_manual` | [Contatti e parti](../benutzer/verwaltung/kontakte-und-parteien/index.md) |

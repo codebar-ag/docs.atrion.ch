@@ -71,6 +71,7 @@ REITER = [
 # Sitemap, keine Suche, nicht in llms.txt und nicht im MCP-Wissen von core.atrion.ch). Lokal zeigt sie
 # «python scripts/gen_nav.py --lokal» und «zensical serve -f zensical.lokal.toml». Zum Freigeben den Ordner
 # hier streichen, python scripts/gen_nav.py ausführen und die Links auf den öffentlichen Seiten wieder setzen.
+# Die CI baut und prüft sie trotzdem bei jedem Pull Request (bauen.py --lokal --strict), damit sie aktuell bleiben.
 NUR_LOKAL = ("entwickler", "installation")
 
 
@@ -78,6 +79,11 @@ def lokal_konfig(sprache):
     """Konfiguration mit allen Reitern für den lokalen Bau: zensical.lokal.toml, zensical.lokal.<code>.toml."""
     name = sprache["konfig"].name.replace("zensical.", "zensical.lokal.", 1)
     return sprache["konfig"].with_name(name)
+
+
+def zielordner(sprache, lokal=False):
+    """Ordner der gebauten Website; der Bau mit allen Reitern hat einen eigenen, damit er nie veröffentlicht wird."""
+    return ROOT / "site-lokal" / sprache["site"].relative_to(ROOT / "site") if lokal else sprache["site"]
 
 
 def nur_lokal(rel):
