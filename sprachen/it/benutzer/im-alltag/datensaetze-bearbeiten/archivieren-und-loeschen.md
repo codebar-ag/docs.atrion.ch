@@ -28,3 +28,4 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
 - Ritrovi i record archiviati con il filtro **Non attivo** e li ripristini con **Annulla archiviazione**.
 - **Elimina** rimuove il record definitivamente. Se possibile, archivia invece di eliminare.
+- I record di atrion come contatti, parti, mandati o contratti di locazione non hanno **Elimina**. Un atrion Administrator rimuove ciò che è stato registrato per errore con **Eliminare l'inserimento errato**.

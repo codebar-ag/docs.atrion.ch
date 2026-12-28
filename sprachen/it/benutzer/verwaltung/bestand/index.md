@@ -54,7 +54,7 @@ Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto 
 
 Nella scheda **Proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota in percento, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo al 100 %, c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
 
-Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Un atrion Administrator corregge un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Se la parte non esiste ancora, nella finestra scegli un contatto in **Oppure scegli un contatto** o ne crei uno nuovo; atrion ne forma la parte. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
+Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Correggi un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Se la parte non esiste ancora, nella finestra scegli un contatto in **Oppure scegli un contatto** o ne crei uno nuovo; atrion ne forma la parte. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
 ## Proprietà per piani
 
@@ -64,7 +64,7 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 
 - **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota**, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per un dodicesimo. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
-- **Correggi** (atrion Administrator): quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
+- **Correggi**: quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
 
 I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **PPP › Proprietari**, con i filtri **Mandati scelti**, **Valido oggi** e **Ci abita**. **PPP › Immobili** mostra tutti gli immobili in PPP con la somma delle quote di valore e il numero di oggetti senza proprietario; ciò che manca ancora è in giallo.
 
@@ -74,7 +74,7 @@ I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile ca
 
 - Quando l'immobile termina, terminano anche i proprietari dei suoi oggetti. Quando un oggetto viene archiviato, i suoi proprietari terminano il giorno prima.
 - Una parte che possiede un oggetto non si può archiviare.
-- Tramite l'interfaccia: `unit_ownership_search` (con `at` per la data di riferimento), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (con successore) e `unit_ownership_correct` (atrion Administrator).
+- Tramite l'interfaccia: `unit_ownership_search` (con `at` per la data di riferimento), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (con successore) e `unit_ownership_correct`.
 
 ## Finanziamento
 
@@ -133,8 +133,8 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 - **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per la persona responsabile del team, se è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
 - **Terminare**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
-- **Eliminare registrazione errata**: solo in bozza e senza registrazioni, con il conto analitico.
+- **Eliminare l'inserimento errato**: solo in bozza e senza registrazioni, con il conto analitico.
 
-Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Lo stesso vale per gli edifici (EGID, indirizzo) e gli oggetti (numero, edificio, tipo, utilizzo, EWID, quota di valore) salvati di un immobile attivo; ne aggiungi di nuovi in ogni momento. Per il resto un immobile non si elimina mai, si archivia.
+Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Anche REST e MCP lo richiedono, nel campo `reason`. Lo stesso vale per gli edifici (EGID, indirizzo) e gli oggetti (numero, edificio, tipo, utilizzo, EWID, quota di valore) salvati di un immobile attivo; ne aggiungi di nuovi in ogni momento. Per il resto un immobile non si elimina mai, si archivia.
 
 L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `gwr_dismiss`.

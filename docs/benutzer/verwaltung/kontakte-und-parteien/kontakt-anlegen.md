@@ -26,3 +26,4 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern und Adressen (Rechnung, Korrespondenz) im Reiter **Adressen und Kommunikation**, Bankverbindungen im Reiter **Bank**.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.
+- Passt Name und Ort, Geburtsdatum oder UID zu einem bestehenden Kontakt, warnt das Formular und nennt ihn. Ist es derselbe, öffne ihn, statt einen zweiten anzulegen. Speicherst du trotzdem, steht das im Audit.

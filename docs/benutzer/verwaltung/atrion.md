@@ -71,7 +71,7 @@ Oben in jedem Formular führen Knöpfe zu dem, was dazugehört, zum Beispiel im 
 
 Jeder Datensatz in atrion hat den Reiter **Verlauf** mit seinen Änderungen und Ereignissen aus dem [Audit](../administration/audit/audit_trail.md): wann, wer, über welchen Kanal, vorher und nachher. Änderungen erscheinen dort etwa eine Minute nach dem Speichern.
 
-Kontakte, Parteien, Mandate, Liegenschaften, Gebäude und Objekte werden nie gelöscht, nur archiviert; einzig eine Fehlerfassung lässt sich löschen. Spricht etwas gegen das Archivieren, nennt atrion alle Gründe auf einmal in einer nummerierten Liste, auch beim Knopf **Archivieren** unter **Aktionen** in einer Liste und über die Schnittstelle.
+Kontakte, Parteien, Mandate, Liegenschaften, Gebäude und Objekte werden nie gelöscht, nur archiviert; einzig eine Fehlerfassung lässt sich löschen, mit der Rolle **atrion Administrator**, in der Oberfläche und über die Schnittstelle (`delete_mistake`). Spricht etwas gegen das Archivieren, nennt atrion alle Gründe auf einmal in einer nummerierten Liste, auch beim Knopf **Archivieren** unter **Aktionen** in einer Liste und über die Schnittstelle.
 
 Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 
@@ -91,8 +91,8 @@ Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfi
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Mitgliedschaften korrigieren, Eigentümer von Objekten korrigieren, irrtümlich erfasste Parteien, Hypotheken und Übersteuerungen von Schlüsseln löschen, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
+| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, Kontakte und Parteien archivieren, Fehlerfassungen mit einer Notiz korrigieren, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, irrtümlich Erfasstes mit **Fehlerfassung löschen** entfernen, zum Beispiel Parteien, Mietverträge, Hypotheken und Übersteuerungen von Schlüsseln, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Mandate**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt oder sind alle Einträge angehakt, öffnen sich die Listen ohne ihn und zeigen alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch: Ein neuer Kontakt ohne Mandat erscheint, sobald du den Filter wegnimmst. Der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 

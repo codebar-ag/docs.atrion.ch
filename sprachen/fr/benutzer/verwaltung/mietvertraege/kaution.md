@@ -33,3 +33,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - L'argent doit être déposé sur un compte bancaire au nom du locataire. C'est pourquoi atrion affiche une remarque pour une garantie en espèces.
 - Toutes les garanties se trouvent sous **Gérance › Baux › Garanties de loyer**. Les filtres **Garantie en suspens** et **Garantie à libérer** montrent où il faut agir.
 - Vous annulez une libération erronée avec **Annuler la libération** en indiquant le motif.
+- Une fois la garantie versée, vous ne modifiez son type, ses montants et sa date de paiement qu'avec un motif.

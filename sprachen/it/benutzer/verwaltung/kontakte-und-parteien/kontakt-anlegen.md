@@ -26,3 +26,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Inserisci **E-mail**, **Telefono** e **Sito web** direttamente nel modulo, altri numeri e indirizzi (fattura, corrispondenza) nella scheda **Indirizzi e comunicazione**, le coordinate bancarie nella scheda **Banca**.
 - Data di nascita, nazionalità e altri dati personali sono visibili solo alle persone con il diritto corrispondente.
 - atrion assegna il numero di contatto (ad esempio K-10028) al salvataggio.
+- Se nome e località, data di nascita o IDI corrispondono a un contatto esistente, il modulo avvisa e lo indica. Se è lo stesso, aprilo invece di crearne un secondo. Se salvi comunque, l'audit lo registra.

@@ -70,7 +70,7 @@ En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par 
 
 Chaque enregistrement d'atrion a l'onglet **Historique** avec ses modifications et événements issus de l'[audit](../administration/audit/audit_trail.md) : quand, qui, par quel canal, avant et après. Les modifications y apparaissent environ une minute après l'enregistrement.
 
-Les contacts, parties, mandats, immeubles, bâtiments et objets ne sont jamais supprimés, seulement archivés ; seule une saisie erronée peut être supprimée. Si quelque chose empêche l'archivage, atrion indique tous les motifs en une fois dans une liste numérotée, aussi avec le bouton **Archiver** sous **Actions** dans une liste et via l'interface.
+Les contacts, parties, mandats, immeubles, bâtiments et objets ne sont jamais supprimés, seulement archivés ; seule une saisie erronée peut être supprimée, avec le rôle **atrion Administrator**, dans l'interface web et via l'interface (`delete_mistake`). Si quelque chose empêche l'archivage, atrion indique tous les motifs en une fois dans une liste numérotée, aussi avec le bouton **Archiver** sous **Actions** dans une liste et via l'interface.
 
 Tout ce que vous faites dans l'interface, les programmes connectés et les assistants d'IA peuvent le faire de la même façon via l'[API atrion](../../api/atrion_api.md), avec les mêmes règles et les mêmes droits.
 
@@ -90,7 +90,7 @@ atrion saute les numéros déjà attribués. L'entreprise qui gère est l'entrep
 
 | Rôle | Peut |
 |---|---|
-| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, corriger des affiliations et des propriétaires d'objets, supprimer des hypothèques et des dérogations de clés saisies par erreur, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Avec atrion, le compte de l'administration reçoit aussi **Audit : Administration**, afin de voir tout l'audit avec sa configuration. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

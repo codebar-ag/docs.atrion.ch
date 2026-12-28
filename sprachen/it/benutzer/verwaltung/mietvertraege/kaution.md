@@ -33,3 +33,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Il denaro va depositato su un conto bancario intestato al conduttore. Per questo atrion mostra un avviso per la garanzia in contanti.
 - Tutte le garanzie si trovano sotto **Amministrazione › Contratti di locazione › Garanzie locative**. I filtri **Garanzia in sospeso** e **Garanzia da liberare** mostrano dove c'è qualcosa da fare.
 - Annulli una liberazione errata con **Annullare la liberazione** e indichi il motivo.
+- Una volta versata la garanzia, ne modifichi tipo, importi e data di pagamento solo con un motivo.

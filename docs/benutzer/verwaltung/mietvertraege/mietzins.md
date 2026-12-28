@@ -28,7 +28,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Alle Mietzinse deiner Mandate stehen unter **Verwaltung › Mietverträge › Vertragsmietzinse**, auf Wunsch nur die provisorischen.
 - Definitiv geht erst, wenn jede Position der Nebenkosten einzeln genannt ist. Was der Vertrag nicht einzeln nennt, darfst du nicht separat verrechnen.
-- Einen definitiven Mietzins änderst du nur mit dem Stift **Korrigieren** in der Zeile und nennst den Grund.
+- Einen Mietzins korrigierst du mit dem Stift **Korrigieren** in der Zeile und einer Notiz, warum. Die Notiz ist immer nötig, auch bei einem provisorischen Mietzins und über die Schnittstelle (`note`).
 - Nebenkosten, Fälligkeit und die Differenz zum Soll-Mietzins blendest du mit dem Symbol rechts im Kopf der Liste ein.
 - Künftige Mietzinse erfasst du im Voraus, zum Beispiel für eine Staffelmiete. Sie gilt nur, wenn der Vertrag mindestens drei Jahre dauert und der Mietzins höchstens einmal im Jahr steigt (Art. 269c OR). atrion warnt, wenn etwas davon fehlt.
 - Eine Erhöhung in atrion zu erfassen, ersetzt das amtliche Formular nicht.

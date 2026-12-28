@@ -54,7 +54,7 @@ If the share of a unit must differ from the default, add a line under **Override
 
 In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
-For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. An atrion Administrator corrects a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
+For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. You correct a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
 ## Condominium
 
@@ -64,7 +64,7 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 - **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
-- **Correct** (atrion Administrator): share and dates of an entry captured by mistake, with a **Correction note** for the history.
+- **Correct**: share and dates of an entry captured by mistake, with a **Correction note** for the history.
 
 Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Condominiums › Owners**, with the filters **Chosen mandates**, **Valid today** and **Lives there**. **Condominiums › Real estate** lists all properties in condominium ownership with the sum of the value quotas and the number of units without an owner; what is still missing is yellow.
 
@@ -74,7 +74,7 @@ Owners of units are never deleted, except with a property that is deleted as cap
 
 - When the property ends, the owners of its units end too. When a unit is archived, its owners end the day before.
 - A party that owns a unit cannot be archived.
-- Through the interface: `unit_ownership_search` (with `at` for the reference date), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (with successor) and `unit_ownership_correct` (atrion Administrator).
+- Through the interface: `unit_ownership_search` (with `at` for the reference date), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (with successor) and `unit_ownership_correct`.
 
 ## Financing
 
@@ -135,6 +135,6 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.
 
-From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. The same holds for saved buildings (EGID, address) and units (number, building, type, usage, EWID, value quota) of an active property; you can add new ones at any time. Otherwise a property is never deleted but archived.
+From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. REST and MCP need it too: they send it as `reason`. The same holds for saved buildings (EGID, address) and units (number, building, type, usage, EWID, value quota) of an active property; you can add new ones at any time. Otherwise a property is never deleted but archived.
 
 The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `gwr_dismiss`.

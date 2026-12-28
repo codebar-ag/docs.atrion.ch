@@ -48,5 +48,5 @@ Chi vede un mandato vede i suoi contratti di locazione.
 | Vedere, inserire e attivare i contratti | sì | sì |
 | Cambiare conduttore, gestire le fideiussioni | sì | sì |
 | Eliminare una bozza inserita da sé | sì | sì |
-| Correggere un cambio di conduttore | no | sì |
+| Correggere una pigione, un cambio di conduttore o una fideiussione, con una nota | sì | sì |
 | Archiviare i contratti, eliminare un inserimento errato | no | sì |
