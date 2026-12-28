@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Erzeugt die Screenshots der Benutzerdokumentation aus einer laufenden atrion-Instanz.
 
-Aufruf:
-    ATRION_URL=http://localhost:8070 ATRION_LOGIN=admin ATRION_PASSWORD=… \\
-        python scripts/capture_screenshots.py [--sprache de|en|fr|it] [slug …]
+Aufruf (der Stack dazu: scripts/demo_db.py; alles in einem: scripts/aufnehmen.sh):
+    python scripts/capture_screenshots.py [--sprache de|en|fr|it] [slug …]
+
+Ohne Umgebungsvariablen gilt der Stack von demo_db.py; andere Instanzen über ATRION_URL, ATRION_LOGIN,
+ATRION_PASSWORD, ATRION_DB und ATRION_CONTAINER.
 
 --sprache (Standard de) stellt die Oberfläche aller Demopersonen auf diese Sprache und legt die Bilder
 bei der Sprache ab (Deutsch unter docs/, sonst unter sprachen/<code>/). Menüs, Knöpfe und Reiter findet
 das Skript über ihre technischen Namen oder den englischen Quelltext, den es mit scripts/ui_texte.py
 aus den Übersetzungen von Odoo in die Sprache übersetzt (dafür braucht es den Odoo-Container,
-ATRION_CONTAINER, Standard core-docs-odoo-1).
+ATRION_CONTAINER, Standard atrion-docs-odoo-1).
 
 Ohne slug werden nur Funktionen neu aufgenommen, deren Eingaben sich geändert haben
 (siehe docs/media.lock.json); --all erzwingt einen Full Run, zum Beispiel nach einem Odoo-Update.
-Ein neuer Screenshot ersetzt den alten nur, wenn er sich sichtbar unterscheidet. Die Bilder landen unter
+Ein neuer Screenshot ersetzt den alten nur, wenn er sich sichtbar unterscheidet; mit --all zählt jeder Pixel,
+damit auch ein einzelnes neues Wort ankommt. Die Bilder landen unter
 <sprache>/assets/screenshots/<slug>/<nn>-<schritt>.png (Fullpage, 1440 × 900, helles Design).
 Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Instanz sollte nur fiktive
 Demodaten enthalten, denn die Bilder werden öffentlich.
@@ -48,6 +51,7 @@ import struct
 import subprocess
 import sys
 import time
+import traceback
 
 from playwright.sync_api import sync_playwright
 
@@ -69,7 +73,7 @@ DOCS = SPRACHE["docs"]
 ZIEL = DOCS / "assets" / "screenshots"
 LOCK = DOCS / "media.lock.json"
 BROWSER_SPRACHE = {"de": "de-CH", "en": "en-GB", "fr": "fr-CH", "it": "it-IT"}[SPRACHE["code"]]
-CONTAINER = os.environ.get("ATRION_CONTAINER", "core-docs-odoo-1")
+CONTAINER = os.environ.get("ATRION_CONTAINER", "atrion-docs-odoo-1")
 _UI = {}
 
 
@@ -150,12 +154,16 @@ def L(text):
     """Eingetippter Inhalt in der Sprache des Laufs."""
     return text if SPRACHE["code"] == "de" else INHALT[text][SPRACHE["code"]]
 SEEDER = ROOT / "scripts" / "seed_docs_db.py"
-TOLERANZ = 0.003  # Anteil abweichender Pixel, unter dem ein Screenshot als unverändert gilt
-URL = os.environ["ATRION_URL"].rstrip("/")
-LOGIN = os.environ["ATRION_LOGIN"]
+# Anteil abweichender Pixel, unter dem ein Screenshot als unverändert gilt. Ein neues Wort liegt darunter, darum
+# übernimmt ein Full Run jede Abweichung
+TOLERANZ = 0 if "--all" in sys.argv else 0.003
+URL = os.environ.get("ATRION_URL", f"http://localhost:{os.environ.get('ATRION_PORT', '8075')}").rstrip("/")
+LOGIN = os.environ.get("ATRION_LOGIN", "admin")
 # Die Datenbank im Link: Neben ihr liegt der gesicherte Stand (scripts/demo_db.py), sonst fragte Odoo nach der Datenbank
 ANMELDUNG = "/web/login?db=" + urllib.parse.quote(os.environ.get("ATRION_DB", "odoo_atrion_docs"))
-PASSWORT = os.environ["ATRION_PASSWORD"]
+PASSWORT = os.environ.get("ATRION_PASSWORD", "doku-demo")
+# Das Jahr der Mietverträge auf den Bildern: Ihr Beginn (Mai) und der neue Mietzins (Oktober) sollen auch im Januar vorbei sein
+JAHR = int(time.strftime("%Y", time.localtime(time.time() - 270 * 86400)))
 BENUTZER = "/odoo/action-base.action_res_users"
 GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
 # Zweite Demoperson für Zwei-Faktor (gleiches Passwort, siehe scripts/seed_docs_db.py)
@@ -285,7 +293,8 @@ class Aufnahme:
         self.page.wait_for_selector(warte, timeout=30000)
         self.ruhe(1200)
 
-    def bild(self, slug, nr, name, maske=()):
+    def bild(self, slug, nr, name, maske=(), offen=()):
+        """``maske``: weitere geheime Stellen; ``offen``: hier nicht geheim, zum Beispiel der Schlüssel einer Einstellung."""
         if self.video_dir:
             self.ruhe(1800)  # Pause je Schritt im Video statt Screenshot
             return
@@ -293,7 +302,9 @@ class Aufnahme:
         ordner.mkdir(parents=True, exist_ok=True)
         datei = ordner / f"{nr:02d}-{name}.png"
         self.pruefen(f"{slug}/{datei.name}")
-        png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske)],
+        # Der Rahmen um den kleinen Pfeil der Suche sieht ohne Menü aus wie ein Fehler
+        self.page.evaluate("() => { const e = document.activeElement; if (e && e.matches('.o_searchview_dropdown_toggler:not(.show)')) e.blur() }")
+        png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske) if s not in offen],
                                    mask_color="#0b1f3a", animations="disabled", caret="hide")
         status = "neu" if not datei.exists() else "geändert" if sichtbar_anders(datei.read_bytes(), png) else "unverändert"
         if status != "unverändert":
@@ -312,12 +323,15 @@ class Aufnahme:
         }""")
 
     def rpc(self, modell, methode, args, kwargs=None):
-        """JSON-RPC als angemeldete Person, zum Vorbereiten von Daten für eine Aufnahme."""
+        """JSON-RPC als angemeldete Person, zum Vorbereiten von Daten für eine Aufnahme, wie die Oberfläche in der
+        Sprache des Laufs: Sonst stehen im Verlauf englische Wörter, zum Beispiel «mandate erstellt»."""
+        kwargs = dict(kwargs or {})
+        kwargs["context"] = {"lang": SPRACHE["odoo"], **(kwargs.get("context") or {})}
         return self.page.evaluate("""async ([m, f, a, k]) => {
             const r = await fetch(`/web/dataset/call_kw/${m}/${f}`, {method: 'POST', headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({jsonrpc: '2.0', method: 'call', params: {model: m, method: f, args: a, kwargs: k}})});
             const j = await r.json(); if (j.error) throw new Error(JSON.stringify(j.error.data.message)); return j.result;
-        }""", [modell, methode, args, kwargs or {}])
+        }""", [modell, methode, args, kwargs])
 
     def menuename(self, xmlid):
         """Name eines Menüpunkts in der Sprache des Laufs, aus seinem technischen Namen."""
@@ -368,9 +382,44 @@ class Aufnahme:
 
     def auswahl(self, feld, text):
         """Many2one-Feld im Formular füllen und den ersten Vorschlag wählen."""
-        self.page.locator(f"div[name={feld}] input").fill(text)
-        self.page.locator(".o-autocomplete--dropdown-menu li", has_text=text).first.click()
+        eingabe, vorschlag = self.page.locator(f"div[name={feld}] input"), self.page.locator(".o-autocomplete--dropdown-menu li", has_text=text)
+        for _ in range(3):  # Odoo zeichnet das Formular mitunter erst nach der Eingabe neu
+            eingabe.click()
+            eingabe.fill(text)
+            try:
+                vorschlag.first.wait_for(timeout=8000)
+                break
+            except Exception:
+                eingabe.fill("")
+        self.vorschlag_nehmen(vorschlag)
+
+    def vorschlag_nehmen(self, vorschlag):
+        """Vorschlag anklicken, bis die Liste zu ist: Unter Last bleibt sie nach dem ersten Klick mitunter offen und verdeckt
+        das nächste Feld."""
+        liste = self.page.locator(".o-autocomplete--dropdown-menu")
+        for _ in range(3):
+            vorschlag.first.click()
+            try:
+                liste.first.wait_for(state="hidden", timeout=5000)
+                break
+            except Exception:
+                if not vorschlag.count():
+                    break
         self.ruhe(500)
+
+    def erste_wahl(self, feld):
+        """Den ersten Eintrag einer Auswahl im Dialog wählen, zum Beispiel einen Grund."""
+        self.page.mouse.move(5, 5)  # der Hinweis über dem vorigen Datum verdeckt sonst das Feld
+        self.ruhe(300)
+        eingabe, liste = self.page.locator(f".modal div[name={feld}] input"), self.page.locator(".o-autocomplete--dropdown-menu li")
+        for _ in range(3):
+            eingabe.click()
+            try:
+                liste.first.wait_for(timeout=8000)
+                break
+            except Exception:
+                self.page.locator(".modal .modal-title").first.click()
+        self.vorschlag_nehmen(liste)
 
     def verwerfen(self):
         self.page.locator(".o_form_button_cancel").click()
@@ -970,7 +1019,7 @@ def uebersicht(a):
     such.locator(".o_searchview_input").fill("Muster"); a.ruhe(800)
     such.locator(".o_searchview_input").press("Enter"); a.ruhe(1200)
     a.bild("uebersicht", 3, "suche")
-    p.locator(".o_atrion_map_mandate[data-number='1001']").click()
+    p.locator(".o_atrion_map_mandate[data-number='1001'] .fw-bold").first.click()  # die Marke in der Mitte öffnet die fehlenden Dokumente
     p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
     a.bild("uebersicht", 4, "liegenschaften")
     p.locator(".o_atrion_map_dialog .o_atrion_map_property", has_text="Seestrasse 12").locator(".o_atrion_map_open_record").click()
@@ -1036,7 +1085,7 @@ def frisches_mandat(a, bis=""):
     uuid = a.rpc("res.partner", "read", [[kontakt], ["atrion_uuid"]])[0]["atrion_uuid"]
     n = a.rpc("res.partner", "search_count", [[["name", "=like", "Wohnbau % AG"]]], {"context": {"active_test": False}}) - 1
     m = a.rpc("atrion.operation", "execute", ["mandate.create", {
-        "number": str(3001 + n), "type": "rental", "management_unit": "ZH", "date_start": time.strftime("%Y-01-01"),
+        "number": str(3001 + n), "type": "rental", "management_unit": "ZH", "date_start": f"{JAHR}-01-01",
         "legal_owner": {"contact": {"id": uuid}}}])
     if bis in ("aktiv", "gekuendigt"):
         a.rpc("atrion.operation", "execute", ["mandate.activate", {"id": m["id"]}])
@@ -1065,6 +1114,11 @@ def wohnbau_archivieren(a):
 def demodaten_aufraeumen(a):
     """Was die Videos und Lebenslauf-Seiten anlegen, vor Listen-Screenshots archivieren."""
     wohnbau_archivieren(a)
+    for partei in a.rpc("atrion.party", "search_read", [[["name", "=like", "Wohnbau % AG"]], ["atrion_uuid"]]):
+        try:
+            op(a, "party.archive", id=partei["atrion_uuid"])
+        except Exception:
+            pass  # noch Rechtsträgerin eines aktiven Mandats
     for name in ("Wohnbau % AG", "Tom Beispiel", "Nina Beispiel"):
         for k in a.rpc("res.partner", "search", [[["name", "=like", name]]]):
             try:
@@ -1111,7 +1165,8 @@ def mandat_archivieren(a):
     p = a.neu()
     frisches_mandat(a, "gekuendigt")
     a.bild("mandat-archivieren", 1, "gekuendigt")
-    p.locator("button[name=action_archive_mandate]").first.click(); a.ruhe(1500)
+    p.locator("button[name=action_archive_mandate]").first.click()
+    p.locator(".modal-footer button.btn-primary").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
     a.bild("mandat-archivieren", 2, "archiviert")
     wohnbau_archivieren(a)
 
@@ -1359,7 +1414,7 @@ def mietvertrag(a, nummer, mietpartei, **werte):
         op(a, "property.activate", id=lid["atrion_uuid"])
     partei = a.rpc("atrion.party", "search_read", [[["name", "=", mietpartei]], ["atrion_uuid"]])
     mieter = {"party": {"id": partei[0]["atrion_uuid"]}} if partei else {"contact": {"id": uuid(a, "res.partner", ["name", "=", mietpartei])}}
-    return op(a, "lease.create", unit=objekt(a, nummer), date_start=time.strftime("%Y-05-01"), tenant=mieter, **werte)
+    return op(a, "lease.create", unit=objekt(a, nummer), date_start=f"{JAHR}-05-01", tenant=mieter, **werte)
 
 
 def mietvertrag_oeffnen(a, vertrag, reiter=""):
@@ -1378,7 +1433,7 @@ def mietvertrag_erfassen(a):
     a.gehe("/odoo/atrion-leases", ".o_list_view")
     p.locator("[data-menu-xmlid='atrion_contracts.menu_atrion_lease_capture']").first.click()
     p.locator(".modal div[name=unit_id]:visible").wait_for(); a.ruhe(700)
-    datum_setzen(a, "date_start", time.strftime("%Y-05-01"))
+    datum_setzen(a, "date_start", f"{JAHR}-05-01")
     a.auswahl("unit_id", "101/1")
     a.auswahl("other_unit_ids", "101/5")
     p.locator(".modal .modal-title").click(); a.ruhe(400)
@@ -1421,17 +1476,22 @@ def mietpartei(a):
     p.locator(".o-autocomplete--dropdown-menu li", has_text="Lea Muster").first.click(); a.ruhe(500)
     p.locator(".modal div[name=amount] input").fill("6000"); p.locator(".modal div[name=amount] input").press("Tab"); a.ruhe(500)
     a.bild("mietpartei", 3, "buergschaft")
+    p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1000)
+    p.locator("div[name=guarantee_ids] button[name=action_end]:visible").first.click(); p.locator(".modal div[name=date_end]").wait_for(); a.ruhe(600)
+    datum_setzen(a, "date_end", f"{JAHR + 1}-04-30")
+    a.erste_wahl("end_reason_id")
+    a.bild("mietpartei", 4, "buergschaft-beenden")
 
 
 def vermietet(a, nummer="101/2", mietpartei="Ruth und Peter Beispiel", netto=1720, akonto=210, **werte):
     """Ein aktiver Mietvertrag mit definitivem Mietzins, benannten Nebenkosten und Mietzinsbasis."""
     vertrag = mietvertrag(a, nummer, mietpartei, **werte)
     if not a.rpc("atrion.lease.rent", "search_count", [[["lease_id.atrion_uuid", "=", vertrag["id"]]]]):  # Objekt ohne Soll-Mietzins
-        op(a, "rent.create", lease=vertrag["id"], date_start=time.strftime("%Y-05-01"),
+        op(a, "rent.create", lease=vertrag["id"], date_start=f"{JAHR}-05-01",
            components=[{"component": "net", "amount": netto}, {"component": "advance_heating_ancillary", "amount": akonto}])
     zins = {"id": uuid(a, "atrion.lease.rent", ["lease_id.atrion_uuid", "=", vertrag["id"]])}
-    jahr = int(time.strftime("%Y"))
-    op(a, "rent.correct", id=zins["id"], reference_rate=1.5, index_month=f"{jahr}-02-01", index_base_month=f"{jahr - 1}-12-01", index_value=100.6, cost_date=f"{jahr}-02-28",
+    jahr = JAHR
+    op(a, "rent.correct", id=zins["id"], correction_note="Mietzinsbasis nachgetragen", reference_rate=1.5, index_month=f"{jahr}-02-01", index_base_month=f"{jahr - 1}-12-01", index_value=100.6, cost_date=f"{jahr}-02-28",
        ancillary_costs=[{"cost": k, "billing": "advance"} for k in ("heating", "hot_water", "caretaking")])
     op(a, "rent.set_definitive", id=zins["id"])
     op(a, "lease.activate", id=vertrag["id"])
@@ -1448,7 +1508,7 @@ def datum_setzen(a, feld, tag):
 def neuer_mietzins(a, betrag="950"):
     p = a.page
     p.locator("button[name=action_add_rent]").click(); p.locator(".modal div[name=line_ids] .o_data_row").first.wait_for(); a.ruhe(600)
-    datum_setzen(a, "date_start", time.strftime("%Y-10-01"))
+    datum_setzen(a, "date_start", f"{JAHR}-10-01")
     p.locator(".modal div[name=line_ids] .o_data_row td[name=amount]").first.click()
     zelle = p.locator(".modal div[name=line_ids] .o_data_row td[name=amount] input").first
     zelle.fill(betrag); zelle.press("Tab"); a.ruhe(300)
@@ -1508,7 +1568,7 @@ def kaution(a):
 @seite
 def mwst_option(a):
     p = a.neu()
-    jahr = time.strftime("%Y")
+    jahr = JAHR
     lid = uuid(a, "atrion.property", ["number", "=", "102"])
     op(a, "property.update", id=lid, vat_option_start=f"{jahr}-01-01")
     flaechen = {"102/1": 180, "102/2": 120, "102/3": 95}
@@ -1532,8 +1592,8 @@ def mietvertrag_kuendigen(a):
     vertrag = vermietet(a, "201/2", "Nina Mustermieterin")
     mietvertrag_oeffnen(a, vertrag, "terms")
     p.locator("button[name=action_terminate]:visible").click(); p.locator(".modal div[name=date_received]").wait_for(); a.ruhe(700)
-    p.locator(".modal div[name=reason_id] input").click(); p.locator(".o-autocomplete--dropdown-menu li").first.click(); a.ruhe(500)
     datum_setzen(a, "date_received", time.strftime("%Y-%m-01"))
+    a.erste_wahl("reason_id")
     p.locator(".modal .modal-title").click(); a.ruhe(700)
     a.bild("mietvertrag-kuendigen", 1, "kuendigen")
     p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1000)
@@ -1541,7 +1601,7 @@ def mietvertrag_kuendigen(a):
     p.locator("div[name=termination_ids]").scroll_into_view_if_needed(); p.mouse.move(720, 890); a.ruhe(500)
     a.bild("mietvertrag-kuendigen", 2, "gekuendigt")
     p.locator("button[name=action_move_out]:visible").click(); p.locator(".modal div[name=street]").wait_for(); a.ruhe(600)
-    datum_setzen(a, "date_returned", f"{int(time.strftime('%Y')) + 1}-03-31")
+    datum_setzen(a, "date_returned", f"{JAHR + 1}-03-31")
     for feld, wert in (("street", "Musterweg"), ("house_number", "7"), ("zip", "4051"), ("city", "Basel")):
         p.locator(f".modal div[name={feld}] input").fill(wert); p.locator(f".modal div[name={feld}] input").press("Tab"); a.ruhe(200)
     p.locator(".modal .modal-title").click(); a.ruhe(400)
@@ -1616,10 +1676,7 @@ def formular_anfangsmietzins(a):
     p = a.neu()
     mandat = uuid(a, "atrion.mandate", ["number", "=", "1001"])  # Basel-Stadt: dort liefert atrion das Formular mit
     haus = op(a, "property.create", mandate=mandat, number="104", type="residential", street="Beispielstrasse", house_number="25", zip="4057", city="Basel",
-              date_start=time.strftime("%Y-01-01"))
-    kanton = a.rpc("res.country.state", "search", [[["code", "=", "BS"], ["country_id.code", "=", "CH"]]])[0]
-    a.rpc("atrion.property", "write", [a.rpc("atrion.property", "search", [[["number", "=", "104"]]]), {"canton_id": kanton}],
-          {"context": {"l10n_ch_locality_skip": True}})  # die Demodatenbank hat kein Ortschaftenverzeichnis
+              date_start=f"{JAHR}-01-01")
     op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76)
     einheit = a.rpc("atrion.mandate", "read", [[a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]], ["management_unit_id"]])[0]["management_unit_id"][0]
     absender = a.rpc("res.partner", "create", [{"name": "Bewirtschaftung Zürich", "is_company": True, "street_name": "Musterstrasse", "street_number": "1", "zip": "8000", "city": "Zürich"}])
@@ -1635,7 +1692,7 @@ def formular_anfangsmietzins(a):
     for feld, wert in (("initial_form_previous_net", "1540"), ("initial_form_previous_advance", "180"), ("initial_form_previous_rate", "1.50")):
         ziel = p.locator(f".modal div[name={feld}] input"); ziel.fill(wert); ziel.press("Tab"); a.ruhe(300)
     datum_setzen(a, "initial_form_previous_since", "2021-04-01")
-    datum_setzen(a, "initial_form_previous_until", time.strftime("%Y-04-30"))
+    datum_setzen(a, "initial_form_previous_until", f"{JAHR}-04-30")
     datum_setzen(a, "initial_form_previous_cost_level", "2021-02-28")
     ziel = p.locator(".modal div[name=initial_form_increase_reason] :is(input, textarea)").first
     ziel.fill({"de": "Neue Küche", "en": "New kitchen", "fr": "Nouvelle cuisine", "it": "Nuova cucina"}[SPRACHE["code"]]); ziel.press("Tab"); a.ruhe(500)
@@ -1668,7 +1725,7 @@ def begehren(a, person, art=None):
 @seite
 def kontakt_anonymisieren(a):
     p = a.neu()
-    a.rpc("ir.config_parameter", "set_str", ["atrion_privacy.anonymise", "True"])
+    op(a, "setting.update", id=uuid(a, "atrion.setting", ["key", "=", "privacy.anonymise"]), value=True)
     person = "Karl Vorlage"  # erfunden und nirgends verwendet, sonst lehnt atrion ab
     op(a, "contact.create", name=person, first_name="Karl", last_name="Vorlage", is_company=False)
     k = a.rpc("res.partner", "search", [[["name", "=", person]]])
@@ -1697,9 +1754,6 @@ def person_mit_daten(a):
 
 
 @seite
-
-
-@seite
 def auskunft_erteilen(a):
     p = a.neu()
     person_mit_daten(a)
@@ -1723,9 +1777,6 @@ def auskunft_erteilen(a):
     p.locator(".modal div[name=sent_by] input[type=radio]").nth(1).check(); a.ruhe(500)
     a.bild("auskunft-erteilen", 4, "abschliessen")
     dialog_ok(); p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
-
-
-@seite
 
 
 @seite
@@ -1987,6 +2038,11 @@ def telefon_aendern(a):
     firma = a.rpc("res.partner", "search", [[["name", "=", "Muster Immobilien AG"]]], {"limit": 1})
     a.rpc("res.partner", "write", [firma, {"phone": "+41 44 000 00 10"}])
     a.rpc("res.partner", "write", [firma, {"phone": "+41 44 000 00 11"}])
+    audit_schreiben(a)
+
+
+def audit_schreiben(a):
+    """Die Warteschlange des Audits jetzt ins Protokoll schreiben, statt auf den geplanten Lauf zu warten."""
     cron = a.rpc("ir.model.data", "search_read", [[["module", "=", "audit_trail"], ["name", "=", "cron_queue"]], ["res_id"]])
     a.rpc("ir.cron", "method_direct_trigger", [[cron[0]["res_id"]]])
     a.ruhe(1500)
@@ -2053,6 +2109,43 @@ def verwaltung_anlegen(a):
     organisation_neu(a, "atrion.management.unit", ("atrion_base.menu_atrion_root", "atrion_base.menu_atrion_mandates_top", "atrion_base.menu_atrion_management"), "verwaltung-anlegen", "Bewirtschaftung Basel", "BS")
 
 
+@seite(slugs=("atrion_settings",))
+def atrion_settings(a):
+    """Verwaltung › Einstellungen: die Liste, eine Einstellung mit eigenen Werten von Mandaten, der Dialog."""
+    p = a.neu()
+    a.oeffne("atrion_base.menu_atrion_root", "atrion_settings.menu_atrion_settings")
+    p.wait_for_selector(".o_list_view .o_data_row"); a.ruhe(600)
+    a.bild("atrion_settings", 1, "liste")
+    nr = a.rpc("atrion.setting", "search", [[["key", "=", "privacy.policy_url"]]])[0]
+    a.gehe(f"/odoo/atrion-settings/{nr}", ".o_form_view .o_form_sheet")
+    a.bild("atrion_settings", 2, "einstellung", offen=["[name=key]"])
+    p.locator("button[name=action_mandate_value]").click(); p.locator(".modal div[name=mandate_id]").wait_for(); a.ruhe(600)
+    a.auswahl("mandate_id", "2001")
+    p.locator(".modal div[name=value_text] :is(input, textarea)").first.fill("https://www.stweg-beispiel.example.ch/datenschutz"); a.ruhe(600)
+    a.bild("atrion_settings", 3, "wert-fuer-ein-mandat", offen=["[name=key]"])
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+
+
+@seite
+def eigentum(a):
+    """Eigentum einer Liegenschaft und ihrer Stockwerkeinheiten, die Anteile als Bruch wie im Grundbuch."""
+    p = a.neu()
+    nr = a.rpc("atrion.property", "search", [[["number", "=", "301"]]])[0]
+    a.gehe(f"/odoo/atrion-properties/{nr}", ".o_form_view .o_form_sheet")
+    reiter(a, "ownership")
+    a.bild("eigentum", 1, "liegenschaft")
+    nr = a.rpc("atrion.unit", "search", [[["property_id.number", "=", "301"], ["number", "=", "2"]]])[0]
+    a.gehe(f"/odoo/atrion-units/{nr}", ".o_form_view .o_form_sheet")
+    reiter(a, "owners")
+    a.bild("eigentum", 2, "objekt")
+    p.locator("div[name=owner_ids] button[name=action_end]:visible").first.click(); p.locator(".modal div[name=date_end]").wait_for(); a.ruhe(600)
+    datum_setzen(a, "date_end", f"{JAHR}-12-31")
+    a.erste_wahl("end_reason_id")
+    a.auswahl("successor_contact_id", "Lea Muster")
+    a.bild("eigentum", 3, "eigentuemer-wechseln")
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+
+
 # Datenqualität
 
 def befunde_vorbereiten(a):
@@ -2083,10 +2176,10 @@ def befunde_bearbeiten(a):
 @seite
 def pruefungen_einstellen(a):
     p = a.neu()
-    a.oeffne("atrion_quality.menu_quality_root", "atrion_quality.menu_quality_settings")  # nur eine Seite, keine Seitenleiste
+    a.oeffne("atrion_quality.menu_quality_root", "atrion_quality.menu_quality_settings")  # nur eine Seite: sie öffnet direkt
     for gruppe in p.locator(".o_group_header").all():
         gruppe.click(); a.ruhe(400)
-    a.ruhe(600)
+    p.locator(".o_list_renderer").evaluate("e => { e.scrollTop = 0 }"); a.ruhe(600)
     a.bild("pruefungen-einstellen", 1, "liste")
     for zeile in p.locator(".o_data_row").all()[:2]:
         zeile.locator(".o_list_record_selector input").check(); a.ruhe(300)
@@ -2151,6 +2244,7 @@ def api_client_anlegen(a):
     p.locator("div[name=name] :is(textarea, input)").first.fill(L("Buchhaltung Export"))
     p.locator("div[name=code] input").fill("buchhaltung-export")
     p.locator("div[name=all_mandates] input").check()
+    a.auswahl("recipient_country_id", a.rpc("res.country", "search_read", [[["code", "=", "CH"]], ["name"]])[0]["name"])
     p.locator("div[name=purpose] textarea, div[name=purpose] input").first.fill(L("Exportiert Mandate und Kontakte in die Buchhaltung.")); a.ruhe(600)
     a.bild("api-client-anlegen", 2, "formular")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
@@ -2190,34 +2284,42 @@ def rate_limits(a):
     a.bild("rate-limits", 1, "liste")
 
 
+def schweiz(a):
+    return a.rpc("res.country", "search", [[["code", "=", "CH"]]])[0]
+
+
 def schnittstellen_aufrufe(a):
     """Fiktive Aufrufe des API-Clients «KI-Assistent» über REST und MCP, damit die Protokolle etwas zeigen:
     Token holen, drei Listen und ein unbekanntes Mandat über REST, Anmeldung und eine Suche über MCP."""
     ids = a.rpc("atrion.api.client", "search", [[["code", "=", "ki-assistent"]]], {"context": {"active_test": False}})
     if not ids:
-        ids = [a.rpc("atrion.api.client", "create", [{"name": L("KI-Assistent"), "code": "ki-assistent", "all_mandates": True,
+        ids = [a.rpc("atrion.api.client", "create", [{"name": L("KI-Assistent"), "code": "ki-assistent", "all_mandates": True, "recipient_country_id": schweiz(a),
                                                       "purpose": L("Eigener KI-Assistent für Auswertungen.")}])]
     a.rpc("atrion.api.client", "write", [ids, {"active": True, "oauth_scopes": "atrion mcp"}])
     aktion = a.rpc("atrion.api.client", "action_generate_oauth_secret", [ids])
-    zugang = a.rpc("atrion.oauth.secret.wizard", "read", [[aktion["res_id"]], ["identifier", "secret"]])[0]
+    zugang = {k: aktion["context"][f"default_{k}"] for k in ("identifier", "secret")}  # der Dialog wird nie gespeichert
     ctx = a.browser.new_context()  # ohne die Sitzung der Aufnahme: nur das Token zählt
     try:
         antwort = ctx.request.post(URL + "/atrion/oauth/token", form={
             "grant_type": "client_credentials", "client_id": zugang["identifier"], "client_secret": zugang["secret"],
             "scope": "atrion mcp"})
         kopf = {"Authorization": "Bearer " + antwort.json()["access_token"]}
-        for pfad in ("/mandates", "/contacts", "/parties", "/mandates/999999"):
-            ctx.request.get(URL + "/api/atrion/v1" + pfad, headers=kopf)
+        for pfad, erwartet in (("/mandates", 200), ("/contacts", 200), ("/parties", 200), ("/mandates/00000000-0000-4000-8000-000000000000", 404)):
+            status = ctx.request.get(URL + "/api/atrion/v1" + pfad, headers=kopf).status
+            assert status == erwartet, f"{pfad}: HTTP {status}"
         mcp = {**kopf, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
-        for nr, (methode, params) in enumerate([
-                ("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "doku", "version": "1"}}),
-                ("tools/list", {}),
-                ("tools/call", {"name": "mandate_search", "arguments": {}})], 1):
-            ctx.request.post(URL + "/atrion/mcp", headers=mcp,
-                             data=json.dumps({"jsonrpc": "2.0", "id": nr, "method": methode, "params": params}))
+        version = "2026-07-28"  # die einzige MCP-Version, die atrion spricht: ohne Anmeldung, alles steht in jeder Anfrage
+        meta = {"io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientCapabilities": {},
+                "io.modelcontextprotocol/clientInfo": {"name": "doku", "version": "1"}}
+        for nr, (methode, params) in enumerate([("server/discover", {}), ("tools/list", {}),
+                                                ("tools/call", {"name": "mandate_search", "arguments": {}})], 1):
+            zusatz = {"MCP-Protocol-Version": version, "Mcp-Method": methode, **({"Mcp-Name": params["name"]} if "name" in params else {})}
+            status = ctx.request.post(URL + "/atrion/mcp", headers={**mcp, **zusatz},
+                                      data=json.dumps({"jsonrpc": "2.0", "id": nr, "method": methode, "params": {**params, "_meta": meta}})).status
+            assert status == 200, f"MCP {methode}: HTTP {status}"
     finally:
         ctx.close()
-    a.ruhe(1500)
+    audit_schreiben(a)
 
 
 def protokoll_knopf(a, teil, knopf, slug, nr, name):
@@ -2266,7 +2368,7 @@ def mcp_schluessel(a):
     p = a.neu()
     ids = a.rpc("atrion.api.client", "search", [[["code", "=", "ki-assistent"]]], {"context": {"active_test": False}})
     if not ids:
-        ids = [a.rpc("atrion.api.client", "create", [{"name": L("KI-Assistent"), "code": "ki-assistent", "all_mandates": True,
+        ids = [a.rpc("atrion.api.client", "create", [{"name": L("KI-Assistent"), "code": "ki-assistent", "all_mandates": True, "recipient_country_id": schweiz(a),
                                                       "purpose": L("Eigener KI-Assistent für Auswertungen.")}])]
     a.rpc("atrion.api.client", "write", [ids, {"active": True, "name": L("KI-Assistent"),
                                                "purpose": L("Eigener KI-Assistent für Auswertungen.")}])
@@ -2374,11 +2476,17 @@ def team_anlegen(a):
     p.locator("div[name=code] input").first.fill("BS")
     p.locator("div[name=phone] input").first.fill("+41 61 000 10 40")
     p.locator("div[name=email] input").first.fill("bs@project-atrion.example.ch")
-    for person, rolle in (("Eva Schneider", T("Responsible", "atrion_base")), ("Jutta Musterfrau", T("Clerk", "atrion_base"))):
-        p.locator("div[name=member_ids] .o_field_x2many_list_row_add a").click(); a.ruhe(400)
+    for person, rolle in (("Eva Schneider", "responsible"), ("Jutta Musterfrau", "clerk")):
+        p.locator("div[name=member_ids] .o_field_x2many_list_row_add :is(a, button)").first.click(); a.ruhe(600)
         a.auswahl("user_id", person)
-        a.auswahl("role_id", rolle)
-    a.bild("team-anlegen", 2, "formular")
+        a.auswahl("role_id", a.datenname(f"atrion_base.master_team_role_{rolle}"))
+    p.locator("div[name=email] input").first.click(); a.ruhe(500)  # schliesst die letzte Zeile
+    a.bild("team-anlegen", 2, "mitglieder")
+    p.locator(".o_notebook .nav-link[name=management_units]").click(); a.ruhe(600)
+    p.locator("div[name=management_unit_ids] .o_field_x2many_list_row_add :is(a, button)").first.click()
+    p.locator(".modal .o_data_row", has_text="Bewirtschaftung Bern").locator(".o_data_cell").first.click()
+    p.locator(".modal").wait_for(state="detached"); a.ruhe(800)
+    a.bild("team-anlegen", 3, "verwaltungen")
     a.abschliessen()
 
 
@@ -2398,7 +2506,7 @@ def wer_sieht_was(a):
     p.locator(".o_atrion_map_unit[data-code='BE'] .o_atrion_map_unit_head").click(); a.ruhe(800)
     a.bild("wer-sieht-was", 3, "karte")
     p.locator(".o_atrion_map .o_cp_searchview .o_searchview_dropdown_toggler").click(); a.ruhe(800)
-    a.bild("wer-sieht-was", 4, "filter-recht")
+    a.bild("wer-sieht-was", 4, "filter")
 
 
 @seite
@@ -2410,6 +2518,11 @@ def personen_einer_verwaltung(a):
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)
     p.locator(".o_notebook .nav-link[name=teams]").click(); a.ruhe(800)
     a.bild("personen-einer-verwaltung", 2, "teams")
+    mandat = a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]
+    a.gehe(f"/odoo/atrion-mandates/{mandat}", ".o_form_view .o_form_sheet")
+    a.auswahl("team_ids", "Team Bern")
+    a.bild("personen-einer-verwaltung", 3, "mandat")
+    a.verwerfen()
 
 
 @seite
@@ -2421,6 +2534,8 @@ def verwaltungen_einer_person(a):
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)
     p.locator(".o_notebook .nav-link[name=teams]").click(); a.ruhe(800)
     a.bild("verwaltungen-einer-person", 2, "teams")
+    p.locator(".o_notebook .nav-link[name=management_units]").click(); a.ruhe(800)
+    a.bild("verwaltungen-einer-person", 3, "verwaltungen")
 
 
 @seite
@@ -2444,6 +2559,12 @@ def doku_oeffnen(a):
     a.bild("doku-oeffnen", 1, "symbol")
 
 
+def fehlertext(e):
+    """Erste Zeile des Fehlers und die Stelle im Ablauf."""
+    zeile = next((s.lineno for s in reversed(traceback.extract_tb(e.__traceback__)) if s.filename == __file__), "?")
+    return f"{str(e).splitlines()[0]} (capture_screenshots.py, Zeile {zeile})"
+
+
 def ffmpeg():
     pfad = os.environ.get("FFMPEG") or shutil.which("ffmpeg")
     if pfad:
@@ -2455,8 +2576,14 @@ def ffmpeg():
         return None
 
 
+# Bilder, die auf der Übersicht eines Bereichs stehen statt auf einer Seite mit dem Namen des Slugs
+AUF_SEITE = {"eigentum": "benutzer/verwaltung/bestand/index.md"}
+
+
 def benutzerseite(slug):
     """Seite mit Schritten und Screenshots: benutzer/, api/einrichten/ oder mcp/einrichten/."""
+    if slug in AUF_SEITE:
+        return next(d for d in (DOCS / AUF_SEITE[slug], QUELLE["docs"] / AUF_SEITE[slug]) if d.is_file())
     kandidaten = [*DOCS.glob(f"*/**/{slug}.md")] or [*QUELLE["docs"].glob(f"*/**/{slug}.md")]  # noch nicht übersetzt
     return next(d for d in kandidaten if d.is_file() and not {"referenz", "werkzeuge"} & set(d.parts))
 
@@ -2466,13 +2593,15 @@ def titel(slug):
     return next((z[2:].strip() for z in zeilen if z.startswith("# ")), slug)  # erste Überschrift, nach dem Frontmatter
 
 
-def videos(ziel, gewuenscht, alle):
+def videos(ziel, gewuenscht, alle, eingebettet=False):
     """Ein Video je Ablauf, als MP4 plus Upload-Liste videos.csv.
     Aufgenommen wird nur, was sich seit dem letzten Video geändert hat (Eingabe-Hash in media.lock.json)."""
     ziel.mkdir(parents=True, exist_ok=True)
     lock = lock_lesen()
     kandidaten, erledigt = [], set()
     for s in gewuenscht:  # ein Video je Ablauf, benannt nach seiner ersten Seite
+        if s in AUF_SEITE or (eingebettet and not lock.get(s, {}).get("vimeo")):
+            continue  # ohne eigene Seite gibt es keinen Platz für ein Video
         if SEITEN[s] not in erledigt and any((ZIEL / s).glob("*.png")):
             kandidaten.append(s)
             erledigt.add(SEITEN[s])
@@ -2501,7 +2630,7 @@ def videos(ziel, gewuenscht, alle):
                 webm = ziel / f"{slug}.webm"
                 pathlib.Path(video.path()).replace(webm)
             except Exception as e:
-                fehler.append(f"{slug}: {str(e).splitlines()[0]}")
+                fehler.append(f"{slug}: {fehlertext(e)}")
                 continue
             datei = webm
             if ff:
@@ -2537,11 +2666,12 @@ def videos(ziel, gewuenscht, alle):
 def main():
     args = sys.argv[1:]
     alle = "--all" in args
-    args = [x for x in args if x != "--all"]
+    eingebettet = "--eingebettet" in args  # nur Videos, die schon auf einer Seite stehen, keine neuen
+    args = [x for x in args if x not in ("--all", "--eingebettet")]
     if "--videos" in args:
         i = args.index("--videos")
         ziel = pathlib.Path(args[i + 1]).expanduser().resolve()
-        fehler = videos(ziel, args[:i] + args[i + 2:] or list(SEITEN), alle)
+        fehler = videos(ziel, args[:i] + args[i + 2:] or list(SEITEN), alle, eingebettet)
     else:
         # einzeln genannte Seiten werden immer neu aufgenommen
         fehler = screenshots(args or list(SEITEN), alle or bool(args))
@@ -2581,7 +2711,7 @@ def screenshots(gewuenscht, alle):
             try:
                 fn(a)
             except Exception as e:  # weiter mit der nächsten Seite, Fehler am Ende melden
-                fehler.append(f"{slug}: {str(e).splitlines()[0]}")
+                fehler.append(f"{slug}: {fehlertext(e)}")
                 if os.environ.get("FEHLERBILDER") and a.page:  # Bild der Seite beim Fehler, zum Nachsehen
                     a.page.screenshot(path=str(pathlib.Path(os.environ["FEHLERBILDER"]) / f"{slug}.png"))
                 continue

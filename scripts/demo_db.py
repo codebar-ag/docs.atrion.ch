@@ -9,12 +9,17 @@ Listen, Zähler und der Verlauf sehen in jeder Sprache anders aus. Deshalb start
     python scripts/demo_db.py sichern         # den jetzigen Stand als Vorlage sichern
     python scripts/demo_db.py zuruecksetzen   # Datenbank und Dateiablage auf die Vorlage zurücksetzen
 
-Arbeitet mit dem lokalen Docker-Stack aus dem README (Compose-Projekt core-docs). Die Vorlage ist eine
-zweite Datenbank (<DB>_stand) mit einer Kopie der Dateiablage; die Instanz selbst bleibt unberührt.
+    python scripts/demo_db.py starten         # den Stack mit dem jetzigen Code starten, Datenbank unverändert
+    python scripts/demo_db.py stoppen         # den Stack anhalten, die Daten bleiben
+    python scripts/demo_db.py entfernen       # den Stack mit seinen Daten löschen
 
-Umgebung: ATRION_PASSWORD (Pflicht für aufbauen), ATRION_LOGIN (Standard admin), ATRION_URL
-(Standard http://localhost:8070), ATRION_CONTAINER (Standard core-docs-odoo-1),
-ATRION_DB_CONTAINER (Standard core-docs-db-1), ATRION_DB (Standard odoo_atrion_docs).
+Eigener Docker-Stack (Projekt atrion-docs, docs-stack.yml) aus dem Compose-Stack von core.atrion.ch: Einspielen und
+Demodaten laufen in odoo-update mit der Rolle odoo, der Server als odoo_app. Die Vorlage ist eine zweite Datenbank
+(<DB>_stand) mit einer Kopie der Dateiablage; atrion.local und andere Instanzen bleiben unberührt.
+
+Umgebung, alles freiwillig: ATRION_CORE (Ordner von core.atrion.ch, Standard neben diesem Repo), ATRION_PORT
+(Standard 8075), ATRION_DB (Standard odoo_atrion_docs), ATRION_LOGIN und ATRION_PASSWORD der Demoperson (Standard
+admin und doku-demo: der Stack ist nur auf diesem Rechner erreichbar).
 """
 import os
 import pathlib
@@ -24,32 +29,31 @@ import time
 import urllib.request
 
 E = os.environ
-ODOO = E.get("ATRION_CONTAINER", "core-docs-odoo-1")
-PG = E.get("ATRION_DB_CONTAINER", "core-docs-db-1")
+SCRIPTS = pathlib.Path(__file__).resolve().parent
+CORE = pathlib.Path(E.get("ATRION_CORE", SCRIPTS.parent.parent / "core.atrion.ch")).resolve()
+COMPOSE = ["docker", "compose", "--progress", "quiet", "-f", str(CORE / "docker" / "docker-compose.yml"), "-f", str(SCRIPTS / "docs-stack.yml")]
 DB = E.get("ATRION_DB", "odoo_atrion_docs")
 STAND = DB + "_stand"
-URL = E.get("ATRION_URL", "http://localhost:8070").rstrip("/")
+URL = f"http://localhost:{E.get('ATRION_PORT', '8075')}"
+LOGIN, PASSWORT = E.get("ATRION_LOGIN", "admin"), E.get("ATRION_PASSWORD", "doku-demo")
 ABLAGE = "/var/lib/odoo/filestore"
-SEEDER = pathlib.Path(__file__).resolve().parent / "seed_docs_db.py"
-# Dieselben Module wie die Instanz; atrion bringt seine sechs Bereichsmodule (atrion_base bis atrion_quality) mit,
-# account_peppol und account_iso20022 gleich mit (siehe README)
-MODULE = ("atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,atrion_documents,atrion_inbox,feedback_widget,atrion_theme,"
-          "accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022")
+SEEDER = SCRIPTS / "seed_docs_db.py"
+# Zu allen Addons von atrion dazu, wie in der Instanz; account_peppol und account_iso20022 gleich mit (siehe README)
+ODOO_MODULE = "accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022"
 
 
 def lauf(*befehl, eingabe=None):
-    print("+", " ".join(befehl[:6]), "…" if len(befehl) > 6 else "")
-    subprocess.run(befehl, input=eingabe, check=True)
+    print("+", " ".join(befehl[:6]), "…" if len(befehl) > 6 else "", flush=True)
+    subprocess.run([*COMPOSE, *befehl], input=eingabe, check=True)
 
 
-def sql(befehl):
-    lauf("docker", "exec", PG, "psql", "-U", "odoo", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-c", befehl)
+def sql(*befehle):
+    lauf("exec", "-T", "db", "psql", "-q", "-U", "postgres", "-v", "ON_ERROR_STOP=1", *[t for b in befehle for t in ("-c", b)])
 
 
-def ablage(von, nach):
-    """Kopiert die Dateiablage einer Datenbank (Anhänge, Bilder) im Odoo-Container."""
-    lauf("docker", "exec", ODOO, "bash", "-c",
-         f"rm -rf {ABLAGE}/{nach} && if [ -d {ABLAGE}/{von} ]; then cp -a {ABLAGE}/{von} {ABLAGE}/{nach}; fi")
+def update(*befehl, eingabe=None):
+    """Einmaliger Befehl mit der Rolle, der die Datenbank gehört."""
+    lauf("run", "--rm", "-T", "odoo-update", *befehl, eingabe=eingabe)
 
 
 def bereit():
@@ -60,25 +64,34 @@ def bereit():
             return
         except Exception:
             time.sleep(2)
-    sys.exit("Odoo antwortet nicht")
+    sys.exit("Odoo antwortet nicht: " + " ".join(COMPOSE) + " logs odoo")
+
+
+def starten():
+    lauf("up", "-d", "odoo")
+    bereit()
+
+
+def stoppen():
+    lauf("stop")
+
+
+def entfernen():
+    lauf("down", "--volumes", "--remove-orphans")
 
 
 def kopieren(von, nach):
-    """Datenbank von → nach. Odoo hält Verbindungen offen, darum kurz anhalten."""
-    lauf("docker", "stop", ODOO)
-    try:
-        if nach == STAND:
-            sql(f"UPDATE pg_database SET datistemplate = false WHERE datname = '{STAND}'")
-        sql(f"DROP DATABASE IF EXISTS {nach} WITH (FORCE)")
-        sql(f"CREATE DATABASE {nach} WITH TEMPLATE {von} OWNER odoo")
-        if nach == STAND:
-            # Als Vorlage ohne Verbindungen sieht Odoo den Stand nicht: keine Datenbankauswahl, und
-            # Aufrufe ohne Sitzung (OAuth-Token, REST, MCP) landen weiter in der einen Datenbank.
-            sql(f"ALTER DATABASE {STAND} WITH IS_TEMPLATE true ALLOW_CONNECTIONS false")
-    finally:
-        lauf("docker", "start", ODOO)
-    ablage(von, nach)
-    bereit()
+    """Datenbank und Dateiablage von → nach. Odoo hält Verbindungen offen, darum solange anhalten."""
+    lauf("stop", "odoo")
+    if nach == STAND:
+        sql(f"UPDATE pg_database SET datistemplate = false WHERE datname = '{STAND}'")
+    sql(f"DROP DATABASE IF EXISTS {nach} WITH (FORCE)", f"CREATE DATABASE {nach} WITH TEMPLATE {von} OWNER odoo")
+    if nach == STAND:
+        # Als Vorlage ohne Verbindungen sieht Odoo den Stand nicht: keine Datenbankauswahl, und
+        # Aufrufe ohne Sitzung (OAuth-Token, REST, MCP) landen weiter in der einen Datenbank.
+        sql(f"ALTER DATABASE {STAND} WITH IS_TEMPLATE true ALLOW_CONNECTIONS false")
+    update("bash", "-c", f"rm -rf {ABLAGE}/{nach} && if [ -d {ABLAGE}/{von} ]; then cp -a {ABLAGE}/{von} {ABLAGE}/{nach}; fi")
+    starten()  # vorher setzt der Dienst roles die Rechte von odoo_app auf der neuen Datenbank
 
 
 def sichern():
@@ -87,34 +100,32 @@ def sichern():
 
 
 def zuruecksetzen():
-    pruefen = subprocess.run(["docker", "exec", PG, "psql", "-U", "odoo", "-d", "postgres", "-Atc",
-                              f"SELECT 1 FROM pg_database WHERE datname = '{STAND}'"], capture_output=True, text=True)
-    if pruefen.stdout.strip() != "1":
+    lauf("up", "-d", "--wait", "db")
+    da = subprocess.run([*COMPOSE, "exec", "-T", "db", "psql", "-U", "postgres", "-Atc",
+                         f"SELECT 1 FROM pg_database WHERE datname = '{STAND}'"], capture_output=True, text=True).stdout.strip()
+    if da != "1":
         sys.exit(f"Kein gesicherter Stand {STAND}: zuerst «demo_db.py aufbauen» oder «demo_db.py sichern»")
     kopieren(STAND, DB)
     print(f"Datenbank {DB} auf den gesicherten Stand zurückgesetzt")
 
 
 def aufbauen():
-    if not E.get("ATRION_PASSWORD"):
-        sys.exit("ATRION_PASSWORD fehlt")
-    lauf("docker", "stop", ODOO)
-    try:
-        sql(f"DROP DATABASE IF EXISTS {DB} WITH (FORCE)")
-    finally:
-        lauf("docker", "start", ODOO)
-    lauf("docker", "exec", ODOO, "bash", "-c", f"rm -rf {ABLAGE}/{DB}")
-    lauf("docker", "exec", ODOO, "odoo", "-d", DB, "--without-demo=all", "--load-language=de_CH,en_GB,fr_CH,it_IT",
-         "-i", MODULE, "--stop-after-init", "--no-http", "--http-port", "8099")
-    lauf("docker", "exec", "-i", "-e", "ATRION_PASSWORD", "-e", f"ATRION_LOGIN={E.get('ATRION_LOGIN', 'admin')}", ODOO,
-         "odoo", "shell", "-d", DB, "--no-http", eingabe=SEEDER.read_bytes())
-    lauf("docker", "restart", ODOO)
-    bereit()
+    addons = subprocess.run([sys.executable, str(CORE / "docker" / "addon_list.py")], capture_output=True, text=True, check=True).stdout.strip()
+    lauf("build", "-q", "odoo")
+    lauf("up", "-d", "--wait", "db")
+    lauf("stop", "odoo")
+    lauf("run", "--rm", "-T", "roles")
+    sql(f"DROP DATABASE IF EXISTS {DB} WITH (FORCE)")
+    update("bash", "-c", f"rm -rf {ABLAGE}/{DB}")
+    update("odoo", "-c", "/etc/odoo/odoo.conf", "-d", DB, "--without-demo", "--load-language=de_CH,en_GB,fr_CH,it_IT",
+           "-i", f"{addons},{ODOO_MODULE}", "--stop-after-init", "--no-http", "--log-level=warn")
+    lauf("run", "--rm", "-T", "-e", f"ATRION_PASSWORD={PASSWORT}", "-e", f"ATRION_LOGIN={LOGIN}", "odoo-update",
+         "odoo", "shell", "-c", "/etc/odoo/odoo.conf", "-d", DB, "--no-http", "--log-level=warn", eingabe=SEEDER.read_bytes())
     sichern()
 
 
 if __name__ == "__main__":
-    befehle = {"aufbauen": aufbauen, "sichern": sichern, "zuruecksetzen": zuruecksetzen}
+    befehle = {f.__name__: f for f in (aufbauen, sichern, zuruecksetzen, starten, stoppen, entfernen)}
     if len(sys.argv) != 2 or sys.argv[1] not in befehle:
         sys.exit(__doc__)
     befehle[sys.argv[1]]()

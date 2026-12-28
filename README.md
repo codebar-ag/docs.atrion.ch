@@ -43,7 +43,7 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` (ohne die Reiter in `NUR_LOKAL`; mit `--lokal` zusätzlich `zensical.lokal*.toml` mit allen) |
-| `scripts/abzug.py` | Holt Datenmodell und API-Beschreibung aus dem laufenden Code: Wegwerf-Datenbank mit allen Modulen von `../core.atrion.ch` (Docker), danach die beiden nächsten Skripte. Mit `--check` nur vergleichen. Nach jeder Änderung an Modellen, Operationen oder Abhängigkeiten in core laufen lassen |
+| `scripts/abzug.py` | Übernimmt die API-Beschreibung von core (`addons/atrion_api/api/openapi.json`) und liest das Datenmodell aus dem laufenden Code: Wegwerf-Datenbank mit allen Modulen von `../core.atrion.ch` (Docker), danach die beiden nächsten Skripte. Mit `--check` nur vergleichen, mit `--nur-api` nur die API, ohne Docker. Nach jeder Änderung an Modellen, Operationen oder Abhängigkeiten in core laufen lassen |
 | `scripts/gen_datenmodell.py` | Erzeugt `entwickler/datenmodell.md` und die Spalte der Abhängigkeiten in `entwickler/apps.md` aus `datenmodell.json` |
 | `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` |
 | `scripts/gen_fehler.py` | Erzeugt `api/errors/`: eine Seite je Fehlertyp, Texte in `fehler_texte.py`. Mit `--check --core ../core.atrion.ch` auch der Vergleich mit dem Code |
@@ -81,43 +81,31 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 
 ## Screenshots neu erzeugen
 
-Die Bilder werden öffentlich. Deshalb nie gegen die produktive Instanz mit echten Personen aufnehmen, sondern gegen eine eigene Datenbank mit fiktiven Demodaten (zum Beispiel `odoo_atrion_docs` auf Port 8070, gleiche Module wie die Instanz).
-
-Demodatenbank einrichten (im Odoo-Checkout, mit einer eigenen `odoo.conf` für Datenbank und Port):
+Die Bilder werden öffentlich. Deshalb nie gegen eine Instanz mit echten Personen aufnehmen, auch nicht gegen `atrion.local`, sondern gegen einen eigenen Docker-Stack mit fiktiven Demodaten (Projekt `atrion-docs`, Port 8075, Datenbank `odoo_atrion_docs`). Ein Befehl macht alles, vom leeren Stack bis zu den Bildern in vier Sprachen:
 
 ```bash
-odoo-bin -c docs-odoo.conf -d odoo_atrion_docs -i <Module der Instanz> --stop-after-init
-ATRION_PASSWORD=… odoo-bin shell -c docs-odoo.conf -d odoo_atrion_docs --no-http < ../docs.atrion/scripts/seed_docs_db.py
+pip install playwright pyyaml pillow   # einmal, in .venv; Chromium: playwright install chromium
+scripts/aufnehmen.sh                                   # alles neu, in vier Sprachen
+scripts/aufnehmen.sh --videos ../docs-videos           # dazu die Videos, die schon auf einer Seite stehen, in vier Sprachen
+scripts/aufnehmen.sh --sprachen de mietpartei filtern  # nur einzelne Seiten
 ```
 
-Mit dem lokalen Docker-Setup von core.atrion.ch geht es auch ohne eigenen Odoo-Checkout: ein eigener Compose-Stack (`COMPOSE_PROJECT_NAME=core-docs`, Port 8070, Datenbank `odoo_atrion_docs`) neben der Instanz, ohne Rimo-Stammdaten (`RIMO_DUMP=` auf einen Pfad ohne Dump setzen), danach `seed_docs_db.py` per `docker exec -i … odoo shell` einspielen. Die Instanz selbst bleibt dabei unberührt.
+Der Stack nimmt den Code aus `core.atrion.ch` neben diesem Repo (`ATRION_CORE`) mit allen Addons von atrion und denselben Rollen wie die Produktion: Eingespielt wird als `odoo`, der Server läuft als `odoo_app` (`scripts/docs-stack.yml`). Geplante Aktionen laufen darin nicht. Andere Stacks bleiben unberührt; ist der Port belegt, setze `ATRION_PORT`.
+
+`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Dazu kommen fiktive Verwaltungen, Teams mit Rollen, Kontakte, Parteien, Mandate in allen Status, Eigentümer mit Anteilen, Einstellungen und Dokumente.
+
+Jeder Lauf ändert die Demodatenbank. Damit alle Läufe und alle Sprachen dieselben Daten zeigen, startet jeder Lauf vom selben gesicherten Stand. Einzeln geht es so:
 
 ```bash
-docker exec core-docs-odoo-1 odoo -d odoo_atrion_docs --without-demo=all --load-language=de_CH,en_GB,fr_CH,it_IT \
-  -i atrion_precheck,audit_trail,partner_company_manual,atrion,atrion_api,atrion_ai,feedback_widget,atrion_theme,accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022 \
-  --stop-after-init --no-http --http-port 8099
-```
-
-`atrion` installiert seine sechs Bereichsmodule `atrion_base`, `atrion_master_data`, `atrion_parties`, `atrion_mandates`, `atrion_properties` und `atrion_quality` mit. `account_peppol` und `account_iso20022` gleich mitinstallieren: Odoo installiert sie sonst beim ersten neuen Mandat (eigene Firma) nach, und das scheitert mitten in der Operation.
-
-`scripts/seed_docs_db.py` legt die Firma **Project atrion GmbH** an, meldet die Aufnahmen als **Max Mustermann** an und zeigt **Jutta Musterfrau** als Beispielperson, dazu einige weitere fiktive Personen mit `@example.ch`-Adressen, einen Kanal und eine Direktnachricht. Ist atrion installiert, kommen fiktive Verwaltungen, Teams, Kontakte, Parteien und Mandate in allen Status dazu. Das Passwort kommt nur aus `ATRION_PASSWORD`.
-
-```bash
-pip install playwright pyyaml pillow   # Chromium: playwright install chromium
-export ATRION_URL=http://localhost:8070 ATRION_LOGIN=admin ATRION_PASSWORD=…
+python scripts/demo_db.py aufbauen        # nach jeder Änderung am Code oder am Seeder: alles neu, Stand sichern
+python scripts/demo_db.py zuruecksetzen   # vor jedem Lauf und vor jeder Sprache
 python scripts/capture_screenshots.py              # nur geänderte Funktionen
 python scripts/capture_screenshots.py --all        # Full Run, zum Beispiel nach einem Odoo-Update
 python scripts/capture_screenshots.py filtern      # eine Seite gezielt neu
+python scripts/demo_db.py stoppen         # oder entfernen, mit allen Daten
 ```
 
-Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Zugangsdaten nur über Umgebungsvariablen, nie ins Repo.
-
-Jeder Lauf ändert die Demodatenbank. Damit alle Läufe und alle Sprachen dieselben Daten zeigen, startet jeder Lauf vom selben gesicherten Stand:
-
-```bash
-python scripts/demo_db.py aufbauen        # einmal: Datenbank neu, Module, seed_docs_db.py, Stand sichern
-python scripts/demo_db.py zuruecksetzen   # vor jedem Lauf und vor jeder Sprache
-```
+Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Demoperson heisst `admin`, mit dem Passwort `doku-demo`: Der Stack ist nur auf diesem Rechner erreichbar.
 
 Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleich mit: Mit `BEFUNDE=/tmp/befunde.md` schreibt er Fehlermeldungen, JavaScript- und Serverfehler, nicht übersetzte Texte, die Anrede «Sie» und «ß» in eine Liste. Wie man die Liste und die Bilder auswertet, steht im Skill `.claude/skills/atrion-screenshots/SKILL.md`.
 
@@ -132,11 +120,11 @@ Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleic
 | `video` | Videodatei, ihr Hash und die Eingabe, mit der es aufgenommen wurde |
 | `vimeo` | Vimeo-ID und Hash der hochgeladenen Datei |
 
-Ohne `--all` nimmt das Skript nur Funktionen neu auf, deren Eingabe sich geändert hat. Ein neuer Screenshot ersetzt den alten nur, wenn mehr als 0,3 % der Pixel sichtbar abweichen; Uhrzeiten wie «vor 3 Sekunden» erzeugen so keine Git-Änderungen. Am Ende steht eine Zusammenfassung (neu, geändert, unverändert). Die CI prüft, dass `media.lock.json` zu den Screenshots und zum Register passt.
+Ohne `--all` nimmt das Skript nur Funktionen neu auf, deren Eingabe sich geändert hat. Ein neuer Screenshot ersetzt den alten nur, wenn mehr als 0,3 % der Pixel sichtbar abweichen; Uhrzeiten wie «vor 3 Sekunden» erzeugen so keine Git-Änderungen. Ein einzelnes neues Wort liegt auch darunter, darum übernimmt ein Lauf mit `--all` jede Abweichung. Am Ende steht eine Zusammenfassung (neu, geändert, unverändert). Die CI prüft, dass `media.lock.json` zu den Screenshots und zum Register passt.
 
 ## Videos
 
-Videos liegen nicht im Repo. Nach den Screenshots:
+Videos liegen nicht im Repo. `scripts/aufnehmen.sh --videos ../docs-videos` nimmt sie nach den Screenshots auf (Deutsch im Ordner selbst, die anderen Sprachen in `en`, `fr` und `it`), aber nur die, die schon auf einer Seite stehen; mit `--neue-videos` auch die Abläufe ohne Video. Einzeln und zum Hochladen:
 
 ```bash
 pip install imageio-ffmpeg             # falls kein ffmpeg installiert ist
