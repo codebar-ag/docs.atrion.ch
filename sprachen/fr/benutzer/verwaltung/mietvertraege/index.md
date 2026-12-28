@@ -4,7 +4,7 @@ description: "Baux dans atrion : saisir et activer les baux, lier les places de 
 
 # Baux
 
-Un bail relie exactement un objet à exactement une partie locataire. Il indique à atrion qui loue quoi, depuis quand et à quelles conditions.
+Un bail relie exactement un objet à exactement un locataire. Il indique à atrion qui loue quoi, depuis quand et à quelles conditions.
 
 Un appartement et sa place de parc sont deux baux. Le bail de la place de parc est lié au **Bail principal** de l'appartement et a le même locataire.
 

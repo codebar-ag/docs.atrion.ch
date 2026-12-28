@@ -8,7 +8,7 @@ description: "atrion API lease_move_out (POST /leases/{id}/move_out): Enregistre
 
 `POST /api/atrion/v1/leases/{id}/move_out`
 
-Enregistre le départ d'un bail résilié : le jour de la restitution et la nouvelle adresse, enregistrée comme adresse de correspondance avec son premier jour auprès des contacts de la partie locataire. Indiquée à nouveau, elle remplace l'adresse saisie auparavant.
+Enregistre le départ d'un bail résilié : le jour de la restitution et la nouvelle adresse, enregistrée comme adresse de correspondance avec son premier jour auprès des contacts du locataire. Indiquée à nouveau, elle remplace l'adresse saisie auparavant.
 
 | Propriété | Valeur |
 |---|---|
@@ -41,4 +41,4 @@ Enregistre le départ d'un bail résilié : le jour de la restitution et la nouv
 | `new_address.care_of` | string |  | c/o. |
 | `new_address.po_box` | string |  | Case postale. |
 | `address_from` | date |  | Premier jour de la nouvelle adresse ; par défaut le jour de la restitution, sinon la fin du bail. |
-| `contacts` | Liste de uuid |  | Contacts de la partie locataire auxquels appartient la nouvelle adresse ; par défaut tous. |
+| `contacts` | Liste de uuid |  | Contacts du locataire auxquels appartient la nouvelle adresse ; par défaut tous. |

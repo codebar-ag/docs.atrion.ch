@@ -43,8 +43,11 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` (ohne die Reiter in `NUR_LOKAL`; mit `--lokal` zusätzlich `zensical.lokal*.toml` mit allen) |
-| `scripts/gen_datenmodell.py` | Erzeugt `docs/entwickler/datenmodell.md` aus `datenmodell.json`; den Abzug macht `scripts/datenmodell_export.py` in der odoo shell |
-| `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
+| `scripts/abzug.py` | Holt Datenmodell und API-Beschreibung aus dem laufenden Code: Wegwerf-Datenbank mit allen Modulen von `../core.atrion.ch` (Docker), danach die beiden nächsten Skripte. Mit `--check` nur vergleichen. Nach jeder Änderung an Modellen, Operationen oder Abhängigkeiten in core laufen lassen |
+| `scripts/gen_datenmodell.py` | Erzeugt `entwickler/datenmodell.md` und die Spalte der Abhängigkeiten in `entwickler/apps.md` aus `datenmodell.json` |
+| `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` |
+| `scripts/gen_fehler.py` | Erzeugt `api/errors/`: eine Seite je Fehlertyp, Texte in `fehler_texte.py`. Mit `--check --core ../core.atrion.ch` auch der Vergleich mit dem Code |
+| `scripts/begriffe.py` | Prüft die Fachbegriffe gegen `begriffe.json`; `--export ../core.atrion.ch` liest die Liste neu aus den Übersetzungen des Produkts. `www.atrion.ch` hat eine Kopie der Liste |
 | `scripts/gen_agenten.py` | Nach dem Bau: jede Seite als Markdown (`site/<pfad>.md`), `llms.txt` und `llms-full.txt` für KI-Agenten, dazu `knowledge.json`: alle Seiten in allen Sprachen mit dem Commit, aus dem sie gebaut sind. `docker/sync_docs.py` in core.atrion.ch holt dieses Bündel für den MCP-Server; aufbereitet wird nur hier |
 
 Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
@@ -66,7 +69,7 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 1. vergleicht je Modul in `addons/` das Frontmatter `quelle` der Modulseite mit dem Stand des Codes (`doc_status.py`),
 2. ordnet die Änderungen den drei Bereichen zu: Modulseite, Einrichtung, Benutzerseiten,
 3. schreibt die Seiten nach den Regeln hier, nimmt Screenshots auf und setzt `quelle` neu,
-4. lässt `check_docs.py`, `gen_nav.py --check`, `gen_api_referenz.py --check`, `gen_datenmodell.py --check` und `zensical build --strict` laufen und öffnet einen Pull Request in diesem Repo.
+4. lässt `check_docs.py`, `gen_nav.py --check`, `gen_api_referenz.py --check`, `gen_datenmodell.py --check`, `begriffe.py`, `bauen.py --strict` und `bauen.py --lokal --strict` laufen und öffnet einen Pull Request in diesem Repo.
 
 ## Neue Seite anlegen
 

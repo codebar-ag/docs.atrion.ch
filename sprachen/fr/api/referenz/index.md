@@ -12,7 +12,7 @@ Toutes les opérations de l'API REST, par domaine. Chaque opération existe auss
 [**Parties et affiliations** Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien/index.md)
 [**Contacts, adresses et relations** Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte/index.md)
 [**Gérances, équipes et utilisateurs** Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen/index.md)
-[**Baux** Saisir, activer et résilier des baux, avec partie locataire, loyer, garantie de loyer, cautionnement, état locatif, échéances et formule officielle.](mietvertraege/index.md)
+[**Baux** Saisir, activer et résilier des baux, avec locataire, loyer, garantie de loyer, cautionnement, état locatif, échéances et formule officielle.](mietvertraege/index.md)
 [**Loyers** Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation.](mietzinse/index.md)
 [**Documents et modèles** Classer, trouver et télécharger des documents, les générer à partir de modèles et gérer les modèles.](dokumente/index.md)
 [**Entrée** Déposer des documents dans l'entrée, les vérifier, les classer et les reprendre, avec les règles par type de document.](eingang/index.md)

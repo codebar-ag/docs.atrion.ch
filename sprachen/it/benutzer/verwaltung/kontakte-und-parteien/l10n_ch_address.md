@@ -11,7 +11,7 @@ Indirizzi come li richiede la Posta Svizzera, con più indirizzi per contatto e 
 
 ## Scopo
 
-Le lettere di un'amministrazione vanno agli indirizzi di corrispondenza, le fatture agli indirizzi di fatturazione, i versamenti ad altri indirizzi, e gli inquilini traslocano. Questa app dà a ogni contatto il blocco indirizzo secondo le regole della Posta e altri indirizzi con tipo e validità. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
+Le lettere di un'amministrazione vanno agli indirizzi di corrispondenza, le fatture agli indirizzi di fatturazione, i versamenti ad altri indirizzi, e i conduttori traslocano. Questa app dà a ogni contatto il blocco indirizzo secondo le regole della Posta e altri indirizzi con tipo e validità. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
 
 ## Installazione
 

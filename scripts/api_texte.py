@@ -27,7 +27,7 @@ BEGRIFFE = {
      "fr": ("un cautionnement d'un bail", "du cautionnement d'un bail", "cautionnement", "les cautionnements"),
      "it": ("una fideiussione di un contratto", "della fideiussione di un contratto", "fideiussione", "le fideiussioni")},
     "tenant of a lease": {"de": ("eine Mietpartei eines Mietvertrags", "der Mietpartei eines Mietvertrags", "Mietpartei", "Mietparteien der Verträge"),
-     "fr": ("une partie locataire d'un bail", "de la partie locataire d'un bail", "partie locataire", "les parties locataires des baux"),
+     "fr": ("un locataire d'un bail", "du locataire d'un bail", "locataire", "les locataires des baux"),
      "it": ("un conduttore di un contratto", "del conduttore di un contratto", "conduttore", "i conduttori dei contratti")},
     "termination of a lease": {"de": ("eine Kündigung eines Mietvertrags", "der Kündigung eines Mietvertrags", "Kündigung", "Kündigungen von Mietverträgen"),
      "fr": ("une résiliation d'un bail", "de la résiliation d'un bail", "résiliation", "les résiliations de baux"),

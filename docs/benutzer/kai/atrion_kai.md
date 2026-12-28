@@ -16,7 +16,7 @@ Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai b
 | Woher | Was |
 |---|---|
 | **Wissensdatei** | Gesetze, Urteile, Veröffentlichungen von Behörden, Lehrmittel und Fachartikel |
-| **Daten von atrion** | Mandate, Liegenschaften, Einheiten, Mietverträge, Mieter und Fristen, die du selbst sehen darfst |
+| **Daten von atrion** | Mandate, Liegenschaften, Objekte, Mietverträge, Mietparteien und Fristen, die du selbst sehen darfst |
 | **Dokumente** | der Text von Dokumenten, zum Beispiel aus einem PDF im Dossier |
 | **Eingang und E-Mails** | was hereingekommen ist, und die E-Mail dazu |
 | **Buchhaltung** | Rechnungen, Zahlungen, offene Posten und Kontosaldi |
@@ -42,7 +42,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Sehen, was gefragt wurde und was offen blieb | **Kai › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
 
-Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Mietkaution**.
+Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Kaution**.
 
 Du kannst die Seite verlassen, während Kai antwortet: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
 

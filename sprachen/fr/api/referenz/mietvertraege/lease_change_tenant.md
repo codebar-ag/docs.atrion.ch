@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Le bail actif passe à une autre partie locataire dès un jour donné, p. ex."
+description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Le bail actif passe à un autre locataire dès un jour donné, p. ex."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): 
 
 `POST /api/atrion/v1/leases/{id}/change_tenant`
 
-Le bail actif passe à une autre partie locataire dès un jour donné, p. ex. d'un couple à l'une des deux personnes après une séparation. Le bail reste le même. Rejoindre ou quitter une communauté modifie les affiliations de la partie (membership.create, membership.end), pas le bail.
+Le bail actif passe à un autre locataire dès un jour donné, p. ex. d'un couple à l'une des deux personnes après une séparation. Le bail reste le même. Rejoindre ou quitter une communauté modifie les affiliations de la partie (membership.create, membership.end), pas le bail.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,7 +29,7 @@ Le bail actif passe à une autre partie locataire dès un jour donné, p. ex. d'
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `tenant` | object | oui | La nouvelle partie locataire : exactement l'un de party (une existante par id ou les données d'une nouvelle) et contact. |
+| `tenant` | object | oui | Le nouveau locataire : exactement l'un de party (un existant par id ou les données d'un nouveau) et contact. |
 | `tenant.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `tenant.contact.id` | uuid |  | Id d'un contact existant ; à omettre pour en créer un. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
@@ -52,6 +52,6 @@ Le bail actif passe à une autre partie locataire dès un jour donné, p. ex. d'
 | `tenant.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `tenant.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
-| `date` | date | oui | Premier jour de la nouvelle partie locataire ; l'ancienne reste jusqu'à la veille. |
-| `reason` | string | oui | Pourquoi la partie locataire change, p. ex. séparation. |
-| `linked_leases` | Liste de uuid |  | Baux liés qui passent aussi à la nouvelle partie locataire : leurs ids ; par défaut tous ceux en cours. Un bail omis garde sa partie locataire et n'est plus lié. |
+| `date` | date | oui | Premier jour du nouveau locataire ; l'ancien reste jusqu'à la veille. |
+| `reason` | string | oui | Pourquoi le locataire change, p. ex. séparation. |
+| `linked_leases` | Liste de uuid |  | Baux liés qui passent aussi au nouveau locataire : leurs ids ; par défaut tous ceux en cours. Un bail omis garde son locataire et n'est plus lié. |

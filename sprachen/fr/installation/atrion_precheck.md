@@ -21,8 +21,8 @@ Il vérifie entre autres :
 
 | Domaine | Ce qui est vérifié |
 |---|---|
-| Odoo | Version et édition |
-| Modules | Tous les modules Odoo dont atrion et ses domaines (base, données de base, contacts et parties, mandats, parc immobilier, qualité des données) ont besoin, y compris [Localités et communes](../benutzer/stammdaten/l10n_ch_locality.md) le [répertoire des banques](../benutzer/stammdaten/l10n_ch_bank_master.md) et les registres pour ZEFIX et le RegBL |
+| Odoo | Version et édition : Odoo Enterprise avec la comptabilité (module `accountant`) est obligatoire |
+| Modules | Tous les modules Odoo dont atrion et ses domaines (base, paramètres, données de base, contacts et parties, mandats, parc immobilier, baux, qualité des données) ont besoin, y compris [Localités et communes](../benutzer/stammdaten/l10n_ch_locality.md) le [répertoire des banques](../benutzer/stammdaten/l10n_ch_bank_master.md) et les registres pour ZEFIX et le RegBL |
 | Base de données | Version, extension pgvector pour les fonctions d'IA et droits pour le journal des modifications : en exploitation, Odoo travaille avec un rôle de base de données propre qui peut seulement lire le journal et y ajouter ; seul le rôle des mises à jour peut le gérer. Si le rôle d'exploitation peut modifier le journal, ou s'il n'y a qu'un rôle pour tout, c'est un avertissement |
 | Documents PDF | Si les lettres et les factures QR peuvent être créées |
 | Localisation | Allemand, français, italien et anglais ; société en Suisse en francs suisses ; si les numéros postaux, les communes et le répertoire des banques sont chargés et datent de 45 jours au plus (sinon un avertissement) |
@@ -30,7 +30,7 @@ Il vérifie entre autres :
 
 ## Installation
 
-Cherchez *Contrôle préalable atrion* sous **Apps** et installez-la. L'app fonctionne sur toute base de données Odoo de version 20. Ensuite, l'app **Contrôle préalable** avec l'icône atrion sombre se trouve sur la page d'accueil.
+Cherchez *Contrôle préalable atrion* sous **Apps** et installez-la. L'app fonctionne sur toute base de données Odoo de version 20 et vous y signale aussi l'absence d'Enterprise ou de la comptabilité. Ensuite, l'app **Contrôle préalable** avec l'icône atrion sombre se trouve sur la page d'accueil.
 
 ## Fonctions
 

@@ -3,11 +3,13 @@
 
 Das Feld «type» jeder Fehlerantwort ist die Adresse einer dieser Seiten. Die Texte stehen in fehler_texte.py.
 Aufruf ohne Argument schreibt die Seiten, mit --check prüft die CI, ob sie aktuell sind.
-Mit --core <Ordner> vergleicht das Skript zusätzlich Typen und Status mit dem Code von core.atrion.ch.
+Mit --core <Ordner> vergleicht das Skript zusätzlich Typen und Status mit dem Code von core.atrion.ch,
+und ob api/json-2.md jede Tabelle nennt, die /json/2 ablehnt.
 """
 import argparse
 import ast
 import pathlib
+import re
 import sys
 
 from fehler_texte import FEHLER
@@ -110,6 +112,13 @@ def typen_im_code(core):
     return typen
 
 
+def gesperrte_tabellen(core):
+    """Die Tabellen von Odoo, die atrion als seine behandelt (SHARED_MODELS): Jede steht auf api/json-2.md."""
+    baum = ast.parse((core / "addons/atrion_base/models/closed_models.py").read_text(encoding="utf-8"))
+    return next(ast.literal_eval(k.value) for k in baum.body
+                if isinstance(k, ast.Assign) and k.targets[0].id == "SHARED_MODELS")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
@@ -122,6 +131,11 @@ def main():
         fehler += [f"{typ} ({code[typ]}) meldet der Code, fehler_texte.py kennt ihn nicht" for typ in sorted(code.keys() - doku.keys())]
         fehler += [f"{typ} steht in fehler_texte.py, der Code meldet ihn nicht" for typ in sorted(doku.keys() - code.keys())]
         fehler += [f"{typ}: Status {doku[typ]}, im Code {code[typ]}" for typ in sorted(doku.keys() & code.keys()) if doku[typ] != code[typ]]
+        for sprache in SPRACHEN:
+            seite_json2 = sprache["docs"] / "api" / "json-2.md"
+            genannt = set(re.findall(r"^\| .* \| `([a-z.]+)` \|", seite_json2.read_text(encoding="utf-8"), re.M))
+            fehler += [f"{seite_json2.relative_to(ROOT)}: {tabelle} fehlt, /json/2 lehnt sie ab"
+                       for tabelle in sorted(gesperrte_tabellen(args.core.resolve()) - genannt)]
     for sprache in SPRACHEN:
         code, ordner = sprache["code"], sprache["docs"] / "api" / "errors"
         soll = {ordner / f"{typ}.md": seite(typ, code) for typ in FEHLER} | {ordner / "index.md": uebersicht(code)}

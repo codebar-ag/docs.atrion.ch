@@ -30,5 +30,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Se unisci due contatti, telefono, e-mail e sito web dell'altro contatto restano come voci sotto **Altri recapiti**. L'altro contatto viene eliminato; le sue appartenenze, gli indirizzi, i conti bancari, i mandati, la cronologia e la chiave d'importazione passano al contatto che resta.
 - Imposta come non attivo un numero non più valido invece di eliminarlo. Resta in grigio nell'elenco.
 - Ogni modifica compare nel chatter a destra e nell'audit.
-- Un contatto che non ti serve più lo archivi. È possibile solo quando non è più proprietario giuridico di un mandato non archiviato e non è più membro di una parte attiva. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
+- Un contatto che non ti serve più lo archivi. È possibile solo quando non è più titolare di un mandato non archiviato e non è più membro di una parte attiva. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
 - Ciò che i controlli dell'app [Qualità dei dati](../../datenqualitaet/index.md) trovano su un contatto, per esempio un numero di telefono nel formato sbagliato o un possibile doppione, lo vedi lì in **Risultati**.

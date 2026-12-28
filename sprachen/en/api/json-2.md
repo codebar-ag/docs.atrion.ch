@@ -14,9 +14,12 @@ Data of atrion changes in three ways only: in the web interface, through the [RE
 |---|---|---|---|
 | Everything atrion itself brings: mandates, parties, properties, buildings, units, leases, inbox, AI, settings | all `atrion.*` | refused | REST API, MCP, web interface |
 | Contacts with their addresses | `res.partner` | refused | REST API, MCP, web interface |
-| Companies that belong to a mandate | `res.company` | refused | REST API, MCP, web interface |
-| Documents of atrion | `documents.document` | refused | REST API, MCP, web interface |
+| Bank accounts of the contacts | `res.partner.bank` | refused | REST API, MCP, web interface |
+| Companies: every mandate has its own | `res.company` | refused | REST API, MCP, web interface |
+| Documents of the mandates | `documents.document` | refused | REST API, MCP, web interface |
 | Other tables of Odoo, for example journal entries, accounts and taxes | for example `account.move` | open, with the rights of the user | |
+
+The answer has the status `403` and names the way through `/api/atrion/v1`. The same applies to the older ways of Odoo, `/jsonrpc` and `/xmlrpc`.
 
 ## Why
 
@@ -25,7 +28,7 @@ Data of atrion changes in three ways only: in the web interface, through the [RE
 - **Stability:** tables and fields change with atrion. The operations have a version your program can rely on.
 - **Limits of the client:** atrion defines which mandates and operations an API client sees. `/json/2` does not know these limits.
 
-Contacts, mandate companies and atrion documents are stored in tables of Odoo, but they belong to atrion. That is why the same applies to them.
+Contacts, bank accounts, companies and documents are stored in tables of Odoo, but they belong to atrion. That is why the same applies to them.
 
 ## No import from CSV or Excel
 

@@ -116,7 +116,7 @@ Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restan
 | Oggetto, **Chiavi e numeri** | **EWID** | Identificatore federale dell'abitazione, da 1 a 999, all'interno dell'EGID dell'edificio |
 | Oggetto, **Chiavi e numeri** | **Numero fisico** e **Numero amministrativo d'abitazione** | I numeri d'abitazione come li tiene il REA. Secondo la regola dell'Ufficio federale di statistica, un'abitazione unita o divisa riceve un nuovo EWID e un nuovo numero amministrativo |
 | Oggetto, **Contratto di locazione** | **Designazione nel contratto** | Se il campo è vuoto vale il nome dell'oggetto |
-| Oggetto, **Contratto di locazione** | **Locali accessori** e **Uso comune** | I locali che l'inquilino usa da solo, per esempio una cantina, e quelli che condivide, per esempio la lavanderia |
+| Oggetto, **Contratto di locazione** | **Locali accessori** e **Uso comune** | I locali che il conduttore usa da solo, per esempio una cantina, e quelli che condivide, per esempio la lavanderia |
 | Oggetto, **Chiavi e numeri** | **Quota di valore (‰)** | Quota della proprietà per piani, in per mille |
 | Immobile, **Proprietà** | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
 | Immobile, **Finanze** | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |

@@ -26,6 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Abdeckung und Links prüfen
         run: python scripts/check_docs.py
+      - name: Begriffe wie im Produkt
+        run: python scripts/begriffe.py
       - name: Navigation aktuell
         run: python scripts/gen_nav.py --check
       - name: API-Referenz aktuell

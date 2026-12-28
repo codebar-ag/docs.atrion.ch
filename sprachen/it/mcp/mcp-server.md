@@ -26,7 +26,7 @@ Senza token o con un token errato il server risponde con `401` e un'indicazione 
 
 ## Strumenti
 
-Ogni [operazione dell'API](../api/referenz/index.md) è uno strumento con lo stesso nome e gli stessi campi di input, ad esempio `mandate_search` o `membership_create`. `tools/list` mostra solo ciò che la persona può fare; un client «sola lettura» vede solo gli strumenti di lettura. Gli strumenti di scrittura conoscono `dry_run` per verificare prima soltanto. Le ricerche restituiscono 50 voci per pagina con un cursore per la successiva.
+Ogni [operazione dell'API](../api/referenz/index.md) è uno strumento con lo stesso nome e gli stessi campi di input, ad esempio `mandate_search` o `membership_create`. Poche esistono solo tramite REST: le domande all'IA (`ai.ask`), la gestione dei provider di IA e gli elenchi fissi dei dati di base. `tools/list` mostra solo ciò che la persona può fare; un client «sola lettura» vede solo gli strumenti di lettura. Gli strumenti di scrittura conoscono `dry_run` per verificare prima soltanto. Dove un motivo (`reason`) o una nota (`note`) è obbligatorio, lo strumento lo richiede come l'interfaccia web, vedi [Scrivere](../api/grundlagen.md#scrivere). Le ricerche restituiscono 50 voci per pagina con un cursore per la successiva.
 
 ## Conoscenza di atrion
 

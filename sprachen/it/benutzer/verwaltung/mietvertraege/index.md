@@ -4,7 +4,7 @@ description: "Contratti di locazione in atrion: inserire e attivare i contratti,
 
 # Contratti di locazione
 
-Un contratto di locazione collega esattamente un oggetto a esattamente una parte conduttrice. Da esso atrion sa chi affitta che cosa, da quando e a quali condizioni.
+Un contratto di locazione collega esattamente un oggetto a esattamente un conduttore. Da esso atrion sa chi affitta che cosa, da quando e a quali condizioni.
 
 Un appartamento e il suo posteggio sono due contratti. Il contratto del posteggio è collegato al **Contratto principale** dell'appartamento e ha lo stesso conduttore.
 

@@ -4,7 +4,7 @@ description: "Creare l'elenco degli indirizzi e dei compleanni in atrion in PDF 
 
 # Elenco degli indirizzi e dei compleanni
 
-Gli elenchi contengono inquilini, proprietari e i membri delle loro comunità, per tutti i tuoi mandati, un mandato o un immobile, in PDF o in CSV per Excel.
+Gli elenchi contengono conduttori, proprietari e i membri delle loro comunità, per tutti i tuoi mandati, un mandato o un immobile, in PDF o in CSV per Excel.
 
 ## Chi può farlo
 

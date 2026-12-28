@@ -26,7 +26,7 @@ Ohne oder mit falschem Token antwortet der Server mit `401` und einem Hinweis `W
 
 ## Werkzeuge
 
-Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. `tools/list` zeigt nur, was die Person darf; ein Client «nur lesen» sieht nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
+Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. Nur über REST gibt es wenige: Fragen an die KI (`ai.ask`), KI-Provider verwalten und die festen Listen der Stammdaten. `tools/list` zeigt nur, was die Person darf; ein Client «nur lesen» sieht nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Wo ein Grund (`reason`) oder eine Notiz (`note`) Pflicht ist, verlangt sie das Werkzeug wie die Weboberfläche, siehe [Schreiben](../api/grundlagen.md#schreiben). Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
 
 ## Wissen über atrion
 

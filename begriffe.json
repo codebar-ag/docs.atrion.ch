@@ -1,0 +1,379 @@
+[
+  {
+    "msgid": "Management unit",
+    "de": "Verwaltung",
+    "en": "Management unit",
+    "fr": "Gérance",
+    "it": "Amministrazione",
+    "nicht": {
+      "de": [
+        "Verwaltungseinheit"
+      ],
+      "fr": [
+        "unités? de gérance"
+      ],
+      "it": [
+        "unità di gestione"
+      ]
+    }
+  },
+  {
+    "msgid": "Mandate",
+    "de": "Mandat",
+    "en": "Mandate",
+    "fr": "Mandat",
+    "it": "Mandato"
+  },
+  {
+    "msgid": "Property",
+    "de": "Liegenschaft",
+    "en": "Property",
+    "fr": "Immeuble",
+    "it": "Immobile"
+  },
+  {
+    "msgid": "Building",
+    "de": "Gebäude",
+    "en": "Building",
+    "fr": "Bâtiment",
+    "it": "Edificio"
+  },
+  {
+    "msgid": "Unit",
+    "de": "Objekt",
+    "en": "Unit",
+    "fr": "Objet",
+    "it": "Oggetto"
+  },
+  {
+    "msgid": "Lease",
+    "de": "Mietvertrag",
+    "en": "Lease",
+    "fr": "Bail",
+    "it": "Contratto di locazione",
+    "nicht": {
+      "de": [
+        "Mietverhältnis"
+      ],
+      "en": [
+        "tenancy agreement",
+        "rental agreement"
+      ],
+      "fr": [
+        "contrats? de bail",
+        "baux? à loyer"
+      ],
+      "it": [
+        "contratt[oi] d['’]affitto"
+      ]
+    }
+  },
+  {
+    "msgid": "Tenant",
+    "de": "Mietpartei",
+    "en": "Tenant",
+    "fr": "Locataire",
+    "it": "Conduttore",
+    "nicht": {
+      "de": [
+        "Mietende"
+      ],
+      "fr": [
+        "parties? locataires?"
+      ],
+      "it": [
+        "inquilin",
+        "locatari"
+      ]
+    }
+  },
+  {
+    "msgid": "Landlord",
+    "de": "Vermieterschaft",
+    "en": "Landlord",
+    "fr": "Bailleur",
+    "it": "Locatore"
+  },
+  {
+    "msgid": "Rent",
+    "de": "Mietzins",
+    "en": "Rent",
+    "fr": "Loyer",
+    "it": "Pigione",
+    "nicht": {
+      "it": [
+        "affitto\\b",
+        "canone"
+      ]
+    }
+  },
+  {
+    "msgid": "Net rent",
+    "de": "Nettomiete",
+    "en": "Net rent",
+    "fr": "Loyer net",
+    "it": "Pigione netta"
+  },
+  {
+    "msgid": "Target rent",
+    "de": "Soll-Mietzins",
+    "en": "Target rent",
+    "fr": "Loyer théorique",
+    "it": "Pigione teorica",
+    "nicht": {
+      "fr": [
+        "loyer cible"
+      ],
+      "it": [
+        "pigione obiettivo"
+      ]
+    }
+  },
+  {
+    "msgid": "Ancillary costs",
+    "de": "Nebenkosten",
+    "en": "Ancillary costs",
+    "fr": "Frais accessoires",
+    "it": "Spese accessorie",
+    "nicht": {
+      "en": [
+        "service charge",
+        "incidental costs"
+      ],
+      "fr": [
+        "charges locatives"
+      ]
+    }
+  },
+  {
+    "msgid": "Deposit",
+    "de": "Kaution",
+    "en": "Deposit",
+    "fr": "Garantie de loyer",
+    "it": "Garanzia locativa",
+    "nicht": {
+      "de": [
+        "Mietzinsdepot",
+        "Mietkaution",
+        "Mietdepot"
+      ],
+      "en": [
+        "rental deposit",
+        "rent deposit",
+        "security deposit"
+      ],
+      "fr": [
+        "dépôt de garantie"
+      ],
+      "it": [
+        "deposit[oi] di garanzia",
+        "cauzion"
+      ]
+    }
+  },
+  {
+    "msgid": "Guarantee",
+    "de": "Bürgschaft",
+    "en": "Guarantee",
+    "fr": "Cautionnement",
+    "it": "Fideiussione"
+  },
+  {
+    "msgid": "Rent roll",
+    "de": "Mieterspiegel",
+    "en": "Rent roll",
+    "fr": "État locatif",
+    "it": "Specchietto locativo",
+    "nicht": {
+      "fr": [
+        "registre des loyers"
+      ],
+      "it": [
+        "elenco (?:dei conduttori|degli inquilini)"
+      ]
+    }
+  },
+  {
+    "msgid": "Vacancy",
+    "de": "Leerstand",
+    "en": "Vacancy",
+    "fr": "Vacance",
+    "it": "Sfitto"
+  },
+  {
+    "msgid": "Occupancy",
+    "de": "Belegung",
+    "en": "Occupancy",
+    "fr": "Occupation",
+    "it": "Occupazione"
+  },
+  {
+    "msgid": "Termination",
+    "de": "Kündigung",
+    "en": "Termination",
+    "fr": "Résiliation",
+    "it": "Disdetta"
+  },
+  {
+    "msgid": "Official form",
+    "de": "Amtliches Formular",
+    "en": "Official form",
+    "fr": "Formule officielle",
+    "it": "Modulo ufficiale"
+  },
+  {
+    "msgid": "Reference interest rate",
+    "de": "Referenzzinssatz",
+    "en": "Reference interest rate",
+    "fr": "Taux d'intérêt de référence",
+    "it": "Tasso di riferimento",
+    "nicht": {
+      "de": [
+        "Hypothekarzins"
+      ],
+      "en": [
+        "reference rate"
+      ],
+      "fr": [
+        "taux hypothécaire"
+      ],
+      "it": [
+        "tasso ipotecario"
+      ]
+    }
+  },
+  {
+    "msgid": "Consumer price index",
+    "de": "Landesindex der Konsumentenpreise",
+    "en": "Consumer price index",
+    "fr": "Indice des prix à la consommation",
+    "it": "Indice dei prezzi al consumo"
+  },
+  {
+    "msgid": "Party",
+    "de": "Partei",
+    "en": "Party",
+    "fr": "Partie",
+    "it": "Parte"
+  },
+  {
+    "msgid": "Contact",
+    "de": "Kontakt",
+    "en": "Contact",
+    "fr": "Contact",
+    "it": "Contatto"
+  },
+  {
+    "msgid": "Membership",
+    "de": "Mitgliedschaft",
+    "en": "Membership",
+    "fr": "Affiliation",
+    "it": "Appartenenza",
+    "nicht": {
+      "fr": [
+        "appartenance"
+      ]
+    }
+  },
+  {
+    "msgid": "Community",
+    "de": "Gemeinschaft",
+    "en": "Community",
+    "fr": "Communauté",
+    "it": "Comunione"
+  },
+  {
+    "msgid": "Legal owner",
+    "de": "Rechtsträger",
+    "en": "Legal owner",
+    "fr": "Titulaire",
+    "it": "Titolare",
+    "nicht": {
+      "fr": [
+        "propriétaires? juridiques?"
+      ],
+      "it": [
+        "proprietari[aoe]? giuridic"
+      ]
+    }
+  },
+  {
+    "msgid": "Owner",
+    "de": "Eigentümerschaft",
+    "en": "Owner",
+    "fr": "Propriétaire",
+    "it": "Proprietario/a"
+  },
+  {
+    "msgid": "Condominium",
+    "de": "Stockwerkeigentum",
+    "en": "Condominium",
+    "fr": "PPE (propriété par étages)",
+    "it": "Proprietà per piani (PPP)"
+  },
+  {
+    "msgid": "Value quota",
+    "de": "Wertquote",
+    "en": "Value quota",
+    "fr": "Quote-part",
+    "it": "Quota di valore",
+    "nicht": {
+      "en": [
+        "value share"
+      ],
+      "fr": [
+        "quotes?-parts? de valeur"
+      ]
+    }
+  },
+  {
+    "msgid": "Inbox",
+    "de": "Eingang",
+    "en": "Inbox",
+    "fr": "Entrée",
+    "it": "Posta in arrivo"
+  },
+  {
+    "msgid": "Data protection",
+    "de": "Datenschutz",
+    "en": "Data protection",
+    "fr": "Protection des données",
+    "it": "Protezione dei dati"
+  },
+  {
+    "msgid": "Master data",
+    "de": "Stammdaten",
+    "en": "Master data",
+    "fr": "Données de base",
+    "it": "Dati di base"
+  },
+  {
+    "msgid": "Reason",
+    "de": "Grund",
+    "en": "Reason",
+    "fr": "Motif",
+    "it": "Motivo"
+  },
+  {
+    "msgid": "Delete mistake",
+    "de": "Fehlerfassung löschen",
+    "en": "Delete mistake",
+    "fr": "Supprimer la saisie erronée",
+    "it": "Eliminare l'inserimento errato",
+    "nicht": {
+      "fr": [
+        "supprimer l['’]erreur"
+      ],
+      "it": [
+        "elimina registrazione errata"
+      ]
+    }
+  },
+  {
+    "msgid": "Settings",
+    "de": "Einstellungen",
+    "en": "Settings",
+    "fr": "Paramètres",
+    "it": "Impostazioni"
+  }
+]

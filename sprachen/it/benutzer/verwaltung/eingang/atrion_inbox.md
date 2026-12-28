@@ -11,7 +11,7 @@ I documenti in arrivo in un solo posto: atrion li legge, riconosce di cosa si tr
 
 ## Scopo
 
-Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, riconosce i dati con un provider di IA, li confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio l'inquilina di una disdetta, la conferma sempre una persona.
+Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, riconosce i dati con un provider di IA, li confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio il conduttore di una disdetta, la conferma sempre una persona.
 
 ## Installazione
 

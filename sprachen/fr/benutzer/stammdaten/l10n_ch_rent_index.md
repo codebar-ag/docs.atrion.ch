@@ -7,7 +7,7 @@ description: "Taux d’intérêt de référence et indice des prix à la consomm
 
 # Application Taux de référence et indice des prix
 
-Les deux chiffres officiels sur lesquels reposent les loyers suisses : le taux hypothécaire de référence et l’indice des prix à la consommation.
+Les deux chiffres officiels sur lesquels reposent les loyers suisses : le taux d'intérêt de référence et l’indice des prix à la consommation.
 
 ## Objectif
 

@@ -11,7 +11,7 @@ I dati personali di un contatto come li conoscono le autorità e i registri sviz
 
 ## Scopo
 
-Un'amministrazione immobiliare ha bisogno di più di un nome da inquilini, proprietari ed eredi: data di nascita, nazionalità, luogo di attinenza, stato civile o il permesso per stranieri con la sua scadenza. Questa app aggiunge questi dati a ogni contatto, con gli elenchi ufficiali degli standard svizzeri eCH-0011 ed eCH-0006. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
+Un'amministrazione immobiliare ha bisogno di più di un nome da conduttori, proprietari ed eredi: data di nascita, nazionalità, luogo di attinenza, stato civile o il permesso per stranieri con la sua scadenza. Questa app aggiunge questi dati a ogni contatto, con gli elenchi ufficiali degli standard svizzeri eCH-0011 ed eCH-0006. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
 
 ## Installazione
 
