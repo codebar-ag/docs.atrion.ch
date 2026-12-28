@@ -12,7 +12,8 @@ HTTP status **502**, `type` ends in `ai-no-answer`.
 
 ## Cause
 
-- The answer is empty, cut off or does not match the requested schema.
+- The answer is empty, cut off or cannot be read by the requested schema.
+- The model refuses the question (`reason`: `declined`), or the question or answer is too long for it (`too_large`).
 
 ## What you can do
 

@@ -87,6 +87,20 @@ Fehler kommen als `application/problem+json` (RFC 9457) mit `status`, `title`, `
 
 Jeder Fehlertyp hat eine eigene Seite mit Ursache und dem, was du tun kannst: [Fehler](errors/index.md). Die Adresse steht im Feld `type`.
 
+## Fragen an die KI
+
+Ein Programm fragt den KI-Provider über atrion, mit `POST /ai/ask` ([ai_ask](referenz/ki/ai_ask.md)); einen Schlüssel des Providers bekommt es nie. Dafür braucht es die Rolle **atrion Administrator** und einen Client, der schreiben darf. Bleibt die Antwort aus, nennt das Feld `reason` des Fehlers den Grund:
+
+| `reason` | Bedeutung | Was du tun kannst |
+|---|---|---|
+| `too_large` | Die Frage oder ihre Antwort ist zu lang für das Modell. | Weniger auf einmal fragen. |
+| `quota` | Die Verwendung hat ihre Aufrufe, Token oder Seiten des Tages gebraucht, oder das Guthaben beim Provider ist aufgebraucht. | Bei der Tagesgrenze bis zum nächsten Tag warten, sonst das Guthaben beim Provider aufladen. |
+| `busy` | Der Provider hat zu viel zu tun. | Später wieder fragen; `retry_after` nennt die Sekunden, wenn der Provider sie angibt. |
+| `declined` | Das Modell oder sein Inhaltsfilter lehnt die Frage ab. | Die Frage ändern. |
+| `unavailable` | Der Provider ist nicht erreichbar, meldet einen Fehler oder lehnt den Schlüssel ab. | Später wieder fragen; bleibt es dabei, den Provider in atrion prüfen. |
+
+Ist die Verwendung nicht bereit, kommt [ai-not-configured](errors/ai-not-configured.md), und `reason` nennt, was fehlt. Die Tagesgrenzen stehen bei der [Verwendung](../benutzer/administration/ki/atrion_ai.md).
+
 ## Rate-Limits
 
 Jede Antwort trägt die Kopfzeilen `RateLimit-Policy` und `RateLimit` mit verbleibenden Anfragen und Sekunden bis zum Zurücksetzen. Wird eine Grenze überschritten, antwortet atrion mit `429` und `Retry-After`. Die Grenzen legst du unter [Rate-Limits](einrichten/rate-limits.md) fest.

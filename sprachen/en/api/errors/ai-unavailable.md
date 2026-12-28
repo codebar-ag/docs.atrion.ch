@@ -12,7 +12,7 @@ HTTP status **502**, `type` ends in `ai-unavailable`.
 
 ## Cause
 
-- The provider cannot be reached, is overloaded or takes too long.
+- The provider cannot be reached, is overloaded or takes too long, or the credit there is used up. `reason` says why, see [Questions to the AI](../grundlagen.md#questions-to-the-ai).
 
 ## What you can do
 

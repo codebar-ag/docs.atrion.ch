@@ -12,7 +12,7 @@ Stato HTTP **502**, `type` termina con `ai-unavailable`.
 
 ## Causa
 
-- Il provider non è raggiungibile, è sovraccarico o impiega troppo tempo.
+- Il provider non è raggiungibile, è sovraccarico o impiega troppo tempo, oppure il credito presso di lui è esaurito. `reason` indica il motivo, vedi [Domande all'IA](../grundlagen.md#domande-allia).
 
 ## Che cosa puoi fare
 

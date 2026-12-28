@@ -50,6 +50,11 @@ Angebundene Programme und KI-Assistenten tun dasselbe über REST und MCP: `setti
 | Nummernvergabe | **Nächste Liegenschaftsnummer** | Nummer der nächsten neuen Liegenschaft | keiner, beginnt bei 1 | nein |
 | Datenschutz | **Datenschutzerklärung** | Link, den die [Auskunft über eine Person](../administration/datenschutz/auskunft-erteilen.md) nennt. Der eigene Link eines Mandats steht bei seinem Rechtsträger. | keiner | ja |
 | Datenschutz | **Anonymisieren** | Ob sich ein [Kontakt anonymisieren](../administration/datenschutz/kontakt-anonymisieren.md) lässt. Das kann nicht rückgängig gemacht werden. | Nein | nein |
+| Dokumente | **Scans und Fotos erkennen** | Ob atrion auch den Text abgelegter Scans und Fotos erkennt, damit die Suche sie findet. Der [Eingang](eingang/atrion_inbox.md) erkennt ihn immer. | Nein | nein |
+| Dokumente | **Grösste Datei in MB** | Grössere Dateien nimmt atrion nicht an, weder von Personen noch von Programmen. | 50 | nein |
+| KI | **Zuschlag auf KI-Kosten in Prozent** | Zuschlag, den atrion bei einem neuen [Preis](../administration/ki/ki-kosten.md) vorschlägt, 0 bis 1000 | 0 | nein |
+| KI | **Tage, die Anfrage und Antwort aufbewahrt werden** | Wie lange der Token-Verbrauch Anfrage, Antwort und Fehler eines Aufrufs behält; danach bleiben nur die Zahlen | 30 | nein |
+| KI | **Token-Verbrauch: nur Zahlen** | Ob atrion Anfrage, Antwort und Fehler gar nicht speichert | Nein | nein |
 
 Die Nummern zählen von selbst weiter, und vergebene Nummern überspringt atrion. Weil sie keinen Standardwert haben, kannst du das Feld nicht leeren: atrion verlangt dann die nächste Nummer.
 

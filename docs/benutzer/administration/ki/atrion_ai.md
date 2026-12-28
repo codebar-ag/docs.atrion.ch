@@ -41,7 +41,7 @@ Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer
 
 Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Providers, sobald seine Prüfung die Modelle gelesen hat; die Liste zeigt nur Modelle der passenden Art. Ein Modell, das die Liste nicht zeigt, trägst du unter **Anderes Modell** ein. Ohne Liste ist das Modell ein freies Feld. Lässt du es leer, zeigt atrion als Platzhalter das Modell, das stattdessen gilt, zum Beispiel «(vom Provider)». Die Spalte **Verwendetes Modell** zeigt, welches Modell tatsächlich genommen wird. Bietet der Provider das gewählte Modell nicht an, ist die Verwendung nicht bereit, mit dem Grund **Modell vom Provider nicht angeboten**.
 
-Bei Verwendungen, für die atrion selbst fragt, begrenzt **Aufrufe pro Tag**, wie oft das geschieht; 0 heisst keine Aufrufe. Im **Token-Verbrauch** stehen sie mit Tokens und Dauer, ohne Frage und Antwort.
+Bei jeder Verwendung legst du fest, wie viel sie pro Tag höchstens braucht, für Programme und für atrion selbst: **Aufrufe pro Tag** (Standard 1000; 0 heisst keine Aufrufe) und **Token pro Tag** (Standard 20 Millionen), bei **Scans und Fotos lesen** stattdessen **Seiten pro Tag** (Standard 2000). Bei Token und Seiten heisst 0 keine Grenze. Es gilt der Tag in der Schweiz; ist eine Grenze erreicht, fragt atrion erst am nächsten Tag wieder. Fragt atrion selbst, steht der Aufruf im **Token-Verbrauch** mit Token und Dauer, ohne Frage und Antwort.
 
 Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion drei Fälle:
 
@@ -55,7 +55,7 @@ Hat eine Verwendung keinen eigenen Provider und funktioniert keiner, zeigt sie d
 
 ## Einstellungen
 
-Unter **KI › Einstellungen** legst du unter **Token-Verbrauch** fest, wie viele Tage Anfrage, Antwort und Fehler eines Aufrufs aufbewahrt werden (Standard 30). Mit **Nur Zählungen** speichert atrion gar keine Texte, nur Tokens, Dauer und Status. Den **Zuschlag in Prozent** unter **Kosten** schlägt atrion bei neuen Preisen vor.
+Unter **Verwaltung › Einstellungen**, Kategorie **KI**, bestimmt **Tage, die Anfrage und Antwort aufbewahrt werden**, wie lange die Texte eines Aufrufs bleiben (Standard 30); danach bleiben nur die Zahlen. Mit **Token-Verbrauch: nur Zahlen** speichert atrion gar keine Texte, nur Token, Dauer und Status. Den **Zuschlag auf KI-Kosten in Prozent** schlägt atrion bei neuen Preisen vor. Alle Einstellungen: [Einstellungen](../../verwaltung/atrion_settings.md).
 
 ## Rechte
 

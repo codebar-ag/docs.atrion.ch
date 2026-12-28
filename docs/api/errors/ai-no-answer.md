@@ -12,7 +12,8 @@ HTTP-Status **502**, `type` endet auf `ai-no-answer`.
 
 ## Ursache
 
-- Die Antwort ist leer, abgeschnitten oder passt nicht zum verlangten Schema.
+- Die Antwort ist leer, abgeschnitten oder lässt sich nicht nach dem verlangten Schema lesen.
+- Das Modell lehnt die Frage ab (`reason`: `declined`), oder Frage oder Antwort ist ihm zu lang (`too_large`).
 
 ## Was du tun kannst
 

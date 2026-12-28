@@ -29,7 +29,7 @@ Les personnes ayant le rôle **atrion Administrator** voient les coûts, les pri
 - Les coûts d'un appel sont fixés dès qu'il est fait, avec le prix, le cours et la majoration de son jour. Un nouveau prix ne vaut qu'à partir de son propre jour.
 - Un prix qui a déjà servi à un calcul est verrouillé. Pour un autre prix, cours ou taux de majoration, saisissez-en un nouveau avec son propre **Valable dès** ; le plus rapide est **Dupliquer**.
 - Après l'installation, la liste des prix est vide. Si le prix d'un modèle manque, la vue d'ensemble l'indique et ses appels ne sont pas dans les coûts. Saisissez le prix avec un **Valable dès** qui convient et cliquez sur **Calculer les coûts manquants**.
-- atrion propose pour les nouveaux prix la majoration définie sous **IA › Paramètres**. Chaque prix peut avoir la sienne.
+- atrion propose pour les nouveaux prix la majoration définie sous **Gérance › Paramètres**. Chaque prix peut avoir la sienne.
 - Si les appels d'une ligne ont des majorations différentes, elle en montre la moyenne.
 - Un mois clôturé ne change plus. Il ne peut être clôturé que si chaque appel a un prix. Un appel annoncé plus tard compte dans le prochain mois ouvert.
 - Les montants sont hors TVA. atrion calcule avec les prix que vous saisissez ; il ne les compare pas à la facture du fournisseur.

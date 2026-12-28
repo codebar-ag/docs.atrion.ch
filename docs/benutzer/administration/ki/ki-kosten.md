@@ -29,7 +29,7 @@ Personen mit der Rolle **atrion Administrator** sehen Kosten, Preise und Monatsb
 - Die Kosten eines Aufrufs stehen fest, sobald er gemacht ist: mit Preis, Kurs und Zuschlag seines Tages. Ein neuer Preis gilt erst ab seinem Tag.
 - Ein Preis, mit dem schon gerechnet wurde, ist gesperrt. Für einen anderen Preis, Kurs oder Zuschlag erfasst du einen neuen mit eigenem **Gültig ab**, am schnellsten über **Duplizieren**.
 - Nach der Installation ist die Preisliste leer. Fehlt der Preis eines Modells, sagt es die Übersicht, und seine Aufrufe sind nicht in den Kosten. Erfasse den Preis mit passendem **Gültig ab** und klicke auf **Fehlende Kosten berechnen**.
-- Den Zuschlag unter **KI › Einstellungen** schlägt atrion bei neuen Preisen vor. Jeder Preis kann einen eigenen haben.
+- Den Zuschlag unter **Verwaltung › Einstellungen** schlägt atrion bei neuen Preisen vor. Jeder Preis kann einen eigenen haben.
 - Haben die Aufrufe einer Zeile verschiedene Zuschläge, zeigt sie den Durchschnitt.
 - Ein abgeschlossener Monat ändert sich nicht mehr. Abschliessen geht erst, wenn jeder Aufruf einen Preis hat. Ein später gemeldeter Aufruf zählt im nächsten offenen Monat.
 - Die Beträge sind ohne MWST. atrion rechnet mit den Preisen, die du erfasst; mit der Rechnung des Providers vergleicht es nicht.

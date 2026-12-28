@@ -37,6 +37,8 @@ The document types are under **Master data › Portfolio › Document types**, w
 
 Incoming documents are received by the [Inbox](../eingang/atrion_inbox.md) app.
 
+atrion reads the text of every document in the background, so that the [search](dokumente-finden.md) finds it, with a limit for size and time; of very large files a part can be missing. It recognises the text of filed scans and photos only if an atrion Administrator switches on **Recognise scans and photos** under [Settings](../atrion_settings.md). The largest size of a file is set there too.
+
 ## Access rights
 
 Whoever sees a mandate sees its documents. Nobody else can reach them, not even through a link; that is why these documents cannot be shared. Documents that belong only to a party are visible to everyone with the atrion User role.

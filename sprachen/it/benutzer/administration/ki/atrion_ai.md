@@ -41,7 +41,7 @@ In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origi
 
 In **IA › Utilizzi** scegli il **Modello** dall'elenco del fornitore non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal fornitore)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il fornitore non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal fornitore**.
 
-Per gli utilizzi in cui è atrion a interrogare, **Chiamate al giorno** limita quante volte succede; 0 significa nessuna chiamata. Il **Consumo di token** le mostra con token e durata, senza domanda e risposta.
+Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggere scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
 
 Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue tre casi:
 
@@ -55,7 +55,7 @@ Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo d
 
 ## Impostazioni
 
-Sotto **IA › Impostazioni** stabilisci sotto **Consumo di token** per quanti giorni vengono conservati domanda, risposta ed errore di una chiamata (30 di default). Con **Solo conteggi** atrion non conserva alcun testo, solo token, durata e stato. Per i nuovi prezzi atrion propone il **Ricarico in percentuale** in **Costi**.
+Sotto **Amministrazione › Impostazioni**, categoria **IA**, **Giorni di conservazione di domanda e risposta** stabilisce per quanto tempo restano i testi di una chiamata (30 di default); poi restano solo i numeri. Con **Consumo di token: solo numeri** atrion non conserva alcun testo, solo token, durata e stato. Per i nuovi prezzi atrion propone il **Ricarico sui costi IA in percento**. Tutte le impostazioni: [Impostazioni](../../verwaltung/atrion_settings.md).
 
 ## Diritti
 

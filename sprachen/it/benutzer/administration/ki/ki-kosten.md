@@ -29,7 +29,7 @@ Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustifi
 - I costi di una chiamata sono fissi appena viene fatta, con il prezzo, il cambio e il ricarico del suo giorno. Un nuovo prezzo vale solo dal proprio giorno.
 - Un prezzo già usato per un calcolo è bloccato. Per un altro prezzo, cambio o ricarico inseriscine uno nuovo con il proprio **Valido dal**; il modo più rapido è **Duplica**.
 - Dopo l'installazione il listino è vuoto. Se manca il prezzo di un modello, la panoramica lo segnala e le sue chiamate non sono nei costi. Inserisci il prezzo con un **Valido dal** adatto e clicca su **Calcola i costi mancanti**.
-- Per i nuovi prezzi atrion propone il ricarico impostato in **IA › Impostazioni**. Ogni prezzo può avere il proprio.
+- Per i nuovi prezzi atrion propone il ricarico impostato in **Amministrazione › Impostazioni**. Ogni prezzo può avere il proprio.
 - Se le chiamate di una riga hanno ricarichi diversi, la riga ne mostra la media.
 - Un mese chiuso non cambia più. Si può chiudere solo quando ogni chiamata ha un prezzo. Una chiamata comunicata più tardi conta nel prossimo mese aperto.
 - Gli importi sono senza IVA. atrion calcola con i prezzi che inserisci; non li confronta con la fattura del provider.

@@ -12,7 +12,7 @@ Statut HTTP **502**, `type` se termine par `ai-unavailable`.
 
 ## Cause
 
-- Le fournisseur est injoignable, surchargé ou met trop de temps à répondre.
+- Le fournisseur est injoignable, surchargé ou met trop de temps à répondre, ou le crédit auprès de lui est épuisé. `reason` indique le motif, voir [Questions à l'IA](../grundlagen.md#questions-a-lia).
 
 ## Ce que vous pouvez faire
 

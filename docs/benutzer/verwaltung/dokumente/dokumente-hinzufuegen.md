@@ -25,4 +25,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Auch Anhänge in den Nachrichten eines Datensatzes legt atrion ab.
 - Eine neue Fassung behält die Referenz; die früheren Fassungen bleiben erhalten.
 - Dokumente werden archiviert. Löschen geht erst, wenn die Aufbewahrung abgelaufen ist; ihre Dauer hängt von der Dokumentart und vom Mandat ab.
+- Eine Datei darf höchstens so gross sein, wie es unter [Einstellungen](../atrion_settings.md) steht, ab Installation 50 MB.
 - Über die Schnittstelle: `document_create`, `document_update` und `document_archive`.

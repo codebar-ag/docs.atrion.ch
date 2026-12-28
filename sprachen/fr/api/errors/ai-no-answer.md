@@ -12,7 +12,8 @@ Statut HTTP **502**, `type` se termine par `ai-no-answer`.
 
 ## Cause
 
-- La réponse est vide, tronquée ou ne correspond pas au schéma demandé.
+- La réponse est vide, tronquée ou ne peut pas être lue selon le schéma demandé.
+- Le modèle refuse la question (`reason` : `declined`), ou la question ou la réponse est trop longue pour lui (`too_large`).
 
 ## Ce que vous pouvez faire
 
