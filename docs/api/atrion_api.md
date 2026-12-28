@@ -22,7 +22,7 @@ Beide Wege laufen über OAuth 2.0. Feste Schlüssel, die nie ablaufen, nimmt atr
 
 ## Installation
 
-Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../benutzer/verwaltung/atrion.md). Es ist Schritt 4 der Einrichtung. Danach erscheinen auf der Startseite die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht** mit den Knöpfen **Aufrufe** und **Verbindungen**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**) und **Konfiguration** mit **Einstellungen** und **Rate-Limits**. Die Aufrufe und Verbindungen stehen im Audit-Protokoll; die Knöpfe öffnen es schon gefiltert.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Auf der Startseite stehen die Apps **API** und **MCP**. Beide sind gleich aufgebaut: **Übersicht** mit den Knöpfen **Aufrufe** und **Verbindungen**, die Clients, **Verbundene Apps**, was es gibt (**API-Endpunkte** oder **MCP-Werkzeuge**) und **Konfiguration** mit **Einstellungen** und **Rate-Limits**. Die Aufrufe und Verbindungen stehen im Audit-Protokoll; die Knöpfe öffnen es schon gefiltert.
 
 ## Funktionen
 
@@ -43,7 +43,7 @@ Unter **Apps** nach *atrion API* suchen und installieren. Hängt an [atrion](../
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
-**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, hält bei jedem Datensatz fest, woher er stammt, und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen. Was der Importer angelegt hat, bleibt wie jeder andere Datensatz: Einen ganzen Lauf auf einmal zurücknehmen oder alle Daten löschen kann man über die Schnittstelle nicht.
+**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, hält bei jedem Datensatz fest, woher er stammt, und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen. Der Importer legt nur an und ändert keinen bestehenden Datensatz. Je Instanz gibt es einen Import: Einen zweiten lehnt atrion ab. Bricht ein Lauf ab, wird er nicht fortgesetzt; die Instanz wird neu aufgesetzt und der Import beginnt von vorn. Zurücknehmen lässt sich ein Lauf über die Schnittstelle nicht.
 
 ## Einstellungen
 

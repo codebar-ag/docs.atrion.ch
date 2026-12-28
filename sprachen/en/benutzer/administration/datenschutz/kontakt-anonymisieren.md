@@ -26,7 +26,7 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- Anonymising is switched off at the start. You switch it on under **Settings › atrion Data protection**.
+- Anonymising is switched off at the start. You switch it on under **Management › Settings**.
 - If a lease is still running, a retention period still applies or the person has a user account, atrion refuses and states the reason.
 - Earlier values in the audit and filed documents are not changed. The preview lists them under **Stays**.
 - If data must stay and the person disputes an entry, you add a **Dispute note**. It is shown at the top of the contact.

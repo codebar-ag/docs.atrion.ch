@@ -15,7 +15,7 @@ Jede Person darf erfahren, welche Daten du über sie bearbeitest. Die App stellt
 
 ## Installation
 
-Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und die [API](../../../api/index.md). Installiere sie unter **Apps** mit *atrion Data protection*.
+Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und die [API](../../../api/index.md). Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln.
 
 ## Funktionen
 
@@ -27,7 +27,7 @@ Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.
 
 ## Einstellungen
 
-Unter **Einstellungen › atrion Datenschutz** trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft.
+Unter **Verwaltung › Einstellungen** trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft. Ein Mandat kann einen eigenen Link haben: Dann nennt die Auskunft ihn beim Rechtsträger dieses Mandats.
 
 ## Rechte
 

@@ -10,7 +10,7 @@ Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'af
 
 Un immeuble comprend :
 
-- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Paramètres › atrion › Numérotation**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
+- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Gérance › Paramètres**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
 - le **nom** : laissé vide, atrion reprend la rue et le numéro,
 - l'**adresse** : rue, numéro avec complément (par exemple 12a), NPA et localité ; dès que vous tapez le NPA, atrion propose la localité et le canton comme pour un contact, et complète la commune à partir du répertoire des localités,
 - le **type** (habitation, commerce, mixte, stationnement, terrain à bâtir) et l'**EGRID** du registre foncier (CH et 12 chiffres),

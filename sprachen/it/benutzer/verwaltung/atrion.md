@@ -76,15 +76,15 @@ Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di I
 
 ## Impostazioni
 
-In **Impostazioni › atrion**, blocco **Numerazione**, stabilisci quale numero ricevono la prossima nuova amministrazione, il prossimo nuovo mandato e il prossimo nuovo immobile:
+In **Amministrazione › Impostazioni**, come atrion Administrator, stabilisci quale numero ricevono la prossima nuova amministrazione, il prossimo nuovo mandato e il prossimo nuovo immobile:
 
 | Impostazione | Significato |
 |---|---|
-| **Numeri di unità di gestione** | Numero della prossima nuova amministrazione (da 1 per default) |
-| **Numeri di mandato** | Numero del prossimo nuovo mandato (da 1001 per default) |
-| **Numeri di immobile** | Numero del prossimo nuovo immobile (da 1 per default) |
+| **Prossimo numero di amministrazione** | Numero della prossima nuova amministrazione (da 1 per default) |
+| **Prossimo numero di mandato** | Numero del prossimo nuovo mandato (da 1001 per default) |
+| **Prossimo numero di immobile** | Numero del prossimo nuovo immobile (da 1 per default) |
 
-atrion salta i numeri già assegnati. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
+atrion salta i numeri già assegnati. Lo stesso elenco contiene le impostazioni sulla [protezione dei dati](../administration/datenschutz/atrion_privacy.md). Un'impostazione ha un valore predefinito e un valore per tutta l'istanza; dove ha senso, anche un mandato può avere il proprio. Ogni modifica è nell'audit. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
 
 ## Diritti
 

@@ -15,7 +15,7 @@ Contracts, plans, minutes and letters belong to a mandate, a property, a buildin
 
 ## Installation
 
-The app needs Odoo Enterprise with the **Documents** app. Install it under **Apps** with *atrion Documents*. Every mandate and property then has a folder of its own; you do not create any. For the PDF the server needs the program WeasyPrint; your hosting partner sets it up, and the pre-check shows whether it is there.
+The app needs Odoo Enterprise with the **Documents** app. The app is part of every atrion installation, you do not install it separately. Every mandate and property has a folder of its own; you do not create any. For the PDF the server needs the program WeasyPrint; your hosting partner sets it up, and the pre-check shows whether it is there.
 
 ## Features
 

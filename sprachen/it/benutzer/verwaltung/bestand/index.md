@@ -10,7 +10,7 @@ Scegli un mandato nel selettore delle società in alto a destra (appare come «n
 
 Un immobile comprende:
 
-- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Impostazioni › atrion › Numerazione**), puoi sovrascriverlo; ogni numero esiste una sola volta,
+- il **numero**: atrion propone il prossimo numero libero (da 1, il valore iniziale si cambia in **Amministrazione › Impostazioni**), puoi sovrascriverlo; ogni numero esiste una sola volta,
 - il **nome**: se resta vuoto, atrion usa via e numero civico,
 - l'**indirizzo**: via, numero civico con complemento (per esempio 12a), NPA e località; appena digiti il NPA, atrion propone località e cantone come per un contatto, e completa il comune dal registro delle località,
 - il **tipo** (abitazione, commercio, misto, parcheggio, terreno edificabile) e l'**EGRID** del registro fondiario (CH e 12 cifre),

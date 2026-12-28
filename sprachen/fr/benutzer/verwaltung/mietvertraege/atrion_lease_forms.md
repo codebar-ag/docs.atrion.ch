@@ -15,7 +15,7 @@ Pour chaque bail, l'app vérifie si la formule officielle est obligatoire au lie
 
 ## Installation
 
-L'app a besoin des apps [Baux](atrion_contracts.md) et [Documents](../dokumente/atrion_documents.md). Installez-la sous **Apps** avec *atrion Lease Forms*.
+L'app a besoin des apps [Baux](atrion_contracts.md) et [Documents](../dokumente/atrion_documents.md). L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément.
 
 ## Fonctions
 

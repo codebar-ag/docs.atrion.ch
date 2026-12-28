@@ -26,6 +26,6 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- Imports and the interface for programs need the **Code**, for example when creating a mandate. Keep it short and do not change it later. Which number atrion starts with is set under **Settings › atrion › Numbering**.
+- Imports and the interface for programs need the **Code**, for example when creating a mandate. Keep it short and do not change it later. Which number atrion starts with is set under **Management › Settings**.
 - You enter the name in German, French and Italian in the **Translations** tab.
 - Archive a management unit that no longer exists. Its mandates keep it.

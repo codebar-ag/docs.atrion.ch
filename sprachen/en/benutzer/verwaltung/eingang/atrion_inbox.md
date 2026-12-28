@@ -15,7 +15,7 @@ Terminations, policies, invoices and work reports arrive in many ways. They wait
 
 ## Installation
 
-The app needs the apps [Documents](../dokumente/atrion_documents.md) and [AI](../../administration/ki/atrion_ai.md). Install it under **Apps** with *atrion Inbox*. For scans and photos the server needs the programs Tesseract and Poppler; your hosting partner sets them up, and the pre-check shows whether they are there.
+The app needs the apps [Documents](../dokumente/atrion_documents.md) and [AI](../../administration/ki/atrion_ai.md). The app is part of every atrion installation, you do not install it separately. For scans and photos the server needs the programs Tesseract and Poppler; your hosting partner sets them up, and the pre-check shows whether they are there.
 
 ## Features
 

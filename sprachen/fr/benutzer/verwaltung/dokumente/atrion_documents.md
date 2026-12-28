@@ -15,7 +15,7 @@ Contrats, plans, procès-verbaux et lettres appartiennent à un mandat, un immeu
 
 ## Installation
 
-L’application a besoin d’Odoo Enterprise avec l’application **Documents**. Installez-la sous **Applications** avec *atrion Documents*. Chaque mandat et chaque immeuble a ensuite son propre dossier ; vous n’en créez aucun. Pour le PDF, le serveur a besoin du programme WeasyPrint ; votre hébergeur l’installe, et la vérification préalable indique s’il est présent.
+L’application a besoin d’Odoo Enterprise avec l’application **Documents**. L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Chaque mandat et chaque immeuble a son propre dossier ; vous n’en créez aucun. Pour le PDF, le serveur a besoin du programme WeasyPrint ; votre hébergeur l’installe, et la vérification préalable indique s’il est présent.
 
 ## Fonctions
 

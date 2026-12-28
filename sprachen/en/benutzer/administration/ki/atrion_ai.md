@@ -13,11 +13,11 @@ Here you decide which AI atrion and its programs use, and see what it costs.
 
 Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic, Azure Foundry or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
 
-Programs call the provider themselves and report the tokens used to atrion after every call. atrion itself asks an AI only for the uses **Recognise documents** and **Read scans and photos** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for them that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If the program sends the details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
+A program sends its question to atrion (`ai.ask`). atrion asks the provider, returns the answer and counts the tokens; the key never leaves the server. On its own, atrion asks an AI only for the uses **Recognise documents** and **Read scans and photos** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for them that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If a program reports a call with its details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
 
 ## Installation
 
-Under **Apps**, search for *atrion AI* and install it. It depends on `atrion` and `atrion_api`. Before you store the first key, your hosting partner must set the server key used to encrypt the keys; without it atrion stores no key.
+The app is part of every atrion installation, you do not install it separately. Before you store the first key, your hosting partner must set the server key used to encrypt the keys; without it atrion stores no key.
 
 You set a new OpenAI key, for example when the old one has expired, under **AI › Providers**. If your hosting partner sets up the instance, they set it instead through the setup value `ATRION_OPEN_AI_SECRET_KEY` and then run `odoo atrion_setup`; a second run only changes what differs. This also needs the server key `ATRION_AI_SECRET_KEY`.
 
@@ -32,7 +32,6 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 | Choose provider and model for each use, switch a use on and off | **AI › Uses** |
 | See, add up and analyse the token usage of each call, as a list, pivot or graph | **AI › Token usage** |
 | See the details of a call: question, answer, error, duration and record | **AI › Token usage**, open a call |
-| Trace when which program read a key | **AI › Key reads** |
 
 **Azure Foundry.** Choose the interface **Azure Foundry** on the provider and paste any address of your resource, also the long one from the Azure portal; atrion recognises the resource. As the model, enter the name of the deployment in Azure. This works with all models of the resource, for example from OpenAI, Mistral or Anthropic. Set the key with **Set key**, then check the provider with **Check**.
 
@@ -52,12 +51,12 @@ If a use is not ready, the **Why not ready** column under **AI › Uses** gives 
 | **Provider not checked yet** | The provider has never been checked. | Check the provider under **AI › Providers**. |
 | **Provider not reachable** | atrion cannot reach the provider. | Check the provider's address under **AI › Providers**. |
 
-If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no key for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language. Where atrion itself asks, only the provider you chose for this use counts: without one it shows **No provider**, even if other providers are active.
+If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no answer for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language. Where atrion itself asks, only the provider you chose for this use counts: without one it shows **No provider**, even if other providers are active.
 
 ## Settings
 
-Under **AI › Settings** you set how long a delivered key is valid, how often a person may read it per hour, after how many reads in ten minutes the administration is warned and, under **Token usage**, for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup in percent** under **Costs** for new prices.
+Under **AI › Settings** you set under **Token usage** for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup in percent** under **Costs** for new prices.
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage, the costs and the prices with the markup. Only people with administrator rights in Odoo enter prices and close months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it gets the provider's key and reports its tokens. atrion never shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage, the costs and the prices with the markup. Only people with administrator rights in Odoo enter prices and close months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it asks its questions through atrion. atrion never hands out or shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.

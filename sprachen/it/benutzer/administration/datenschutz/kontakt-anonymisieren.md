@@ -26,7 +26,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- All'inizio l'anonimizzazione è disattivata. La attivi sotto **Impostazioni › atrion Protezione dei dati**.
+- All'inizio l'anonimizzazione è disattivata. La attivi sotto **Amministrazione › Impostazioni**.
 - Se un contratto è ancora in corso, se vale ancora un termine di conservazione o se la persona ha un account utente, atrion rifiuta e indica il motivo.
 - I valori precedenti nell'audit e i documenti archiviati non vengono modificati. L'anteprima li indica sotto **Resta**.
 - Se i dati devono restare e la persona contesta un'indicazione, inserisci una **Menzione di contestazione**. Compare in alto nel contatto.
