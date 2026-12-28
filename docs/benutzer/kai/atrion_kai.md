@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.2.0
-quelle: 529c94c
+version: 20.0.1.3.0
+quelle: 5782657
 description: "Was Kai kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und Kai über MCP nutzen."
 ---
 
@@ -43,6 +43,8 @@ Unter **Apps** nach *atrion Kai* suchen und installieren. Hängt an `atrion_ai`.
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Mietkaution**.
+
+Du kannst die Seite verlassen, während Kai antwortet: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
 
 Von einer Quelle zeigt Kai kurze Zitate, nie das ganze Dokument. Ist sie im Web veröffentlicht, führt ein Link zum Original.
 

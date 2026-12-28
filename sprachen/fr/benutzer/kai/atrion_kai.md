@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.2.0
-quelle: 529c94c
+version: 20.0.1.3.0
+quelle: 5782657
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -43,6 +43,8 @@ Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
+
+Vous pouvez quitter la page pendant que Kai répond : la question reste, et la réponse est là quand vous revenez. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
 
 D'une source, Kai montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
 
