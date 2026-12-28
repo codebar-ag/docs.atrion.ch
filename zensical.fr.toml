@@ -84,7 +84,6 @@ nav = [
       { "Échanger des données" = [
         "benutzer/im-alltag/daten-austauschen/index.md",
         { "Exporter" = "benutzer/im-alltag/daten-austauschen/exportieren.md" },
-        { "Importer" = "benutzer/im-alltag/daten-austauschen/importieren.md" },
       ] },
       { "Travailler ensemble" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
@@ -233,6 +232,29 @@ nav = [
       { "Paramètres de l'API" = "api/einrichten/api-einstellungen.md" },
     ] },
     { "Principes" = "api/grundlagen.md" },
+    { "Erreurs" = [
+      "api/errors/index.md",
+      { "Requête incorrecte" = "api/errors/bad-request.md" },
+      { "Non authentifié" = "api/errors/unauthorized.md" },
+      { "Interdit" = "api/errors/forbidden.md" },
+      { "Portée insuffisante" = "api/errors/insufficient-scope.md" },
+      { "Introuvable" = "api/errors/not-found.md" },
+      { "Opération inconnue" = "api/errors/unknown-operation.md" },
+      { "Méthode non autorisée" = "api/errors/method-not-allowed.md" },
+      { "Conflit" = "api/errors/conflict.md" },
+      { "Idempotency-Key déjà utilisé" = "api/errors/idempotency-conflict.md" },
+      { "Doublon possible" = "api/errors/possible-duplicate.md" },
+      { "IA non configurée" = "api/errors/ai-not-configured.md" },
+      { "Requête trop volumineuse" = "api/errors/too-large.md" },
+      { "Entrée non valide" = "api/errors/invalid-input.md" },
+      { "Règle métier non respectée" = "api/errors/rule-violation.md" },
+      { "Référence sans cible" = "api/errors/unresolved-reference.md" },
+      { "Trop de requêtes" = "api/errors/rate-limited.md" },
+      { "Erreur interne" = "api/errors/internal.md" },
+      { "Le fournisseur d'IA ne répond pas" = "api/errors/ai-unavailable.md" },
+      { "Pas de réponse utilisable de l'IA" = "api/errors/ai-no-answer.md" },
+    ] },
+    { "Interface d'Odoo et import CSV" = "api/json-2.md" },
     { "Référence de l'API" = [
       "api/referenz/index.md",
       { "Mandats" = [

@@ -627,22 +627,6 @@
       "sha256": "0d61fa9f0b6fb77bc9186276634d2f55a8905c55a613216502bf8414c102bd42"
     }
   },
-  "importieren": {
-    "eingabe": "dbafbf600b2b3a75423a053a5c072c6110cb064bd1161f3d57a030b340e80239",
-    "screenshots": {
-      "01-menue.png": "aa4d94ed0f23101dc4811132f7e86ab582f8a24f218d5791d8fc94df4a55f1ae",
-      "02-importseite.png": "780ec2d22dba80383c581b9591fce2ff90c30bcec38144b76d0883f25ddb5c15"
-    },
-    "video": {
-      "datei": "importieren.mp4",
-      "eingabe": "143f5f64275d8a8397f9256e1d8aeda1a76ea6f56638417c96bc49ed679857cd",
-      "sha256": "cbb41c7df9b650f249254b4a5f3a361cd13dea06b57cf0358b1c5ee12d390bc7"
-    },
-    "vimeo": {
-      "id": "1255249992",
-      "sha256": "cbb41c7df9b650f249254b4a5f3a361cd13dea06b57cf0358b1c5ee12d390bc7"
-    }
-  },
   "integritaet-pruefen": {
     "eingabe": "1a0c3b44fda66bdb18a8af96da4715406256cad86c0ab30631edb5a064cac861",
     "screenshots": {
