@@ -39,7 +39,7 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra i totali dei token di input e di output, il prezzo del provider, il ricarico e i costi in CHF. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
 
-In **IA › Utilizzi** scegli il **Modello** dall'elenco del fornitore non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal fornitore)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il fornitore non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal fornitore**.
+In **IA › Utilizzi** scegli il **Modello** dall'elenco del provider non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal provider)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il provider non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal provider**.
 
 Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggere scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
 
@@ -49,9 +49,9 @@ Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Util
 |---|---|---|
 | **Il provider rifiuta la sua chiave** | Il provider risponde ma non accetta la chiave, per esempio perché è scaduta. Il provider mostra **Chiave rifiutata**. | Impostare una nuova chiave in **IA › Provider** e verificare il provider. |
 | **Provider non ancora verificato** | Il provider non è mai stato verificato. | Verificare il provider in **IA › Provider**. |
-| **Fornitore non raggiungibile** | atrion non raggiunge il provider. | Verificare l'indirizzo del provider in **IA › Provider**. |
+| **Provider non raggiungibile** | atrion non raggiunge il provider. | Verificare l'indirizzo del provider in **IA › Provider**. |
 
-Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun fornitore** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna risposta per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua. Dove è atrion a interrogare, vale solo il provider che hai scelto per questo utilizzo: senza di esso mostra **Nessun fornitore**, anche se altri provider sono attivi.
+Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun provider** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna risposta per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua. Dove è atrion a interrogare, vale solo il provider che hai scelto per questo utilizzo: senza di esso mostra **Nessun provider**, anche se altri provider sono attivi.
 
 ## Impostazioni
 
