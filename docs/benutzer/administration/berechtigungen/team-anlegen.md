@@ -20,7 +20,11 @@ Personen mit der Rolle **atrion Administrator**.
 
 3. Im Reiter **Mitglieder** fügst du mit **Zeile hinzufügen** jede Person hinzu und wählst ihre **Rolle** in diesem Team, zum Beispiel Leitung, Sachbearbeitung, Buchhaltung oder Vermietung.
 
+    ![Mitglieder mit ihrer Rolle](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
+
 4. Im Reiter **Verwaltungen** fügst du die Verwaltungen hinzu, für die das Team arbeitet: Seine Mitglieder sehen dann alle ihre Mandate. Im Reiter **Mandate** ordnest du es einzelnen Mandaten zu. Speichere mit **Speichern**.
+
+    ![Verwaltungen, für die das Team arbeitet](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 
 ## Hinweise
 

@@ -35,6 +35,12 @@ The settings come with [atrion](atrion.md), you do not install them separately. 
 | Give a mandate its own value | button **Value for a mandate**, choose mandate and value, **Apply** |
 | View the own values of the mandates and take them away | tab **Mandates**, button **Remove** |
 
+![List of settings](../../assets/screenshots/atrion_settings/01-liste.png)
+
+![A setting with own values of mandates](../../assets/screenshots/atrion_settings/02-einstellung.png)
+
+![Dialog Value for a mandate](../../assets/screenshots/atrion_settings/03-wert-fuer-ein-mandat.png)
+
 You may write numbers the way you are used to, for example 1'500 or 2,5. If a value does not fit the type of the setting or is outside its limits, atrion says what is wrong and does not save.
 
 If you take the own value of a mandate away, the value of the instance applies there again.

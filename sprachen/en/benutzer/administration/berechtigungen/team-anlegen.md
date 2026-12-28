@@ -20,7 +20,11 @@ People with the **atrion Administrator** role.
 
 3. In the **Members** tab, add each person with **Add a line** and choose their **Role** in this team, for example lead, clerk, accounting or letting.
 
+    ![Members with their role](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
+
 4. In the **Management units** tab, add the management units the team works for: its members then see all their mandates. In the **Mandates** tab, attach it to single mandates. Save with the cloud icon.
+
+    ![Management units the team works for](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 
 ## Notes
 

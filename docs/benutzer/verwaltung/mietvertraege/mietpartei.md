@@ -24,12 +24,16 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
     ![Bürgschaft hinzufügen](../../../assets/screenshots/mietpartei/03-buergschaft.png)
 
+4. Endet eine Bürgschaft, klickst du in ihrer Zeile auf **Beenden** und wählst den letzten Tag und den Grund, zum Beispiel weil die Vermieterschaft sie freigibt. Sie bleibt im Verlauf.
+
+    ![Bürgschaft mit Grund beenden](../../../assets/screenshots/mietpartei/04-buergschaft-beenden.png)
+
 ## Hinweise
 
 - Zieht jemand in eine Wohngemeinschaft ein oder aus, änderst du die Mitglieder der [Partei](../kontakte-und-parteien/parteien.md) mit dem Datum. Der Vertrag bleibt derselbe.
 - Mitglieder einer Gemeinschaft haften solidarisch. Ist etwas anderes vereinbart, nimmst du im Entwurf den Haken bei **Solidarhaftung** weg.
 - Wer als Mietpartei haftet, kann nicht auch bürgen.
-- Mit **Beenden** endet eine Bürgschaft auf einen Tag, mit dem Grund, zum Beispiel weil die Vermieterschaft sie freigibt; sie bleibt im Verlauf. Betrag, Daten oder Grund korrigierst du mit **Korrigieren** und einer Notiz.
+- Betrag, Daten oder Grund einer Bürgschaft korrigierst du mit **Korrigieren** in ihrer Zeile und einer Notiz.
 - Wechselt die Mietpartei am Hauptvertrag, gehen die verknüpften Verträge mit. Nimmst du einen davon aus der Liste, behält er seine Mietpartei und ist nicht mehr verknüpft.
 - Briefe und Rechnungen gehen an die Adresse der Mietpartei. Unter **Briefe an** und **Rechnungen an** wählst du stattdessen das Objekt oder einen Kontakt.
 - Über die Schnittstelle: `lease_change_tenant`, `lease_guarantee_create` und `lease_guarantee_end`.

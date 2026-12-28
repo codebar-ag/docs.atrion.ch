@@ -20,7 +20,11 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 3. Dans l'onglet **Membres**, ajoutez chaque personne avec **Ajouter une ligne** et choisissez son **Rôle** dans cette équipe, par exemple direction, gestionnaire, comptabilité ou location.
 
+    ![Membres avec leur rôle](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
+
 4. Dans l'onglet **Gérances**, ajoutez les gérances pour lesquelles l'équipe travaille : ses membres voient alors tous leurs mandats. Dans l'onglet **Mandats**, affectez-la à des mandats isolés. Enregistrez avec l'icône de nuage.
+
+    ![Gérances pour lesquelles l'équipe travaille](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 
 ## Remarques
 

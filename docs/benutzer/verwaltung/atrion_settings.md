@@ -35,6 +35,12 @@ Die Einstellungen kommen mit [atrion](atrion.md), du installierst sie nicht einz
 | Einem Mandat einen eigenen Wert geben | Knopf **Wert für ein Mandat**, Mandat und Wert wählen, **Übernehmen** |
 | Eigene Werte der Mandate ansehen und wegnehmen | Reiter **Mandate**, Knopf **Entfernen** |
 
+![Liste der Einstellungen](../../assets/screenshots/atrion_settings/01-liste.png)
+
+![Eine Einstellung mit eigenen Werten von Mandaten](../../assets/screenshots/atrion_settings/02-einstellung.png)
+
+![Dialog Wert für ein Mandat](../../assets/screenshots/atrion_settings/03-wert-fuer-ein-mandat.png)
+
 Zahlen darfst du schreiben wie gewohnt, zum Beispiel 1'500 oder 2,5. Passt ein Wert nicht zur Art der Einstellung oder liegt er ausserhalb der Grenzen, sagt atrion, was nicht stimmt, und speichert nicht.
 
 Nimmst du einem Mandat den eigenen Wert weg, gilt dort wieder der Wert der Instanz.

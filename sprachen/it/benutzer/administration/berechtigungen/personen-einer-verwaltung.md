@@ -18,7 +18,11 @@ Solo le persone con il ruolo **atrion Administrator** assegnano team a un'ammini
 
 2. Nella scheda **Team** aggiungi team con **Aggiungi riga** o li rimuovi. Per ogni team vedi chi è responsabile e chi ne fa parte. Salva con l'icona della nuvola.
 
+    ![Team di un'amministrazione](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
+
 3. Se un team deve seguire solo un singolo mandato, apri il mandato e scegli il team nel campo **Team**. Un mandato può avere più team.
+
+    ![Team di un singolo mandato](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Note
 

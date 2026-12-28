@@ -66,13 +66,19 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
 - **Korrigieren**: Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
 
+![Eigentümer eines Objekts mit Anteilen als Bruch](../../../assets/screenshots/eigentum/02-objekt.png)
+
+![Eigentümer wechseln](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
 Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, die als Fehlerfassung gelöscht wird. Alle Eigentümer findest du unter **StWE › Eigentümer**, mit den Filtern **Gewählte Mandate**, **Heute gültig** und **Wohnt selbst**. **StWE › Liegenschaften** zeigt alle Liegenschaften im Stockwerkeigentum mit der Summe der Wertquoten und der Zahl der Objekte ohne Eigentümer; was noch fehlt, ist gelb.
 
 **In der Liegenschaft**, Reiter **Eigentum**, unter **Stockwerkeinheiten**: Die Hausansicht zeigt die Geschosse von oben nach unten, je Objekt die Eigentümer und die Wertquote; ein Objekt ohne Eigentümer ist markiert. Darunter steht eine Tabelle mit Eigentümer, seit wann, Adresse und Verwendung: **Selbst bewohnt** oder sonst der Status des Objekts, zum Beispiel **Leerstand**. Solange Objekte ohne Eigentümer da sind, erfasst du sie mit **Eigentümer Objekt für Objekt hinzufügen** der Reihe nach: **Hinzufügen und nächstes Objekt** öffnet gleich das nächste. Die Schaltfläche **Wertquoten** oben zeigt die Summe der Wertquoten der aktiven Objekte; ergibt sie nicht 1000 ‰, ist sie gelb und heisst **⚠ Wertquoten**. Die Prüfung **Wertquoten** in der App [Datenqualität](../../datenqualitaet/index.md) findet solche Liegenschaften jede Woche.
 
+![Reiter Eigentum einer Liegenschaft im Stockwerkeigentum](../../../assets/screenshots/eigentum/01-liegenschaft.png)
+
 **Die Mitglieder der Stockwerkeigentümergemeinschaft** pflegst du nicht von Hand: Sie ergeben sich aus den Eigentümern der Objekte. Wer ein Objekt besitzt, wird an diesem Tag Mitglied; wer keines mehr besitzt, scheidet aus, mit dem Grund Verkauf. In der Partei steht, woher die Mitglieder kommen, und atrion lehnt Änderungen von Hand ab.
 
-- Endet die Liegenschaft, enden auch die Eigentümer ihrer Objekte. Wird ein Objekt archiviert, enden seine Eigentümer am Vortag.
+- Endet die Liegenschaft, enden auch die Eigentümer ihrer Objekte. Wird ein Objekt archiviert, enden seine Eigentümer an seinem letzten Tag.
 - Eine Partei, die ein Objekt besitzt, lässt sich nicht archivieren.
 - Über die Schnittstelle: `unit_ownership_search` (mit `at` für den Stichtag), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (mit Nachfolge) und `unit_ownership_correct`.
 
@@ -92,7 +98,7 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 
 - **Leerstand ändern** im Objekt: ab einem Datum mit neuem Grund, optional befristet bis und frei ab, zum Beispiel «ab 1.4. Umbau bis 30.6.». Der laufende Leerstand endet am Vortag; das Datum darf in der Zukunft liegen.
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.
-- **Archivieren** (atrion Administrator): im Dialog **Objekt archivieren** ab einem Datum, heute oder früher, mit Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet am Vortag, das Objekt ist danach «beendet» und archiviert. Der Grund steht im Objekt unter **Grund des Endes**.
+- **Archivieren** (atrion Administrator): im Dialog **Objekt archivieren** mit dem letzten Tag, gestern oder früher, und dem Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet an diesem Tag, das Objekt ist danach «beendet» und archiviert. Der Grund steht im Objekt unter **Grund des Endes**.
 
 Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», «Vertrag in Vorbereitung», «vermietet», «gekündigt», nach dem Archivieren «beendet»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag, und ihre Objekte sind ab dem nächsten Tag «beendet», auch bevor sie archiviert sind. Der Filter **Beendet** zeigt sie.
 

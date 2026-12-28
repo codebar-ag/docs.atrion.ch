@@ -18,7 +18,11 @@ Le persone con il ruolo **atrion Administrator**.
 
 2. Nella scheda **Team** aggiungi un team con **Aggiungi riga** e scegli il **Ruolo** della persona in esso. **Rimuovi** nella riga la toglie dal team. Salva con l'icona della nuvola.
 
+    ![Team di una persona con il suo ruolo](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
+
 3. La scheda **Amministrazioni** mostra per quali amministrazioni la persona lavora tramite i suoi team, e tramite quale team.
+
+    ![Amministrazioni di una persona](../../../assets/screenshots/verwaltungen-einer-person/03-verwaltungen.png)
 
 ## Note
 

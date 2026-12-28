@@ -66,13 +66,19 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
 - **Corriger** : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
 
+![Propriétaires d'un objet avec leurs parts en fractions](../../../assets/screenshots/eigentum/02-objekt.png)
+
+![Changer de propriétaire](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
 Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **PPE › Propriétaires**, avec les filtres **Mandats choisis**, **Valable aujourd'hui** et **Y habite**. **PPE › Immeubles** affiche tous les immeubles en PPE avec la somme des quotes-parts et le nombre d'objets sans propriétaire ; ce qui manque encore est en jaune.
 
 **Dans l'immeuble**, onglet **Propriété**, sous **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation : **Habité par le propriétaire**, sinon le statut de l'objet, par exemple vacant. Tant que des objets n'ont pas de propriétaire, saisissez-les l'un après l'autre avec **Ajouter les propriétaires objet par objet** : **Ajouter et objet suivant** ouvre aussitôt le suivant. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
 
+![Onglet Propriété d'un immeuble en propriété par étages](../../../assets/screenshots/eigentum/01-liegenschaft.png)
+
 **Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
 
-- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin la veille.
+- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin à son dernier jour.
 - Une partie qui possède un objet ne peut pas être archivée.
 - Via l'interface : `unit_ownership_search` (avec `at` pour la date de référence), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (avec successeur) et `unit_ownership_correct`.
 
@@ -92,7 +98,7 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 
 - **Modifier la vacance** sur l'objet : à partir d'une date avec un nouveau motif, au besoin prévu jusqu'au et libre dès, par exemple «dès le 1er avril rénovation jusqu'au 30 juin». La vacance en cours se termine la veille ; la date peut être dans le futur.
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
-- **Archiver** (atrion Administrator) : dans le dialogue **Archiver l'objet**, à partir d'une date, aujourd'hui ou avant, avec un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine la veille ; l'objet est ensuite «terminé» et archivé. Le motif figure dans l'objet sous **Motif de fin**.
+- **Archiver** (atrion Administrator) : dans le dialogue **Archiver l'objet**, avec son dernier jour, hier ou avant, et un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine ce jour-là ; l'objet est ensuite «terminé» et archivé. Le motif figure dans l'objet sous **Motif de fin**.
 
 Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», «bail en préparation», «loué», «résilié», après l'archivage «terminé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour, et ses objets sont «terminés» dès le lendemain, même avant d'être archivés. Le filtre **Terminé** les affiche.
 

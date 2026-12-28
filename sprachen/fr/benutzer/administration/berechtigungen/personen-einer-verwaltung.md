@@ -18,7 +18,11 @@ Seules les personnes ayant le rôle **atrion Administrator** affectent des équi
 
 2. Dans l'onglet **Équipes**, ajoutez des équipes avec **Ajouter une ligne** ou retirez-les. Pour chaque équipe, vous voyez qui est responsable et qui en fait partie. Enregistrez avec l'icône de nuage.
 
+    ![Équipes d'une gérance](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
+
 3. Si une équipe ne doit s'occuper que d'un seul mandat, ouvrez le mandat et choisissez l'équipe dans le champ **Équipes**. Un mandat peut avoir plusieurs équipes.
+
+    ![Équipes d'un seul mandat](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Remarques
 

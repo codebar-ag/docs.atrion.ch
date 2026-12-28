@@ -66,13 +66,19 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
 - **Correggi**: quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
 
+![Proprietari di un oggetto con quote in frazioni](../../../assets/screenshots/eigentum/02-objekt.png)
+
+![Cambiare proprietario](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
 I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **PPP › Proprietari**, con i filtri **Mandati scelti**, **Valido oggi** e **Ci abita**. **PPP › Immobili** mostra tutti gli immobili in PPP con la somma delle quote di valore e il numero di oggetti senza proprietario; ciò che manca ancora è in giallo.
 
 **Nell'immobile**, scheda **Proprietà**, sotto **Unità PPP**: la vista dell'immobile mostra i piani dall'alto in basso, per ogni oggetto i proprietari e la quota di valore; un oggetto senza proprietario è segnalato. Sotto, una tabella indica proprietario, da quando, indirizzo e utilizzo: **Abitato dal proprietario**, altrimenti lo stato dell'oggetto, per esempio sfitto. Finché ci sono oggetti senza proprietario, li inserisci uno dopo l'altro con **Aggiungi i proprietari oggetto per oggetto**: **Aggiungi e oggetto successivo** apre subito il prossimo. Il pulsante **Quote di valore** in alto mostra la somma delle quote di valore degli oggetti attivi; se non dà 1000 ‰, è giallo e si chiama **⚠ Quote di valore**. Il controllo **Quote di valore** dell'app [Qualità dei dati](../../datenqualitaet/index.md) trova questi immobili ogni settimana.
 
+![Scheda Proprietà di un immobile in proprietà per piani](../../../assets/screenshots/eigentum/01-liegenschaft.png)
+
 **I membri della comunione dei comproprietari per piani** non li gestisci a mano: derivano dai proprietari degli oggetti. Chi possiede un oggetto diventa membro quel giorno; chi non ne possiede più nessuno esce, con il motivo vendita. La parte indica da dove vengono i suoi membri e atrion rifiuta le modifiche manuali.
 
-- Quando l'immobile termina, terminano anche i proprietari dei suoi oggetti. Quando un oggetto viene archiviato, i suoi proprietari terminano il giorno prima.
+- Quando l'immobile termina, terminano anche i proprietari dei suoi oggetti. Quando un oggetto viene archiviato, i suoi proprietari terminano nel suo ultimo giorno.
 - Una parte che possiede un oggetto non si può archiviare.
 - Tramite l'interfaccia: `unit_ownership_search` (con `at` per la data di riferimento), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (con successore) e `unit_ownership_correct`.
 
@@ -92,7 +98,7 @@ Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta
 
 - **Modifica sfitto** sull'oggetto: da una data con un nuovo motivo, eventualmente previsto fino al e libero dal, per esempio «dal 1° aprile ristrutturazione fino al 30 giugno». Lo sfitto in corso termina il giorno prima; la data può essere nel futuro.
 - **Correggi** sull'occupazione: motivo, inizio, previsto fino al e libero dal di un inserimento errato, con una nota per la cronologia. L'occupazione precedente segue il nuovo inizio, non si crea nessun vuoto.
-- **Archiviare** (atrion Administrator): nella finestra **Archivia oggetto**, da una data, oggi o prima, con un motivo; confermi di nuovo con **Archiviare**. L'occupazione termina il giorno prima; l'oggetto è poi «terminato» e archiviato. Il motivo figura nell'oggetto sotto **Motivo della fine**.
+- **Archiviare** (atrion Administrator): nella finestra **Archivia oggetto**, con il suo ultimo giorno, ieri o prima, e un motivo; confermi di nuovo con **Archiviare**. L'occupazione termina quel giorno; l'oggetto è poi «terminato» e archiviato. Il motivo figura nell'oggetto sotto **Motivo della fine**.
 
 Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», «contratto in preparazione», «affittato», «disdetto», dopo l'archiviazione «terminato»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno, e i suoi oggetti sono «terminati» dal giorno seguente, anche prima di essere archiviati. Il filtro **Terminato** li mostra.
 
