@@ -21,8 +21,8 @@ Among other things, it checks:
 
 | Area | What is checked |
 |---|---|
-| Odoo | Version and edition |
-| Modules | All Odoo modules atrion and its areas (foundation, master data, contacts and parties, mandates, portfolio, data checks) need, including [Localities and municipalities](../benutzer/stammdaten/l10n_ch_locality.md) the [bank master](../benutzer/stammdaten/l10n_ch_bank_master.md) and the registers for ZEFIX and the GWR |
+| Odoo | Version and edition: Odoo Enterprise with accounting (module `accountant`) is required |
+| Modules | All Odoo modules atrion and its areas (foundation, settings, master data, contacts and parties, mandates, portfolio, leases, data checks) need, including [Localities and municipalities](../benutzer/stammdaten/l10n_ch_locality.md) the [bank master](../benutzer/stammdaten/l10n_ch_bank_master.md) and the registers for ZEFIX and the GWR |
 | Database | Version, the pgvector extension for the AI features and the rights for the change log: in operation Odoo works with a database role of its own that may only read the log and add to it; only the role for updates may manage it. If the role in operation can change the log, or there is only one role for everything, that is a warning |
 | PDF documents | Whether letters and QR bills can be created |
 | Localisation | German, French, Italian and English; company in Switzerland with Swiss francs; whether postcodes, municipalities and the bank master are loaded and at most 45 days old (otherwise a warning) |
@@ -30,7 +30,7 @@ Among other things, it checks:
 
 ## Installation
 
-Search for *atrion Pre-check* under **Apps** and install it. The app works on every Odoo database of version 20. Afterwards the **Pre-check** app with the dark atrion icon is on the home page.
+Search for *atrion Pre-check* under **Apps** and install it. The app runs on every Odoo database of version 20 and also tells you there when Enterprise or accounting is missing. Afterwards the **Pre-check** app with the dark atrion icon is on the home page.
 
 ## Features
 

@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_deposit_pay (POST /lease_deposits/{id}/pay): Enregistre que la partie locataire a fourni la garantie ou une partie : un paiement, la …"
+description: "atrion API lease_deposit_pay (POST /lease_deposits/{id}/pay): Enregistre que le locataire a fourni la garantie ou une partie : un paiement, la garantie …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_deposit_pay (POST /lease_deposits/{id}/pay): Enre
 
 `POST /api/atrion/v1/lease_deposits/{id}/pay`
 
-Enregistre que la partie locataire a fourni la garantie ou une partie : un paiement, la garantie bancaire ou la police. Le statut suit : partly_paid ou paid.
+Enregistre que le locataire a fourni la garantie ou une partie : un paiement, la garantie bancaire ou la police. Le statut suit : partly_paid ou paid.
 
 | Propriété | Valeur |
 |---|---|

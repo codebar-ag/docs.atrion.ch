@@ -8,7 +8,7 @@ description: "atrion API lease_capture (POST /op/lease.capture): Saisit un bail 
 
 `POST /api/atrion/v1/op/lease.capture`
 
-Saisit un bail en une fois : un bail par objet, lié au premier, avec son premier loyer, l'option TVA et les cautionnements, la partie locataire et la garantie de loyer. Tout ou rien est enregistré ; avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs avec leur emplacement, p. ex. leases[1].date_start. Un objet loué au début est refusé, avec l'indication du bail en cours. Avec les ids de baux en brouillon, la saisie se poursuit : les champs omis restent inchangés.
+Saisit un bail en une fois : un bail par objet, lié au premier, avec son premier loyer, l'option TVA et les cautionnements, le locataire et la garantie de loyer. Tout ou rien est enregistré ; avec dry_run, la requête vérifie seulement et renvoie toutes les erreurs avec leur emplacement, p. ex. leases[1].date_start. Un objet loué au début est refusé, avec l'indication du bail en cours. Avec les ids de baux en brouillon, la saisie se poursuit : les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,7 +29,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `leases` | Liste de object | oui | Les baux, un par objet : d'abord le bail principal, p. ex. de l'appartement, puis ceux qui en font partie, p. ex. de la place de parc. |
-| `tenant` | object |  | L'unique partie locataire de tous ces baux : exactement l'un de party, contact et contacts. Peut être omise tant qu'ils sont en brouillon. |
+| `tenant` | object |  | L'unique locataire de tous ces baux : exactement l'un de party, contact et contacts. Peut être omise tant qu'ils sont en brouillon. |
 | `tenant.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `tenant.contact.id` | uuid |  | Id d'un contact existant ; à omettre pour en créer un. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |

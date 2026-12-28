@@ -21,7 +21,7 @@ Avec atrion, vous conduisez les mandats de votre gérance du brouillon à l'arch
 
 ## Installation
 
-Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines comme modules à part et les installe tous : base (gérances, équipes, droits), données de base, contacts et parties, mandats, parc immobilier, baux et qualité des données. Vous n'installez qu'atrion. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md), ainsi que des registres suisses pour les entreprises de ZEFIX et les bâtiments du RegBL.
+Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines comme modules à part et les installe tous : base (gérances, équipes, droits), paramètres, données de base, contacts et parties, mandats, parc immobilier, baux et qualité des données. Suivent les autres apps de la suite : API et MCP, IA, Kai, documents, formules de bail, entrée et protection des données ; en général, votre partenaire d'hébergement installe tout d'un coup. Le contrôle préalable doit d'abord être entièrement vert : atrion le vérifie lui-même à l'installation et ne s'installe pas tant qu'un point est rouge. C'est l'étape 3 de l'installation ; elle a besoin entre autres de l'[audit](../administration/audit/audit_trail.md), de [Entreprise ou personne](kontakte-und-parteien/partner_company_manual.md), des apps suisses pour les [données personnelles](kontakte-und-parteien/l10n_ch_person.md), les [données d'entreprise](kontakte-und-parteien/l10n_ch_company.md), les [adresses](kontakte-und-parteien/l10n_ch_address.md), de [Localités et communes](../stammdaten/l10n_ch_locality.md) et du [répertoire des banques](../stammdaten/l10n_ch_bank_master.md), ainsi que des registres suisses pour les entreprises de ZEFIX et les bâtiments du RegBL.
 
 ## Fonctions
 
@@ -45,7 +45,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Gérances](organisation/verwaltungen.md) | **Gérance › Mandats › Gérances** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **Gérance › Mandats › Gérances › Nouveau** |
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
-| [Baux : partie locataire, loyer, garantie de loyer, résiliation, état locatif](mietvertraege/index.md) | **Gérance › Baux** |
+| [Baux : locataire, loyer, garantie de loyer, résiliation, état locatif](mietvertraege/index.md) | **Gérance › Baux** |
 | [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers théoriques** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Clés et numéros** de l'objet |

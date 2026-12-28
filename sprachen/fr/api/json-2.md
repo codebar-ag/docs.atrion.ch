@@ -14,9 +14,12 @@ Les données d'atrion ne changent que par trois voies : l'interface web, l'[API 
 |---|---|---|---|
 | Tout ce qu'atrion apporte lui-même : mandats, parties, immeubles, bâtiments, objets, baux, entrée, IA, paramètres | toutes les `atrion.*` | refusé | API REST, MCP, interface web |
 | Contacts avec leurs adresses | `res.partner` | refusé | API REST, MCP, interface web |
-| Sociétés qui appartiennent à un mandat | `res.company` | refusé | API REST, MCP, interface web |
-| Documents d'atrion | `documents.document` | refusé | API REST, MCP, interface web |
+| Comptes bancaires des contacts | `res.partner.bank` | refusé | API REST, MCP, interface web |
+| Sociétés : chaque mandat a la sienne | `res.company` | refusé | API REST, MCP, interface web |
+| Documents des mandats | `documents.document` | refusé | API REST, MCP, interface web |
 | Autres tables d'Odoo, par exemple écritures, comptes et taxes | par exemple `account.move` | ouvert, avec les droits de l'utilisateur | |
+
+La réponse porte le statut `403` et indique la voie `/api/atrion/v1`. Il en va de même pour les anciennes voies d'Odoo, `/jsonrpc` et `/xmlrpc`.
 
 ## Pourquoi
 
@@ -25,7 +28,7 @@ Les données d'atrion ne changent que par trois voies : l'interface web, l'[API 
 - **Stabilité :** les tables et les champs évoluent avec atrion. Les opérations ont une version sur laquelle votre programme peut compter.
 - **Limites du client :** atrion définit les mandats et les opérations qu'un client API voit. `/json/2` ne connaît pas ces limites.
 
-Les contacts, les sociétés de mandat et les documents d'atrion se trouvent dans des tables d'Odoo, mais ils relèvent d'atrion. C'est pourquoi la même règle s'applique.
+Les contacts, les comptes bancaires, les sociétés et les documents se trouvent dans des tables d'Odoo, mais ils relèvent d'atrion. C'est pourquoi la même règle s'applique.
 
 ## Pas d'import CSV ou Excel
 

@@ -7,7 +7,7 @@ description: "Tasso di riferimento e indice dei prezzi al consumo in atrion: le 
 
 # App Tasso di riferimento e indice dei prezzi
 
-Le due cifre ufficiali su cui si basano le pigioni svizzere: il tasso ipotecario di riferimento e l'indice dei prezzi al consumo.
+Le due cifre ufficiali su cui si basano le pigioni svizzere: il tasso di riferimento e l'indice dei prezzi al consumo.
 
 ## Scopo
 

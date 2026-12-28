@@ -29,7 +29,7 @@ Modifie des champs du bail. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `tenant` | object |  | La partie locataire : exactement l'un de party (une existante par id ou les données d'une nouvelle personne, entreprise ou communauté) et contact, qui représente sa propre partie de personne ou d'entreprise (trouvée ou créée). Peut être omise en brouillon ; après l'activation, la partie locataire change avec lease.change_tenant. |
+| `tenant` | object |  | Le locataire : exactement l'un de party (une partie existante par id ou les données d'une nouvelle personne, entreprise ou communauté) et contact, qui représente sa propre partie de personne ou d'entreprise (trouvée ou créée). Peut être omis en brouillon ; après l'activation, le locataire change avec lease.change_tenant. |
 | `tenant.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `tenant.contact.id` | uuid |  | Id d'un contact existant ; à omettre pour en créer un. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
@@ -54,7 +54,7 @@ Modifie des champs du bail. Les champs omis restent inchangés.
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `previous_tenant_number` | string |  | Numéro du locataire dans l'ancien système, seulement pour la recherche. |
 | `unit` | Valeur : id ou code |  | L'unique objet loué : son id. Un appartement et sa place de parc sont deux baux. |
-| `main_lease` | Valeur : id ou code |  | Le bail dont celui-ci fait partie, p. ex. celui de l'appartement pour une place de parc : son id. Même mandat et même partie locataire ; sans indication, la partie locataire en est reprise. |
+| `main_lease` | Valeur : id ou code |  | Le bail dont celui-ci fait partie, p. ex. celui de l'appartement pour une place de parc : son id. Même mandat et même locataire ; sans indication, le locataire en est repris. |
 | `separately_terminable` | boolean |  | Si un bail lié peut prendre fin sans son bail principal. |
 | `type` | Valeur : id ou code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Type de bail : id ou code de atrion.master.lease.type ; sans indication, proposé d'après le type et l'utilisation de l'objet. |
 | `date_signed` | date |  | Quand le bail a été signé. |
@@ -75,7 +75,7 @@ Modifie des champs du bail. Les champs omis restent inchangés.
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `joint_liability` | boolean |  | Si les membres d'une communauté (couple, colocation) répondent chacun de la totalité du loyer ; par défaut true. |
 | `correspondence_to` | string: `party`, `unit`, `contact` |  | Où vont les lettres : party (adresse du locataire, par défaut), unit (adresse de l'immeuble, du début à la fin du bail ; avant et après, l'adresse du locataire) ou contact. |
-| `correspondence_contact` | Valeur : id ou code |  | Avec correspondence_to contact : id du contact. Il vaut pour la partie locataire pour laquelle il a été indiqué. |
+| `correspondence_contact` | Valeur : id ou code |  | Avec correspondence_to contact : id du contact. Il vaut pour le locataire pour lequel il a été indiqué. |
 | `invoice_to` | string: `party`, `unit`, `contact` |  | Où vont les factures : party (adresse de facturation du locataire, sinon là où vont les lettres, par défaut), unit ou contact. |
 | `invoice_contact` | Valeur : id ou code |  | Avec invoice_to contact : id du contact. |
 | `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA) ; null : pas d'option. Sans indication pour un nouveau bail : son début, si l'immeuble est soumis à l'option ce jour-là. Seulement tant que l'immeuble est soumis à l'option ; jamais pour un bail d'habitation ou ce qui l'accompagne. |

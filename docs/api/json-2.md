@@ -14,9 +14,12 @@ Daten von atrion ändern sich nur auf drei Wegen: in der Weboberfläche, über d
 |---|---|---|---|
 | Alles, was atrion selbst mitbringt: Mandate, Parteien, Liegenschaften, Gebäude, Objekte, Mietverträge, Eingang, KI, Einstellungen | alle `atrion.*` | abgelehnt | REST-API, MCP, Weboberfläche |
 | Kontakte mit ihren Adressen | `res.partner` | abgelehnt | REST-API, MCP, Weboberfläche |
-| Firmen, die zu einem Mandat gehören | `res.company` | abgelehnt | REST-API, MCP, Weboberfläche |
-| Dokumente von atrion | `documents.document` | abgelehnt | REST-API, MCP, Weboberfläche |
+| Bankverbindungen der Kontakte | `res.partner.bank` | abgelehnt | REST-API, MCP, Weboberfläche |
+| Firmen: Jedes Mandat hat seine eigene | `res.company` | abgelehnt | REST-API, MCP, Weboberfläche |
+| Dokumente der Mandate | `documents.document` | abgelehnt | REST-API, MCP, Weboberfläche |
 | Übrige Tabellen von Odoo, zum Beispiel Buchungen, Konten und Steuern | zum Beispiel `account.move` | offen, mit den Rechten des Benutzers | |
+
+Die Antwort hat den Status `403` und nennt den Weg über `/api/atrion/v1`. Dasselbe gilt für die älteren Wege von Odoo, `/jsonrpc` und `/xmlrpc`.
 
 ## Warum
 
@@ -25,7 +28,7 @@ Daten von atrion ändern sich nur auf drei Wegen: in der Weboberfläche, über d
 - **Beständigkeit:** Tabellen und Felder ändern sich mit atrion. Die Operationen haben eine Version, auf die sich dein Programm verlassen kann.
 - **Grenzen des Clients:** Welche Mandate und Operationen ein API-Client sieht, legt atrion fest. `/json/2` kennt diese Grenzen nicht.
 
-Kontakte, Mandatsfirmen und atrion-Dokumente liegen zwar in Tabellen von Odoo, gehören fachlich aber zu atrion. Darum gilt für sie dasselbe.
+Kontakte, Bankverbindungen, Firmen und Dokumente liegen zwar in Tabellen von Odoo, gehören fachlich aber zu atrion. Darum gilt für sie dasselbe.
 
 ## Kein Import aus CSV oder Excel
 

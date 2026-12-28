@@ -28,7 +28,7 @@ Crée un cautionnement d'un bail. Avec dry_run, la requête vérifie seulement e
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `guarantor` | object | oui | Qui se porte caution : exactement l'un de party (une existante par id ou les données d'une nouvelle) et contact, qui représente sa propre partie. Ni la partie locataire ni l'un de ses membres solidairement responsables. |
+| `guarantor` | object | oui | Qui se porte caution : exactement l'un de party (un existant par id ou les données d'un nouveau) et contact, qui représente sa propre partie. Ni le locataire ni l'un de ses membres solidairement responsables. |
 | `guarantor.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `guarantor.contact.id` | uuid |  | Id d'un contact existant ; à omettre pour en créer un. |
 | `guarantor.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |

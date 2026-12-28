@@ -16,10 +16,10 @@ Four steps turn an Odoo database into an atrion installation. Every step is an a
 |---|---|---|
 | 1 Pre-check | Install the [atrion Pre-check](atrion_precheck.md) app and open the [pre-check](vorpruefung.md) on the home page. | You see what atrion still needs. |
 | 2 Missing modules | Install the modules the report names, the [audit](../benutzer/administration/audit/audit_trail.md) first. | The report is entirely green. |
-| 3 atrion | Install the [atrion](../benutzer/verwaltung/atrion.md) app. It brings its areas as modules of their own: foundation, master data, contacts and parties, mandates, portfolio and data checks. | **Management**, **Data Checks**, **Master data** and **Permissions** appear on the home page, and you can record the first mandates. |
-| 4 API and MCP | Install the [atrion API](../api/atrion_api.md) app. | API and MCP appear on the home page. Other programs and AI assistants can work with atrion. |
+| 3 atrion | Install the [atrion](../benutzer/verwaltung/atrion.md) app. It brings its areas as modules of their own: foundation, settings, master data, contacts and parties, mandates, portfolio, leases and data checks. atrion connects to the accounting of Odoo by itself. | **Management**, **Data Checks**, **Master data** and **Permissions** appear on the home page, and you can record the first mandates. |
+| 4 Other apps | Install the other apps of atrion: [atrion API](../api/atrion_api.md), [AI](../benutzer/administration/ki/atrion_ai.md), [Kai](../benutzer/kai/atrion_kai.md), [Documents](../benutzer/verwaltung/dokumente/atrion_documents.md), [Forms for the initial rent](../benutzer/verwaltung/mietvertraege/atrion_lease_forms.md), [Inbox](../benutzer/verwaltung/eingang/atrion_inbox.md) and [Data protection](../benutzer/administration/datenschutz/atrion_privacy.md). | API, MCP, AI and Kai appear on the home page, and documents, inbox and data protection in the **Management** app. |
 
-All four apps are available. The [pre-check](vorpruefung.md) guides you step by step; a guide with pictures follows here for installing each of the other apps.
+atrion always runs on **Odoo Enterprise with accounting**; without them the pre-check stays red. Usually your hosting partner does all four steps in one go with the command `odoo atrion_setup --install`. The [pre-check](vorpruefung.md) guides you when you install by hand.
 
 ## How to read the report
 

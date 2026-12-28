@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_tenancy_correct (POST /lease_tenancies/{id}/correct): Corrige une partie locataire mal saisie dans un bail, avec une note obligatoire, …"
+description: "atrion API lease_tenancy_correct (POST /lease_tenancies/{id}/correct): Corrige un locataire mal saisi dans un bail, avec une note obligatoire, aussi dans …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_tenancy_correct (POST /lease_tenancies/{id}/corre
 
 `POST /api/atrion/v1/lease_tenancies/{id}/correct`
 
-Corrige une partie locataire mal saisie dans un bail, avec une note obligatoire, aussi dans les baux liés. Pour une autre partie locataire dès un jour donné, utiliser lease.change_tenant. Uniquement atrion Administrator.
+Corrige un locataire mal saisi dans un bail, avec une note obligatoire, aussi dans les baux liés. Pour un autre locataire dès un jour donné, utiliser lease.change_tenant. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -28,7 +28,7 @@ Corrige une partie locataire mal saisie dans un bail, avec une note obligatoire,
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `tenant` | object |  | La bonne partie locataire, indiquée comme pour lease.change_tenant. |
+| `tenant` | object |  | Le bon locataire, indiqué comme pour lease.change_tenant. |
 | `tenant.contact` | object |  | Un contact existant (id) ou les données d'un nouveau. |
 | `tenant.contact.id` | uuid |  | Id d'un contact existant ; à omettre pour en créer un. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
@@ -51,6 +51,6 @@ Corrige une partie locataire mal saisie dans un bail, avec une note obligatoire,
 | `tenant.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `tenant.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
-| `date_start` | date |  | Premier jour corrigé ; pas pour la première partie locataire, qui commence avec le bail. |
+| `date_start` | date |  | Premier jour corrigé ; pas pour le premier locataire, qui commence avec le bail. |
 | `reason` | string ou null |  | Motif corrigé ; null le supprime. |
 | `correction_note` | string | oui | Pourquoi la correction est faite. |

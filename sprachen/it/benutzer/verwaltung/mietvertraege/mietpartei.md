@@ -4,7 +4,7 @@ description: "Conduttore in atrion: coppia, comunità abitativa o ditta come una
 
 # Conduttore e fideiussione
 
-Ogni giorno un contratto ha esattamente una parte conduttrice: una persona, una ditta o una comunità come una coppia o una comunità abitativa.
+Ogni giorno un contratto ha esattamente un conduttore: una persona, una ditta o una comunità come una coppia o una comunità abitativa.
 
 ## Chi può farlo
 

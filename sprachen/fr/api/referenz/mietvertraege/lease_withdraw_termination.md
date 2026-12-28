@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_withdraw_termination (POST /leases/{id}/withdraw_termination): Retire la résiliation d'un bail encore en cours : le bail, sa partie …"
+description: "atrion API lease_withdraw_termination (POST /leases/{id}/withdraw_termination): Retire la résiliation d'un bail encore en cours : le bail, son locataire et …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_withdraw_termination (POST /leases/{id}/withdraw_
 
 `POST /api/atrion/v1/leases/{id}/withdraw_termination`
 
-Retire la résiliation d'un bail encore en cours : le bail, sa partie locataire et l'occupation de l'objet continuent comme avant. Refusé dès que l'objet est de nouveau loué. La résiliation retirée reste dans l'historique.
+Retire la résiliation d'un bail encore en cours : le bail, son locataire et l'occupation de l'objet continuent comme avant. Refusé dès que l'objet est de nouveau loué. La résiliation retirée reste dans l'historique.
 
 | Propriété | Valeur |
 |---|---|

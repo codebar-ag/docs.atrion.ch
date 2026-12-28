@@ -11,12 +11,12 @@ Qui chiedi all'esperto immobiliare di atrion e vedi su che cosa si basano le sue
 
 ## Scopo
 
-Quanto può essere alta una cauzione? Quale termine vale per la notifica dei difetti? Kai risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Chiedi come parli: errori di battitura e frasi a metà non disturbano, e Kai chiede precisazioni se qualcosa non è chiaro. Prima di rispondere cerca in questi posti:
+Quanto può essere alta una garanzia locativa? Quale termine vale per la notifica dei difetti? Kai risponde a domande su diritto di locazione, proprietà per piani, amministrazione, costruzione e stima in Svizzera. Chiedi come parli: errori di battitura e frasi a metà non disturbano, e Kai chiede precisazioni se qualcosa non è chiaro. Prima di rispondere cerca in questi posti:
 
 | Dove | Che cosa |
 |---|---|
 | **File delle conoscenze** | leggi, sentenze, pubblicazioni delle autorità, manuali e articoli specialistici |
-| **Dati di atrion** | mandati, immobili, unità, contratti di locazione, inquilini e termini che puoi vedere tu stesso |
+| **Dati di atrion** | mandati, immobili, oggetti, contratti di locazione, conduttori e termini che puoi vedere tu stesso |
 | **Documenti** | il testo dei documenti, per esempio di un PDF nel dossier |
 | **Posta in arrivo ed e-mail** | ciò che è arrivato, con la relativa e-mail |
 | **Contabilità** | fatture, pagamenti, partite aperte e saldi dei conti |

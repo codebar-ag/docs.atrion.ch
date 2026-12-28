@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_rent_roll (POST /op/lease.rent_roll): L'état locatif à une date de référence : chaque objet avec sa partie locataire, les loyers, l'écart …"
+description: "atrion API lease_rent_roll (POST /op/lease.rent_roll): L'état locatif à une date de référence : chaque objet avec son locataire, les loyers, l'écart au …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_rent_roll (POST /op/lease.rent_roll): L'état loc
 
 `POST /api/atrion/v1/op/lease.rent_roll`
 
-L'état locatif à une date de référence : chaque objet avec sa partie locataire, les loyers, l'écart au loyer théorique et le taux de référence, ou pourquoi et depuis quand il est vacant, avec les totaux. Répond à qui habite un objet et depuis quand (text: 12/101), et à ce que rapporte un immeuble ou un mandat.
+L'état locatif à une date de référence : chaque objet avec son locataire, les loyers, l'écart au loyer théorique et le taux de référence, ou pourquoi et depuis quand il est vacant, avec les totaux. Répond à qui habite un objet et depuis quand (text: 12/101), et à ce que rapporte un immeuble ou un mandat.
 
 | Propriété | Valeur |
 |---|---|

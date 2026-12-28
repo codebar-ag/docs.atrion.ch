@@ -14,9 +14,12 @@ I dati di atrion cambiano solo per tre vie: l'interfaccia web, l'[API REST](grun
 |---|---|---|---|
 | Tutto ciò che atrion porta con sé: mandati, parti, immobili, edifici, oggetti, contratti di locazione, posta in arrivo, IA, impostazioni | tutte le `atrion.*` | rifiutato | API REST, MCP, interfaccia web |
 | Contatti con i loro indirizzi | `res.partner` | rifiutato | API REST, MCP, interfaccia web |
-| Aziende che appartengono a un mandato | `res.company` | rifiutato | API REST, MCP, interfaccia web |
-| Documenti di atrion | `documents.document` | rifiutato | API REST, MCP, interfaccia web |
+| Conti bancari dei contatti | `res.partner.bank` | rifiutato | API REST, MCP, interfaccia web |
+| Aziende: ogni mandato ha la propria | `res.company` | rifiutato | API REST, MCP, interfaccia web |
+| Documenti dei mandati | `documents.document` | rifiutato | API REST, MCP, interfaccia web |
 | Altre tabelle di Odoo, per esempio registrazioni, conti e imposte | per esempio `account.move` | aperto, con i diritti dell'utente | |
+
+La risposta ha lo stato `403` e indica la via `/api/atrion/v1`. Lo stesso vale per le vie più vecchie di Odoo, `/jsonrpc` e `/xmlrpc`.
 
 ## Perché
 

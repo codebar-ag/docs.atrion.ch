@@ -4,7 +4,7 @@ description: "Locataire dans atrion : couple, colocation ou entreprise en une se
 
 # Locataire et cautionnement
 
-Chaque jour, un bail a exactement une partie locataire : une personne, une entreprise ou une communauté comme un couple ou une colocation.
+Chaque jour, un bail a exactement un locataire : une personne, une entreprise ou une communauté comme un couple ou une colocation.
 
 ## Qui peut le faire
 

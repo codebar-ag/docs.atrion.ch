@@ -16,10 +16,10 @@ Quatre étapes font d'une base de données Odoo une installation atrion. Chaque 
 |---|---|---|
 | 1 Contrôle préalable | Installez l'app [Contrôle préalable atrion](atrion_precheck.md) et ouvrez le [contrôle préalable](vorpruefung.md) sur la page d'accueil. | Vous voyez ce dont atrion a encore besoin. |
 | 2 Modules manquants | Installez les modules que nomme le rapport, l'[audit](../benutzer/administration/audit/audit_trail.md) en premier. | Le rapport est entièrement vert. |
-| 3 atrion | Installez l'app [atrion](../benutzer/verwaltung/atrion.md). Elle apporte ses domaines comme modules à part : base, données de base, contacts et parties, mandats, parc immobilier et qualité des données. | **Gérance**, **Qualité des données**, **Données de base** et **Autorisations** apparaissent sur la page d'accueil, et vous pouvez saisir les premiers mandats. |
-| 4 API et MCP | Installez l'app [atrion API](../api/atrion_api.md). | API et MCP apparaissent sur la page d'accueil. D'autres programmes et des assistants d'IA peuvent travailler avec atrion. |
+| 3 atrion | Installez l'app [atrion](../benutzer/verwaltung/atrion.md). Elle apporte ses domaines comme modules à part : base, paramètres, données de base, contacts et parties, mandats, parc immobilier, baux et qualité des données. atrion se relie de lui-même à la comptabilité d'Odoo. | **Gérance**, **Qualité des données**, **Données de base** et **Autorisations** apparaissent sur la page d'accueil, et vous pouvez saisir les premiers mandats. |
+| 4 Autres apps | Installez les autres apps d'atrion : [atrion API](../api/atrion_api.md), [IA](../benutzer/administration/ki/atrion_ai.md), [Kai](../benutzer/kai/atrion_kai.md), [Documents](../benutzer/verwaltung/dokumente/atrion_documents.md), [Formules pour le loyer initial](../benutzer/verwaltung/mietvertraege/atrion_lease_forms.md), [Entrée](../benutzer/verwaltung/eingang/atrion_inbox.md) et [Protection des données](../benutzer/administration/datenschutz/atrion_privacy.md). | API, MCP, IA et Kai apparaissent sur la page d'accueil ; les documents, l'entrée et la protection des données dans l'app **Gérance**. |
 
-Les quatre apps sont disponibles. Le [contrôle préalable](vorpruefung.md) vous guide pas à pas ; un guide avec images pour l'installation de chacune des autres apps suivra ici.
+atrion fonctionne toujours sur **Odoo Enterprise avec la comptabilité** ; sans elles, le contrôle préalable reste rouge. En général, votre partenaire d'hébergement effectue les quatre étapes d'un coup avec la commande `odoo atrion_setup --install`. Le [contrôle préalable](vorpruefung.md) vous guide si vous installez à la main.
 
 ## Comment lire le rapport
 

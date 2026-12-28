@@ -21,8 +21,8 @@ Verifica tra l'altro:
 
 | Ambito | Cosa viene verificato |
 |---|---|
-| Odoo | Versione ed edizione |
-| Moduli | Tutti i moduli Odoo di cui atrion e i suoi ambiti (base, dati di base, contatti e parti, mandati, patrimonio immobiliare, qualità dei dati) hanno bisogno, compresi [Località e comuni](../benutzer/stammdaten/l10n_ch_locality.md) l'[anagrafica bancaria](../benutzer/stammdaten/l10n_ch_bank_master.md) e i registri per ZEFIX e il REA |
+| Odoo | Versione ed edizione: Odoo Enterprise con la contabilità (modulo `accountant`) è obbligatorio |
+| Moduli | Tutti i moduli Odoo di cui atrion e i suoi ambiti (base, impostazioni, dati di base, contatti e parti, mandati, patrimonio immobiliare, contratti di locazione, qualità dei dati) hanno bisogno, compresi [Località e comuni](../benutzer/stammdaten/l10n_ch_locality.md) l'[anagrafica bancaria](../benutzer/stammdaten/l10n_ch_bank_master.md) e i registri per ZEFIX e il REA |
 | Database | Versione, estensione pgvector per le funzioni di IA e diritti per il registro delle modifiche: in esercizio Odoo lavora con un proprio ruolo di database che può solo leggere il registro e aggiungervi voci; solo il ruolo per gli aggiornamenti può gestirlo. Se il ruolo di esercizio può modificare il registro, o c'è un solo ruolo per tutto, è un avviso |
 | Documenti PDF | Se lettere e fatture QR possono essere create |
 | Localizzazione | Tedesco, francese, italiano e inglese; azienda in Svizzera con franchi svizzeri; se numeri postali, comuni e anagrafica bancaria sono caricati e hanno al massimo 45 giorni (altrimenti un avviso) |
@@ -30,7 +30,7 @@ Verifica tra l'altro:
 
 ## Installazione
 
-Cerca *Verifica preliminare atrion* sotto **Applicazioni** e installala. L'app funziona su ogni database Odoo della versione 20. Poi l'app **Verifica preliminare** con l'icona atrion scura si trova sulla pagina iniziale.
+Cerca *Verifica preliminare atrion* sotto **Applicazioni** e installala. L'app funziona su ogni database Odoo della versione 20 e lì ti segnala anche se mancano Enterprise o la contabilità. Poi l'app **Verifica preliminare** con l'icona atrion scura si trova sulla pagina iniziale.
 
 ## Funzioni
 
