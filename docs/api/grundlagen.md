@@ -14,7 +14,7 @@ description: "Die REST-API von atrion: Basis-URL, Anmeldung mit OAuth 2.0, Versi
 
 Alle Pfade beginnen mit `/api/atrion/v1` auf der Adresse deiner atrion-Instanz, zum Beispiel `https://kunde.atrion.ch/api/atrion/v1/mandates`.
 
-Die maschinenlesbare Beschreibung (OpenAPI 3.1) liefert jede Instanz unter `/api/atrion/v1/openapi.json`, ohne Anmeldung. Den Stand dieser Dokumentation kannst du hier herunterladen: [openapi.json](openapi.json).
+Die maschinenlesbare Beschreibung (OpenAPI 3.1) liefert jede Instanz unter `/api/atrion/v1/openapi.json`, mit einem Zugriffstoken wie bei jedem anderen Aufruf (siehe [Anmelden](#anmelden)). Ohne gültiges Token antwortet atrion mit `401`. Den Stand dieser Dokumentation kannst du hier herunterladen: [openapi.json](openapi.json).
 
 ## Anmelden
 
