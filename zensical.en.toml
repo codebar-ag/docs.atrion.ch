@@ -84,7 +84,6 @@ nav = [
       { "Exchanging data" = [
         "benutzer/im-alltag/daten-austauschen/index.md",
         { "Exporting" = "benutzer/im-alltag/daten-austauschen/exportieren.md" },
-        { "Importing" = "benutzer/im-alltag/daten-austauschen/importieren.md" },
       ] },
       { "Working together" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
@@ -233,6 +232,29 @@ nav = [
       { "API settings" = "api/einrichten/api-einstellungen.md" },
     ] },
     { "Basics" = "api/grundlagen.md" },
+    { "Errors" = [
+      "api/errors/index.md",
+      { "Bad request" = "api/errors/bad-request.md" },
+      { "Unauthorized" = "api/errors/unauthorized.md" },
+      { "Forbidden" = "api/errors/forbidden.md" },
+      { "Insufficient scope" = "api/errors/insufficient-scope.md" },
+      { "Not found" = "api/errors/not-found.md" },
+      { "Unknown operation" = "api/errors/unknown-operation.md" },
+      { "Method not allowed" = "api/errors/method-not-allowed.md" },
+      { "Conflict" = "api/errors/conflict.md" },
+      { "Idempotency-Key already used" = "api/errors/idempotency-conflict.md" },
+      { "Possible duplicate" = "api/errors/possible-duplicate.md" },
+      { "AI not configured" = "api/errors/ai-not-configured.md" },
+      { "Request too large" = "api/errors/too-large.md" },
+      { "Invalid input" = "api/errors/invalid-input.md" },
+      { "Business rule violated" = "api/errors/rule-violation.md" },
+      { "Unresolved reference" = "api/errors/unresolved-reference.md" },
+      { "Too many requests" = "api/errors/rate-limited.md" },
+      { "Internal error" = "api/errors/internal.md" },
+      { "AI provider does not answer" = "api/errors/ai-unavailable.md" },
+      { "No usable answer from the AI" = "api/errors/ai-no-answer.md" },
+    ] },
+    { "Odoo's interface and CSV import" = "api/json-2.md" },
     { "API reference" = [
       "api/referenz/index.md",
       { "Mandates" = [

@@ -854,16 +854,6 @@ def exportieren(a):
 
 
 @seite
-def importieren(a):
-    p = a.neu()
-    a.liste()
-    p.click(".o_control_panel_breadcrumbs .o_cp_action_menus .dropdown-toggle, .o_control_panel .o_cp_action_menus button"); p.mouse.move(720, 600); a.ruhe(900)
-    a.bild("importieren", 1, "menue")
-    p.click(".o-dropdown--menu .o_import_menu, .o-dropdown--menu .dropdown-item:has(i.fa-upload)"); p.wait_for_selector(".o_import_action, .o_base_import", timeout=30000); a.ruhe(1500)
-    a.bild("importieren", 2, "importseite")
-
-
-@seite
 def chatter(a):
     p = a.neu()
     a.formular()

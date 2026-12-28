@@ -4,7 +4,7 @@
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
   R2  Jede Seite unter installation/, benutzer/, api/, mcp/ und entwickler/ (ausser index.md und den erzeugten
-      Seiten unter api/referenz/ und mcp/werkzeuge/) steht im Register.
+      Seiten unter api/referenz/, api/errors/ und mcp/werkzeuge/) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
   R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
   R5  Jeder relative Link und jedes Bild zeigt auf eine vorhandene Datei.
@@ -102,8 +102,8 @@ def pruefen(sprache):
         text = datei.read_text(encoding="utf-8")
         bereich = art(rel, MODUL_RELS)
         if bereich in BEREICHE and datei.name != "index.md":
-            # Die Seiten je API-Operation erzeugt gen_api_referenz.py; sie stehen nicht einzeln im Register
-            if rel not in seiten_im_register and not rel.startswith(("api/referenz/", "mcp/werkzeuge/")):
+            # Die Seiten je API-Operation erzeugt gen_api_referenz.py, die je Fehlertyp gen_fehler.py; sie stehen nicht einzeln im Register
+            if rel not in seiten_im_register and not rel.startswith(("api/referenz/", "api/errors/", "mcp/werkzeuge/")):
                 fehler.append(f"R2 Seite nicht im Register: {QUELLE_TEXT}/{rel}.md")
             for kopf in [abschnitt(k, sprache) for k in PFLICHT.get(bereich, [])]:
                 if not re.search(rf"^{re.escape(kopf)}\s*$", text, re.M):

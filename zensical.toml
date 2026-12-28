@@ -81,7 +81,6 @@ nav = [
       { "Daten austauschen" = [
         "benutzer/im-alltag/daten-austauschen/index.md",
         { "Exportieren" = "benutzer/im-alltag/daten-austauschen/exportieren.md" },
-        { "Importieren" = "benutzer/im-alltag/daten-austauschen/importieren.md" },
       ] },
       { "Zusammenarbeiten" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
@@ -230,6 +229,29 @@ nav = [
       { "API-Einstellungen" = "api/einrichten/api-einstellungen.md" },
     ] },
     { "Grundlagen" = "api/grundlagen.md" },
+    { "Fehler" = [
+      "api/errors/index.md",
+      { "Fehlerhafte Anfrage" = "api/errors/bad-request.md" },
+      { "Nicht angemeldet" = "api/errors/unauthorized.md" },
+      { "Nicht erlaubt" = "api/errors/forbidden.md" },
+      { "Falscher Scope" = "api/errors/insufficient-scope.md" },
+      { "Nicht gefunden" = "api/errors/not-found.md" },
+      { "Unbekannte Operation" = "api/errors/unknown-operation.md" },
+      { "Methode nicht erlaubt" = "api/errors/method-not-allowed.md" },
+      { "Konflikt" = "api/errors/conflict.md" },
+      { "Idempotency-Key schon verwendet" = "api/errors/idempotency-conflict.md" },
+      { "Mögliches Duplikat" = "api/errors/possible-duplicate.md" },
+      { "KI nicht eingerichtet" = "api/errors/ai-not-configured.md" },
+      { "Anfrage zu gross" = "api/errors/too-large.md" },
+      { "Ungültige Eingabe" = "api/errors/invalid-input.md" },
+      { "Geschäftsregel verletzt" = "api/errors/rule-violation.md" },
+      { "Verweis ohne Ziel" = "api/errors/unresolved-reference.md" },
+      { "Zu viele Anfragen" = "api/errors/rate-limited.md" },
+      { "Interner Fehler" = "api/errors/internal.md" },
+      { "KI-Anbieter antwortet nicht" = "api/errors/ai-unavailable.md" },
+      { "Keine brauchbare Antwort der KI" = "api/errors/ai-no-answer.md" },
+    ] },
+    { "Odoo-Schnittstelle und CSV-Import" = "api/json-2.md" },
     { "API-Referenz" = [
       "api/referenz/index.md",
       { "Mandate" = [

@@ -84,7 +84,6 @@ nav = [
       { "Scambiare dati" = [
         "benutzer/im-alltag/daten-austauschen/index.md",
         { "Esportare" = "benutzer/im-alltag/daten-austauschen/exportieren.md" },
-        { "Importare" = "benutzer/im-alltag/daten-austauschen/importieren.md" },
       ] },
       { "Lavorare insieme" = [
         "benutzer/im-alltag/zusammenarbeiten/index.md",
@@ -233,6 +232,29 @@ nav = [
       { "Impostazioni dell'API" = "api/einrichten/api-einstellungen.md" },
     ] },
     { "Principi" = "api/grundlagen.md" },
+    { "Errori" = [
+      "api/errors/index.md",
+      { "Richiesta errata" = "api/errors/bad-request.md" },
+      { "Non autenticato" = "api/errors/unauthorized.md" },
+      { "Non consentito" = "api/errors/forbidden.md" },
+      { "Scope insufficiente" = "api/errors/insufficient-scope.md" },
+      { "Non trovato" = "api/errors/not-found.md" },
+      { "Operazione sconosciuta" = "api/errors/unknown-operation.md" },
+      { "Metodo non consentito" = "api/errors/method-not-allowed.md" },
+      { "Conflitto" = "api/errors/conflict.md" },
+      { "Idempotency-Key già usato" = "api/errors/idempotency-conflict.md" },
+      { "Possibile duplicato" = "api/errors/possible-duplicate.md" },
+      { "IA non configurata" = "api/errors/ai-not-configured.md" },
+      { "Richiesta troppo grande" = "api/errors/too-large.md" },
+      { "Input non valido" = "api/errors/invalid-input.md" },
+      { "Regola aziendale violata" = "api/errors/rule-violation.md" },
+      { "Riferimento senza destinazione" = "api/errors/unresolved-reference.md" },
+      { "Troppe richieste" = "api/errors/rate-limited.md" },
+      { "Errore interno" = "api/errors/internal.md" },
+      { "Il provider di IA non risponde" = "api/errors/ai-unavailable.md" },
+      { "Nessuna risposta utilizzabile dall'IA" = "api/errors/ai-no-answer.md" },
+    ] },
+    { "Interfaccia di Odoo e importazione CSV" = "api/json-2.md" },
     { "Riferimento API" = [
       "api/referenz/index.md",
       { "Mandati" = [
