@@ -22,12 +22,12 @@ Erases the personal data of a contact for good (art. 32 FADP): name, addresses, 
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `request` | uuid | yes | The request of the person for erasure, with a verified identity. |
 | `number` | string | yes | The number of the contact, to confirm: it cannot be undone. |
+| `request` | uuid | yes | The request of the person for erasure, with a verified identity. |

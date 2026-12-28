@@ -21,17 +21,17 @@ L'état locatif à une date de référence : chaque objet avec son locataire, le
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `at` | date |  | Date de référence, aussi dans le passé ou le futur ; par défaut aujourd'hui. |
-| `mandate` | uuid |  | Seulement les objets de ce mandat. |
-| `property` | uuid |  | Seulement les objets de cet immeuble. |
-| `unit` | uuid |  | Seulement cet objet. |
-| `text` | string |  | Seulement les objets dont le numéro ou le locataire contient ce texte, p. ex. 12/101. |
-| `state` | string: `let`, `notice`, `vacant` |  | Seulement les objets avec ce statut à la date de référence. |
 | `limit` | integer |  | Nombre d'objets à renvoyer ; par défaut 50. |
+| `mandate` | uuid |  | Seulement les objets de ce mandat. |
 | `offset` | integer |  | Objets à sauter, pour la page suivante. |
+| `property` | uuid |  | Seulement les objets de cet immeuble. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Seulement les objets avec ce statut à la date de référence. |
+| `text` | string |  | Seulement les objets dont le numéro ou le locataire contient ce texte, p. ex. 12/101. |
+| `unit` | uuid |  | Seulement cet objet. |

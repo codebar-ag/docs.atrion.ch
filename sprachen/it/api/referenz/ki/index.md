@@ -8,6 +8,7 @@ description: "Riferimento dell'API di atrion: IA. Ogni operazione su una pagina 
 I provider di IA, i loro utilizzi e il consumo di token.
 
 <div class="atrion-karten" markdown>
+[**ai_ask** `POST /ai/ask` Pone una domanda al provider di IA che atrion ha per un utilizzo e restituisce la risposta.](ai_ask.md)
 [**ai_provider_search** `GET /ai_providers` Cerca i provider di IA per filtro, testo libero e ordinamento.](ai_provider_search.md)
 [**ai_provider_create** `POST /ai_providers` Crea un provider di IA.](ai_provider_create.md)
 [**ai_provider_read** `GET /ai_providers/{id}` Legge un provider di IA tramite il suo id, con tutti i campi che l'API mostra.](ai_provider_read.md)
@@ -19,8 +20,7 @@ I provider di IA, i loro utilizzi e il consumo di token.
 [**ai_use_search** `GET /ai_uses` Cerca gli utilizzi dell'IA per filtro, testo libero e ordinamento.](ai_use_search.md)
 [**ai_use_read** `GET /ai_uses/{id}` Legge un utilizzo dell'IA tramite il suo id, con tutti i campi che l'API mostra.](ai_use_read.md)
 [**ai_use_update** `PATCH /ai_uses/{id}` Modifica campi dell'utilizzo dell'IA.](ai_use_update.md)
-[**ai_use_credentials** `POST /op/ai_use.credentials` Dà a un client ciò che gli serve per chiamare da solo il provider di IA di un utilizzo: provider, modello e chiave, sigillata per una chiave pubblica monouso del client (HPKE).](ai_use_credentials.md)
 [**ai_usage_search** `GET /ai_usages` Cerca le voci del consumo di token per filtro, testo libero e ordinamento.](ai_usage_search.md)
 [**ai_usage_read** `GET /ai_usages/{id}` Legge una voce del consumo di token tramite il suo id, con tutti i campi che l'API mostra.](ai_usage_read.md)
-[**ai_usage_record** `POST /op/ai_usage.record` Registra una chiamata a un provider di IA fatta da un client stesso: utilizzo, provider, modello e token di domanda e risposta e, se il client li invia, stato, durata, domanda, risposta, errore e il record interessato.](ai_usage_record.md)
+[**ai_usage_record** `POST /op/ai_usage.record` Registra una chiamata a un provider di IA fatta da un client stesso, con una chiave propria: utilizzo, provider, modello e token di domanda e risposta e, se il client li invia, stato, durata, domanda, risposta, errore e il record interessato.](ai_usage_record.md)
 </div>

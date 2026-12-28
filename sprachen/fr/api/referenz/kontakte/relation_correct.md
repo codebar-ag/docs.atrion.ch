@@ -8,12 +8,12 @@ description: "atrion API relation_correct (POST /relations/{id}/correct): Corrig
 
 `POST /api/atrion/v1/relations/{id}/correct`
 
-Corrige après coup le type ou les dates d'une relation, avec une note obligatoire. Uniquement atrion Administrator.
+Corrige après coup le type ou les dates d'une relation, avec une note obligatoire.
 
 | Propriété | Valeur |
 |---|---|
 | Outil MCP | `relation_correct` |
-| Droit | atrion Administrator |
+| Droit | atrion User |
 | Type | écriture |
 | Opération | `relation.correct` version 1 |
 
@@ -22,14 +22,14 @@ Corrige après coup le type ou les dates d'une relation, avec une note obligatoi
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `relation_type` | Valeur : id ou code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) |  | Type corrigé : id ou code de atrion.master.relation.type. |
-| `date_start` | date |  | Début corrigé. |
-| `date_end` | date ou null |  | Fin corrigée ; null la fait courir à nouveau. |
-| `end_reason` | Valeur : id ou code (`lifted`, `revoked`, `death`, `separation`, `other`) ou null |  | Motif de fin corrigé. |
 | `correction_note` | string | oui | Pourquoi les données sont corrigées. |
+| `date_end` | date ou null |  | Fin corrigée ; null la fait courir à nouveau. |
+| `date_start` | date |  | Début corrigé. |
+| `end_reason` | Valeur : id ou code (`lifted`, `revoked`, `death`, `separation`, `other`) ou null |  | Motif de fin corrigé. |
+| `relation_type` | Valeur : id ou code (`deputy`, `guardian`, `parents`, `attorney`, `executor`, `spouse`, `registered_partner`, `life_partner`) |  | Type corrigé : id ou code de atrion.master.relation.type. |

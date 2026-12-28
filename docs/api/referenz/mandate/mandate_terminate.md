@@ -22,12 +22,12 @@ Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. Nur atrion Administra
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `termination_date` | date | ja | Tag, an dem gekündigt wurde. |
 | `date_end` | date | ja | Letzter Tag der Verwaltung. |
+| `termination_date` | date | ja | Tag, an dem gekündigt wurde. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | ja | Warum das Mandat endet: Id oder Code; unknown für importierte Altdaten. |

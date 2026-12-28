@@ -12,6 +12,7 @@ Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al cons
 | `target_rent_correct` | scrittura | atrion User | Corregge le date o gli importi di una pigione teorica registrata male, con una nota obbligatoria. ([REST](../../api/referenz/mietzinse/target_rent_correct.md)) |
 | `target_rent_create` | scrittura | atrion User | Crea una pigione teorica. ([REST](../../api/referenz/mietzinse/target_rent_create.md)) |
 | `target_rent_create_many` | scrittura | atrion User | Crea fino a 500 pigioni teoriche in una volta, tutte o nessuna, per es. ([REST](../../api/referenz/mietzinse/target_rent_create_many.md)) |
+| `target_rent_delete_mistake` | scrittura | atrion Administrator | Elimina definitivamente una pigione teorica registrata per errore: nulla rinvia a una pigione teorica. ([REST](../../api/referenz/mietzinse/target_rent_delete_mistake.md)) |
 | `target_rent_end` | scrittura | atrion User | Termina una pigione teorica senza crearne una nuova, per es. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
 | `target_rent_read` | lettura | atrion User | Legge una pigione teorica tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
 | `target_rent_search` | lettura | atrion User | Cerca le pigioni teoriche per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |

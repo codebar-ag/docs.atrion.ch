@@ -21,16 +21,16 @@ Demande un document manquant à un contact par e-mail. Le contact le dépose au 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `record` | object | oui | Le mandat, l'immeuble ou l'objet auquel manque le document. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | oui | Type d'enregistrement. |
-| `record.id` | string | oui | Id (UUID) de l'enregistrement. |
-| `type` | Valeur : id ou code | oui | Type de document, l'un de ceux de document.missing. |
 | `contact` | uuid | oui | Contact auquel la demande est envoyée par e-mail. |
 | `days` | integer |  | Jours jusqu'au délai ; par défaut 14. |
 | `message` | string |  | Une remarque dans l'e-mail. |
+| `record` | object | oui | Le mandat, l'immeuble ou l'objet auquel manque le document. |
+| `record.id` | string | oui | Id (UUID) de l'enregistrement. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | oui | Type d'enregistrement. |
+| `type` | Valeur : id ou code | oui | Type de document, l'un de ceux de document.missing. |

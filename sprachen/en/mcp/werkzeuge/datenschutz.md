@@ -12,6 +12,7 @@ Record, check, answer and complete the requests of data subjects. The input fiel
 | `privacy_request_archive` | writing | atrion_privacy.group_person_export | Archives a privacy request. ([REST](../../api/referenz/datenschutz/privacy_request_archive.md)) |
 | `privacy_request_complete` | writing | atrion_privacy.group_person_export | Completes a request once its answer has been sent. ([REST](../../api/referenz/datenschutz/privacy_request_complete.md)) |
 | `privacy_request_create` | writing | atrion_privacy.group_person_export | Creates a privacy request. ([REST](../../api/referenz/datenschutz/privacy_request_create.md)) |
+| `privacy_request_delete_mistake` | writing | atrion Administrator | Deletes a privacy request captured by mistake, for good: only while it was not answered. ([REST](../../api/referenz/datenschutz/privacy_request_delete_mistake.md)) |
 | `privacy_request_read` | reading | atrion_privacy.group_person_export | Reads one privacy request by its id with all fields the API shows. ([REST](../../api/referenz/datenschutz/privacy_request_read.md)) |
 | `privacy_request_refuse` | writing | atrion_privacy.group_person_export | Refuses an open request with a reason, for example without proof of the identity. ([REST](../../api/referenz/datenschutz/privacy_request_refuse.md)) |
 | `privacy_request_search` | reading | atrion_privacy.group_person_export | Searches privacy requests by filter, free text and sort. ([REST](../../api/referenz/datenschutz/privacy_request_search.md)) |

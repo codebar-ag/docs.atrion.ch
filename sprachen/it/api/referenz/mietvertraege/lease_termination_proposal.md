@@ -22,13 +22,13 @@ Ciò che serve per la disdetta di un contratto prima di registrarla: la prossima
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | sì | Chi dà la disdetta. unknown solo se il contratto è già terminato. |
-| `date_sent` | date |  | Giorno dell'invio; il termine di disdetta decorre da esso finché date_received è aperto. |
 | `date_received` | date |  | Giorno della ricezione; in caso di comune accordo il giorno dell'accordo. |
 | `date_received_partner` | date |  | Abitazione familiare disdetta dal locatore: giorno della ricezione da parte del coniuge o partner (art. 266n CO). |
+| `date_sent` | date |  | Giorno dell'invio; il termine di disdetta decorre da esso finché date_received è aperto. |
+| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | sì | Chi dà la disdetta. unknown solo se il contratto è già terminato. |

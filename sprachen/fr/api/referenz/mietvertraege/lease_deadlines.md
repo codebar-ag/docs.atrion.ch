@@ -21,7 +21,7 @@ Liste les échéances des baux actifs : le jour pour lequel un bail a été rés
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 
 ## Entrée
 

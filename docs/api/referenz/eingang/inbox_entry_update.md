@@ -22,22 +22,22 @@ description: "atrion API inbox_entry_update (PATCH /inbox_entries/{id}): Ändert
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `name` | string |  | Dateiname mit Endung. Beim Ändern lässt null atrion den Namen neu bilden. |
+| `building` | Wert: Id oder Code |  | Gebäude; Liegenschaft und Mandat ergeben sich daraus. |
+| `date` | date |  | Datum des Dokuments. |
 | `document_type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. termination. |
 | `mandate` | Wert: Id oder Code |  | Mandat. |
-| `property` | Wert: Id oder Code |  | Liegenschaft; ihr Mandat ergibt sich daraus. |
-| `building` | Wert: Id oder Code |  | Gebäude; Liegenschaft und Mandat ergeben sich daraus. |
-| `unit` | Wert: Id oder Code |  | Objekt; Gebäude, Liegenschaft und Mandat ergeben sich daraus. |
-| `scope` | string: `mandate`, `property` |  | property oder mandate: Das Dokument betrifft das Ganze, obwohl seine Art sonst ein Objekt braucht. |
-| `party` | Wert: Id oder Code |  | Partei, zu der das Dokument gehört, z. B. die Mieterschaft. |
-| `sender` | Wert: Id oder Code |  | Partei, die das Dokument geschickt hat. |
-| `date` | date |  | Datum des Dokuments. |
-| `valid_until` | date |  | Letzter Tag, an dem das Dokument gilt. |
+| `name` | string |  | Dateiname mit Endung. Beim Ändern lässt null atrion den Namen neu bilden. |
 | `new_version_of` | Wert: Id oder Code |  | Dokument, von dem diese Datei eine neue Fassung ist: Sie wird dort abgelegt und braucht nichts weiter. |
+| `party` | Wert: Id oder Code |  | Partei, zu der das Dokument gehört, z. B. die Mieterschaft. |
+| `property` | Wert: Id oder Code |  | Liegenschaft; ihr Mandat ergibt sich daraus. |
+| `scope` | string: `mandate`, `property` |  | property oder mandate: Das Dokument betrifft das Ganze, obwohl seine Art sonst ein Objekt braucht. |
+| `sender` | Wert: Id oder Code |  | Partei, die das Dokument geschickt hat. |
+| `unit` | Wert: Id oder Code |  | Objekt; Gebäude, Liegenschaft und Mandat ergeben sich daraus. |
+| `valid_until` | date |  | Letzter Tag, an dem das Dokument gilt. |

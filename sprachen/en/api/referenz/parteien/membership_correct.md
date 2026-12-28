@@ -8,12 +8,12 @@ description: "atrion API membership_correct (POST /memberships/{id}/correct): Co
 
 `POST /api/atrion/v1/memberships/{id}/correct`
 
-Corrects dates, share or role of a membership afterwards, with a required note. Only atrion Administrator.
+Corrects dates, share or role of a membership afterwards, with a required note.
 
 | Property | Value |
 |---|---|
 | MCP tool | `membership_correct` |
-| Right | atrion Administrator |
+| Right | atrion User |
 | Type | writing |
 | Operation | `membership.correct` version 1 |
 
@@ -22,15 +22,15 @@ Corrects dates, share or role of a membership afterwards, with a required note. 
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date_start` | date |  | Corrected start. |
-| `date_end` | date or null |  | Corrected end; null makes it current again. |
-| `share` | number or null |  | Corrected share. |
-| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Corrected role: id or code of atrion.master.membership.role. |
-| `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
 | `correction_note` | string | yes | Why the data is corrected. |
+| `date_end` | date or null |  | Corrected end; null makes it current again. |
+| `date_start` | date |  | Corrected start. |
+| `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
+| `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Corrected role: id or code of atrion.master.membership.role. |
+| `share` | number or null |  | Corrected share. |

@@ -20,10 +20,12 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_read` | lettura | atrion User | Legge un documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_read.md)) |
 | `document_request` | scrittura | atrion User | Richiede per e-mail a un contatto un documento mancante. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lettura | atrion User | Cerca i documenti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_search.md)) |
+| `document_text` | lettura | atrion User | Legge il testo di un documento. ([REST](../../api/referenz/dokumente/document_text.md)) |
 | `document_unlink` | scrittura | atrion User | Rimuove collegamenti di un documento. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | scrittura | atrion User | Modifica campi del documento. ([REST](../../api/referenz/dokumente/document_update.md)) |
 | `document_template_archive` | scrittura | atrion Administrator | Archivia un modello di documento. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | scrittura | atrion User | Crea un modello di documento. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
+| `document_template_delete_mistake` | scrittura | atrion Administrator | Elimina definitivamente un modello di documento registrato per errore: solo se non è mai stato rilasciato. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
 | `document_template_placeholders` | lettura | atrion User | Elenca i segnaposto che un modello per un tipo di record può usare. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | lettura | atrion User | Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione rilasciata con un record e restituisce il PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | lettura | atrion User | Legge un modello di documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_template_read.md)) |
@@ -32,6 +34,7 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_template_update` | scrittura | atrion User | Modifica campi del modello di documento. ([REST](../../api/referenz/dokumente/document_template_update.md)) |
 | `document_enclosure_archive` | scrittura | atrion Administrator | Archivia un allegato. ([REST](../../api/referenz/dokumente/document_enclosure_archive.md)) |
 | `document_enclosure_create` | scrittura | atrion User | Crea un allegato. ([REST](../../api/referenz/dokumente/document_enclosure_create.md)) |
+| `document_enclosure_delete_mistake` | scrittura | atrion Administrator | Elimina definitivamente un allegato registrato per errore: solo finché nessun modello lo usa. ([REST](../../api/referenz/dokumente/document_enclosure_delete_mistake.md)) |
 | `document_enclosure_read` | lettura | atrion User | Legge un allegato tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_enclosure_read.md)) |
 | `document_enclosure_search` | lettura | atrion User | Cerca gli allegati per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_enclosure_search.md)) |
 | `document_enclosure_update` | scrittura | atrion User | Modifica campi dell'allegato. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |

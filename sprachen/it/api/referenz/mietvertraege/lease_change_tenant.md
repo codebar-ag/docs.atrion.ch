@@ -22,36 +22,36 @@ Il contratto attivo passa a un altro conduttore da un certo giorno, per es. da u
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `date` | date | sì | Primo giorno del nuovo conduttore; il precedente resta fino al giorno prima. |
+| `linked_leases` | Elenco di uuid |  | Contratti collegati che passano anch'essi al nuovo conduttore: i loro id; predefinito tutti quelli in corso. Un contratto omesso mantiene il suo conduttore e non è più collegato. |
+| `reason` | string | sì | Perché cambia il conduttore, per es. separazione. |
 | `tenant` | object | sì | Il nuovo conduttore: esattamente uno tra party (una esistente per id o i dati di una nuova) e contact. |
 | `tenant.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
-| `tenant.contact.id` | uuid |  | Id di un contatto esistente; da omettere per crearne uno. |
-| `tenant.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
-| `tenant.contact.first_name` | string |  | Nome di una persona. |
-| `tenant.contact.last_name` | string |  | Cognome di una persona. |
-| `tenant.contact.is_company` | boolean |  | True per un'azienda. |
-| `tenant.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
-| `tenant.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
-| `tenant.contact.street` | string |  | Via. |
-| `tenant.contact.house_number` | string |  | Numero civico. |
-| `tenant.contact.zip` | string |  | NPA. |
-| `tenant.contact.city` | string |  | Località. |
 | `tenant.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
+| `tenant.contact.city` | string |  | Località. |
+| `tenant.contact.first_name` | string |  | Nome di una persona. |
+| `tenant.contact.gender` | Valore: id o codice (`male`, `female`, `other`) |  | Sesso di una persona: id o codice. |
+| `tenant.contact.house_number` | string |  | Numero civico. |
+| `tenant.contact.id` | uuid |  | Id di un contatto esistente; da omettere per crearne uno. |
+| `tenant.contact.is_company` | boolean |  | True per un'azienda. |
+| `tenant.contact.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
+| `tenant.contact.last_name` | string |  | Cognome di una persona. |
+| `tenant.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
+| `tenant.contact.street` | string |  | Via. |
+| `tenant.contact.zip` | string |  | NPA. |
 | `tenant.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
-| `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
-| `tenant.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
-| `tenant.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
-| `tenant.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `tenant.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `tenant.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `tenant.party.members` | Elenco di object |  | Membri di una nuova comunione. |
-| `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `date` | date | sì | Primo giorno del nuovo conduttore; il precedente resta fino al giorno prima. |
-| `reason` | string | sì | Perché cambia il conduttore, per es. separazione. |
-| `linked_leases` | Elenco di uuid |  | Contratti collegati che passano anch'essi al nuovo conduttore: i loro id; predefinito tutti quelli in corso. Un contratto omesso mantiene il suo conduttore e non è più collegato. |
+| `tenant.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
+| `tenant.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `tenant.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |

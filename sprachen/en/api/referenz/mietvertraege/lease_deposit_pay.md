@@ -22,11 +22,11 @@ Enters that the tenant provided the deposit or a part of it: a payment, the guar
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date` | date |  | Day of the payment; default today, never in the future. |
 | `amount` | number | yes | This payment in CHF, more than 0; it adds to what was provided before. |
+| `date` | date |  | Day of the payment; default today, never in the future. |

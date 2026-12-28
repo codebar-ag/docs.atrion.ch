@@ -21,16 +21,16 @@ Crea una richiesta di protezione dei dati. Con dry_run verifica soltanto e resti
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `kind` | string: `access`, `rectification`, `erasure` |  | Che cosa chiede la persona: informazioni, oppure la rettifica o la cancellazione di dati. |
 | `contact` | Valore: id o codice | sì | Il contatto che fa la richiesta, una persona o un'azienda. |
-| `date_received` | date |  | Ricevuto il |
 | `date_due` | date |  | 30 giorni dopo la ricezione; più tardi solo se la persona ne è stata informata. |
-| `responsible` | Valore: id o codice |  | Riceve l'attività in scadenza. |
+| `date_received` | date |  | Ricevuto il |
+| `kind` | string: `access`, `rectification`, `erasure` |  | Che cosa chiede la persona: informazioni, oppure la rettifica o la cancellazione di dati. |
 | `note` | string |  | Nota |
+| `responsible` | Valore: id o codice |  | Riceve l'attività in scadenza. |

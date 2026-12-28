@@ -21,17 +21,17 @@ Der Mieterspiegel an einem Stichtag: jedes Objekt mit Mietpartei, Mietzinsen, Di
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `at` | date |  | Stichtag, auch in der Vergangenheit oder Zukunft; Standard heute. |
-| `mandate` | uuid |  | Nur die Objekte dieses Mandats. |
-| `property` | uuid |  | Nur die Objekte dieser Liegenschaft. |
-| `unit` | uuid |  | Nur dieses Objekt. |
-| `text` | string |  | Nur Objekte, deren Nummer oder Mietpartei dies enthält, z. B. 12/101. |
-| `state` | string: `let`, `notice`, `vacant` |  | Nur Objekte mit diesem Status am Stichtag. |
 | `limit` | integer |  | Anzahl Objekte in der Antwort; Standard 50. |
+| `mandate` | uuid |  | Nur die Objekte dieses Mandats. |
 | `offset` | integer |  | Objekte, die übersprungen werden, für die nächste Seite. |
+| `property` | uuid |  | Nur die Objekte dieser Liegenschaft. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Nur Objekte mit diesem Status am Stichtag. |
+| `text` | string |  | Nur Objekte, deren Nummer oder Mietpartei dies enthält, z. B. 12/101. |
+| `unit` | uuid |  | Nur dieses Objekt. |

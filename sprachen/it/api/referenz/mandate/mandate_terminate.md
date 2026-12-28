@@ -22,12 +22,12 @@ Disdice un mandato attivo: resta attivo fino a date_end. Solo atrion Administrat
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `termination_date` | date | sì | Giorno in cui è stata data la disdetta. |
 | `date_end` | date | sì | Ultimo giorno dell'amministrazione. |
+| `termination_date` | date | sì | Giorno in cui è stata data la disdetta. |
 | `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | sì | Perché il mandato termina: id o codice; unknown per i dati precedenti importati. |

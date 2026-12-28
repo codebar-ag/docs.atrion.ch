@@ -22,12 +22,12 @@ Gibt eine Kaution frei. Die Anteile von Mietpartei und Vermieterschaft ergeben z
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date` | date |  | Tag der Freigabe; Standard heute, nie in der Zukunft. |
-| `amount_tenant` | number | ja | Was die Mietpartei zurückerhält, in CHF. |
 | `amount_landlord` | number | ja | Was die Vermieterschaft behält, in CHF. |
+| `amount_tenant` | number | ja | Was die Mietpartei zurückerhält, in CHF. |
+| `date` | date |  | Tag der Freigabe; Standard heute, nie in der Zukunft. |

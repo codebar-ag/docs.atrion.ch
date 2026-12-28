@@ -21,16 +21,16 @@ Elenca i documenti che i record devono avere (document_target) e che mancano, so
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `record` | object |  | Solo questo record: un mandato, un immobile o un oggetto. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
-| `record.id` | string | sì | Id (UUID) del record. |
-| `mandate` | uuid |  | Solo questo mandato, con tutti i suoi record. |
-| `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Solo questo stato. |
 | `limit` | integer |  | Numero di voci da restituire; predefinito 50. |
+| `mandate` | uuid |  | Solo questo mandato, con tutti i suoi record. |
 | `offset` | integer |  | Voci da saltare, per la pagina successiva. |
+| `record` | object |  | Solo questo record: un mandato, un immobile o un oggetto. |
+| `record.id` | string | sì | Id (UUID) del record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
+| `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Solo questo stato. |

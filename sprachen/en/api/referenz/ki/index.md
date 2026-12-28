@@ -8,6 +8,7 @@ description: "atrion API reference: AI. Every operation on a page of its own."
 AI providers, their uses and the token usage.
 
 <div class="atrion-karten" markdown>
+[**ai_ask** `POST /ai/ask` Asks the AI provider atrion has for a use one question and returns the answer.](ai_ask.md)
 [**ai_provider_search** `GET /ai_providers` Searches ai providers by filter, free text and sort.](ai_provider_search.md)
 [**ai_provider_create** `POST /ai_providers` Creates an AI provider.](ai_provider_create.md)
 [**ai_provider_read** `GET /ai_providers/{id}` Reads one AI provider by its id with all fields the API shows.](ai_provider_read.md)
@@ -19,8 +20,7 @@ AI providers, their uses and the token usage.
 [**ai_use_search** `GET /ai_uses` Searches ai uses by filter, free text and sort.](ai_use_search.md)
 [**ai_use_read** `GET /ai_uses/{id}` Reads one AI use by its id with all fields the API shows.](ai_use_read.md)
 [**ai_use_update** `PATCH /ai_uses/{id}` Changes fields of an AI use.](ai_use_update.md)
-[**ai_use_credentials** `POST /op/ai_use.credentials` Gives a client what it needs to call the AI provider of a use itself: provider, model and the key, sealed to a one-time public key of the client (HPKE).](ai_use_credentials.md)
 [**ai_usage_search** `GET /ai_usages` Searches ai usages by filter, free text and sort.](ai_usage_search.md)
 [**ai_usage_read** `GET /ai_usages/{id}` Reads one AI token usage by its id with all fields the API shows.](ai_usage_read.md)
-[**ai_usage_record** `POST /op/ai_usage.record` Logs one call of an AI provider a client made itself: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about.](ai_usage_record.md)
+[**ai_usage_record** `POST /op/ai_usage.record` Logs one call of an AI provider a client made itself, with a key of its own: use, provider, model and the tokens of question and answer, and if the client sends them status, duration, question, answer, error and the record it was about.](ai_usage_record.md)
 </div>

@@ -14,6 +14,7 @@ Registrare, verificare, evadere e chiudere le richieste delle persone interessat
 [**privacy_request_update** `PATCH /privacy_requests/{id}` Modifica campi della richiesta di protezione dei dati.](privacy_request_update.md)
 [**privacy_request_archive** `POST /privacy_requests/{id}/archive` Archivia una richiesta di protezione dei dati.](privacy_request_archive.md)
 [**privacy_request_complete** `POST /privacy_requests/{id}/complete` Chiude una richiesta una volta inviata la risposta.](privacy_request_complete.md)
+[**privacy_request_delete_mistake** `POST /privacy_requests/{id}/delete_mistake` Elimina definitivamente una richiesta sulla protezione dei dati registrata per errore: solo finché non ha ricevuto risposta.](privacy_request_delete_mistake.md)
 [**privacy_request_refuse** `POST /privacy_requests/{id}/refuse` Rifiuta una richiesta aperta con un motivo, per esempio senza prova dell'identità.](privacy_request_refuse.md)
 [**privacy_request_verify_identity** `POST /privacy_requests/{id}/verify_identity` Registra come è stata verificata l'identità della persona.](privacy_request_verify_identity.md)
 </div>

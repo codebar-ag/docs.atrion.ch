@@ -21,16 +21,16 @@ Lists the documents that records should have (document_target) and lack, that en
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `record` | object |  | Only this record: a mandate, property or unit. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
-| `record.id` | string | yes | Id (UUID) of the record. |
-| `mandate` | uuid |  | Only this mandate, with all its records. |
-| `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Only this status. |
 | `limit` | integer |  | Entries to return; default 50. |
+| `mandate` | uuid |  | Only this mandate, with all its records. |
 | `offset` | integer |  | Entries to leave out, for the next page. |
+| `record` | object |  | Only this record: a mandate, property or unit. |
+| `record.id` | string | yes | Id (UUID) of the record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
+| `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Only this status. |

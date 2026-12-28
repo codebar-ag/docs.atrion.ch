@@ -22,7 +22,7 @@ Modifica campi dell'allegato. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -30,6 +30,6 @@ Modifica campi dell'allegato. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `content` | string |  | Il PDF in base64, senza protezione con password. L'amministrazione ha il diritto di usarlo; atrion non fornisce testi di terzi. |
-| `name` | string |  | Titolo come indicato nel documento, per es. Allgemeine Bedingungen. |
 | `edition` | string |  | Edizione come indicata nel documento, per es. 2026. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Solo per i testi in questa lingua; null: per tutti. |
+| `name` | string |  | Titolo come indicato nel documento, per es. Allgemeine Bedingungen. |

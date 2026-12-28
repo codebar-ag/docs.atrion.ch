@@ -22,12 +22,12 @@ Releases a deposit. The shares of tenant and landlord add up to exactly what was
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date` | date |  | Day of the release; default today, never in the future. |
-| `amount_tenant` | number | yes | What the tenant gets back, in CHF. |
 | `amount_landlord` | number | yes | What the landlord keeps, in CHF. |
+| `amount_tenant` | number | yes | What the tenant gets back, in CHF. |
+| `date` | date |  | Day of the release; default today, never in the future. |

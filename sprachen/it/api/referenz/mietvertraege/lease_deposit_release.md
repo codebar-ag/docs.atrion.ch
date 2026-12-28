@@ -22,12 +22,12 @@ Libera una garanzia locativa. Le quote di conduttore e locatore sommano esattame
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `date` | date |  | Giorno della liberazione; predefinito oggi, mai nel futuro. |
-| `amount_tenant` | number | sì | Ciò che riceve indietro il conduttore, in CHF. |
 | `amount_landlord` | number | sì | Ciò che trattiene il locatore, in CHF. |
+| `amount_tenant` | number | sì | Ciò che riceve indietro il conduttore, in CHF. |
+| `date` | date |  | Giorno della liberazione; predefinito oggi, mai nel futuro. |

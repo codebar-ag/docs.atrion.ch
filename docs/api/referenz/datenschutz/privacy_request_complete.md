@@ -22,12 +22,12 @@ Schliesst ein Begehren ab, sobald die Antwort versandt ist. Es braucht eine gepr
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `sent_by` | string: `post`, `registered`, `email`, `portal`, `handed` | ja | Wie die Antwort versandt wurde. |
 | `date` | date |  | Tag, an dem die Antwort versandt wurde; Standard heute. |
 | `result` | string |  | Bei einer Berichtigung oder Löschung: was getan wurde und was aus welchem Grund bleibt. |
+| `sent_by` | string: `post`, `registered`, `email`, `portal`, `handed` | ja | Wie die Antwort versandt wurde. |

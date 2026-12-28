@@ -13,6 +13,7 @@ Loyers théoriques des objets, taux d'intérêt de référence et indice des pri
 [**target_rent_create** `POST /target_rents` Crée un loyer théorique.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Lit un loyer théorique par son id, avec tous les champs que l'API affiche.](target_rent_read.md)
 [**target_rent_correct** `POST /target_rents/{id}/correct` Corrige les dates ou les montants d'un loyer théorique mal saisi, avec une note obligatoire.](target_rent_correct.md)
+[**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Supprime définitivement un loyer théorique saisi par erreur : rien ne renvoie à un loyer théorique.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Termine un loyer théorique sans en créer un nouveau, p. ex.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Recherche les taux d'intérêt de référence par filtre, texte libre et tri.](reference_rate_search.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Lit un taux d'intérêt de référence par son id, avec tous les champs que l'API affiche.](reference_rate_read.md)

@@ -21,16 +21,16 @@ Asks a contact by e-mail for a missing document. The contact uploads it over a l
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `record` | object | yes | The mandate, property or unit that lacks the document. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
-| `record.id` | string | yes | Id (UUID) of the record. |
-| `type` | Value: id or code | yes | Document type, one of document.missing. |
 | `contact` | uuid | yes | Contact who is asked, by e-mail. |
 | `days` | integer |  | Days until the deadline; default 14. |
 | `message` | string |  | A note in the e-mail. |
+| `record` | object | yes | The mandate, property or unit that lacks the document. |
+| `record.id` | string | yes | Id (UUID) of the record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
+| `type` | Value: id or code | yes | Document type, one of document.missing. |

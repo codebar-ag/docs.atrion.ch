@@ -22,23 +22,23 @@ Hält den Auszug aus einem gekündigten Mietvertrag fest: den Tag der Rückgabe 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date_returned` | date |  | Tag der Rückgabe des Objekts, heute oder früher. |
-| `new_address` | object |  | Wo die Mietpartei nach dem Auszug wohnt. |
-| `new_address.street` | string | ja | Strasse. |
-| `new_address.house_number` | string |  | Hausnummer. |
-| `new_address.house_number_suffix` | string |  | Zusatz, zum Beispiel a. |
-| `new_address.street2` | string |  | Zweite Adresszeile. |
-| `new_address.zip` | string | ja | PLZ. |
-| `new_address.city` | string | ja | Ort. |
-| `new_address.canton` | integer |  | Id des Kantons (res.country.state). |
-| `new_address.country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
-| `new_address.care_of` | string |  | c/o. |
-| `new_address.po_box` | string |  | Postfach. |
 | `address_from` | date |  | Erster Tag der neuen Adresse; Standard der Tag der Rückgabe, sonst das Ende des Vertrags. |
 | `contacts` | Liste von uuid |  | Kontakte der Mietpartei, zu denen die neue Adresse gehört; Standard alle. |
+| `date_returned` | date |  | Tag der Rückgabe des Objekts, heute oder früher. |
+| `new_address` | object |  | Wo die Mietpartei nach dem Auszug wohnt. |
+| `new_address.canton` | integer |  | Id des Kantons (res.country.state). |
+| `new_address.care_of` | string |  | c/o. |
+| `new_address.city` | string | ja | Ort. |
+| `new_address.country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
+| `new_address.house_number` | string |  | Hausnummer. |
+| `new_address.house_number_suffix` | string |  | Zusatz, zum Beispiel a. |
+| `new_address.po_box` | string |  | Postfach. |
+| `new_address.street` | string | ja | Strasse. |
+| `new_address.street2` | string |  | Zweite Adresszeile. |
+| `new_address.zip` | string | ja | PLZ. |

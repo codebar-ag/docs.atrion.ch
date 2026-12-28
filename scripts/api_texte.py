@@ -287,6 +287,10 @@ _M = "|".join(sorted((re.escape(b) for b in MEHRZAHL), key=len, reverse=True))
 
 # (Muster, {Sprache: Vorlage}); in der Vorlage: {ein} {des} {name} {mehr} aus BEGRIFFE, {f} {ops} aus dem Filter
 MUSTER = [
+    (r"Required once the record is no longer a draft and one of these changes: (?P<f>[a-z0-9_, ]+)\.", {
+        "de": "Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: {f}.",
+        "fr": "Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : {f}.",
+        "it": "Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: {f}."}),
     (rf"Searches (?P<m>{_M}) by filter, free text and sort\.", {
         "de": "Sucht {mehr} nach Filter, Freitext und Sortierung.",
         "fr": "Recherche {mehr} par filtre, texte libre et tri.",
@@ -355,11 +359,10 @@ def uebersetzen(text, code, fehlend=None):
     ganz = _satz(text, code)
     if ganz is not None:
         return ganz
-    # Mehrere Sätze: Satz für Satz
-    saetze = re.split(r"(?<=\.) (?=[A-Z])", text)
-    if len(saetze) > 1:
-        teile = [_satz(s, code) for s in saetze]
-        if all(t is not None for t in teile):
+    # Mehrere Sätze: Satz für Satz; ein Satz kann auch mit «atrion» beginnen, immer klein
+    for grenze in (r"(?<=\.) (?=[A-Z])", r"(?<=\.) (?=[A-Z]|atrion )"):
+        teile = [_satz(s, code) for s in re.split(grenze, text)]
+        if len(teile) > 1 and all(t is not None for t in teile):
             return " ".join(teile)
     if fehlend is not None:
         fehlend.add(text)

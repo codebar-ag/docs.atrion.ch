@@ -21,7 +21,7 @@ Crée un loyer théorique. Avec dry_run, la requête vérifie seulement et renvo
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -29,10 +29,10 @@ Crée un loyer théorique. Avec dry_run, la requête vérifie seulement et renvo
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `components` | Liste de object | oui | La liste complète des composantes, chacune une fois. |
-| `unit` | Valeur : id ou code | oui | Objet : son id. |
-| `date_start` | date |  | Premier jour ; par défaut aujourd'hui. Le loyer théorique ouvert de l'objet se termine la veille. |
 | `date_end` | date |  | Dernier jour ; null tant qu'il est ouvert. |
-| `note` | string |  | Remarque. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `date_start` | date |  | Premier jour ; par défaut aujourd'hui. Le loyer théorique ouvert de l'objet se termine la veille. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `note` | string |  | Remarque. |
+| `unit` | Valeur : id ou code | oui | Objet : son id. |

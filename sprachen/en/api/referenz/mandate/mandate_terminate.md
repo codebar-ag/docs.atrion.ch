@@ -22,12 +22,12 @@ Terminates an active mandate: it stays active until date_end. Only atrion Admini
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `termination_date` | date | yes | Day the termination was given. |
 | `date_end` | date | yes | Last day of the management. |
+| `termination_date` | date | yes | Day the termination was given. |
 | `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | yes | Why the mandate ends: id or code; unknown for imported legacy data. |

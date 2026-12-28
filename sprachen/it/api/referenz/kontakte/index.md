@@ -33,4 +33,5 @@ Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per es
 [**relation_update** `PATCH /relations/{id}` Modifica campi della relazione.](relation_update.md)
 [**relation_correct** `POST /relations/{id}/correct` Corregge a posteriori il tipo o le date di una relazione, con una nota obbligatoria.](relation_correct.md)
 [**relation_end** `POST /relations/{id}/end` Termina una relazione a una data, con un motivo.](relation_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formatta e verifica numeri di telefono e indirizzi e-mail esattamente come fa atrion quando un contatto li salva: i numeri in E.164 secondo il paese, gli indirizzi e-mail in minuscolo.](communication_normalize.md)
 </div>

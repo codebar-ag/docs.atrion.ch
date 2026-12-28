@@ -21,16 +21,16 @@ Crée une demande de protection des données. Avec dry_run, la requête vérifie
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `kind` | string: `access`, `rectification`, `erasure` |  | Ce que demande la personne : des renseignements, ou la rectification ou l'effacement de données. |
 | `contact` | Valeur : id ou code | oui | Le contact qui fait la demande, une personne ou une entreprise. |
-| `date_received` | date |  | Reçu le |
 | `date_due` | date |  | 30 jours après la réception ; plus tard seulement si la personne en a été informée. |
-| `responsible` | Valeur : id ou code |  | Reçoit l'activité à échéance. |
+| `date_received` | date |  | Reçu le |
+| `kind` | string: `access`, `rectification`, `erasure` |  | Ce que demande la personne : des renseignements, ou la rectification ou l'effacement de données. |
 | `note` | string |  | Note |
+| `responsible` | Valeur : id ou code |  | Reçoit l'activité à échéance. |

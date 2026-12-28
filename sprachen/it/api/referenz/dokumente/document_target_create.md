@@ -21,7 +21,7 @@ Crea un documento richiesto. Con dry_run verifica soltanto e restituisce tutti g
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -29,5 +29,5 @@ Crea un documento richiesto. Con dry_run verifica soltanto e restituisce tutti g
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `kind` | string: `mandate`, `property`, `unit` | sì | Tipo di record che deve avere il documento: mandato, immobile o oggetto. |
-| `type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | sì | Tipo di documento: id o codice di atrion.document.type, p. es. insurance. |
 | `notice_days` | integer |  | Giorni prima della fine della validità a partire dai quali il documento è considerato in scadenza; predefinito 60. |
+| `type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) | sì | Tipo di documento: id o codice di atrion.document.type, p. es. insurance. |

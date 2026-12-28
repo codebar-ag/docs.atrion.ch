@@ -22,11 +22,11 @@ Zieht die Kündigung eines noch laufenden Mietvertrags zurück: Vertrag, Mietpar
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `reason` | string | ja | Warum die Kündigung zurückgezogen wird. |
 | `linked_leases` | Liste von uuid |  | Verknüpfte Verträge, deren Kündigung ebenfalls zurückgezogen wird. |
+| `reason` | string | ja | Warum die Kündigung zurückgezogen wird. |
