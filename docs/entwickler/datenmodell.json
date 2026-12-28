@@ -21,7 +21,7 @@
     "it": "atrion: giustificativo mensile del consumo IA"
    },
    "erbt": [
-    "atrion.history.mixin"
+    "atrion.public.id.mixin"
    ],
    "felder": [
     {
@@ -41,6 +41,25 @@
      "name": "amount",
      "pflicht": false,
      "typ": "float",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
+      "en": "UUID by which REST and MCP name this record; it never changes.",
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
+     },
+     "label": {
+      "de": "Öffentliche ID",
+      "en": "Public ID",
+      "fr": "ID public",
+      "it": "ID pubblico"
+     },
+     "name": "atrion_uuid",
+     "pflicht": false,
+     "typ": "char",
      "ziel": ""
     },
     {
@@ -583,7 +602,7 @@
     "it": "atrion: prezzo di un modello di IA"
    },
    "erbt": [
-    "atrion.history.mixin"
+    "atrion.public.id.mixin"
    ],
    "felder": [
     {
@@ -603,6 +622,25 @@
      "name": "active",
      "pflicht": false,
      "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
+      "en": "UUID by which REST and MCP name this record; it never changes.",
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
+     },
+     "label": {
+      "de": "Öffentliche ID",
+      "en": "Public ID",
+      "fr": "ID public",
+      "it": "ID pubblico"
+     },
+     "name": "atrion_uuid",
+     "pflicht": false,
+     "typ": "char",
      "ziel": ""
     },
     {
@@ -796,6 +834,44 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gültig bis",
+      "en": "Valid until",
+      "fr": "Valable jusqu'au",
+      "it": "Valido fino al"
+     },
+     "name": "date_end",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gültig ab",
+      "en": "Valid from",
+      "fr": "Valable dès",
+      "it": "Valido dal"
+     },
+     "name": "date_start",
+     "pflicht": true,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "",
@@ -926,44 +1002,6 @@
      "name": "used",
      "pflicht": false,
      "typ": "boolean",
-     "ziel": ""
-    },
-    {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
-      "de": "Gültig ab",
-      "en": "Valid from",
-      "fr": "Valable dès",
-      "it": "Valido dal"
-     },
-     "name": "valid_from",
-     "pflicht": true,
-     "typ": "date",
-     "ziel": ""
-    },
-    {
-     "gespeichert": false,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
-      "de": "Gültig bis",
-      "en": "Valid until",
-      "fr": "Valable jusqu'au",
-      "it": "Valido fino al"
-     },
-     "name": "valid_until",
-     "pflicht": false,
-     "typ": "date",
      "ziel": ""
     }
    ],
@@ -1657,12 +1695,31 @@
     "de": "atrion: Modell eines KI-Providers",
     "en": "atrion: model of an AI provider",
     "fr": "atrion : modèle d'un fournisseur d'IA",
-    "it": "atrion: modello di un fornitore di IA"
+    "it": "atrion: modello di un provider di IA"
    },
    "erbt": [
-    "atrion.history.mixin"
+    "atrion.public.id.mixin"
    ],
    "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
+      "en": "UUID by which REST and MCP name this record; it never changes.",
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
+     },
+     "label": {
+      "de": "Öffentliche ID",
+      "en": "Public ID",
+      "fr": "ID public",
+      "it": "ID pubblico"
+     },
+     "name": "atrion_uuid",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
     {
      "gespeichert": false,
      "hilfe": {
@@ -1685,10 +1742,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Told from the name; correct it where it is wrong.",
+      "de": "Ergibt sich aus dem Namen; korrigiere sie, wo sie nicht stimmt.",
       "en": "Told from the name; correct it where it is wrong.",
-      "fr": "Told from the name; correct it where it is wrong.",
-      "it": "Told from the name; correct it where it is wrong."
+      "fr": "Déduite du nom; corrigez-la si elle est fausse.",
+      "it": "Dedotta dal nome; correggila se è sbagliata."
      },
      "label": {
       "de": "Kategorie",
@@ -1704,16 +1761,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The provider named the model at its last check.",
+      "de": "Der Provider hat das Modell bei der letzten Prüfung genannt.",
       "en": "The provider named the model at its last check.",
-      "fr": "The provider named the model at its last check.",
-      "it": "The provider named the model at its last check."
+      "fr": "Le fournisseur a indiqué le modèle lors de sa dernière vérification.",
+      "it": "Il provider ha indicato il modello all'ultima verifica."
      },
      "label": {
-      "de": "Offered",
+      "de": "Angeboten",
       "en": "Offered",
-      "fr": "Offered",
-      "it": "Offered"
+      "fr": "Proposé",
+      "it": "Offerto"
      },
      "name": "listed",
      "pflicht": false,
@@ -1761,16 +1818,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Empty: told from the name of the model.",
+      "de": "Leer: ergibt sich aus dem Namen des Modells.",
       "en": "Empty: told from the name of the model.",
-      "fr": "Empty: told from the name of the model.",
-      "it": "Empty: told from the name of the model."
+      "fr": "Vide: déduit du nom du modèle.",
+      "it": "Vuoto: dedotto dal nome del modello."
      },
      "label": {
-      "de": "Takes a reasoning effort",
+      "de": "Nimmt einen Denkaufwand an",
       "en": "Takes a reasoning effort",
-      "fr": "Takes a reasoning effort",
-      "it": "Takes a reasoning effort"
+      "fr": "Accepte un effort de réflexion",
+      "it": "Accetta uno sforzo di ragionamento"
      },
      "name": "reasoning",
      "pflicht": false,
@@ -1780,16 +1837,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one.",
+      "de": "Wie die Schnittstelle die Grenze der Antwort nennt. Leer: ergibt sich aus dem Namen des Modells. atrion füllt es aus, wenn der Provider nur die andere Bezeichnung annimmt.",
       "en": "What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one.",
-      "fr": "What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one.",
-      "it": "What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one."
+      "fr": "Le nom que l'interface donne à la limite de la réponse. Vide: déduit du nom du modèle. atrion le remplit quand le fournisseur n'accepte que l'autre nom.",
+      "it": "Come l'interfaccia chiama il limite della risposta. Vuoto: dedotto dal nome del modello. atrion lo compila quando il provider accetta solo l'altro nome."
      },
      "label": {
-      "de": "Limit of the answer",
+      "de": "Grenze der Antwort",
       "en": "Limit of the answer",
-      "fr": "Limit of the answer",
-      "it": "Limit of the answer"
+      "fr": "Limite de la réponse",
+      "it": "Limite della risposta"
      },
      "name": "token_parameter",
      "pflicht": false,
@@ -1799,21 +1856,72 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Empty: told from the name of the model.",
+      "de": "Leer: ergibt sich aus dem Namen des Modells.",
       "en": "Empty: told from the name of the model.",
-      "fr": "Empty: told from the name of the model.",
-      "it": "Empty: told from the name of the model."
+      "fr": "Vide: déduit du nom du modèle.",
+      "it": "Vuoto: dedotto dal nome del modello."
      },
      "label": {
-      "de": "Searches the internet",
+      "de": "Sucht im Internet",
       "en": "Searches the internet",
-      "fr": "Searches the internet",
-      "it": "Searches the internet"
+      "fr": "Cherche sur Internet",
+      "it": "Cerca in Internet"
      },
      "name": "web_search",
      "pflicht": false,
      "typ": "selection",
      "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Der Provider nannte das Modell früher, aber nicht bei der letzten Prüfung.",
+      "en": "The provider named the model before, but not at its last check.",
+      "fr": "Le fournisseur citait le modèle auparavant, mais pas lors du dernier contrôle.",
+      "it": "Il provider indicava il modello in precedenza, ma non all'ultimo controllo."
+     },
+     "label": {
+      "de": "Nicht mehr angeboten",
+      "en": "No longer offered",
+      "fr": "Plus proposé",
+      "it": "Non più offerto"
+     },
+     "name": "withdrawn",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    }
+   ],
+   "modul": "atrion_ai"
+  },
+  "atrion.ai.reservation": {
+   "abstrakt": false,
+   "beschreibung": {
+    "de": "atrion: laufender KI-Aufruf",
+    "en": "atrion: AI call under way",
+    "fr": "atrion: appel d'IA en cours",
+    "it": "atrion: chiamata IA in corso"
+   },
+   "erbt": [],
+   "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Verwendung",
+      "en": "Use",
+      "fr": "Utilisation",
+      "it": "Utilizzo"
+     },
+     "name": "use_id",
+     "pflicht": true,
+     "typ": "many2one",
+     "ziel": "atrion.ai.use"
     }
    ],
    "modul": "atrion_ai"
@@ -2074,10 +2182,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Dann werden Anfrage, Antwort und Fehler geleert; die Zählungen bleiben.",
-      "en": "Question, answer and error are emptied then; the counts stay.",
-      "fr": "La question, la réponse et l'erreur sont alors vidées ; les compteurs restent.",
-      "it": "Domanda, risposta ed errore vengono allora svuotati; i conteggi restano."
+      "de": "Frage, Antwort, Fehler und worum es ging, werden dann geleert; die Zahlen bleiben.",
+      "en": "Question, answer, error and what the call was about are emptied then; the counts stay.",
+      "fr": "La question, la réponse, l'erreur et l'objet de l'appel sont alors vidés; les chiffres restent.",
+      "it": "Domanda, risposta, errore e oggetto della chiamata vengono allora svuotati; i conteggi restano."
      },
      "label": {
       "de": "Inhalt aufbewahrt bis",
@@ -2131,10 +2239,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Tag des Aufrufs in der Schweiz. Ein Aufruf, der erst nach dem Abschluss seines Monats gemeldet wird, zählt im nächsten offenen Monat.",
-      "en": "Day of the call in Switzerland. A call reported after its month was closed counts in the next open month.",
-      "fr": "Jour de l’appel en Suisse. Un appel signalé après la clôture de son mois compte dans le prochain mois ouvert.",
-      "it": "Giorno della chiamata in Svizzera. Una chiamata segnalata dopo la chiusura del suo mese conta nel mese aperto successivo."
+      "de": "Tag des Aufrufs in der Schweiz. Ein Aufruf, der nach dem Abschluss seines Monats erfasst wird, zählt im nächsten offenen Monat.",
+      "en": "Day of the call in Switzerland. A call logged after its month was closed counts in the next open month.",
+      "fr": "Jour de l'appel en Suisse. Un appel enregistré après la clôture de son mois compte dans le prochain mois ouvert.",
+      "it": "Giorno della chiamata in Svizzera. Una chiamata registrata dopo la chiusura del suo mese conta nel prossimo mese aperto."
      },
      "label": {
       "de": "Verrechnungstag",
@@ -2349,7 +2457,7 @@
       "de": "Anfrage-ID des Providers",
       "en": "Request id of the provider",
       "fr": "ID de la requête chez le fournisseur",
-      "it": "ID della richiesta presso il fornitore"
+      "it": "ID della richiesta presso il provider"
      },
      "name": "provider_request_id",
      "pflicht": false,
@@ -2457,7 +2565,7 @@
       "de": "Was der Client dem Provider geschickt hat, ohne Schlüssel, nach 50'000 Zeichen gekürzt.",
       "en": "What the client sent to the provider, without keys, cut after 50,000 characters.",
       "fr": "Ce que le client a envoyé au fournisseur, sans clés, coupé après 50 000 caractères.",
-      "it": "Ciò che il client ha inviato al fornitore, senza chiavi, tagliato dopo 50'000 caratteri."
+      "it": "Ciò che il client ha inviato al provider, senza chiavi, tagliato dopo 50'000 caratteri."
      },
      "label": {
       "de": "Anfrage",
@@ -2476,7 +2584,7 @@
       "de": "Was der Provider geantwortet hat, ohne Schlüssel, nach 50'000 Zeichen gekürzt.",
       "en": "What the provider answered, without keys, cut after 50,000 characters.",
       "fr": "Ce que le fournisseur a répondu, sans clés, coupé après 50 000 caractères.",
-      "it": "Ciò che il fornitore ha risposto, senza chiavi, tagliato dopo 50'000 caratteri."
+      "it": "Ciò che il provider ha risposto, senza chiavi, tagliato dopo 50'000 caratteri."
      },
      "label": {
       "de": "Antwort",
@@ -2661,10 +2769,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "atrion fragt den Anbieter selbst; bei den anderen Verwendungen tut das ein Client.",
+      "de": "atrion fragt von sich aus; bei den anderen Verwendungen stellt ein Client die Frage.",
       "en": "atrion asks by itself; for the other uses a client gives the question.",
-      "fr": "atrion interroge lui-même le fournisseur; pour les autres utilisations, c’est un client qui le fait.",
-      "it": "atrion interpella direttamente il fornitore; per gli altri usi lo fa un client."
+      "fr": "atrion interroge de lui-même; pour les autres utilisations, c’est un client qui pose la question.",
+      "it": "atrion interpella di propria iniziativa; per gli altri utilizzi la domanda la pone un client."
      },
      "label": {
       "de": "Von atrion gefragt",
@@ -2699,10 +2807,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "So oft fragt atrion den Anbieter höchstens pro Tag; 0: nie.",
-      "en": "atrion asks the provider at most this often a day; 0: never.",
-      "fr": "atrion interroge le fournisseur au plus autant de fois par jour; 0: jamais.",
-      "it": "atrion interpella il fornitore al massimo così tante volte al giorno; 0: mai."
+      "de": "So oft fragt atrion den Provider höchstens pro Tag; 0: nie. Es gilt der Tag in der Schweiz.",
+      "en": "atrion asks the provider at most this often a day; 0: never. A day is one in Switzerland.",
+      "fr": "atrion interroge le fournisseur au plus ce nombre de fois par jour; 0: jamais. C'est le jour en Suisse qui compte.",
+      "it": "atrion interroga il provider al massimo questo numero di volte al giorno; 0: mai. Vale il giorno in Svizzera."
      },
      "label": {
       "de": "Aufrufe pro Tag",
@@ -2711,6 +2819,44 @@
       "it": "Chiamate al giorno"
      },
      "name": "daily_limit",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Nach so vielen Seiten, die ein Provider gelesen hat, sendet atrion an diesem Tag keine mehr. 0: keine Grenze.",
+      "en": "After so many pages a provider read atrion sends no more that day. 0: no limit.",
+      "fr": "Après ce nombre de pages lues par un fournisseur, atrion n'en envoie plus ce jour-là. 0: pas de limite.",
+      "it": "Dopo questo numero di pagine lette da un provider atrion non ne invia più in quel giorno. 0: nessun limite."
+     },
+     "label": {
+      "de": "Seiten pro Tag",
+      "en": "Pages per day",
+      "fr": "Pages par jour",
+      "it": "Pagine al giorno"
+     },
+     "name": "daily_pages",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Nach so vielen Token von Fragen und Antworten fragt atrion an diesem Tag nicht mehr; laufende Aufrufe gehen zu Ende. 0: keine Grenze.",
+      "en": "After so many tokens of questions and answers atrion asks no more that day; calls under way are finished. 0: no limit.",
+      "fr": "Après ce nombre de jetons de questions et de réponses, atrion n'interroge plus ce jour-là; les appels en cours se terminent. 0: pas de limite.",
+      "it": "Dopo questo numero di token di domande e risposte atrion non interroga più in quel giorno; le chiamate in corso terminano. 0: nessun limite."
+     },
+     "label": {
+      "de": "Token pro Tag",
+      "en": "Tokens per day",
+      "fr": "Jetons par jour",
+      "it": "Token al giorno"
+     },
+     "name": "daily_tokens",
      "pflicht": false,
      "typ": "integer",
      "ziel": ""
@@ -2765,7 +2911,7 @@
       "de": "Verwendeter Provider",
       "en": "Provider used",
       "fr": "Fournisseur utilisé",
-      "it": "Fornitore usato"
+      "it": "Provider usato"
      },
      "name": "effective_provider_id",
      "pflicht": false,
@@ -2835,7 +2981,7 @@
       "de": "Die Modelle, die der Provider bei der letzten Prüfung angeboten hat. Leer lassen für das Modell des Providers.",
       "en": "The models the provider offered at its last check. Leave empty for the model of the provider.",
       "fr": "Les modèles que le fournisseur proposait lors de sa dernière vérification. Laisser vide pour le modèle du fournisseur.",
-      "it": "I modelli offerti dal fornitore all'ultima verifica. Lasciare vuoto per il modello del fornitore."
+      "it": "I modelli offerti dal provider all'ultima verifica. Lasciare vuoto per il modello del provider."
      },
      "label": {
       "de": "Modell aus der Liste",
@@ -3422,10 +3568,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -7100,7 +7246,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_documents"
+   "modul": "atrion_documents, atrion_inbox"
   },
   "atrion.documents.mixin": {
    "abstrakt": true,
@@ -7141,8 +7287,8 @@
    "beschreibung": {
     "de": "atrion: Probelauf in mehreren Batches",
     "en": "atrion: dry run in several batches",
-    "fr": "atrion : essai en plusieurs lots",
-    "it": "atrion: prova in più lotti"
+    "fr": "atrion : essai à blanc en plusieurs lots",
+    "it": "atrion: esecuzione di prova in più lotti"
    },
    "erbt": [],
    "felder": [
@@ -7204,6 +7350,18 @@
      "ziel": "res.users"
     }
    ],
+   "modul": "atrion_base"
+  },
+  "atrion.event.mixin": {
+   "abstrakt": true,
+   "beschreibung": {
+    "de": "atrion: Geschäftsereignisse",
+    "en": "atrion: business events",
+    "fr": "atrion : événements métier",
+    "it": "atrion: eventi di business"
+   },
+   "erbt": [],
+   "felder": [],
    "modul": "atrion_base"
   },
   "atrion.history.mixin": {
@@ -7459,10 +7617,10 @@
   "atrion.import.run": {
    "abstrakt": false,
    "beschreibung": {
-    "de": "atrion: import",
+    "de": "atrion: Import",
     "en": "atrion: import",
-    "fr": "atrion: import",
-    "it": "atrion: import"
+    "fr": "atrion : import",
+    "it": "atrion: importazione"
    },
    "erbt": [
     "atrion.never.delete.mixin",
@@ -7472,16 +7630,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "UUID by which REST and MCP name this record; it never changes.",
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
       "en": "UUID by which REST and MCP name this record; it never changes.",
-      "fr": "UUID by which REST and MCP name this record; it never changes.",
-      "it": "UUID by which REST and MCP name this record; it never changes."
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
      },
      "label": {
-      "de": "Public ID",
+      "de": "Öffentliche ID",
       "en": "Public ID",
-      "fr": "Public ID",
-      "it": "Public ID"
+      "fr": "ID public",
+      "it": "ID pubblico"
      },
      "name": "atrion_uuid",
      "pflicht": false,
@@ -7491,16 +7649,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
+      "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
       "en": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "fr": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "it": "The changes and events of this record as the audit recorded them; they appear about a minute later."
+      "fr": "Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard.",
+      "it": "Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo."
      },
      "label": {
-      "de": "History",
+      "de": "Verlauf",
       "en": "History",
-      "fr": "History",
-      "it": "History"
+      "fr": "Historique",
+      "it": "Cronologia"
      },
      "name": "audit_history_html",
      "pflicht": false,
@@ -7510,16 +7668,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "How many records of each kind the import created, as the importer counted them.",
+      "de": "Wie viele Datensätze jeder Art der Import erstellt hat, vom Importer gezählt.",
       "en": "How many records of each kind the import created, as the importer counted them.",
-      "fr": "How many records of each kind the import created, as the importer counted them.",
-      "it": "How many records of each kind the import created, as the importer counted them."
+      "fr": "Nombre d'enregistrements de chaque type créés par l'importation, tel que compté par l'importateur.",
+      "it": "Quanti record di ogni tipo ha creato l'importazione, contati dall'importatore."
      },
      "label": {
-      "de": "Records created",
+      "de": "Erstellte Datensätze",
       "en": "Records created",
-      "fr": "Records created",
-      "it": "Records created"
+      "fr": "Enregistrements créés",
+      "it": "Record creati"
      },
      "name": "counts",
      "pflicht": false,
@@ -7535,10 +7693,10 @@
       "it": ""
      },
      "label": {
-      "de": "Created",
+      "de": "Erstellt",
       "en": "Created",
-      "fr": "Created",
-      "it": "Created"
+      "fr": "Créés",
+      "it": "Creati"
      },
      "name": "counts_text",
      "pflicht": false,
@@ -7554,10 +7712,10 @@
       "it": ""
      },
      "label": {
-      "de": "End",
+      "de": "Beenden",
       "en": "End",
-      "fr": "End",
-      "it": "End"
+      "fr": "Terminer",
+      "it": "Termina"
      },
      "name": "date_end",
      "pflicht": false,
@@ -7573,10 +7731,10 @@
       "it": ""
      },
      "label": {
-      "de": "Start",
+      "de": "Beginn",
       "en": "Start",
-      "fr": "Start",
-      "it": "Start"
+      "fr": "Début",
+      "it": "Inizio"
      },
      "name": "date_start",
      "pflicht": false,
@@ -7592,10 +7750,10 @@
       "it": ""
      },
      "label": {
-      "de": "Version of the importer",
+      "de": "Version des Importers",
       "en": "Version of the importer",
-      "fr": "Version of the importer",
-      "it": "Version of the importer"
+      "fr": "Version de l'importateur",
+      "it": "Versione dell'importatore"
      },
      "name": "importer_version",
      "pflicht": false,
@@ -7605,16 +7763,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Legacy system the data come from.",
+      "de": "Altsystem, aus dem die Daten stammen.",
       "en": "Legacy system the data come from.",
-      "fr": "Legacy system the data come from.",
-      "it": "Legacy system the data come from."
+      "fr": "Ancien système dont proviennent les données.",
+      "it": "Sistema precedente da cui provengono i dati."
      },
      "label": {
-      "de": "Import source",
+      "de": "Importquelle",
       "en": "Import source",
-      "fr": "Import source",
-      "it": "Import source"
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
      },
      "name": "source",
      "pflicht": true,
@@ -7632,8 +7790,8 @@
      "label": {
       "de": "Status",
       "en": "Status",
-      "fr": "Status",
-      "it": "Status"
+      "fr": "Statut",
+      "it": "Stato"
      },
      "name": "state",
      "pflicht": true,
@@ -7649,10 +7807,10 @@
       "it": ""
      },
      "label": {
-      "de": "Started by",
+      "de": "Gestartet von",
       "en": "Started by",
-      "fr": "Started by",
-      "it": "Started by"
+      "fr": "Démarré par",
+      "it": "Avviata da"
      },
      "name": "user_id",
      "pflicht": false,
@@ -7696,10 +7854,48 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Modell des KI-Anbieters.",
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "An diesem Tag neu gelesen (Anzahl)",
+      "en": "Times read again that day",
+      "fr": "Nombre de relectures ce jour-là",
+      "it": "Riletture in quel giorno"
+     },
+     "name": "again_count",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Der letzte Tag, an dem jemand darum bat.",
+      "en": "The last day a person asked for it.",
+      "fr": "Le dernier jour où une personne l'a demandé.",
+      "it": "L'ultimo giorno in cui una persona l'ha chiesto."
+     },
+     "label": {
+      "de": "Neu gelesen am",
+      "en": "Read again on",
+      "fr": "Relu le",
+      "it": "Riletto il"
+     },
+     "name": "again_on",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Modell des KI-Providers.",
       "en": "Model of the AI provider.",
       "fr": "Modèle du fournisseur d’IA.",
-      "it": "Modello del fornitore di IA."
+      "it": "Modello del provider di IA."
      },
      "label": {
       "de": "Erkannt durch",
@@ -7901,6 +8097,25 @@
      "pflicht": false,
      "typ": "many2one",
      "ziel": "documents.document"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Die Daten einer anonymisierten Person wurden daraus gelöscht: Es wird nicht mehr gelesen.",
+      "en": "The data of an anonymised person were erased from it: it is not read again.",
+      "fr": "Les données d'une personne anonymisée en ont été effacées : il n'est plus lu.",
+      "it": "I dati di una persona anonimizzata ne sono stati cancellati: non viene più letto."
+     },
+     "label": {
+      "de": "Daten gelöscht",
+      "en": "Data erased",
+      "fr": "Données effacées",
+      "it": "Dati cancellati"
+     },
+     "name": "erased",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -8394,6 +8609,25 @@
      "name": "source",
      "pflicht": true,
      "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Wie oft der Schritt begonnen wurde, ohne zu Ende zu kommen.",
+      "en": "How often the step was started without coming to an end.",
+      "fr": "Combien de fois l'étape a commencé sans se terminer.",
+      "it": "Quante volte il passo è iniziato senza terminare."
+     },
+     "label": {
+      "de": "Starts des Schritts",
+      "en": "Starts of the step",
+      "fr": "Démarrages de l'étape",
+      "it": "Avvii del passo"
+     },
+     "name": "starts",
+     "pflicht": false,
+     "typ": "integer",
      "ziel": ""
     },
     {
@@ -8968,10 +9202,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai liest Rechnungen, Zahlungen, offene Posten und Saldi für Personen mit Rechten in der Buchhaltung. Was Kai findet, geht an den KI-Anbieter.",
+      "de": "Kai liest Rechnungen, Zahlungen, offene Posten und Saldi für Personen mit Rechten in der Buchhaltung. Was Kai findet, geht an den KI-Provider.",
       "en": "Kai reads invoices, payments, open items and balances for people with rights in the accounting. What it finds goes to the AI provider.",
       "fr": "Kai lit les factures, paiements, postes ouverts et soldes pour les personnes qui ont des droits dans la comptabilité. Ce qu'il trouve est envoyé au fournisseur d'IA.",
-      "it": "Kai legge fatture, pagamenti, partite aperte e saldi per le persone con diritti nella contabilità. Quello che trova va al fornitore di IA."
+      "it": "Kai legge fatture, pagamenti, partite aperte e saldi per le persone con diritti nella contabilità. Quello che trova va al provider di IA."
      },
      "label": {
       "de": "Buchhaltung",
@@ -9044,10 +9278,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai findet Dokumente und liest ihren Text, mit den Rechten der Person, die fragt. Der Text geht an den KI-Anbieter.",
+      "de": "Kai findet Dokumente und liest ihren Text, mit den Rechten der Person, die fragt. Der Text geht an den KI-Provider.",
       "en": "Kai finds documents and reads their text, with the rights of the person who asks. The text goes to the AI provider.",
       "fr": "Kai trouve des documents et lit leur texte, avec les droits de la personne qui demande. Le texte est envoyé au fournisseur d'IA.",
-      "it": "Kai trova documenti e ne legge il testo, con i diritti della persona che chiede. Il testo va al fornitore di IA."
+      "it": "Kai trova documenti e ne legge il testo, con i diritti della persona che chiede. Il testo va al provider di IA."
      },
      "label": {
       "de": "Dokumente",
@@ -9107,6 +9341,25 @@
       "it": ""
      },
      "label": {
+      "de": "Datei",
+      "en": "File",
+      "fr": "Fichier",
+      "it": "File"
+     },
+     "name": "file_id",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
       "de": "Bisherige Datei behalten",
       "en": "Previous file kept",
       "fr": "Fichier précédent conservé",
@@ -9120,10 +9373,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang. Der Text geht an den KI-Anbieter.",
+      "de": "Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang. Der Text geht an den KI-Provider.",
       "en": "Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox. The text goes to the AI provider.",
       "fr": "Kai lit les documents et e-mails de l'entrée pour les personnes qui ont le rôle atrion Entrée. Le texte est envoyé au fournisseur d'IA.",
-      "it": "Kai legge i documenti e le e-mail della posta in arrivo per le persone con il ruolo atrion Posta in arrivo. Il testo va al fornitore di IA."
+      "it": "Kai legge i documenti e le e-mail della posta in arrivo per le persone con il ruolo atrion Posta in arrivo. Il testo va al provider di IA."
      },
      "label": {
       "de": "Eingang und E-Mails",
@@ -9215,10 +9468,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai schaut alles nach, was atrion über MCP anbietet, zum Beispiel Mandate, Liegenschaften, Einheiten, Verträge und Mieter, mit den Rechten der Person, die fragt. Was Kai findet, geht mit der Frage an den KI-Anbieter.",
+      "de": "Kai schaut alles nach, was atrion über MCP anbietet, zum Beispiel Mandate, Liegenschaften, Einheiten, Verträge und Mieter, mit den Rechten der Person, die fragt. Was Kai findet, geht mit der Frage an den KI-Provider.",
       "en": "Kai looks up everything atrion offers over MCP, such as mandates, properties, units, leases and tenants, with the rights of the person who asks. What it finds goes to the AI provider with the question.",
       "fr": "Kai consulte tout ce qu'atrion offre par MCP, par exemple les mandats, immeubles, unités, baux et locataires, avec les droits de la personne qui demande. Ce qu'il trouve est envoyé au fournisseur d'IA avec la question.",
-      "it": "Kai consulta tutto ciò che atrion offre tramite MCP, per esempio mandati, immobili, unità, contratti e inquilini, con i diritti della persona che chiede. Quello che trova va al fornitore di IA con la domanda."
+      "it": "Kai consulta tutto ciò che atrion offre tramite MCP, per esempio mandati, immobili, oggetti, contratti di locazione e conduttori, con i diritti della persona che chiede. Quello che trova va al provider di IA con la domanda."
      },
      "label": {
       "de": "Daten von atrion",
@@ -9272,10 +9525,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Anbieter verrechnet jede Suche und gibt sie an seine Suchmaschine weiter. Kai lässt Personen und Adressen weg und sucht nicht mehr, sobald es im gleichen Gespräch Dokumente, E-Mails oder die Buchhaltung gelesen hat.",
+      "de": "Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Provider verrechnet jede Suche und gibt sie an seine Suchmaschine weiter. Kai lässt Personen und Adressen weg und sucht nicht mehr, sobald es im gleichen Gespräch Dokumente, E-Mails oder die Buchhaltung gelesen hat.",
       "en": "Kai searches the internet when its knowledge is not enough, through OpenAI or Azure Foundry. The provider charges for every search and passes it on to its search engine; Kai leaves out persons and addresses, and searches no more in a conversation in which it read documents, e-mails or the books.",
       "fr": "Kai cherche sur internet quand ses connaissances ne suffisent pas, par OpenAI ou Azure Foundry. Le fournisseur facture chaque recherche et la transmet à son moteur de recherche ; Kai omet les personnes et les adresses, et ne cherche plus dans une conversation où il a lu des documents, des e-mails ou la comptabilité.",
-      "it": "Kai cerca in internet quando le sue conoscenze non bastano, tramite OpenAI o Azure Foundry. Il fornitore addebita ogni ricerca e la passa al suo motore di ricerca; Kai omette persone e indirizzi e non cerca più in una conversazione in cui ha letto documenti, e-mail o la contabilità."
+      "it": "Kai cerca in internet quando le sue conoscenze non bastano, tramite OpenAI o Azure Foundry. Il provider addebita ogni ricerca e la passa al suo motore di ricerca; Kai omette persone e indirizzi e non cerca più in una conversazione in cui ha letto documenti, e-mail o la contabilità."
      },
      "label": {
       "de": "Internet",
@@ -9320,6 +9573,25 @@
      "name": "answer",
      "pflicht": false,
      "typ": "json",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Antwort als Text",
+      "en": "Answer as text",
+      "fr": "Réponse en texte",
+      "it": "Risposta come testo"
+     },
+     "name": "answer_text",
+     "pflicht": false,
+     "typ": "text",
      "ziel": ""
     },
     {
@@ -9723,10 +9995,10 @@
   "atrion.key.fields.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "atrion: key fields, changed with a reason",
+    "de": "atrion: Schlüsselangaben, mit einem Grund geändert",
     "en": "atrion: key fields, changed with a reason",
-    "fr": "atrion: key fields, changed with a reason",
-    "it": "atrion: key fields, changed with a reason"
+    "fr": "atrion : données clés, modifiées avec un motif",
+    "it": "atrion: dati chiave, modificati con un motivo"
    },
    "erbt": [
     "atrion.protected.mixin"
@@ -10248,6 +10520,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Zeigt, ob der Mietvertrag noch dem Formular entspricht.",
+      "en": "Tells whether the lease still is what the form says.",
+      "fr": "Indique si le bail correspond encore à la formule.",
+      "it": "Indica se il contratto corrisponde ancora al modulo."
+     },
+     "label": {
+      "de": "Prüfsumme des ausgefüllten Formulars",
+      "en": "Checksum of the filled form",
+      "fr": "Somme de contrôle de la formule remplie",
+      "it": "Somma di controllo del modulo compilato"
+     },
+     "name": "initial_form_checksum",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
      "gespeichert": false,
      "hilfe": {
       "de": "",
@@ -10288,21 +10579,21 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Ein später abgelegtes Formular ist ebenfalls zu übergeben.",
+      "en": "A form filed later has to be handed over too.",
+      "fr": "Une formule classée plus tard doit aussi être remise.",
+      "it": "Anche un modulo archiviato in seguito deve essere consegnato."
      },
      "label": {
-      "de": "Bruttomietzins auf dem Formular",
-      "en": "Gross rent on the form",
-      "fr": "Loyer brut sur la formule",
-      "it": "Pigione lorda sul modulo"
+      "de": "Formular übergeben",
+      "en": "Form handed over",
+      "fr": "Formule remise",
+      "it": "Modulo consegnato"
      },
-     "name": "initial_form_gross",
+     "name": "initial_form_handed_over_id",
      "pflicht": false,
-     "typ": "monetary",
-     "ziel": ""
+     "typ": "many2one",
+     "ziel": "documents.document"
     },
     {
      "gespeichert": true,
@@ -10378,25 +10669,6 @@
      "name": "initial_form_late",
      "pflicht": false,
      "typ": "boolean",
-     "ziel": ""
-    },
-    {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
-      "de": "Nettomietzins auf dem Formular",
-      "en": "Net rent on the form",
-      "fr": "Loyer net sur la formule",
-      "it": "Pigione netta sul modulo"
-     },
-     "name": "initial_form_net",
-     "pflicht": false,
-     "typ": "monetary",
      "ziel": ""
     },
     {
@@ -10611,10 +10883,10 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Amtliches Formular für den Anfangsmietzins (Art. 270 Abs. 2 OR). Überholt: Der Anfangsmietzins ist ein anderer als auf dem abgelegten Formular.",
-      "en": "Official form for the initial rent (Art. 270 para. 2 CO). Outdated: the initial rent differs from the one on the filed form.",
-      "fr": "Formule officielle pour le loyer initial (art. 270 al. 2 CO). Dépassée : le loyer initial diffère de celui de la formule classée.",
-      "it": "Modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO). Superato: la pigione iniziale è diversa da quella sul modulo archiviato."
+      "de": "Amtliches Formular für den Anfangsmietzins (Art. 270 Abs. 2 OR). Überholt: Der Mietvertrag ist nicht mehr so, wie er auf dem abgelegten Formular steht, zum Beispiel Mietzins, Beginn oder Mietpartei.",
+      "en": "Official form for the initial rent (Art. 270 para. 2 CO). Outdated: the lease is no longer what the filed form says, for example the rent, the start or a tenant.",
+      "fr": "Formule officielle pour le loyer initial (art. 270 al. 2 CO). Dépassée: le bail n'est plus tel que l'indique la formule classée, par exemple le loyer, le début ou un locataire.",
+      "it": "Modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO). Superato: il contratto non è più come indicato sul modulo archiviato, per esempio la pigione, l'inizio o un conduttore."
      },
      "label": {
       "de": "Amtliches Formular",
@@ -13504,10 +13776,10 @@
       "it": ""
      },
      "label": {
-      "de": "End reason",
+      "de": "Grund des Endes",
       "en": "End reason",
-      "fr": "End reason",
-      "it": "End reason"
+      "fr": "Motif de fin",
+      "it": "Motivo della fine"
      },
      "name": "end_reason_id",
      "pflicht": false,
@@ -13586,6 +13858,25 @@
       "it": "Attuale"
      },
      "name": "is_current",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Ihr letzter Tag ist vorbei.",
+      "en": "Its last day has passed.",
+      "fr": "Son dernier jour est passé.",
+      "it": "Il suo ultimo giorno è passato."
+     },
+     "label": {
+      "de": "Beendet",
+      "en": "Ended",
+      "fr": "Terminé",
+      "it": "Terminato"
+     },
+     "name": "is_ended",
      "pflicht": false,
      "typ": "boolean",
      "ziel": ""
@@ -14451,7 +14742,7 @@
      "hilfe": {
       "de": "Hypothekarischer Referenzzinssatz, auf dem der Mietzins beruht.",
       "en": "Mortgage reference interest rate the rent is based on.",
-      "fr": "Taux hypothécaire de référence sur lequel le loyer est fondé.",
+      "fr": "Taux d'intérêt de référence sur lequel le loyer est fondé.",
       "it": "Tasso ipotecario di riferimento su cui si fonda la pigione."
      },
      "label": {
@@ -14768,7 +15059,7 @@
      "hilfe": {
       "de": "Hypothekarischer Referenzzinssatz, auf dem der Mietzins beruht.",
       "en": "Mortgage reference interest rate the rent is based on.",
-      "fr": "Taux hypothécaire de référence sur lequel le loyer est fondé.",
+      "fr": "Taux d'intérêt de référence sur lequel le loyer est fondé.",
       "it": "Tasso ipotecario di riferimento su cui si fonda la pigione."
      },
      "label": {
@@ -16122,10 +16413,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -16627,10 +16918,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Die Teams, die für diese Verwaltung arbeiten.",
+      "de": "Die Teams, die für diese Verwaltung arbeiten; ihre Mitglieder sehen deren Mandate.",
       "en": "The teams that work for this management unit; their members see its mandates.",
-      "fr": "Les équipes qui travaillent pour cette gérance.",
-      "it": "I team che lavorano per questa amministrazione."
+      "fr": "Les équipes qui travaillent pour cette gérance ; leurs membres voient ses mandats.",
+      "it": "I team che lavorano per questa amministrazione; i loro membri ne vedono i mandati."
      },
      "label": {
       "de": "Teams",
@@ -17354,16 +17645,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The teams that look after this mandate, beside those of its management unit.",
+      "de": "Die Teams, die dieses Mandat betreuen, neben denen seiner Verwaltung.",
       "en": "The teams that look after this mandate, beside those of its management unit.",
-      "fr": "The teams that look after this mandate, beside those of its management unit.",
-      "it": "The teams that look after this mandate, beside those of its management unit."
+      "fr": "Les équipes qui s'occupent de ce mandat, en plus de celles de sa gérance.",
+      "it": "I team che seguono questo mandato, oltre a quelli della sua amministrazione."
      },
      "label": {
       "de": "Teams",
       "en": "Teams",
-      "fr": "Teams",
-      "it": "Teams"
+      "fr": "Équipes",
+      "it": "Team"
      },
      "name": "team_ids",
      "pflicht": false,
@@ -18891,26 +19182,26 @@
   "atrion.master.data.wizard.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "atrion: change the master data of a record",
+    "de": "atrion: Stammdaten eines Datensatzes ändern",
     "en": "atrion: change the master data of a record",
-    "fr": "atrion: change the master data of a record",
-    "it": "atrion: change the master data of a record"
+    "fr": "atrion : modifier les données de base d'un enregistrement",
+    "it": "atrion: modificare i dati di base di un record"
    },
    "erbt": [],
    "felder": [
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Why the master data change, for example a new EGRID.",
+      "de": "Weshalb sich die Stammdaten ändern, zum Beispiel eine neue EGRID.",
       "en": "Why the master data change, for example a new EGRID.",
-      "fr": "Why the master data change, for example a new EGRID.",
-      "it": "Why the master data change, for example a new EGRID."
+      "fr": "Pourquoi les données de base changent, par exemple un nouvel EGRID.",
+      "it": "Perché i dati di base cambiano, per esempio un nuovo EGRID."
      },
      "label": {
-      "de": "Reason",
+      "de": "Grund",
       "en": "Reason",
-      "fr": "Reason",
-      "it": "Reason"
+      "fr": "Motif",
+      "it": "Motivo"
      },
      "name": "reason",
      "pflicht": true,
@@ -19762,10 +20053,10 @@
   "atrion.master.guarantee.end.reason": {
    "abstrakt": false,
    "beschreibung": {
-    "de": "atrion: why the guarantee of a lease ended",
+    "de": "atrion: Grund für das Ende der Bürgschaft eines Mietvertrags",
     "en": "atrion: why the guarantee of a lease ended",
-    "fr": "atrion: why the guarantee of a lease ended",
-    "it": "atrion: why the guarantee of a lease ended"
+    "fr": "atrion : motif de fin du cautionnement d'un bail",
+    "it": "atrion: motivo della fine della fideiussione di un contratto"
    },
    "erbt": [
     "atrion.master.locked.mixin"
@@ -19780,10 +20071,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -19793,16 +20084,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
+      "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
       "en": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "fr": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "it": "The changes and events of this record as the audit recorded them; they appear about a minute later."
+      "fr": "Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard.",
+      "it": "Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo."
      },
      "label": {
-      "de": "History",
+      "de": "Verlauf",
       "en": "History",
-      "fr": "History",
-      "it": "History"
+      "fr": "Historique",
+      "it": "Cronologia"
      },
      "name": "audit_history_html",
      "pflicht": false,
@@ -19812,16 +20103,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+      "de": "Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert.",
       "en": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
-      "fr": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
-      "it": "Fixed technical key; REST, MCP and the importer refer to the value by it."
+      "fr": "Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle.",
+      "it": "Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa."
      },
      "label": {
       "de": "Code",
       "en": "Code",
       "fr": "Code",
-      "it": "Code"
+      "it": "Codice"
      },
      "name": "code",
      "pflicht": true,
@@ -19831,16 +20122,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+      "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
       "en": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "fr": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "it": "Key of the record inside the legacy system, e.g. its database id or UUID."
+      "fr": "Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID.",
+      "it": "Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID."
      },
      "label": {
-      "de": "Internal import key",
+      "de": "Interne Importkennung",
       "en": "Internal import key",
-      "fr": "Internal import key",
-      "it": "Internal import key"
+      "fr": "Clé d'import interne",
+      "it": "Chiave d'importazione interna"
      },
      "name": "import_internal_key",
      "pflicht": false,
@@ -19850,16 +20141,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Number users saw in the legacy system.",
+      "de": "Nummer, die im Altsystem sichtbar war.",
       "en": "Number users saw in the legacy system.",
-      "fr": "Number users saw in the legacy system.",
-      "it": "Number users saw in the legacy system."
+      "fr": "Numéro visible dans l'ancien système.",
+      "it": "Numero visibile agli utenti nel sistema precedente."
      },
      "label": {
-      "de": "Import reference",
+      "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Import reference",
-      "it": "Import reference"
+      "fr": "Ancien numéro",
+      "it": "Numero precedente"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -19869,16 +20160,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Legacy system this record was imported from.",
+      "de": "Altsystem, aus dem dieser Datensatz importiert wurde.",
       "en": "Legacy system this record was imported from.",
-      "fr": "Legacy system this record was imported from.",
-      "it": "Legacy system this record was imported from."
+      "fr": "Ancien système à partir duquel cet enregistrement a été importé.",
+      "it": "Sistema precedente da cui è stato importato questo record."
      },
      "label": {
-      "de": "Import source",
+      "de": "Importquelle",
       "en": "Import source",
-      "fr": "Import source",
-      "it": "Import source"
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
      },
      "name": "import_source",
      "pflicht": false,
@@ -19888,16 +20179,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Delivered with atrion and read-only: atrion relies on its codes.",
+      "de": "Mit atrion ausgeliefert und schreibgeschützt: atrion stützt sich auf die Codes.",
       "en": "Delivered with atrion and read-only: atrion relies on its codes.",
-      "fr": "Delivered with atrion and read-only: atrion relies on its codes.",
-      "it": "Delivered with atrion and read-only: atrion relies on its codes."
+      "fr": "Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes.",
+      "it": "Fornito con atrion e di sola lettura: atrion si basa sui suoi codici."
      },
      "label": {
-      "de": "Locked",
+      "de": "Gesperrt",
       "en": "Locked",
-      "fr": "Locked",
-      "it": "Locked"
+      "fr": "Verrouillé",
+      "it": "Bloccato"
      },
      "name": "locked",
      "pflicht": false,
@@ -19915,8 +20206,8 @@
      "label": {
       "de": "Name",
       "en": "Name",
-      "fr": "Name",
-      "it": "Name"
+      "fr": "Nom",
+      "it": "Nome"
      },
      "name": "name",
      "pflicht": true,
@@ -19926,16 +20217,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The name in every active language.",
+      "de": "Der Name in jeder aktiven Sprache.",
       "en": "The name in every active language.",
-      "fr": "The name in every active language.",
-      "it": "The name in every active language."
+      "fr": "Le nom dans chaque langue active.",
+      "it": "Il nome in ogni lingua attiva."
      },
      "label": {
-      "de": "Translations",
+      "de": "Übersetzungen",
       "en": "Translations",
-      "fr": "Translations",
-      "it": "Translations"
+      "fr": "Traductions",
+      "it": "Traduzioni"
      },
      "name": "name_translations",
      "pflicht": false,
@@ -19951,10 +20242,10 @@
       "it": ""
      },
      "label": {
-      "de": "Sequence",
+      "de": "Reihenfolge",
       "en": "Sequence",
-      "fr": "Sequence",
-      "it": "Sequence"
+      "fr": "Séquence",
+      "it": "Sequenza"
      },
      "name": "sequence",
      "pflicht": false,
@@ -21503,6 +21794,7 @@
     "it": "atrion: lista di dati di base"
    },
    "erbt": [
+    "atrion.event.mixin",
     "atrion.history.mixin",
     "atrion.import.mixin"
    ],
@@ -23757,10 +24049,10 @@
   "atrion.master.team.role": {
    "abstrakt": false,
    "beschreibung": {
-    "de": "atrion: role in a team",
+    "de": "atrion: Rolle im Team",
     "en": "atrion: role in a team",
-    "fr": "atrion: role in a team",
-    "it": "atrion: role in a team"
+    "fr": "atrion : rôle dans une équipe",
+    "it": "atrion: ruolo in un team"
    },
    "erbt": [
     "atrion.master.mixin"
@@ -23775,10 +24067,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -23788,16 +24080,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
+      "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
       "en": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "fr": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "it": "The changes and events of this record as the audit recorded them; they appear about a minute later."
+      "fr": "Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard.",
+      "it": "Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo."
      },
      "label": {
-      "de": "History",
+      "de": "Verlauf",
       "en": "History",
-      "fr": "History",
-      "it": "History"
+      "fr": "Historique",
+      "it": "Cronologia"
      },
      "name": "audit_history_html",
      "pflicht": false,
@@ -23807,16 +24099,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
+      "de": "Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert.",
       "en": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
-      "fr": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
-      "it": "Fixed technical key; REST, MCP and the importer refer to the value by it."
+      "fr": "Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle.",
+      "it": "Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa."
      },
      "label": {
       "de": "Code",
       "en": "Code",
       "fr": "Code",
-      "it": "Code"
+      "it": "Codice"
      },
      "name": "code",
      "pflicht": true,
@@ -23826,16 +24118,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+      "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
       "en": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "fr": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "it": "Key of the record inside the legacy system, e.g. its database id or UUID."
+      "fr": "Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID.",
+      "it": "Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID."
      },
      "label": {
-      "de": "Internal import key",
+      "de": "Interne Importkennung",
       "en": "Internal import key",
-      "fr": "Internal import key",
-      "it": "Internal import key"
+      "fr": "Clé d'import interne",
+      "it": "Chiave d'importazione interna"
      },
      "name": "import_internal_key",
      "pflicht": false,
@@ -23845,16 +24137,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Number users saw in the legacy system.",
+      "de": "Nummer, die im Altsystem sichtbar war.",
       "en": "Number users saw in the legacy system.",
-      "fr": "Number users saw in the legacy system.",
-      "it": "Number users saw in the legacy system."
+      "fr": "Numéro visible dans l'ancien système.",
+      "it": "Numero visibile agli utenti nel sistema precedente."
      },
      "label": {
-      "de": "Import reference",
+      "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Import reference",
-      "it": "Import reference"
+      "fr": "Ancien numéro",
+      "it": "Numero precedente"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -23864,16 +24156,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Legacy system this record was imported from.",
+      "de": "Altsystem, aus dem dieser Datensatz importiert wurde.",
       "en": "Legacy system this record was imported from.",
-      "fr": "Legacy system this record was imported from.",
-      "it": "Legacy system this record was imported from."
+      "fr": "Ancien système à partir duquel cet enregistrement a été importé.",
+      "it": "Sistema precedente da cui è stato importato questo record."
      },
      "label": {
-      "de": "Import source",
+      "de": "Importquelle",
       "en": "Import source",
-      "fr": "Import source",
-      "it": "Import source"
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
      },
      "name": "import_source",
      "pflicht": false,
@@ -23883,16 +24175,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "People with this role do the daily work: the to-dos of the mandates, such as a missing document, go to them first.",
+      "de": "Personen mit dieser Rolle machen die tägliche Arbeit: Die Aufgaben der Mandate, zum Beispiel ein fehlendes Dokument, gehen zuerst an sie.",
       "en": "People with this role do the daily work: the to-dos of the mandates, such as a missing document, go to them first.",
-      "fr": "People with this role do the daily work: the to-dos of the mandates, such as a missing document, go to them first.",
-      "it": "People with this role do the daily work: the to-dos of the mandates, such as a missing document, go to them first."
+      "fr": "Les personnes avec ce rôle font le travail quotidien : les tâches des mandats, par exemple un document manquant, leur sont adressées en premier.",
+      "it": "Le persone con questo ruolo svolgono il lavoro quotidiano: le attività dei mandati, per esempio un documento mancante, vanno prima a loro."
      },
      "label": {
-      "de": "Clerk",
+      "de": "Sachbearbeitung",
       "en": "Clerk",
-      "fr": "Clerk",
-      "it": "Clerk"
+      "fr": "Gestionnaire",
+      "it": "Addetto"
      },
      "name": "is_clerk",
      "pflicht": false,
@@ -23902,16 +24194,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "People with this role answer for the mandates of the team: they are asked to activate and reminded first.",
+      "de": "Personen mit dieser Rolle verantworten die Mandate des Teams: Sie werden um die Aktivierung gebeten und zuerst erinnert.",
       "en": "People with this role answer for the mandates of the team: they are asked to activate and reminded first.",
-      "fr": "People with this role answer for the mandates of the team: they are asked to activate and reminded first.",
-      "it": "People with this role answer for the mandates of the team: they are asked to activate and reminded first."
+      "fr": "Les personnes avec ce rôle répondent des mandats de l'équipe : l'activation leur est demandée et les rappels leur sont adressés en premier.",
+      "it": "Le persone con questo ruolo rispondono dei mandati del team: a loro si chiede l'attivazione e vanno per primi i promemoria."
      },
      "label": {
-      "de": "Responsible",
+      "de": "Verantwortung",
       "en": "Responsible",
-      "fr": "Responsible",
-      "it": "Responsible"
+      "fr": "Responsable",
+      "it": "Responsabile"
      },
      "name": "is_responsible",
      "pflicht": false,
@@ -23921,16 +24213,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Delivered with atrion and read-only: atrion relies on its codes.",
+      "de": "Mit atrion ausgeliefert und schreibgeschützt: atrion stützt sich auf die Codes.",
       "en": "Delivered with atrion and read-only: atrion relies on its codes.",
-      "fr": "Delivered with atrion and read-only: atrion relies on its codes.",
-      "it": "Delivered with atrion and read-only: atrion relies on its codes."
+      "fr": "Livré avec atrion et en lecture seule : atrion s'appuie sur ses codes.",
+      "it": "Fornito con atrion e di sola lettura: atrion si basa sui suoi codici."
      },
      "label": {
-      "de": "Locked",
+      "de": "Gesperrt",
       "en": "Locked",
-      "fr": "Locked",
-      "it": "Locked"
+      "fr": "Verrouillé",
+      "it": "Bloccato"
      },
      "name": "locked",
      "pflicht": false,
@@ -23948,8 +24240,8 @@
      "label": {
       "de": "Name",
       "en": "Name",
-      "fr": "Name",
-      "it": "Name"
+      "fr": "Nom",
+      "it": "Nome"
      },
      "name": "name",
      "pflicht": true,
@@ -23959,16 +24251,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The name in every active language.",
+      "de": "Der Name in jeder aktiven Sprache.",
       "en": "The name in every active language.",
-      "fr": "The name in every active language.",
-      "it": "The name in every active language."
+      "fr": "Le nom dans chaque langue active.",
+      "it": "Il nome in ogni lingua attiva."
      },
      "label": {
-      "de": "Translations",
+      "de": "Übersetzungen",
       "en": "Translations",
-      "fr": "Translations",
-      "it": "Translations"
+      "fr": "Traductions",
+      "it": "Traduzioni"
      },
      "name": "name_translations",
      "pflicht": false,
@@ -23984,10 +24276,10 @@
       "it": ""
      },
      "label": {
-      "de": "Sequence",
+      "de": "Reihenfolge",
       "en": "Sequence",
-      "fr": "Sequence",
-      "it": "Sequence"
+      "fr": "Séquence",
+      "it": "Sequenza"
      },
      "name": "sequence",
      "pflicht": false,
@@ -24926,25 +25218,6 @@
      "name": "rent_loss",
      "pflicht": false,
      "typ": "boolean",
-     "ziel": ""
-    },
-    {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "Zahlverfahren des Leerstands in Rimo R5 (97, 98, 99).",
-      "en": "Payment method of the vacancy in Rimo R5 (97, 98, 99).",
-      "fr": "Mode de paiement de la vacance dans Rimo R5 (97, 98, 99).",
-      "it": "Modalità di pagamento dello sfitto in Rimo R5 (97, 98, 99)."
-     },
-     "label": {
-      "de": "Rimo-Code",
-      "en": "Rimo code",
-      "fr": "Code Rimo",
-      "it": "Codice Rimo"
-     },
-     "name": "rimo_code",
-     "pflicht": false,
-     "typ": "char",
      "ziel": ""
     },
     {
@@ -27394,16 +27667,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The party is a person or company: it has one member at a time.",
+      "de": "Die Partei ist eine Person oder Firma: Sie hat jeweils nur ein Mitglied.",
       "en": "The party is a person or company: it has one member at a time.",
-      "fr": "The party is a person or company: it has one member at a time.",
-      "it": "The party is a person or company: it has one member at a time."
+      "fr": "La partie est une personne ou une entreprise : elle n'a qu'un membre à la fois.",
+      "it": "La parte è una persona o un'impresa: ha un solo membro alla volta."
      },
      "label": {
-      "de": "Only member",
+      "de": "Einziges Mitglied",
       "en": "Only member",
-      "fr": "Only member",
-      "it": "Only member"
+      "fr": "Membre unique",
+      "it": "Unico membro"
      },
      "name": "is_single",
      "pflicht": false,
@@ -27489,10 +27762,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Bruchteil zwischen 0 und 1, zum Beispiel eine Miteigentumsquote.",
+      "de": "Ein Bruch wie im Grundbuch, zum Beispiel 1/3 oder 50/1000; 1/1 ist das Ganze.",
       "en": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
-      "fr": "Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété.",
-      "it": "Frazione tra 0 e 1, per esempio una quota di comproprietà."
+      "fr": "Une fraction comme au registre foncier, par exemple 1/3 ou 50/1000 ; 1/1 est le tout.",
+      "it": "Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero."
      },
      "label": {
       "de": "Anteil",
@@ -27508,16 +27781,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The share in percent, rounded. Calculated from the fraction.",
+      "de": "Der Anteil in Prozent, gerundet. Aus dem Bruch berechnet.",
       "en": "The share in percent, rounded. Calculated from the fraction.",
-      "fr": "The share in percent, rounded. Calculated from the fraction.",
-      "it": "The share in percent, rounded. Calculated from the fraction."
+      "fr": "La part en pour cent, arrondie. Calculée à partir de la fraction.",
+      "it": "La quota in percento, arrotondata. Calcolata dalla frazione."
      },
      "label": {
-      "de": "Share (%)",
+      "de": "Anteil (%)",
       "en": "Share (%)",
-      "fr": "Share (%)",
-      "it": "Share (%)"
+      "fr": "Part (%)",
+      "it": "Quota (%)"
      },
      "name": "share_percent",
      "pflicht": false,
@@ -27538,6 +27811,18 @@
    "erbt": [],
    "felder": [],
    "modul": "atrion_precheck"
+  },
+  "atrion.privacy.file.mixin": {
+   "abstrakt": true,
+   "beschreibung": {
+    "de": "atrion: Dialog mit einer fertigen Datei über Personen",
+    "en": "atrion: dialog with a finished file about people",
+    "fr": "atrion : fenêtre avec un fichier terminé sur des personnes",
+    "it": "atrion: finestra con un file pronto su persone"
+   },
+   "erbt": [],
+   "felder": [],
+   "modul": "atrion_privacy"
   },
   "atrion.privacy.recipient.mixin": {
    "abstrakt": true,
@@ -27638,6 +27923,7 @@
    },
    "erbt": [
     "atrion.archive.mixin",
+    "atrion.import.mixin",
     "atrion.public.id.mixin",
     "mail.activity.mixin",
     "mail.thread"
@@ -27850,6 +28136,63 @@
      "name": "identity_date",
      "pflicht": false,
      "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
+      "en": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+      "fr": "Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID.",
+      "it": "Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID."
+     },
+     "label": {
+      "de": "Interne Importkennung",
+      "en": "Internal import key",
+      "fr": "Clé d'import interne",
+      "it": "Chiave d'importazione interna"
+     },
+     "name": "import_internal_key",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Nummer, die im Altsystem sichtbar war.",
+      "en": "Number users saw in the legacy system.",
+      "fr": "Numéro visible dans l'ancien système.",
+      "it": "Numero visibile agli utenti nel sistema precedente."
+     },
+     "label": {
+      "de": "Alte Nummer",
+      "en": "Import reference",
+      "fr": "Ancien numéro",
+      "it": "Numero precedente"
+     },
+     "name": "import_reference",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Altsystem, aus dem dieser Datensatz importiert wurde.",
+      "en": "Legacy system this record was imported from.",
+      "fr": "Ancien système à partir duquel cet enregistrement a été importé.",
+      "it": "Sistema precedente da cui è stato importato questo record."
+     },
+     "label": {
+      "de": "Importquelle",
+      "en": "Import source",
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
+     },
+     "name": "import_source",
+     "pflicht": false,
+     "typ": "selection",
      "ziel": ""
     },
     {
@@ -29721,16 +30064,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Holds today.",
+      "de": "Gilt heute.",
       "en": "Holds today.",
-      "fr": "Holds today.",
-      "it": "Holds today."
+      "fr": "Valable aujourd'hui.",
+      "it": "Valido oggi."
      },
      "label": {
-      "de": "Current",
+      "de": "Aktuell",
       "en": "Current",
-      "fr": "Current",
-      "it": "Current"
+      "fr": "Actuel",
+      "it": "Attuale"
      },
      "name": "is_current",
      "pflicht": false,
@@ -30216,10 +30559,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Bruchteil zwischen 0 und 1, angezeigt in %; z. B. 0.5 für die Hälfte.",
+      "de": "Ein Bruch wie im Grundbuch, zum Beispiel 1/3 oder 50/1000; 1/1 ist das Ganze.",
       "en": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
-      "fr": "Fraction entre 0 et 1, affichée en % ; p. ex. 0.5 pour la moitié.",
-      "it": "Frazione tra 0 e 1, mostrata in %; p. es. 0.5 per la metà."
+      "fr": "Une fraction comme au registre foncier, par exemple 1/3 ou 50/1000 ; 1/1 est le tout.",
+      "it": "Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero."
      },
      "label": {
       "de": "Anteil",
@@ -30235,16 +30578,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The share in percent, rounded. Calculated from the fraction.",
+      "de": "Der Anteil in Prozent, gerundet. Aus dem Bruch berechnet.",
       "en": "The share in percent, rounded. Calculated from the fraction.",
-      "fr": "The share in percent, rounded. Calculated from the fraction.",
-      "it": "The share in percent, rounded. Calculated from the fraction."
+      "fr": "La part en pour cent, arrondie. Calculée à partir de la fraction.",
+      "it": "La quota in percento, arrotondata. Calcolata dalla frazione."
      },
      "label": {
-      "de": "Share (%)",
+      "de": "Anteil (%)",
       "en": "Share (%)",
-      "fr": "Share (%)",
-      "it": "Share (%)"
+      "fr": "Part (%)",
+      "it": "Quota (%)"
      },
      "name": "share_percent",
      "pflicht": false,
@@ -30257,10 +30600,10 @@
   "atrion.protected.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "atrion: locked fields",
+    "de": "atrion: gesperrte Felder",
     "en": "atrion: locked fields",
-    "fr": "atrion: locked fields",
-    "it": "atrion: locked fields"
+    "fr": "atrion : champs verrouillés",
+    "it": "atrion: campi bloccati"
    },
    "erbt": [],
    "felder": [],
@@ -30275,6 +30618,7 @@
     "it": "atrion: ID pubblico per REST e MCP"
    },
    "erbt": [
+    "atrion.event.mixin",
     "atrion.history.mixin",
     "atrion.key.fields.mixin"
    ],
@@ -30373,10 +30717,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Bei Prüfungen, die ein Register online abfragen: so viele Datensätze prüft ein Lauf. Der nächste Lauf macht dort weiter, wo der letzte aufgehört hat.",
-      "en": "For checks that ask a register online: how many records one run checks. The next run goes on where the last one stopped.",
-      "fr": "Pour les contrôles qui interrogent un registre en ligne : nombre d'enregistrements contrôlés par exécution. L'exécution suivante reprend là où la dernière s'est arrêtée.",
-      "it": "Per i controlli che interrogano un registro online: quanti record controlla un'esecuzione. La successiva riprende da dove si è fermata l'ultima."
+      "de": "Bei Prüfungen, die ein Register online abfragen: nach so vielen Datensätzen werden die Befunde gespeichert. Der Lauf geht weiter, solange er Zeit hat, der nächste ab dort.",
+      "en": "For checks that ask a register online: how many records are checked before the findings are saved. The run goes on while it has time, the next one from there.",
+      "fr": "Pour les contrôles qui interrogent un registre en ligne: après ce nombre d'enregistrements, les constats sont sauvegardés. Le passage continue tant qu'il a le temps, le suivant reprend à partir de là.",
+      "it": "Per i controlli che interrogano un registro online: dopo questo numero di record i risultati vengono salvati. L'esecuzione prosegue finché ha tempo, la successiva riprende da lì."
      },
      "label": {
       "de": "Datensätze pro Lauf",
@@ -30832,12 +31176,31 @@
       "it": ""
      },
      "label": {
+      "de": "Gespeicherter aktueller Wert",
+      "en": "Stored current value",
+      "fr": "Valeur actuelle enregistrée",
+      "it": "Valore attuale salvato"
+     },
+     "name": "details",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
       "de": "Aktueller Wert",
       "en": "Current value",
       "fr": "Valeur actuelle",
       "it": "Valore attuale"
      },
-     "name": "details",
+     "name": "details_shown",
      "pflicht": false,
      "typ": "char",
      "ziel": ""
@@ -30946,6 +31309,25 @@
       "it": ""
      },
      "label": {
+      "de": "Geschützte Personendaten",
+      "en": "Protected personal data",
+      "fr": "Données personnelles protégées",
+      "it": "Dati personali protetti"
+     },
+     "name": "personal",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
       "de": "Problem",
       "en": "Problem",
       "fr": "Problème",
@@ -31041,10 +31423,10 @@
       "it": ""
      },
      "label": {
-      "de": "Vorschlag",
-      "en": "Proposal",
-      "fr": "Proposition",
-      "it": "Proposta"
+      "de": "Gespeicherter Vorschlag",
+      "en": "Stored proposal",
+      "fr": "Proposition enregistrée",
+      "it": "Proposta salvata"
      },
      "name": "suggestion",
      "pflicht": false,
@@ -31066,6 +31448,44 @@
       "it": "Dati della proposta"
      },
      "name": "suggestion_data",
+     "pflicht": false,
+     "typ": "json",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Vorschlag",
+      "en": "Proposal",
+      "fr": "Proposition",
+      "it": "Proposta"
+     },
+     "name": "suggestion_shown",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Texte in jeder Sprache",
+      "en": "Texts in every language",
+      "fr": "Textes dans chaque langue",
+      "it": "Testi in ogni lingua"
+     },
+     "name": "translations",
      "pflicht": false,
      "typ": "json",
      "ziel": ""
@@ -32559,25 +32979,6 @@
       "it": ""
      },
      "label": {
-      "de": "Dezimalzahl",
-      "en": "Decimal number",
-      "fr": "Nombre décimal",
-      "it": "Numero decimale"
-     },
-     "name": "value_decimal",
-     "pflicht": false,
-     "typ": "float",
-     "ziel": ""
-    },
-    {
-     "gespeichert": false,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
       "de": "Wert",
       "en": "Value",
       "fr": "Valeur",
@@ -32616,25 +33017,6 @@
       "it": ""
      },
      "label": {
-      "de": "Nummer",
-      "en": "Whole number",
-      "fr": "Numéro",
-      "it": "Numero"
-     },
-     "name": "value_integer",
-     "pflicht": false,
-     "typ": "integer",
-     "ziel": ""
-    },
-    {
-     "gespeichert": false,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
       "de": "Text",
       "en": "Text",
       "fr": "Texte",
@@ -32646,7 +33028,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_settings"
+   "modul": "atrion_documents, atrion_settings"
   },
   "atrion.setting.value": {
    "abstrakt": false,
@@ -32761,26 +33143,26 @@
   "atrion.share.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "atrion: share as a fraction",
+    "de": "atrion: Anteil als Bruch",
     "en": "atrion: share as a fraction",
-    "fr": "atrion: share as a fraction",
-    "it": "atrion: share as a fraction"
+    "fr": "atrion : part sous forme de fraction",
+    "it": "atrion: quota come frazione"
    },
    "erbt": [],
    "felder": [
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
+      "de": "Ein Bruch wie im Grundbuch, zum Beispiel 1/3 oder 50/1000; 1/1 ist das Ganze.",
       "en": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
-      "fr": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
-      "it": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole."
+      "fr": "Une fraction comme au registre foncier, par exemple 1/3 ou 50/1000 ; 1/1 est le tout.",
+      "it": "Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero."
      },
      "label": {
-      "de": "Share",
+      "de": "Anteil",
       "en": "Share",
-      "fr": "Share",
-      "it": "Share"
+      "fr": "Part",
+      "it": "Quota"
      },
      "name": "share",
      "pflicht": false,
@@ -32790,16 +33172,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The share in percent, rounded. Calculated from the fraction.",
+      "de": "Der Anteil in Prozent, gerundet. Aus dem Bruch berechnet.",
       "en": "The share in percent, rounded. Calculated from the fraction.",
-      "fr": "The share in percent, rounded. Calculated from the fraction.",
-      "it": "The share in percent, rounded. Calculated from the fraction."
+      "fr": "La part en pour cent, arrondie. Calculée à partir de la fraction.",
+      "it": "La quota in percento, arrotondata. Calcolata dalla frazione."
      },
      "label": {
-      "de": "Share (%)",
+      "de": "Anteil (%)",
       "en": "Share (%)",
-      "fr": "Share (%)",
-      "it": "Share (%)"
+      "fr": "Part (%)",
+      "it": "Quota (%)"
      },
      "name": "share_percent",
      "pflicht": false,
@@ -32807,7 +33189,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_parties"
+   "modul": "atrion_base"
   },
   "atrion.team": {
    "abstrakt": false,
@@ -32885,16 +33267,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The members whose role does the daily work.",
+      "de": "Die Mitglieder, deren Rolle die tägliche Arbeit macht.",
       "en": "The members whose role does the daily work.",
-      "fr": "The members whose role does the daily work.",
-      "it": "The members whose role does the daily work."
+      "fr": "Les membres dont le rôle fait le travail quotidien.",
+      "it": "I membri il cui ruolo svolge il lavoro quotidiano."
      },
      "label": {
-      "de": "Clerk",
+      "de": "Sachbearbeitung",
       "en": "Clerk",
-      "fr": "Clerk",
-      "it": "Clerk"
+      "fr": "Gestionnaire",
+      "it": "Addetto"
      },
      "name": "clerk_user_ids",
      "pflicht": false,
@@ -32999,10 +33381,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Die Verwaltungen, für die das Team arbeitet.",
+      "de": "Das Team arbeitet für alle Mandate dieser Verwaltungen.",
       "en": "The team works for every mandate of these management units.",
-      "fr": "Les gérances pour lesquelles l'équipe travaille.",
-      "it": "Le amministrazioni per cui lavora il team."
+      "fr": "L'équipe travaille pour tous les mandats de ces gérances.",
+      "it": "Il team lavora per tutti i mandati di queste amministrazioni."
      },
      "label": {
       "de": "Verwaltungen",
@@ -33018,10 +33400,10 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Die Mandate, denen das Team direkt oder über eine Verwaltung zugeordnet ist.",
+      "en": "The mandates the team is attached to, directly or through a management unit.",
+      "fr": "Les mandats auxquels l'équipe est attribuée, directement ou par une gérance.",
+      "it": "I mandati a cui il team è assegnato, direttamente o tramite un'amministrazione."
      },
      "label": {
       "de": "Anzahl Mandate",
@@ -33037,10 +33419,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The mandates the team is attached to directly.",
+      "de": "Die Mandate, denen das Team direkt zugeordnet ist.",
       "en": "The mandates the team is attached to directly.",
-      "fr": "The mandates the team is attached to directly.",
-      "it": "The mandates the team is attached to directly."
+      "fr": "Les mandats auxquels l'équipe est attribuée directement.",
+      "it": "I mandati a cui il team è assegnato direttamente."
      },
      "label": {
       "de": "Mandate",
@@ -33113,16 +33495,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The members whose role answers for the mandates of the team.",
+      "de": "Die Mitglieder, deren Rolle die Mandate des Teams verantwortet.",
       "en": "The members whose role answers for the mandates of the team.",
-      "fr": "The members whose role answers for the mandates of the team.",
-      "it": "The members whose role answers for the mandates of the team."
+      "fr": "Les membres dont le rôle répond des mandats de l'équipe.",
+      "it": "I membri il cui ruolo risponde dei mandati del team."
      },
      "label": {
-      "de": "Responsible",
+      "de": "Verantwortung",
       "en": "Responsible",
-      "fr": "Responsible",
-      "it": "Responsible"
+      "fr": "Responsable",
+      "it": "Responsabile"
      },
      "name": "responsible_user_ids",
      "pflicht": false,
@@ -33157,10 +33539,10 @@
       "it": ""
      },
      "label": {
-      "de": "People",
+      "de": "Personen",
       "en": "People",
-      "fr": "People",
-      "it": "People"
+      "fr": "Personnes",
+      "it": "Persone"
      },
      "name": "user_ids",
      "pflicht": false,
@@ -33173,10 +33555,10 @@
   "atrion.team.link.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "atrion: attachment of teams",
+    "de": "atrion: Zuordnung von Teams",
     "en": "atrion: attachment of teams",
-    "fr": "atrion: attachment of teams",
-    "it": "atrion: attachment of teams"
+    "fr": "atrion : attribution d'équipes",
+    "it": "atrion: assegnazione di team"
    },
    "erbt": [],
    "felder": [],
@@ -33185,10 +33567,10 @@
   "atrion.team.member": {
    "abstrakt": false,
    "beschreibung": {
-    "de": "atrion: team member",
+    "de": "atrion: Teammitglied",
     "en": "atrion: team member",
-    "fr": "atrion: team member",
-    "it": "atrion: team member"
+    "fr": "atrion : membre d'une équipe",
+    "it": "atrion: membro di un team"
    },
    "erbt": [
     "atrion.archive.mixin",
@@ -33205,10 +33587,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -33218,16 +33600,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "UUID by which REST and MCP name this record; it never changes.",
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
       "en": "UUID by which REST and MCP name this record; it never changes.",
-      "fr": "UUID by which REST and MCP name this record; it never changes.",
-      "it": "UUID by which REST and MCP name this record; it never changes."
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
      },
      "label": {
-      "de": "Public ID",
+      "de": "Öffentliche ID",
       "en": "Public ID",
-      "fr": "Public ID",
-      "it": "Public ID"
+      "fr": "ID public",
+      "it": "ID pubblico"
      },
      "name": "atrion_uuid",
      "pflicht": false,
@@ -33237,16 +33619,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
+      "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
       "en": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "fr": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
-      "it": "The changes and events of this record as the audit recorded them; they appear about a minute later."
+      "fr": "Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard.",
+      "it": "Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo."
      },
      "label": {
-      "de": "History",
+      "de": "Verlauf",
       "en": "History",
-      "fr": "History",
-      "it": "History"
+      "fr": "Historique",
+      "it": "Cronologia"
      },
      "name": "audit_history_html",
      "pflicht": false,
@@ -33256,16 +33638,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+      "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
       "en": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "fr": "Key of the record inside the legacy system, e.g. its database id or UUID.",
-      "it": "Key of the record inside the legacy system, e.g. its database id or UUID."
+      "fr": "Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID.",
+      "it": "Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID."
      },
      "label": {
-      "de": "Internal import key",
+      "de": "Interne Importkennung",
       "en": "Internal import key",
-      "fr": "Internal import key",
-      "it": "Internal import key"
+      "fr": "Clé d'import interne",
+      "it": "Chiave d'importazione interna"
      },
      "name": "import_internal_key",
      "pflicht": false,
@@ -33275,16 +33657,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Number users saw in the legacy system.",
+      "de": "Nummer, die im Altsystem sichtbar war.",
       "en": "Number users saw in the legacy system.",
-      "fr": "Number users saw in the legacy system.",
-      "it": "Number users saw in the legacy system."
+      "fr": "Numéro visible dans l'ancien système.",
+      "it": "Numero visibile agli utenti nel sistema precedente."
      },
      "label": {
-      "de": "Import reference",
+      "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Import reference",
-      "it": "Import reference"
+      "fr": "Ancien numéro",
+      "it": "Numero precedente"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -33294,16 +33676,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Legacy system this record was imported from.",
+      "de": "Altsystem, aus dem dieser Datensatz importiert wurde.",
       "en": "Legacy system this record was imported from.",
-      "fr": "Legacy system this record was imported from.",
-      "it": "Legacy system this record was imported from."
+      "fr": "Ancien système à partir duquel cet enregistrement a été importé.",
+      "it": "Sistema precedente da cui è stato importato questo record."
      },
      "label": {
-      "de": "Import source",
+      "de": "Importquelle",
       "en": "Import source",
-      "fr": "Import source",
-      "it": "Import source"
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
      },
      "name": "import_source",
      "pflicht": false,
@@ -33313,16 +33695,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "What the person does in this team.",
+      "de": "Was die Person in diesem Team macht.",
       "en": "What the person does in this team.",
-      "fr": "What the person does in this team.",
-      "it": "What the person does in this team."
+      "fr": "Ce que la personne fait dans cette équipe.",
+      "it": "Che cosa fa la persona in questo team."
      },
      "label": {
-      "de": "Role",
+      "de": "Rolle",
       "en": "Role",
-      "fr": "Role",
-      "it": "Role"
+      "fr": "Rôle",
+      "it": "Ruolo"
      },
      "name": "role_id",
      "pflicht": true,
@@ -33340,7 +33722,7 @@
      "label": {
       "de": "Team",
       "en": "Team",
-      "fr": "Team",
+      "fr": "Équipe",
       "it": "Team"
      },
      "name": "team_id",
@@ -33359,8 +33741,8 @@
      "label": {
       "de": "Person",
       "en": "Person",
-      "fr": "Person",
-      "it": "Person"
+      "fr": "Personne",
+      "it": "Persona"
      },
      "name": "user_id",
      "pflicht": true,
@@ -33391,10 +33773,10 @@
       "it": ""
      },
      "label": {
-      "de": "Active",
+      "de": "Aktiv",
       "en": "Active",
-      "fr": "Active",
-      "it": "Active"
+      "fr": "Actif",
+      "it": "Attivo"
      },
      "name": "active",
      "pflicht": false,
@@ -33459,7 +33841,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_parties"
+   "modul": "atrion_base"
   },
   "atrion.unit": {
    "abstrakt": false,
@@ -33543,7 +33925,7 @@
       "de": "Räume, die die Mieterschaft allein benützt, z. B. Kellerabteil K 05.",
       "en": "Rooms the tenant uses alone, e.g. cellar compartment K 05.",
       "fr": "Locaux que les locataires utilisent seuls, p. ex. la cave K 05.",
-      "it": "Locali che gli inquilini usano da soli, ad es. la cantina K 05."
+      "it": "Locali che i conduttori usano da soli, ad es. la cantina K 05."
      },
      "label": {
       "de": "Nebenräume",
@@ -34607,7 +34989,7 @@
       "de": "Räume und Flächen, die die Mieterschaft mit anderen teilt, z. B. die Waschküche.",
       "en": "Rooms and areas the tenant shares with others, e.g. laundry room.",
       "fr": "Locaux et surfaces que les locataires partagent avec d'autres, p. ex. la buanderie.",
-      "it": "Locali e superfici che gli inquilini condividono con altri, ad es. la lavanderia."
+      "it": "Locali e superfici che i conduttori condividono con altri, ad es. la lavanderia."
      },
      "label": {
       "de": "Mitbenützung",
@@ -35340,10 +35722,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Empty when nobody knows since when.",
+      "de": "Leer, wenn niemand weiss, seit wann.",
       "en": "Empty when nobody knows since when.",
-      "fr": "Empty when nobody knows since when.",
-      "it": "Empty when nobody knows since when."
+      "fr": "Vide si personne ne sait depuis quand.",
+      "it": "Vuoto se nessuno sa da quando."
      },
      "label": {
       "de": "Ab",
@@ -35416,16 +35798,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Holds today.",
+      "de": "Gilt heute.",
       "en": "Holds today.",
-      "fr": "Holds today.",
-      "it": "Holds today."
+      "fr": "Valable aujourd'hui.",
+      "it": "Valido oggi."
      },
      "label": {
-      "de": "Current",
+      "de": "Aktuell",
       "en": "Current",
-      "fr": "Current",
-      "it": "Current"
+      "fr": "Actuel",
+      "it": "Attuale"
      },
      "name": "is_current",
      "pflicht": false,
@@ -36156,10 +36538,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Bruchteil zwischen 0 und 1, angezeigt in %; 1, wenn die Partei das Objekt allein besitzt.",
+      "de": "Ein Bruch wie im Grundbuch, zum Beispiel 1/3 oder 50/1000; 1/1 ist das Ganze.",
       "en": "A fraction as in the land register, for example 1/3 or 50/1000; 1/1 is the whole.",
-      "fr": "Fraction entre 0 et 1, affichée en % ; 1 lorsque la partie possède seule l'objet.",
-      "it": "Frazione tra 0 e 1, mostrata in %; 1 quando la parte possiede l'oggetto da sola."
+      "fr": "Une fraction comme au registre foncier, par exemple 1/3 ou 50/1000 ; 1/1 est le tout.",
+      "it": "Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero."
      },
      "label": {
       "de": "Anteil",
@@ -36175,16 +36557,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "The share in percent, rounded. Calculated from the fraction.",
+      "de": "Der Anteil in Prozent, gerundet. Aus dem Bruch berechnet.",
       "en": "The share in percent, rounded. Calculated from the fraction.",
-      "fr": "The share in percent, rounded. Calculated from the fraction.",
-      "it": "The share in percent, rounded. Calculated from the fraction."
+      "fr": "La part en pour cent, arrondie. Calculée à partir de la fraction.",
+      "it": "La quota in percento, arrotondata. Calcolata dalla frazione."
      },
      "label": {
-      "de": "Share (%)",
+      "de": "Anteil (%)",
       "en": "Share (%)",
-      "fr": "Share (%)",
-      "it": "Share (%)"
+      "fr": "Part (%)",
+      "it": "Quota (%)"
      },
      "name": "share_percent",
      "pflicht": false,
@@ -38524,7 +38906,9 @@
     "fr": "Mise à jour du répertoire des banques",
     "it": "Aggiornamento dell'anagrafica bancaria"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.register.run"
+   ],
    "felder": [
     {
      "gespeichert": true,
@@ -38790,25 +39174,6 @@
      "name": "message",
      "pflicht": false,
      "typ": "text",
-     "ziel": ""
-    },
-    {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
-      "de": "Register",
-      "en": "Register",
-      "fr": "Registre",
-      "it": "Registro"
-     },
-     "name": "register",
-     "pflicht": true,
-     "typ": "selection",
      "ziel": ""
     },
     {
@@ -39798,7 +40163,9 @@
     "fr": "Mise à jour des localités ou communes suisses",
     "it": "Aggiornamento delle località o dei comuni svizzeri"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.register.run"
+   ],
    "felder": [
     {
      "gespeichert": true,
@@ -40903,6 +41270,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Fehlt der Eintrag auch in der nächsten Datei, wird er gelöscht.",
+      "en": "The next file without it deletes it.",
+      "fr": "Si l'entrée manque aussi dans le fichier suivant, elle est supprimée.",
+      "it": "Se la voce manca anche nel file successivo, viene eliminata."
+     },
+     "label": {
+      "de": "Fehlt seit",
+      "en": "Missing since",
+      "fr": "Manque depuis",
+      "it": "Manca dal"
+     },
+     "name": "missing_since",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "Mit Zusatz, etwa 12a; leer, wenn die Strasse keine hat.",
       "en": "With its suffix, such as 12a; empty when the street has none.",
       "fr": "Avec son complément, p. ex. 12a ; vide si la rue n'en a pas.",
@@ -41347,6 +41733,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Fehlt der Eintrag auch in der nächsten Datei, wird er gelöscht.",
+      "en": "The next file without it deletes it.",
+      "fr": "Si l'entrée manque aussi dans le fichier suivant, elle est supprimée.",
+      "it": "Se la voce manca anche nel file successivo, viene eliminata."
+     },
+     "label": {
+      "de": "Fehlt seit",
+      "en": "Missing since",
+      "fr": "Manque depuis",
+      "it": "Manca dal"
+     },
+     "name": "missing_since",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -41442,10 +41847,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Schlüssel der Strasse bei der Post.",
+      "en": "Key of the street at Swiss Post.",
+      "fr": "Clé de la rue auprès de la Poste.",
+      "it": "Chiave della via presso la Posta."
      },
      "label": {
       "de": "STRID",
@@ -41989,8 +42394,29 @@
     "fr": "Mise à jour de l'indice suisse des prix à la consommation",
     "it": "Aggiornamento dell'indice nazionale dei prezzi al consumo"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.register.run"
+   ],
    "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Nicht mehr gültig",
+      "en": "No longer valid",
+      "fr": "Plus valable",
+      "it": "Non più valido"
+     },
+     "name": "count_archived",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
     {
      "gespeichert": true,
      "hilfe": {
@@ -42025,6 +42451,25 @@
       "it": "Inserimenti manuali mantenuti"
      },
      "name": "count_kept",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Wieder gültig",
+      "en": "Valid again",
+      "fr": "De nouveau valables",
+      "it": "Di nuovo validi"
+     },
+     "name": "count_reactivated",
      "pflicht": false,
      "typ": "integer",
      "ziel": ""
@@ -42120,6 +42565,25 @@
       "it": "SHA-256"
      },
      "name": "file_hash",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Datei",
+      "en": "File",
+      "fr": "Fichier",
+      "it": "File"
+     },
+     "name": "file_name",
      "pflicht": false,
      "typ": "char",
      "ziel": ""
@@ -42408,6 +42872,361 @@
     }
    ],
    "modul": "l10n_ch_rent_index"
+  },
+  "l10n_ch.register.run": {
+   "abstrakt": true,
+   "beschreibung": {
+    "de": "Aktualisierung eines Schweizer Registers",
+    "en": "Update of a Swiss register",
+    "fr": "Mise à jour d’un registre suisse",
+    "it": "Aggiornamento di un registro svizzero"
+   },
+   "erbt": [],
+   "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Nicht mehr gültig",
+      "en": "No longer valid",
+      "fr": "Plus valable",
+      "it": "Non più valido"
+     },
+     "name": "count_archived",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Neu",
+      "en": "New",
+      "fr": "Nouveaux",
+      "it": "Nuovi"
+     },
+     "name": "count_created",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Wieder gültig",
+      "en": "Valid again",
+      "fr": "De nouveau valables",
+      "it": "Di nuovo validi"
+     },
+     "name": "count_reactivated",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gelesen",
+      "en": "Read",
+      "fr": "Lues",
+      "it": "Lette"
+     },
+     "name": "count_read",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Unverändert",
+      "en": "Unchanged",
+      "fr": "Inchangés",
+      "it": "Invariati"
+     },
+     "name": "count_unchanged",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Geändert",
+      "en": "Changed",
+      "fr": "Modifiés",
+      "it": "Modificati"
+     },
+     "name": "count_updated",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Datenstand",
+      "en": "Data as of",
+      "fr": "État des données au",
+      "it": "Stato dei dati al"
+     },
+     "name": "data_date",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "SHA-256",
+      "en": "SHA-256",
+      "fr": "SHA-256",
+      "it": "SHA-256"
+     },
+     "name": "file_hash",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Datei",
+      "en": "File",
+      "fr": "Fichier",
+      "it": "File"
+     },
+     "name": "file_name",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Bytes",
+      "en": "Bytes",
+      "fr": "Octets",
+      "it": "Byte"
+     },
+     "name": "file_size",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Beendet",
+      "en": "Finished",
+      "fr": "Terminé le",
+      "it": "Terminato"
+     },
+     "name": "finished_at",
+     "pflicht": false,
+     "typ": "datetime",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Meldung",
+      "en": "Message",
+      "fr": "Message",
+      "it": "Messaggio"
+     },
+     "name": "message",
+     "pflicht": false,
+     "typ": "text",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Quelle",
+      "en": "Source",
+      "fr": "Source",
+      "it": "Fonte"
+     },
+     "name": "source_url",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gestartet",
+      "en": "Started",
+      "fr": "Démarrée",
+      "it": "Avviato"
+     },
+     "name": "started_at",
+     "pflicht": true,
+     "typ": "datetime",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Status",
+      "en": "State",
+      "fr": "Statut",
+      "it": "Stato"
+     },
+     "name": "state",
+     "pflicht": true,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Auslöser",
+      "en": "Trigger",
+      "fr": "Déclencheur",
+      "it": "Attivazione"
+     },
+     "name": "trigger",
+     "pflicht": true,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gleiche Datei wie letztes Mal",
+      "en": "Same file as last time",
+      "fr": "Même fichier que la dernière fois",
+      "it": "Stesso file dell'ultima volta"
+     },
+     "name": "unchanged_file",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gestartet von",
+      "en": "Started by",
+      "fr": "Démarrée par",
+      "it": "Avviato da"
+     },
+     "name": "user_id",
+     "pflicht": false,
+     "typ": "many2one",
+     "ziel": "res.users"
+    }
+   ],
+   "modul": "l10n_ch_register"
   },
   "l10n_ch.residence.permit": {
    "abstrakt": false,
@@ -43227,7 +44046,7 @@
      "ziel": "l10n_ch.municipality"
     }
    ],
-   "modul": "l10n_ch_locality"
+   "modul": "atrion_master_data, l10n_ch_locality"
   },
   "res.partner": {
    "abstrakt": false,
@@ -43270,6 +44089,25 @@
      "pflicht": false,
      "typ": "boolean",
      "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Firma der angezeigten Adresse",
+      "en": "Company of the address shown",
+      "fr": "Entreprise de l'adresse affichée",
+      "it": "Azienda dell'indirizzo mostrato"
+     },
+     "name": "atrion_address_company_id",
+     "pflicht": false,
+     "typ": "many2one",
+     "ziel": "res.partner"
     },
     {
      "gespeichert": true,
@@ -43369,16 +44207,16 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Contacts of the same name that atrion knows already, shown while a new contact is entered.",
+      "de": "Kontakte mit demselben Namen, die atrion schon kennt; sie erscheinen, während ein neuer Kontakt erfasst wird.",
       "en": "Contacts of the same name that atrion knows already, shown while a new contact is entered.",
-      "fr": "Contacts of the same name that atrion knows already, shown while a new contact is entered.",
-      "it": "Contacts of the same name that atrion knows already, shown while a new contact is entered."
+      "fr": "Contacts du même nom déjà connus d'atrion, affichés pendant la saisie d'un nouveau contact.",
+      "it": "Contatti con lo stesso nome già presenti in atrion, mostrati mentre si inserisce un nuovo contatto."
      },
      "label": {
-      "de": "Possible duplicates",
+      "de": "Mögliche Dubletten",
       "en": "Possible duplicates",
-      "fr": "Possible duplicates",
-      "it": "Possible duplicates"
+      "fr": "Doublons possibles",
+      "it": "Possibili doppioni"
      },
      "name": "atrion_duplicate_hint",
      "pflicht": false,
@@ -44602,7 +45440,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_base, atrion_contracts, atrion_documents, atrion_inbox, atrion_mandates, atrion_parties, atrion_privacy, atrion_properties, atrion_quality, l10n_ch_address, l10n_ch_company, l10n_ch_locality, l10n_ch_person, l10n_ch_zefix, partner_company_manual"
+   "modul": "atrion_base, atrion_contracts, atrion_documents, atrion_inbox, atrion_kai, atrion_mandates, atrion_parties, atrion_privacy, atrion_properties, atrion_quality, audit_trail, l10n_ch_address, l10n_ch_company, l10n_ch_locality, l10n_ch_person, l10n_ch_zefix, partner_company_manual"
   },
   "res.partner.bank": {
    "abstrakt": false,
@@ -45073,10 +45911,10 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "Ein atrion User sieht nur die Mandate dieser Verwaltungen.",
+      "de": "Die Verwaltungen, denen die Teams der Person zugeordnet sind: Ein atrion User sieht deren Mandate.",
       "en": "The management units the teams of the user are attached to: an atrion User sees their mandates.",
-      "fr": "Un atrion User ne voit que les mandats de ces gérances.",
-      "it": "Un atrion User vede solo i mandati di queste amministrazioni."
+      "fr": "Les gérances auxquelles les équipes de la personne sont attribuées : un atrion User voit leurs mandats.",
+      "it": "Le amministrazioni a cui sono assegnati i team della persona: un atrion User ne vede i mandati."
      },
      "label": {
       "de": "Verwaltungen",
@@ -45117,10 +45955,10 @@
       "it": ""
      },
      "label": {
-      "de": "Teams and roles",
+      "de": "Teams und Rollen",
       "en": "Teams and roles",
-      "fr": "Teams and roles",
-      "it": "Teams and roles"
+      "fr": "Équipes et rôles",
+      "it": "Team e ruoli"
      },
      "name": "atrion_team_member_ids",
      "pflicht": false,
@@ -45205,6 +46043,7 @@
   "commit": "99cf0d9f1cbfce62c302318adf7f22fb7702e0ed+local",
   "module": {
    "atrion": [
+    "atrion_accounting",
     "atrion_base",
     "atrion_contracts",
     "atrion_mandates",
@@ -45217,6 +46056,8 @@
    "atrion_accounting": [
     "account_bank_statement_extract",
     "account_invoice_extract",
+    "account_iso20022",
+    "accountant",
     "atrion_mandates",
     "l10n_ch_reports"
    ],
@@ -45233,7 +46074,9 @@
     "audit_trail",
     "l10n_ch",
     "l10n_ch_person",
-    "mail"
+    "mail",
+    "rpc",
+    "web_enterprise"
    ],
    "atrion_contracts": [
     "atrion_properties"
@@ -45314,6 +46157,7 @@
    ],
    "atrion_setup": [
     "atrion",
+    "atrion_ai",
     "atrion_api",
     "atrion_precheck",
     "auth_password_policy",
@@ -45348,7 +46192,7 @@
     "contacts"
    ],
    "l10n_ch_gwr": [
-    "base"
+    "l10n_ch_register"
    ],
    "l10n_ch_locality": [
     "base_address_extended",

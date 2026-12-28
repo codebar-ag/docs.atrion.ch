@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Creates up to 500 target rents in one go, all or none, e.g."
+description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Creates up to 500 target rents in one go, all or none, e.g. those of a property or of …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

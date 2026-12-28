@@ -163,6 +163,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
+| `atrion_address_company_id` | → `res.partner` |  | Company of the address shown *(computed)* |
 | `atrion_anonymised_on` | datetime |  | Anonymised on: The personal data of this contact were erased for good. |
 | `atrion_chosen_mandate` | boolean |  | In the chosen mandates: Belongs to a mandate ticked in the company switcher; with none ticked, every record. *(computed)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Further communication: Phone numbers, email addresses and websites beyond the main ones of the contact. |
@@ -331,7 +332,7 @@ atrion: team. Module `atrion_base`, inherits `atrion.archive.mixin`, `atrion.imp
 | `code` | char |  | Code: Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
 | `email` | char |  | E-mail |
 | `management_unit_ids` | ⇄ `atrion.management.unit` |  | Management units: The team works for every mandate of these management units. |
-| `mandate_count` | integer |  | Number of mandates *(computed)* |
+| `mandate_count` | integer |  | Number of mandates: The mandates the team is attached to, directly or through a management unit. *(computed)* |
 | `mandate_ids` | ⇄ `atrion.mandate` |  | Mandates: The mandates the team is attached to directly. |
 | `member_ids` | ⇇ `atrion.team.member` |  | Members |
 | `name` | char | yes | Name |
@@ -770,14 +771,14 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `family_home` | boolean |  | Family home: Home of a family: a termination needs the consent of both spouses or partners and is served to each of them (Art. 266m and 266n OR). |
 | `furnished_room` | boolean |  | Furnished room: A furnished room let by itself: two weeks' notice are enough (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Guarantees |
+| `initial_form_checksum` | char |  | Checksum of the filled form: Tells whether the lease still is what the form says. |
 | `initial_form_document_id` | → `documents.document` |  | Filed form *(computed)* |
 | `initial_form_first_letting` | boolean |  | First letting: The unit was never let before: there is no previous rent. |
-| `initial_form_gross` | monetary |  | Gross rent on the form |
+| `initial_form_handed_over_id` | → `documents.document` |  | Form handed over: A form filed later has to be handed over too. |
 | `initial_form_handed_over_on` | date |  | Handed over on: Day the tenants received the official form: when they take over the unit at the latest. |
 | `initial_form_improvements` | boolean |  | Increase for improvements: The rent rises because of improvements that add value. |
 | `initial_form_increase_reason` | text |  | Reason for the increase: Required when the initial rent is higher than the previous one, and for a first letting. In the language of the form. |
 | `initial_form_late` | boolean |  | Handed over too late *(computed)* |
-| `initial_form_net` | monetary |  | Net rent on the form |
 | `initial_form_previous_advance` | monetary |  | Previous ancillary costs on account |
 | `initial_form_previous_cost_level` | date |  | Cost level of the previous rent: Cost increases are settled until this day. |
 | `initial_form_previous_flat` | monetary |  | Previous ancillary costs at a flat rate |
@@ -789,7 +790,7 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `initial_form_previous_until` | date |  | Previous rent until |
 | `initial_form_reason` | selection |  | Why it is to be checked *(computed)* |
 | `initial_form_reservations` | text |  | Reservations: For later increases, from the previous lease or the last adjustment. |
-| `initial_form_state` | selection |  | Official form: Official form for the initial rent (Art. 270 para. 2 CO). Outdated: the initial rent differs from the one on the filed form. *(computed)* |
+| `initial_form_state` | selection |  | Official form: Official form for the initial rent (Art. 270 para. 2 CO). Outdated: the lease is no longer what the filed form says, for example the rent, the start or a tenant. *(computed)* |
 | `initial_form_subsidies` | selection |  | Subsidies for improvements: Only when the rent rises because of improvements that add value: whether public subsidies were received. |
 | `invoice_address` | text |  | Address for invoices *(computed)* |
 | `invoice_contact_for_id` | → `atrion.party` |  | Contact for invoices given for: The tenant the contact was chosen for: a later tenant does not take it over. |
@@ -998,6 +999,7 @@ atrion: guarantee of a lease. Module `atrion_contracts`, inherits `atrion.import
 | `date_start` | date | yes | Valid from |
 | `end_reason_id` | → `atrion.master.guarantee.end.reason` |  | End reason |
 | `is_current` | boolean |  | Current: Holds today. *(computed)* |
+| `is_ended` | boolean |  | Ended: Its last day has passed. *(computed)* |
 | `lease_id` | → `atrion.lease` | yes | Lease |
 | `note` | char |  | Note |
 | `party_id` | → `atrion.party` | yes | Guarantor: The person, company or community that vouches for the tenant; not the tenant. |
@@ -1196,7 +1198,7 @@ The files themselves are in Odoo's `documents.document`. atrion adds the documen
 
 ### atrion.document.type
 
-atrion: document type. Module `atrion_documents`, inherits `atrion.master.locked.mixin`.
+atrion: document type. Module `atrion_documents, atrion_inbox`, inherits `atrion.master.locked.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -1348,7 +1350,7 @@ A request of a data subject: information or erasure, with deadline, identity che
 
 ### atrion.privacy.request
 
-atrion: request of a data subject. Module `atrion_privacy`, inherits `atrion.archive.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: request of a data subject. Module `atrion_privacy`, inherits `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -1507,7 +1509,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 ### l10n_ch.locality.run
 
-Update of the Swiss localities or municipalities. Module `l10n_ch_locality`.
+Update of the Swiss localities or municipalities. Module `l10n_ch_locality`, inherits `l10n_ch.register.run`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -1579,7 +1581,7 @@ Swiss bank master entry (IID). Module `l10n_ch_bank_master`.
 
 ### l10n_ch.bank.run
 
-Update of the Swiss bank master. Module `l10n_ch_bank_master`.
+Update of the Swiss bank master. Module `l10n_ch_bank_master`, inherits `l10n_ch.register.run`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -1597,7 +1599,6 @@ Update of the Swiss bank master. Module `l10n_ch_bank_master`.
 | `file_size` | integer |  | Bytes |
 | `finished_at` | datetime |  | Finished |
 | `message` | text |  | Message |
-| `register` | selection | yes | Register |
 | `source_url` | char |  | Source |
 | `started_at` | datetime | yes | Started |
 | `state` | selection | yes | State |
@@ -1751,11 +1752,12 @@ All other models, by module and name: relations, inbox, accounting, AI, Kai, qua
 
 ### atrion.ai.closing
 
-atrion: monthly receipt of the AI usage. Module `atrion_ai`, inherits `atrion.history.mixin`.
+atrion: monthly receipt of the AI usage. Module `atrion_ai`, inherits `atrion.public.id.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `amount` | float |  | Amount CHF |
+| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `cache_tokens` | integer |  | Of these from the cache |
 | `calls` | integer |  | Calls |
@@ -1795,11 +1797,12 @@ atrion: line of a monthly receipt of the AI usage. Module `atrion_ai`, inherits 
 
 ### atrion.ai.price
 
-atrion: price of an AI model. Module `atrion_ai`, inherits `atrion.history.mixin`.
+atrion: price of an AI model. Module `atrion_ai`, inherits `atrion.public.id.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
+| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `cache_read_price` | float |  | Read from the cache |
 | `cache_write_price` | float |  | Written to the cache |
@@ -1810,6 +1813,8 @@ atrion: price of an AI model. Module `atrion_ai`, inherits `atrion.history.mixin
 | `charged_page` | float |  | 1,000 pages CHF *(computed)* |
 | `chf_rate` | float | yes | Rate to CHF: What one unit of the currency costs in CHF. |
 | `currency` | selection | yes | Currency |
+| `date_end` | date |  | Valid until *(computed)* |
+| `date_start` | date | yes | Valid from |
 | `input_price` | float |  | Input |
 | `markup_percent` | float | yes | Markup (%): Added to the price of the provider. |
 | `model` | char | yes | Model |
@@ -1817,16 +1822,15 @@ atrion: price of an AI model. Module `atrion_ai`, inherits `atrion.history.mixin
 | `page_price` | float |  | 1,000 pages: For a model that reads documents and charges per page. |
 | `provider_id` | → `atrion.ai.provider` | yes | Provider |
 | `used` | boolean |  | Used *(computed)* |
-| `valid_from` | date | yes | Valid from |
-| `valid_until` | date |  | Valid until *(computed)* |
 
 
 ### atrion.ai.provider.model
 
-atrion: model of an AI provider. Module `atrion_ai`, inherits `atrion.history.mixin`.
+atrion: model of an AI provider. Module `atrion_ai`, inherits `atrion.public.id.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `category` | selection | yes | Category: Told from the name; correct it where it is wrong. |
 | `listed` | boolean |  | Offered: The provider named the model at its last check. |
@@ -1835,6 +1839,16 @@ atrion: model of an AI provider. Module `atrion_ai`, inherits `atrion.history.mi
 | `reasoning` | selection |  | Takes a reasoning effort: Empty: told from the name of the model. |
 | `token_parameter` | selection |  | Limit of the answer: What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one. |
 | `web_search` | selection |  | Searches the internet: Empty: told from the name of the model. |
+| `withdrawn` | boolean |  | No longer offered: The provider named the model before, but not at its last check. |
+
+
+### atrion.ai.reservation
+
+atrion: AI call under way. Module `atrion_ai`.
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `use_id` | → `atrion.ai.use` | yes | Use |
 
 
 ### atrion.ai.secret
@@ -1863,10 +1877,10 @@ atrion: AI token usage. Module `atrion_ai`, inherits `atrion.public.id.mixin`.
 | `chf_rate` | float |  | Rate to CHF |
 | `client` | char |  | API client |
 | `content_removed` | boolean |  | Content removed |
-| `content_until` | datetime |  | Content kept until: Question, answer and error are emptied then; the counts stay. |
+| `content_until` | datetime |  | Content kept until: Question, answer, error and what the call was about are emptied then; the counts stay. |
 | `cost` | float |  | Costs CHF: Fixed at the call, with the markup of that day; a later price does not change it. |
 | `cost_state` | selection |  | Costs: No price: the price list has none for the provider, model and day. |
-| `day` | date |  | Billing day: Day of the call in Switzerland. A call reported after its month was closed counts in the next open month. |
+| `day` | date |  | Billing day: Day of the call in Switzerland. A call logged after its month was closed counts in the next open month. |
 | `duration_ms` | integer |  | Duration (ms) |
 | `error` | text |  | Error |
 | `input_tokens` | integer |  | Input tokens |
@@ -1903,7 +1917,9 @@ atrion: AI use. Module `atrion_ai`, inherits `atrion.public.id.mixin`, `mail.act
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `by_atrion` | boolean |  | Asked by atrion: atrion asks by itself; for the other uses a client gives the question. |
 | `code` | char | yes | Code |
-| `daily_limit` | integer |  | Calls per day: atrion asks the provider at most this often a day; 0: never. |
+| `daily_limit` | integer |  | Calls per day: atrion asks the provider at most this often a day; 0: never. A day is one in Switzerland. |
+| `daily_pages` | integer |  | Pages per day: After so many pages a provider read atrion sends no more that day. 0: no limit. |
+| `daily_tokens` | integer |  | Tokens per day: After so many tokens of questions and answers atrion asks no more that day; calls under way are finished. 0: no limit. |
 | `description` | text |  | Description |
 | `effective_model` | char |  | Model used *(computed)* |
 | `effective_provider_id` | → `atrion.ai.provider` |  | Provider used: The chosen provider, else the first active, reachable provider that fits the kind and, for personal data, may receive it. A use in which atrion asks itself has only the chosen one. *(computed)* |
@@ -2053,6 +2069,33 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `is_atrion` | boolean |  | Document of atrion |
 
 
+### atrion.setting
+
+atrion: setting. Module `atrion_documents, atrion_settings`, inherits `atrion.public.id.mixin`.
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
+| `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `category` | char | yes | Category |
+| `default` | char |  | Default: Applies while no value is set. |
+| `description` | char |  | Description: What the setting does. |
+| `is_set` | boolean |  | Value set: Whether the instance has a value of its own; otherwise the default applies. *(computed)* |
+| `key` | char | yes | Key: Fixed name of the setting, <area>.<name>. |
+| `maximum` | char |  | Maximum |
+| `minimum` | char |  | Minimum |
+| `name` | char | yes | Name |
+| `per_mandate` | boolean |  | Own value per mandate: Whether a mandate may have its own value. |
+| `sequence` | integer |  | Sequence |
+| `sequence_id` | → `ir.sequence` |  | Number sequence |
+| `stored_value` | char |  | Stored value |
+| `type` | selection | yes | Type: What kind of value it takes. |
+| `value_boolean` | boolean |  | Yes *(computed)* |
+| `value_display` | char |  | Value *(computed)* |
+| `value_ids` | ⇇ `atrion.setting.value` |  | Values of the mandates |
+| `value_text` | char |  | Text *(computed)* |
+
+
 ### atrion.inbox.entry
 
 atrion: document in the inbox. Module `atrion_inbox`, inherits `atrion.public.id.mixin`.
@@ -2060,6 +2103,8 @@ atrion: document in the inbox. Module `atrion_inbox`, inherits `atrion.public.id
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `active` | boolean |  | Active |
+| `again_count` | integer |  | Times read again that day |
+| `again_on` | date |  | Read again on: The last day a person asked for it. |
 | `ai_model` | char |  | Recognised by: Model of the AI provider. |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `attempts` | integer |  | Attempts |
@@ -2071,6 +2116,7 @@ atrion: document in the inbox. Module `atrion_inbox`, inherits `atrion.public.id
 | `document_id` | → `documents.document` | yes | Document |
 | `document_type_id` | → `atrion.document.type` |  | Document type |
 | `duplicate_id` | → `documents.document` |  | Same file as |
+| `erased` | boolean |  | Data erased: The data of an anonymised person were erased from it: it is not read again. |
 | `error` | char |  | Error |
 | `file_name` | char | yes | Original file: Name of the file as it came in. |
 | `filed_at` | datetime |  | Filed at |
@@ -2097,6 +2143,7 @@ atrion: document in the inbox. Module `atrion_inbox`, inherits `atrion.public.id
 | `sender_email` | char |  | Sent by |
 | `sender_id` | → `atrion.party` |  | Sender |
 | `source` | selection | yes | Came by |
+| `starts` | integer |  | Starts of the step: How often the step was started without coming to an end. |
 | `state` | selection | yes | State of the work |
 | `status` | selection |  | Status |
 | `step` | selection |  | Step |
@@ -2163,6 +2210,7 @@ atrion: Kai. Module `atrion_kai`, inherits `atrion.history.mixin`.
 | `documents` | boolean |  | Documents: Kai finds documents and reads their text, with the rights of the person who asks. The text goes to the AI provider. |
 | `embedding_model` | char |  | Embedding model: The model in the file that turns a question into numbers, with the start of its revision. *(computed)* |
 | `file_format` | char |  | Format *(computed)* |
+| `file_id` | integer |  | File *(computed)* |
 | `has_previous` | boolean |  | Previous file kept *(computed)* |
 | `inbox` | boolean |  | Inbox and e-mails: Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox. The text goes to the AI provider. |
 | `mcp` | boolean |  | Kai over MCP |
@@ -2182,6 +2230,7 @@ atrion: answer of Kai. Module `atrion_kai`, inherits `atrion.public.id.mixin`.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `answer` | json |  | Answer: Blocks of text, each with the numbers of its sources. |
+| `answer_text` | text |  | Answer as text *(computed)* |
 | `asked_in` | json |  | Asked in: Language, time zone and companies of the page. |
 | `asked_on` | datetime | yes | Asked on |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
@@ -2356,7 +2405,7 @@ atrion: data check. Module `atrion_quality`, inherits `atrion.public.id.mixin`.
 |---|---|---|---|
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
-| `batch_size` | integer |  | Records per run: For checks that ask a register online: how many records one run checks. The next run goes on where the last one stopped. |
+| `batch_size` | integer |  | Records per run: For checks that ask a register online: how many records are checked before the findings are saved. The run goes on while it has time, the next one from there. |
 | `category` | selection |  | Category |
 | `code` | char | yes | Code |
 | `cursor` | integer |  | Last record checked: Where the next run goes on, for checks that run in parts. |
@@ -2387,49 +2436,24 @@ atrion: finding of a data check. Module `atrion_quality`, inherits `atrion.chose
 | `category` | selection |  | Category |
 | `check_id` | → `atrion.quality.check` | yes | Check |
 | `company_id` | → `res.company` |  | Company |
-| `details` | char |  | Current value |
+| `details` | char |  | Stored current value |
+| `details_shown` | char |  | Current value *(computed)* |
 | `done_at` | datetime |  | Done |
 | `first_found_at` | datetime |  | Found |
 | `last_found_at` | datetime |  | Last found |
 | `mandate_id` | → `atrion.mandate` |  | Mandate |
 | `next_step` | selection |  | Next step |
+| `personal` | boolean |  | Protected personal data |
 | `problem` | selection | yes | Problem |
 | `record_name` | char |  | Record |
 | `res_id` | many2one_reference | yes | Record ID |
 | `res_model` | char | yes | Model |
 | `state` | selection | yes | Status |
-| `suggestion` | char |  | Proposal |
+| `suggestion` | char |  | Stored proposal |
 | `suggestion_data` | json |  | Proposal data |
+| `suggestion_shown` | char |  | Proposal *(computed)* |
+| `translations` | json |  | Texts in every language |
 | `without_egid` | boolean |  | Building without EGID *(computed)* |
-
-
-### atrion.setting
-
-atrion: setting. Module `atrion_settings`, inherits `atrion.public.id.mixin`.
-
-| Field | Type | Required | Meaning |
-|---|---|---|---|
-| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
-| `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
-| `category` | char | yes | Category |
-| `default` | char |  | Default: Applies while no value is set. |
-| `description` | char |  | Description: What the setting does. |
-| `is_set` | boolean |  | Value set: Whether the instance has a value of its own; otherwise the default applies. *(computed)* |
-| `key` | char | yes | Key: Fixed name of the setting, <area>.<name>. |
-| `maximum` | char |  | Maximum |
-| `minimum` | char |  | Minimum |
-| `name` | char | yes | Name |
-| `per_mandate` | boolean |  | Own value per mandate: Whether a mandate may have its own value. |
-| `sequence` | integer |  | Sequence |
-| `sequence_id` | → `ir.sequence` |  | Number sequence |
-| `stored_value` | char |  | Stored value |
-| `type` | selection | yes | Type: What kind of value it takes. |
-| `value_boolean` | boolean |  | Yes *(computed)* |
-| `value_decimal` | float |  | Decimal number *(computed)* |
-| `value_display` | char |  | Value *(computed)* |
-| `value_ids` | ⇇ `atrion.setting.value` |  | Values of the mandates |
-| `value_integer` | integer |  | Whole number *(computed)* |
-| `value_text` | char |  | Text *(computed)* |
 
 
 ### atrion.setting.value
@@ -2464,6 +2488,7 @@ House number of Swiss Post. Module `l10n_ch_locality`.
 |---|---|---|---|
 | `building_names` | text |  | Building names: One per line. |
 | `hauskey` | integer | yes | House key |
+| `missing_since` | date |  | Missing since: The next file without it deletes it. |
 | `number` | char |  | Number: With its suffix, such as 12a; empty when the street has none. |
 | `official` | boolean |  | Official: Number of the official cadastral survey. |
 | `street_id` | → `l10n_ch.post.street` | yes | Street |
@@ -2502,12 +2527,13 @@ Street or building name of Swiss Post. Module `l10n_ch_locality`.
 | `house_ids` | ⇇ `l10n_ch.post.house` |  | House numbers |
 | `kind` | selection | yes | Kind |
 | `locality` | char |  | Locality *(computed)* |
+| `missing_since` | date |  | Missing since: The next file without it deletes it. |
 | `name` | char | yes | Name |
 | `official` | boolean |  | Official: Name of the official cadastral survey. |
 | `other_names` | text |  | Other names: One per line. |
 | `postcode_id` | → `l10n_ch.post.postcode` | yes | Postcode of Swiss Post |
 | `short_name` | char |  | Short name |
-| `strid` | integer | yes | STRID |
+| `strid` | integer | yes | STRID: Key of the street at Swiss Post. |
 | `zip` | char | yes | Postcode |
 
 
@@ -2554,17 +2580,20 @@ Swiss consumer price index. Module `l10n_ch_rent_index`.
 
 ### l10n_ch.price.index.run
 
-Update of the Swiss consumer price index. Module `l10n_ch_rent_index`.
+Update of the Swiss consumer price index. Module `l10n_ch_rent_index`, inherits `l10n_ch.register.run`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `count_archived` | integer |  | No longer valid |
 | `count_created` | integer |  | New |
 | `count_kept` | integer |  | Kept as entered by hand |
+| `count_reactivated` | integer |  | Valid again |
 | `count_read` | integer |  | Read |
 | `count_unchanged` | integer |  | Unchanged |
 | `count_updated` | integer |  | Changed |
 | `data_date` | date |  | Data as of |
 | `file_hash` | char |  | SHA-256 |
+| `file_name` | char |  | File |
 | `file_size` | integer |  | Bytes |
 | `finished_at` | datetime |  | Finished |
 | `message` | text |  | Message |

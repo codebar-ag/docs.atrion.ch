@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_link (POST /documents/{id}/link): Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B."
+description: "atrion API document_link (POST /documents/{id}/link): Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B. die Hausordnung einer …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

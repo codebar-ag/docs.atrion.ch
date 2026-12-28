@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_link (POST /documents/{id}/link): Links a document to further records of its mandate, e.g."
+description: "atrion API document_link (POST /documents/{id}/link): Links a document to further records of its mandate, e.g. the house rules of a property to a unit."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

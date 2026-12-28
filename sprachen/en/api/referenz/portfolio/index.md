@@ -25,7 +25,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 [**building_archive** `POST /buildings/{id}/archive` Archives a building.](building_archive.md)
 [**building_gwr_lookup** `POST /buildings/{id}/gwr_lookup` Looks a building up in the federal register of buildings and dwellings (GWR): by its EGID when set, else by street, number and postcode.](building_gwr_lookup.md)
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number.](unit_gwr_suggest.md)
-[**unit_create_many** `POST /op/unit.create_many` Creates up to 500 units in one go, all or none, e.g.](unit_create_many.md)
+[**unit_create_many** `POST /op/unit.create_many` Creates up to 500 units in one go, all or none, e.g. a new building with its apartments and parking spaces.](unit_create_many.md)
 [**unit_search** `GET /units` Searches units by filter, free text and sort.](unit_search.md)
 [**unit_create** `POST /units` Creates a unit.](unit_create.md)
 [**unit_read** `GET /units/{id}` Reads one unit by its id with all fields the API shows.](unit_read.md)

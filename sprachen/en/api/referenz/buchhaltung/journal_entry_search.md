@@ -27,4 +27,4 @@ Searches journal entries by filter, free text and sort. Returns one page and a c
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `mandate` | query |  | Only the books of the mandate with this id. |
 
-**Filters:** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[due_date]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[date_due]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`. Operators as `filter[field][operator]`, several values separated by commas.

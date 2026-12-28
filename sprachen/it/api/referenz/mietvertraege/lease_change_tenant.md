@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Il contratto attivo passa a un altro conduttore da un certo giorno, per es."
+description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Il contratto attivo passa a un altro conduttore da un certo giorno, per es. da una coppia …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

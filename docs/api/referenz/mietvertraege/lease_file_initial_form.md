@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Füllt das amtliche Formular für den Anfangsmietzins aus (Art."
+description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Füllt das amtliche Formular für den Anfangsmietzins aus (Art. 270 Abs. 2 OR), das …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

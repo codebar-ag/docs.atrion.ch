@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_read_again (POST /documents/{id}/read_again): Relit le texte d'un document, en quelques minutes en arrière-plan."
+description: "atrion API document_read_again (POST /documents/{id}/read_again): Relit le texte d'un document, en quelques minutes en arrière-plan, p. ex. après une panne …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

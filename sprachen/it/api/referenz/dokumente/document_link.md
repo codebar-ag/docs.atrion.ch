@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_link (POST /documents/{id}/link): Collega un documento ad altri record del suo mandato, per es."
+description: "atrion API document_link (POST /documents/{id}/link): Collega un documento ad altri record del suo mandato, per es. il regolamento della casa di un immobile …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_text (POST /documents/{id}/text): Reads the text of a document, e.g."
+description: "atrion API document_text (POST /documents/{id}/text): Reads the text of a document, e.g. of a PDF, in parts of 8000 characters."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

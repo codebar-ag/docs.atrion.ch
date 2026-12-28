@@ -13,7 +13,7 @@ Eseguire i controlli dei dati e leggere, accettare o scartare i loro risultati. 
 | `quality_check_run` | scrittura | atrion Administrator | Esegue un controllo dei dati, anche disattivato. ([REST](../../api/referenz/datenqualitaet/quality_check_run.md)) |
 | `quality_check_search` | lettura | atrion Administrator | Cerca i controlli dei dati per filtro, testo libero e ordinamento. ([REST](../../api/referenz/datenqualitaet/quality_check_search.md)) |
 | `quality_check_update` | scrittura | atrion Administrator | Modifica campi del controllo dei dati. ([REST](../../api/referenz/datenqualitaet/quality_check_update.md)) |
-| `quality_finding_apply` | scrittura | atrion User | Accetta la proposta di un risultato il cui next_step è apply. ([REST](../../api/referenz/datenqualitaet/quality_finding_apply.md)) |
+| `quality_finding_apply` | scrittura | atrion User | Accetta la proposta di un risultato il cui next_step è apply, tramite l'operazione che userebbe una persona (per es. contact.update), e chiude il risultato. ([REST](../../api/referenz/datenqualitaet/quality_finding_apply.md)) |
 | `quality_finding_ignore` | scrittura | atrion User | Ignora un risultato attivo: resta fuori dall'elenco aperto, anche se un'esecuzione successiva lo ritrova. ([REST](../../api/referenz/datenqualitaet/quality_finding_ignore.md)) |
 | `quality_finding_read` | lettura | atrion User | Legge un risultato di un controllo dei dati tramite il suo id, con tutti i campi mostrati dall'API. ([REST](../../api/referenz/datenqualitaet/quality_finding_read.md)) |
 | `quality_finding_reopen` | scrittura | atrion User | Riattiva un risultato scartato. ([REST](../../api/referenz/datenqualitaet/quality_finding_reopen.md)) |

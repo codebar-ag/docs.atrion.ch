@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Compila il modulo ufficiale per la pigione iniziale (art."
+description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Compila il modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO) valido il …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

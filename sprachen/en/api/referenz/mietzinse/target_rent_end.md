@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_end (POST /target_rents/{id}/end): Ends a target rent without a new one, e.g."
+description: "atrion API target_rent_end (POST /target_rents/{id}/end): Ends a target rent without a new one, e.g. when the unit is used by its owner."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

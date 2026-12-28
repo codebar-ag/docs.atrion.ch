@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_end (POST /target_rents/{id}/end): Beendet einen Soll-Mietzins ohne neuen, z. B."
+description: "atrion API target_rent_end (POST /target_rents/{id}/end): Beendet einen Soll-Mietzins ohne neuen, z. B. wenn die Eigentümerschaft das Objekt selbst nutzt."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

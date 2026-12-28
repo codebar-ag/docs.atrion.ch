@@ -25,7 +25,7 @@ Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleic
 [**building_archive** `POST /buildings/{id}/archive` Archiviert ein Gebäude.](building_archive.md)
 [**building_gwr_lookup** `POST /buildings/{id}/gwr_lookup` Sucht ein Gebäude im eidgenössischen Gebäude- und Wohnungsregister (GWR): nach seiner EGID, wenn gesetzt, sonst nach Strasse, Nummer und Postleitzahl.](building_gwr_lookup.md)
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Schlägt die EWID der Objekte eines Gebäudes vor, deren Art eine EWID hat und die noch keine haben: Die Wohnungen des GWR zur EGID des Gebäudes werden mit jedem Objekt nach Stockwerk, Zimmern, Fläche (±5 %) und Wohnungsnummer verglichen.](unit_gwr_suggest.md)
-[**unit_create_many** `POST /op/unit.create_many` Legt bis zu 500 Objekte auf einmal an, alle oder keines, z. B.](unit_create_many.md)
+[**unit_create_many** `POST /op/unit.create_many` Legt bis zu 500 Objekte auf einmal an, alle oder keines, z. B. ein neues Gebäude mit seinen Wohnungen und Parkplätzen.](unit_create_many.md)
 [**unit_search** `GET /units` Sucht Objekte nach Filter, Freitext und Sortierung.](unit_search.md)
 [**unit_create** `POST /units` Legt ein Objekt an.](unit_create.md)
 [**unit_read** `GET /units/{id}` Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt.](unit_read.md)

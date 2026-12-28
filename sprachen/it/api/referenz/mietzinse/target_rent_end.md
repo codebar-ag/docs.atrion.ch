@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_end (POST /target_rents/{id}/end): Termina una pigione teorica senza crearne una nuova, per es."
+description: "atrion API target_rent_end (POST /target_rents/{id}/end): Termina una pigione teorica senza crearne una nuova, per es. quando il proprietario usa lui stesso …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

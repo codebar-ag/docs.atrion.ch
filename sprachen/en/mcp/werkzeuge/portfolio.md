@@ -29,7 +29,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 | `occupancy_split_vacancy` | writing | atrion User | Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. ([REST](../../api/referenz/portfolio/occupancy_split_vacancy.md)) |
 | `unit_archive` | writing | atrion Administrator | Archives a unit with its last day and a reason: its occupancy ends that day and its status is ended. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
 | `unit_create` | writing | atrion User | Creates a unit. ([REST](../../api/referenz/portfolio/unit_create.md)) |
-| `unit_create_many` | writing | atrion User | Creates up to 500 units in one go, all or none, e.g. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
+| `unit_create_many` | writing | atrion User | Creates up to 500 units in one go, all or none, e.g. a new building with its apartments and parking spaces. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
 | `unit_read` | reading | atrion User | Reads one unit by its id with all fields the API shows. ([REST](../../api/referenz/portfolio/unit_read.md)) |
 | `unit_search` | reading | atrion User | Searches units by filter, free text and sort. ([REST](../../api/referenz/portfolio/unit_search.md)) |
 | `unit_update` | writing | atrion User | Changes fields of a unit. ([REST](../../api/referenz/portfolio/unit_update.md)) |

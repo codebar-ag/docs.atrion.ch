@@ -25,7 +25,7 @@ Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il 
 [**building_archive** `POST /buildings/{id}/archive` Archivia un edificio.](building_archive.md)
 [**building_gwr_lookup** `POST /buildings/{id}/gwr_lookup` Cerca un edificio nel registro federale degli edifici e delle abitazioni (REA): tramite il suo EGID se impostato, altrimenti tramite via, numero e NPA.](building_gwr_lookup.md)
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Propone l'EWID degli oggetti di un edificio il cui tipo ha un EWID e che non ne hanno ancora uno: le abitazioni del REA per l'EGID dell'edificio sono confrontate con ogni oggetto per piano, locali, superficie (±5 %) e numero dell'abitazione.](unit_gwr_suggest.md)
-[**unit_create_many** `POST /op/unit.create_many` Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es.](unit_create_many.md)
+[**unit_create_many** `POST /op/unit.create_many` Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es. un nuovo edificio con i suoi appartamenti e posteggi.](unit_create_many.md)
 [**unit_search** `GET /units` Cerca gli oggetti per filtro, testo libero e ordinamento.](unit_search.md)
 [**unit_create** `POST /units` Crea un oggetto.](unit_create.md)
 [**unit_read** `GET /units/{id}` Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra.](unit_read.md)

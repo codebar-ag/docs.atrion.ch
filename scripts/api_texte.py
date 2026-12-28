@@ -290,7 +290,7 @@ MEHRZAHL = {
     "unit ownerships": "owner of a unit",
     "documents": "document", "document templates": "document template", "document types": "document type",
     "target rents": "target rent", "master rent components": "rent component",
-    "ai providers": "AI provider", "ai uses": "AI use", "ai models": "AI model", "ai prices": "AI price", "ai closings": "monthly receipt of the AI usage", "ai usages": "AI token usage",
+    "AI providers": "AI provider", "AI uses": "AI use", "AI models": "AI model", "AI prices": "AI price", "AI closings": "monthly receipt of the AI usage", "AI usages": "AI token usage",
     "document targets": "required document", "inbox entries": "inbox entry", "inbox rules": "inbox rule",
     "reference rates": "mortgage reference interest rate", "price indexes": "consumer price index (LIK)",
 }

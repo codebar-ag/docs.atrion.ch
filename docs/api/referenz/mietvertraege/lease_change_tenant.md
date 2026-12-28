@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Der aktive Mietvertrag geht ab einem Tag an eine andere Mietpartei über, z. B."
+description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Der aktive Mietvertrag geht ab einem Tag an eine andere Mietpartei über, z. B. nach einer …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

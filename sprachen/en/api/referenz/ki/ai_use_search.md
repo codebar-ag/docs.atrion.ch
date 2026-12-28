@@ -1,5 +1,5 @@
 ---
-description: "atrion API ai_use_search (GET /ai_uses): Searches ai uses by filter, free text and sort."
+description: "atrion API ai_use_search (GET /ai_uses): Searches AI uses by filter, free text and sort."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ai_use_search (GET /ai_uses): Searches ai uses by filte
 
 `GET /api/atrion/v1/ai_uses`
 
-Searches ai uses by filter, free text and sort. Returns one page and a cursor for the next.
+Searches AI uses by filter, free text and sort. Returns one page and a cursor for the next.
 
 | Property | Value |
 |---|---|

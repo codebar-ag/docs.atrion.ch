@@ -1245,7 +1245,7 @@ def kontakt_pflegen(a):
     zeile.locator("div[name=value] input").fill("+41 79 000 00 12"); a.ruhe(600)
     a.bild("kontakt-pflegen", 2, "kommunikation")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
-    p.locator("div[name=atrion_address_ids], .o_notebook").last.scroll_into_view_if_needed(); a.ruhe(800)
+    p.locator("div[name=child_ids]").last.scroll_into_view_if_needed(); a.ruhe(800)
     a.bild("kontakt-pflegen", 3, "adressen")
 
 

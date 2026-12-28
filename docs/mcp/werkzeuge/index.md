@@ -5,10 +5,10 @@ description: "Alle MCP-Werkzeuge von atrion nach Bereich, erzeugt aus der OpenAP
 
 # MCP-Werkzeuge
 
-atrion bietet 303 Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; die Felder stehen in der [API-Referenz](../../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. Mit einem Schlüssel «nur lesen» erscheinen nur die lesenden Werkzeuge.
+atrion bietet 304 Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; die Felder stehen in der [API-Referenz](../../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. Mit einem Schlüssel «nur lesen» erscheinen nur die lesenden Werkzeuge.
 
 <div class="atrion-karten" markdown>
-[**Mandate** 9 Werkzeuge. Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate.md)
+[**Mandate** 10 Werkzeuge. Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate.md)
 [**Parteien und Mitgliedschaften** 13 Werkzeuge. Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.](parteien.md)
 [**Kontakte, Adressen und Beziehungen** 26 Werkzeuge. Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihnen, zum Beispiel einer Beistandschaft.](kontakte.md)
 [**Verwaltungen, Teams und Benutzer** 20 Werkzeuge. Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Berechtigungen).](berechtigungen.md)
