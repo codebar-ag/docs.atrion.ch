@@ -22,7 +22,7 @@ description: "atrion API lease_update (PATCH /leases/{id}): Ändert Felder des M
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -43,14 +43,14 @@ description: "atrion API lease_update (PATCH /leases/{id}): Ändert Felder des M
 | `initial_form_first_letting` | boolean |  | Das Objekt war noch nie vermietet: Es gibt keinen bisherigen Mietzins. |
 | `initial_form_improvements` | boolean |  | Der Mietzins steigt wegen wertvermehrender Verbesserungen. |
 | `initial_form_increase_reason` | string |  | Pflicht, wenn der Anfangsmietzins höher ist als der bisherige, und bei einer Erstvermietung. In der Sprache des Formulars. |
-| `initial_form_previous_advance` | number |  | Bisherige Nebenkosten akonto in CHF pro Monat. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_cost_level` | date |  | Tag, bis zu dem Kostensteigerungen im bisherigen Mietzins ausgeglichen sind. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_flat` | number |  | Bisherige Nebenkosten pauschal in CHF pro Monat. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_index` | Wert: Id oder Code |  | Konsumentenpreisindex des bisherigen Mietzinses: Id von price_index. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_net` | number |  | Bisherige Nettomiete in CHF pro Monat; 0: nicht bekannt. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_rate` | number |  | Referenzzinssatz des bisherigen Mietzinses in Prozent; 0: nicht bekannt. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_since` | date |  | Erster Tag des bisherigen Mietzinses. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
-| `initial_form_previous_until` | date |  | Letzter Tag des bisherigen Mietzinses; Standard der Tag vor dem Mietvertrag. Nur verwendet, solange atrion keinen früheren Mietvertrag hat. |
+| `initial_form_previous_advance` | number |  | Bisherige Nebenkosten akonto in CHF pro Monat. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_cost_level` | date |  | Tag, bis zu dem Kostensteigerungen im bisherigen Mietzins ausgeglichen sind. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_flat` | number |  | Bisherige Nebenkosten pauschal in CHF pro Monat. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_index` | Wert: Id oder Code |  | Konsumentenpreisindex des bisherigen Mietzinses: Id von price_index. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_net` | number |  | Bisherige Nettomiete in CHF pro Monat; 0: nicht bekannt. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_rate` | number |  | Referenzzinssatz des bisherigen Mietzinses in Prozent; 0: nicht bekannt. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_since` | date |  | Erster Tag des bisherigen Mietzinses. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
+| `initial_form_previous_until` | date |  | Letzter Tag des bisherigen Mietzinses; Standard der Tag vor dem Mietvertrag. Gilt nur, solange atrion keinen Mietzins eines früheren Mietvertrags hat. |
 | `initial_form_reservations` | string |  | Für spätere Erhöhungen, aus dem früheren Vertrag oder der letzten Anpassung. |
 | `initial_form_subsidies` | string: `no`, `yes` |  | Nur wenn der Mietzins wegen wertvermehrender Verbesserungen steigt: ob öffentliche Förderbeiträge flossen. |
 | `invoice_contact` | Wert: Id oder Code |  | Mit invoice_to contact: Id des Kontakts. |
@@ -60,13 +60,13 @@ description: "atrion API lease_update (PATCH /leases/{id}): Ändert Felder des M
 | `min_end_landlord` | date |  | Mindestdauer: der früheste Tag, auf den die Vermieterschaft den Vertrag beenden kann. |
 | `min_end_tenant` | date |  | Mindestdauer: der früheste Tag, auf den die Mietpartei den Vertrag beenden kann. |
 | `note` | string |  | Interne Notiz. |
-| `notice_dates` | string |  | Tage des Jahres, auf die der Vertrag kündbar ist, z. B. 31.3., 30.6., 30.9.; null: jedes Monatsende. |
+| `notice_dates` | Liste von string |  | Tage des Jahres, auf die der Vertrag kündbar ist, MM-TT, z. B. 03-31; null: jedes Monatsende. |
 | `notice_months` | integer |  | Kündigungsfrist in Monaten; von der Vertragsart vorgeschlagen. |
 | `notice_weeks` | integer |  | Kündigungsfrist in Wochen statt in Monaten. |
 | `persons` | integer |  | Anzahl Personen. |
 | `previous_tenant_number` | string |  | Nummer der Mietpartei im bisherigen System, nur für die Suche. |
 | `purpose` | string |  | Gebrauchszweck. |
-| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. |
+| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. Gespeichert nur, wenn sich eines davon ändert. |
 | `separately_terminable` | boolean |  | Ob ein verknüpfter Vertrag ohne seinen Hauptvertrag enden kann. |
 | `tenant` | object |  | Die Mietpartei: genau eines von party (eine bestehende über die Id oder die Daten einer neuen Person, Firma oder Gemeinschaft) und contact, der für seine eigene Partei als Person oder Firma steht (gefunden oder angelegt). Darf im Entwurf fehlen; nach der Aktivierung wechselt die Mietpartei mit lease.change_tenant. |
 | `tenant.contact` | object |  | Ein bestehender Kontakt (Id) oder die Daten eines neuen. |
@@ -84,12 +84,12 @@ description: "atrion API lease_update (PATCH /leases/{id}): Ändert Felder des M
 | `tenant.contact.zip` | string |  | PLZ. |
 | `tenant.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `tenant.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `tenant.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `tenant.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `tenant.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `tenant.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `tenant.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `tenant.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `tenant.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `tenant.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `tenant.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `type` | Wert: Id oder Code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Vertragsart: Id oder Code von atrion.master.lease.type; ohne Angabe aus Art und Nutzung des Objekts vorgeschlagen. |
 | `unit` | Wert: Id oder Code |  | Das eine vermietete Objekt: seine Id. Eine Wohnung und ihr Parkplatz sind zwei Mietverträge. |

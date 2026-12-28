@@ -21,7 +21,7 @@ Fordert ein fehlendes Dokument per E-Mail bei einem Kontakt an. Der Kontakt läd
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 
 ## Eingabe
 
@@ -29,8 +29,9 @@ Fordert ein fehlendes Dokument per E-Mail bei einem Kontakt an. Der Kontakt läd
 |---|---|---|---|
 | `contact` | uuid | ja | Kontakt, bei dem per E-Mail angefordert wird. |
 | `days` | integer |  | Tage bis zur Frist; Standard 14. |
-| `message` | string |  | Eine Bemerkung in der E-Mail. |
+| `message` | string |  | Eine Notiz in der E-Mail; einfaches HTML bleibt erhalten. |
+| `name` | string |  | Wie die E-Mail das Dokument nennt; ohne Angabe seine Dokumentart und der Datensatz. |
 | `record` | object | ja | Das Mandat, die Liegenschaft oder das Objekt, dem das Dokument fehlt. |
-| `record.id` | string | ja | Id (UUID) des Datensatzes. |
+| `record.id` | uuid | ja | Id des Datensatzes. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | ja | Art des Datensatzes. |
 | `type` | Wert: Id oder Code | ja | Dokumentart, eine aus document.missing. |

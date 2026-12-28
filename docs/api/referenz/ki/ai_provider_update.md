@@ -22,18 +22,19 @@ description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Ändert 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `api_key` | string |  | Schlüssel des Providers, nur als Eingabe: Er wird verschlüsselt gespeichert und nie mehr angezeigt. |
 | `chat_model` | string |  | Chat-Modell |
 | `embedding_dimensions` | integer |  | Länge der Vektoren des Embedding-Modells, z. B. 1536. |
 | `embedding_model` | string |  | Embedding-Modell |
 | `image_model` | string |  | Modell, das Bilder erzeugt oder liest, z. B. gpt-image-2. |
-| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Schnittstelle des Providers. OpenAI-kompatibel: jeder Dienst mit der OpenAI-Schnittstelle (Mistral, Ollama, Qwen, eigene Server) unter einer öffentlichen HTTPS-Adresse. Azure Foundry: eine Ressource mit irgendeinem ihrer Modelle. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Schnittstelle des Providers. Eine andere entfernt den Schlüssel, ausser api_key gibt einen neuen an. |
 | `name` | string |  | Name |
 | `ocr_model` | string |  | Modell von Mistral, das Scans und Fotos liest (Document AI): mistral-ocr-latest bei Mistral, bei Azure Foundry der Name der Bereitstellung, z. B. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Der Provider darf Werte aus Datensätzen erhalten. Nur mit einem Vertrag zur Auftragsbearbeitung. |
@@ -43,4 +44,4 @@ description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Ändert 
 | `sequence` | integer |  | Reihenfolge |
 | `speech_model` | string |  | Modell, das Texte vorliest, z. B. tts-1. |
 | `transcription_model` | string |  | Modell, das Sprache in Text umwandelt, z. B. whisper-1. |
-| `url` | string |  | Adresse der API ohne / am Ende, z. B. https://api.openai.com/v1. Bei Azure Foundry irgendeine Adresse der Ressource, z. B. https://example.services.ai.azure.com. |
+| `url` | string |  | Adresse der API, öffentlich und mit https. Der Schlüssel gehört zu seinem Server: Eine Adresse auf einem anderen entfernt ihn, ausser api_key gibt einen neuen an. |

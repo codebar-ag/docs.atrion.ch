@@ -22,11 +22,11 @@ Ajoute à un document généré le scan du document signé, avec la même réfé
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `content` | string | oui | Le scan en base64. |
+| `content` | string | oui | Le scan en base64 : un PDF ou une image. |
 | `name` | string | oui | Nom du fichier du scan avec son extension. |

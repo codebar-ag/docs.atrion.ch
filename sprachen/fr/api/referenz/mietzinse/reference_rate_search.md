@@ -26,4 +26,4 @@ Recherche les taux d'intérêt de référence par filtre, texte libre et tri. Re
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
-**Filtres :** `filter[rate]`, `filter[valid_from]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[rate]`, `filter[date_start]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

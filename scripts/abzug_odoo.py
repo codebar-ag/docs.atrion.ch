@@ -1,4 +1,4 @@
-"""Datenmodell und API-Beschreibung aus dem laufenden Code, für scripts/abzug.py.
+"""Datenmodell aus dem laufenden Code, für scripts/abzug.py.
 
 Läuft in der odoo shell einer Datenbank mit allen Modulen von core.atrion.ch und schreibt eine Zeile
 «@@ABZUG@@{…}» auf stdout. Welche Module zu atrion gehören, sagt ihr Ordner: Es gibt keine Liste von Hand.
@@ -8,8 +8,6 @@ Module hinzufügt. Bezeichnung, Hilfe und Modellname stehen in jeder Sprache der
 import json
 
 from odoo.modules.module import get_module_path
-
-from odoo.addons.atrion_api.tools import openapi
 
 ORDNER = ('/mnt/extra-addons/', '/mnt/vendor/')
 SPRACHEN = {'de': 'de_CH', 'en': 'en_US', 'fr': 'fr_CH', 'it': 'it_IT'}
@@ -54,5 +52,4 @@ for model in env['ir.model'].search([], order='model'):
                         if getattr(p, '_name', None) and p._name not in (name, 'base')}),
         'felder': liste,
     }
-print('@@ABZUG@@' + json.dumps({'module': eigene, 'modelle': modelle, 'openapi': openapi.document(env)},
-                               ensure_ascii=False, sort_keys=True))
+print('@@ABZUG@@' + json.dumps({'module': eigene, 'modelle': modelle}, ensure_ascii=False, sort_keys=True))

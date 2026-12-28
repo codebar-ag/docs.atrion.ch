@@ -12,6 +12,7 @@ Run data checks and read, take or dismiss their findings. The input fields are o
 | `quality_check_read` | reading | atrion Administrator | Reads one data check by its id with all fields the API shows. ([REST](../../api/referenz/datenqualitaet/quality_check_read.md)) |
 | `quality_check_run` | writing | atrion Administrator | Runs a data check, also one that is switched off. ([REST](../../api/referenz/datenqualitaet/quality_check_run.md)) |
 | `quality_check_search` | reading | atrion Administrator | Searches quality checks by filter, free text and sort. ([REST](../../api/referenz/datenqualitaet/quality_check_search.md)) |
+| `quality_check_update` | writing | atrion Administrator | Changes fields of a data check. ([REST](../../api/referenz/datenqualitaet/quality_check_update.md)) |
 | `quality_finding_apply` | writing | atrion User | Takes the proposal of a finding whose next_step is apply, through the operation a user would run (e.g. ([REST](../../api/referenz/datenqualitaet/quality_finding_apply.md)) |
 | `quality_finding_ignore` | writing | atrion User | Dismisses an active finding: it stays out of the open list, also when a later run finds it again. ([REST](../../api/referenz/datenqualitaet/quality_finding_ignore.md)) |
 | `quality_finding_read` | reading | atrion User | Reads one finding of a data check by its id with all fields the API shows. ([REST](../../api/referenz/datenqualitaet/quality_finding_read.md)) |

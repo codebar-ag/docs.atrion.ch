@@ -55,21 +55,34 @@ Ein Datensatz, den du nicht sehen darfst, und einer, den es nicht gibt, ergeben 
 
 Suchen geht mit `GET` auf die Liste, zum Beispiel `/mandates`:
 
-- `filter[feld]=wert` filtert, mit Operatoren als `filter[feld][ilike]=zürich`, `filter[date_start][>=]=2025-01-01` oder `filter[state][in]=active,terminated`.
+- `filter[feld]=wert` filtert, mit Operatoren als `filter[feld][ilike]=zürich`, `filter[date_start][>=]=2025-01-01` oder `filter[state][in]=active,terminated`. Mehrere Filter gelten zusammen, auch auf demselben Feld. Jeder andere Parameter darf nur einmal vorkommen.
 - `text` sucht frei im Namen, `sort=-date_start` sortiert absteigend.
-- `limit` (höchstens 200) und `cursor` blättern: die Antwort enthält `next_cursor`, solange es weitere Einträge gibt.
+- `limit` (höchstens 200) und `cursor` blättern: die Antwort enthält `next_cursor`, solange es weitere Einträge gibt. Mieterspiegel, Fristen, fehlende Dokumente und fehlende GWR-Angaben blättern gleich und nennen mit `total` auch die Anzahl.
 
 ## Schreiben
 
-- **Probelauf:** Mit `?dry_run=true` prüft atrion alles und speichert nichts. Die Antwort `{valid, errors}` nennt alle Fehler auf einmal.
-- **Grund und Notiz:** Ist ein Datensatz kein Entwurf mehr, ändern sich seine Schlüsselangaben (zum Beispiel Nummer, Adresse oder Beginn einer Liegenschaft) nur mit einem Grund im Feld `reason` der Operation `update`. Jede Korrektur der Geschichte (`correct`) braucht eine Notiz im Feld `note`. Beides steht danach im Verlauf und im Audit.
+- **Probelauf:** Mit `?dry_run=true` prüft atrion alles und speichert nichts. Die Antwort `{valid, errors}` nennt alle Fehler auf einmal. Einen Probelauf merkt sich atrion nie für den `Idempotency-Key`: Jede Wiederholung prüft den heutigen Stand.
+- **Grund und Notiz:** Ist ein Datensatz kein Entwurf mehr, ändern sich seine Schlüsselangaben (zum Beispiel Nummer, Adresse oder Beginn einer Liegenschaft) nur mit einem Grund im Feld `reason` der Operation `update`. Jede Korrektur der Geschichte (`correct`) braucht eine Notiz im Feld `correction_note`. Beides steht danach im Verlauf und im Audit.
 - **Fehlerfassung löschen:** `POST /<liste>/{id}/delete_mistake` entfernt, was irrtümlich erfasst wurde, solange nichts darauf verweist. Dafür braucht es die Rolle **atrion Administrator**. Sonst wird nichts gelöscht, sondern archiviert.
-- **Idempotenz:** Mit der Kopfzeile `Idempotency-Key` gibt derselbe Aufruf innerhalb von 24 Stunden die gespeicherte Antwort zurück (`Idempotent-Replayed: true`). Derselbe Schlüssel mit anderer Eingabe ergibt `409`.
-- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Jeder Eintrag kommt als `{ref, status, id, output, problem}` zurück: `output` ist, was der Endpunkt der Operation selbst zurückgibt, zum Beispiel mit den IDs der Gebäude, die ein `property.create` mit angelegt hat.
+- **Idempotenz:** Schicke bei `POST` und `PATCH` die Kopfzeile `Idempotency-Key` mit, 1 bis 128 Zeichen, zum Beispiel eine UUID. Derselbe Aufruf ergibt dann 24 Stunden lang die gespeicherte Antwort (`Idempotent-Replayed: true`), und nichts entsteht doppelt.
+    - Eine andere Eingabe unter demselben Schlüssel ergibt `409` ([idempotency-conflict](errors/idempotency-conflict.md)).
+    - Gespeichert werden erfolgreiche Antworten und Eingaben, die nicht zum Schema passen ([invalid-input](errors/invalid-input.md)). Nicht gespeichert werden verletzte Regeln, Konflikte, fehlende Rechte und Antworten mit einem Geheimnis: Die nächste Wiederholung läuft neu.
+    - Kommen zwei Aufrufe mit demselben Schlüssel gleichzeitig, wartet der zweite und erhält die Antwort des ersten.
+    - Darfst du den Datensatz der gespeicherten Antwort nicht mehr sehen, kommt `404`; der Aufruf läuft nicht noch einmal.
+- **Sammelaufruf:** `POST /batch` führt bis zu 500 Operationen in einem Aufruf aus. Jeder Eintrag kommt als `{ref, status, id, output, problem}` zurück: `output` ist, was der Endpunkt der Operation selbst zurückgibt, zum Beispiel mit den IDs der Gebäude, die ein `property.create` mit angelegt hat. Jeder Eintrag steht für sich: Schlägt einer fehl, laufen die übrigen weiter.
+- **Sammelaufruf wiederholen:** Ein `Idempotency-Key` gilt für den ganzen Sammelaufruf. Schickst du ihn mit demselben Schlüssel noch einmal, laufen nur die Einträge neu, die fehlgeschlagen sind. `Idempotent-Replayed: true` steht nur in der Antwort, wenn nichts neu laufen musste.
+- **Probelauf für einen Eintrag:** Trägt ein Eintrag in seiner Eingabe `dry_run: true`, prüft atrion nur ihn und antwortet mit `200` und `{valid, errors}`. Er legt nichts an, kein `$ref` kann auf ihn zeigen, und mit `valid: false` zählt er als fehlgeschlagen.
 - **Verweise im Sammelaufruf:** Ein Eintrag kann auf einen früheren, erfolgreichen Eintrag verweisen. `{"$ref": "<ref>"}` wird zu dessen ID. `{"$ref": "<ref>", "pointer": "/buildings/0/id"}` wird zu dem Wert, auf den der JSON Pointer (RFC 6901, mit `~0` und `~1`, Indizes ohne führende Nullen) in dessen `output` zeigt, zum Beispiel ein Gebäude, das ein `property.create` mit angelegt hat: `{"ref": "u1", "operation": "unit.create", "input": {"property": {"$ref": "p1"}, "building": {"$ref": "p1", "pointer": "/buildings/0/id"}}}`. Das geht auch im Probelauf. Zeigt der Pointer ins Leere oder ist er keiner, schlägt der Eintrag mit `unresolved-reference` fehl, wie bei einem unbekannten Verweis, und der Fehler nennt das Feld. Die Gebäude einer Liegenschaft stehen in der Ausgabe in der Reihenfolge, in der sie angelegt wurden; nach `property.create` ist das die Reihenfolge der Eingabe.
 - **Probelauf über mehrere Sammelaufrufe:** Teilst du einen Probelauf auf mehrere Sammelaufrufe mit `dry_run` auf, gib jedem dasselbe `dry_run_session` mit (ein Schlüssel mit 1 bis 64 Zeichen, nur zusammen mit `dry_run`). Ein späterer Sammelaufruf erkennt dann einen Kontakt, den ein früherer angelegt hätte, als `possible-duplicate`, wie es der echte Lauf täte. atrion vergisst die Sitzung einen Tag nach ihrem letzten Sammelaufruf.
 - **Daten aus einem Vorsystem:** Jeder fachliche Datensatz hat die drei Felder `import_source`, `import_internal_key` und `import_reference`. Nur atrion Administrator setzt sie beim Anlegen und Ändern; sie stehen in der Ausgabe und lassen sich mit `=` und `in` filtern. Quelle und interner Schlüssel zusammen gibt es nur einmal: Ein zweites Anlegen mit demselben Schlüssel ergibt `409`. atrion sucht nie selbst über diese Felder; wer einen bestehenden Datensatz ändern will, findet ihn mit dem Filter und ändert ihn über seine ID. Ein Listeneintrag (Kommunikation, Bankkonto) wird nur geändert, wenn er seine `id` mitbringt, ohne `id` ist er neu.
 - **Der atrion Importer** ist ein gewöhnlicher API-Client. Sein Benutzer braucht die Rolle **atrion Administrator**, damit er Importkennungen setzen, auch beendete Mandate anlegen und Mandate aktivieren, kündigen und archivieren kann. Er legt nur an und ändert nie einen bestehenden Datensatz. Je Instanz gibt es einen Import; der Importer meldet ihn mit `import_runs/start` an und schliesst ihn mit `finish` ab. Einen zweiten lehnt atrion ab, und ein abgebrochener wird nicht fortgesetzt. Kein API-Client wird Follower der Datensätze, die er anlegt.
+
+## Grenzen der Eingabe
+
+- Der Body einer Anfrage ist höchstens 64 MB gross, über MCP 1 MB. Mehr ergibt `413` ([too-large](errors/too-large.md)).
+- Ganze Zahlen liegen zwischen -2147483647 und 2147483647. `NaN` und `Infinity` nimmt atrion nicht an.
+- JSON ist höchstens 64 Ebenen tief verschachtelt. Texte enthalten kein NUL-Zeichen und nur vollständige Unicode-Zeichen.
+- `HEAD` antwortet wie `GET`, ohne Body. Jede Methode, die ein Pfad nicht kennt, ergibt `405`; die Kopfzeile `Allow` nennt die erlaubten.
 
 ## Fehler
 
@@ -81,7 +94,9 @@ Fehler kommen als `application/problem+json` (RFC 9457) mit `status`, `title`, `
 | 401 | Kein, ein ungültiges oder ein abgelaufenes Token. Ein Programm mit Client Credentials holt dann ein neues. |
 | 403 | Benutzer oder Client dürfen die Operation nicht ausführen. |
 | 404 | Operation oder Datensatz gibt es nicht oder sind nicht sichtbar. |
+| 405 | Den Pfad gibt es, aber nicht mit dieser Methode, siehe `Allow`. |
 | 409 | Konflikt, zum Beispiel ein wiederverwendeter `Idempotency-Key`, ein mögliches Duplikat oder ein Datensatz mit derselben Importkennung. |
+| 413 | Der Body der Anfrage ist zu gross. |
 | 422 | Eingabe oder Geschäftsregel verletzt. Eine Geschäftsregel kommt als `rule-violation` mit allen Gründen in `errors`, zum Beispiel alles, was das Archivieren eines Kontakts verhindert. |
 | 429 | Zu viele Anfragen, siehe `Retry-After`. |
 
@@ -103,7 +118,7 @@ Ist die Verwendung nicht bereit, kommt [ai-not-configured](errors/ai-not-configu
 
 ## Rate-Limits
 
-Jede Antwort trägt die Kopfzeilen `RateLimit-Policy` und `RateLimit` mit verbleibenden Anfragen und Sekunden bis zum Zurücksetzen. Wird eine Grenze überschritten, antwortet atrion mit `429` und `Retry-After`. Die Grenzen legst du unter [Rate-Limits](einrichten/rate-limits.md) fest.
+Jede Antwort trägt die Kopfzeilen `RateLimit-Policy` und `RateLimit` mit verbleibenden Anfragen und Sekunden bis zum Zurücksetzen. Auch Anfragen an Pfade, die es nicht gibt, zählen. Wird eine Grenze überschritten, antwortet atrion mit `429` und `Retry-After`. Die Grenzen legst du unter [Rate-Limits](einrichten/rate-limits.md) fest.
 
 ## Protokoll
 

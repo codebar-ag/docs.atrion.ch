@@ -22,7 +22,7 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -38,7 +38,7 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `lease_notice_dates` | string |  | Termes de résiliation usuels du lieu, p. ex. 31.3., 30.9. ; proposés pour les nouveaux baux à la place des termes du type de bail. |
+| `lease_notice_dates` | Liste de string |  | Termes de résiliation usuels du lieu au format MM-JJ, p. ex. 03-31 et 09-30 ; proposés pour les nouveaux baux à la place des termes du type de bail ; null s'il n'y en a pas. |
 | `mandate` | Valeur : id ou code |  | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
 | `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
 | `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |
@@ -46,7 +46,7 @@ Modifie des champs de l'immeuble. Les champs omis restent inchangés.
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Numéro d'immeuble, unique dans toute l'instance, p. ex. 12 ; s'il est omis, proposé à partir de la séquence. Pas de « / », qui sépare immeuble et objet (12/101). |
 | `ownership_form` | Valeur : id ou code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Forme de propriété selon le CC : id ou code de atrion.master.ownership.form (sole, co, joint, condominium, building_right). Si elle est omise, atrion la propose d'après les propriétaires actuels et le type de mandat ; null la fait proposer à nouveau. |
-| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. |
+| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. Conservé uniquement si l'un d'eux change. |
 | `street` | string |  | Rue. |
 | `tax_value` | number |  | Valeur fiscale dans la monnaie du mandat. |
 | `type` | Valeur : id ou code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Type d'immeuble : id ou code de atrion.master.property.type. |

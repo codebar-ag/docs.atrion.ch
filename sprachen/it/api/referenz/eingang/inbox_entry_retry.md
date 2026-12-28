@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_retry (POST /inbox_entries/{id}/retry): Leg
 
 `POST /api/atrion/v1/inbox_entries/{id}/retry`
 
-Legge e riconosce ancora una volta in background un documento della posta in arrivo, più a fondo della prima volta: dopo un errore o se il testo o i dati sono sbagliati. I dati già inseriti restano.
+Legge e riconosce ancora una volta in background un documento della posta in arrivo, più a fondo della prima volta: dopo un errore o se il testo o i dati sono sbagliati. I dati già inseriti restano. Rifiutato mentre viene letto, più di cinque volte al giorno per lo stesso documento e quando ne sono stati cancellati i dati di una persona anonimizzata.
 
 | Proprietà | Valore |
 |---|---|
@@ -22,4 +22,4 @@ Legge e riconosce ancora una volta in background un documento della posta in arr
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |

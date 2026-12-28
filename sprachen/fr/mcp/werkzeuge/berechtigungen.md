@@ -19,6 +19,7 @@ Gérances, équipes et quelles personnes travaillent pour quelle gérance (app A
 | `team_create` | écriture | atrion Administrator | Crée une équipe. ([REST](../../api/referenz/berechtigungen/team_create.md)) |
 | `team_detach` | écriture | atrion User | Détache une équipe d'un mandat ou d'une gérance : ses membres ne le voient plus, sauf si une autre équipe ou affectation le permet. ([REST](../../api/referenz/berechtigungen/team_detach.md)) |
 | `team_read` | lecture | atrion User | Lit une équipe par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/berechtigungen/team_read.md)) |
+| `team_restore` | écriture | atrion Administrator | Rétablit une équipe archivée : ses membres voient de nouveau les mandats auxquels elle est affectée. ([REST](../../api/referenz/berechtigungen/team_restore.md)) |
 | `team_search` | lecture | atrion User | Recherche les équipes par filtre, texte libre et tri. ([REST](../../api/referenz/berechtigungen/team_search.md)) |
 | `team_update` | écriture | atrion Administrator | Modifie des champs de l'équipe. ([REST](../../api/referenz/berechtigungen/team_update.md)) |
 | `team_member_create` | écriture | atrion Administrator | Ajoute un membre à une équipe. ([REST](../../api/referenz/berechtigungen/team_member_create.md)) |

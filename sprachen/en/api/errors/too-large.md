@@ -13,7 +13,7 @@ HTTP status **413**, `type` ends in `too-large`.
 ## Cause
 
 - Usually the request holds a large file, or a batch call with a lot of content.
-- Through MCP, atrion accepts at most 1 MB per message.
+- The REST API accepts at most 64 MB per request, MCP at most 1 MB per message.
 
 ## What you can do
 

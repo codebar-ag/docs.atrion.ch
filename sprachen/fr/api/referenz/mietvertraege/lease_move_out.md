@@ -22,7 +22,7 @@ Enregistre le départ d'un bail résilié : le jour de la restitution et la nouv
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
@@ -32,7 +32,7 @@ Enregistre le départ d'un bail résilié : le jour de la restitution et la nouv
 | `contacts` | Liste de uuid |  | Contacts du locataire auxquels appartient la nouvelle adresse ; par défaut tous. |
 | `date_returned` | date |  | Jour de la restitution de l'objet, aujourd'hui ou avant. |
 | `new_address` | object |  | Où habite le locataire après son départ. |
-| `new_address.canton` | integer |  | Id du canton (res.country.state). |
+| `new_address.canton` | Valeur : id ou code |  | Canton : son id ou son sigle, p. ex. ZH. |
 | `new_address.care_of` | string |  | c/o. |
 | `new_address.city` | string | oui | Localité. |
 | `new_address.country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |

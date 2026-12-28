@@ -22,7 +22,7 @@ Modifie des champs de l'objet. Les champs omis restent inchangés.
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -49,7 +49,7 @@ Modifie des champs de l'objet. Les champs omis restent inchangés.
 | `oto_id` | string |  | Id de la prise fibre optique (OTO) : le numéro externe ouvert du type fibre_oto ; le définir ajoute ou modifie ce numéro. |
 | `physical_number` | string |  | Numéro physique du logement (RegBL). |
 | `position` | string |  | Position à l'étage, p. ex. gauche. |
-| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : building, ewid, number, type, usage, value_quota. |
+| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : building, ewid, number, type, usage, value_quota. Conservé uniquement si l'un d'eux change. |
 | `room_height` | number |  | Hauteur sous plafond en m. |
 | `rooms` | number |  | Pièces par pas de 0.5, p. ex. 3.5. |
 | `shared_use` | Liste de Valeur : id ou code (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Locaux et surfaces partagés avec d'autres, la liste complète : ids ou codes de atrion.master.shared.facility, p. ex. laundry. |

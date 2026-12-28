@@ -21,7 +21,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -29,11 +29,11 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `date_end` | date |  | Fine dell'amministrazione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator. In seguito solo tramite mandate.terminate. |
-| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
+| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. Quando il mandato è attivo, cambia solo con un motivo. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `legal_owner` | object |  | A chi appartiene l'immobile, sempre una parte: esattamente uno tra party (una persona, azienda o comunione) e contact, che rappresenta la propria parte persona o azienda (trovata o creata). Una modifica successiva è registrata nello storico. |
 | `legal_owner.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Creare anche se esiste un contatto con lo stesso nome. |
@@ -50,12 +50,12 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `legal_owner.contact.zip` | string |  | NPA. |
 | `legal_owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `legal_owner.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `legal_owner.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `legal_owner.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `legal_owner.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `legal_owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |
 | `legal_owner.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `legal_owner.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `legal_owner.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |

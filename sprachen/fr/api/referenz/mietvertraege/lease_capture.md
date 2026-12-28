@@ -21,7 +21,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -41,7 +41,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `deposit.institution` | Valeur : id ou code |  | Banque ou assurance, une partie : son id. |
 | `deposit.note` | string |  | Note interne. |
 | `deposit.policy_number` | string |  | Numéro de la police ou de la garantie. |
-| `deposit.reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : amount_agreed, amount_paid, date_paid, type. |
+| `deposit.reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : amount_agreed, amount_paid, date_paid, type. Conservé uniquement si l'un d'eux change. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale d'une coopérative d'habitation : capital de la coopérative, pas une sûreté). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |
 | `leases` | Liste de object | oui | Les baux, un par objet : d'abord le bail principal, p. ex. de l'appartement, puis ceux qui en font partie, p. ex. de la place de parc. |
 | `tenant` | object |  | L'unique locataire de tous ces baux : exactement l'un de party, contact et contacts. Peut être omise tant qu'ils sont en brouillon. |
@@ -62,10 +62,10 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `tenant.contacts` | Liste de object |  | Les personnes qui louent ensemble, existantes ou nouvelles. Une seule compte pour elle-même ; deux ou plus deviennent une communauté du type community_type, ou celle qu'elles forment déjà. |
 | `tenant.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
-| `tenant.party.contact_id` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `tenant.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
+| `tenant.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
 | `tenant.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `tenant.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `tenant.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `tenant.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
-| `tenant.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `tenant.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |

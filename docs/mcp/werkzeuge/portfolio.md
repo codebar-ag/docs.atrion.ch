@@ -27,7 +27,7 @@ Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleic
 | `building_update` | schreibend | atrion User | Ändert Felder des Gebäudes. ([REST](../../api/referenz/portfolio/building_update.md)) |
 | `unit_gwr_suggest` | schreibend | atrion User | Schlägt die EWID der Objekte eines Gebäudes vor, deren Art eine EWID hat und die noch keine haben: Die Wohnungen des GWR zur EGID des Gebäudes werden mit jedem Objekt nach Stockwerk, Zimmern, Fläche (±5 %) und Wohnungsnummer verglichen. ([REST](../../api/referenz/portfolio/unit_gwr_suggest.md)) |
 | `occupancy_split_vacancy` | schreibend | atrion User | Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt. ([REST](../../api/referenz/portfolio/occupancy_split_vacancy.md)) |
-| `unit_archive` | schreibend | atrion Administrator | Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
+| `unit_archive` | schreibend | atrion Administrator | Archiviert ein Objekt mit seinem letzten Tag und einem Grund: Seine Belegung endet an diesem Tag, und sein Status ist beendet. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
 | `unit_create` | schreibend | atrion User | Legt ein Objekt an. ([REST](../../api/referenz/portfolio/unit_create.md)) |
 | `unit_create_many` | schreibend | atrion User | Legt bis zu 500 Objekte auf einmal an, alle oder keines, z. B. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
 | `unit_read` | lesend | atrion User | Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/portfolio/unit_read.md)) |

@@ -22,7 +22,7 @@ Modifica campi del documento. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -31,7 +31,7 @@ Modifica campi del documento. I campi omessi restano invariati.
 |---|---|---|---|
 | `content` | string |  | Il file in base64. In caso di modifica diventa la nuova versione; le precedenti restano. |
 | `date` | date |  | Data del documento; predefinita oggi. |
-| `media_type` | string |  | Tipo di media del file, per es. application/pdf; riconosciuto dal file se omesso. |
+| `media_type` | string |  | Tipo di media del file, per es. application/pdf; usato solo se il file stesso non indica che cos'è. |
 | `name` | string |  | Nome del file con la sua estensione, per es. Hausordnung.pdf. |
 | `sender` | Valore: id o codice |  | Parte che ha inviato il documento: il suo id. |
 | `type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Tipo di documento: id o codice di atrion.document.type, per es. house_rules. |

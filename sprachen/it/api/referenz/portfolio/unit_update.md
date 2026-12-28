@@ -22,7 +22,7 @@ Modifica campi dell'oggetto. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -49,7 +49,7 @@ Modifica campi dell'oggetto. I campi omessi restano invariati.
 | `oto_id` | string |  | Id della presa in fibra ottica (OTO): il numero esterno aperto del tipo fibre_oto; impostarlo aggiunge o modifica quel numero. |
 | `physical_number` | string |  | Numero fisico dell'abitazione (REA). |
 | `position` | string |  | Posizione sul piano, p. es. sinistra. |
-| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: building, ewid, number, type, usage, value_quota. |
+| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: building, ewid, number, type, usage, value_quota. Conservato solo se uno di essi cambia. |
 | `room_height` | number |  | Altezza del locale in m. |
 | `rooms` | number |  | Locali a passi di 0.5, p. es. 3.5. |
 | `shared_use` | Elenco di Valore: id o codice (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Locali e superfici condivisi con altri, l'elenco completo: id o codici di atrion.master.shared.facility, p. es. laundry. |

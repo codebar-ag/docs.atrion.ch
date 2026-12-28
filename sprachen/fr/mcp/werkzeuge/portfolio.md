@@ -27,7 +27,7 @@ Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la com
 | `building_update` | écriture | atrion User | Modifie des champs du bâtiment. ([REST](../../api/referenz/portfolio/building_update.md)) |
 | `unit_gwr_suggest` | écriture | atrion User | Propose l'EWID des objets d'un bâtiment dont le type a un EWID et qui n'en ont pas encore : les logements du RegBL pour l'EGID du bâtiment sont comparés à chaque objet selon l'étage, les pièces, la surface (±5 %) et le numéro de logement. ([REST](../../api/referenz/portfolio/unit_gwr_suggest.md)) |
 | `occupancy_split_vacancy` | écriture | atrion User | Modifie la vacance d'un objet à partir d'un jour : la vacance de ce jour se termine la veille et une nouvelle commence avec le nouveau motif. ([REST](../../api/referenz/portfolio/occupancy_split_vacancy.md)) |
-| `unit_archive` | écriture | atrion Administrator | Archive un objet à partir d'un jour avec un motif : son occupation se termine la veille et son statut est terminé. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
+| `unit_archive` | écriture | atrion Administrator | Archive un objet avec son dernier jour et un motif : son occupation se termine ce jour-là et son statut est terminé. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
 | `unit_create` | écriture | atrion User | Crée un objet. ([REST](../../api/referenz/portfolio/unit_create.md)) |
 | `unit_create_many` | écriture | atrion User | Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
 | `unit_read` | lecture | atrion User | Lit un objet par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/portfolio/unit_read.md)) |

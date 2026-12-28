@@ -21,7 +21,7 @@ Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toute
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -38,7 +38,7 @@ Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
-| `lease_notice_dates` | string |  | Termes de résiliation usuels du lieu, p. ex. 31.3., 30.9. ; proposés pour les nouveaux baux à la place des termes du type de bail. |
+| `lease_notice_dates` | Liste de string |  | Termes de résiliation usuels du lieu au format MM-JJ, p. ex. 03-31 et 09-30 ; proposés pour les nouveaux baux à la place des termes du type de bail ; null s'il n'y en a pas. |
 | `mandate` | Valeur : id ou code | oui | Mandat auquel appartient l'immeuble : son id. Ne change qu'en brouillon. |
 | `market_value` | number |  | Valeur vénale dans la monnaie du mandat. |
 | `mortgages` | Liste de object |  | Hypothèques à ajouter ou à modifier : avec id modifiée, sans id ajoutée ; aucune n'est supprimée, une hypothèque remboursée reçoit date_end. |

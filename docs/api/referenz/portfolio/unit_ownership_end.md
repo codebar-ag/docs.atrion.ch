@@ -22,7 +22,7 @@ Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentu
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 
 ## Eingabe
 
@@ -47,12 +47,12 @@ Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentu
 | `successor.owner.contact.zip` | string |  | PLZ. |
 | `successor.owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `successor.owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `successor.owner.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `successor.owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `successor.owner.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `successor.owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `successor.owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `successor.owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `successor.owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `successor.owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `successor.owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `successor.owner_occupied` | boolean |  | Der neue Eigentümer wohnt selbst im Objekt. |
 | `successor.share` | object oder null |  | Anteil als Bruch; Standard ist der beendete Anteil. |

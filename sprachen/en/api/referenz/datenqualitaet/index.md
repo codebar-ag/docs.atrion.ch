@@ -10,6 +10,7 @@ Run data checks and read, take or dismiss their findings.
 <div class="atrion-karten" markdown>
 [**quality_check_search** `GET /quality_checks` Searches quality checks by filter, free text and sort.](quality_check_search.md)
 [**quality_check_read** `GET /quality_checks/{id}` Reads one data check by its id with all fields the API shows.](quality_check_read.md)
+[**quality_check_update** `PATCH /quality_checks/{id}` Changes fields of a data check.](quality_check_update.md)
 [**quality_check_run** `POST /quality_checks/{id}/run` Runs a data check, also one that is switched off.](quality_check_run.md)
 [**quality_finding_search** `GET /quality_findings` Searches quality findings by filter, free text and sort.](quality_finding_search.md)
 [**quality_finding_read** `GET /quality_findings/{id}` Reads one finding of a data check by its id with all fields the API shows.](quality_finding_read.md)

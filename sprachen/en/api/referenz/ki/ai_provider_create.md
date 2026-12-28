@@ -21,7 +21,7 @@ Creates an AI provider. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -33,7 +33,7 @@ Creates an AI provider. With dry_run it only checks and returns all errors.
 | `embedding_dimensions` | integer |  | Length of the vectors of the embedding model, e.g. 1536. |
 | `embedding_model` | string |  | Embedding model |
 | `image_model` | string |  | Model that creates or reads images, e.g. gpt-image-2. |
-| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interface of the provider. OpenAI-compatible: any service with the OpenAI interface (Mistral, Ollama, Qwen, own servers) at a public HTTPS address. Azure Foundry: a resource with any of its models. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interface of the provider. Another one removes the key, unless api_key gives a new one. |
 | `name` | string | yes | Name |
 | `ocr_model` | string |  | Model of Mistral that reads scans and photos (Document AI): mistral-ocr-latest at Mistral, at Azure Foundry the name of the deployment, e.g. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | The provider may receive values from records. Only with a data processing agreement. |
@@ -43,4 +43,4 @@ Creates an AI provider. With dry_run it only checks and returns all errors.
 | `sequence` | integer |  | Sequence |
 | `speech_model` | string |  | Model that reads texts aloud, e.g. tts-1. |
 | `transcription_model` | string |  | Model that turns speech into text, e.g. whisper-1. |
-| `url` | string |  | Address of the API without / at the end, e.g. https://api.openai.com/v1. For Azure Foundry any address of the resource, e.g. https://example.services.ai.azure.com. |
+| `url` | string |  | Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. |

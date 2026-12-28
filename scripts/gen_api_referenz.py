@@ -98,7 +98,7 @@ SEITEN = [
         "en": ("Data protection", "Record, check, answer and complete the requests of data subjects."),
         "fr": ("Protection des données", "Saisir, vérifier, traiter et clôturer les demandes des personnes concernées."),
         "it": ("Protezione dei dati", "Registrare, verificare, evadere e chiudere le richieste delle persone interessate.")}),
-    ("ki", ["ai", "ai_provider", "ai_use", "ai_usage"], {
+    ("ki", ["ai", "ai_provider", "ai_use", "ai_usage", "ai_model", "ai_price", "ai_closing"], {
         "de": ("KI", "KI-Provider, ihre Verwendungen und der Token-Verbrauch."),
         "en": ("AI", "AI providers, their uses and the token usage."),
         "fr": ("IA", "Les fournisseurs d'IA, leurs utilisations et la consommation de jetons."),

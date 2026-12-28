@@ -10,6 +10,7 @@ Exécuter les contrôles des données et lire, reprendre ou écarter leurs const
 <div class="atrion-karten" markdown>
 [**quality_check_search** `GET /quality_checks` Recherche les contrôles des données par filtre, texte libre et tri.](quality_check_search.md)
 [**quality_check_read** `GET /quality_checks/{id}` Lit un contrôle des données par son id, avec tous les champs que l'API affiche.](quality_check_read.md)
+[**quality_check_update** `PATCH /quality_checks/{id}` Modifie des champs du contrôle des données.](quality_check_update.md)
 [**quality_check_run** `POST /quality_checks/{id}/run` Exécute un contrôle des données, même désactivé.](quality_check_run.md)
 [**quality_finding_search** `GET /quality_findings` Recherche les constats par filtre, texte libre et tri.](quality_finding_search.md)
 [**quality_finding_read** `GET /quality_findings/{id}` Lit un constat d'un contrôle des données par son id, avec tous les champs que l'API affiche.](quality_finding_read.md)

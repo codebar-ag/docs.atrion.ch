@@ -18,6 +18,7 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_link` | scrittura | atrion User | Collega un documento ad altri record del suo mandato, per es. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lettura | atrion User | Elenca i documenti che i record devono avere (document_target) e che mancano, sono scaduti, scadono presto o sono stati richiesti. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lettura | atrion User | Legge un documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_read_again` | scrittura | atrion User | Legge di nuovo il testo di un documento, entro pochi minuti in background. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | scrittura | atrion User | Richiede per e-mail a un contatto un documento mancante. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lettura | atrion User | Cerca i documenti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_text` | lettura | atrion User | Legge il testo di un documento. ([REST](../../api/referenz/dokumente/document_text.md)) |
@@ -26,6 +27,7 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_template_archive` | scrittura | atrion Administrator | Archivia un modello di documento. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | scrittura | atrion User | Crea un modello di documento. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
 | `document_template_delete_mistake` | scrittura | atrion Administrator | Elimina definitivamente un modello di documento registrato per errore: solo se non è mai stato rilasciato. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
+| `document_template_new_version` | scrittura | atrion User | Inizia la versione successiva di un modello rilasciato con lo stesso testo, come bozza; i documenti nascono ancora da quello rilasciato. ([REST](../../api/referenz/dokumente/document_template_new_version.md)) |
 | `document_template_placeholders` | lettura | atrion User | Elenca i segnaposto che un modello per un tipo di record può usare. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | lettura | atrion User | Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione rilasciata con un record e restituisce il PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | lettura | atrion User | Legge un modello di documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_template_read.md)) |

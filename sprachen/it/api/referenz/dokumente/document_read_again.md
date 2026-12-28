@@ -1,0 +1,25 @@
+---
+description: "atrion API document_read_again (POST /documents/{id}/read_again): Legge di nuovo il testo di un documento, entro pochi minuti in background."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_read_again
+
+`POST /api/atrion/v1/documents/{id}/read_again`
+
+Legge di nuovo il testo di un documento, entro pochi minuti in background, per es. dopo un guasto del provider di IA per le scansioni o l'attivazione del riconoscimento delle scansioni. Fino ad allora resta il testo attuale. Rifiutato per i file di cui atrion non legge da sé il testo, come quelli di Word o Excel.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_read_again` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `document.read_again` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |

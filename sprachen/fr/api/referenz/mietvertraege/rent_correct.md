@@ -22,7 +22,7 @@ Corrige un loyer mal saisi ou encore provisoire. Pour un nouveau loyer dès un j
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
@@ -34,7 +34,7 @@ Corrige un loyer mal saisi ou encore provisoire. Pour un nouveau loyer dès un j
 | `cost_date` | date ou null |  | Niveau des coûts : jusqu'à ce jour, le loyer couvre la hausse des coûts. Sans indication, pour le premier loyer : celui du jour du bail ; pour un loyer ultérieur : celui du loyer précédent. Jamais proposé pour un loyer importé. |
 | `cost_date_possible` | date ou null |  | Niveau des coûts qui serait possible, s'il diffère. |
 | `date_start` | date |  | Premier jour corrigé ; le loyer précédent prend fin la veille. |
-| `due_months` | string ou null |  | Mois où le loyer est dû, p. ex. 1, 4, 7, 10 pour chaque trimestre ; null : chaque mois. |
+| `due_months` | Liste de integer |  | Mois où le loyer est dû, p. ex. 1, 4, 7 et 10 pour chaque trimestre ; null : chaque mois. |
 | `index_base_month` | date ou null |  | Mois dont l'indice est de 100 points. Sans indication : la base sur laquelle l'Office fédéral de la statistique a publié l'indice de ce mois. |
 | `index_base_month_possible` | date ou null |  | Base de l'indice qui serait possible ; sans indication, comme pour index_base_month. |
 | `index_month` | date ou null |  | Mois de l'indice des prix à la consommation sur lequel se fonde le loyer : un jour quelconque de ce mois, renvoyé comme le premier. Sans indication, pour le premier loyer : celui du jour du bail ; pour un loyer ultérieur : celui du loyer précédent. Jamais proposé pour un loyer importé. |

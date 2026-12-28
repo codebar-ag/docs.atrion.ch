@@ -14,7 +14,6 @@ HTTP-Status **422**, `type` endet auf `rule-violation`.
 
 - Zum Beispiel überschneiden sich zwei Zeiträume, oder etwas verhindert das Archivieren. `errors[]` nennt alle Gründe auf einmal.
 - Eine Schlüsselangabe, etwa die Nummer einer Liegenschaft, soll sich ändern, obwohl der Datensatz kein Entwurf mehr ist: Dann verlangt atrion einen Grund im Feld `reason`.
-- Eine Korrektur kommt ohne Notiz: Jede Korrektur der Geschichte braucht eine, im Feld `note`.
 
 ## Was du tun kannst
 

@@ -27,7 +27,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 | `building_update` | writing | atrion User | Changes fields of a building. ([REST](../../api/referenz/portfolio/building_update.md)) |
 | `unit_gwr_suggest` | writing | atrion User | Proposes the EWID of the units of a building that have a type with EWID and none yet: the dwellings of the GWR for the building's EGID are scored against each unit by floor, rooms, area (±5 %) and dwelling number. ([REST](../../api/referenz/portfolio/unit_gwr_suggest.md)) |
 | `occupancy_split_vacancy` | writing | atrion User | Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts. ([REST](../../api/referenz/portfolio/occupancy_split_vacancy.md)) |
-| `unit_archive` | writing | atrion Administrator | Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
+| `unit_archive` | writing | atrion Administrator | Archives a unit with its last day and a reason: its occupancy ends that day and its status is ended. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
 | `unit_create` | writing | atrion User | Creates a unit. ([REST](../../api/referenz/portfolio/unit_create.md)) |
 | `unit_create_many` | writing | atrion User | Creates up to 500 units in one go, all or none, e.g. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
 | `unit_read` | reading | atrion User | Reads one unit by its id with all fields the API shows. ([REST](../../api/referenz/portfolio/unit_read.md)) |

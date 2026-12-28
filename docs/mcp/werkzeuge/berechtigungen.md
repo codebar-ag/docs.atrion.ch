@@ -19,6 +19,7 @@ Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Ber
 | `team_create` | schreibend | atrion Administrator | Legt ein Team an. ([REST](../../api/referenz/berechtigungen/team_create.md)) |
 | `team_detach` | schreibend | atrion User | Löst ein Team von einem Mandat oder einer Verwaltung: Seine Mitglieder sehen es nicht mehr, ausser ein anderes Team oder eine andere Zuordnung erlaubt es. ([REST](../../api/referenz/berechtigungen/team_detach.md)) |
 | `team_read` | lesend | atrion User | Liest ein Team über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/berechtigungen/team_read.md)) |
+| `team_restore` | schreibend | atrion Administrator | Stellt ein archiviertes Team wieder her: Seine Mitglieder sehen die zugeordneten Mandate wieder. ([REST](../../api/referenz/berechtigungen/team_restore.md)) |
 | `team_search` | lesend | atrion User | Sucht Teams nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/berechtigungen/team_search.md)) |
 | `team_update` | schreibend | atrion Administrator | Ändert Felder des Teams. ([REST](../../api/referenz/berechtigungen/team_update.md)) |
 | `team_member_create` | schreibend | atrion Administrator | Nimmt eine Person in ein Team auf. ([REST](../../api/referenz/berechtigungen/team_member_create.md)) |

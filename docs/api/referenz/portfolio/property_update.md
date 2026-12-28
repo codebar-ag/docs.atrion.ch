@@ -22,7 +22,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Ändert Felde
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -38,7 +38,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Ändert Felde
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `lease_notice_dates` | string |  | Ortsübliche Kündigungstermine, z. B. 31.3., 30.9.; für neue Verträge vorgeschlagen anstelle der Termine der Vertragsart. |
+| `lease_notice_dates` | Liste von string |  | Ortsübliche Kündigungstermine als MM-TT, z. B. 03-31 und 09-30; für neue Verträge vorgeschlagen anstelle der Termine der Vertragsart; null, wenn es keine gibt. |
 | `mandate` | Wert: Id oder Code |  | Mandat, zu dem die Liegenschaft gehört: seine Id. Ändert nur im Entwurf. |
 | `market_value` | number |  | Verkehrswert in der Währung des Mandats. |
 | `mortgages` | Liste von object |  | Hypotheken, die dazukommen oder sich ändern: mit id geändert, ohne id neu; keine wird entfernt, eine zurückbezahlte Hypothek bekommt date_end. |
@@ -46,7 +46,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Ändert Felde
 | `note` | string |  | Beschreibung (HTML). |
 | `number` | string |  | Liegenschaftsnummer, eindeutig in der ganzen Instanz, z. B. 12; fehlt sie, wird sie aus der Nummernfolge vorgeschlagen. Kein «/», das Liegenschaft und Objekt trennt (12/101). |
 | `ownership_form` | Wert: Id oder Code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Eigentumsform nach ZGB: Id oder Code von atrion.master.ownership.form (sole, co, joint, condominium, building_right). Fehlt sie, schlägt atrion sie aus den heutigen Eigentümern und der Mandatsart vor; null lässt sie neu vorschlagen. |
-| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. |
+| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. Gespeichert nur, wenn sich eines davon ändert. |
 | `street` | string |  | Strasse. |
 | `tax_value` | number |  | Steuerwert in der Währung des Mandats. |
 | `type` | Wert: Id oder Code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Art der Liegenschaft: Id oder Code von atrion.master.property.type. |

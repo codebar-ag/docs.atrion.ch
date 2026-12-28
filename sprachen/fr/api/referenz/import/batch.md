@@ -8,7 +8,7 @@ description: "atrion API batch (POST /batch): Exécuter jusqu'à 500 opérations
 
 `POST /api/atrion/v1/batch`
 
-Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une entrée en échec n'arrête pas les autres. Un résultat par entrée. Une limite de requêtes compte le lot une seule fois.
+Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une entrée en échec n'arrête pas les autres. Un résultat par entrée. Une limite de requêtes compte le lot une seule fois. Avec une Idempotency-Key, le même lot peut être renvoyé : les entrées réussies ne s'exécutent pas deux fois, leurs résultats reviennent ; celles qui ont échoué sont réessayées.
 
 | Propriété | Valeur |
 |---|---|
@@ -20,7 +20,7 @@ Les entrées s'exécutent dans l'ordre, chacune dans son propre savepoint : une 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée

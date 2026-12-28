@@ -21,7 +21,7 @@ Crée un loyer. Avec dry_run, la requête vérifie seulement et renvoie toutes l
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -33,7 +33,7 @@ Crée un loyer. Avec dry_run, la requête vérifie seulement et renvoie toutes l
 | `cost_date` | date |  | Niveau des coûts : jusqu'à ce jour, le loyer couvre la hausse des coûts. Sans indication, pour le premier loyer : celui du jour du bail ; pour un loyer ultérieur : celui du loyer précédent. Jamais proposé pour un loyer importé. |
 | `cost_date_possible` | date |  | Niveau des coûts qui serait possible, s'il diffère. |
 | `date_start` | date |  | Premier jour ; par défaut aujourd'hui, pour le premier loyer le début du bail. Le loyer précédent prend fin la veille. |
-| `due_months` | string |  | Mois où le loyer est dû, p. ex. 1, 4, 7, 10 pour chaque trimestre ; null : chaque mois. |
+| `due_months` | Liste de integer |  | Mois où le loyer est dû, p. ex. 1, 4, 7 et 10 pour chaque trimestre ; null : chaque mois. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |

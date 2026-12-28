@@ -14,6 +14,8 @@ HTTP-Status **422**, `type` endet auf `invalid-input`.
 
 - Ein Pflichtfeld fehlt, ein Wert hat den falschen Typ oder ein Feld gibt es nicht. `errors[]` nennt jedes Feld mit `field` und `text`.
 - Eine Zahl steht an der Stelle einer ID: Datensätze nennt die API mit einer UUID.
+- Eine Korrektur (`correct`) kommt ohne Notiz im Feld `correction_note`.
+- Ein Parameter der Adresse kommt zweimal vor. Nur `filter[…]` darf mehrfach stehen.
 
 ## Was du tun kannst
 

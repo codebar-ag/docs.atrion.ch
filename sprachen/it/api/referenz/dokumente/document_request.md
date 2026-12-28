@@ -21,7 +21,7 @@ Richiede per e-mail a un contatto un documento mancante. Il contatto lo carica t
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 
 ## Input
 
@@ -29,8 +29,9 @@ Richiede per e-mail a un contatto un documento mancante. Il contatto lo carica t
 |---|---|---|---|
 | `contact` | uuid | sì | Contatto a cui si invia la richiesta per e-mail. |
 | `days` | integer |  | Giorni fino al termine; predefinito 14. |
-| `message` | string |  | Un'osservazione nell'e-mail. |
+| `message` | string |  | Una nota nell'e-mail; l'HTML semplice viene mantenuto. |
+| `name` | string |  | Come l'e-mail chiama il documento; per impostazione predefinita il suo tipo e il record. |
 | `record` | object | sì | Il mandato, l'immobile o l'oggetto a cui manca il documento. |
-| `record.id` | string | sì | Id (UUID) del record. |
+| `record.id` | uuid | sì | Id del record. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
 | `type` | Valore: id o codice | sì | Tipo di documento, uno di quelli di document.missing. |

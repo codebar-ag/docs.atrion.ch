@@ -26,4 +26,4 @@ Searches reference rates by filter, free text and sort. Returns one page and a c
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[rate]`, `filter[valid_from]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[rate]`, `filter[date_start]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.

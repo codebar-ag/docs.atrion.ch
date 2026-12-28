@@ -14,6 +14,8 @@ Statut HTTP **422**, `type` se termine par `invalid-input`.
 
 - Un champ obligatoire manque, une valeur a le mauvais type ou un champ n'existe pas. `errors[]` nomme chaque champ avec `field` et `text`.
 - Un nombre se trouve à la place d'un id : l'API désigne les enregistrements par un UUID.
+- Une correction (`correct`) arrive sans note dans le champ `correction_note`.
+- Un paramètre de l'adresse figure deux fois. Seul `filter[…]` peut être répété.
 
 ## Ce que vous pouvez faire
 

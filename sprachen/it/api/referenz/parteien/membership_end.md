@@ -22,7 +22,7 @@ Termina un'appartenenza a una data con un motivo, facoltativamente con un succes
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 
 ## Input
 
@@ -31,6 +31,6 @@ Termina un'appartenenza a una data con un motivo, facoltativamente con un succes
 | `date_end` | date | sì | Ultimo giorno dell'appartenenza. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) | sì | Perché termina: id o codice di atrion.master.membership.end.reason. |
 | `successor` | object |  | Chi subentra dal giorno dopo date_end. Necessario quando la parte scenderebbe altrimenti sotto il suo minimo: ogni parte mantiene almeno un membro, una comunione quanti ne chiede il suo tipo. |
-| `successor.contact_id` | uuid | sì | Id del contatto che subentra. |
+| `successor.contact` | uuid | sì | Id del contatto che subentra. |
 | `successor.role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Ruolo: id o codice; per default il ruolo dell'appartenenza terminata. |
 | `successor.share` | object o null |  | Quota come frazione come nel registro fondiario, per es. 1/3 o 50/1000; al massimo l'intero, 1/1. |

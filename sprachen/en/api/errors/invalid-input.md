@@ -14,6 +14,8 @@ HTTP status **422**, `type` ends in `invalid-input`.
 
 - A required field is missing, a value has the wrong type or a field does not exist. `errors[]` names each field with `field` and `text`.
 - A number stands where an id belongs: the API names records with a UUID.
+- A correction (`correct`) comes without a note in the field `correction_note`.
+- A query parameter appears twice. Only `filter[…]` may be repeated.
 
 ## What you can do
 

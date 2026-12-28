@@ -22,7 +22,7 @@ Changes fields of a unit. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -49,7 +49,7 @@ Changes fields of a unit. Fields left out stay as they are.
 | `oto_id` | string |  | Id of the fibre outlet (OTO): the open external number of kind fibre_oto; setting it adds or changes that number. |
 | `physical_number` | string |  | Physical dwelling number (GWR). |
 | `position` | string |  | Position on the floor, e.g. left. |
-| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: building, ewid, number, type, usage, value_quota. |
+| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: building, ewid, number, type, usage, value_quota. Kept only with a change of one of them. |
 | `room_height` | number |  | Room height in m. |
 | `rooms` | number |  | Rooms in steps of 0.5, e.g. 3.5. |
 | `shared_use` | List of Value: id or code (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Rooms and areas shared with others, the complete list: ids or codes of atrion.master.shared.facility, e.g. laundry. |

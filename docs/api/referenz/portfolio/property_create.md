@@ -21,7 +21,7 @@ Legt eine Liegenschaft an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -38,7 +38,7 @@ Legt eine Liegenschaft an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
-| `lease_notice_dates` | string |  | Ortsübliche Kündigungstermine, z. B. 31.3., 30.9.; für neue Verträge vorgeschlagen anstelle der Termine der Vertragsart. |
+| `lease_notice_dates` | Liste von string |  | Ortsübliche Kündigungstermine als MM-TT, z. B. 03-31 und 09-30; für neue Verträge vorgeschlagen anstelle der Termine der Vertragsart; null, wenn es keine gibt. |
 | `mandate` | Wert: Id oder Code | ja | Mandat, zu dem die Liegenschaft gehört: seine Id. Ändert nur im Entwurf. |
 | `market_value` | number |  | Verkehrswert in der Währung des Mandats. |
 | `mortgages` | Liste von object |  | Hypotheken, die dazukommen oder sich ändern: mit id geändert, ohne id neu; keine wird entfernt, eine zurückbezahlte Hypothek bekommt date_end. |

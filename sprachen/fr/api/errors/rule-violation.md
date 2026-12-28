@@ -14,7 +14,6 @@ Statut HTTP **422**, `type` se termine par `rule-violation`.
 
 - Par exemple, deux périodes se chevauchent, ou quelque chose empêche l'archivage. `errors[]` indique tous les motifs en une fois.
 - Un champ clé, comme le numéro d'un immeuble, doit changer alors que l'enregistrement n'est plus un brouillon : atrion exige alors un motif dans le champ `reason`.
-- Une correction arrive sans note : chaque correction de l'historique en exige une, dans le champ `note`.
 
 ## Ce que vous pouvez faire
 

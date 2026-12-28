@@ -22,7 +22,7 @@ Termine une propriété à un jour donné avec un motif, pour une vente ou une s
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
@@ -48,11 +48,11 @@ Termine une propriété à un jour donné avec un motif, pour une vente ou une s
 | `successor.owner.contact.zip` | string |  | NPA. |
 | `successor.owner.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `successor.owner.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
-| `successor.owner.party.contact_id` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `successor.owner.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
+| `successor.owner.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
 | `successor.owner.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `successor.owner.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `successor.owner.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `successor.owner.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
-| `successor.owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `successor.owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `successor.share` | object ou null |  | Part sous forme de fraction ; par défaut la part terminée. |

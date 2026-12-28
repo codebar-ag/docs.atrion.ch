@@ -21,7 +21,7 @@ Crea una pigione. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -33,7 +33,7 @@ Crea una pigione. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `cost_date` | date |  | Livello dei costi: fino a questo giorno la pigione copre l'aumento dei costi. Se omesso, per la prima pigione: quello del giorno del contratto; per una pigione successiva: quello della pigione precedente. Mai proposto per una pigione importata. |
 | `cost_date_possible` | date |  | Livello dei costi che sarebbe possibile, se diverso. |
 | `date_start` | date |  | Primo giorno; predefinito oggi, per la prima pigione l'inizio del contratto. La pigione precedente termina il giorno prima. |
-| `due_months` | string |  | Mesi in cui la pigione è dovuta, per es. 1, 4, 7, 10 per ogni trimestre; null: ogni mese. |
+| `due_months` | Elenco di integer |  | Mesi in cui la pigione è dovuta, per es. 1, 4, 7 e 10 per ogni trimestre; null: ogni mese. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |

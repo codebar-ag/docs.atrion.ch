@@ -22,11 +22,11 @@ Ends a property in draft or active on a day, with a reason: its occupancy and ow
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date` | date | yes | Last day of the management of the property. |
+| `date_end` | date | yes | Last day of the management of the property. |
 | `reason` | string | yes | Why it ends, e.g. sale or demolition. |

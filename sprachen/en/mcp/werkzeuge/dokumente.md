@@ -18,6 +18,7 @@ File, find and download documents, generate them from templates and maintain the
 | `document_link` | writing | atrion User | Links a document to further records of its mandate, e.g. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | reading | atrion User | Lists the documents that records should have (document_target) and lack, that ended or end soon, or that were requested. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | reading | atrion User | Reads one document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_read_again` | writing | atrion User | Reads the text of a document anew, within minutes in the background, e.g. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | writing | atrion User | Asks a contact by e-mail for a missing document. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | reading | atrion User | Searches documents by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_text` | reading | atrion User | Reads the text of a document, e.g. ([REST](../../api/referenz/dokumente/document_text.md)) |
@@ -26,6 +27,7 @@ File, find and download documents, generate them from templates and maintain the
 | `document_template_archive` | writing | atrion Administrator | Archives a document template. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | writing | atrion User | Creates a document template. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
 | `document_template_delete_mistake` | writing | atrion Administrator | Deletes a document template captured by mistake, for good: only while it was never released. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
+| `document_template_new_version` | writing | atrion User | Starts the next version of a released template with the same text, as a draft; documents still come from the released one. ([REST](../../api/referenz/dokumente/document_template_new_version.md)) |
 | `document_template_placeholders` | reading | atrion User | Lists the placeholders a template for a kind of record may use. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | reading | atrion User | Fills the working text of a template, also a draft, or its released version with a record and returns the PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | reading | atrion User | Reads one document template by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_template_read.md)) |

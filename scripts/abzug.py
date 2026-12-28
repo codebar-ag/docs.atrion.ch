@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Holt Datenmodell und API-Beschreibung aus dem laufenden Code von core.atrion.ch.
 
-Legt mit dem Docker-Setup von core eine Wegwerf-Datenbank mit allen Modulen aus addons/ und vendor/ an, liest
-sie mit scripts/abzug_odoo.py aus und löscht sie wieder. Keine bestehende Datenbank wird angefasst. Daraus entstehen
-docs/entwickler/datenmodell.json und docs/api/openapi.json, je mit dem Commit von core, und daraus die Seiten.
+Die API-Beschreibung ist die Datei von core, addons/atrion_api/api/openapi.json; sie wird übernommen, wie sie ist.
+Für das Datenmodell legt das Skript mit dem Docker-Setup von core eine Wegwerf-Datenbank mit allen Modulen aus
+addons/ und vendor/ an, liest sie mit scripts/abzug_odoo.py aus und löscht sie wieder. Keine bestehende Datenbank
+wird angefasst. Daraus entstehen docs/entwickler/datenmodell.json und docs/api/openapi.json, je mit dem Commit von
+core, und daraus die Seiten.
 
 Aufruf (Docker muss laufen, dauert einige Minuten):
     python scripts/abzug.py                      # Abzüge erneuern, danach gen_datenmodell.py und gen_api_referenz.py
     python scripts/abzug.py --check              # schreibt nichts, scheitert, wenn die Doku hinter dem Code ist
+    python scripts/abzug.py --nur-api            # nur die API-Beschreibung, ohne Docker; auch mit --check
     python scripts/abzug.py --core <Ordner>      # anderer Checkout, sonst ../core.atrion.ch
     python scripts/abzug.py --aus <Datei>        # Ausgabe eines früheren Laufs (abzug_odoo.py) statt Docker
 """
@@ -22,6 +25,7 @@ from sprachen import ROOT
 
 DATENMODELL = ROOT / "docs" / "entwickler" / "datenmodell.json"
 OPENAPI = ROOT / "docs" / "api" / "openapi.json"
+CORE_OPENAPI = pathlib.Path("addons/atrion_api/api/openapi.json")
 MARKE = "@@ABZUG@@"
 DATENBANK = os.environ.get("ABZUG_DB", "test_docs_abzug")
 LANGUAGES = "de_CH,en_GB,fr_CH,it_IT"
@@ -93,18 +97,19 @@ def unterschiede(alt, neu, pfad=""):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--nur-api", action="store_true", dest="nur_api")
     ap.add_argument("--core", type=pathlib.Path, default=ROOT.parent / "core.atrion.ch")
     ap.add_argument("--aus", type=pathlib.Path)
     args = ap.parse_args()
     core = args.core.resolve()
-    stand = commit(core)
-    abzug = lesen(args.aus.read_text(encoding="utf-8") if args.aus else auslesen(core))
-    fehlt = sorted(set(m for m in module(core) if m.startswith("atrion")) - set(abzug["module"]))
-    if fehlt:
-        sys.exit("Nicht installiert, der Abzug wäre unvollständig: " + ", ".join(fehlt))
-    abzug["openapi"].setdefault("info", {})["x-atrion-commit"] = stand
-    neu = {DATENMODELL: {"quelle": {"commit": stand, "module": abzug["module"]}, "modelle": abzug["modelle"]},
-           OPENAPI: abzug["openapi"]}
+    neu = {OPENAPI: json.loads((core / CORE_OPENAPI).read_text(encoding="utf-8"))}
+    if not args.nur_api:
+        stand = commit(core)
+        abzug = lesen(args.aus.read_text(encoding="utf-8") if args.aus else auslesen(core))
+        fehlt = sorted(set(m for m in module(core) if m.startswith("atrion")) - set(abzug["module"]))
+        if fehlt:
+            sys.exit("Nicht installiert, der Abzug wäre unvollständig: " + ", ".join(fehlt))
+        neu[DATENMODELL] = {"quelle": {"commit": stand, "module": abzug["module"]}, "modelle": abzug["modelle"]}
     veraltet = False
     for datei, daten in neu.items():
         alt = json.loads(datei.read_text(encoding="utf-8")) if datei.is_file() else {}
@@ -121,7 +126,7 @@ def main():
             datei.write_text(als_text(daten), encoding="utf-8")
     if args.check:
         sys.exit("Die Doku ist hinter dem Code: python scripts/abzug.py ausführen." if veraltet else 0)
-    for skript in ("gen_datenmodell.py", "gen_api_referenz.py"):
+    for skript in ("gen_api_referenz.py",) if args.nur_api else ("gen_datenmodell.py", "gen_api_referenz.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / skript)], check=True)
 
 

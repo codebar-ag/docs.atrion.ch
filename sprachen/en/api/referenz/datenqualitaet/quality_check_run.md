@@ -22,10 +22,10 @@ Runs a data check, also one that is switched off. Its findings are in quality_fi
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `background` | boolean |  | Run within the next minutes; run_requested is true until then. False: run now and answer when it is done, which can take minutes when the check asks a register online. |
+| `background` | boolean |  | Run within the next minutes; run_requested is true until then. False: run now and answer when it is done; a check that asks a register online runs in the background all the same. |

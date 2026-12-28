@@ -20,6 +20,7 @@ Verwaltungen, Teams und welche Personen für welche Verwaltung arbeiten (App Ber
 [**team_archive** `POST /teams/{id}/archive` Archiviert ein Team.](team_archive.md)
 [**team_attach** `POST /teams/{id}/attach` Ordnet ein Team einem Mandat oder einer Verwaltung zu: Seine Mitglieder sehen das Mandat oder jedes Mandat der Verwaltung.](team_attach.md)
 [**team_detach** `POST /teams/{id}/detach` Löst ein Team von einem Mandat oder einer Verwaltung: Seine Mitglieder sehen es nicht mehr, ausser ein anderes Team oder eine andere Zuordnung erlaubt es.](team_detach.md)
+[**team_restore** `POST /teams/{id}/restore` Stellt ein archiviertes Team wieder her: Seine Mitglieder sehen die zugeordneten Mandate wieder.](team_restore.md)
 [**team_member_search** `GET /team_members` Sucht Teammitglieder nach Filter, Freitext und Sortierung.](team_member_search.md)
 [**team_member_create** `POST /team_members` Nimmt eine Person in ein Team auf.](team_member_create.md)
 [**team_member_read** `GET /team_members/{id}` Liest ein Teammitglied über die Id, mit allen Feldern, die die API zeigt.](team_member_read.md)

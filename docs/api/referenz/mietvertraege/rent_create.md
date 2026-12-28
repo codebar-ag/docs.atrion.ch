@@ -21,7 +21,7 @@ Legt einen Mietzins an. Mit dry_run wird nur geprüft, und alle Fehler kommen zu
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -33,7 +33,7 @@ Legt einen Mietzins an. Mit dry_run wird nur geprüft, und alle Fehler kommen zu
 | `cost_date` | date |  | Kostenstand: Bis zu diesem Tag deckt der Mietzins gestiegene Kosten. Ohne Angabe beim ersten Mietzins: jener vom Tag des Vertrags; bei einem späteren: jener des Mietzinses davor. Wird bei einem importierten Mietzins nie vorgeschlagen. |
 | `cost_date_possible` | date |  | Kostenstand, der möglich wäre, wo er abweicht. |
 | `date_start` | date |  | Erster Tag; Standard heute, beim ersten Mietzins der Beginn des Vertrags. Der Mietzins davor endet am Tag davor. |
-| `due_months` | string |  | Monate, in denen der Mietzins fällig ist, z. B. 1, 4, 7, 10 für jedes Quartal; null: jeden Monat. |
+| `due_months` | Liste von integer |  | Monate, in denen der Mietzins fällig ist, z. B. 1, 4, 7 und 10 für jedes Quartal; null: jeden Monat. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |

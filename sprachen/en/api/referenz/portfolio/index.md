@@ -30,7 +30,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 [**unit_create** `POST /units` Creates a unit.](unit_create.md)
 [**unit_read** `GET /units/{id}` Reads one unit by its id with all fields the API shows.](unit_read.md)
 [**unit_update** `PATCH /units/{id}` Changes fields of a unit.](unit_update.md)
-[**unit_archive** `POST /units/{id}/archive` Archives a unit from a day with a reason: its occupancy ends the day before and its status is ended.](unit_archive.md)
+[**unit_archive** `POST /units/{id}/archive` Archives a unit with its last day and a reason: its occupancy ends that day and its status is ended.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Changes the vacancy of a unit from a day: the vacancy of that day ends the day before and a new one with the new reason starts.](occupancy_split_vacancy.md)
 [**occupancy_search** `GET /occupancies` Searches occupancies by filter, free text and sort.](occupancy_search.md)
 [**occupancy_read** `GET /occupancies/{id}` Reads one occupancy by its id with all fields the API shows.](occupancy_read.md)

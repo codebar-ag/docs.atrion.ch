@@ -21,7 +21,7 @@ Creates an owner of a unit. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -49,12 +49,12 @@ Creates an owner of a unit. With dry_run it only checks and returns all errors.
 | `owner.contact.zip` | string |  | Postcode. |
 | `owner.party` | object |  | An existing party (id) or the data of a new one. |
 | `owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `owner.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
+| `owner.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `owner.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
 | `owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `owner.party.members` | List of object |  | Members of a new community. |
 | `owner.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `owner_occupied` | boolean |  | The owner lives in the unit; false when it is let to others. |
 | `share` | object |  | Share as a fraction as in the land register, e.g. a parking space to 1/12; default 1/1. On every day the shares of a unit add up to at most the whole. |

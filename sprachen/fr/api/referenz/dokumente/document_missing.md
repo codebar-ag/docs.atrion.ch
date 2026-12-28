@@ -21,7 +21,7 @@ Liste les documents que des enregistrements doivent avoir (document_target) et q
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
@@ -31,6 +31,6 @@ Liste les documents que des enregistrements doivent avoir (document_target) et q
 | `mandate` | uuid |  | Uniquement ce mandat, avec tous ses enregistrements. |
 | `offset` | integer |  | Entrées à omettre, pour la page suivante. |
 | `record` | object |  | Uniquement cet enregistrement : un mandat, un immeuble ou un objet. |
-| `record.id` | string | oui | Id (UUID) de l'enregistrement. |
+| `record.id` | uuid | oui | Id de l'enregistrement. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | oui | Type d'enregistrement. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Uniquement ce statut. |
