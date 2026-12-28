@@ -227,8 +227,8 @@ FEHLER = {
                ["L'errore non dipende dal tuo input. Per motivi di sicurezza la risposta non contiene dettagli."],
                ["Ripeti la richiesta con lo stesso `Idempotency-Key`: così nulla viene creato due volte.", "Se l'errore rimane, segnalalo con il valore di `instance`. Porta alla voce nell'audit e nel registro del server."])}),
     "ai-unavailable": (502, {
-        "de": ("KI-Anbieter antwortet nicht", "Der KI-Anbieter ist eingerichtet, antwortet aber gerade nicht.",
-               ["Der Anbieter ist nicht erreichbar, überlastet oder braucht zu lange, oder das Guthaben bei ihm ist aufgebraucht. `reason` nennt den Grund, siehe [Fragen an die KI](../grundlagen.md#fragen-an-die-ki)."],
+        "de": ("KI-Provider antwortet nicht", "Der KI-Provider ist eingerichtet, antwortet aber gerade nicht.",
+               ["Der Provider ist nicht erreichbar, überlastet oder braucht zu lange, oder das Guthaben bei ihm ist aufgebraucht. `reason` nennt den Grund, siehe [Fragen an die KI](../grundlagen.md#fragen-an-die-ki)."],
                ["Schicke dieselbe Frage später noch einmal.", "Bleibt es dabei, prüft ein atrion Administrator den Provider in der App **KI**, siehe [KI](../../benutzer/administration/ki/atrion_ai.md)."]),
         "en": ("AI provider does not answer", "The AI provider is set up but does not answer at the moment.",
                ["The provider cannot be reached, is overloaded or takes too long, or the credit there is used up. `reason` says why, see [Questions to the AI](../grundlagen.md#questions-to-the-ai)."],
@@ -240,7 +240,7 @@ FEHLER = {
                ["Il provider non è raggiungibile, è sovraccarico o impiega troppo tempo, oppure il credito presso di lui è esaurito. `reason` indica il motivo, vedi [Domande all'IA](../grundlagen.md#domande-allia)."],
                ["Invia di nuovo la stessa domanda più tardi.", "Se il problema rimane, un atrion Administrator controlla il provider nell'app **IA**, vedi [IA](../../benutzer/administration/ki/atrion_ai.md)."])}),
     "ai-no-answer": (502, {
-        "de": ("Keine brauchbare Antwort der KI", "Der KI-Anbieter hat geantwortet, aber die Antwort ist unbrauchbar.",
+        "de": ("Keine brauchbare Antwort der KI", "Der KI-Provider hat geantwortet, aber die Antwort ist unbrauchbar.",
                ["Die Antwort ist leer, abgeschnitten oder lässt sich nicht nach dem verlangten Schema lesen.", "Das Modell lehnt die Frage ab (`reason`: `declined`), oder Frage oder Antwort ist ihm zu lang (`too_large`)."],
                ["Stelle die Frage kürzer oder klarer. Dieselbe Frage kann wieder scheitern.", "Verlangst du Daten nach einem Schema, vereinfache es."]),
         "en": ("No usable answer from the AI", "The AI provider answered, but the answer cannot be used.",

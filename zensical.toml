@@ -249,7 +249,7 @@ nav = [
       { "Verweis ohne Ziel" = "api/errors/unresolved-reference.md" },
       { "Zu viele Anfragen" = "api/errors/rate-limited.md" },
       { "Interner Fehler" = "api/errors/internal.md" },
-      { "KI-Anbieter antwortet nicht" = "api/errors/ai-unavailable.md" },
+      { "KI-Provider antwortet nicht" = "api/errors/ai-unavailable.md" },
       { "Keine brauchbare Antwort der KI" = "api/errors/ai-no-answer.md" },
     ] },
     { "Odoo-Schnittstelle und CSV-Import" = "api/json-2.md" },

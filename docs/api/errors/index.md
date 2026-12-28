@@ -29,5 +29,5 @@ Fehler kommen als `application/problem+json` (RFC 9457). `instance` ist die Numm
 | [`unresolved-reference`](unresolved-reference.md) | 422 | Ein `$ref` im Sammelaufruf zeigt auf nichts. |
 | [`rate-limited`](rate-limited.md) | 429 | Eine Grenze für Anfragen in einem Zeitraum ist erreicht. |
 | [`internal`](internal.md) | 500 | In atrion ist etwas Unerwartetes passiert. |
-| [`ai-unavailable`](ai-unavailable.md) | 502 | Der KI-Anbieter ist eingerichtet, antwortet aber gerade nicht. |
-| [`ai-no-answer`](ai-no-answer.md) | 502 | Der KI-Anbieter hat geantwortet, aber die Antwort ist unbrauchbar. |
+| [`ai-unavailable`](ai-unavailable.md) | 502 | Der KI-Provider ist eingerichtet, antwortet aber gerade nicht. |
+| [`ai-no-answer`](ai-no-answer.md) | 502 | Der KI-Provider hat geantwortet, aber die Antwort ist unbrauchbar. |

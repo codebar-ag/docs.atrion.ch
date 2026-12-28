@@ -6,7 +6,7 @@ description: "Fehler ai-no-answer der REST-API von atrion, HTTP 502: Ursache, wa
 
 # Keine brauchbare Antwort der KI
 
-Der KI-Anbieter hat geantwortet, aber die Antwort ist unbrauchbar.
+Der KI-Provider hat geantwortet, aber die Antwort ist unbrauchbar.
 
 HTTP-Status **502**, `type` endet auf `ai-no-answer`.
 
