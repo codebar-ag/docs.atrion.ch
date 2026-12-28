@@ -44,7 +44,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Kaution**.
 
-Du kannst die Seite verlassen, während Kai antwortet: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
+Kai antwortet im Hintergrund, eine Frage nach der anderen. Sind vor deiner noch andere Fragen an der Reihe, wartet sie kurz. Du kannst die Seite verlassen: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
 
 Von einer Quelle zeigt Kai kurze Zitate, nie das ganze Dokument. Ist sie im Web veröffentlicht, führt ein Link zum Original.
 
@@ -62,9 +62,21 @@ KI-Assistenten wie Claude können Kai über [MCP](../../mcp/index.md) fragen, mi
 | **Buchhaltung** | Ob Kai die Buchhaltung liest, für Personen mit einer Rolle in der Buchhaltung von Odoo |
 | **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche. |
 | **Kai über MCP** | Ob KI-Assistenten Kai fragen dürfen |
-| **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Sie ersetzt die bisherige; kann atrion sie nicht lesen, bleibt die bisherige. |
+| **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Kai antwortet sofort damit, die bisherige bleibt, bis du die neue bestätigst. Kann atrion die neue nicht lesen, ändert sich nichts. |
+| **Neue Datei bestätigen**, **Zurück zur bisherigen Datei** | Erscheinen nach dem Laden. Bestätigen löscht die bisherige Datei, zurück löscht die neue. |
+
+Unter **Konfiguration** steht auch, welche Wissensdatei Kai verwendet: **Erstellt** (wann sie erstellt wurde), **Format**, **Embedding-Modell** und die Anzahl **Quellen** und **Stellen**. Lädst du mehrere Dateien nacheinander, ohne zu bestätigen, bleiben nur die letzte neue und die zuletzt bestätigte.
 
 Die Wissensdatei ist verschlüsselt. Ohne den Schlüssel auf dem Server lässt sie sich nicht öffnen.
+
+Wer den Server betreibt, macht dasselbe auf der Kommandozeile: Stand zeigen, Datei laden, bestätigen oder zurückgehen. Mit `--json` kommt das Ergebnis als JSON.
+
+```bash
+odoo atrion_kai -c odoo.conf -d <datenbank> status
+odoo atrion_kai -c odoo.conf -d <datenbank> load knowledge.sqlite
+odoo atrion_kai -c odoo.conf -d <datenbank> confirm
+odoo atrion_kai -c odoo.conf -d <datenbank> back
+```
 
 ## Rechte
 

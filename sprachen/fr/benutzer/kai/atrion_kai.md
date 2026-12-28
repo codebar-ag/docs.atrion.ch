@@ -44,7 +44,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
 
-Vous pouvez quitter la page pendant que Kai répond : la question reste, et la réponse est là quand vous revenez. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
+Kai répond en arrière-plan, une question après l'autre. Si d'autres questions précèdent la vôtre, elle attend un moment. Vous pouvez quitter la page : la question reste, et la réponse est là quand vous revenez. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
 
 D'une source, Kai montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
 
@@ -62,9 +62,21 @@ Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.
 | **Comptabilité** | Si Kai lit la comptabilité, pour les personnes avec un rôle dans la comptabilité d'Odoo |
 | **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche. |
 | **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
-| **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Il remplace l'actuel ; si atrion ne peut pas le lire, l'actuel reste. |
+| **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Kai l'utilise aussitôt, et le précédent est conservé jusqu'à ce que vous confirmiez le nouveau. Si atrion ne peut pas lire le nouveau, rien ne change. |
+| **Confirmer le nouveau fichier**, **Revenir au fichier précédent** | Apparaissent après le chargement. Confirmer supprime le fichier précédent, revenir supprime le nouveau. |
+
+**Configuration** montre aussi quel fichier de connaissances Kai utilise : **Préparé** (quand il a été créé), **Format**, **Modèle d'embedding** et le nombre de **Sources** et de **Passages**. Si vous chargez plusieurs fichiers de suite sans confirmer, seuls restent le dernier nouveau et le dernier confirmé.
 
 Le fichier de connaissances est chiffré. Sans la clé sur le serveur, il ne s'ouvre pas.
+
+La personne qui exploite le serveur fait la même chose en ligne de commande : afficher l'état, charger un fichier, le confirmer ou revenir en arrière. Avec `--json`, le résultat est au format JSON.
+
+```bash
+odoo atrion_kai -c odoo.conf -d <base> status
+odoo atrion_kai -c odoo.conf -d <base> load knowledge.sqlite
+odoo atrion_kai -c odoo.conf -d <base> confirm
+odoo atrion_kai -c odoo.conf -d <base> back
+```
 
 ## Droits
 
