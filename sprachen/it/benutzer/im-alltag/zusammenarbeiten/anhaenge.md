@@ -23,3 +23,4 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 ## Note
 
 - Gli allegati compaiono sopra la cronologia; un clic apre l'anteprima.
+- Un file può avere al massimo la dimensione impostata sotto [Impostazioni](../../verwaltung/atrion_settings.md), 50 MB dopo l'installazione.

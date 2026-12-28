@@ -109,7 +109,7 @@ Un programma interroga il provider di IA tramite atrion, con `POST /ai/ask` ([ai
 | `reason` | Significato | Che cosa puoi fare |
 |---|---|---|
 | `too_large` | La domanda o la sua risposta è troppo lunga per il modello. | Chiedere meno in una volta. |
-| `quota` | L'utilizzo ha esaurito le chiamate, i token o le pagine del giorno, oppure il credito presso il provider è esaurito. | Per il limite del giorno attendere il giorno dopo, altrimenti ricaricare il credito presso il provider. |
+| `quota` | L'utilizzo ha esaurito le chiamate, i token o le pagine del giorno, oppure il credito presso il provider è esaurito. | Per il limite del giorno attendere il giorno dopo; `retry_after` indica i secondi fino a mezzanotte in Svizzera. Per un utilizzo con 0 chiamate al giorno `retry_after` manca: serve un limite più alto. Altrimenti ricaricare il credito presso il provider. |
 | `busy` | Il provider ha troppo da fare. | Chiedere di nuovo più tardi; `retry_after` indica i secondi, se il provider li comunica. |
 | `declined` | Il modello o il suo filtro dei contenuti rifiuta la domanda. | Modificare la domanda. |
 | `unavailable` | Il provider non è raggiungibile, segnala un errore o rifiuta la chiave. | Chiedere di nuovo più tardi; se il problema rimane, controllare il provider in atrion. |

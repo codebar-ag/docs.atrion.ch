@@ -23,3 +23,4 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 ## Hinweise
 
 - Anhänge erscheinen über dem Verlauf; ein Klick öffnet die Vorschau.
+- Eine Datei darf höchstens so gross sein, wie es unter [Einstellungen](../../verwaltung/atrion_settings.md) steht, ab Installation 50 MB.

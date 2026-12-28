@@ -31,5 +31,5 @@ Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustifi
 - Dopo l'installazione il listino è vuoto. Se manca il prezzo di un modello, la panoramica lo segnala e le sue chiamate non sono nei costi. Inserisci il prezzo con un **Valido dal** adatto e clicca su **Calcola i costi mancanti**.
 - Per i nuovi prezzi atrion propone il ricarico impostato in **Amministrazione › Impostazioni**. Ogni prezzo può avere il proprio.
 - Se le chiamate di una riga hanno ricarichi diversi, la riga ne mostra la media.
-- Un mese chiuso non cambia più. Si può chiudere solo quando ogni chiamata ha un prezzo. Una chiamata comunicata più tardi conta nel prossimo mese aperto.
+- Un mese chiuso non cambia più. Si può chiudere solo quando ogni chiamata ha un prezzo. Una chiamata registrata solo dopo conta nel prossimo mese aperto.
 - Gli importi sono senza IVA. atrion calcola con i prezzi che inserisci; non li confronta con la fattura del provider.

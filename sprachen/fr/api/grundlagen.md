@@ -109,7 +109,7 @@ Un programme interroge le fournisseur d'IA par atrion, avec `POST /ai/ask` ([ai_
 | `reason` | Signification | Ce que vous pouvez faire |
 |---|---|---|
 | `too_large` | La question ou sa réponse est trop longue pour le modèle. | Demander moins à la fois. |
-| `quota` | L'utilisation a épuisé ses appels, jetons ou pages du jour, ou le crédit auprès du fournisseur est épuisé. | Pour la limite du jour, attendre le lendemain ; sinon, recharger le crédit auprès du fournisseur. |
+| `quota` | L'utilisation a épuisé ses appels, jetons ou pages du jour, ou le crédit auprès du fournisseur est épuisé. | Pour la limite du jour, attendre le lendemain ; `retry_after` indique les secondes jusqu'à minuit en Suisse. Pour une utilisation à 0 appel par jour, `retry_after` manque : seule une limite plus élevée aide. Sinon, recharger le crédit auprès du fournisseur. |
 | `busy` | Le fournisseur a trop à faire. | Redemander plus tard ; `retry_after` donne les secondes si le fournisseur les indique. |
 | `declined` | Le modèle ou son filtre de contenu refuse la question. | Modifier la question. |
 | `unavailable` | Le fournisseur est injoignable, signale une erreur ou refuse la clé. | Redemander plus tard ; si cela persiste, vérifier le fournisseur dans atrion. |

@@ -57,7 +57,7 @@ Connected programs and AI assistants do the same over REST and MCP: `setting_sea
 | Data protection | **Privacy policy** | Link named in the [information about a person](../administration/datenschutz/auskunft-erteilen.md). The own link of a mandate stands beside its legal owner. | none | yes |
 | Data protection | **Anonymising** | Whether a [contact can be anonymised](../administration/datenschutz/kontakt-anonymisieren.md). This cannot be undone. | No | no |
 | Documents | **Recognise scans and photos** | Whether atrion also recognises the text of filed scans and photos, so that the search finds them. The [inbox](eingang/atrion_inbox.md) always recognises it. | No | no |
-| Documents | **Largest file in MB** | atrion refuses larger files, whether from people or from programs. | 50 | no |
+| Documents | **Largest file in MB** | atrion refuses larger files, whether from people or from programs. This also applies to files you attach to a message or a record in the chatter. | 50 | no |
 | AI | **Markup on AI costs in percent** | Markup atrion fills in for a new [price](../administration/ki/ki-kosten.md), 0 to 1000 | 0 | no |
 | AI | **Days to keep question and answer** | How long the token usage keeps question and answer when a program wants it; after that only the numbers stay | 30 | no |
 | AI | **Token usage: counts only** | Whether atrion never keeps question and answer, even when a program wants it | No | no |
