@@ -14,7 +14,6 @@ HTTP status **422**, `type` ends in `rule-violation`.
 
 - For example two periods overlap, or something prevents archiving. `errors[]` names all reasons at once.
 - A key field, such as the number of a property, is to change although the record is no longer a draft: then atrion requires a reason in the field `reason`.
-- A correction comes without a note: every correction of history needs one, in the field `note`.
 
 ## What you can do
 

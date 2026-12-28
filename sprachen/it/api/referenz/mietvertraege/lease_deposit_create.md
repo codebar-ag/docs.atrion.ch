@@ -21,7 +21,7 @@ Crea una garanzia locativa. Con dry_run verifica soltanto e restituisce tutti gl
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input

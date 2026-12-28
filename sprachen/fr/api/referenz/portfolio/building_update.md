@@ -22,7 +22,7 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -44,7 +44,7 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 | `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
 | `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
 | `property` | Valeur : id ou code |  | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
-| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : city, country, egid, house_number, house_number_suffix, property, street, zip. |
+| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : city, country, egid, house_number, house_number_suffix, property, street, zip. Conservé uniquement si l'un d'eux change. |
 | `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |
 | `volume_m3` | number |  | Volume en m³ (SIA 416). |
 | `year_built` | integer |  | Année de construction. |

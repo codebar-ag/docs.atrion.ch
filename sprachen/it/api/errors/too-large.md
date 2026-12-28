@@ -13,7 +13,7 @@ Stato HTTP **413**, `type` termina con `too-large`.
 ## Causa
 
 - Di solito la richiesta contiene un file grande o una chiamata cumulativa con molto contenuto.
-- Tramite MCP atrion accetta al massimo 1 MB per messaggio.
+- L'API REST accetta al massimo 64 MB per richiesta, MCP al massimo 1 MB per messaggio.
 
 ## Che cosa puoi fare
 

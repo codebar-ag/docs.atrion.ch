@@ -22,7 +22,7 @@ Korrigiert eine falsch erfasste Mietpartei eines Vertrags, mit einem Vermerk, de
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 
 ## Eingabe
 
@@ -47,10 +47,10 @@ Korrigiert eine falsch erfasste Mietpartei eines Vertrags, mit einem Vermerk, de
 | `tenant.contact.zip` | string |  | PLZ. |
 | `tenant.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `tenant.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `tenant.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `tenant.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `tenant.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `tenant.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `tenant.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `tenant.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `tenant.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `tenant.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `tenant.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |

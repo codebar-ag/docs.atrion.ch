@@ -21,7 +21,7 @@ Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -38,7 +38,7 @@ Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `lease_notice_dates` | string |  | Scadenze di disdetta usuali del luogo, per es. 31.3., 30.9.; proposte per i nuovi contratti al posto di quelle del tipo di contratto. |
+| `lease_notice_dates` | Elenco di string |  | Scadenze di disdetta usuali del luogo nel formato MM-GG, per es. 03-31 e 09-30; proposte per i nuovi contratti al posto di quelle del tipo di contratto; null se non ce ne sono. |
 | `mandate` | Valore: id o codice | sì | Mandato a cui appartiene l'immobile: il suo id. Cambia solo in bozza. |
 | `market_value` | number |  | Valore venale nella valuta del mandato. |
 | `mortgages` | Elenco di object |  | Ipoteche da aggiungere o modificare: con id modificata, senza id aggiunta; nessuna viene rimossa, un'ipoteca rimborsata riceve date_end. |

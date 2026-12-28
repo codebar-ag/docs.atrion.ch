@@ -22,7 +22,7 @@ Registra la partenza da un contratto disdetto: il giorno della riconsegna e il n
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 
 ## Input
 
@@ -32,7 +32,7 @@ Registra la partenza da un contratto disdetto: il giorno della riconsegna e il n
 | `contacts` | Elenco di uuid |  | Contatti del conduttore a cui appartiene il nuovo indirizzo; predefinito tutti. |
 | `date_returned` | date |  | Giorno della riconsegna dell'oggetto, oggi o prima. |
 | `new_address` | object |  | Dove abita il conduttore dopo la partenza. |
-| `new_address.canton` | integer |  | Id del cantone (res.country.state). |
+| `new_address.canton` | Valore: id o codice |  | Cantone: il suo id o la sua sigla, per es. ZH. |
 | `new_address.care_of` | string |  | c/o. |
 | `new_address.city` | string | sì | Località. |
 | `new_address.country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |

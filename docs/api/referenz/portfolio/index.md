@@ -30,7 +30,7 @@ Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleic
 [**unit_create** `POST /units` Legt ein Objekt an.](unit_create.md)
 [**unit_read** `GET /units/{id}` Liest ein Objekt über die Id, mit allen Feldern, die die API zeigt.](unit_read.md)
 [**unit_update** `PATCH /units/{id}` Ändert Felder des Objekts.](unit_update.md)
-[**unit_archive** `POST /units/{id}/archive` Archiviert ein Objekt ab einem Tag mit einem Grund: Seine Belegung endet am Vortag, und sein Status ist beendet.](unit_archive.md)
+[**unit_archive** `POST /units/{id}/archive` Archiviert ein Objekt mit seinem letzten Tag und einem Grund: Seine Belegung endet an diesem Tag, und sein Status ist beendet.](unit_archive.md)
 [**occupancy_split_vacancy** `POST /units/{id}/split_vacancy` Ändert den Leerstand eines Objekts ab einem Tag: Der Leerstand dieses Tages endet am Vortag, und ein neuer mit dem neuen Grund beginnt.](occupancy_split_vacancy.md)
 [**occupancy_search** `GET /occupancies` Sucht Belegungen nach Filter, Freitext und Sortierung.](occupancy_search.md)
 [**occupancy_read** `GET /occupancies/{id}` Liest eine Belegung über die Id, mit allen Feldern, die die API zeigt.](occupancy_read.md)

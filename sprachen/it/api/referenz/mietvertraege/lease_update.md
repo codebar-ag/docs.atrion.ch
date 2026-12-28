@@ -22,7 +22,7 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -43,14 +43,14 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | `initial_form_first_letting` | boolean |  | L'oggetto non è mai stato locato: non c'è una pigione precedente. |
 | `initial_form_improvements` | boolean |  | La pigione aumenta per migliorie che accrescono il valore. |
 | `initial_form_increase_reason` | string |  | Obbligatorio se la pigione iniziale è superiore alla precedente, e per una prima locazione. Nella lingua del modulo. |
-| `initial_form_previous_advance` | number |  | Acconto precedente delle spese accessorie in CHF al mese. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_cost_level` | date |  | Giorno fino al quale gli aumenti dei costi sono compresi nella pigione precedente. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_flat` | number |  | Spese accessorie forfettarie precedenti in CHF al mese. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_index` | Valore: id o codice |  | Indice dei prezzi al consumo della pigione precedente: id di price_index. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_net` | number |  | Pigione netta precedente in CHF al mese; 0: non nota. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_rate` | number |  | Tasso di riferimento della pigione precedente in percento; 0: non noto. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_since` | date |  | Primo giorno della pigione precedente. Usato solo finché atrion non ha un contratto precedente. |
-| `initial_form_previous_until` | date |  | Ultimo giorno della pigione precedente; predefinito il giorno prima del contratto. Usato solo finché atrion non ha un contratto precedente. |
+| `initial_form_previous_advance` | number |  | Acconto precedente delle spese accessorie in CHF al mese. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_cost_level` | date |  | Giorno fino al quale gli aumenti dei costi sono compresi nella pigione precedente. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_flat` | number |  | Spese accessorie forfettarie precedenti in CHF al mese. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_index` | Valore: id o codice |  | Indice dei prezzi al consumo della pigione precedente: id di price_index. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_net` | number |  | Pigione netta precedente in CHF al mese; 0: non nota. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_rate` | number |  | Tasso di riferimento della pigione precedente in percento; 0: non noto. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_since` | date |  | Primo giorno della pigione precedente. Usato solo finché atrion non ha una pigione di un contratto precedente. |
+| `initial_form_previous_until` | date |  | Ultimo giorno della pigione precedente; predefinito il giorno prima del contratto. Usato solo finché atrion non ha una pigione di un contratto precedente. |
 | `initial_form_reservations` | string |  | Per aumenti successivi, dal contratto precedente o dall'ultimo adeguamento. |
 | `initial_form_subsidies` | string: `no`, `yes` |  | Solo se la pigione aumenta per migliorie che accrescono il valore: se sono stati ricevuti contributi pubblici. |
 | `invoice_contact` | Valore: id o codice |  | Con invoice_to contact: id del contatto. |
@@ -60,13 +60,13 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | `min_end_landlord` | date |  | Durata minima: il primo giorno in cui il locatore può terminare il contratto. |
 | `min_end_tenant` | date |  | Durata minima: il primo giorno in cui il conduttore può terminare il contratto. |
 | `note` | string |  | Nota interna. |
-| `notice_dates` | string |  | Giorni dell'anno per i quali il contratto può essere disdetto, per es. 31.3., 30.6., 30.9.; null: ogni fine mese. |
+| `notice_dates` | Elenco di string |  | Giorni dell'anno per i quali il contratto può essere disdetto, MM-GG, per es. 03-31; null: ogni fine mese. |
 | `notice_months` | integer |  | Termine di disdetta in mesi; proposto dal tipo di contratto. |
 | `notice_weeks` | integer |  | Termine di disdetta in settimane anziché in mesi. |
 | `persons` | integer |  | Numero di persone. |
 | `previous_tenant_number` | string |  | Numero del conduttore nel sistema precedente, solo per la ricerca. |
 | `purpose` | string |  | Scopo d'uso. |
-| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. |
+| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. Conservato solo se uno di essi cambia. |
 | `separately_terminable` | boolean |  | Se un contratto collegato può terminare senza il suo contratto principale. |
 | `tenant` | object |  | Il conduttore: esattamente uno tra party (una esistente per id o i dati di una nuova persona, azienda o comunione) e contact, che rappresenta la propria parte di persona o azienda (trovata o creata). Può mancare in bozza; dopo l'attivazione il conduttore cambia con lease.change_tenant. |
 | `tenant.contact` | object |  | Un contatto esistente (id) o i dati di uno nuovo. |
@@ -84,12 +84,12 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | `tenant.contact.zip` | string |  | NPA. |
 | `tenant.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `tenant.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `tenant.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `tenant.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `tenant.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `tenant.party.members` | Elenco di object |  | Membri di una nuova comunione. |
 | `tenant.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `tenant.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `tenant.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `type` | Valore: id o codice (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Tipo di contratto: id o codice di atrion.master.lease.type; se omesso, proposto secondo tipo e utilizzo dell'oggetto. |
 | `unit` | Valore: id o codice |  | L'unico oggetto locato: il suo id. Un appartamento e il suo posteggio sono due contratti. |

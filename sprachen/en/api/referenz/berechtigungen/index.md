@@ -20,6 +20,7 @@ Management units, teams and which people work for which management unit (Permiss
 [**team_archive** `POST /teams/{id}/archive` Archives a team.](team_archive.md)
 [**team_attach** `POST /teams/{id}/attach` Attaches a team to a mandate or to a management unit: its members see the mandate, or every mandate of the unit.](team_attach.md)
 [**team_detach** `POST /teams/{id}/detach` Detaches a team from a mandate or a management unit: its members no longer see it, unless another team or attachment gives it.](team_detach.md)
+[**team_restore** `POST /teams/{id}/restore` Brings an archived team back: its members see the mandates it is attached to again.](team_restore.md)
 [**team_member_search** `GET /team_members` Searches team members by filter, free text and sort.](team_member_search.md)
 [**team_member_create** `POST /team_members` Creates a team member.](team_member_create.md)
 [**team_member_read** `GET /team_members/{id}` Reads one team member by its id with all fields the API shows.](team_member_read.md)

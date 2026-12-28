@@ -22,7 +22,7 @@ Changes fields of a lease deposit. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -40,5 +40,5 @@ Changes fields of a lease deposit. Fields left out stay as they are.
 | `institution` | Value: id or code |  | Bank or insurance, a party: its id. |
 | `note` | string |  | Internal note. |
 | `policy_number` | string |  | Number of the policy or the guarantee. |
-| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: amount_agreed, amount_paid, date_paid, type. |
+| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: amount_agreed, amount_paid, date_paid, type. Kept only with a change of one of them. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |

@@ -21,7 +21,7 @@ Creates a guarantee of a lease. With dry_run it only checks and returns all erro
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -48,12 +48,12 @@ Creates a guarantee of a lease. With dry_run it only checks and returns all erro
 | `guarantor.contact.zip` | string |  | Postcode. |
 | `guarantor.party` | object |  | An existing party (id) or the data of a new one. |
 | `guarantor.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `guarantor.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
+| `guarantor.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `guarantor.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
 | `guarantor.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `guarantor.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `guarantor.party.members` | List of object |  | Members of a new community. |
 | `guarantor.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `guarantor.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `guarantor.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |

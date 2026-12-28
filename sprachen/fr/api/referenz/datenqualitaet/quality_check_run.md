@@ -22,10 +22,10 @@ Exécute un contrôle des données, même désactivé. Ses constats se trouvent 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `background` | boolean |  | S'exécute dans les prochaines minutes ; run_requested est true jusque-là. False : s'exécute tout de suite et répond à la fin, ce qui peut prendre des minutes si le contrôle interroge un registre en ligne. |
+| `background` | boolean |  | Exécuter dans les prochaines minutes ; d'ici là, run_requested est true. False : exécuter maintenant et répondre à la fin ; un contrôle qui interroge un registre en ligne s'exécute malgré tout en arrière-plan. |

@@ -21,7 +21,7 @@ Lists the documents that records should have (document_target) and lack, that en
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 
 ## Input
 
@@ -31,6 +31,6 @@ Lists the documents that records should have (document_target) and lack, that en
 | `mandate` | uuid |  | Only this mandate, with all its records. |
 | `offset` | integer |  | Entries to leave out, for the next page. |
 | `record` | object |  | Only this record: a mandate, property or unit. |
-| `record.id` | string | yes | Id (UUID) of the record. |
+| `record.id` | uuid | yes | Id of the record. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Only this status. |

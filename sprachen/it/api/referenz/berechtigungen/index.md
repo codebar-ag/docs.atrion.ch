@@ -20,6 +20,7 @@ Amministrazioni, team e quali persone lavorano per quale amministrazione (app Au
 [**team_archive** `POST /teams/{id}/archive` Archivia un team.](team_archive.md)
 [**team_attach** `POST /teams/{id}/attach` Assegna un team a un mandato o a un'amministrazione: i suoi membri vedono il mandato o tutti i mandati dell'amministrazione.](team_attach.md)
 [**team_detach** `POST /teams/{id}/detach` Rimuove un team da un mandato o da un'amministrazione: i suoi membri non lo vedono più, a meno che un altro team o un'altra assegnazione lo permetta.](team_detach.md)
+[**team_restore** `POST /teams/{id}/restore` Ripristina un team archiviato: i suoi membri vedono di nuovo i mandati a cui è assegnato.](team_restore.md)
 [**team_member_search** `GET /team_members` Cerca i membri dei team per filtro, testo libero e ordinamento.](team_member_search.md)
 [**team_member_create** `POST /team_members` Aggiunge un membro a un team.](team_member_create.md)
 [**team_member_read** `GET /team_members/{id}` Legge un membro del team tramite il suo id, con tutti i campi mostrati dall'API.](team_member_read.md)

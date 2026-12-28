@@ -22,13 +22,13 @@ Moves a party to a new address from a date on. The old address stays as an ended
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `canton` | integer |  | Id of the canton (res.country.state). |
+| `canton` | Value: id or code |  | Canton: its id or its code, e.g. ZH. |
 | `care_of` | string |  | c/o. |
 | `city` | string | yes | Place. |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |

@@ -19,6 +19,7 @@ Amministrazioni, team e quali persone lavorano per quale amministrazione (app Au
 | `team_create` | scrittura | atrion Administrator | Crea un team. ([REST](../../api/referenz/berechtigungen/team_create.md)) |
 | `team_detach` | scrittura | atrion User | Rimuove un team da un mandato o da un'amministrazione: i suoi membri non lo vedono più, a meno che un altro team o un'altra assegnazione lo permetta. ([REST](../../api/referenz/berechtigungen/team_detach.md)) |
 | `team_read` | lettura | atrion User | Legge un team tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/berechtigungen/team_read.md)) |
+| `team_restore` | scrittura | atrion Administrator | Ripristina un team archiviato: i suoi membri vedono di nuovo i mandati a cui è assegnato. ([REST](../../api/referenz/berechtigungen/team_restore.md)) |
 | `team_search` | lettura | atrion User | Cerca i team per filtro, testo libero e ordinamento. ([REST](../../api/referenz/berechtigungen/team_search.md)) |
 | `team_update` | scrittura | atrion Administrator | Modifica campi del team. ([REST](../../api/referenz/berechtigungen/team_update.md)) |
 | `team_member_create` | scrittura | atrion Administrator | Aggiunge un membro a un team. ([REST](../../api/referenz/berechtigungen/team_member_create.md)) |

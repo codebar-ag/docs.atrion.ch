@@ -22,7 +22,7 @@ Modifica campi della garanzia locativa. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -40,5 +40,5 @@ Modifica campi della garanzia locativa. I campi omessi restano invariati.
 | `institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
 | `note` | string |  | Nota interna. |
 | `policy_number` | string |  | Numero della polizza o della garanzia. |
-| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: amount_agreed, amount_paid, date_paid, type. |
+| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: amount_agreed, amount_paid, date_paid, type. Conservato solo se uno di essi cambia. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |

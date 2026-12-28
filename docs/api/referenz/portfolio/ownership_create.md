@@ -21,7 +21,7 @@ Legt ein Eigentum an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -50,12 +50,12 @@ Legt ein Eigentum an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `owner.contact.zip` | string |  | PLZ. |
 | `owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
-| `owner.party.contact_id` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
+| `owner.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
 | `owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
 | `owner.party.name` | string |  | Name; bei einer Gemeinschaft aus den Mitgliedern gebildet, wenn weggelassen. |
-| `owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `property` | Wert: Id oder Code | ja | Liegenschaft im Eigentum: ihre Id. |
 | `share` | object | ja | Anteil als Bruch wie im Grundbuch, z. B. 1/3; an jedem Tag ergeben die Anteile zusammen höchstens das Ganze. |

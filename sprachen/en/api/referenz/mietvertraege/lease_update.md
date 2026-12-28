@@ -22,7 +22,7 @@ Changes fields of a lease. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -43,14 +43,14 @@ Changes fields of a lease. Fields left out stay as they are.
 | `initial_form_first_letting` | boolean |  | The unit was never let before: there is no previous rent. |
 | `initial_form_improvements` | boolean |  | The rent rises because of improvements that add value. |
 | `initial_form_increase_reason` | string |  | Required when the initial rent is higher than the previous one, and for a first letting. In the language of the form. |
-| `initial_form_previous_advance` | number |  | Previous ancillary costs on account in CHF per month. Only used while atrion has no previous lease. |
-| `initial_form_previous_cost_level` | date |  | Day until which cost increases are settled in the previous rent. Only used while atrion has no previous lease. |
-| `initial_form_previous_flat` | number |  | Previous ancillary costs at a flat rate in CHF per month. Only used while atrion has no previous lease. |
-| `initial_form_previous_index` | Value: id or code |  | Consumer price index of the previous rent: id of price_index. Only used while atrion has no previous lease. |
-| `initial_form_previous_net` | number |  | Previous net rent in CHF per month; 0: not known. Only used while atrion has no previous lease. |
-| `initial_form_previous_rate` | number |  | Reference interest rate of the previous rent in percent; 0: not known. Only used while atrion has no previous lease. |
-| `initial_form_previous_since` | date |  | First day of the previous rent. Only used while atrion has no previous lease. |
-| `initial_form_previous_until` | date |  | Last day of the previous rent; default the day before the lease. Only used while atrion has no previous lease. |
+| `initial_form_previous_advance` | number |  | Previous ancillary costs on account in CHF per month. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_cost_level` | date |  | Day until which cost increases are settled in the previous rent. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_flat` | number |  | Previous ancillary costs at a flat rate in CHF per month. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_index` | Value: id or code |  | Consumer price index of the previous rent: id of price_index. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_net` | number |  | Previous net rent in CHF per month; 0: not known. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_rate` | number |  | Reference interest rate of the previous rent in percent; 0: not known. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_since` | date |  | First day of the previous rent. Only used while atrion has no rent of a previous lease. |
+| `initial_form_previous_until` | date |  | Last day of the previous rent; default the day before the lease. Only used while atrion has no rent of a previous lease. |
 | `initial_form_reservations` | string |  | For later increases, from the previous lease or the last adjustment. |
 | `initial_form_subsidies` | string: `no`, `yes` |  | Only when the rent rises because of improvements that add value: whether public subsidies were received. |
 | `invoice_contact` | Value: id or code |  | With invoice_to contact: id of the contact. |
@@ -60,13 +60,13 @@ Changes fields of a lease. Fields left out stay as they are.
 | `min_end_landlord` | date |  | Minimum term: the earliest day the landlord can end the lease. |
 | `min_end_tenant` | date |  | Minimum term: the earliest day the tenant can end the lease. |
 | `note` | string |  | Internal note. |
-| `notice_dates` | string |  | Days of the year the lease may be terminated to, e.g. 31.3., 30.6., 30.9.; null: every end of a month. |
+| `notice_dates` | List of string |  | Days of the year the lease may be terminated to, MM-DD, e.g. 03-31; null: every end of a month. |
 | `notice_months` | integer |  | Notice period in months; proposed by the lease type. |
 | `notice_weeks` | integer |  | Notice period in weeks, instead of months. |
 | `persons` | integer |  | Number of persons. |
 | `previous_tenant_number` | string |  | Number of the tenant in the legacy system, only to search for it. |
 | `purpose` | string |  | Purpose of use. |
-| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. |
+| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: date_start, joint_liability, type, unit, vat_option_end, vat_option_start. Kept only with a change of one of them. |
 | `separately_terminable` | boolean |  | Whether a linked lease can end without its main lease. |
 | `tenant` | object |  | The tenant: exactly one of party (an existing one by id or the data of a new person, company or community) and contact, which stands for its own person or company party (found or created). Can be left out in draft; after the activation the tenant changes with lease.change_tenant. |
 | `tenant.contact` | object |  | An existing contact (id) or the data of a new one. |
@@ -84,12 +84,12 @@ Changes fields of a lease. Fields left out stay as they are.
 | `tenant.contact.zip` | string |  | Postcode. |
 | `tenant.party` | object |  | An existing party (id) or the data of a new one. |
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `tenant.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
+| `tenant.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `tenant.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
 | `tenant.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `tenant.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `tenant.party.members` | List of object |  | Members of a new community. |
 | `tenant.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `tenant.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `tenant.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `type` | Value: id or code (`residential`, `commercial`, `parking`, `ancillary`, `agricultural`) |  | Lease type: id or code of atrion.master.lease.type; proposed from type and usage of the unit when left out. |
 | `unit` | Value: id or code |  | The one unit let: its id. A flat and its parking space are two leases. |

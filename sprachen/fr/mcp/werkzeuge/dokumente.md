@@ -18,6 +18,7 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 | `document_link` | écriture | atrion User | Lie un document à d'autres enregistrements de son mandat, p. ex. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lecture | atrion User | Liste les documents que des enregistrements doivent avoir (document_target) et qui manquent, sont échus, arrivent bientôt à échéance ou ont été demandés. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lecture | atrion User | Lit un document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_read_again` | écriture | atrion User | Relit le texte d'un document, en quelques minutes en arrière-plan. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | écriture | atrion User | Demande un document manquant à un contact par e-mail. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lecture | atrion User | Recherche les documents par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_text` | lecture | atrion User | Lit le texte d'un document. ([REST](../../api/referenz/dokumente/document_text.md)) |
@@ -26,6 +27,7 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 | `document_template_archive` | écriture | atrion Administrator | Archive un modèle de document. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | écriture | atrion User | Crée un modèle de document. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
 | `document_template_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un modèle de document saisi par erreur : seulement s'il n'a jamais été validé. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
+| `document_template_new_version` | écriture | atrion User | Commence la version suivante d'un modèle validé avec le même texte, comme brouillon ; les documents viennent toujours de la version validée. ([REST](../../api/referenz/dokumente/document_template_new_version.md)) |
 | `document_template_placeholders` | lecture | atrion User | Liste les champs qu'un modèle pour un type d'enregistrement peut utiliser. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | lecture | atrion User | Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version validée avec un enregistrement et renvoie le PDF. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | lecture | atrion User | Lit un modèle de document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_template_read.md)) |

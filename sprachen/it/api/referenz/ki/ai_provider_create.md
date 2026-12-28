@@ -21,7 +21,7 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -33,7 +33,7 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 | `embedding_dimensions` | integer |  | Lunghezza dei vettori del modello di embedding, p. es. 1536. |
 | `embedding_model` | string |  | Modello di embedding |
 | `image_model` | string |  | Modello che crea o legge immagini, p. es. gpt-image-2. |
-| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interfaccia del provider. Compatibile con OpenAI: qualsiasi servizio con l'interfaccia di OpenAI (Mistral, Ollama, Qwen, server propri) a un indirizzo HTTPS pubblico. Azure Foundry: una risorsa con uno qualsiasi dei suoi modelli. |
+| `kind` | string: `openai`, `anthropic`, `azure`, `compatible` |  | Interfaccia del provider. Un'altra rimuove la chiave, a meno che api_key ne indichi una nuova. |
 | `name` | string | sì | Nome |
 | `ocr_model` | string |  | Modello di Mistral che legge scansioni e foto (Document AI): mistral-ocr-latest presso Mistral, presso Azure Foundry il nome della distribuzione, p. es. mistral-document-ai-2512. |
 | `personal_data_allowed` | boolean |  | Il provider può ricevere valori dei record. Solo con un contratto per il trattamento dei dati su incarico. |
@@ -43,4 +43,4 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 | `sequence` | integer |  | Sequenza |
 | `speech_model` | string |  | Modello che legge testi ad alta voce, p. es. tts-1. |
 | `transcription_model` | string |  | Modello che trasforma il parlato in testo, p. es. whisper-1. |
-| `url` | string |  | Indirizzo dell'API senza / alla fine, p. es. https://api.openai.com/v1. Per Azure Foundry un qualsiasi indirizzo della risorsa, p. es. https://example.services.ai.azure.com. |
+| `url` | string |  | Indirizzo dell'API, pubblico e con https. La chiave appartiene al suo server: un indirizzo su un altro la rimuove, a meno che api_key ne indichi una nuova. |

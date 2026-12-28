@@ -21,7 +21,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -41,7 +41,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `deposit.institution` | Value: id or code |  | Bank or insurance, a party: its id. |
 | `deposit.note` | string |  | Internal note. |
 | `deposit.policy_number` | string |  | Number of the policy or the guarantee. |
-| `deposit.reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: amount_agreed, amount_paid, date_paid, type. |
+| `deposit.reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: amount_agreed, amount_paid, date_paid, type. Kept only with a change of one of them. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |
 | `leases` | List of object | yes | The leases, one per unit: first the main lease, e.g. of the flat, then those that go with it, e.g. of the parking space. |
 | `tenant` | object |  | The one tenant of all these leases: exactly one of party, contact and contacts. Can be left out while they are in draft. |
@@ -62,10 +62,10 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `tenant.contacts` | List of object |  | The people who rent together, existing or new. One stands for itself; two or more become a community of the kind community_type, or the one they already form. |
 | `tenant.party` | object |  | An existing party (id) or the data of a new one. |
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
-| `tenant.party.contact_id` | Value: id or code |  | For type individual or company: the existing contact. |
+| `tenant.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
+| `tenant.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
 | `tenant.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `tenant.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `tenant.party.members` | List of object |  | Members of a new community. |
 | `tenant.party.name` | string |  | Name; for a community composed from the members when left out. |
-| `tenant.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `tenant.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |

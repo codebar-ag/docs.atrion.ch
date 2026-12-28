@@ -21,7 +21,7 @@ Crea una fideiussione di un contratto. Con dry_run verifica soltanto e restituis
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -48,12 +48,12 @@ Crea una fideiussione di un contratto. Con dry_run verifica soltanto e restituis
 | `guarantor.contact.zip` | string |  | NPA. |
 | `guarantor.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `guarantor.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `guarantor.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `guarantor.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `guarantor.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `guarantor.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `guarantor.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `guarantor.party.members` | Elenco di object |  | Membri di una nuova comunione. |
 | `guarantor.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `guarantor.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `guarantor.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |

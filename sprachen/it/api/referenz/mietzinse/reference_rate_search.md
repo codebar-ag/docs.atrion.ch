@@ -26,4 +26,4 @@ Cerca i tassi di riferimento per filtro, testo libero e ordinamento. Restituisce
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
-**Filtri:** `filter[rate]`, `filter[valid_from]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[rate]`, `filter[date_start]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

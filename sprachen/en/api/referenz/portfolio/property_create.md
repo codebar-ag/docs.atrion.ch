@@ -21,7 +21,7 @@ Creates a property. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -38,7 +38,7 @@ Creates a property. With dry_run it only checks and returns all errors.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `lease_notice_dates` | string |  | Customary termination dates of the place, e.g. 31.3., 30.9.; proposed for new leases instead of the dates of the lease type. |
+| `lease_notice_dates` | List of string |  | Customary termination dates of the place as MM-DD, e.g. 03-31 and 09-30; proposed for new leases instead of the dates of the lease type; null without any. |
 | `mandate` | Value: id or code | yes | Mandate the property belongs to: its id. Changes only in draft. |
 | `market_value` | number |  | Market value in the currency of the mandate. |
 | `mortgages` | List of object |  | Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end. |

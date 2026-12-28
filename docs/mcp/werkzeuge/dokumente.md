@@ -18,6 +18,7 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_link` | schreibend | atrion User | Verknüpft ein Dokument mit weiteren Datensätzen seines Mandats, z. B. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lesend | atrion User | Listet die Dokumente, die Datensätze haben sollen (document_target) und die fehlen, abgelaufen sind, bald ablaufen oder angefordert wurden. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lesend | atrion User | Liest ein Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_read.md)) |
+| `document_read_again` | schreibend | atrion User | Liest den Text eines Dokuments neu, innert Minuten im Hintergrund. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | schreibend | atrion User | Fordert ein fehlendes Dokument per E-Mail bei einem Kontakt an. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lesend | atrion User | Sucht Dokumente nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_search.md)) |
 | `document_text` | lesend | atrion User | Liest den Text eines Dokuments. ([REST](../../api/referenz/dokumente/document_text.md)) |
@@ -26,6 +27,7 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_template_archive` | schreibend | atrion Administrator | Archiviert eine Dokumentvorlage. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |
 | `document_template_create` | schreibend | atrion User | Legt eine Dokumentvorlage an. ([REST](../../api/referenz/dokumente/document_template_create.md)) |
 | `document_template_delete_mistake` | schreibend | atrion Administrator | Löscht eine irrtümlich erfasste Dokumentvorlage endgültig: nur solange sie nie freigegeben war. ([REST](../../api/referenz/dokumente/document_template_delete_mistake.md)) |
+| `document_template_new_version` | schreibend | atrion User | Beginnt die nächste Version einer freigegebenen Vorlage mit demselben Text, als Entwurf; Dokumente entstehen weiterhin aus der freigegebenen. ([REST](../../api/referenz/dokumente/document_template_new_version.md)) |
 | `document_template_placeholders` | lesend | atrion User | Listet die Platzhalter auf, die eine Vorlage für eine Art von Datensatz verwenden darf. ([REST](../../api/referenz/dokumente/document_template_placeholders.md)) |
 | `document_template_preview` | lesend | atrion User | Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegebene Version mit einem Datensatz und gibt das PDF zurück. ([REST](../../api/referenz/dokumente/document_template_preview.md)) |
 | `document_template_read` | lesend | atrion User | Liest eine Dokumentvorlage über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_template_read.md)) |

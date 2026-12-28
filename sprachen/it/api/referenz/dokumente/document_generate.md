@@ -21,7 +21,7 @@ Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, co
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 
 ## Input
 
@@ -29,6 +29,6 @@ Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, co
 |---|---|---|---|
 | `date` | date |  | Data del documento; predefinita oggi. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte, del conduttore o del mandato. |
-| `mandate` | uuid |  | Mandato a cui appartiene il documento di una parte e di cui porta la carta intestata; obbligatorio per una parte. |
-| `record` | string | sì | Id del record per cui viene creato: secondo il modello un mandato, un immobile, un oggetto, un contratto o una parte. |
+| `mandate` | uuid |  | Mandato a cui appartiene il documento di una parte e di cui porta la carta intestata; obbligatorio per una parte. Ogni altro record ha il proprio mandato, uno diverso viene rifiutato. |
+| `record` | uuid | sì | Id del record per cui viene creato: secondo il modello un mandato, un immobile, un oggetto, un contratto o una parte. |
 | `template` | uuid | sì | Modello rilasciato; valgono il suo tipo di documento e il suo layout. |

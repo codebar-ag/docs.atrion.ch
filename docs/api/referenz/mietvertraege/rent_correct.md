@@ -22,7 +22,7 @@ Korrigiert einen falsch erfassten oder noch provisorischen Mietzins. Für einen 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 
 ## Eingabe
 
@@ -34,7 +34,7 @@ Korrigiert einen falsch erfassten oder noch provisorischen Mietzins. Für einen 
 | `cost_date` | date oder null |  | Kostenstand: Bis zu diesem Tag deckt der Mietzins gestiegene Kosten. Ohne Angabe beim ersten Mietzins: jener vom Tag des Vertrags; bei einem späteren: jener des Mietzinses davor. Wird bei einem importierten Mietzins nie vorgeschlagen. |
 | `cost_date_possible` | date oder null |  | Kostenstand, der möglich wäre, wo er abweicht. |
 | `date_start` | date |  | Korrigierter erster Tag; der Mietzins davor endet am Tag davor. |
-| `due_months` | string oder null |  | Monate, in denen der Mietzins fällig ist, z. B. 1, 4, 7, 10 für jedes Quartal; null: jeden Monat. |
+| `due_months` | Liste von integer |  | Monate, in denen der Mietzins fällig ist, z. B. 1, 4, 7 und 10 für jedes Quartal; null: jeden Monat. |
 | `index_base_month` | date oder null |  | Monat, dessen Index 100 Punkte beträgt. Ohne Angabe: die Basis, auf der das Bundesamt für Statistik den Index jenes Monats veröffentlicht hat. |
 | `index_base_month_possible` | date oder null |  | Basis des Index, der möglich wäre; ohne Angabe wie bei index_base_month. |
 | `index_month` | date oder null |  | Monat des Konsumentenpreisindex, auf dem der Mietzins beruht: ein beliebiger Tag davon, zurückgegeben als der erste. Ohne Angabe beim ersten Mietzins: jener vom Tag des Vertrags; bei einem späteren: jener des Mietzinses davor. Wird bei einem importierten Mietzins nie vorgeschlagen. |

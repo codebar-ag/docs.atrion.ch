@@ -22,7 +22,7 @@ Corrects a rent captured wrongly or still provisional. For a new rent from a day
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 
 ## Input
 
@@ -34,7 +34,7 @@ Corrects a rent captured wrongly or still provisional. For a new rent from a day
 | `cost_date` | date or null |  | Cost level: up to this day the rent covers higher costs. Left out for the first rent: the one of the day of the lease; for a later rent: that of the rent before. Never proposed for an imported rent. |
 | `cost_date_possible` | date or null |  | Cost level that would be possible, where it differs. |
 | `date_start` | date |  | Corrected first day; the rent before ends the day before. |
-| `due_months` | string or null |  | Months the rent is due, e.g. 1, 4, 7, 10 for every quarter; null: every month. |
+| `due_months` | List of integer |  | Months the rent is due, e.g. 1, 4, 7 and 10 for every quarter; null: every month. |
 | `index_base_month` | date or null |  | Month whose index is 100 points. Left out: the base the Federal Statistical Office published the index of that month on. |
 | `index_base_month_possible` | date or null |  | Base of the index that would be possible; left out as index_base_month. |
 | `index_month` | date or null |  | Month of the consumer price index the rent is based on: any day of it, given back as the first. Left out for the first rent: the one of the day of the lease; for a later rent: that of the rent before. Never proposed for an imported rent. |

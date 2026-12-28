@@ -22,7 +22,7 @@ description: "atrion API unit_update (PATCH /units/{id}): Ändert Felder des Obj
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -49,7 +49,7 @@ description: "atrion API unit_update (PATCH /units/{id}): Ändert Felder des Obj
 | `oto_id` | string |  | Id der Glasfaserdose (OTO): die offene externe Nummer der Art fibre_oto; setzen legt diese Nummer an oder ändert sie. |
 | `physical_number` | string |  | Physische Wohnungsnummer (GWR). |
 | `position` | string |  | Lage im Stockwerk, z. B. links. |
-| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: building, ewid, number, type, usage, value_quota. |
+| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: building, ewid, number, type, usage, value_quota. Gespeichert nur, wenn sich eines davon ändert. |
 | `room_height` | number |  | Raumhöhe in m. |
 | `rooms` | number |  | Zimmer in Schritten von 0.5, z. B. 3.5. |
 | `shared_use` | Liste von Wert: Id oder Code (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Räume und Flächen, die mit anderen geteilt werden, die vollständige Liste: Ids oder Codes von atrion.master.shared.facility, z. B. laundry. |

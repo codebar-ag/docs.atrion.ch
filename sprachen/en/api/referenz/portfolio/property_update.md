@@ -22,7 +22,7 @@ Changes fields of a property. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error the request runs again. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -38,7 +38,7 @@ Changes fields of a property. Fields left out stay as they are.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `lease_notice_dates` | string |  | Customary termination dates of the place, e.g. 31.3., 30.9.; proposed for new leases instead of the dates of the lease type. |
+| `lease_notice_dates` | List of string |  | Customary termination dates of the place as MM-DD, e.g. 03-31 and 09-30; proposed for new leases instead of the dates of the lease type; null without any. |
 | `mandate` | Value: id or code |  | Mandate the property belongs to: its id. Changes only in draft. |
 | `market_value` | number |  | Market value in the currency of the mandate. |
 | `mortgages` | List of object |  | Mortgages to add or change: with id changed, without id added; none is removed, a repaid mortgage gets date_end. |
@@ -46,7 +46,7 @@ Changes fields of a property. Fields left out stay as they are.
 | `note` | string |  | Description (HTML). |
 | `number` | string |  | Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101). |
 | `ownership_form` | Value: id or code (`sole`, `co`, `joint`, `condominium`, `building_right`) |  | Form of ownership of the ZGB: id or code of atrion.master.ownership.form (sole, co, joint, condominium, building_right). Proposed from today's owners and the mandate type when left out; set to null to have it proposed again. |
-| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. |
+| `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: city, country, date_start, egrid, house_number, house_number_suffix, mandate, name, number, street, type, vat_option_art22, vat_option_end, vat_option_full, vat_option_start, zip. Kept only with a change of one of them. |
 | `street` | string |  | Street. |
 | `tax_value` | number |  | Tax value in the currency of the mandate. |
 | `type` | Value: id or code (`residential`, `commercial`, `mixed`, `parking`, `land`) |  | Kind of property: id or code of atrion.master.property.type. |

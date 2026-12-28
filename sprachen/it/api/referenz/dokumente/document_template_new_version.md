@@ -1,0 +1,25 @@
+---
+description: "atrion API document_template_new_version (POST /document_templates/{id}/new_version): Inizia la versione successiva di un modello rilasciato con lo stesso …"
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# document_template_new_version
+
+`POST /api/atrion/v1/document_templates/{id}/new_version`
+
+Inizia la versione successiva di un modello rilasciato con lo stesso testo, come bozza; i documenti nascono ancora da quello rilasciato. Una bozza resta com'è. document_template.update fa lo stesso.
+
+| Proprietà | Valore |
+|---|---|
+| Strumento MCP | `document_template_new_version` |
+| Diritto | atrion User |
+| Tipo | scrittura |
+| Operazione | `document_template.new_version` versione 1 |
+
+## Parametri
+
+| Nome | Posizione | Obbligatorio | Descrizione |
+|---|---|---|---|
+| `id` | percorso | sì | Id del record. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |

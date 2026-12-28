@@ -22,10 +22,10 @@ Führt eine Datenprüfung aus, auch eine ausgeschaltete. Ihre Befunde stehen dan
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `background` | boolean |  | Läuft in den nächsten Minuten; bis dahin ist run_requested true. False: läuft sofort und antwortet am Ende, was Minuten dauern kann, wenn die Prüfung ein Register online fragt. |
+| `background` | boolean |  | Innert der nächsten Minuten ausführen; bis dahin ist run_requested true. False: jetzt ausführen und antworten, wenn sie fertig ist; eine Prüfung, die ein Register online abfragt, läuft trotzdem im Hintergrund. |

@@ -21,7 +21,7 @@ Crée un propriétaire d'un objet. Avec dry_run, la requête vérifie seulement 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, la requête est exécutée à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -49,12 +49,12 @@ Crée un propriétaire d'un objet. Avec dry_run, la requête vérifie seulement 
 | `owner.contact.zip` | string |  | NPA. |
 | `owner.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `owner.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
-| `owner.party.contact_id` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `owner.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
+| `owner.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
 | `owner.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `owner.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `owner.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `owner.party.name` | string |  | Nom ; pour une communauté, composé à partir des membres s'il est omis. |
-| `owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `owner_occupied` | boolean |  | Le propriétaire habite l'objet ; false s'il est loué à d'autres. |
 | `share` | object |  | Part sous forme de fraction comme au registre foncier, p. ex. une place de parc pour 1/12 ; par défaut 1/1. Chaque jour, le total des parts d'un objet ne dépasse pas le tout. |

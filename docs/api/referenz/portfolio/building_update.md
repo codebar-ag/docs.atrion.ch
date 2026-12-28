@@ -22,7 +22,7 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -44,7 +44,7 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 | `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
 | `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
 | `property` | Wert: Id oder Code |  | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
-| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: city, country, egid, house_number, house_number_suffix, property, street, zip. |
+| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: city, country, egid, house_number, house_number_suffix, property, street, zip. Gespeichert nur, wenn sich eines davon ändert. |
 | `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |
 | `volume_m3` | number |  | Volumen in m³ (SIA 416). |
 | `year_built` | integer |  | Baujahr. |

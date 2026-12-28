@@ -21,7 +21,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -41,7 +41,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `deposit.institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
 | `deposit.note` | string |  | Nota interna. |
 | `deposit.policy_number` | string |  | Numero della polizza o della garanzia. |
-| `deposit.reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: amount_agreed, amount_paid, date_paid, type. |
+| `deposit.reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: amount_agreed, amount_paid, date_paid, type. Conservato solo se uno di essi cambia. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |
 | `leases` | Elenco di object | sì | I contratti, uno per oggetto: prima il contratto principale, per es. dell'appartamento, poi quelli che ne fanno parte, per es. del posteggio. |
 | `tenant` | object |  | L'unico conduttore di tutti questi contratti: esattamente uno tra party, contact e contacts. Può mancare finché sono in bozza. |
@@ -62,10 +62,10 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `tenant.contacts` | Elenco di object |  | Le persone che locano insieme, esistenti o nuove. Una vale per sé; due o più diventano una comunione del tipo community_type, o quella che già formano. |
 | `tenant.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
-| `tenant.party.contact_id` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `tenant.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
+| `tenant.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
 | `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `tenant.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `tenant.party.members` | Elenco di object |  | Membri di una nuova comunione. |
 | `tenant.party.name` | string |  | Nome; per una comunione composto dai membri se omesso. |
-| `tenant.party.subtype` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `tenant.party.type` | Valore: id o codice (`individual`, `company`, `community`) |  | Tipo di una nuova parte: id o codice. |

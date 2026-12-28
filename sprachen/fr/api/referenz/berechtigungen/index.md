@@ -20,6 +20,7 @@ Gérances, équipes et quelles personnes travaillent pour quelle gérance (app A
 [**team_archive** `POST /teams/{id}/archive` Archive une équipe.](team_archive.md)
 [**team_attach** `POST /teams/{id}/attach` Affecte une équipe à un mandat ou à une gérance : ses membres voient le mandat, ou tous les mandats de la gérance.](team_attach.md)
 [**team_detach** `POST /teams/{id}/detach` Détache une équipe d'un mandat ou d'une gérance : ses membres ne le voient plus, sauf si une autre équipe ou affectation le permet.](team_detach.md)
+[**team_restore** `POST /teams/{id}/restore` Rétablit une équipe archivée : ses membres voient de nouveau les mandats auxquels elle est affectée.](team_restore.md)
 [**team_member_search** `GET /team_members` Recherche les membres des équipes par filtre, texte libre et tri.](team_member_search.md)
 [**team_member_create** `POST /team_members` Ajoute un membre à une équipe.](team_member_create.md)
 [**team_member_read** `GET /team_members/{id}` Lit un membre d'une équipe par son id, avec tous les champs que l'API affiche.](team_member_read.md)
