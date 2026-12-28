@@ -15,7 +15,7 @@ Résiliations, polices, factures et rapports de travail arrivent par bien des ch
 
 ## Installation
 
-L’application a besoin des applications [Documents](../dokumente/atrion_documents.md) et [IA](../../administration/ki/atrion_ai.md). L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Pour les scans et les photos, le serveur a besoin des programmes Tesseract et Poppler ; votre hébergeur les installe, et la vérification préalable indique s’ils sont présents.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Elle s'appuie sur les applications [Documents](../dokumente/atrion_documents.md) et [IA](../../administration/ki/atrion_ai.md). Pour les scans et les photos, le serveur a besoin des programmes Tesseract et Poppler ; votre hébergeur les installe, et la vérification préalable indique s’ils sont présents.
 
 ## Fonctions
 

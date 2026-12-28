@@ -15,7 +15,7 @@ For every lease the app checks whether the official form is required at the plac
 
 ## Installation
 
-The app needs the apps [Leases](atrion_contracts.md) and [Documents](../dokumente/atrion_documents.md). The app is part of every atrion installation, you do not install it separately.
+The app is part of every atrion installation, you do not install it separately. It builds on the apps [Leases](atrion_contracts.md) and [Documents](../dokumente/atrion_documents.md).
 
 ## Features
 

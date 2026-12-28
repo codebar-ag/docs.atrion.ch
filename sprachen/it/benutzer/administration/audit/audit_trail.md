@@ -15,7 +15,7 @@ L'audit risponde alle domande di revisori, proprietari e protezione dei dati: ch
 
 ## Installazione
 
-Cerca *Audit* sotto **Applicazioni** e installala. La verifica preliminare la installa come primo modulo, in modo che ogni installazione successiva venga registrata. Il database richiede PostgreSQL 19 o più recente e un proprio ruolo di database per l'audit; la verifica preliminare controlla entrambi. Se Odoo si collega con tutti i diritti sul database, l'installazione crea il ruolo da sé, altrimenti se ne occupa il tuo partner di hosting.
+L'audit fa parte di ogni installazione di atrion, non lo installi separatamente. La verifica preliminare lo installa come primo modulo, in modo che ogni installazione successiva venga registrata. Il database richiede PostgreSQL 19 o più recente e un proprio ruolo di database per l'audit; la verifica preliminare controlla entrambi. Se Odoo si collega con tutti i diritti sul database, l'installazione crea il ruolo da sé, altrimenti se ne occupa il tuo partner di hosting.
 
 In esercizio Odoo lavora con un secondo ruolo che può solo leggere il registro e aggiungervi voci. Il tuo partner di hosting lo indica in `odoo.conf`, nella sezione `[audit_trail]`, come `app_role`. La verifica preliminare confronta ciò che questo ruolo può davvero fare sul registro con ciò che è previsto e segnala ogni differenza.
 
@@ -33,7 +33,7 @@ Sotto **Rapporti** si trovano anche l'**Elenco degli ancoraggi** e, per **Audit:
 
 Cosa c'è nel registro e cosa no:
 
-- **Una modifica e la sua voce vanno insieme.** Entrambe vengono salvate in un unico passaggio. Ciò che non è stato salvato non lascia né una modifica né un evento aziendale, per esempio una prova a vuoto o una voce non riuscita di una chiamata cumulativa.
+- **Una modifica e la sua voce vanno insieme.** Entrambe vengono salvate in un unico passaggio. Ciò che non è stato salvato non lascia né una modifica né un evento aziendale, per esempio un'esecuzione di prova o una voce non riuscita di una chiamata cumulativa.
 - **Senza voce, nessuna modifica agli accessi.** Se l'audit non può scrivere, atrion rifiuta le modifiche a utenti, diritti, chiavi, aziende, client API, client OAuth, app collegate e provider di IA: «Non salvato: questa modifica deve essere registrata e non è stato possibile scrivere il registro di audit.» Per tutte le altre modifiche, nel registro c'è allora l'evento critico **Voci di registro perse**.
 - **Gli eventi indicano i record con il loro numero** o il loro nome, per esempio il numero del mandato, mai con un numero interno del database.
 - **I file** sono nel registro con nome, dimensione e somma di controllo, non con il loro contenuto.

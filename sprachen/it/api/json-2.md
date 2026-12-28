@@ -32,8 +32,8 @@ Contatti, aziende di mandato e documenti di atrion si trovano in tabelle di Odoo
 
 ## Nessuna importazione da CSV o Excel
 
-Gli elenchi di atrion non hanno un'importazione da un file CSV o Excel. Un file non conosce né la prova a vuoto su più elenchi né motivi, note o riferimenti tra i record; ne risultano dati che nessuno sa più spiegare.
+Gli elenchi di atrion non hanno un'importazione da un file CSV o Excel. Un file non conosce né l'esecuzione di prova su più elenchi né motivi, note o riferimenti tra i record; ne risultano dati che nessuno sa più spiegare.
 
-- **Riprendere molti record:** con la chiamata cumulativa dell'API REST, prima come prova, vedi [Scrivere](grundlagen.md#scrivere).
+- **Riprendere molti record:** con la chiamata cumulativa dell'API REST, prima come esecuzione di prova, vedi [Scrivere](grundlagen.md#scrivere).
 - **Inserire singoli record:** nell'interfaccia web.
 - **Le esportazioni restano:** puoi sempre scaricare ogni elenco come file Excel o CSV, vedi [Esportare](../benutzer/im-alltag/daten-austauschen/exportieren.md).

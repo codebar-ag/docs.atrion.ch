@@ -15,7 +15,7 @@ Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella po
 
 ## Installazione
 
-L'app ha bisogno delle app [Documenti](../dokumente/atrion_documents.md) e [IA](../../administration/ki/atrion_ai.md). L'app fa parte di ogni installazione di atrion, non la installi separatamente. Per scansioni e foto il server ha bisogno dei programmi Tesseract e Poppler; li installa il tuo partner di hosting, e la verifica preliminare indica se ci sono.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Si basa sulle app [Documenti](../dokumente/atrion_documents.md) e [IA](../../administration/ki/atrion_ai.md). Per scansioni e foto il server ha bisogno dei programmi Tesseract e Poppler; li installa il tuo partner di hosting, e la verifica preliminare indica se ci sono.
 
 ## Funzioni
 

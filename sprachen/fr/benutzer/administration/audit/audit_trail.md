@@ -15,7 +15,7 @@ L'audit répond aux questions des réviseurs, des propriétaires et de la protec
 
 ## Installation
 
-Cherchez *Audit* sous **Apps** et installez-la. Le contrôle préalable l'installe comme premier module, afin que chaque installation suivante soit journalisée. La base de données a besoin de PostgreSQL 19 ou plus récent et d'un rôle de base de données propre pour l'audit ; le contrôle préalable vérifie les deux. Si Odoo se connecte avec tous les droits sur la base de données, l'installation crée elle-même le rôle, sinon c'est votre partenaire d'hébergement qui s'en charge.
+L'audit fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Le contrôle préalable l'installe comme premier module, afin que chaque installation suivante soit journalisée. La base de données a besoin de PostgreSQL 19 ou plus récent et d'un rôle de base de données propre pour l'audit ; le contrôle préalable vérifie les deux. Si Odoo se connecte avec tous les droits sur la base de données, l'installation crée elle-même le rôle, sinon c'est votre partenaire d'hébergement qui s'en charge.
 
 En exploitation, Odoo travaille avec un deuxième rôle qui peut seulement lire le journal et y ajouter. Votre partenaire d'hébergement l'indique dans `odoo.conf`, dans la section `[audit_trail]`, comme `app_role`. Le contrôle préalable compare ce que ce rôle peut réellement faire sur le journal avec ce qui est prévu et signale chaque différence.
 

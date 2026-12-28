@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
     ![Fai clic su Chiamate](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
-3. Nella panoramica fai clic su **Connessioni**. L'elenco mostra gli ultimi 30 giorni: quando un programma ha ottenuto un token, quando un client è stato creato, modificato o disattivato, quando una persona ha collegato o scollegato un'app, gli accessi rifiutati, i limiti di richieste superati e le prove a vuoto.
+3. Nella panoramica fai clic su **Connessioni**. L'elenco mostra gli ultimi 30 giorni: quando un programma ha ottenuto un token, quando un client è stato creato, modificato o disattivato, quando una persona ha collegato o scollegato un'app, gli accessi rifiutati, i limiti di richieste superati e le esecuzioni di prova.
 
     ![Fai clic su Connessioni](../../assets/screenshots/api-protokolle/03-verbindungen.png)
 
@@ -29,7 +29,7 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 - Rimuovi il filtro **Ultimi 7 giorni** o **Ultimi 30 giorni** per vedere le voci più vecchie.
 - Le chiamate di un singolo programma si aprono con il pulsante **Chiamate** in alto nel suo [client API](api-client-anlegen.md).
 - I log non contengono token né contenuti delle richieste. L'indirizzo vi figura solo come modello, senza numeri né parametri.
-- Una prova a vuoto e una voce non riuscita di una chiamata cumulativa non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, e una chiamata cumulativa come prova a vuoto figura inoltre in **Connessioni** come **Esecuzione di prova**, con il numero di voci e di errori.
+- Un'esecuzione di prova e una voce non riuscita di una chiamata cumulativa non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, e una chiamata cumulativa come esecuzione di prova figura inoltre in **Connessioni** come **Esecuzione di prova**, con il numero di voci e di errori.
 - Gli eventi indicano un client e gli altri record con il loro codice o numero, mai con un numero interno del database.
 - Se una modifica a un client API, a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
 - Le voci non vengono mai eliminate.

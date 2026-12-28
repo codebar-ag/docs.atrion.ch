@@ -15,7 +15,7 @@ Ogni persona può sapere quali dati tratti su di lei. L'app li riunisce con un c
 
 ## Installazione
 
-L'app richiede l'app [Documenti](../../verwaltung/dokumente/atrion_documents.md) e l'[API](../../../api/index.md). L'app fa parte di ogni installazione di atrion, non la installi separatamente.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Si basa sull'app [Documenti](../../verwaltung/dokumente/atrion_documents.md) e sull'[API](../../../api/index.md).
 
 ## Funzioni
 

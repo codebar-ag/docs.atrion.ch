@@ -23,6 +23,6 @@ atrion offre 288 strumenti. Ognuno corrisponde a un'operazione dell'API REST con
 [**IA** 15 strumenti. I provider di IA, i loro utilizzi e il consumo di token.](ki.md)
 [**Kai** 4 strumenti. Chiedere a Kai e cercare nel sapere sulla gestione immobiliare svizzera, con le fonti.](kai.md)
 [**Impostazioni** 4 strumenti. Leggere, modificare e ripristinare le impostazioni di atrion, anche per un singolo mandato.](einstellungen.md)
-[**Importazione** 5 strumenti. L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.](import.md)
+[**Importazione** 5 strumenti. L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come esecuzione di prova.](import.md)
 [**Dati di base** 21 strumenti. Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.](stammdaten.md)
 </div>

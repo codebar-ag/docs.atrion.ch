@@ -15,7 +15,7 @@ Das Audit beantwortet Fragen von Revision, Eigentümerschaft und Datenschutz: We
 
 ## Installation
 
-Unter **Apps** nach *Audit* suchen und installieren. Die Vorprüfung installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 19 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
+Das Audit gehört zu jeder Installation von atrion, du installierst es nicht einzeln. Die Vorprüfung installiert es als erstes Modul, damit jede weitere Installation protokolliert ist. Die Datenbank braucht PostgreSQL 19 oder neuer und eine eigene Datenbankrolle für das Audit; beides prüft die Vorprüfung. Verbindet sich Odoo mit vollen Datenbankrechten, richtet die Installation die Rolle selbst ein, sonst erledigt das dein Hosting-Partner.
 
 Im Betrieb arbeitet Odoo mit einer zweiten Rolle, die das Protokoll nur lesen und ergänzen darf. Dein Hosting-Partner nennt sie in der `odoo.conf` im Abschnitt `[audit_trail]` als `app_role`. Die Vorprüfung vergleicht, was diese Rolle am Protokoll wirklich darf, mit dem, was vorgesehen ist, und meldet jeden Unterschied.
 

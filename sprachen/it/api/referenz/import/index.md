@@ -5,7 +5,7 @@ description: "Riferimento dell'API di atrion: Importazione. Ogni operazione su u
 
 # Importazione
 
-L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come prova.
+L'importazione di un'istanza con inizio e fine e chiamate cumulative fino a 500 operazioni, per esempio per la migrazione da un sistema precedente, anche come esecuzione di prova.
 
 <div class="atrion-karten" markdown>
 [**import_run_search** `GET /import_runs` Cerca le esecuzioni di importazione per filtro, testo libero e ordinamento.](import_run_search.md)

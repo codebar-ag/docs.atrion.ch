@@ -15,7 +15,7 @@ Jede Person darf erfahren, welche Daten du über sie bearbeitest. Die App stellt
 
 ## Installation
 
-Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und die [API](../../../api/index.md). Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Sie baut auf der App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und der [API](../../../api/index.md) auf.
 
 ## Funktionen
 

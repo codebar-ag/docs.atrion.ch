@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 - **Connessioni** mostra quando un assistente ha effettuato l'accesso, quando una persona ha collegato o scollegato un'app e quando un programma ha ottenuto un token.
 - Quale strumento ha usato una chiamata lo vedi nelle colonne **Client** e **Operazione aziendale**, che aggiungi con l'icona a destra dell'intestazione dell'elenco.
 - I log non contengono token né contenuti delle chiamate.
-- Una prova a vuoto e una chiamata non riuscita non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco.
+- Un'esecuzione di prova e una chiamata non riuscita non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco.
 - Se una modifica a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
 - Le voci non vengono mai eliminate.

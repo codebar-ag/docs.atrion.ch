@@ -15,7 +15,7 @@ Contratti, piani, verbali e lettere appartengono a un mandato, un immobile, un e
 
 ## Installazione
 
-L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. L'app fa parte di ogni installazione di atrion, non la installi separatamente. Ogni mandato e ogni immobile ha la propria cartella; non devi crearne nessuna. Per il PDF il server ha bisogno del programma WeasyPrint; lo installa il tuo partner di hosting, e la verifica preliminare indica se c'è.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Ogni mandato e ogni immobile ha la propria cartella; non devi crearne nessuna. Per il PDF il server ha bisogno del programma WeasyPrint; lo installa il tuo partner di hosting, e la verifica preliminare indica se c'è.
 
 ## Funzioni
 
