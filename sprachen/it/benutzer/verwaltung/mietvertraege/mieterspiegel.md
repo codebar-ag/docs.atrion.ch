@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Gli oggetti sfitti indicano il motivo e da quando.
+1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Gli oggetti sfitti indicano il motivo.
 
     ![Specchietto locativo di un immobile](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
@@ -26,6 +26,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Note
 
-- L'elenco mostra anche la differenza dalla [pigione teorica](../bestand/soll-mietzins.md), il prezzo al m² e anno e il tasso di riferimento. Il filtro **Sotto la pigione teorica** mostra dove chiedi meno.
+- Un oggetto in cui abita il proprietario ha lo stato **Abitato dal proprietario** e non conta come sfitto.
+- L'icona a destra nell'intestazione dell'elenco mostra la superficie, la differenza dalla [pigione teorica](../bestand/soll-mietzins.md), il prezzo al m² e anno e il tasso di riferimento. Il filtro **Sotto la pigione teorica** mostra dove chiedi meno.
 - Per Excel seleziona le righe e poi **Azioni › Esporta**.
 - Con `lease_rent_roll` un assistente IA risponde a domande come «Chi abita in 12/101 e da quando?».

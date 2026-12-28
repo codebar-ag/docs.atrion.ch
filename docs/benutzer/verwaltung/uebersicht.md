@@ -34,6 +34,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst 
 
 ## Hinweise
 
+- Über den Mandaten steht, was wartet: Fristen in den nächsten 30 Tagen, gekündigte Verträge ohne Nachfolge, leere Objekte und offene Kautionen. Ein Klick öffnet die Liste dazu. Die Zahlen gelten für die Mandate, die du oben rechts im Firmenwechsler gewählt hast; ohne Auswahl für alle, die du siehst.
 - Die Übersicht zeigt nur. Ändern kannst du im Formular, das du mit **↗** öffnest.
 - Ohne den Filter **Aktiv** siehst du auch beendete und archivierte Mandate.
 - Zurück zur Übersicht kommst du jederzeit über das Menü **Übersicht** oder die Brotkrume oben links.

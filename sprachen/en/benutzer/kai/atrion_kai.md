@@ -28,7 +28,7 @@ Newer and binding sources count more than older ones. If the law has changed sin
 
 ## Installation
 
-Search for *atrion Kai* under **Apps** and install it. It depends on `atrion_ai`. Your hosting partner first sets the key of the knowledge file on the server. Kai then needs two things, both under **Kai › Configuration**: the knowledge file and a model.
+Search for *atrion Kai* under **Apps** and install it. It depends on `atrion_ai`. Your hosting partner first sets the key of the knowledge file on the server. Kai then needs two things, both under **Kai › Configuration**: the knowledge file and a model. While one of them is missing, the start page says **Kai is not set up yet**.
 
 ## Features
 

@@ -34,6 +34,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
 ## Note
 
+- Sopra i mandati vedi ciò che è in attesa: scadenze nei prossimi 30 giorni, contratti disdetti senza successore, oggetti sfitti e garanzie locative aperte. Un clic apre l'elenco. I numeri valgono per i mandati scelti nel selettore delle società in alto a destra; senza scelta, per tutti quelli che vedi.
 - La panoramica mostra soltanto. Modifichi nel modulo che apri con **↗**.
 - Senza il filtro **Attivo** vedi anche i mandati terminati e archiviati.
 - Torni alla panoramica in ogni momento dal menu **Panoramica** o dal percorso in alto a sinistra.

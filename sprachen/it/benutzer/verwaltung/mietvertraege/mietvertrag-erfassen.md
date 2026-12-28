@@ -38,12 +38,13 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Note
 
-- Se chiudi l'assistente, dal punto **Oggetti** in poi resta una bozza. Riprendi dal contratto con **Continua nell’assistente**.
+- Dal punto **Oggetti** in poi il contratto è salvato come bozza. Con **Chiudere, conservare la bozza** continui più tardi: dal contratto con **Continua nell’assistente** o dall'oggetto con **Registra contratto**. **Eliminare la bozza** la cancella con tutti i dati inseriti.
+- Un contratto attivo senza pigione conta zero franchi nello specchietto locativo. Il riepilogo indica questi contratti prima dell'attivazione.
 - Se all'attivazione manca qualcosa, atrion mostra tutto in una volta. I contratti collegati vengono attivati insieme, tutti o nessuno.
 - Con l'attivazione lo sfitto dell'oggetto termina il giorno prima dell'inizio della locazione. Se l'oggetto è già affittato, atrion indica il contratto esistente.
 - Il numero è composto dal numero dell'oggetto e da un numero progressivo: **12/101-3** è il terzo contratto dell'oggetto 12/101. Non viene mai riassegnato.
 - Da **Attivo** in poi oggetto, tipo di contratto e inizio della locazione sono bloccati. Li modifichi con **Modificare i dati di base** e indichi il motivo.
 - All'attivazione il contratto riprende denominazione, locali accessori e uso comune [dall'oggetto](../bestand/objekt-mietvertrag.md). Le modifiche successive all'oggetto non cambiano il contratto, a meno che tu non faccia clic su **Riprendere di nuovo dall'oggetto**.
 - Il numero del conduttore del sistema precedente si trova sotto **Numero conduttore precedente**; la ricerca trova il contratto anche così.
-- Un atrion Administrator rimuove una bozza inserita per errore con **Eliminare l'inserimento errato**.
+- Una bozza che hai inserito tu la elimini nell'assistente. Ogni altra bozza la rimuove un atrion Administrator con **Eliminare l'inserimento errato**.
 - Tramite l'interfaccia: `lease_capture`, `lease_create`, `lease_update` e `lease_activate`.
