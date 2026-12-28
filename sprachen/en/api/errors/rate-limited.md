@@ -13,6 +13,7 @@ HTTP status **429**, `type` ends in `rate-limited`.
 ## Cause
 
 - The client, the user or the IP address has sent more requests than the rule allows. Reading and writing have separate limits.
+- With `reason`: `quota`, a use of the AI has reached its limit of the day. Then only the next day helps, or a higher limit at the [use](../../benutzer/administration/ki/atrion_ai.md).
 
 ## What you can do
 

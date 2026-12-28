@@ -87,6 +87,20 @@ Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `de
 
 Every error type has a page of its own with the cause and what you can do: [Errors](errors/index.md). Its address is in the field `type`.
 
+## Questions to the AI
+
+A program asks the AI provider through atrion, with `POST /ai/ask` ([ai_ask](referenz/ki/ai_ask.md)); it never gets a key of the provider. It needs the **atrion Administrator** role and a client that may write. When no answer comes, the field `reason` of the error says why:
+
+| `reason` | Meaning | What you can do |
+|---|---|---|
+| `too_large` | The question or its answer is too long for the model. | Ask for less at once. |
+| `quota` | The use has spent its calls, tokens or pages of the day, or the credit at the provider is used up. | With the daily limit, wait until the next day; otherwise top up the credit at the provider. |
+| `busy` | The provider has too much to do. | Ask again later; `retry_after` gives the seconds if the provider names them. |
+| `declined` | The model or its content filter refuses the question. | Change the question. |
+| `unavailable` | The provider cannot be reached, reports an error or refuses the key. | Ask again later; if it stays that way, check the provider in atrion. |
+
+If the use is not ready, you get [ai-not-configured](errors/ai-not-configured.md), and `reason` says what is missing. The daily limits are set at the [use](../benutzer/administration/ki/atrion_ai.md).
+
 ## Rate limits
 
 Every response carries the headers `RateLimit-Policy` and `RateLimit` with the remaining requests and seconds until the reset. If a limit is exceeded, atrion responds with `429` and `Retry-After`. You set the limits under [Rate limits](einrichten/rate-limits.md).

@@ -25,4 +25,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - atrion classe aussi les pièces jointes des messages d’un enregistrement.
 - Une nouvelle version garde la référence ; les versions précédentes restent.
 - Les documents sont archivés. La suppression n’est possible qu’après la durée de conservation, qui dépend du type de document et du mandat.
+- Un fichier peut avoir au plus la taille fixée sous [Paramètres](../atrion_settings.md), 50 Mo après l’installation.
 - Par l’interface : `document_create`, `document_update` et `document_archive`.

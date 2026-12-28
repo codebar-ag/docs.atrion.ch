@@ -13,6 +13,7 @@ HTTP-Status **429**, `type` endet auf `rate-limited`.
 ## Ursache
 
 - Der Client, der Benutzer oder die IP-Adresse hat mehr Anfragen geschickt, als die Regel erlaubt. Lesen und Schreiben haben eigene Grenzen.
+- Mit `reason`: `quota` hat eine KI-Verwendung ihre Tagesgrenze erreicht. Dann hilft erst der nächste Tag oder eine höhere Grenze bei der [Verwendung](../../benutzer/administration/ki/atrion_ai.md).
 
 ## Was du tun kannst
 

@@ -37,6 +37,8 @@ I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare �
 
 I documenti in arrivo li riceve l'app [Posta in arrivo](../eingang/atrion_inbox.md).
 
+atrion legge il testo di ogni documento in background, così la [ricerca](dokumente-finden.md) lo trova, con un limite di dimensione e di tempo; dei file molto grandi può mancare una parte. Riconosce il testo di scansioni e foto archiviate solo se un atrion Administrator attiva **Riconoscere scansioni e foto** sotto [Impostazioni](../atrion_settings.md). Lì si imposta anche la dimensione massima di un file.
+
 ## Diritti
 
 Chi vede un mandato vede i suoi documenti. Nessun altro li raggiunge, nemmeno con un link; perciò questi documenti non si possono condividere. I documenti che appartengono solo a una parte sono visibili a chi ha il ruolo atrion User.

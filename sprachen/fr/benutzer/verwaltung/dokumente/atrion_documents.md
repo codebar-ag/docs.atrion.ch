@@ -37,6 +37,8 @@ Les types de documents se trouvent sous **Données de base › Parc immobilier �
 
 L’application [Entrée](../eingang/atrion_inbox.md) reçoit les documents qui arrivent.
 
+atrion lit le texte de chaque document en arrière-plan pour que la [recherche](dokumente-finden.md) le trouve, avec une limite de taille et de temps ; il peut manquer une partie des très grands fichiers. Il ne reconnaît le texte des scans et des photos classés que si un atrion Administrator active **Reconnaître les scans et les photos** sous [Paramètres](../atrion_settings.md). La taille maximale d’un fichier s’y règle aussi.
+
 ## Droits
 
 Qui voit un mandat voit ses documents. Personne d’autre n’y accède, pas même par un lien ; c’est pourquoi ces documents ne peuvent pas être partagés. Les documents qui n’appartiennent qu’à une partie sont visibles pour toute personne ayant le rôle atrion User.

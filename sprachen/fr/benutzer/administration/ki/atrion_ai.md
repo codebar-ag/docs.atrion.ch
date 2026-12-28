@@ -41,7 +41,7 @@ Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilis
 
 Sous **IA › Utilisations**, vous choisissez le **Modèle** dans la liste du fournisseur dès que son contrôle a lu les modèles ; la liste ne montre que les modèles du type qui convient. Un modèle que la liste ne montre pas se saisit sous **Autre modèle**. Sans liste, le modèle est un champ libre. Si vous le laissez vide, atrion affiche comme indication le modèle qui s'applique à la place, par exemple «(du fournisseur)». La colonne **Modèle utilisé** montre quel modèle est réellement pris. Si le fournisseur ne propose pas le modèle choisi, l'utilisation n'est pas prête, avec le motif **Modèle non proposé par le fournisseur**.
 
-Pour les utilisations où atrion interroge lui-même, **Appels par jour** limite le nombre d'appels ; 0 signifie aucun appel. La **Consommation de jetons** les montre avec les jetons et la durée, sans question ni réponse.
+Pour chaque utilisation, vous fixez combien elle peut consommer au maximum par jour, pour les programmes et pour atrion lui-même : **Appels par jour** (1000 par défaut ; 0 signifie aucun appel) et **Jetons par jour** (20 millions par défaut), pour **Lire les scans et les photos** à la place **Pages par jour** (2000 par défaut). Pour les jetons et les pages, 0 signifie aucune limite. C'est le jour en Suisse qui compte ; une fois la limite atteinte, atrion n'interroge de nouveau que le lendemain. Quand atrion interroge lui-même, la **Consommation de jetons** montre l'appel avec les jetons et la durée, sans question ni réponse.
 
 Si une utilisation n'est pas prête, la colonne **Pourquoi pas prête** sous **IA › Utilisations** en donne le motif. Pour le fournisseur, atrion distingue trois cas :
 
@@ -55,7 +55,7 @@ Si une utilisation n'a pas de fournisseur propre et qu'aucun ne fonctionne, elle
 
 ## Paramètres
 
-Sous **IA › Paramètres**, vous définissez sous **Consommation de jetons** pendant combien de jours la question, la réponse et l'erreur d'un appel sont conservées (30 par défaut). Avec **Compteurs seulement**, atrion ne conserve aucun texte, seulement les jetons, la durée et le statut. atrion propose la **Majoration en pour cent** sous **Coûts** pour les nouveaux prix.
+Sous **Gérance › Paramètres**, catégorie **IA**, **Jours de conservation de la question et de la réponse** fixe la durée pendant laquelle les textes d'un appel sont conservés (30 par défaut) ; ensuite, seuls les nombres restent. Avec **Consommation de jetons : chiffres seulement**, atrion ne conserve aucun texte, seulement les jetons, la durée et le statut. atrion propose la **Majoration des coûts IA en pour cent** pour les nouveaux prix. Tous les paramètres : [Paramètres](../../verwaltung/atrion_settings.md).
 
 ## Droits
 

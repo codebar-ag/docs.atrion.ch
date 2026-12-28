@@ -37,6 +37,8 @@ Die Dokumentarten stehen unter **Stammdaten › Portfolio › Dokumentarten**, m
 
 Eingehende Dokumente nimmt die App [Eingang](../eingang/atrion_inbox.md) entgegen.
 
+atrion liest den Text jedes Dokuments im Hintergrund, damit die [Suche](dokumente-finden.md) es findet, mit einer Grenze für Grösse und Zeit; bei sehr grossen Dateien kann ein Teil fehlen. Den Text abgelegter Scans und Fotos erkennt es nur, wenn atrion Administrator **Scans und Fotos erkennen** unter [Einstellungen](../atrion_settings.md) einschaltet. Dort steht auch, wie gross eine Datei höchstens sein darf.
+
 ## Rechte
 
 Wer ein Mandat sieht, sieht seine Dokumente. Alle anderen erreichen sie nicht, auch nicht über einen Link; darum lassen sich diese Dokumente nicht teilen. Dokumente, die nur zu einer Partei gehören, sieht jede Person mit der Rolle atrion User.

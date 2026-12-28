@@ -12,7 +12,7 @@ HTTP-Status **502**, `type` endet auf `ai-unavailable`.
 
 ## Ursache
 
-- Der Anbieter ist nicht erreichbar, überlastet oder braucht zu lange.
+- Der Anbieter ist nicht erreichbar, überlastet oder braucht zu lange, oder das Guthaben bei ihm ist aufgebraucht. `reason` nennt den Grund, siehe [Fragen an die KI](../grundlagen.md#fragen-an-die-ki).
 
 ## Was du tun kannst
 

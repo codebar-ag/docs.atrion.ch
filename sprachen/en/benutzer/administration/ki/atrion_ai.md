@@ -41,7 +41,7 @@ In **Token usage** you group by provider, model, use, user, source, status or mo
 
 Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
 
-For uses in which atrion itself asks, **Calls per day** limits how often that happens; 0 means no calls. The **Token usage** shows them with tokens and duration, without question and answer.
+For every use you set how much it may take per day at most, for programs and for atrion itself: **Calls per day** (default 1,000; 0 means no calls) and **Tokens per day** (default 20 million), for **Read scans and photos** **Pages per day** instead (default 2,000). For tokens and pages, 0 means no limit. The day in Switzerland counts; once a limit is reached, atrion asks again only the next day. When atrion itself asks, the **Token usage** shows the call with tokens and duration, without question and answer.
 
 If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells three cases apart:
 
@@ -55,7 +55,7 @@ If a use has no provider of its own and none works, it shows the reason of the f
 
 ## Settings
 
-Under **AI › Settings** you set under **Token usage** for how many days the question, answer and error of a call are kept (default 30). With **Counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup in percent** under **Costs** for new prices.
+Under **Management › Settings**, category **AI**, **Days to keep question and answer** sets how long the texts of a call stay (default 30); after that only the numbers remain. With **Token usage: counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup on AI costs in percent** for new prices. All settings: [Settings](../../verwaltung/atrion_settings.md).
 
 ## Access rights
 

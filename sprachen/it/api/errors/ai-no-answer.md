@@ -12,7 +12,8 @@ Stato HTTP **502**, `type` termina con `ai-no-answer`.
 
 ## Causa
 
-- La risposta è vuota, troncata o non corrisponde allo schema richiesto.
+- La risposta è vuota, troncata o non può essere letta secondo lo schema richiesto.
+- Il modello rifiuta la domanda (`reason`: `declined`), oppure la domanda o la risposta è troppo lunga (`too_large`).
 
 ## Che cosa puoi fare
 
