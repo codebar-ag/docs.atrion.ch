@@ -98,6 +98,7 @@ def konfig(vorlage, sprache, lokal=False):
                   vorlage, flags=re.S)
     text = re.sub(r"\n*# SPRACHEN-START.*?# SPRACHEN-ENDE\n?", "\n", text, flags=re.S).rstrip() + "\n\n" + sprachblock(sprache) + "\n"
     if sprache is QUELLE and lokal:
+        text = re.sub(r"^(site_url = .*)$", r'\1' + '\nsite_dir = "site-lokal"', text, count=1, flags=re.M)
         return "# Erzeugt von scripts/gen_nav.py --lokal, mit allen Reitern, nur für lokal.\n" + text
     if sprache is QUELLE:
         return text
@@ -109,9 +110,10 @@ def konfig(vorlage, sprache, lokal=False):
             sys.exit(f"{schluessel} fehlt in zensical.toml")
         return neu
 
+    ziel = "site-lokal" if lokal else "site"
     text = setze("site_name", q(t["site_name"]), text)
     text = setze("site_description", q(t["site_description"]), text)
-    text = setze("site_url", q(f"{SITE_URL}{sprache['pfad']}") + f'\ndocs_dir = "{quelle}"\nsite_dir = "site/{code}"', text)
+    text = setze("site_url", q(f"{SITE_URL}{sprache['pfad']}") + f'\ndocs_dir = "{quelle}"\nsite_dir = "{ziel}/{code}"', text)
     text = setze("edit_uri", q(f"edit/main/{quelle}/"), text)
     text = setze("copyright", q(t["copyright"]), text)
     text = setze("language", q(code), text)

@@ -12,13 +12,13 @@ zensical serve          # http://localhost:8000
 
 ### Nur lokal: Entwickler und Installation
 
-Die Reiter **Entwickler** und **Installation** erscheinen vorerst nicht auf docs.atrion.ch: Die Konfigurationen `zensical*.toml` schliessen sie aus (`exclude_docs`, kein Menüeintrag), also keine Seiten, keine Sitemap, keine Suche, nicht in `llms.txt` und nicht im MCP-Wissen von core.atrion.ch (`docker/sync_docs.py` liest das Menü). Öffentliche Seiten dürfen sie nicht verlinken (CI-Regel R14). Lokal mit allen Reitern:
+Die Reiter **Entwickler** und **Installation** erscheinen vorerst nicht auf docs.atrion.ch: Die Konfigurationen `zensical*.toml` schliessen sie aus (`exclude_docs`, kein Menüeintrag), also keine Seiten, keine Sitemap, keine Suche, nicht in `llms.txt` und nicht im MCP-Wissen von core.atrion.ch (`site/knowledge.json` folgt dem Menü). Die CI baut sie bei jedem Pull Request genauso streng, nach `site-lokal/`, damit sie aktuell bleiben. Öffentliche Seiten dürfen sie nicht verlinken (CI-Regel R14). Lokal mit allen Reitern:
 
 ```bash
 python scripts/gen_nav.py --lokal         # schreibt zensical.lokal*.toml (von Git ignoriert)
 python scripts/bauen.py --kopieren
 zensical serve -f zensical.lokal.toml     # Deutsch; Englisch: -f zensical.lokal.en.toml
-python scripts/bauen.py --lokal           # oder alles nach site/ bauen
+python scripts/bauen.py --lokal           # oder alles nach site-lokal/ bauen
 ```
 
 Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, `python scripts/gen_nav.py` ausführen und die Karten auf `index.md` sowie die Links auf Einrichtung und Vorprüfung wieder setzen (stehen im Pull Request, der sie entfernt hat).
@@ -45,7 +45,7 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` (ohne die Reiter in `NUR_LOKAL`; mit `--lokal` zusätzlich `zensical.lokal*.toml` mit allen) |
 | `scripts/gen_datenmodell.py` | Erzeugt `docs/entwickler/datenmodell.md` aus `datenmodell.json`; den Abzug macht `scripts/datenmodell_export.py` in der odoo shell |
 | `scripts/gen_api_referenz.py` | Erzeugt API-Referenz und MCP-Werkzeuge aus `docs/api/openapi.json` (`--holen <url>` erneuert den Abzug) |
-| `scripts/gen_agenten.py` | Nach dem Bau: jede Seite als Markdown (`site/<pfad>.md`), `llms.txt` und `llms-full.txt` für KI-Agenten |
+| `scripts/gen_agenten.py` | Nach dem Bau: jede Seite als Markdown (`site/<pfad>.md`), `llms.txt` und `llms-full.txt` für KI-Agenten, dazu `knowledge.json`: alle Seiten in allen Sprachen mit dem Commit, aus dem sie gebaut sind. `docker/sync_docs.py` in core.atrion.ch holt dieses Bündel für den MCP-Server; aufbereitet wird nur hier |
 
 Dokumentiert wird nur, was in atrion schon bedienbar ist. Neue Bereiche kommen mit den atrion-Apps dazu.
 
