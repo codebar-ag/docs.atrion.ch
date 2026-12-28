@@ -33,7 +33,7 @@ Sous **Rapports** se trouvent aussi la **Liste des ancrages** et, pour **Audit :
 
 Ce qui figure dans le journal et ce qui n'y figure pas :
 
-- **Une modification et son entrée vont ensemble.** Les deux sont enregistrées en une seule étape. Ce qui n'a pas été enregistré ne laisse ni modification ni événement métier, par exemple un essai à blanc ou une entrée échouée d'un appel groupé.
+- **Une modification et son entrée vont ensemble.** Les deux sont enregistrées en une seule étape. Ce qui n'a pas été enregistré ne laisse ni modification ni événement métier, par exemple un essai à blanc ou une entrée échouée d'un appel groupé. L'appel lui-même figure malgré tout dans le journal, un essai à blanc avec la mention « (essai à blanc) ».
 - **Sans entrée, pas de modification des accès.** Si l'audit ne peut pas écrire, atrion refuse les modifications des utilisateurs, des droits, des clés, des sociétés, des clients API, des clients OAuth, des apps connectées et des fournisseurs d'IA : « Non enregistré : cette modification doit être journalisée et le journal d’audit n’a pas pu être écrit. » Pour toutes les autres modifications, l'événement critique **Entrées de journal perdues** figure alors dans le journal.
 - **Les événements désignent les enregistrements par leur numéro** ou leur nom, par exemple le numéro du mandat, jamais par un numéro interne de la base de données.
 - **Les fichiers** figurent dans le journal avec leur nom, leur taille et leur somme de contrôle, pas avec leur contenu.
@@ -56,6 +56,6 @@ Votre partenaire d'hébergement définit trois options sur le serveur, dans la s
 | Droit | Peut |
 |---|---|
 | **Audit : Lecture** | Consulter la vue d'ensemble, tout le journal, les rapports, les ancrages quotidiens et les contrôles |
-| **Audit : Administration** | En plus règles, file d'attente, contrôle d'intégrité et export ; les paramètres si la personne est aussi **Administrateur des paramètres** |
+| **Audit : Administration** | En plus règles, file d'attente, contrôle d'intégrité, export et paramètres ; les données d'accès du service d'horodatage seulement si la personne est aussi **Administrateur des paramètres** |
 
 Le compte d'administration a **Audit : Administration** dès le départ et voit l'app **Audit** sur la page d'accueil. Pour toutes les autres personnes, vous attribuez les droits individuellement ; ils ne font volontairement pas partie d'**atrion Administrator**. Exception : **atrion Administrator** voit les appels via REST et MCP et les connexions des apps **API** et **MCP**. L'onglet **Historique** d'un enregistrement est visible par chaque personne qui voit l'enregistrement, avec les champs qu'elle peut lire. Pour certains événements de sécurité et système, il ne montre que le type sans **Audit : Lecture**, et pour les utilisateurs, les clients API, les clients OAuth, les apps connectées et les fournisseurs d'IA, seules les personnes ayant **Audit : Lecture** le voient. Personne ne peut modifier ou supprimer des entrées.

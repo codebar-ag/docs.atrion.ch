@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 
     ![Ouvrez l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. Cliquez sur **Appels**. atrion ouvre le journal d'audit avec les **Appels REST** des 7 derniers jours : horodatage, résultat, personne et canal. Les erreurs sont en rouge. Quel programme a appelé quoi apparaît dans les colonnes **Client** et **Opération métier**, que vous ajoutez avec l'icône à droite de l'en-tête de la liste. Le champ de recherche permet d'affiner.
+2. Cliquez sur **Appels**. atrion ouvre le journal d'audit avec les **Appels REST** des 7 derniers jours : horodatage, opération, résultat, personne et canal. L'opération figure dans la colonne **Texte**, par exemple `mandate.create`. Les erreurs sont en rouge. Le programme qui a appelé apparaît dans la colonne **Client**, que vous ajoutez avec l'icône à droite de l'en-tête de la liste. Le champ de recherche permet d'affiner.
 
     ![Cliquez sur Appels](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
@@ -28,8 +28,8 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 
 - Retirez le filtre **7 derniers jours** ou **30 derniers jours** pour voir les entrées plus anciennes.
 - Les appels d'un seul programme s'ouvrent avec le bouton **Appels** en haut de son [client API](api-client-anlegen.md).
-- Les journaux ne contiennent ni jetons ni contenu des requêtes. L'adresse n'y figure que comme modèle, sans numéros ni paramètres.
-- Un essai à blanc et une entrée échouée d'un appel groupé ne laissent aucun événement métier, car rien n'a été enregistré. L'appel lui-même figure dans la liste, et un appel groupé en essai à blanc figure en plus sous **Connexions** comme **Essai à blanc**, avec le nombre d'entrées et d'erreurs.
+- Les journaux ne contiennent ni jetons ni contenu des requêtes. L'adresse figure dans la colonne **Détail**, à ajouter de la même façon, et seulement comme modèle, sans numéros ni paramètres.
+- Un essai à blanc et une entrée échouée d'un appel groupé ne laissent aucun événement métier, car rien n'a été enregistré. L'appel lui-même figure dans la liste, un essai à blanc avec la mention « (essai à blanc) », par exemple `batch (essai à blanc)`. Avec les filtres **Essai à blanc** et **Sans essais à blanc**, vous n'affichez qu'eux ou vous les masquez. Un appel groupé en essai à blanc figure en plus sous **Connexions** comme **Essai à blanc**, avec le nombre d'entrées et d'erreurs.
 - Les événements désignent un client et les autres enregistrements par leur code ou leur numéro, jamais par un numéro interne de la base de données.
 - Si une modification d'un client API, d'un client OAuth ou d'une app connectée ne peut pas être journalisée, atrion la refuse.
 - Les entrées ne sont jamais supprimées.

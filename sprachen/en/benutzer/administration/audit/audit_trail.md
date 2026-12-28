@@ -33,7 +33,7 @@ Under **Reports** there are also the **Anchor list** and, for **Audit: Administr
 
 What is in the log and what is not:
 
-- **A change and its entry belong together.** Both are saved in one step. What was not saved leaves neither a change nor a business event, for example a dry run or a failed entry of a batch call.
+- **A change and its entry belong together.** Both are saved in one step. What was not saved leaves neither a change nor a business event, for example a dry run or a failed entry of a batch call. The call itself is still in the log, a dry run with the addition "(dry run)".
 - **No entry, no change to access.** If the audit cannot write, atrion refuses changes to users, rights, keys, companies, API clients, OAuth clients, connected apps and AI providers: "Not saved: this change must be logged, and the audit log could not be written." For all other changes, the critical event **Log entries lost** is then in the log.
 - **Events name records by their number** or their name, for example the number of the mandate, never by an internal database number.
 - **Files** are in the log with name, size and checksum, not with their content.
@@ -56,6 +56,6 @@ Your hosting partner sets three options on the server, in the section `[audit_tr
 | Right | May |
 |---|---|
 | **Audit: Read** | View the overview, the whole log, reports, daily anchors and checks |
-| **Audit: Administrator** | In addition rules, queue, integrity check and export; the settings if the person is also **Settings administrator** |
+| **Audit: Administrator** | In addition rules, queue, integrity check, export and settings; the access data of the timestamp service only if the person is also **Settings administrator** |
 
 The administration account has **Audit: Administrator** from the start and sees the **Audit** app on the home page. For everyone else you grant the rights individually; they are deliberately not part of **atrion Administrator**. Exception: **atrion Administrator** sees the calls through REST and MCP and the connections of the **API** and **MCP** apps. The **History** tab of a record is visible to everyone who sees the record, with the fields they may read. For some security and system events it only shows the kind to people without **Audit: Read**, and on users, API clients, OAuth clients, connected apps and AI providers only people with **Audit: Read** see it. Nobody can change or delete entries.
