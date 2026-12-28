@@ -8,7 +8,7 @@ Set which checks atrion runs in the background and how often, and start checks r
 
 ## Who can do this
 
-People with the role **atrion Administrator**. **atrion User** see the checks but do not change them.
+People with the role **atrion Administrator**. Others do not see the menu item.
 
 ## Steps
 
@@ -20,15 +20,15 @@ People with the role **atrion Administrator**. **atrion User** see the checks bu
 
     ![Select checks and click Check now](../../assets/screenshots/pruefungen-einstellen/02-auswahl.png)
 
-3. Click a check. Here you choose the **Interval** (daily, weekly or monthly) and, for checks against a service like ZEFIX or the GWR, the **Records per run**. **Check now** starts this one check right away and waits until it is done, **Open findings** opens its findings.
+3. Click a check. Here you choose the **Interval** (daily, weekly or monthly) and, for checks that ask a register online (ZEFIX, UID register, GWR), the **Records per run**, 1 to 1000. **Check now** starts this one check: if it asks a register online, it runs in the background, otherwise the page waits until it is done. **Open findings** opens its findings.
 
     ![A check with interval and Check now](../../assets/screenshots/pruefungen-einstellen/03-pruefung.png)
 
 ## Notes
 
 - Every hour atrion looks which checks are due and runs them. When a check runs next is shown under **Next run**.
-- Checks against a service check only as many records per run as **Records per run** says, and carry on at the next run.
+- Checks that ask a register online always run in the background and in parts: after as many records as **Records per run** says, atrion saves the findings and goes on while there is time. The next run checks the rest.
 - If a run went wrong, for example because a service could not be reached, the error is shown on the check. The filter **With error** shows all such checks.
-- Checks against a slow service are better started from the list: there they run in the background and you can keep working.
+- The same works over REST and MCP: `quality_check_update` changes **Active**, the interval and the records per run, `quality_check_run` starts a check.
 - **Postal addresses** needs the street directory of Swiss Post. As long as it is not loaded, the check checks nothing and shows an error instead of reporting every address as unknown; see [Localities and municipalities](../stammdaten/l10n_ch_locality.md#settings).
 - The checks against ZEFIX need access to ZEFIX in the settings and are switched off at the start. Which check finds what is listed under [Data Checks](index.md).
