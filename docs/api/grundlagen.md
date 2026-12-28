@@ -109,7 +109,7 @@ Ein Programm fragt den KI-Provider über atrion, mit `POST /ai/ask` ([ai_ask](re
 | `reason` | Bedeutung | Was du tun kannst |
 |---|---|---|
 | `too_large` | Die Frage oder ihre Antwort ist zu lang für das Modell. | Weniger auf einmal fragen. |
-| `quota` | Die Verwendung hat ihre Aufrufe, Token oder Seiten des Tages gebraucht, oder das Guthaben beim Provider ist aufgebraucht. | Bei der Tagesgrenze bis zum nächsten Tag warten, sonst das Guthaben beim Provider aufladen. |
+| `quota` | Die Verwendung hat ihre Aufrufe, Token oder Seiten des Tages gebraucht, oder das Guthaben beim Provider ist aufgebraucht. | Bei der Tagesgrenze bis zum nächsten Tag warten; `retry_after` nennt die Sekunden bis Mitternacht in der Schweiz. Bei einer Verwendung mit 0 Aufrufen pro Tag fehlt `retry_after`: Dort hilft nur eine höhere Grenze. Sonst das Guthaben beim Provider aufladen. |
 | `busy` | Der Provider hat zu viel zu tun. | Später wieder fragen; `retry_after` nennt die Sekunden, wenn der Provider sie angibt. |
 | `declined` | Das Modell oder sein Inhaltsfilter lehnt die Frage ab. | Die Frage ändern. |
 | `unavailable` | Der Provider ist nicht erreichbar, meldet einen Fehler oder lehnt den Schlüssel ab. | Später wieder fragen; bleibt es dabei, den Provider in atrion prüfen. |

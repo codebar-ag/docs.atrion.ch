@@ -109,7 +109,7 @@ A program asks the AI provider through atrion, with `POST /ai/ask` ([ai_ask](ref
 | `reason` | Meaning | What you can do |
 |---|---|---|
 | `too_large` | The question or its answer is too long for the model. | Ask for less at once. |
-| `quota` | The use has spent its calls, tokens or pages of the day, or the credit at the provider is used up. | With the daily limit, wait until the next day; otherwise top up the credit at the provider. |
+| `quota` | The use has spent its calls, tokens or pages of the day, or the credit at the provider is used up. | With the daily limit, wait until the next day; `retry_after` gives the seconds until midnight in Switzerland. For a use with 0 calls per day there is no `retry_after`: only a higher limit helps. Otherwise top up the credit at the provider. |
 | `busy` | The provider has too much to do. | Ask again later; `retry_after` gives the seconds if the provider names them. |
 | `declined` | The model or its content filter refuses the question. | Change the question. |
 | `unavailable` | The provider cannot be reached, reports an error or refuses the key. | Ask again later; if it stays that way, check the provider in atrion. |

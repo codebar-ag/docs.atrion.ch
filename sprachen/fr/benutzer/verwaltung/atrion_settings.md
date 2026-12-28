@@ -57,7 +57,7 @@ Les programmes connectés et les assistants IA font la même chose par REST et M
 | Protection des données | **Déclaration de protection des données** | Lien cité dans les [renseignements sur une personne](../administration/datenschutz/auskunft-erteilen.md). Le lien propre d'un mandat figure à côté de son titulaire. | aucune | oui |
 | Protection des données | **Anonymisation** | Si un [contact peut être anonymisé](../administration/datenschutz/kontakt-anonymisieren.md). Cette action est irréversible. | Non | non |
 | Documents | **Reconnaître les scans et les photos** | Si atrion reconnaît aussi le texte des scans et des photos classés, pour que la recherche les trouve. L'[entrée](eingang/atrion_inbox.md) le reconnaît toujours. | Non | non |
-| Documents | **Taille maximale d'un fichier en Mo** | atrion refuse les fichiers plus grands, qu'ils viennent de personnes ou de programmes. | 50 | non |
+| Documents | **Taille maximale d'un fichier en Mo** | atrion refuse les fichiers plus grands, qu'ils viennent de personnes ou de programmes. Cela vaut aussi pour les fichiers que vous joignez à un message ou à un enregistrement dans le chatter. | 50 | non |
 | IA | **Majoration des coûts IA en pour cent** | Majoration qu'atrion propose pour un nouveau [prix](../administration/ki/ki-kosten.md), de 0 à 1000 | 0 | non |
 | IA | **Jours de conservation de la question et de la réponse** | Combien de temps la consommation de jetons garde la question et la réponse quand un programme le demande ; ensuite, seuls les nombres restent | 30 | non |
 | IA | **Consommation de jetons : chiffres seulement** | Si atrion ne conserve jamais la question et la réponse, même quand un programme le demande | Non | non |

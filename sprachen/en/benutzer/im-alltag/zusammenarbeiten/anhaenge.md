@@ -23,3 +23,4 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 ## Notes
 
 - Attachments appear above the history; a click opens the preview.
+- A file may be as large as set under [Settings](../../verwaltung/atrion_settings.md), 50 MB after the installation.

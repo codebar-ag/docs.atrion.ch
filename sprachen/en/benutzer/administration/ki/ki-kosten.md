@@ -31,5 +31,5 @@ People with the role **atrion Administrator** see costs, prices and monthly rece
 - After the installation the price list is empty. If the price of a model is missing, the overview says so and its calls are not in the costs. Add the price with a matching **Valid from** and click **Calculate missing costs**.
 - atrion fills in the markup from **Management › Settings** for new prices. Every price can have its own.
 - If the calls of a row have different markups, it shows their average.
-- A closed month never changes. It can be closed only once every call has a price. A call reported later counts in the next open month.
+- A closed month never changes. It can be closed only once every call has a price. A call logged only afterwards counts in the next open month.
 - The amounts are without VAT. atrion calculates with the prices you enter; it does not compare them with the provider's invoice.
