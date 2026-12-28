@@ -14,7 +14,7 @@ Through the REST API, other programs read and write in atrion, for example an ac
 
 All paths start with `/api/atrion/v1` on the address of your atrion instance, for example `https://kunde.atrion.ch/api/atrion/v1/mandates`.
 
-Every instance serves the machine-readable description (OpenAPI 3.1) at `/api/atrion/v1/openapi.json`, without authentication. You can download the version this documentation describes here: [openapi.json](openapi.json).
+Every instance serves the machine-readable description (OpenAPI 3.1) at `/api/atrion/v1/openapi.json`, with an access token like any other call (see [Authentication](#authentication)). Without a valid token, atrion responds with `401`. You can download the version this documentation describes here: [openapi.json](openapi.json).
 
 ## Authentication
 
