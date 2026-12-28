@@ -12,13 +12,13 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
 ## Étapes
 
-1. Dès que vous modifiez un champ, l'icône de nuage (enregistrer) et le **×** (annuler) apparaissent à côté du titre.
+1. Dès que vous modifiez un champ, les boutons **Enregistrer** et **Annuler** apparaissent à côté du titre.
 
-    ![Dès que vous modifiez un champ, l'icône de nuage et le × apparaissent à côté du titre](../../../assets/screenshots/aenderungen-verwerfen/01-geaendert.png)
+    ![Dès que vous modifiez un champ, les boutons Enregistrer et Annuler apparaissent à côté du titre](../../../assets/screenshots/aenderungen-verwerfen/01-geaendert.png)
 
-2. Cliquez sur **×**. Le formulaire affiche de nouveau l'état enregistré.
+2. Cliquez sur **Annuler**. Le formulaire affiche de nouveau l'état enregistré.
 
-    ![Cliquez sur ×](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
+    ![Cliquez sur Annuler](../../../assets/screenshots/aenderungen-verwerfen/02-verworfen.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255247951?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Annuler des modifications" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>

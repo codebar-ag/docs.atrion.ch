@@ -16,7 +16,7 @@ People with the **atrion Administrator** role.
 
     ![Open Management › Mandates › Management units and click New](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
-2. Enter the **Name**, for example "Property management Basel". You can set the **Code** yourself, for example "BS"; if you leave it empty, the management unit gets the next free number when you save. If needed, choose the **Address** and the **Management company**, and save with the cloud icon.
+2. Enter the **Name**, for example "Property management Basel". You can set the **Code** yourself, for example "BS"; if you leave it empty, the management unit gets the next free number when you save. If needed, choose the **Address** and the **Management company**, and save with **Save**.
 
     ![Enter name and code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 

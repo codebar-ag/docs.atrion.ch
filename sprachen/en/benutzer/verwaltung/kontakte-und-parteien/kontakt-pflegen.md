@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open the contact under Management › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Further numbers and addresses, for example a second mobile number or a fax, go in the **Addresses and communication** tab under **Further communication**: click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with the cloud icon.
+2. Further numbers and addresses, for example a second mobile number or a fax, go in the **Addresses and communication** tab under **Further communication**: click **Add a line**, choose the **Type** (for example Mobile) and enter the number or email address. Save with **Save**.
 
     ![Add a line under Further communication](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 

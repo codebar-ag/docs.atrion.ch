@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Sotto Dati di base scegli tipo di mandato, amministrazione e team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
-3. Sotto **Titolare** scegli se il mandato appartiene a un **Contatto** (una persona o un'azienda) o a una **Parte** (ad esempio una comunione ereditaria) e selezionalo. L'indirizzo compare sotto. L'icona della nuvola in alto salva il mandato.
+3. Sotto **Titolare** scegli la **Parte** a cui appartiene il mandato, ad esempio una comunione ereditaria. La trovi tramite il numero, il nome o il nome di un membro. Se il mandato appartiene a una persona o a un'azienda che non è ancora una parte, sceglila sotto **Oppure scegliere un contatto**: atrion crea la sua parte al salvataggio. L'indirizzo compare sotto. **Salva** in alto salva il mandato.
 
     ![Sotto Titolare scegli un contatto o una parte](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
@@ -31,8 +31,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 ## Note
 
 - Se lasci vuoto il **Numero**, atrion lo assegna al salvataggio. Dopo l'attivazione non si può più modificare, come il tipo di mandato.
-- Un contatto o una parte può essere titolare di un solo mandato.
+- Il titolare è sempre una parte: una persona, un'azienda o una comunione. Una parte può essere titolare di un solo mandato.
+- Quando il mandato è attivo, titolare, tipo di amministrazione, opzione IVA e amministrazione sono in sola lettura. Li modifichi con il pulsante **Modificare i dati di base** indicando un motivo, che compare poi nella cronologia del mandato.
 - Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine dell'amministrazione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
 - **Opzione IVA** è il valore predefinito per i nuovi immobili del mandato; l'opzione stessa è tenuta per immobile. **Assoggettato all'IVA** significa che la contabilità del mandato è iscritta nel registro IVA.
 - Nella contabilità, la ditta del mandato segue questi dati: se il mandato non è assoggettato all'IVA, le sue fatture non contengono l'IVA e non ci sono rendiconti IVA. Altrimenti vale il **Periodo di rendiconto IVA** del mandato, trimestrale salvo altra scelta. Per un mandato attivo lo modifichi con **Modificare i dati di base**.
+- Un **atrion Administrator** elimina un mandato inserito per errore con **Eliminare l'inserimento errato**, finché è in bozza e non ha né immobili né documenti. La sua ditta resta, archiviata.
 - Come attivare poi il mandato: [Attivare un mandato](mandat-aktivieren.md).

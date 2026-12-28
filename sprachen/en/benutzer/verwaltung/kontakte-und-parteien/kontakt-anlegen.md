@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open Management › Contacts › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
-2. For a person, leave the **Company** switch off and enter **First name** and **Last name** in the **Person** tab; for a company, switch it on and enter the name at the top. Below, you record **Address**, **Language**, **Notification channel** and further details, and save with the cloud icon.
+2. For a person, leave the **Company** switch off and enter **First name** and **Last name** in the **Person** tab; for a company, switch it on and enter the name at the top. Below, you record **Address**, **Language**, **Notification channel** and further details, and save with **Save**.
 
     ![For a person, leave the Company switch off and enter first and last name in the Person tab](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 

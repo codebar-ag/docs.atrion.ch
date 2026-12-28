@@ -35,6 +35,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
 | [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app, **Apply** and **Dismiss** also for several selected findings |
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration** (atrion Administrator), **Check now** button for the selected checks |
+| [Changing the master data of an active mandate](mandate/mandat-anlegen.md#notes) | **Change master data** button in the mandate |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
 | [Maintaining a contact](kontakte-und-parteien/kontakt-pflegen.md) | **Management › Contacts › Contacts**, fields **Email**, **Phone** and **Website**, tab **Addresses and communication** |
@@ -84,6 +85,6 @@ The business settings, for example the numbering, are under **Management › Set
 | Role | May |
 |---|---|
 | **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, attach teams to a mandate, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example mandates in draft, parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

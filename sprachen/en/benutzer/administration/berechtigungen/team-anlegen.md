@@ -22,7 +22,7 @@ People with the **atrion Administrator** role.
 
     ![Members with their role](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
 
-4. In the **Management units** tab, add the management units the team works for: its members then see all their mandates. In the **Mandates** tab, attach it to single mandates. Save with the cloud icon.
+4. In the **Management units** tab, add the management units the team works for: its members then see all their mandates. In the **Mandates** tab, attach it to single mandates. Save with **Save**.
 
     ![Management units the team works for](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 

@@ -16,7 +16,7 @@ Only people with the **atrion Administrator** role attach teams to a management 
 
     ![Open Management › Mandates › Management units](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. In the **Teams** tab, add teams with **Add a line** or remove them. For each team you see who is responsible and who belongs to it. Save with the cloud icon.
+2. In the **Teams** tab, add teams with **Add a line** or remove them. For each team you see who is responsible and who belongs to it. Save with **Save**.
 
     ![Teams of a management unit](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
 

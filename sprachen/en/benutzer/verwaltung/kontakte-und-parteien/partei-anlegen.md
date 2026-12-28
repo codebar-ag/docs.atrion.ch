@@ -16,9 +16,9 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open Management › Contacts › Parties and click New](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Choose the **Type**. For a community, choose **Community** and the **Kind of community**, for example **Community of heirs**. Enter the name and the address letters go to. In the **Members** tab, enter at least one member, with role, share and **Member from**. Then save with the cloud icon.
+2. Choose the **Type**. For a community, choose **Community** and the **Kind of community**, for example **Community of heirs**. Enter the address letters go to. In the **Members** tab, enter the members, with role, share and **Member from**. atrion forms the name itself from the members. Then save with **Save**.
 
-    ![Choose the type and enter name and address](../../../assets/screenshots/partei-anlegen/02-formular.png)
+    ![Choose the type and enter the address](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255245447?dnt=1&title=0&byline=0&portrait=0" title="Video: Recording a party" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
@@ -29,6 +29,19 @@ People with the **atrion User** or **atrion Administrator** role.
 - For a person or company, you choose an existing contact as the **Address contact** instead of an address.
 - atrion assigns the party number when saving.
 - The type of a party can no longer be changed once it has members or is the legal owner of a mandate.
-- Every party has at least one member, a community too. Without one it cannot be saved, neither through the interface for programs nor with an MCP tool.
+- Every party has at least one member, a community too. Each kind also has its own rules, which apply everywhere, through the interface for programs and with an MCP tool as well:
+
+    | Kind of community | Members | Companies | Shares | Role if none is given |
+    |---|---|---|---|---|
+    | Married couple or registered partnership | 1 to 2 | no | none | Spouse |
+    | Cohabitation | 1 to 2 | no | optional | Partner |
+    | Flatshare | 1 or more | no | none | Flatmate |
+    | Community of heirs | 1 or more | yes | none | Heir |
+    | Co-ownership | 1 or more | yes | required, 100% in total | Co-owner |
+    | Condominium owners | 1 or more | yes | none | Member |
+    | Simple partnership | 1 or more | yes | optional | Partner in a simple partnership |
+    | Other | 1 or more | yes | optional | Member |
+
+- atrion forms the name of a community from its current members, you do not type it: "Anna and Beat Muster" for a couple, "Muster, Keller and Weber" for several, from four names on the first one with "and others", "Community of heirs" with the deceased person, "Condominium owners" with the street. When a member or its name changes, atrion adapts the name and records the change in the history.
 - A person or company is automatically its own member.
 - You add further members later in the party with **Add member**. Who already belongs to it is shown under [Viewing parties](parteien.md).

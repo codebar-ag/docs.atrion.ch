@@ -16,7 +16,7 @@ Seules les personnes ayant le rôle **atrion Administrator** affectent des équi
 
     ![Ouvrez Gérance › Mandats › Gérances](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. Dans l'onglet **Équipes**, ajoutez des équipes avec **Ajouter une ligne** ou retirez-les. Pour chaque équipe, vous voyez qui est responsable et qui en fait partie. Enregistrez avec l'icône de nuage.
+2. Dans l'onglet **Équipes**, ajoutez des équipes avec **Ajouter une ligne** ou retirez-les. Pour chaque équipe, vous voyez qui est responsable et qui en fait partie. Enregistrez avec **Enregistrer**.
 
     ![Équipes d'une gérance](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
 

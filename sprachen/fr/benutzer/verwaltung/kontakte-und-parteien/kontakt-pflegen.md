@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez le contact sous Gérance › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Les autres numéros et adresses, par exemple un deuxième numéro mobile ou un fax, se saisissent dans l'onglet **Adresses et communication** sous **Autres moyens de communication** : cliquez sur **Ajouter une ligne**, choisissez le **Type** (par exemple Mobile) et saisissez le numéro ou l'adresse e-mail. Enregistrez avec l'icône de nuage.
+2. Les autres numéros et adresses, par exemple un deuxième numéro mobile ou un fax, se saisissent dans l'onglet **Adresses et communication** sous **Autres moyens de communication** : cliquez sur **Ajouter une ligne**, choisissez le **Type** (par exemple Mobile) et saisissez le numéro ou l'adresse e-mail. Enregistrez avec **Enregistrer**.
 
     ![Ajoutez une ligne sous Autres moyens de communication](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 

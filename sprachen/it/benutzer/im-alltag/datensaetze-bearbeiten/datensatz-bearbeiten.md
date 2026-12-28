@@ -16,7 +16,7 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Nell'elenco fai clic in alto a sinistra su Nuovo](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Compila i campi. atrion salva automaticamente quando lasci il modulo; l'icona della nuvola accanto al titolo salva subito.
+2. Compila i campi. atrion salva automaticamente quando lasci il modulo; **Salva** accanto al titolo salva subito.
 
     ![Compila i campi](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 

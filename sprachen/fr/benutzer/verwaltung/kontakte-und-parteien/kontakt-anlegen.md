@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Contacts › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
-2. Pour une personne, laissez l'interrupteur **Entreprise** désactivé et saisissez **Prénom** et **Nom** dans l'onglet **Personne** ; pour une entreprise, activez-le et saisissez le nom en haut. En dessous, vous saisissez **Adresse**, **Langue**, **Canal de notification** et d'autres données, et enregistrez avec l'icône de nuage.
+2. Pour une personne, laissez l'interrupteur **Entreprise** désactivé et saisissez **Prénom** et **Nom** dans l'onglet **Personne** ; pour une entreprise, activez-le et saisissez le nom en haut. En dessous, vous saisissez **Adresse**, **Langue**, **Canal de notification** et d'autres données, et enregistrez avec **Enregistrer**.
 
     ![Pour une personne, laissez l'interrupteur Entreprise désactivé et saisissez prénom et nom](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 

@@ -38,9 +38,9 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
     | Wohngemeinschaft | ab 1 | nein | keine | Mitbewohnende |
     | Erbengemeinschaft | ab 1 | ja | keine | Erbberechtigte Person |
     | Miteigentum | ab 1 | ja | Pflicht, zusammen 100 % | Miteigentum |
-    | Stockwerkeigentum | ab 1 | ja | keine | Mitglied |
+    | Stockwerkeigentümergemeinschaft | ab 1 | ja | keine | Mitglied |
     | Einfache Gesellschaft | ab 1 | ja | freiwillig | Gesellschafter |
-    | Andere | ab 1 | ja | freiwillig | Mitglied |
+    | Anderes | ab 1 | ja | freiwillig | Mitglied |
 
 - Den Namen einer Gemeinschaft bildet atrion aus ihren aktuellen Mitgliedern, du tippst ihn nicht: «Anna und Beat Muster» für ein Paar, «Muster, Keller und Weber» für mehrere, ab vier Namen «Muster und Mitbeteiligte», «Erbengemeinschaft» mit der verstorbenen Person, «STWEG» mit der Strasse. Wechselt ein Mitglied oder sein Name, passt atrion den Namen an und hält die Änderung im Verlauf fest.
 - Eine Person oder Firma ist automatisch ihr eigenes Mitglied.

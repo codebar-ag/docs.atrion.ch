@@ -16,9 +16,9 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Contacts › Parties et cliquez sur Nouveau](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez le nom et l'adresse à laquelle vont les lettres. Dans l'onglet **Membres**, saisissez au moins un membre, avec rôle, part et date de début. Enregistrez ensuite avec l'icône de nuage.
+2. Choisissez le **Type**. Pour une communauté, choisissez **Communauté** et le **Type de communauté**, par exemple **Hoirie**. Saisissez l'adresse à laquelle vont les lettres. Dans l'onglet **Membres**, saisissez les membres, avec rôle, part et **Membre depuis**. atrion forme lui-même le nom à partir des membres. Enregistrez ensuite avec **Enregistrer**.
 
-    ![Choisissez le type et saisissez nom et adresse](../../../assets/screenshots/partei-anlegen/02-formular.png)
+    ![Choisissez le type et saisissez l'adresse](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
 <!-- video -->
 <div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255248499?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Saisir une partie" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
@@ -29,6 +29,19 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Pour une personne ou une entreprise, vous choisissez un contact existant comme **Contact d'adresse** au lieu d'une adresse.
 - atrion attribue le numéro de partie à l'enregistrement.
 - Le type d'une partie ne peut plus être modifié dès qu'elle a des membres ou qu'elle est titulaire d'un mandat.
-- Chaque partie a au moins un membre, une communauté aussi. Sans membre, elle ne peut pas être enregistrée, ni via l'interface pour programmes ni avec un outil MCP.
+- Chaque partie a au moins un membre, une communauté aussi. Chaque type a en plus ses propres règles, valables partout, aussi via l'interface pour programmes ou avec un outil MCP :
+
+    | Type de communauté | Membres | Entreprises | Parts | Rôle sans indication |
+    |---|---|---|---|---|
+    | Couple marié ou partenariat enregistré | 1 à 2 | non | aucune | Conjoint(e) |
+    | Concubinage | 1 à 2 | non | facultatives | Partenaire |
+    | Colocation | dès 1 | non | aucune | Colocataire |
+    | Hoirie | dès 1 | oui | aucune | Héritier |
+    | Copropriété | dès 1 | oui | obligatoires, 100 % au total | Copropriétaire |
+    | Communauté des copropriétaires d'étages (PPE) | dès 1 | oui | aucune | Membre |
+    | Société simple | dès 1 | oui | facultatives | Associé |
+    | Autre | dès 1 | oui | facultatives | Membre |
+
+- atrion forme le nom d'une communauté à partir de ses membres actuels, vous ne le saisissez pas : « Anna et Beat Muster » pour un couple, « Muster, Keller et Weber » pour plusieurs, dès quatre noms « Muster et consorts », « Hoirie » avec la personne décédée, « PPE » avec la rue. Si un membre ou son nom change, atrion adapte le nom et consigne la modification dans l'historique.
 - Une personne ou une entreprise est automatiquement son propre membre.
 - Vous ajoutez d'autres membres plus tard dans la partie avec **Ajouter un membre**. Qui en fait déjà partie est indiqué sous [Consulter les parties](parteien.md).
