@@ -12,22 +12,26 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 
 ## Étapes
 
-1. Ouvre l'app **API**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
+1. Ouvrez l'app **API**. En bas de la **Vue d'ensemble** se trouvent les boutons **Appels** et **Connexions**.
 
-    ![Ouvre l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
+    ![Ouvrez l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. Clique sur **Appels**. atrion ouvre le journal d'audit avec les **Appels REST** des 7 derniers jours : horodatage, adresse, résultat, personne et canal. Les erreurs sont en rouge. Le champ de recherche permet d'affiner.
+2. Cliquez sur **Appels**. atrion ouvre le journal d'audit avec les **Appels REST** des 7 derniers jours : horodatage, résultat, personne et canal. Les erreurs sont en rouge. Quel programme a appelé quoi apparaît dans les colonnes **Client** et **Opération métier**, que vous ajoutez avec l'icône à droite de l'en-tête de la liste. Le champ de recherche permet d'affiner.
 
-    ![Clique sur Appels](../../assets/screenshots/api-protokolle/02-aufrufe.png)
+    ![Cliquez sur Appels](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
-3. Dans la vue d'ensemble, clique sur **Connexions**. La liste montre les 30 derniers jours : quand un programme a obtenu un jeton, quand un client a été créé ou modifié et quand une personne a connecté ou déconnecté une app.
+3. Dans la vue d'ensemble, cliquez sur **Connexions**. La liste montre les 30 derniers jours : quand un programme a obtenu un jeton, quand un client a été créé, modifié ou désactivé, quand une personne a connecté ou déconnecté une app, les connexions refusées, les limites de requêtes dépassées et les essais à blanc.
 
-    ![Clique sur Connexions](../../assets/screenshots/api-protokolle/03-verbindungen.png)
+    ![Cliquez sur Connexions](../../assets/screenshots/api-protokolle/03-verbindungen.png)
 
 ## Remarques
 
-- Retire le filtre **7 derniers jours** ou **30 derniers jours** pour voir les entrées plus anciennes.
+- Retirez le filtre **7 derniers jours** ou **30 derniers jours** pour voir les entrées plus anciennes.
 - Les appels d'un seul programme s'ouvrent avec le bouton **Appels** en haut de son [client API](api-client-anlegen.md).
-- Les journaux ne contiennent ni jetons ni contenu des requêtes.
+- Les journaux ne contiennent ni jetons ni contenu des requêtes. L'adresse n'y figure que comme modèle, sans numéros ni paramètres.
+- Un essai à blanc et une entrée échouée d'un appel groupé ne laissent aucun événement métier, car rien n'a été enregistré. L'appel lui-même figure dans la liste, et un appel groupé en essai à blanc figure en plus sous **Connexions** comme **Essai à blanc**, avec le nombre d'entrées et d'erreurs.
+- Les événements désignent un client et les autres enregistrements par leur code ou leur numéro, jamais par un numéro interne de la base de données.
+- Si une modification d'un client API, d'un client OAuth ou d'une app connectée ne peut pas être journalisée, atrion la refuse.
+- Les entrées ne sont jamais supprimées.
 - Les appels des assistants IA se trouvent sous [Retracer les appels MCP](../../mcp/einrichten/mcp-protokolle.md).
 - La liste fait partie de l'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Qui a le droit **Audit : Lecture** y trouve aussi, sous **Audit › Journaux**, ce que les personnes ont fait dans l'interface.

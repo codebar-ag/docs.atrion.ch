@@ -8,7 +8,7 @@ Decidere cosa registra l'audit e cosa no.
 
 ## Chi può farlo
 
-Le persone con il diritto **Audit: Amministrazione**. L'account di amministrazione lo ha fin dall'inizio.
+Le persone con il diritto **Audit: Amministrazione** che sono anche **Amministratore delle impostazioni**. L'account di amministrazione ha entrambi fin dall'inizio. Le **Regole** e la **Coda** richiedono solo **Audit: Amministrazione**.
 
 ## Passaggi
 
@@ -23,5 +23,7 @@ Le persone con il diritto **Audit: Amministrazione**. L'account di amministrazio
 ## Note
 
 - Ogni modifica di queste impostazioni viene a sua volta registrata come evento critico.
-- Più in basso stabilisci sotto **3 Mascheramento dei dati sensibili** cosa l'audit rende irriconoscibile, sotto **4 Conservazione e dimensione** per quanto tempo conserva le voci e sotto **5 Integrità** il servizio di marca temporale.
+- Più in basso stabilisci sotto **3 Mascheramento dei dati sensibili** cosa l'audit rende irriconoscibile e sotto **5 Integrità** il servizio di marca temporale. Ha effetto solo quando il tuo partner di hosting ha depositato il certificato del servizio sul server.
+- Sotto **4 Conservazione e dimensione** vedi quanto è grande il registro e quanto cresce. Non c'è un termine: le voci non vengono mai eliminate.
+- L'audit registra sempre le modifiche a utenti, diritti, chiavi, client API, app collegate e provider di IA, anche se **Modifiche** è disattivato o la persona figura sotto **Utenti tecnici**.
 - Sotto **Configurazione** trovi anche le **Regole** e la **Coda**. Le regole con l'origine **Nel codice** sono fornite da atrion stesso, ad esempio per password e chiavi; sono bloccate e non si possono né modificare né disattivare.

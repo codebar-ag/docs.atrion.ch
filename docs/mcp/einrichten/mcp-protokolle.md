@@ -24,5 +24,8 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 
 - Entferne den Filter **Letzte 7 Tage**, um ältere Aufrufe zu sehen.
 - **Verbindungen** zeigt, wann sich ein Assistent angemeldet hat, wann eine Person eine App verbunden oder getrennt hat und wann ein Programm ein Token geholt hat.
-- Welches Werkzeug ein Aufruf nutzte, siehst du mit den Spalten **Client** und **Operation**, die du über das Symbol rechts in der Kopfzeile der Liste einblendest.
+- Welches Werkzeug ein Aufruf nutzte, siehst du mit den Spalten **Client** und **Fachliche Operation**, die du über das Symbol rechts in der Kopfzeile der Liste einblendest.
 - Die Protokolle enthalten keine Tokens und keine Inhalte der Aufrufe.
+- Ein Probelauf und ein fehlgeschlagener Aufruf hinterlassen keine Geschäftsereignisse, denn es wurde nichts gespeichert. Der Aufruf selbst steht in der Liste.
+- Lässt sich eine Änderung an einem OAuth-Client oder einer verbundenen App nicht protokollieren, lehnt atrion sie ab.
+- Einträge werden nie gelöscht.

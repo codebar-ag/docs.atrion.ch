@@ -24,5 +24,8 @@ People with the **atrion Administrator** role. In the audit log they only see th
 
 - Remove the **Last 7 days** filter to see older calls.
 - **Connections** shows when an assistant signed in, when a person connected or disconnected an app and when a program fetched a token.
-- Which tool a call used is shown in the **Client** and **Operation** columns, which you add with the icon at the right of the list header.
+- Which tool a call used is shown in the **Client** and **Business operation** columns, which you add with the icon at the right of the list header.
 - The logs contain no tokens and no call contents.
+- A dry run and a failed call leave no business events, because nothing was saved. The call itself is in the list.
+- If a change to an OAuth client or a connected app cannot be logged, atrion refuses it.
+- Entries are never deleted.

@@ -16,11 +16,11 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
     ![Apri l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate REST** degli ultimi 7 giorni: data e ora, indirizzo, risultato, persona e canale. Gli errori sono in rosso. Con il campo di ricerca restringi ulteriormente.
+2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate REST** degli ultimi 7 giorni: data e ora, risultato, persona e canale. Gli errori sono in rosso. Quale programma ha chiamato cosa lo vedi nelle colonne **Client** e **Operazione aziendale**, che aggiungi con l'icona a destra dell'intestazione dell'elenco. Con il campo di ricerca restringi ulteriormente.
 
     ![Fai clic su Chiamate](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
-3. Nella panoramica fai clic su **Connessioni**. L'elenco mostra gli ultimi 30 giorni: quando un programma ha ottenuto un token, quando un client è stato creato o modificato e quando una persona ha collegato o scollegato un'app.
+3. Nella panoramica fai clic su **Connessioni**. L'elenco mostra gli ultimi 30 giorni: quando un programma ha ottenuto un token, quando un client è stato creato, modificato o disattivato, quando una persona ha collegato o scollegato un'app, gli accessi rifiutati, i limiti di richieste superati e le prove a vuoto.
 
     ![Fai clic su Connessioni](../../assets/screenshots/api-protokolle/03-verbindungen.png)
 
@@ -28,6 +28,10 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
 - Rimuovi il filtro **Ultimi 7 giorni** o **Ultimi 30 giorni** per vedere le voci più vecchie.
 - Le chiamate di un singolo programma si aprono con il pulsante **Chiamate** in alto nel suo [client API](api-client-anlegen.md).
-- I log non contengono token né contenuti delle richieste.
+- I log non contengono token né contenuti delle richieste. L'indirizzo vi figura solo come modello, senza numeri né parametri.
+- Una prova a vuoto e una voce non riuscita di una chiamata cumulativa non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, e una chiamata cumulativa come prova a vuoto figura inoltre in **Connessioni** come **Esecuzione di prova**, con il numero di voci e di errori.
+- Gli eventi indicano un client e gli altri record con il loro codice o numero, mai con un numero interno del database.
+- Se una modifica a un client API, a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
+- Le voci non vengono mai eliminate.
 - Le chiamate degli assistenti IA si trovano in [Ricostruire le chiamate MCP](../../mcp/einrichten/mcp-protokolle.md).
 - L'elenco fa parte dell'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Chi ha il diritto **Audit: Lettura** vi trova anche, in **Audit › Log**, cosa hanno fatto le persone nell'interfaccia.
