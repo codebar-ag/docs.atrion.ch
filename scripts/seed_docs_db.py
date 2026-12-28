@@ -350,7 +350,7 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
               if (jahr, monat) <= (heute.year, heute.month)]
     provider = env["atrion.ai.provider"].search([("name", "=", "KI-Provider Beispiel")], limit=1)
     env["atrion.setting"]._atrion_by_key("ai.markup_percent")._atrion_set(20)
-    preis = {"provider_id": provider.id, "valid_from": f"{monate[0][0]}-01-01", "currency": "USD", "chf_rate": 0.8}
+    preis = {"provider_id": provider.id, "date_start": f"{monate[0][0]}-01-01", "currency": "USD", "chf_rate": 0.8}
     env["atrion.ai.price"].create([
         {**preis, "model": "modell-gross", "input_price": 4, "cache_read_price": 0.4, "cache_write_price": 5, "output_price": 16},
         {**preis, "model": "modell-klein", "input_price": 0.5, "cache_read_price": 0.05, "output_price": 2},
