@@ -4,7 +4,7 @@ description: "Contact persons of a company in atrion: who works for the company,
 
 # Contact persons of a company
 
-For a company you record who works for it and whom you call, for example the property manager at the pension fund.
+For a company you record who works for it and whom you call, for example the property manager at the pension fund or the caretaker of a company.
 
 ## Who can do this
 
@@ -27,6 +27,10 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - A contact person is a contact of their own with address, phone, email and history. You maintain phone and email there like for any contact (see [Maintaining a contact](kontakt-pflegen.md)).
+- **Same address as the company:** If you leave the person's address empty or enter the same one, the company's address applies to them. When the company moves, the person moves with it, an archived one too.
+- **Address of their own:** If one detail differs, for example the street, the house number suffix, a **c/o** of their own or another **PO box**, the whole address is the person's own. It stays, even when the company moves, and the person remains a contact person. For the company's address to apply again, empty the person's whole address and save, or enter exactly that of the company. Emptying a single detail is not enough.
+- **Another company:** If you choose another company for the person, they take over its address if they had that of the old company or none so far. An address of their own stays.
+- What you enter for the person never changes the company. You change its address in the company itself.
 - An archived contact person stays in the list in grey, so you can see who was responsible before.
 - Shareholders and owners of a company are not recorded here. Who owns a property is in the **Ownership** tab of the property (see [Portfolio](../bestand/index.md#ownership)).
 - Through the interface you create a contact person with `contact_create` and the company under `company`.

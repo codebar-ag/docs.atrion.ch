@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator** voient les coûts, les pri
 
     ![La vue d'ensemble des coûts de l'IA d'une année](../../../assets/screenshots/ki-kosten/01-uebersicht.png)
 
-2. Ouvrez **IA › Prix** et choisissez un modèle. À gauche figure le prix du fournisseur par million de jetons dans sa devise, à droite ce qui est facturé avec **Cours en CHF** et **Majoration (%)**. Vous saisissez un nouveau prix avec **Nouveau** : fournisseur, modèle exactement comme dans la **Consommation de jetons**, **Valable dès**, devise, cours, majoration et prix. Pour un modèle qui lit des documents, c'est le prix pour **1000 pages** qui compte.
+2. Ouvrez **IA › Prix** et choisissez un modèle. À gauche figure le **Prix du fournisseur par million de jetons** dans sa devise, à droite ce qui est facturé avec **Cours en CHF** et **Majoration (%)**. Vous saisissez un nouveau prix avec **Nouveau** : fournisseur, modèle exactement comme dans la **Consommation de jetons**, **Valable dès**, devise, cours, majoration et prix. Pour un modèle qui lit des documents, c'est le prix pour **1000 pages** qui compte.
 
     ![Un prix avec cours et majoration](../../../assets/screenshots/ki-kosten/02-preis.png)
 

@@ -42,7 +42,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
-Every question has a short title and a number, for example **#2 Höhe der Mietkaution**.
+Every question has a short title and a number, for example **#2 Höhe der Kaution**.
 
 Kai answers in the background, up to two questions at the same time. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If atrion cannot be reached for a moment, for example during a restart, the page keeps waiting and shows the answer as soon as it is there. If no answer comes, the reason stands below the question, with the button **Ask again**.
 

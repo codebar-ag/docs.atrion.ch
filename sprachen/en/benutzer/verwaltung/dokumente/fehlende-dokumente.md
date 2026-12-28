@@ -20,7 +20,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
     ![Missing documents in the tab](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
 
-3. Choose the contact under **Request from**, check the number of days and click **Request**. The contact gets an e-mail with a link and uploads the document there. atrion files it in the right place.
+3. Choose the contact under **Request from**, check the deadline under **Deadline in** and click **Request**. The contact gets an e-mail with a link and uploads the document there. atrion files it in the right place.
 
     ![Request a document](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
 
