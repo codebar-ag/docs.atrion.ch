@@ -44,7 +44,7 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `members` | List of object |  | Members of a new community. |
 | `name` | string |  | Name. Only for a new person or company without contact_id (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given. |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |

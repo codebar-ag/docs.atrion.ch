@@ -57,5 +57,7 @@ Crée un propriétaire d'un objet. Avec dry_run, la requête vérifie seulement 
 | `owner.party.subtype` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `owner.party.type` | Valeur : id ou code (`individual`, `company`, `community`) |  | Type d'une nouvelle partie : id ou code. |
 | `owner_occupied` | boolean |  | Le propriétaire habite l'objet ; false s'il est loué à d'autres. |
-| `share` | number |  | Part en fraction supérieure à 0 jusqu'à 1, par défaut 1 ; chaque jour, les parts d'un objet totalisent au plus 1, p. ex. une place de parc à 1/12. |
+| `share` | object |  | Part sous forme de fraction comme au registre foncier, p. ex. une place de parc pour 1/12 ; par défaut 1/1. Chaque jour, le total des parts d'un objet ne dépasse pas le tout. |
+| `share.denominator` | integer | oui | Nombre du bas, p. ex. 3. |
+| `share.numerator` | integer | oui | Nombre du haut, p. ex. 1. |
 | `unit` | Valeur : id ou code | oui | Objet possédé : son id ; un objet d'un immeuble dont le mandat est de type propriété par étages. |

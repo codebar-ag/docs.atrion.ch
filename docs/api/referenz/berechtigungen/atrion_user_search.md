@@ -26,4 +26,4 @@ Sucht atrion Benutzer nach Filter, Freitext und Sortierung. Gibt eine Seite und 
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[name]`, `filter[login]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[name]`, `filter[login]`, `filter[active]`, `filter[teams]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

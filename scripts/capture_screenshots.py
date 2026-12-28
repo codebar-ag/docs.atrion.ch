@@ -1003,8 +1003,8 @@ def mandat_anlegen(a):
     a.bild("mandat-anlegen", 1, "neu")
     a.auswahl("mandate_type_id", T("Rental property", "atrion"))
     a.auswahl("management_unit_id", "Bewirtschaftung Bern")
-    if a.page.locator("div[name=team_id] input").count():
-        a.auswahl("team_id", "Team Bern")
+    if a.page.locator("div[name=team_ids] input").count():
+        a.auswahl("team_ids", "Team Bern")
     a.bild("mandat-anlegen", 2, "grunddaten")
     if a.video_dir:
         # die Demodaten haben feste Nummern, die der Nummernkreis nicht kennt: eine freie Nummer eintragen
@@ -2358,7 +2358,7 @@ def audit_einstellungen(a):
 
 # Einrichtung und Navigation
 
-# Berechtigungen: Teams, Verwaltungen mit ihren Personen, Personen mit Verwaltungen und Teams
+# Berechtigungen: Teams mit ihren Mitgliedern, Verwaltungen und Personen mit ihren Teams
 
 @seite
 def team_anlegen(a):
@@ -2374,9 +2374,10 @@ def team_anlegen(a):
     p.locator("div[name=code] input").first.fill("BS")
     p.locator("div[name=phone] input").first.fill("+41 61 000 10 40")
     p.locator("div[name=email] input").first.fill("bs@project-atrion.example.ch")
-    a.auswahl("responsible_user_id", "Eva Schneider")
-    a.auswahl("clerk_user_id", "Jutta Musterfrau")
-    a.auswahl("member_ids", "Jutta Musterfrau")
+    for person, rolle in (("Eva Schneider", T("Responsible", "atrion_base")), ("Jutta Musterfrau", T("Clerk", "atrion_base"))):
+        p.locator("div[name=member_ids] .o_field_x2many_list_row_add a").click(); a.ruhe(400)
+        a.auswahl("user_id", person)
+        a.auswahl("role_id", rolle)
     a.bild("team-anlegen", 2, "formular")
     a.abschliessen()
 
@@ -2398,9 +2399,6 @@ def wer_sieht_was(a):
     a.bild("wer-sieht-was", 3, "karte")
     p.locator(".o_atrion_map .o_cp_searchview .o_searchview_dropdown_toggler").click(); a.ruhe(800)
     a.bild("wer-sieht-was", 4, "filter-recht")
-    p.locator(".o-dropdown--menu").get_by_text(T("Looks after, does not see", "atrion"), exact=True).first.click(); a.ruhe(800)
-    p.mouse.click(700, 800); p.evaluate("document.activeElement && document.activeElement.blur()"); a.ruhe(800)
-    a.bild("wer-sieht-was", 5, "gefiltert")
 
 
 @seite
@@ -2410,8 +2408,8 @@ def personen_einer_verwaltung(a):
     a.bild("personen-einer-verwaltung", 1, "liste")
     p.locator(".o_data_row:has-text('Bewirtschaftung Zürich') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)
-    p.locator(".o_notebook .nav-link[name=users]").click(); a.ruhe(800)
-    a.bild("personen-einer-verwaltung", 2, "benutzer")
+    p.locator(".o_notebook .nav-link[name=teams]").click(); a.ruhe(800)
+    a.bild("personen-einer-verwaltung", 2, "teams")
 
 
 @seite
@@ -2421,8 +2419,8 @@ def verwaltungen_einer_person(a):
     a.bild("verwaltungen-einer-person", 1, "liste")
     p.locator(".o_data_row:has-text('Jutta Musterfrau') td.o_data_cell").nth(0).click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1200)
-    p.locator(".o_notebook .nav-link[name=management_units]").click(); a.ruhe(800)
-    a.bild("verwaltungen-einer-person", 2, "verwaltungen")
+    p.locator(".o_notebook .nav-link[name=teams]").click(); a.ruhe(800)
+    a.bild("verwaltungen-einer-person", 2, "teams")
 
 
 @seite

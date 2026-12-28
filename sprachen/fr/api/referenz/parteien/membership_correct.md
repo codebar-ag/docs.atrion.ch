@@ -33,4 +33,4 @@ Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une n
 | `date_start` | date |  | Début corrigé. |
 | `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
 | `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
-| `share` | number ou null |  | Part corrigée. |
+| `share` | object ou null |  | Part corrigée sous forme de fraction ; null la supprime. |

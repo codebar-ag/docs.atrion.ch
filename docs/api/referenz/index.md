@@ -18,6 +18,7 @@ Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselbe
 [**Buchhaltung** Rechnungen, Buchungen und Zahlungen eines Mandats lesen, mit Saldi und offenen Posten.](buchhaltung/index.md)
 [**Dokumente und Vorlagen** Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorlagen pflegen.](dokumente/index.md)
 [**Eingang** Dokumente in den Eingang legen, prüfen, ablegen und zurücknehmen, dazu die Regeln je Dokumentart.](eingang/index.md)
+[**Datenqualität** Datenprüfungen ausführen und ihre Befunde lesen, übernehmen oder verwerfen.](datenqualitaet/index.md)
 [**Datenschutz** Begehren betroffener Personen erfassen, prüfen, beantworten und abschliessen.](datenschutz/index.md)
 [**KI** KI-Provider, ihre Verwendungen und der Token-Verbrauch.](ki/index.md)
 [**Kai** Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit Quellen.](kai/index.md)

@@ -18,6 +18,7 @@ Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come
 [**Contabilità** Leggere fatture, registrazioni e pagamenti di un mandato, con saldi e partite aperte.](buchhaltung/index.md)
 [**Documenti e modelli** Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.](dokumente/index.md)
 [**Posta in arrivo** Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli, con le regole per tipo di documento.](eingang/index.md)
+[**Qualità dei dati** Eseguire i controlli dei dati e leggere, accettare o scartare i loro risultati.](datenqualitaet/index.md)
 [**Protezione dei dati** Registrare, verificare, evadere e chiudere le richieste delle persone interessate.](datenschutz/index.md)
 [**IA** I provider di IA, i loro utilizzi e il consumo di token.](ki/index.md)
 [**Kai** Chiedere a Kai e cercare nel sapere sulla gestione immobiliare svizzera, con le fonti.](kai/index.md)

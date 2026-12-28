@@ -42,7 +42,7 @@ Modifica campi della parte. I campi omessi restano invariati.
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `phone` | string |  | Numero di telefono principale del contatto dell'indirizzo, salvato in E.164; gli altri in communications. |
 | `po_box` | string |  | Numero della casella postale. |

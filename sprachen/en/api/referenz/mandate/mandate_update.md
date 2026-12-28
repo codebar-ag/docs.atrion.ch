@@ -33,7 +33,7 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
-| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `legal_owner` | object |  | Who owns the property, always a party: exactly one of party (a person, company or community) and contact, which stands for its own person or company party (found or created). Changing it later is recorded in the history. |
 | `legal_owner.contact` | object |  | An existing contact (id) or the data of a new one. |
 | `legal_owner.contact.allow_duplicate` | boolean |  | Create even if a contact with the same name exists. |
@@ -61,7 +61,7 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
 | `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: legal_owner, management_scope, management_unit, number, vat_liable, vat_liable_start, vat_option, vat_period. |
-| `team` | Value: id or code |  | Team that looks after the mandate: id of atrion.team. |
+| `teams` | List of Value: id or code |  | Teams that look after the mandate, beside those of its management unit; their members see it. The whole list of ids; one at a time: team.attach and team.detach. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
 | `vat_liable` | boolean |  | The bookkeeping of the mandate is registered for VAT (with vat_number). |
 | `vat_liable_start` | date |  | Liable for VAT from this day; needs vat_liable. |

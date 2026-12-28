@@ -52,7 +52,7 @@ flowchart TB
 | `atrion_inbox` | Entrée : lire, attribuer et classer les documents. |
 | `atrion_privacy` | Renseignement, rectification et effacement selon la loi sur la protection des données, listes d'adresses et d'anniversaires. |
 | `atrion_setup` | La commande `odoo atrion_setup` : configure une instance à partir de variables d'environnement. |
-| `atrion_theme`, `atrion_feedback` | Apparence, et feedback depuis l'interface. |
+| `atrion_theme`, `feedback_widget` | Apparence, et feedback depuis l'interface. |
 
 Chaque module de domaine ne dépend que du précédent et ne connaît aucun modèle d'un domaine ultérieur. Les noms techniques portent donc leur domaine : identifiants XML comme `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` ou `atrion_mandates.view_mandate_form`, imports Python comme `odoo.addons.atrion_base.operations`. Les modèles gardent leurs noms (`atrion.mandate`, `atrion.party` …).
 

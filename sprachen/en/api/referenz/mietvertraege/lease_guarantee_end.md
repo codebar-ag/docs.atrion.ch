@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Ends a guarantee on a day."
+description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Ends a guarantee on a day with a reason."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): 
 
 `POST /api/atrion/v1/lease_guarantees/{id}/end`
 
-Ends a guarantee on a day. It stays in the history of the lease.
+Ends a guarantee on a day with a reason. It stays in the history of the lease.
 
 | Property | Value |
 |---|---|
@@ -29,3 +29,4 @@ Ends a guarantee on a day. It stays in the history of the lease.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `date_end` | date | yes | Last day of the guarantee. |
+| `end_reason` | Value: id or code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) | yes | Why it ends: id or code, e.g. released or lease_ended. |

@@ -33,4 +33,6 @@ Corrects share, dates, lessor or end reason of an ownership captured wrongly, wi
 | `date_start` | date |  | Corrected start. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
 | `is_lessor` | boolean |  | Corrected lessor. |
-| `share` | number |  | Corrected share. |
+| `share` | object |  | Corrected share as a fraction. |
+| `share.denominator` | integer | yes | Lower number, e.g. 3. |
+| `share.numerator` | integer | yes | Upper number, e.g. 1. |

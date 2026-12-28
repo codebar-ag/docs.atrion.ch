@@ -46,10 +46,10 @@ Saisir, activer et résilier des baux, avec locataire, loyer, garantie de loyer,
 | `lease_deposit_reopen` | écriture | atrion User | Annule la libération d'une garantie saisie par erreur, avec un motif. ([REST](../../api/referenz/mietvertraege/lease_deposit_reopen.md)) |
 | `lease_deposit_search` | lecture | atrion User | Recherche les garanties de loyer par filtre, texte libre et tri. ([REST](../../api/referenz/mietvertraege/lease_deposit_search.md)) |
 | `lease_deposit_update` | écriture | atrion User | Modifie des champs de la garantie de loyer. ([REST](../../api/referenz/mietvertraege/lease_deposit_update.md)) |
-| `lease_guarantee_correct` | écriture | atrion User | Corrige le montant, les dates ou la remarque d'un cautionnement mal saisi, avec une note obligatoire. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
+| `lease_guarantee_correct` | écriture | atrion User | Corrige le montant, les dates, le motif de fin ou la note d'un cautionnement mal saisi, avec une note obligatoire. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
 | `lease_guarantee_create` | écriture | atrion User | Crée un cautionnement d'un bail. ([REST](../../api/referenz/mietvertraege/lease_guarantee_create.md)) |
 | `lease_guarantee_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un cautionnement d'un bail saisi par erreur : rien ne renvoie à un cautionnement. ([REST](../../api/referenz/mietvertraege/lease_guarantee_delete_mistake.md)) |
-| `lease_guarantee_end` | écriture | atrion User | Met fin à un cautionnement à un jour donné. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
+| `lease_guarantee_end` | écriture | atrion User | Met fin à un cautionnement à une date, avec un motif. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
 | `lease_guarantee_read` | lecture | atrion User | Lit un cautionnement d'un bail par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/mietvertraege/lease_guarantee_read.md)) |
 | `lease_guarantee_search` | lecture | atrion User | Recherche les cautionnements par filtre, texte libre et tri. ([REST](../../api/referenz/mietvertraege/lease_guarantee_search.md)) |
 | `lease_termination_read` | lecture | atrion User | Lit une résiliation d'un bail par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/mietvertraege/lease_termination_read.md)) |

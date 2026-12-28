@@ -52,7 +52,7 @@ Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **D
 
 ## Propriété
 
-Dans l'onglet **Propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+Dans l'onglet **Propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part sous forme de fraction comme au registre foncier, par exemple 1/3 ou 50/1000, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus le tout (trois tiers font exactement 100 % ; atrion calcule le pourcentage), il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
 Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Vous corrigez une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Si la partie n'existe pas encore, choisissez dans la fenêtre un contact sous **Ou choisir un contact**, ou créez-en un ; atrion en forme la partie. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
@@ -62,7 +62,7 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 **Dans l'objet**, onglet **Propriété** :
 
-- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
+- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part** sous forme de fraction, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à 1/12. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
 - **Corriger** : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
 
@@ -130,7 +130,7 @@ Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
-- **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour la personne responsable de l'équipe si elle est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
+- **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour chaque personne responsable de ses équipes qui est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
 - **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.

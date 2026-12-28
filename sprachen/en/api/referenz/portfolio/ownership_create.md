@@ -58,4 +58,6 @@ Creates an ownership. With dry_run it only checks and returns all errors.
 | `owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `property` | Value: id or code | yes | Property owned: its id. |
-| `share` | number | yes | Share as a fraction above 0 up to 1, e.g. 0.5; on every day the shares add up to at most 1. |
+| `share` | object | yes | Share as a fraction as in the land register, e.g. 1/3; on every day the shares add up to at most the whole. |
+| `share.denominator` | integer | yes | Lower number, e.g. 3. |
+| `share.numerator` | integer | yes | Upper number, e.g. 1. |

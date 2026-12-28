@@ -33,4 +33,4 @@ Beendet eine Mitgliedschaft an einem Datum mit einem Grund, wahlweise mit einer 
 | `successor` | object |  | Wer ab dem Tag nach date_end übernimmt. Nötig, wenn die Partei sonst unter ihr Minimum fällt: jede Partei behält mindestens ein Mitglied, eine Gemeinschaft so viele, wie ihre Art verlangt. |
 | `successor.contact_id` | uuid | ja | Id des Kontakts, der übernimmt. |
 | `successor.role` | Wert: Id oder Code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rolle: Id oder Code; Standard ist die Rolle der beendeten Mitgliedschaft. |
-| `successor.share` | number oder null |  | Anteil 0 bis 1. |
+| `successor.share` | object oder null |  | Anteil als Bruch wie im Grundbuch, z. B. 1/3 oder 50/1000; höchstens das Ganze, 1/1. |

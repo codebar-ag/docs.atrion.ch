@@ -26,4 +26,4 @@ Recherche les utilisateurs atrion par filtre, texte libre et tri. Renvoie une pa
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
-**Filtres :** `filter[name]`, `filter[login]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[name]`, `filter[login]`, `filter[active]`, `filter[teams]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

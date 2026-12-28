@@ -45,5 +45,4 @@ Modifica campi dell'amministrazione. I campi omessi restano invariati.
 | `letterhead_window` | string: `right`, `left` |  | Lato della finestra delle buste; SN 010130 ammette entrambi. |
 | `name` | string |  | Nome |
 | `sequence` | integer |  | Sequenza |
-| `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione. |
-| `users` | Elenco di Valore: id o codice |  | Gli atrion User che vedono i mandati di questa amministrazione. |
+| `teams` | Elenco di Valore: id o codice |  | I team che lavorano per questa amministrazione; i loro membri ne vedono i mandati. |

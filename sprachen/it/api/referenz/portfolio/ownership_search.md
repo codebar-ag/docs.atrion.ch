@@ -27,4 +27,4 @@ Cerca le proprietà per filtro, testo libero e ordinamento. Restituisce una pagi
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `at` | query |  | Data di riferimento: solo la proprietà di quel giorno, p. es. a chi apparteneva l'immobile il 1° gennaio. |
 
-**Filtri:** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

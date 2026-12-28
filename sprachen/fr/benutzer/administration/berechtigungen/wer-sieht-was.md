@@ -1,10 +1,10 @@
 ---
-description: "Vérifier dans atrion quels mandats une personne voit : gérances où elle est inscrite, mandats visibles, seulement gérés et non visibles."
+description: "Vérifier dans atrion quels mandats une personne voit et pourquoi : par ses équipes, parce qu'elle a ouvert un brouillon ou comme administrateur."
 ---
 
 # Qui voit quoi
 
-Vérifier quels mandats une personne voit et pourquoi, avant de modifier ses gérances ou ses équipes.
+Vérifier quels mandats une personne voit et pourquoi, avant de modifier ses équipes.
 
 ## Comment tout s'organise
 
@@ -12,7 +12,7 @@ Vérifier quels mandats une personne voit et pourquoi, avant de modifier ses gé
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Une personne voit les mandats de chaque gérance où elle est inscrite, ainsi que les mandats qu'elle a ouverts elle-même tant qu'ils sont en brouillon. Dès qu'un mandat est activé, seule sa gérance compte. Une **équipe** gère des mandats à titre d'information seulement : qui fait partie de l'équipe sans être inscrit dans la gérance du mandat ne voit pas le mandat. atrion Administrator voit toujours tous les mandats.
+Une personne voit les mandats de ses **équipes**. Une équipe est affectée à une gérance, ses membres voient alors tous ses mandats, ou à un seul mandat, ils ne voient alors que celui-ci. Une personne voit en plus les mandats qu'elle a ouverts elle-même tant qu'ils sont en brouillon ; dès qu'un mandat est activé, seules les équipes comptent. Le rôle dans l'équipe n'a aucune influence sur l'accès. atrion Administrator voit toujours tous les mandats.
 
 ## Qui peut le faire
 
@@ -28,29 +28,13 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Une personne dans la recherche](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
-3. La personne figure maintenant comme **Utilisateur** dans la recherche, et vous voyez tous les mandats. Dans chaque gérance, un champ indique si la personne y est **inscrit** ou **pas inscrit**. Les cartes des mandats montrent ce qu'elle voit :
+3. La personne figure maintenant comme **Utilisateur** dans la recherche, et vous voyez tous les mandats. Dans chaque gérance, un champ indique si la personne y est **dans une équipe** ou **dans aucune équipe**. Une carte normale signifie qu'elle voit le mandat, une carte pâle qu'elle ne le voit pas. Passez la souris sur une carte, et atrion indique la raison.
 
-    | Carte | Signification |
-    |---|---|
-    | normale | La personne voit le mandat. |
-    | orange | Son équipe gère le mandat, mais elle ne le voit pas, car elle n'est pas inscrite dans sa gérance. |
-    | pâle | La personne ne voit pas le mandat. |
-
-    Ici, Jutta Musterfrau est inscrite dans **ZH · Bewirtschaftung Zürich** et voit ses mandats. Son équipe gère **2001 · STWEG Sonnenhalde**, qu'elle ne voit pas. Elle ne voit pas les mandats de Berne. Passez la souris sur une carte et atrion en donne la raison.
-
-    ![Les mandats vus par Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
-
-4. La flèche à droite de la recherche ouvre les filtres. À côté d'**Actif**, des types de mandat et des états, la personne choisie ajoute **Voit**, **Gère, ne voit pas** et **Ne voit pas**. Choisissez par exemple **Gère, ne voit pas**.
-
-    ![Les filtres pour la personne choisie](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
-
-5. Il ne reste que les mandats que l'équipe de la personne gère sans qu'elle les voie. Si elle doit voir ces mandats, inscrivez-la dans la gérance, sous [Personnes d'une gérance](personen-einer-verwaltung.md) ou [Gérances et équipes d'une personne](verwaltungen-einer-person.md).
-
-    ![Seulement les mandats gérés mais non visibles](../../../assets/screenshots/wer-sieht-was/05-gefiltert.png)
+4. La flèche à droite de la recherche ouvre les filtres. À côté d'**Actif**, des types de mandat et des états, la personne choisie ajoute **Voit** et **Ne voit pas**. Si elle doit voir un mandat qu'elle ne voit pas, ajoutez-la à une équipe qui s'en occupe ([Équipes d'une personne](verwaltungen-einer-person.md)), ou affectez son équipe à la gérance ou au mandat ([Qui travaille pour une gérance](personen-einer-verwaltung.md)).
 
 ## Remarques
 
-- La page ne fait que montrer. Vous modifiez les droits par les gérances et les équipes de la personne.
+- La page ne fait que montrer. Vous modifiez les droits par les équipes.
 - Comme dans la [vue d'ensemble](../../verwaltung/uebersicht.md), le filtre **Actif** est déjà posé ; retirez-le pour vérifier aussi les mandats terminés et archivés.
 - Pour une personne ayant le rôle **atrion Administrator**, chaque gérance indique **Administrateur** : elle voit tous les mandats.
 - **×** à côté de **Utilisateur** dans la recherche retire la personne, et vous pouvez en choisir une autre.

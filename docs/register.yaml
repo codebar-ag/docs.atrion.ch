@@ -250,7 +250,7 @@
   - atrion_base.view_team_list
   - atrion_base.view_team_form
   screenshots: assets/screenshots/team-anlegen
-  vimeo: "1255243661"
+  vimeo: ''
 - funktion: berechtigungen.personen-einer-verwaltung
   seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
   modul: atrion
@@ -258,7 +258,7 @@
   - atrion_base.view_management_unit_list
   - atrion_base.view_management_unit_form
   screenshots: assets/screenshots/personen-einer-verwaltung
-  vimeo: "1255243711"
+  vimeo: ''
 - funktion: berechtigungen.verwaltungen-einer-person
   seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
   modul: atrion
@@ -266,13 +266,13 @@
   - atrion_base.view_users_atrion_list
   - atrion_base.view_users_atrion_form
   screenshots: assets/screenshots/verwaltungen-einer-person
-  vimeo: "1255243748"
+  vimeo: ''
 - funktion: modul.atrion_precheck
   seite: installation/atrion_precheck
   modul: atrion_precheck
-- funktion: modul.atrion_feedback
-  seite: benutzer/im-alltag/zusammenarbeiten/atrion_feedback
-  modul: atrion_feedback
+- funktion: modul.feedback_widget
+  seite: benutzer/im-alltag/zusammenarbeiten/feedback_widget
+  modul: feedback_widget
 - funktion: modul.audit_trail
   seite: benutzer/administration/audit/audit_trail
   modul: audit_trail

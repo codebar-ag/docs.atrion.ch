@@ -57,5 +57,7 @@ Creates an owner of a unit. With dry_run it only checks and returns all errors.
 | `owner.party.subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `owner.party.type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of a new party: id or code. |
 | `owner_occupied` | boolean |  | The owner lives in the unit; false when it is let to others. |
-| `share` | number |  | Share as a fraction above 0 up to 1, default 1; on every day the shares of a unit add up to at most 1, e.g. a parking space to 1/12. |
+| `share` | object |  | Share as a fraction as in the land register, e.g. a parking space to 1/12; default 1/1. On every day the shares of a unit add up to at most the whole. |
+| `share.denominator` | integer | yes | Lower number, e.g. 3. |
+| `share.numerator` | integer | yes | Upper number, e.g. 1. |
 | `unit` | Value: id or code | yes | Unit owned: its id; a unit of a property whose mandate is of type condominium. |

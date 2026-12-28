@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt entwickler/datenmodell.md in jeder Sprache aus dem Abzug docs/entwickler/datenmodell.json.
 
-Den Abzug erneuert scripts/datenmodell_export.py in der odoo shell einer Instanz mit allen
-atrion-Modulen (Aufruf steht dort). Dieses Skript liest nur den Abzug, damit die CI ohne Odoo prüft.
+Den Abzug erneuert scripts/abzug.py aus dem laufenden Code von core.atrion.ch; er nennt den Commit.
+Dieses Skript liest nur den Abzug, damit die CI ohne Odoo prüft. Jedes Modell des Abzugs steht auf der
+Seite: Was unten in keiner Liste steht, kommt von selbst in den Abschnitt «Weitere Modelle».
 
 Aufruf:
     python scripts/gen_datenmodell.py           # Seite schreiben
@@ -12,6 +13,7 @@ Feldnamen kommen unverändert aus dem Code; Bezeichnungen, Hilfetexte und Modell
 gibt es je Sprache (TEXT).
 """
 import json
+import re
 import pathlib
 import sys
 
@@ -38,8 +40,13 @@ SCHNITTSTELLE = ["atrion.api.client", "atrion.api.client.key", "atrion.oauth.cli
 # Register der Schweiz (l10n_ch_locality, l10n_ch_bank_master): Titel und Einleitung je Sprache in TEXT["register"]
 REGISTER = ["res.city", "l10n_ch.municipality", "l10n_ch.district", "res.country.state", "l10n_ch.locality.run",
             "l10n_ch.bank", "l10n_ch.bank.run"]
-ODOO = {"res.partner", "res.partner.bank", "res.company", "res.users", "res.city", "res.country.state"}
 IMPORT_FELDER = ("import_", "atrion_import_")
+WEITERE = {
+    "de": ("Weitere Modelle", "Alle übrigen Modelle, nach Modul und Name: Beziehungen, Eingang, Buchhaltung, KI, Kai, Datenprüfungen, Einstellungen und Hilfsmodelle der Register."),
+    "en": ("Further models", "All other models, by module and name: relations, inbox, accounting, AI, Kai, quality checks, settings and helper models of the registers."),
+    "fr": ("Autres modèles", "Tous les autres modèles, par module et par nom : relations, entrée, comptabilité, IA, Kai, contrôles de qualité, paramètres et modèles auxiliaires des registres."),
+    "it": ("Altri modelli", "Tutti gli altri modelli, per modulo e nome: relazioni, posta in arrivo, contabilità, IA, Kai, controlli di qualità, impostazioni e modelli ausiliari dei registri."),
+}
 TYP = {"many2one": "→", "one2many": "⇇", "many2many": "⇄"}
 
 
@@ -74,7 +81,7 @@ def tabelle(modell, daten):
 
 def modell_md(name, daten):
     teile = [f"### {name}\n"]
-    if name in ODOO:
+    if not name.startswith(("atrion.", "l10n_ch.")):
         teile.append(t["odoo"] + "\n")
     else:
         erbt = [e for e in daten["erbt"] if e != "base"]
@@ -233,7 +240,7 @@ TEXT = {
             ("Organisation", "La société de gérance est l'unique `res.company` avec `atrion_is_management_company`. "
                              "Les gérances la divisent en unités. Les équipes (app Autorisations) s'occupent des mandats."),
             ("Parc immobilier", "Un immeuble appartient à un mandat, comprend des bâtiments et se compose d'objets. La propriété, le loyer théorique et les clés de répartition sont des tranches de temps avec un début et une fin."),
-            ("Baux", "Un bail porte sur un seul objet ; `main_lease_id` relie par exemple une place de parc à l'appartement. Partie locataire, loyer, garantie de loyer, cautionnement et résiliation sont des modèles propres avec leur propre historique. `atrion.occupancy` et `atrion.rent.roll` sont des vues de la base de données : elles montrent ce qui découle des baux et des objets et ne peuvent pas être modifiées."),
+            ("Baux", "Un bail porte sur un seul objet ; `main_lease_id` relie par exemple une place de parc à l'appartement. Locataire, loyer, garantie de loyer, cautionnement et résiliation sont des modèles propres avec leur propre historique. `atrion.occupancy` et `atrion.rent.roll` sont des vues de la base de données : elles montrent ce qui découle des baux et des objets et ne peuvent pas être modifiées."),
             ("Formules cantonales", "Les formules officielles pour le loyer initial et les règles qui disent où elles sont obligatoires : par canton, district ou commune et par utilisation, avec un début et une fin."),
             ("Documents", "Les fichiers eux-mêmes se trouvent dans `documents.document` d'Odoo. atrion ajoute le type de document, le lien avec les enregistrements, les documents requis et manquants, les modèles avec leurs versions validées et les annexes."),
             ("Protection des données", "Une demande d'une personne concernée : renseignements ou effacement, avec délai, vérification de l'identité et clôture.")],
@@ -351,24 +358,53 @@ def seite(dm, code):
     teile += [modell_md(m, dm[m]) for m in REGISTER if m in dm]
     teile.append(t["schnitt"] + "\n")
     teile += [modell_md(m, dm[m]) for m in SCHNITTSTELLE if m in dm]
+    gezeigt = {m for gruppe in KERN for m in gruppe} | set(REGISTER) | set(SCHNITTSTELLE) | set(listen)
+    weitere = sorted((n for n in dm if n not in gezeigt and not dm[n]["abstrakt"]), key=lambda n: (dm[n]["modul"], n))
+    if weitere:
+        teile.append("## {}\n\n{}\n".format(*WEITERE[code]))
+        teile += [modell_md(m, dm[m]) for m in weitere]
     return "\n".join(teile).rstrip() + "\n"
 
 
+APPS_ZEILE = re.compile(r"^\| `(\w+)` \| (.*?) \| (.*?) \| (.*) \|$")
+
+
+def apps(datei, module):
+    """entwickler/apps.md mit den Abhängigkeiten aus dem Code; Name und Beschreibung jeder App stehen dort von Hand."""
+    zeilen, gezeigt = [], set()
+    for zeile in datei.read_text(encoding="utf-8").splitlines():
+        treffer = APPS_ZEILE.match(zeile)
+        if treffer:
+            name, app, _alt, ort = treffer.groups()
+            gezeigt.add(name)
+            if name not in module:
+                sys.exit(f"{datei.relative_to(ROOT)}: Modul {name} gibt es im Code nicht (mehr), Zeile bitte entfernen.")
+            zeile = f"| `{name}` | {app} | {', '.join(f'`{m}`' for m in module[name]) or '–'} | {ort} |"
+        zeilen.append(zeile)
+    if fehlt := sorted(set(module) - gezeigt):
+        sys.exit(f"{datei.relative_to(ROOT)}: Zeile fehlt für {', '.join(fehlt)}.")
+    return "\n".join(zeilen) + "\n"
+
+
 def main():
-    dm = json.loads(QUELLE.read_text(encoding="utf-8"))
-    ziele = {sp["docs"] / "entwickler" / "datenmodell.md": seite(dm, sp["code"])
-             for sp in SPRACHEN if (sp["docs"] / "index.md").is_file()}
+    abzug = json.loads(QUELLE.read_text(encoding="utf-8"))
+    dm = abzug["modelle"]
+    ziele = {}
+    for sp in SPRACHEN:
+        ordner = sp["docs"] / "entwickler"
+        ziele[ordner / "datenmodell.md"] = seite(dm, sp["code"])
+        ziele[ordner / "apps.md"] = apps(ordner / "apps.md", abzug["quelle"]["module"])
     if "--check" in sys.argv:
         alt = [z for z, text in ziele.items() if not z.exists() or z.read_text(encoding="utf-8") != text]
         if alt:
             sys.exit("Datenmodell veraltet: " + ", ".join(str(z.relative_to(ROOT)) for z in alt)
                      + ". Bitte python scripts/gen_datenmodell.py ausführen.")
-        print(f"OK: Datenmodell aktuell ({len(dm)} Modelle, {len(ziele)} Sprachen).")
+        print(f"OK: Datenmodell und Apps aktuell ({len(dm)} Modelle, {len(SPRACHEN)} Sprachen).")
         return
     for ziel, text in ziele.items():
         ziel.parent.mkdir(parents=True, exist_ok=True)
         ziel.write_text(text, encoding="utf-8")
-    print(f"Datenmodell geschrieben: {len(dm)} Modelle, {len(ziele)} Sprachen.")
+    print(f"Datenmodell und Apps geschrieben: {len(dm)} Modelle, {len(SPRACHEN)} Sprachen.")
 
 
 if __name__ == "__main__":

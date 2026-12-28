@@ -8,7 +8,7 @@ description: "atrion API gwr_missing (POST /op/gwr.missing): La liste de contrô
 
 `POST /api/atrion/v1/op/gwr.missing`
 
-La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et objets sans EWID (lorsque leur type en a un) des immeubles en brouillon ou actifs, chacun avec sa proposition ouverte issue de building.gwr_lookup ou unit.gwr_suggest. Reprendre une proposition avec gwr.take, l'écarter avec gwr.dismiss.
+La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et objets sans EWID (si leur type en a un) des immeubles en brouillon ou actifs, chacun avec sa proposition ouverte de building.gwr_lookup ou unit.gwr_suggest. gwr.take reprend une proposition, quality_finding.ignore l'écarte.
 
 | Propriété | Valeur |
 |---|---|

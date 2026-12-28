@@ -29,6 +29,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Si quelqu'un entre dans une colocation ou la quitte, modifiez les membres de la [partie](../kontakte-und-parteien/parteien.md) avec la date. Le bail reste le même.
 - Les membres d'une communauté répondent solidairement. S'il en est convenu autrement, décochez **Responsabilité solidaire** dans le brouillon.
 - Qui répond en tant que locataire ne peut pas aussi se porter caution.
+- **Terminer** met fin à un cautionnement à une date avec le motif, par exemple parce que le bailleur le libère ; il reste dans l'historique. Vous corrigez le montant, les dates ou le motif avec **Corriger** et une note.
 - Si le locataire du bail principal change, les baux liés suivent. Si vous en retirez un de la liste, il garde son locataire et n'est plus lié.
 - Les lettres et les factures vont à l'adresse du locataire. Sous **Lettres à** et **Factures à**, vous choisissez à la place l'objet ou un contact.
-- Par l'interface : `lease_change_tenant` et `lease_guarantee_create`.
+- Par l'interface : `lease_change_tenant`, `lease_guarantee_create` et `lease_guarantee_end`.

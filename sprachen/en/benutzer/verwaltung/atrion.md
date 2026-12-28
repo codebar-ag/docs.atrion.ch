@@ -16,7 +16,7 @@ With atrion you take the mandates of your management company from draft to archi
 | App on the home page | What it contains |
 |---|---|
 | **Management** | **Overview** (the app opens on it), **Mandates** (management units and mandates), **Portfolio** (properties, buildings, units), **Leases**, **Condominiums** (properties in condominium ownership and owners of the units), **Contacts** (contacts and parties) and **Settings** |
-| **Permissions** | Who sees what, teams, and which people work for which management unit; for atrion Administrator only |
+| **Permissions** | Who sees what, teams, their members and which mandates they look after; for atrion Administrator only |
 | **Master data** | The selection lists for contacts, mandates, parties and the portfolio, in alphabetical order, and under **Registers** the official Swiss directories |
 
 ## Installation

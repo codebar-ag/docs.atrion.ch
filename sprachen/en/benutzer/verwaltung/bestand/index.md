@@ -52,7 +52,7 @@ If the share of a unit must differ from the default, add a line under **Override
 
 ## Ownership
 
-In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share in percent, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most 100 %, there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share as a fraction as in the land register, for example 1/3 or 50/1000, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most the whole (three thirds are exactly 100 %; atrion calculates the percentage), there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. You correct a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
@@ -62,7 +62,7 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 **In the unit**, **Ownership** tab:
 
-- **Add owner**: party (person, company or community, for example a married couple), **Share**, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to one twelfth. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
+- **Add owner**: party (person, company or community, for example a married couple), **Share** as a fraction, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to 1/12. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
 - **Correct**: share and dates of an entry captured by mistake, with a **Correction note** for the history.
 
@@ -130,7 +130,7 @@ If the GWR does not answer, atrion changes nothing and tells you; answers are ke
 A new property is in the status **Draft**. An atrion Administrator takes it further with the buttons:
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
-- **Ask for activation** (atrion User): you ask for the activation. atrion creates a to-do for the responsible person of the team if they are an atrion Administrator, otherwise for every atrion Administrator. While the request is open, no second one is added.
+- **Ask for activation** (atrion User): you ask for the activation. atrion creates a to-do for each responsible person of its teams who is an atrion Administrator, otherwise for every atrion Administrator. While the request is open, no second one is added.
 - **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed.
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.

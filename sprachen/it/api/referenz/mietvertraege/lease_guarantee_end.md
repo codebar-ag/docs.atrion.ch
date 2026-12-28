@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Termina una fideiussione in un certo giorno."
+description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): Termina una fideiussione a una data, con un motivo."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_end (POST /lease_guarantees/{id}/end): 
 
 `POST /api/atrion/v1/lease_guarantees/{id}/end`
 
-Termina una fideiussione in un certo giorno. Resta nella cronologia del contratto.
+Termina una fideiussione a una data, con un motivo. Resta nella cronologia del contratto.
 
 | Proprietà | Valore |
 |---|---|
@@ -29,3 +29,4 @@ Termina una fideiussione in un certo giorno. Resta nella cronologia del contratt
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `date_end` | date | sì | Ultimo giorno della fideiussione. |
+| `end_reason` | Valore: id o codice (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) | sì | Perché termina: id o codice, per es. released o lease_ended. |

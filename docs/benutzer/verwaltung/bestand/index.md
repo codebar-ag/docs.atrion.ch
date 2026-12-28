@@ -52,7 +52,7 @@ Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übe
 
 ## Eigentum
 
-Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
+Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil als Bruch wie im Grundbuch, zum Beispiel 1/3 oder 50/1000, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens das Ganze (drei Drittel sind genau 100 %; das Prozent rechnet atrion), es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
 
 Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigierst du mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Gibt es die Partei noch nicht, wählst du im Dialog unter **Oder Kontakt wählen** einen Kontakt oder legst dort einen neuen an; atrion bildet daraus die Partei. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
 
@@ -62,7 +62,7 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 
 **Im Objekt**, Reiter **Eigentum**:
 
-- **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil**, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu einem Zwölftel. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
+- **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil** als Bruch, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu 1/12. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
 - **Korrigieren**: Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
 
@@ -130,7 +130,7 @@ Antwortet das GWR nicht, ändert atrion nichts und sagt es dir; Antworten merkt 
 Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führt sie mit den Schaltflächen weiter:
 
 - **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
-- **Aktivierung anfragen** (atrion User): du bittest um die Aktivierung. atrion legt dafür eine Aufgabe für die verantwortliche Person des Teams an, wenn sie atrion Administrator ist, sonst für alle atrion Administratoren. Solange die Anfrage offen ist, kommt keine zweite dazu.
+- **Aktivierung anfragen** (atrion User): du bittest um die Aktivierung. atrion legt dafür je eine Aufgabe für die verantwortlichen Personen seiner Teams an, die atrion Administrator sind, sonst für alle atrion Administratoren. Solange die Anfrage offen ist, kommt keine zweite dazu.
 - **Beenden**: letzter Tag der Verwaltung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr verwaltet wurde.
 - **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
 - **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.

@@ -32,4 +32,6 @@ Corrects share, dates or end reason of the ownership of a unit captured wrongly,
 | `date_end` | date or null |  | Corrected end; null makes it current again. |
 | `date_start` | date |  | Corrected start. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
-| `share` | number |  | Corrected share. |
+| `share` | object |  | Corrected share as a fraction. |
+| `share.denominator` | integer | yes | Lower number, e.g. 3. |
+| `share.numerator` | integer | yes | Upper number, e.g. 1. |

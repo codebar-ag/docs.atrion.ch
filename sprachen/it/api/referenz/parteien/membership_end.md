@@ -33,4 +33,4 @@ Termina un'appartenenza a una data con un motivo, facoltativamente con un succes
 | `successor` | object |  | Chi subentra dal giorno dopo date_end. Necessario quando la parte scenderebbe altrimenti sotto il suo minimo: ogni parte mantiene almeno un membro, una comunione quanti ne chiede il suo tipo. |
 | `successor.contact_id` | uuid | sì | Id del contatto che subentra. |
 | `successor.role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Ruolo: id o codice; per default il ruolo dell'appartenenza terminata. |
-| `successor.share` | number o null |  | Quota da 0 a 1. |
+| `successor.share` | object o null |  | Quota come frazione come nel registro fondiario, per es. 1/3 o 50/1000; al massimo l'intero, 1/1. |

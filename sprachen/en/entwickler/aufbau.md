@@ -52,7 +52,7 @@ flowchart TB
 | `atrion_inbox` | Inbox: read, assign and file documents. |
 | `atrion_privacy` | Information, correction and erasure under the data protection act, address and birthday lists. |
 | `atrion_setup` | The command `odoo atrion_setup`: sets up an instance from environment variables. |
-| `atrion_theme`, `atrion_feedback` | Look and feel, and feedback from the interface. |
+| `atrion_theme`, `feedback_widget` | Look and feel, and feedback from the interface. |
 
 Each area module depends only on the one before it and knows no model of a later area. The technical names therefore carry their area: XML ids such as `atrion_base.group_user`, `atrion_master_data.master_communication_type_mobile` or `atrion_mandates.view_mandate_form`, Python imports such as `odoo.addons.atrion_base.operations`. The models keep their names (`atrion.mandate`, `atrion.party` …).
 

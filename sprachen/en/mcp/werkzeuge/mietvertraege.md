@@ -46,10 +46,10 @@ Enter, activate and terminate leases, with tenant, rent, deposit, guarantee, ren
 | `lease_deposit_reopen` | writing | atrion User | Takes back the release of a deposit that was entered by mistake, with a reason. ([REST](../../api/referenz/mietvertraege/lease_deposit_reopen.md)) |
 | `lease_deposit_search` | reading | atrion User | Searches lease deposits by filter, free text and sort. ([REST](../../api/referenz/mietvertraege/lease_deposit_search.md)) |
 | `lease_deposit_update` | writing | atrion User | Changes fields of a lease deposit. ([REST](../../api/referenz/mietvertraege/lease_deposit_update.md)) |
-| `lease_guarantee_correct` | writing | atrion User | Corrects amount, dates or note of a guarantee captured wrongly, with a required note. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
+| `lease_guarantee_correct` | writing | atrion User | Corrects amount, dates, end reason or note of a guarantee captured wrongly, with a required note. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
 | `lease_guarantee_create` | writing | atrion User | Creates a guarantee of a lease. ([REST](../../api/referenz/mietvertraege/lease_guarantee_create.md)) |
 | `lease_guarantee_delete_mistake` | writing | atrion Administrator | Deletes a guarantee of a lease captured by mistake, for good: nothing refers to a guarantee. ([REST](../../api/referenz/mietvertraege/lease_guarantee_delete_mistake.md)) |
-| `lease_guarantee_end` | writing | atrion User | Ends a guarantee on a day. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
+| `lease_guarantee_end` | writing | atrion User | Ends a guarantee on a day with a reason. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
 | `lease_guarantee_read` | reading | atrion User | Reads one guarantee of a lease by its id with all fields the API shows. ([REST](../../api/referenz/mietvertraege/lease_guarantee_read.md)) |
 | `lease_guarantee_search` | reading | atrion User | Searches lease guarantees by filter, free text and sort. ([REST](../../api/referenz/mietvertraege/lease_guarantee_search.md)) |
 | `lease_termination_read` | reading | atrion User | Reads one termination of a lease by its id with all fields the API shows. ([REST](../../api/referenz/mietvertraege/lease_termination_read.md)) |

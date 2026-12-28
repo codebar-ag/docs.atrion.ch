@@ -58,4 +58,6 @@ Legt ein Eigentum an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `property` | Wert: Id oder Code | ja | Liegenschaft im Eigentum: ihre Id. |
-| `share` | number | ja | Anteil als Bruch über 0 bis 1, z. B. 0.5; an jedem Tag ergeben die Anteile zusammen höchstens 1. |
+| `share` | object | ja | Anteil als Bruch wie im Grundbuch, z. B. 1/3; an jedem Tag ergeben die Anteile zusammen höchstens das Ganze. |
+| `share.denominator` | integer | ja | Untere Zahl, z. B. 3. |
+| `share.numerator` | integer | ja | Obere Zahl, z. B. 1. |

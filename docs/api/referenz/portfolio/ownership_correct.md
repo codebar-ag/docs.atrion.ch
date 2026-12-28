@@ -33,4 +33,6 @@ Korrigiert Anteil, Daten, Vermieter oder Endgrund eines falsch erfassten Eigentu
 | `date_start` | date |  | Korrigierter Beginn. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
 | `is_lessor` | boolean |  | Korrigierter Vermieter. |
-| `share` | number |  | Korrigierter Anteil. |
+| `share` | object |  | Korrigierter Anteil als Bruch. |
+| `share.denominator` | integer | ja | Untere Zahl, z. B. 3. |
+| `share.numerator` | integer | ja | Obere Zahl, z. B. 1. |

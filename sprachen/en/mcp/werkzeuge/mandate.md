@@ -14,6 +14,7 @@ Create, search and change mandates and take them through their life cycle. The i
 | `mandate_create` | writing | atrion User | Creates a mandate. ([REST](../../api/referenz/mandate/mandate_create.md)) |
 | `mandate_reactivate` | writing | atrion Administrator | Takes back a termination, or brings an archived mandate back to active. ([REST](../../api/referenz/mandate/mandate_reactivate.md)) |
 | `mandate_read` | reading | atrion User | Reads one mandate by its id with all fields the API shows. ([REST](../../api/referenz/mandate/mandate_read.md)) |
+| `mandate_request_activation` | writing | atrion User | Asks the administrators responsible for its teams, otherwise every one, to check and activate a mandate in draft: a to-do for each. ([REST](../../api/referenz/mandate/mandate_request_activation.md)) |
 | `mandate_search` | reading | atrion User | Searches mandates by filter, free text and sort. ([REST](../../api/referenz/mandate/mandate_search.md)) |
 | `mandate_terminate` | writing | atrion Administrator | Terminates an active mandate: it stays active until date_end. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
 | `mandate_update` | writing | atrion User | Changes fields of a mandate. ([REST](../../api/referenz/mandate/mandate_update.md)) |

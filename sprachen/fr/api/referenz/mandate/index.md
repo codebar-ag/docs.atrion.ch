@@ -15,5 +15,6 @@ Créer, rechercher et modifier des mandats et les conduire tout au long de leur 
 [**mandate_activate** `POST /mandates/{id}/activate` Active un mandat en brouillon après avoir vérifié ses données de base (nom, adresse, début).](mandate_activate.md)
 [**mandate_archive** `POST /mandates/{id}/archive` Archive un mandat.](mandate_archive.md)
 [**mandate_reactivate** `POST /mandates/{id}/reactivate` Annule une résiliation, ou rend de nouveau actif un mandat archivé.](mandate_reactivate.md)
+[**mandate_request_activation** `POST /mandates/{id}/request_activation` Demande aux administrateurs responsables de ses équipes, sinon à tous, de vérifier et d'activer un mandat en brouillon : une tâche pour chacun.](mandate_request_activation.md)
 [**mandate_terminate** `POST /mandates/{id}/terminate` Résilie un mandat actif : il reste actif jusqu'à date_end.](mandate_terminate.md)
 </div>

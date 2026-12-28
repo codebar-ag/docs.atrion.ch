@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), les **Équipes** qui s'occupent du mandat en plus de celles de sa gérance ; leurs membres le voient. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
 
     ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 

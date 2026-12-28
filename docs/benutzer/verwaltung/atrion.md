@@ -16,7 +16,7 @@ Mit atrion führst du die Mandate deiner Verwaltung vom Entwurf bis zum Archiv, 
 | App auf der Startseite | Was darin steht |
 |---|---|
 | **Verwaltung** | **Übersicht**, **Mandate** (Verwaltungen und Mandate), **Portfolio** (Liegenschaften, Gebäude, Objekte), **Mietverträge**, **StWE** (Liegenschaften im Stockwerkeigentum und Eigentümer der Objekte), **Kontakte** (Kontakte und Parteien) und **Einstellungen**; die App startet auf der Übersicht |
-| **Berechtigungen** | Wer sieht was, Teams, und welche Personen für welche Verwaltung arbeiten; nur für atrion Administrator |
+| **Berechtigungen** | Wer sieht was, Teams, ihre Mitglieder und welche Mandate sie betreuen; nur für atrion Administrator |
 | **Stammdaten** | Die Auswahllisten für Kontakte, Mandate, Parteien und das Portfolio, alphabetisch geordnet, und unter **Register** die amtlichen Verzeichnisse der Schweiz |
 
 ## Installation

@@ -14,6 +14,7 @@ Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen. Die Eingabe
 | `mandate_create` | schreibend | atrion User | Legt ein Mandat an. ([REST](../../api/referenz/mandate/mandate_create.md)) |
 | `mandate_reactivate` | schreibend | atrion Administrator | Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. ([REST](../../api/referenz/mandate/mandate_reactivate.md)) |
 | `mandate_read` | lesend | atrion User | Liest ein Mandat über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mandate/mandate_read.md)) |
+| `mandate_request_activation` | schreibend | atrion User | Bittet die für seine Teams verantwortlichen Administratoren, sonst alle, ein Mandat im Entwurf zu prüfen und zu aktivieren: je eine Aufgabe. ([REST](../../api/referenz/mandate/mandate_request_activation.md)) |
 | `mandate_search` | lesend | atrion User | Sucht Mandate nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mandate/mandate_search.md)) |
 | `mandate_terminate` | schreibend | atrion Administrator | Kündigt ein aktives Mandat: Es bleibt bis date_end aktiv. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
 | `mandate_update` | schreibend | atrion User | Ändert Felder des Mandats. ([REST](../../api/referenz/mandate/mandate_update.md)) |

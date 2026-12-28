@@ -29,6 +29,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Se qualcuno entra in una comunità abitativa o la lascia, modifichi i membri della [parte](../kontakte-und-parteien/parteien.md) con la data. Il contratto resta lo stesso.
 - I membri di una comunità rispondono solidalmente. Se è concordato diversamente, togli nella bozza la spunta a **Responsabilità solidale**.
 - Chi risponde come conduttore non può anche garantire.
+- **Termina** conclude una fideiussione a una data con il motivo, per esempio perché il locatore la libera; resta nella cronologia. Correggi importo, date o motivo con **Correggi** e una nota.
 - Se cambia il conduttore del contratto principale, i contratti collegati lo seguono. Se ne togli uno dall'elenco, mantiene il suo conduttore e non è più collegato.
 - Lettere e fatture vanno all'indirizzo del conduttore. Sotto **Lettere a** e **Fatture a** scegli invece l'oggetto o un contatto.
-- Tramite l'interfaccia: `lease_change_tenant` e `lease_guarantee_create`.
+- Tramite l'interfaccia: `lease_change_tenant`, `lease_guarantee_create` e `lease_guarantee_end`.

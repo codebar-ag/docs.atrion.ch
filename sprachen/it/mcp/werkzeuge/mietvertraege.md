@@ -46,10 +46,10 @@ Registrare, attivare e disdire contratti, con conduttore, pigione, garanzia loca
 | `lease_deposit_reopen` | scrittura | atrion User | Annulla la liberazione di una garanzia registrata per errore, con un motivo. ([REST](../../api/referenz/mietvertraege/lease_deposit_reopen.md)) |
 | `lease_deposit_search` | lettura | atrion User | Cerca le garanzie locative per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietvertraege/lease_deposit_search.md)) |
 | `lease_deposit_update` | scrittura | atrion User | Modifica campi della garanzia locativa. ([REST](../../api/referenz/mietvertraege/lease_deposit_update.md)) |
-| `lease_guarantee_correct` | scrittura | atrion User | Corregge importo, date o nota di una fideiussione registrata male, con una nota obbligatoria. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
+| `lease_guarantee_correct` | scrittura | atrion User | Corregge importo, date, motivo della fine o nota di una fideiussione registrata in modo errato, con una nota obbligatoria. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
 | `lease_guarantee_create` | scrittura | atrion User | Crea una fideiussione di un contratto. ([REST](../../api/referenz/mietvertraege/lease_guarantee_create.md)) |
 | `lease_guarantee_delete_mistake` | scrittura | atrion Administrator | Elimina definitivamente una fideiussione di un contratto di locazione registrata per errore: nulla rinvia a una fideiussione. ([REST](../../api/referenz/mietvertraege/lease_guarantee_delete_mistake.md)) |
-| `lease_guarantee_end` | scrittura | atrion User | Termina una fideiussione in un certo giorno. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
+| `lease_guarantee_end` | scrittura | atrion User | Termina una fideiussione a una data, con un motivo. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
 | `lease_guarantee_read` | lettura | atrion User | Legge una fideiussione di un contratto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietvertraege/lease_guarantee_read.md)) |
 | `lease_guarantee_search` | lettura | atrion User | Cerca le fideiussioni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietvertraege/lease_guarantee_search.md)) |
 | `lease_termination_read` | lettura | atrion User | Legge una disdetta di un contratto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietvertraege/lease_termination_read.md)) |

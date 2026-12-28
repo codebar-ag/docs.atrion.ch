@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Korrigiert Betrag, Daten oder Bemerkung einer falsch erfassten Bürgschaft, mit …"
+description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/correct): Korrigiert Betrag, Daten, Beendigungsgrund oder Notiz einer falsch erfassten …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_correct (POST /lease_guarantees/{id}/co
 
 `POST /api/atrion/v1/lease_guarantees/{id}/correct`
 
-Korrigiert Betrag, Daten oder Bemerkung einer falsch erfassten Bürgschaft, mit einem Vermerk, der Pflicht ist. Für eine andere Bürgin oder einen anderen Bürgen diese beenden und eine neue anlegen.
+Korrigiert Betrag, Daten, Beendigungsgrund oder Notiz einer falsch erfassten Bürgschaft, mit einer Pflichtnotiz. Für eine andere Bürgin oder einen anderen Bürgen diese beenden und eine neue anlegen.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -32,4 +32,5 @@ Korrigiert Betrag, Daten oder Bemerkung einer falsch erfassten Bürgschaft, mit 
 | `correction_note` | string | ja | Warum korrigiert wird. |
 | `date_end` | date oder null |  | Korrigierter letzter Tag; null öffnet ihn wieder. |
 | `date_start` | date |  | Korrigierter erster Tag. |
+| `end_reason` | Wert: Id oder Code (`agreed`, `lease_ended`, `replaced`, `released`, `death`, `other`) oder null |  | Korrigierter Grund des Endes. |
 | `note` | string oder null |  | Korrigierte Bemerkung; null entfernt sie. |

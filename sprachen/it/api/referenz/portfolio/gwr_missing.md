@@ -8,7 +8,7 @@ description: "atrion API gwr_missing (POST /op/gwr.missing): La lista di control
 
 `POST /api/atrion/v1/op/gwr.missing`
 
-La lista di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (quando il loro tipo ne ha uno) di immobili in bozza o attivi, ciascuno con la sua proposta aperta da building.gwr_lookup o unit.gwr_suggest. Riprendere una proposta con gwr.take, scartarla con gwr.dismiss.
+L'elenco di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (se il loro tipo ne ha uno) di immobili in bozza o attivi, ciascuno con la proposta aperta di building.gwr_lookup o unit.gwr_suggest. gwr.take accetta una proposta, quality_finding.ignore la scarta.
 
 | Proprietà | Valore |
 |---|---|

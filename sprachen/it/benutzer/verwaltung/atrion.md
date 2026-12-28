@@ -16,7 +16,7 @@ Con atrion accompagni i mandati della tua amministrazione dalla bozza all'archiv
 | App sulla pagina iniziale | Cosa contiene |
 |---|---|
 | **Amministrazione** | **Panoramica** (l'app si apre su di essa), **Mandati** (amministrazioni e mandati), **Patrimonio immobiliare** (immobili, edifici, oggetti), **Contratti di locazione**, **PPP** (immobili in PPP e proprietari degli oggetti), **Contatti** (contatti e parti) e **Impostazioni** |
-| **Autorizzazioni** | Chi vede cosa, i team, e quali persone lavorano per quale amministrazione; solo per atrion Administrator |
+| **Autorizzazioni** | Chi vede cosa, i team, i loro membri e i mandati che seguono; solo per atrion Administrator |
 | **Dati di base** | Gli elenchi di selezione per contatti, mandati, parti e patrimonio immobiliare, in ordine alfabetico, e sotto **Registri** gli elenchi ufficiali della Svizzera |
 
 ## Installazione

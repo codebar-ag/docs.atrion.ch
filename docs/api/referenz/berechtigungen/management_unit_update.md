@@ -45,5 +45,4 @@ description: "atrion API management_unit_update (PATCH /management_units/{id}): 
 | `letterhead_window` | string: `right`, `left` |  | Seite des Fensters der Couverts; SN 010130 erlaubt beide. |
 | `name` | string |  | Name |
 | `sequence` | integer |  | Reihenfolge |
-| `teams` | Liste von Wert: Id oder Code |  | Die Teams, die für diese Verwaltung arbeiten. |
-| `users` | Liste von Wert: Id oder Code |  | atrion User, die die Mandate dieser Verwaltung sehen. |
+| `teams` | Liste von Wert: Id oder Code |  | Die Teams, die für diese Verwaltung arbeiten; ihre Mitglieder sehen ihre Mandate. |

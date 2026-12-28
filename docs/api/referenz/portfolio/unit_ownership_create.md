@@ -57,5 +57,7 @@ Legt einen Eigentümer eines Objekts an. Mit dry_run wird nur geprüft, und alle
 | `owner.party.subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `owner.party.type` | Wert: Id oder Code (`individual`, `company`, `community`) |  | Art einer neuen Partei: Id oder Code. |
 | `owner_occupied` | boolean |  | Der Eigentümer wohnt selbst im Objekt; false, wenn es an andere vermietet ist. |
-| `share` | number |  | Anteil als Bruchteil über 0 bis 1, Standard 1; an jedem Tag ergeben die Anteile eines Objekts zusammen höchstens 1, z. B. ein Parkplatz zu 1/12. |
+| `share` | object |  | Anteil als Bruch wie im Grundbuch, z. B. ein Parkplatz zu 1/12; Standard 1/1. An jedem Tag ergeben die Anteile eines Objekts zusammen höchstens das Ganze. |
+| `share.denominator` | integer | ja | Untere Zahl, z. B. 3. |
+| `share.numerator` | integer | ja | Obere Zahl, z. B. 1. |
 | `unit` | Wert: Id oder Code | ja | Objekt im Eigentum: seine Id; ein Objekt einer Liegenschaft, deren Mandat von der Art Stockwerkeigentum ist. |

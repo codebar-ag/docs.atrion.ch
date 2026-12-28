@@ -8,7 +8,7 @@ description: "atrion API gwr_missing (POST /op/gwr.missing): The check list of m
 
 `POST /api/atrion/v1/op/gwr.missing`
 
-The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest. Take a proposal with gwr.take, drop it with gwr.dismiss.
+The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest. Take a proposal with gwr.take, drop it with quality_finding.ignore.
 
 | Property | Value |
 |---|---|

@@ -35,4 +35,4 @@ Crée une affiliation. Avec dry_run, la requête vérifie seulement et renvoie t
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `party` | Valeur : id ou code | oui | Partie |
 | `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle : id ou code de atrion.master.membership.role ; par défaut member. |
-| `share` | number |  | Fraction comprise entre 0 et 1, par exemple une quote-part de copropriété. |
+| `share` | object ou null |  | Part sous forme de fraction comme au registre foncier, p. ex. 1/3 ou 50/1000 ; au plus le tout, 1/1. |

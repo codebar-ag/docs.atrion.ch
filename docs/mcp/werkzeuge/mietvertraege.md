@@ -46,10 +46,10 @@ Mietverträge erfassen, aktivieren und kündigen, mit Mietpartei, Mietzins, Kaut
 | `lease_deposit_reopen` | schreibend | atrion User | Nimmt die irrtümlich erfasste Freigabe einer Kaution zurück, mit einem Grund. ([REST](../../api/referenz/mietvertraege/lease_deposit_reopen.md)) |
 | `lease_deposit_search` | lesend | atrion User | Sucht Kautionen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietvertraege/lease_deposit_search.md)) |
 | `lease_deposit_update` | schreibend | atrion User | Ändert Felder der Kaution. ([REST](../../api/referenz/mietvertraege/lease_deposit_update.md)) |
-| `lease_guarantee_correct` | schreibend | atrion User | Korrigiert Betrag, Daten oder Bemerkung einer falsch erfassten Bürgschaft, mit einem Vermerk, der Pflicht ist. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
+| `lease_guarantee_correct` | schreibend | atrion User | Korrigiert Betrag, Daten, Beendigungsgrund oder Notiz einer falsch erfassten Bürgschaft, mit einer Pflichtnotiz. ([REST](../../api/referenz/mietvertraege/lease_guarantee_correct.md)) |
 | `lease_guarantee_create` | schreibend | atrion User | Legt eine Bürgschaft eines Mietvertrags an. ([REST](../../api/referenz/mietvertraege/lease_guarantee_create.md)) |
 | `lease_guarantee_delete_mistake` | schreibend | atrion Administrator | Löscht eine irrtümlich erfasste Bürgschaft eines Mietvertrags endgültig: Nichts verweist auf eine Bürgschaft. ([REST](../../api/referenz/mietvertraege/lease_guarantee_delete_mistake.md)) |
-| `lease_guarantee_end` | schreibend | atrion User | Beendet eine Bürgschaft an einem Tag. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
+| `lease_guarantee_end` | schreibend | atrion User | Beendet eine Bürgschaft auf einen Tag, mit einem Grund. ([REST](../../api/referenz/mietvertraege/lease_guarantee_end.md)) |
 | `lease_guarantee_read` | lesend | atrion User | Liest eine Bürgschaft eines Mietvertrags über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietvertraege/lease_guarantee_read.md)) |
 | `lease_guarantee_search` | lesend | atrion User | Sucht Bürgschaften nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietvertraege/lease_guarantee_search.md)) |
 | `lease_termination_read` | lesend | atrion User | Liest eine Kündigung eines Mietvertrags über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietvertraege/lease_termination_read.md)) |

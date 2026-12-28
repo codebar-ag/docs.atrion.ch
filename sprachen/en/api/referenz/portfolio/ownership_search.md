@@ -27,4 +27,4 @@ Searches ownerships by filter, free text and sort. Returns one page and a cursor
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `at` | query |  | Key date: only ownership on that day, e.g. who owned the property on 1 January. |
 
-**Filters:** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[property]`, `filter[mandate]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[is_lessor]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

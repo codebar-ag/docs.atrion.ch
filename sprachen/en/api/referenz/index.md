@@ -18,6 +18,7 @@ All operations of the REST API, by area. Every operation is also available as an
 [**Accounting** Read the invoices, journal entries and payments of a mandate, with balances and open items.](buchhaltung/index.md)
 [**Documents and templates** File, find and download documents, generate them from templates and maintain the templates.](dokumente/index.md)
 [**Inbox** Put documents into the inbox, check, file and take them back, and the rules per document type.](eingang/index.md)
+[**Data quality** Run data checks and read, take or dismiss their findings.](datenqualitaet/index.md)
 [**Data protection** Record, check, answer and complete the requests of data subjects.](datenschutz/index.md)
 [**AI** AI providers, their uses and the token usage.](ki/index.md)
 [**Kai** Ask Kai and search the knowledge of Swiss real estate management, with sources.](kai/index.md)
