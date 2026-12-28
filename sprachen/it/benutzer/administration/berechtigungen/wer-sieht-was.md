@@ -30,7 +30,11 @@ Le persone con il ruolo **atrion Administrator**.
 
 3. Ora la persona è impostata come **Utente** nella ricerca e vedi tutti i mandati. In ogni amministrazione un campo indica se la persona vi è **in un team** o **in nessun team**. Una scheda normale significa che vede il mandato, una scheda pallida che non lo vede. Passa il mouse su una scheda e atrion indica il motivo.
 
+    ![Mandati che una persona vede e non vede](../../../assets/screenshots/wer-sieht-was/03-karte.png)
+
 4. La freccia a destra nella ricerca apre i filtri. Accanto ad **Attivo**, ai tipi di mandato e agli stati, la persona impostata aggiunge **Vede** e **Non vede**. Se deve vedere un mandato che non vede, aggiungila a un team che lo segue ([Team di una persona](verwaltungen-einer-person.md)), oppure assegna il suo team all'amministrazione o al mandato ([Chi lavora per un'amministrazione](personen-einer-verwaltung.md)).
+
+    ![Filtri per la persona impostata](../../../assets/screenshots/wer-sieht-was/04-filter.png)
 
 ## Note
 

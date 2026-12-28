@@ -30,7 +30,11 @@ Personen mit der Rolle **atrion Administrator**.
 
 3. Die Person steht nun als **Benutzer** in der Suche, und du siehst alle Mandate. In jeder Verwaltung zeigt ein Feld, ob die Person dort **in einem Team** oder **in keinem Team** ist. Eine normale Karte heisst, dass sie das Mandat sieht, eine blasse, dass sie es nicht sieht. Fährst du mit der Maus über eine Karte, nennt atrion den Grund.
 
+    ![Mandate, die eine Person sieht und nicht sieht](../../../assets/screenshots/wer-sieht-was/03-karte.png)
+
 4. Mit dem Pfeil rechts in der Suche öffnest du die Filter. Neben **Aktiv**, den Mandatsarten und den Zuständen gibt es für die gesetzte Person **Sieht** und **Sieht nicht**. Soll sie ein Mandat sehen, das sie nicht sieht, nimmst du sie in ein Team auf, das es betreut ([Teams einer Person](verwaltungen-einer-person.md)), oder ordnest ihr Team der Verwaltung oder dem Mandat zu ([Wer für eine Verwaltung arbeitet](personen-einer-verwaltung.md)).
+
+    ![Filter für die gesetzte Person](../../../assets/screenshots/wer-sieht-was/04-filter.png)
 
 ## Hinweise
 

@@ -66,13 +66,19 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
 - **Correct**: share and dates of an entry captured by mistake, with a **Correction note** for the history.
 
+![Owners of a unit with shares as fractions](../../../assets/screenshots/eigentum/02-objekt.png)
+
+![Change the owner](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
 Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Condominiums › Owners**, with the filters **Chosen mandates**, **Valid today** and **Lives there**. **Condominiums › Real estate** lists all properties in condominium ownership with the sum of the value quotas and the number of units without an owner; what is still missing is yellow.
 
 **In the property**, **Ownership** tab, under **Condominium units**: the house view shows the floors from top to bottom, for each unit its owners and its value quota; a unit without an owner is marked. Below it, a table shows owner, since when, address and use: **Lived in by the owner**, or else the status of the unit, for example **Vacant**. While units have no owner, add them one after the other with **Add owners unit by unit**: **Add and next unit** opens the next one right away. The **Value quotas** button at the top shows the total of the value quotas of the active units; if it is not 1000 ‰, it is yellow and reads **⚠ Value quotas**. The **Value quotas** check in the [Data quality](../../datenqualitaet/index.md) app finds such properties every week.
 
+![Ownership tab of a condominium property](../../../assets/screenshots/eigentum/01-liegenschaft.png)
+
 **The members of the community of condominium owners** are not maintained by hand: they follow from the owners of the units. Whoever owns a unit becomes a member on that day; whoever no longer owns one leaves, with the reason sale. The party says where its members come from, and atrion refuses changes by hand.
 
-- When the property ends, the owners of its units end too. When a unit is archived, its owners end the day before.
+- When the property ends, the owners of its units end too. When a unit is archived, its owners end on its last day.
 - A party that owns a unit cannot be archived.
 - Through the interface: `unit_ownership_search` (with `at` for the reference date), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (with successor) and `unit_ownership_correct`.
 
@@ -92,7 +98,7 @@ From its creation until it is closed, every unit is occupied exactly once every 
 
 - **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
 - **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
-- **Archive** (atrion Administrator): in the dialog **Archive unit**, from a day, today or earlier, with a reason; you confirm with **Archive** again. The occupancy ends the day before; the unit is then «ended» and archived. The reason shows on the unit under **End reason**.
+- **Archive** (atrion Administrator): in the dialog **Archive unit**, with its last day, yesterday or earlier, and a reason; you confirm with **Archive** again. The occupancy ends that day; the unit is then «ended» and archived. The reason shows on the unit under **End reason**.
 
 Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», «lease in preparation», «let», «notice given», after archiving «ended»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day, and its units are «ended» from the next day, also before they are archived. The filter **Ended** shows them.
 

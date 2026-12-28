@@ -18,7 +18,11 @@ Einer Verwaltung ordnen nur Personen mit der Rolle **atrion Administrator** Team
 
 2. Im Reiter **Teams** fügst du mit **Zeile hinzufügen** Teams hinzu oder entfernst sie. Du siehst bei jedem Team, wer verantwortlich ist und wer dazugehört. Speichere mit **Speichern**.
 
+    ![Teams einer Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
+
 3. Soll ein Team nur ein einzelnes Mandat betreuen, öffnest du das Mandat und wählst das Team im Feld **Teams**. Ein Mandat kann mehrere Teams haben.
+
+    ![Teams eines einzelnen Mandats](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Hinweise
 

@@ -18,7 +18,11 @@ Only people with the **atrion Administrator** role attach teams to a management 
 
 2. In the **Teams** tab, add teams with **Add a line** or remove them. For each team you see who is responsible and who belongs to it. Save with the cloud icon.
 
+    ![Teams of a management unit](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
+
 3. If a team is to look after a single mandate only, open the mandate and choose the team in the **Teams** field. A mandate can have several teams.
+
+    ![Teams of a single mandate](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Notes
 

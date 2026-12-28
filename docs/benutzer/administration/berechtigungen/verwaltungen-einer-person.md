@@ -18,7 +18,11 @@ Personen mit der Rolle **atrion Administrator**.
 
 2. Im Reiter **Teams** fügst du mit **Zeile hinzufügen** ein Team hinzu und wählst die **Rolle** der Person darin. Mit **Entfernen** in der Zeile nimmst du sie aus dem Team. Speichere mit **Speichern**.
 
+    ![Teams einer Person mit ihrer Rolle](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
+
 3. Der Reiter **Verwaltungen** zeigt, für welche Verwaltungen die Person über ihre Teams arbeitet, und über welches Team.
+
+    ![Verwaltungen einer Person](../../../assets/screenshots/verwaltungen-einer-person/03-verwaltungen.png)
 
 ## Hinweise
 

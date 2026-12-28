@@ -35,6 +35,12 @@ Les paramètres sont fournis avec [atrion](atrion.md), vous ne les installez pas
 | Donner à un mandat sa propre valeur | bouton **Valeur pour un mandat**, choisir le mandat et la valeur, **Reprendre** |
 | Consulter et retirer les valeurs propres des mandats | onglet **Mandats**, bouton **Retirer** |
 
+![Liste des paramètres](../../assets/screenshots/atrion_settings/01-liste.png)
+
+![Un paramètre avec les valeurs propres de mandats](../../assets/screenshots/atrion_settings/02-einstellung.png)
+
+![Fenêtre Valeur pour un mandat](../../assets/screenshots/atrion_settings/03-wert-fuer-ein-mandat.png)
+
 Vous pouvez écrire les nombres comme d'habitude, par exemple 1'500 ou 2,5. Si une valeur ne convient pas au type du paramètre ou dépasse ses limites, atrion dit ce qui ne va pas et n'enregistre pas.
 
 Si vous retirez la valeur propre d'un mandat, la valeur de l'instance s'y applique de nouveau.

@@ -30,7 +30,11 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 3. La personne figure maintenant comme **Utilisateur** dans la recherche, et vous voyez tous les mandats. Dans chaque gérance, un champ indique si la personne y est **dans une équipe** ou **dans aucune équipe**. Une carte normale signifie qu'elle voit le mandat, une carte pâle qu'elle ne le voit pas. Passez la souris sur une carte, et atrion indique la raison.
 
+    ![Mandats qu'une personne voit et ne voit pas](../../../assets/screenshots/wer-sieht-was/03-karte.png)
+
 4. La flèche à droite de la recherche ouvre les filtres. À côté d'**Actif**, des types de mandat et des états, la personne choisie ajoute **Voit** et **Ne voit pas**. Si elle doit voir un mandat qu'elle ne voit pas, ajoutez-la à une équipe qui s'en occupe ([Équipes d'une personne](verwaltungen-einer-person.md)), ou affectez son équipe à la gérance ou au mandat ([Qui travaille pour une gérance](personen-einer-verwaltung.md)).
+
+    ![Filtres pour la personne choisie](../../../assets/screenshots/wer-sieht-was/04-filter.png)
 
 ## Remarques
 

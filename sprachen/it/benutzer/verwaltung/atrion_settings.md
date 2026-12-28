@@ -35,6 +35,12 @@ Le impostazioni arrivano con [atrion](atrion.md), non le installi separatamente.
 | Dare a un mandato un valore proprio | pulsante **Valore per un mandato**, scegliere mandato e valore, **Applica** |
 | Vedere e togliere i valori propri dei mandati | scheda **Mandati**, pulsante **Rimuovi** |
 
+![Elenco delle impostazioni](../../assets/screenshots/atrion_settings/01-liste.png)
+
+![Un'impostazione con valori propri di mandati](../../assets/screenshots/atrion_settings/02-einstellung.png)
+
+![Finestra Valore per un mandato](../../assets/screenshots/atrion_settings/03-wert-fuer-ein-mandat.png)
+
 Puoi scrivere i numeri come sei abituato, per esempio 1'500 o 2,5. Se un valore non corrisponde al tipo dell'impostazione o supera i suoi limiti, atrion dice che cosa non va e non salva.
 
 Se togli il valore proprio di un mandato, lì vale di nuovo il valore dell'istanza.

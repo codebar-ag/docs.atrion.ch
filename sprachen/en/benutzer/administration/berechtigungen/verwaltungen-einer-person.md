@@ -18,7 +18,11 @@ People with the **atrion Administrator** role.
 
 2. In the **Teams** tab, add a team with **Add a line** and choose the **Role** of the person in it. **Remove** in the row takes them out of the team. Save with the cloud icon.
 
+    ![Teams of a person with their role](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
+
 3. The **Management units** tab shows which management units the person works for through their teams, and through which team.
+
+    ![Management units of a person](../../../assets/screenshots/verwaltungen-einer-person/03-verwaltungen.png)
 
 ## Notes
 

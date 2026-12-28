@@ -18,7 +18,11 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 2. Dans l'onglet **Équipes**, ajoutez une équipe avec **Ajouter une ligne** et choisissez le **Rôle** de la personne dans cette équipe. **Retirer** dans la ligne la retire de l'équipe. Enregistrez avec l'icône de nuage.
 
+    ![Équipes d'une personne avec son rôle](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
+
 3. L'onglet **Gérances** montre pour quelles gérances la personne travaille par ses équipes, et par quelle équipe.
+
+    ![Gérances d'une personne](../../../assets/screenshots/verwaltungen-einer-person/03-verwaltungen.png)
 
 ## Remarques
 

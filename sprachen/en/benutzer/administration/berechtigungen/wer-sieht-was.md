@@ -30,7 +30,11 @@ People with the **atrion Administrator** role.
 
 3. The person is now set as **User** in the search, and you see all mandates. In every management unit a field shows whether the person is **in a team** or **in no team** there. A normal card means they see the mandate, a pale one that they do not. Move the mouse over a card and atrion gives the reason.
 
+    ![Mandates a person sees and does not see](../../../assets/screenshots/wer-sieht-was/03-karte.png)
+
 4. The arrow on the right of the search opens the filters. Next to **Active**, the mandate types and the states, the person you set adds **Sees** and **Does not see**. If they are to see a mandate they do not see, add them to a team that looks after it ([Teams of a person](verwaltungen-einer-person.md)), or attach their team to the management unit or the mandate ([Who works for a management unit](personen-einer-verwaltung.md)).
+
+    ![Filters for the person you set](../../../assets/screenshots/wer-sieht-was/04-filter.png)
 
 ## Notes
 

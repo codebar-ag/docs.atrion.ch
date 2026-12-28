@@ -20,7 +20,11 @@ Le persone con il ruolo **atrion Administrator**.
 
 3. Nella scheda **Membri** aggiungi ogni persona con **Aggiungi riga** e scegli il suo **Ruolo** in questo team, ad esempio direzione, addetto, contabilità o locazione.
 
+    ![Membri con il loro ruolo](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
+
 4. Nella scheda **Amministrazioni** aggiungi le amministrazioni per cui lavora il team: i suoi membri vedono allora tutti i loro mandati. Nella scheda **Mandati** lo assegni a singoli mandati. Salva con l'icona della nuvola.
+
+    ![Amministrazioni per cui lavora il team](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 
 ## Note
 
