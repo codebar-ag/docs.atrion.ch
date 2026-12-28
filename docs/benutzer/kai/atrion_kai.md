@@ -28,7 +28,7 @@ Neuere und verbindliche Quellen zählen mehr als ältere. Hat sich das Gesetz se
 
 ## Installation
 
-Unter **Apps** nach *atrion Kai* suchen und installieren. Hängt an `atrion_ai`. Dein Hosting-Partner setzt vorher den Schlüssel der Wissensdatei auf dem Server. Danach braucht Kai zwei Dinge, beide unter **Kai › Konfiguration**: die Wissensdatei und ein Modell. Solange eines davon fehlt, steht auf der Startseite **Kai ist noch nicht eingerichtet**.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Dein Hosting-Partner setzt vorher den Schlüssel der Wissensdatei auf dem Server. Danach braucht Kai zwei Dinge, beide unter **Kai › Konfiguration**: die Wissensdatei und ein Modell. Solange eines davon fehlt, steht auf der Startseite **Kai ist noch nicht eingerichtet**.
 
 ## Funktionen
 

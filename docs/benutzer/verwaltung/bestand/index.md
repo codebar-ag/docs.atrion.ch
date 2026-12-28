@@ -10,7 +10,7 @@ Der Firmenwechsler oben rechts setzt in den Listen nur einen Suchfilter. Wählst
 
 Zu einer Liegenschaft gehören:
 
-- die **Nummer**: atrion schlägt die nächste freie Nummer vor (ab 1, den Startwert änderst du unter **Einstellungen › atrion › Nummernvergabe**), du kannst sie überschreiben; jede Nummer gibt es nur einmal,
+- die **Nummer**: atrion schlägt die nächste freie Nummer vor (ab 1, den Startwert änderst du unter **Verwaltung › Einstellungen**), du kannst sie überschreiben; jede Nummer gibt es nur einmal,
 - der **Name**: ohne Eingabe setzt atrion Strasse und Hausnummer ein,
 - die **Adresse**: Strasse, Hausnummer mit Zusatz (zum Beispiel 12a), PLZ und Ort; sobald du die PLZ tippst, schlägt atrion Ort und Kanton vor wie bei einem Kontakt, die Gemeinde ergänzt atrion aus dem Ortsverzeichnis,
 - die **Art** (Wohnen, Gewerbe, gemischt, Parkierung, Bauland) und die **EGRID** aus dem Grundbuch (CH und 12 Ziffern),

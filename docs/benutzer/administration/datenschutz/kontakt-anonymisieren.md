@@ -26,7 +26,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Das Anonymisieren ist am Anfang ausgeschaltet. Du schaltest es unter **Einstellungen › atrion Datenschutz** ein.
+- Das Anonymisieren ist am Anfang ausgeschaltet. Du schaltest es unter **Verwaltung › Einstellungen** ein.
 - Läuft noch ein Mietvertrag, gilt noch eine Aufbewahrungsfrist oder hat die Person ein Benutzerkonto, lehnt atrion ab und nennt den Grund.
 - Frühere Werte im Audit und abgelegte Dokumente bleiben unverändert. Die Vorschau nennt sie unter **Bleibt**.
 - Müssen Daten bleiben und bestreitet die Person eine Angabe, trägst du einen **Bestreitungsvermerk** ein. Er steht oben am Kontakt.

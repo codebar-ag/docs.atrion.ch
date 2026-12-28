@@ -76,15 +76,15 @@ Everything you do in the interface, connected programs and AI assistants can do 
 
 ## Settings
 
-Under **Settings › atrion**, block **Numbering**, you set which number the next new management unit, mandate and property gets:
+As an atrion Administrator, under **Management › Settings** you set which number the next new management unit, mandate and property gets:
 
 | Setting | Meaning |
 |---|---|
-| **Management unit numbers** | Number of the next new management unit (from 1 by default) |
-| **Mandate numbers** | Number of the next new mandate (from 1001 by default) |
-| **Property numbers** | Number of the next new property (from 1 by default) |
+| **Next management unit number** | Number of the next new management unit (from 1 by default) |
+| **Next mandate number** | Number of the next new mandate (from 1001 by default) |
+| **Next property number** | Number of the next new property (from 1 by default) |
 
-atrion skips numbers already in use. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
+atrion skips numbers already in use. The same list holds the settings for [data protection](../administration/datenschutz/atrion_privacy.md). A setting has a default and a value for the whole instance; where it makes sense, a mandate can have its own value too. Every change is in the audit. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
 
 ## Access rights
 

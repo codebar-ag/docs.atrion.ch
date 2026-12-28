@@ -15,7 +15,7 @@ Every person may find out which data you process about them. The app compiles it
 
 ## Installation
 
-The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md). Install it under **Apps** as *atrion Data protection*.
+The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md). The app is part of every atrion installation, you do not install it separately.
 
 ## Features
 
@@ -27,7 +27,7 @@ The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) ap
 
 ## Settings
 
-Under **Settings › atrion Data protection** you enter the link to your **Privacy policy**. It is named in every information.
+Under **Management › Settings** you enter the link to your **Privacy policy**. It is named in every information. A mandate can have a link of its own: the information then names it beside the legal owner of that mandate.
 
 ## Access rights
 

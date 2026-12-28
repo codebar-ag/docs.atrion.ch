@@ -15,7 +15,7 @@ Ogni persona può sapere quali dati tratti su di lei. L'app li riunisce con un c
 
 ## Installazione
 
-L'app richiede l'app [Documenti](../../verwaltung/dokumente/atrion_documents.md) e l'[API](../../../api/index.md). Installala sotto **App** con *atrion Data protection*.
+L'app richiede l'app [Documenti](../../verwaltung/dokumente/atrion_documents.md) e l'[API](../../../api/index.md). L'app fa parte di ogni installazione di atrion, non la installi separatamente.
 
 ## Funzioni
 
@@ -27,7 +27,7 @@ L'app richiede l'app [Documenti](../../verwaltung/dokumente/atrion_documents.md)
 
 ## Impostazioni
 
-Sotto **Impostazioni › atrion Protezione dei dati** inserisci il link alla tua **Informativa sulla protezione dei dati**. Compare in ogni informazione.
+Sotto **Amministrazione › Impostazioni** inserisci il link alla tua **Informativa sulla protezione dei dati**. Compare in ogni informazione. Un mandato può avere un proprio link: compare allora accanto al titolare di quel mandato.
 
 ## Diritti
 

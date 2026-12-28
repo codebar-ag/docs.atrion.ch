@@ -77,15 +77,15 @@ Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assi
 
 ## Einstellungen
 
-Unter **Einstellungen › atrion**, Block **Nummernvergabe**, legst du fest, welche Nummer die nächste neue Verwaltung, das nächste neue Mandat und die nächste neue Liegenschaft bekommt:
+Unter **Verwaltung › Einstellungen** legst du als atrion Administrator fest, welche Nummer die nächste neue Verwaltung, das nächste neue Mandat und die nächste neue Liegenschaft bekommt:
 
 | Einstellung | Bedeutung |
 |---|---|
-| **Verwaltungsnummern** | Nummer der nächsten neuen Verwaltung (Standard ab 1) |
-| **Mandatsnummern** | Nummer des nächsten neuen Mandats (Standard ab 1001) |
-| **Liegenschaftsnummern** | Nummer der nächsten neuen Liegenschaft (Standard ab 1) |
+| **Nächste Verwaltungsnummer** | Nummer der nächsten neuen Verwaltung (Standard ab 1) |
+| **Nächste Mandatsnummer** | Nummer des nächsten neuen Mandats (Standard ab 1001) |
+| **Nächste Liegenschaftsnummer** | Nummer der nächsten neuen Liegenschaft (Standard ab 1) |
 
-Vergebene Nummern überspringt atrion. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
+Vergebene Nummern überspringt atrion. In derselben Liste stehen die Einstellungen zum [Datenschutz](../administration/datenschutz/atrion_privacy.md). Eine Einstellung hat eine Vorgabe und einen Wert für die ganze Instanz; wo es sinnvoll ist, auch einen eigenen Wert je Mandat. Jede Änderung steht im Audit. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
 
 ## Rechte
 

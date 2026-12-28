@@ -15,7 +15,7 @@ Kündigungen, Policen, Rechnungen und Rapporte kommen auf vielen Wegen. Im Einga
 
 ## Installation
 
-Die App braucht die Apps [Dokumente](../dokumente/atrion_documents.md) und [KI](../../administration/ki/atrion_ai.md). Installiere sie unter **Apps** mit *atrion Inbox*. Für Scans und Fotos braucht der Server die Programme Tesseract und Poppler; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob sie da sind.
+Die App braucht die Apps [Dokumente](../dokumente/atrion_documents.md) und [KI](../../administration/ki/atrion_ai.md). Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Für Scans und Fotos braucht der Server die Programme Tesseract und Poppler; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob sie da sind.
 
 ## Funktionen
 

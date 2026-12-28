@@ -76,15 +76,15 @@ Tout ce que vous faites dans l'interface, les programmes connectés et les assis
 
 ## Paramètres
 
-Sous **Paramètres › atrion**, bloc **Numérotation**, vous fixez le numéro que reçoivent la prochaine nouvelle gérance, le prochain nouveau mandat et le prochain nouvel immeuble :
+Sous **Gérance › Paramètres**, en tant qu'atrion Administrator, vous fixez le numéro que reçoivent la prochaine nouvelle gérance, le prochain nouveau mandat et le prochain nouvel immeuble :
 
 | Paramètre | Signification |
 |---|---|
-| **Numéros d'unité de gérance** | Numéro de la prochaine nouvelle gérance (dès 1 par défaut) |
-| **Numéros de mandat** | Numéro du prochain nouveau mandat (dès 1001 par défaut) |
-| **Numéros d'immeuble** | Numéro du prochain nouvel immeuble (dès 1 par défaut) |
+| **Prochain numéro de gérance** | Numéro de la prochaine nouvelle gérance (dès 1 par défaut) |
+| **Prochain numéro de mandat** | Numéro du prochain nouveau mandat (dès 1001 par défaut) |
+| **Prochain numéro d'immeuble** | Numéro du prochain nouvel immeuble (dès 1 par défaut) |
 
-atrion saute les numéros déjà attribués. L'entreprise qui gère est l'entreprise principale de la base de données. La durée de conservation d'un mandat figure dans le mandat (10 ans par défaut).
+atrion saute les numéros déjà attribués. La même liste contient les paramètres de la [protection des données](../administration/datenschutz/atrion_privacy.md). Un paramètre a une valeur par défaut et une valeur pour toute l'instance ; là où c'est utile, un mandat peut aussi avoir la sienne. Chaque modification figure dans l'audit. L'entreprise qui gère est l'entreprise principale de la base de données. La durée de conservation d'un mandat figure dans le mandat (10 ans par défaut).
 
 ## Droits
 

@@ -10,7 +10,7 @@ Choose a mandate in the company switcher at the top right (it shows as «number 
 
 A property has:
 
-- the **number**: atrion proposes the next free number (from 1, the start value can be changed under **Settings › atrion › Numbering**), you can overwrite it; each number exists only once,
+- the **number**: atrion proposes the next free number (from 1, the start value can be changed under **Management › Settings**), you can overwrite it; each number exists only once,
 - the **name**: if you leave it empty, atrion uses street and house number,
 - the **address**: street, house number with suffix (for example 12a), postcode and city; as soon as you type the postcode, atrion proposes city and canton as on a contact, and adds the municipality from the locality register,
 - the **type** (residential, commercial, mixed, parking, building land) and the **EGRID** from the land register (CH and 12 digits),

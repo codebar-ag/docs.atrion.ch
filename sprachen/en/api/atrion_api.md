@@ -22,7 +22,7 @@ Both ways run over OAuth 2.0. atrion does not accept fixed keys that never expir
 
 ## Installation
 
-Search for *atrion API* under **Apps** and install it. It depends on [atrion](../benutzer/verwaltung/atrion.md). It is step 4 of the setup. Afterwards the **API** and **MCP** apps appear on the home page. Both are built the same way: **Overview** with the **Calls** and **Connections** buttons, the clients, **Connected apps**, what is available (**API endpoints** or **MCP tools**) and **Configuration** with **Settings** and **Rate limits**. The calls and connections are in the audit log; the buttons open it already filtered.
+The app is part of every atrion installation, you do not install it separately. The **API** and **MCP** apps are on the home page. Both are built the same way: **Overview** with the **Calls** and **Connections** buttons, the clients, **Connected apps**, what is available (**API endpoints** or **MCP tools**) and **Configuration** with **Settings** and **Rate limits**. The calls and connections are in the audit log; the buttons open it already filtered.
 
 ## Features
 
@@ -43,7 +43,7 @@ Search for *atrion API* under **Apps** and install it. It depends on [atrion](..
 
 Technical details are in the [API documentation](grundlagen.md) and the [MCP documentation](../mcp/mcp-server.md).
 
-**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, records for every record where it comes from, and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes. What the importer created stays like any other record: undoing a whole run at once or deleting all data is not possible through the interface.
+**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, records for every record where it comes from, and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes. The importer only creates and changes no existing record. There is one import per instance: atrion refuses a second one. A run that stops is not continued; the instance is set up anew and the import starts again. A run cannot be undone through the interface.
 
 ## Settings
 

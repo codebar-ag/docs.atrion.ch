@@ -15,7 +15,7 @@ Toute personne peut savoir quelles données vous traitez à son sujet. L'app les
 
 ## Installation
 
-L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et de l'[API](../../../api/index.md). Installez-la sous **Apps** avec *atrion Data protection*.
+L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et de l'[API](../../../api/index.md). L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément.
 
 ## Fonctions
 
@@ -27,7 +27,7 @@ L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.
 
 ## Paramètres
 
-Sous **Paramètres › atrion Protection des données**, vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements.
+Sous **Gérance › Paramètres**, vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements. Un mandat peut avoir son propre lien : il figure alors à côté du titulaire de ce mandat.
 
 ## Droits
 

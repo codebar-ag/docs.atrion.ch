@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Le importazioni e l'interfaccia per programmi hanno bisogno del **Codice**, ad esempio per creare un mandato. Tienilo breve e non modificarlo in seguito. Il numero iniziale si imposta in **Impostazioni › atrion › Numerazione**.
+- Le importazioni e l'interfaccia per programmi hanno bisogno del **Codice**, ad esempio per creare un mandato. Tienilo breve e non modificarlo in seguito. Il numero iniziale si imposta in **Amministrazione › Impostazioni**.
 - Inserisci il nome in tedesco, francese e italiano nella scheda **Traduzioni**.
 - Archivia un'amministrazione che non esiste più. I suoi mandati la mantengono.
