@@ -14,7 +14,7 @@ Tramite l'API REST altri programmi leggono e scrivono in atrion, ad esempio una 
 
 Tutti i percorsi iniziano con `/api/atrion/v1` all'indirizzo della tua istanza atrion, ad esempio `https://kunde.atrion.ch/api/atrion/v1/mandates`.
 
-Ogni istanza fornisce la descrizione leggibile dalle macchine (OpenAPI 3.1) sotto `/api/atrion/v1/openapi.json`, senza autenticazione. Puoi scaricare qui la versione descritta da questa documentazione: [openapi.json](openapi.json).
+Ogni istanza fornisce la descrizione leggibile dalle macchine (OpenAPI 3.1) sotto `/api/atrion/v1/openapi.json`, con un token di accesso come per ogni altra chiamata (vedi [Autenticazione](#autenticazione)). Senza un token valido atrion risponde con `401`. Puoi scaricare qui la versione descritta da questa documentazione: [openapi.json](openapi.json).
 
 ## Autenticazione
 
