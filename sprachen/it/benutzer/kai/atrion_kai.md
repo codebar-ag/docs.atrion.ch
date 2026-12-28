@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.2.0
-quelle: 529c94c
+version: 20.0.1.3.0
+quelle: 5782657
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -43,6 +43,8 @@ Cerca *atrion Kai* sotto **App** e installala. Dipende da `atrion_ai`. Il tuo pa
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Mietkaution**.
+
+Puoi lasciare la pagina mentre Kai risponde: la domanda resta e la risposta è lì quando torni. Se non arriva una risposta, il motivo è indicato sotto la domanda, con il pulsante **Chiedi di nuovo**.
 
 Di una fonte Kai mostra brevi citazioni, mai il documento intero. Se è pubblicata sul web, un link porta all'originale.
 

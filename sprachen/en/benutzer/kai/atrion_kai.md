@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.2.0
-quelle: 529c94c
+version: 20.0.1.3.0
+quelle: 5782657
 description: "What Kai can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use Kai over MCP."
 ---
 
@@ -43,6 +43,8 @@ Search for *atrion Kai* under **Apps** and install it. It depends on `atrion_ai`
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
 Every question has a short title and a number, for example **#2 Höhe der Mietkaution**.
+
+You can leave the page while Kai is answering: the question stays, and the answer is there when you come back. If no answer comes, the reason stands below the question, with the button **Ask again**.
 
 Kai shows short quotes of a source, never the whole document. If it is published on the web, a link leads to the original.
 
