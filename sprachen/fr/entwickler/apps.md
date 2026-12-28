@@ -28,7 +28,7 @@ Tous les modules d'atrion issus de [core.atrion.ch](https://github.com/codebar-a
 | `atrion` | atrion (installe les six modules de domaine) | `atrion_base`, `atrion_master_data`, `atrion_parties`, `atrion_mandates`, `atrion_properties`, `atrion_quality` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_api` | API et MCP (deux apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | AI | `atrion`, `atrion_api` | [Administration › AI](../benutzer/administration/ki/atrion_ai.md) |
-| `atrion_kai` | KAI | `atrion_ai` | [KAI](../benutzer/kai/atrion_kai.md) |
+| `atrion_kai` | Kai | `atrion_ai` | [Kai](../benutzer/kai/atrion_kai.md) |
 | `atrion_documents` | Documents | `atrion_properties`, `documents`, `report_weasyprint` | [Documents](../benutzer/verwaltung/dokumente/atrion_documents.md) |
 | `atrion_inbox` | Entrée | `atrion_documents`, `atrion_ai` | [Entrée](../benutzer/verwaltung/eingang/atrion_inbox.md) |
 | `report_weasyprint` | WeasyPrint : PDF | `web` | Crée les PDF au format d’archivage ; pas de fonctions propres |

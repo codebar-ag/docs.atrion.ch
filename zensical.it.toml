@@ -169,9 +169,9 @@ nav = [
         { "Creare un'amministrazione" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
     ] },
-    { "KAI" = [
+    { "Kai" = [
       "benutzer/kai/index.md",
-      { "KAI" = "benutzer/kai/atrion_kai.md" },
+      { "Kai" = "benutzer/kai/atrion_kai.md" },
     ] },
     { "Qualità dei dati" = [
       "benutzer/datenqualitaet/index.md",
