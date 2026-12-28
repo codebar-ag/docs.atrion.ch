@@ -54,13 +54,13 @@ Assistenti IA come Claude possono interrogare Kai tramite [MCP](../../mcp/index.
 
 | Impostazione sotto **Kai › Configurazione** | Significato |
 |---|---|
-| **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi fornitori di IA che possono ricevere dati personali. |
+| **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi provider di IA che possono ricevere dati personali. |
 | **Fare domande** | **Tutte le persone con accesso ad atrion** o **Solo l'amministrazione atrion** |
 | **Dati di atrion** | Se Kai consulta dati, con i diritti della persona che chiede. Legge soltanto e non modifica nulla. |
 | **Documenti** | Se Kai trova documenti e ne legge il testo. Legge una scansione solo se atrion ne ha riconosciuto il testo. |
 | **Posta in arrivo ed e-mail** | Se Kai legge la posta in arrivo, per le persone con il ruolo **atrion Posta in arrivo** |
 | **Contabilità** | Se Kai legge la contabilità, per le persone con un ruolo nella contabilità di Odoo |
-| **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il fornitore addebita ogni ricerca. |
+| **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il provider addebita ogni ricerca. |
 | **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
 | **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Kai lo usa subito, e quello precedente resta finché non confermi il nuovo. atrion controlla prima tutto il file e vi fa una ricerca di prova. Se non riesce, non cambia nulla. |
 | **Conferma il nuovo file**, **Torna al file precedente** | Compaiono dopo il caricamento. Confermare elimina il file precedente, tornare elimina quello nuovo. Entrambi valgono solo per il file che vedi: se nel frattempo qualcuno ne ha caricato un altro, ricarica la pagina e controlla di nuovo. |
@@ -84,6 +84,6 @@ Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amminist
 
 L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 
-Con una domanda, la domanda, i passaggi trovati e i dati consultati vanno al fornitore scelto. Finché non è scelto un modello, non esce nulla. Una ricerca in internet passa al motore di ricerca del fornitore. Kai non invia termini di ricerca con il nome di un contatto o un indirizzo.
+Con una domanda, la domanda, i passaggi trovati e i dati consultati vanno al provider scelto. Finché non è scelto un modello, non esce nulla. Una ricerca in internet passa al motore di ricerca del provider. Kai non invia termini di ricerca con il nome di un contatto o un indirizzo.
 
 Lettere, e-mail e fatture sono scritte da altri. Perché un testo non possa indurre Kai a scrivere i tuoi dati in un motore di ricerca, Kai non cerca più in internet appena ha letto documenti, la posta in arrivo o la contabilità in una conversazione. Fai per questo una nuova domanda.
