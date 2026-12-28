@@ -16,4 +16,5 @@ In the **Management** app you work with the mandates of your management company,
 [**Inbox** Let atrion recognise incoming documents, check them and file them.](eingang/index.md)
 [**Contacts and parties** Record people and companies and see who belongs to a party.](kontakte-und-parteien/index.md)
 [**Organisation** The management units of your company.](organisation/index.md)
+[**Settings** Numbering, data protection and other settings with a default and an own value per mandate.](atrion_settings.md)
 </div>

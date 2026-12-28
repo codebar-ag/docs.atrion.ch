@@ -27,7 +27,7 @@ L'app richiede l'app [Documenti](../../verwaltung/dokumente/atrion_documents.md)
 
 ## Impostazioni
 
-Sotto **Amministrazione › Impostazioni** inserisci il link alla tua **Informativa sulla protezione dei dati**. Compare in ogni informazione. Un mandato può avere un proprio link: compare allora accanto al titolare di quel mandato.
+Sotto [**Amministrazione › Impostazioni**](../../verwaltung/atrion_settings.md) inserisci il link alla tua **Informativa sulla protezione dei dati**. Compare in ogni informazione. Un mandato può avere un proprio link: compare allora accanto al titolare di quel mandato.
 
 ## Diritti
 

@@ -55,10 +55,11 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Proprietà per piani: proprietari degli oggetti, vista dell'immobile, quote di valore](bestand/index.md#proprieta-per-piani) | Scheda **Proprietà** dell'oggetto e dell'immobile, pulsante **Quote di valore** dell'immobile, **Amministrazione › PPP** |
 | [EGID ed EWID dal REA](bestand/index.md#rea) | Pulsanti **Cerca nel REA** e **Proporre gli EWID** nell'edificio, filtri **Senza EGID** e **Senza EWID** nel **Patrimonio immobiliare** |
 | [Come si struttura tutto](organisation/index.md) | Società di amministrazione, amministrazione, mandato, immobile, edificio, oggetto |
+| [Impostazioni](atrion_settings.md) | **Amministrazione › Impostazioni** (atrion Administrator) |
 | [Chi vede cosa](../administration/berechtigungen/wer-sieht-was.md) | **Autorizzazioni › Chi vede cosa**, la pagina iniziale dell'app |
 | [Creare un team](../administration/berechtigungen/team-anlegen.md) | **Autorizzazioni › Team › Nuovo** |
-| [Persone di un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Utenti** |
-| [Amministrazioni e team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |
+| [Chi lavora per un'amministrazione](../administration/berechtigungen/personen-einer-verwaltung.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Team** |
+| [Team di una persona](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorizzazioni › Utenti** |
 | [Dati di base in sintesi](../stammdaten/stammdaten-uebersicht.md) | **Dati di base**, tutti gli elenchi (atrion Administrator) |
 | [Consultare i dati di base](../stammdaten/stammdaten-ansehen.md) | **Dati di base › Contatti, Mandati, Parti, Patrimonio immobiliare** (atrion Administrator) |
 | [Aggiornare i dati di base](../stammdaten/stammdaten-pflegen.md) | **Dati di base ›** elenco **› Nuovo** |
@@ -76,21 +77,13 @@ Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di I
 
 ## Impostazioni
 
-In **Amministrazione › Impostazioni**, come atrion Administrator, stabilisci quale numero ricevono la prossima nuova amministrazione, il prossimo nuovo mandato e il prossimo nuovo immobile:
-
-| Impostazione | Significato |
-|---|---|
-| **Prossimo numero di amministrazione** | Numero della prossima nuova amministrazione (da 1 per default) |
-| **Prossimo numero di mandato** | Numero del prossimo nuovo mandato (da 1001 per default) |
-| **Prossimo numero di immobile** | Numero del prossimo nuovo immobile (da 1 per default) |
-
-atrion salta i numeri già assegnati. Lo stesso elenco contiene le impostazioni sulla [protezione dei dati](../administration/datenschutz/atrion_privacy.md). Un'impostazione ha un valore predefinito e un valore per tutta l'istanza; dove ha senso, anche un mandato può avere il proprio. Ogni modifica è nell'audit. L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
+Le impostazioni di lavoro, per esempio la numerazione, si trovano in **Amministrazione › Impostazioni**, vedi [Impostazioni](atrion_settings.md). L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
 
 ## Diritti
 
 | Ruolo | Può |
 |---|---|
-| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati delle proprie amministrazioni (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, consultare i **Registri** in **Dati di base**; vede i mandati dei propri team (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Imposti il ruolo sotto [Impostare i diritti di accesso](../administration/zugriffsrechte-setzen.md), nella sezione **atrion**. Con atrion l'account dell'amministrazione riceve anche **Audit: Amministrazione**, così vede tutto l'audit con la sua configurazione. I dati personali come data di nascita o nazionalità sono visibili solo alle persone con il diritto corrispondente.

@@ -21,7 +21,7 @@ Tutti i moduli di atrion da [core.atrion.ch](https://github.com/codebar-ag/core.
 | `l10n_ch_zefix` | Aziende da ZEFIX | `base_setup`, `l10n_ch_company`, `l10n_ch_register` | [Qualità dei dati](../benutzer/datenqualitaet/index.md) (proposta di IDI) |
 | `l10n_ch_gwr` | Edifici e abitazioni dal REA | `base` | [Patrimonio immobiliare › REA](../benutzer/verwaltung/bestand/index.md#rea) |
 | `atrion_base` | Amministrazione (base), Autorizzazioni | `atrion_precheck`, `audit_trail`, `l10n_ch`, `l10n_ch_person`, `mail` | [Autorizzazioni](../benutzer/administration/berechtigungen/index.md), [Amministrazioni](../benutzer/verwaltung/organisation/verwaltungen.md) |
-| `atrion_settings` | Impostazioni | `atrion_base` | [atrion › Impostazioni](../benutzer/verwaltung/atrion.md#impostazioni) |
+| `atrion_settings` | Impostazioni | `atrion_base` | [Impostazioni](../benutzer/verwaltung/atrion_settings.md) |
 | `atrion_master_data` | Dati di base | `atrion_settings`, `contacts`, `l10n_ch_address`, `l10n_ch_bank_master`, `l10n_ch_company`, `l10n_ch_locality`, `l10n_ch_rent_index`, `l10n_ch_zefix` | [Dati di base](../benutzer/stammdaten/stammdaten-uebersicht.md) |
 | `atrion_parties` | Contatti e parti | `atrion_master_data`, `base_address_extended`, `partner_company_manual`, `phone_validation` | [Contatti e parti](../benutzer/verwaltung/kontakte-und-parteien/index.md) |
 | `atrion_mandates` | Mandati | `atrion_parties` | [Mandati](../benutzer/verwaltung/mandate/index.md) |

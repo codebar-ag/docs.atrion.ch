@@ -306,6 +306,9 @@
 - funktion: modul.atrion
   seite: benutzer/verwaltung/atrion
   modul: atrion
+- funktion: modul.atrion_settings
+  seite: benutzer/verwaltung/atrion_settings
+  modul: atrion_settings
 - funktion: modul.partner_company_manual
   seite: benutzer/verwaltung/kontakte-und-parteien/partner_company_manual
   modul: partner_company_manual

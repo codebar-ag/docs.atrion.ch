@@ -16,4 +16,5 @@ Nell'app **Amministrazione** lavori con i mandati della tua amministrazione, con
 [**Posta in arrivo** Far riconoscere i documenti in arrivo, verificarli e archiviarli.](eingang/index.md)
 [**Contatti e parti** Registrare persone e aziende e vedere chi fa parte di una parte.](kontakte-und-parteien/index.md)
 [**Organizzazione** Le amministrazioni della tua azienda.](organisation/index.md)
+[**Impostazioni** Numerazione, protezione dei dati e altre impostazioni con valore predefinito e valore proprio per mandato.](atrion_settings.md)
 </div>

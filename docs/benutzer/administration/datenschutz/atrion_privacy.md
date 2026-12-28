@@ -27,7 +27,7 @@ Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.
 
 ## Einstellungen
 
-Unter **Verwaltung › Einstellungen** trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft. Ein Mandat kann einen eigenen Link haben: Dann nennt die Auskunft ihn beim Rechtsträger dieses Mandats.
+Unter [**Verwaltung › Einstellungen**](../../verwaltung/atrion_settings.md) trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft. Ein Mandat kann einen eigenen Link haben: Dann nennt die Auskunft ihn beim Rechtsträger dieses Mandats.
 
 ## Rechte
 
