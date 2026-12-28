@@ -8,7 +8,7 @@ Définir quelles équipes travaillent pour une gérance ou un seul mandat et voi
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion Administrator**.
+Seules les personnes ayant le rôle **atrion Administrator** affectent des équipes à une gérance. Un **atrion User** affecte aussi des équipes à un mandat, pour les mandats qu'il voit.
 
 ## Étapes
 
@@ -24,4 +24,5 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 - Les membres ayant le rôle **atrion User** voient ensuite tous les mandats de la gérance, y compris les nouveaux, ou seulement ce mandat, dès leur prochain chargement de page. S'y ajoutent les mandats en brouillon qu'ils ont ouverts eux-mêmes.
 - **atrion Administrator** voit toujours tous les mandats.
+- Si vous archivez une gérance, ses équipes voient toujours ses mandats. Pour y mettre fin, retirez les équipes.
 - Vous modifiez la même affectation aussi dans l'[équipe](team-anlegen.md). Vous y définissez, ou [chez la personne](verwaltungen-einer-person.md), qui fait partie de l'équipe.

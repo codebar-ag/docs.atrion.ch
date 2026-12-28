@@ -8,7 +8,7 @@ Definire quali team lavorano per un'amministrazione o un singolo mandato e quind
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion Administrator**.
+Solo le persone con il ruolo **atrion Administrator** assegnano team a un'amministrazione. Un **atrion User** assegna anche team a un mandato, per i mandati che vede.
 
 ## Passaggi
 
@@ -24,4 +24,5 @@ Le persone con il ruolo **atrion Administrator**.
 
 - I membri con il ruolo **atrion User** vedono poi tutti i mandati dell'amministrazione, anche quelli nuovi, o solo quel mandato, dal loro prossimo caricamento della pagina. Si aggiungono i mandati in bozza che hanno aperto personalmente.
 - **atrion Administrator** vede sempre tutti i mandati.
+- Se archivi un'amministrazione, i suoi team ne vedono ancora i mandati. Per porvi fine, rimuovi i team.
 - Puoi cambiare la stessa assegnazione anche nel [team](team-anlegen.md). Chi fa parte del team lo definisci lì o [sulla persona](verwaltungen-einer-person.md).

@@ -27,4 +27,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul *
 ## Remarques
 
 - Chaque mandat appartient à exactement une gérance. S'il n'y en a qu'une, atrion la remplit pour les nouveaux mandats.
+- Un atrion Administrator définit quelles équipes travaillent pour une gérance, voir [Qui travaille pour une gérance](../../administration/berechtigungen/personen-einer-verwaltung.md). Les équipes d'une gérance archivée voient aussi ses mandats.
 - Les gérances font partie de l'organisation de votre entreprise. C'est pourquoi elles se trouvent dans l'app **Gérance** et non sous **Données de base**.

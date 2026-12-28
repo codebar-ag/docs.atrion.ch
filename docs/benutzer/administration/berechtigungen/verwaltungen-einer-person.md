@@ -16,11 +16,13 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne Berechtigungen › Benutzer](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. Im Reiter **Teams** fügst du mit **Zeile hinzufügen** ein Team hinzu und wählst die **Rolle** der Person darin. Mit dem Kreuz in der Zeile nimmst du sie aus dem Team. Speichere mit **Speichern**.
+2. Im Reiter **Teams** fügst du mit **Zeile hinzufügen** ein Team hinzu und wählst die **Rolle** der Person darin. Mit **Entfernen** in der Zeile nimmst du sie aus dem Team. Speichere mit **Speichern**.
 
 3. Der Reiter **Verwaltungen** zeigt, für welche Verwaltungen die Person über ihre Teams arbeitet, und über welches Team.
 
 ## Hinweise
 
 - Eine Person mit der Rolle **atrion User** sieht genau die Mandate ihrer Teams und die Mandate im Entwurf, die sie selbst eröffnet hat.
+- Die Firma eines Mandats kann nur so lange die Hauptfirma einer Person sein, wie sie das Mandat über ihre Teams oder als eigenen Entwurf sieht. Verliert sie es, tritt sofort die Verwaltungsfirma an seine Stelle. **atrion Administrator** kann jedes Mandat als Hauptfirma haben.
+- Eine entfernte Person nimmst du unter **Berechtigungen › Teammitglieder** wieder auf, siehe [Team anlegen](team-anlegen.md#hinweise).
 - Hier änderst du nur die Teams. Rolle in atrion, Passwort und alles Weitere der Person stehen unter **Einstellungen › Benutzer & Unternehmen › Benutzer**, siehe [Zugriffsrechte setzen](../zugriffsrechte-setzen.md).

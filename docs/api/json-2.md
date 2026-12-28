@@ -12,7 +12,7 @@ Daten von atrion ändern sich nur auf drei Wegen: in der Weboberfläche, über d
 
 | Daten | Tabelle | `/json/2` | Stattdessen |
 |---|---|---|---|
-| Alles, was atrion selbst mitbringt: Mandate, Parteien, Liegenschaften, Gebäude, Objekte, Mietverträge, Eingang, KI, Einstellungen | alle `atrion.*` | abgelehnt | REST-API, MCP, Weboberfläche |
+| Alles, was atrion selbst mitbringt: Mandate, Parteien, Liegenschaften, Gebäude, Objekte, Mietverträge, Eingang, KI, Einstellungen, Teams und ihre Mitglieder | alle `atrion.*` | abgelehnt | REST-API, MCP, Weboberfläche |
 | Kontakte mit ihren Adressen | `res.partner` | abgelehnt | REST-API, MCP, Weboberfläche |
 | Bankverbindungen der Kontakte | `res.partner.bank` | abgelehnt | REST-API, MCP, Weboberfläche |
 | Firmen: Jedes Mandat hat seine eigene | `res.company` | abgelehnt | REST-API, MCP, Weboberfläche |

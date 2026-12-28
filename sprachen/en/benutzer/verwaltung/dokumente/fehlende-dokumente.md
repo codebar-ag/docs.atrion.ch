@@ -33,5 +33,5 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - The list opens with the filter **Chosen mandates** and shows the mandates chosen in the company switcher at the top right; with none chosen, all.
 - At the start every property needs an insurance policy and a land register extract.
 - When the deadline has passed, atrion reminds the contact once.
-- When a document ends, the team of the mandate gets a task.
+- When a document ends, one person from the teams of the mandate or its management unit gets a task: first the clerk, then the responsible person, then the other members.
 - Through the interface: `document_missing` and `document_request`.

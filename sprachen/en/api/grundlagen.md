@@ -47,7 +47,7 @@ Every operation has a version. Without one, the newest applies. With the header 
 
 ## IDs
 
-REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, relations, mandates, properties, buildings, units, teams, users, companies and the AI providers, uses and usages: in paths, fields, references, filters, batch results and the `candidates` of a possible duplicate. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
+REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, relations, mandates, properties, buildings, units, teams, team members, users, companies and the AI providers, uses and usages: in paths, fields, references, filters, batch results and the `candidates` of a possible duplicate. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
 
 A record you may not see and one that does not exist give the same answer. An ID thus tells neither how many records there are nor which ones exist. The web interface keeps showing Odoo's numbers in its addresses.
 

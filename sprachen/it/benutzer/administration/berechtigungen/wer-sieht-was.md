@@ -35,6 +35,7 @@ Le persone con il ruolo **atrion Administrator**.
 ## Note
 
 - La pagina mostra soltanto. Cambi i diritti tramite i team.
+- Il selettore delle società in alto a destra non cambia ciò che una persona può vedere. Un mandato scelto lì imposta solo il filtro **Mandati scelti** in elenchi come **Mandati**, **Immobili**, **Oggetti** o **Risultati**; senza di esso la persona vede tutto di tutti i mandati che può vedere.
 - Come nella [panoramica](../../verwaltung/uebersicht.md), il filtro **Attivo** è già impostato; toglilo per verificare anche i mandati terminati e archiviati.
 - Per una persona con il ruolo **atrion Administrator** ogni amministrazione indica **Amministratore**: vede tutti i mandati.
 - Con **×** accanto a **Utente** nella ricerca togli la persona e puoi sceglierne un'altra.

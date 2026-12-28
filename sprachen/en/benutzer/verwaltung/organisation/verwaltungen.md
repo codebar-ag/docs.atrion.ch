@@ -27,4 +27,5 @@ People with the **atrion User** or **atrion Administrator** role. Only **atrion 
 ## Notes
 
 - Every mandate belongs to exactly one management unit. If there is only one, atrion fills it in for new mandates.
+- An atrion Administrator decides which teams work for a management unit, see [Who works for a management unit](../../administration/berechtigungen/personen-einer-verwaltung.md). The teams of an archived management unit see its mandates too.
 - The management units are part of your company's organisation. That is why they are in the **Management** app and not under **Master data**.

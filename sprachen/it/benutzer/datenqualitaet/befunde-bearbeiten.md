@@ -8,7 +8,7 @@ Vedere cosa hanno trovato i controlli e sistemare ogni risultato: correggere il 
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e i risultati senza mandato, per esempio su un contatto.
+Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati che possono vedere e i risultati senza mandato, per esempio su un contatto.
 
 ## Passaggi
 
@@ -28,6 +28,7 @@ Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati scelti e
 - **Applica** c'è solo quando il controllo ha una proposta, per esempio la grafia della Posta, un IDI da ZEFIX o un EGID dal REA. atrion la applica con la stessa funzione che useresti a mano e registra la modifica nella cronologia.
 - Per gestire più risultati insieme, selezionali nell'elenco e fai clic in alto su **Applica** o **Scartare**. atrion indica quanti ne ha applicati o scartati; i risultati senza proposta restano aperti.
 - In un risultato **Applica** è evidenziato se c'è una proposta, altrimenti **Apri il record**.
-- L'elenco si apre con il filtro **I miei mandati**: i risultati dei mandati di cui sei responsabile, collaboratore o membro del team, i risultati dei mandati senza team e i risultati senza mandato. Toglilo con **×** per vedere tutto.
+- L'elenco si apre con il filtro **I miei mandati**: i risultati dei mandati seguiti da uno dei tuoi team, direttamente o tramite l'amministrazione, i risultati dei mandati senza team (nemmeno la loro amministrazione ne ha) e i risultati senza mandato. Toglilo con **×** per vedere tutto.
+- L'elenco si apre anche con il filtro **Mandati scelti**: mostra i risultati dei mandati scelti nel selettore delle società in alto a destra e i risultati senza mandato. Se lì è scelta solo la società di amministrazione o sono scelte tutte le voci, l'elenco si apre senza questo filtro. Senza di esso vedi i risultati di tutti i mandati che puoi vedere.
 - I filtri **Attivo**, **Scartato** e **Risolto** e le categorie restringono l'elenco. In **Raggruppa per** trovi **Categoria**, **Controllo**, **Problema** e **Mandato**.
 - Gli identificativi REA mancanti di edifici e oggetti compaiono qui come risultati del controllo **Identificativi REA mancanti**.

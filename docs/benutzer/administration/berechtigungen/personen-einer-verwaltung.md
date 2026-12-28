@@ -8,7 +8,7 @@ Festlegen, welche Teams für eine Verwaltung oder ein einzelnes Mandat arbeiten 
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator**.
+Einer Verwaltung ordnen nur Personen mit der Rolle **atrion Administrator** Teams zu. Einem Mandat ordnet auch **atrion User** Teams zu, bei den Mandaten, die sie sehen.
 
 ## Schritte
 
@@ -24,4 +24,5 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Die Mitglieder mit der Rolle **atrion User** sehen danach alle Mandate der Verwaltung, auch neue, oder nur das eine Mandat, ab dem nächsten Seitenaufruf. Dazu kommen die Mandate im Entwurf, die sie selbst eröffnet haben.
 - **atrion Administrator** sieht immer alle Mandate.
+- Archivierst du eine Verwaltung, sehen ihre Teams deren Mandate weiterhin. Soll das enden, entferne die Teams.
 - Dieselbe Zuordnung änderst du auch beim [Team](team-anlegen.md). Wer im Team ist, legst du dort oder [bei der Person](verwaltungen-einer-person.md) fest.

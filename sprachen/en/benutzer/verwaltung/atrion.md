@@ -83,7 +83,7 @@ The business settings, for example the numbering, are under **Management › Set
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
+| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, attach teams to a mandate, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
 | **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.
