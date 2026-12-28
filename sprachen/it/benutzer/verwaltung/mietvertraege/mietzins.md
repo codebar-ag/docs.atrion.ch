@@ -28,7 +28,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Tutte le pigioni dei tuoi mandati si trovano sotto **Amministrazione › Contratti di locazione › Pigioni dei contratti**, se vuoi solo quelle provvisorie.
 - Una pigione diventa definitiva solo quando ogni voce delle spese accessorie è indicata. Ciò che il contratto non indica singolarmente non può essere fatturato separatamente.
-- Modifichi una pigione definitiva solo con la matita **Correggi** nella riga e indichi il motivo.
+- Correggi una pigione con la matita **Correggi** nella riga e una nota che spiega il perché. La nota è sempre obbligatoria, anche per una pigione provvisoria e tramite l'interfaccia (`note`).
 - L'icona a destra nell'intestazione dell'elenco mostra le spese accessorie, la scadenza e la differenza dalla pigione teorica.
 - Inserisci le pigioni future in anticipo, ad esempio per una pigione scalare. Vale solo se il contratto dura almeno tre anni e la pigione aumenta al massimo una volta all'anno (art. 269c CO). atrion avvisa se manca una di queste condizioni.
 - Inserire un aumento in atrion non sostituisce il modulo ufficiale.

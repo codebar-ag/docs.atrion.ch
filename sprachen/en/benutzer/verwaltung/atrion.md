@@ -70,7 +70,7 @@ At the top of every form, buttons lead to what belongs to it, for example in a m
 
 Every record in atrion has the **History** tab with its changes and events from the [audit](../administration/audit/audit_trail.md): when, who, through which channel, before and after. Changes appear there about one minute after saving.
 
-Contacts, parties, mandates, properties, buildings and units are never deleted, only archived; only a mistake can be deleted. If something stands in the way of archiving, atrion names all reasons at once in a numbered list, also with the **Archive** button under **Actions** in a list and through the interface.
+Contacts, parties, mandates, properties, buildings and units are never deleted, only archived; only a mistake can be deleted, with the **atrion Administrator** role, in the web interface and through the interface (`delete_mistake`). If something stands in the way of archiving, atrion names all reasons at once in a numbered list, also with the **Archive** button under **Actions** in a list and through the interface.
 
 Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
 
@@ -90,7 +90,7 @@ atrion skips numbers already in use. The company that manages is the main compan
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, correct memberships and owners of units, delete mortgages and key overrides captured by mistake, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example parties, leases, mortgages and key overrides, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

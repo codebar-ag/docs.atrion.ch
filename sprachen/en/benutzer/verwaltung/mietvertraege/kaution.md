@@ -33,3 +33,4 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.
 - All deposits are under **Management › Leases › Deposits**. The filters **Deposit outstanding** and **Deposit to release** show where something needs doing.
 - You undo a mistaken release with **Take back release** and state the reason.
+- Once the deposit is paid, you change its kind, amounts and payment date only with a reason.

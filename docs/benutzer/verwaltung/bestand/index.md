@@ -54,7 +54,7 @@ Muss der Anteil eines Objekts von der Vorgabe abweichen, erfasst du unter **Übe
 
 Im Reiter **Eigentum** der Liegenschaft erfasst du mit **Partei als Eigentümerin hinzufügen**, wem die Liegenschaft gehört: eine Partei (Person, Firma oder Gemeinschaft), ihr Anteil in Prozent, ab wann und ob sie die **Vermieterschaft** in den Mietverträgen ist. An jedem Tag gilt: die Anteile ergeben zusammen höchstens 100 %, es gibt höchstens eine Vermieterschaft und dieselbe Partei steht nur einmal da. Weniger als 100 % ist erlaubt; die Liegenschaft zeigt dann «Eigentum nicht vollständig (90 %)», und der Filter **Eigentum unvollständig** findet sie. Endet die Liegenschaft, endet offenes Eigentum am selben Tag. Über die Schnittstelle legst du mit `ownership_create` auch eine neue Partei an, wie beim Mandat.
 
-Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Gibt es die Partei noch nicht, wählst du im Dialog unter **Oder Kontakt wählen** einen Kontakt oder legst dort einen neuen an; atrion bildet daraus die Partei. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
+Bei einem Verkauf oder Erbgang wählst du in der Zeile **Beenden**: letzter Tag, Grund und optional die Nachfolge, die ab dem Folgetag Eigentum hat, mit demselben Anteil und derselben Vermieterschaft, sofern du nichts änderst. Bei zwei Erbberechtigten erfasst du die zweite Person danach mit **Partei als Eigentümerin hinzufügen**. Eine Fehlerfassung korrigierst du mit **Korrigieren** (Anteil, Daten, Vermieterschaft, Grund) und einer Notiz; die Regeln je Tag gelten weiter. Gibt es die Partei noch nicht, wählst du im Dialog unter **Oder Kontakt wählen** einen Kontakt oder legst dort einen neuen an; atrion bildet daraus die Partei. Jede Partei zeigt im Reiter **Eigentum** ihre Liegenschaften. Über die Schnittstelle: `ownership_end` und `ownership_correct`.
 
 ## Stockwerkeigentum
 
@@ -64,7 +64,7 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 
 - **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil**, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu einem Zwölftel. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
-- **Korrigieren** (atrion Administrator): Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
+- **Korrigieren**: Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
 
 Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, die als Fehlerfassung gelöscht wird. Alle Eigentümer findest du unter **StWE › Eigentümer**, mit den Filtern **Gewählte Mandate**, **Heute gültig** und **Wohnt selbst**. **StWE › Liegenschaften** zeigt alle Liegenschaften im Stockwerkeigentum mit der Summe der Wertquoten und der Zahl der Objekte ohne Eigentümer; was noch fehlt, ist gelb.
 
@@ -74,7 +74,7 @@ Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, di
 
 - Endet die Liegenschaft, enden auch die Eigentümer ihrer Objekte. Wird ein Objekt archiviert, enden seine Eigentümer am Vortag.
 - Eine Partei, die ein Objekt besitzt, lässt sich nicht archivieren.
-- Über die Schnittstelle: `unit_ownership_search` (mit `at` für den Stichtag), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (mit Nachfolge) und `unit_ownership_correct` (atrion Administrator).
+- Über die Schnittstelle: `unit_ownership_search` (mit `at` für den Stichtag), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (mit Nachfolge) und `unit_ownership_correct`.
 
 ## Finanzierung
 
@@ -135,6 +135,6 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 - **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
 - **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.
 
-Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Dasselbe gilt für die gespeicherten Gebäude (EGID, Adresse) und Objekte (Nummer, Gebäude, Art, Nutzung, EWID, Wertquote) einer aktiven Liegenschaft; neue fügst du jederzeit hinzu. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
+Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Auch REST und MCP verlangen ihn: Sie schicken ihn als `reason` mit. Dasselbe gilt für die gespeicherten Gebäude (EGID, Adresse) und Objekte (Nummer, Gebäude, Art, Nutzung, EWID, Wertquote) einer aktiven Liegenschaft; neue fügst du jederzeit hinzu. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
 
 Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`, für Objekte `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` und `unit_archive` (Filter `at` für den Stichtag) und für die Belegung `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` und `occupancy_correct`, für das GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` und `gwr_dismiss`.

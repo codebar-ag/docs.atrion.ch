@@ -28,3 +28,4 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
 - Archivierte Einträge findest du über den Filter **Inaktive …** und holst sie mit **Archivierung aufheben** zurück.
 - **Löschen** entfernt den Eintrag endgültig. Wo möglich, archiviere statt zu löschen.
+- Datensätze von atrion wie Kontakte, Parteien, Mandate oder Mietverträge haben kein **Löschen**. Was irrtümlich erfasst wurde, entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
