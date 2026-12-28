@@ -23,6 +23,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 ## Hinweise
 
 - atrion liefert keine Vertragstexte mit. Lass deine Vorlage rechtlich prüfen.
+- Passt keine freigegebene Vorlage zum Vertrag, sagt atrion das. **Vorlagen öffnen** führt dich zu den Vorlagen.
 - Jeder Vertrag bekommt sein eigenes Dokument, mit einer Unterschriftszeile für jedes Mitglied der Mietpartei.
 - Fehlt eine Angabe, die deine Vorlage braucht, nennt atrion sie und erzeugt nichts.
 - Eine Beilage in einer freigegebenen Vorlage ändert sich nicht mehr. Eine neue Ausgabe erfasst du als neue Beilage.

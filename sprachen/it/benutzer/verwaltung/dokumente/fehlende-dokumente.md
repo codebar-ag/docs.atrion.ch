@@ -30,6 +30,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Note
 
+- L'elenco si apre con il filtro **Mandati scelti** e mostra i mandati scelti nel selettore delle società in alto a destra; senza scelta, tutti.
 - All'inizio ogni immobile ha bisogno di una polizza assicurativa e di un estratto del registro fondiario.
 - Passato il termine, atrion ricorda la richiesta al contatto una volta.
 - Quando un documento scade, il team del mandato riceve un compito.

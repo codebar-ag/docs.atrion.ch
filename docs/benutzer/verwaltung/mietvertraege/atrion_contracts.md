@@ -47,5 +47,6 @@ Wer ein Mandat sieht, sieht seine Mietverträge.
 |---|---|---|
 | Mietverträge ansehen, erfassen und aktivieren | ja | ja |
 | Mietpartei wechseln, Bürgschaften führen | ja | ja |
+| Einen selbst erfassten Entwurf verwerfen | ja | ja |
 | Einen Wechsel der Mietpartei korrigieren | nein | ja |
 | Mietverträge archivieren, Fehlerfassung löschen | nein | ja |

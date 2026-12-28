@@ -34,6 +34,7 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
 ## Notes
 
+- Above the mandates you see what is waiting: deadlines in the next 30 days, leases with notice given and no successor, vacant units and outstanding deposits. A click opens the list. The numbers are for the mandates chosen in the company switcher at the top right; with none chosen, for all you see.
 - The overview only shows. You make changes in the form that **↗** opens.
 - Without the **Active** filter you also see ended and archived mandates.
 - You get back to the overview at any time through the **Overview** menu or the breadcrumb at the top left.

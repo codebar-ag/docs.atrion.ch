@@ -30,6 +30,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Remarques
 
+- La liste s'ouvre avec le filtre **Mandats choisis** et montre les mandats choisis dans le sélecteur de sociétés en haut à droite ; sans choix, tous.
 - Au début, chaque immeuble a besoin d’une police d’assurance et d’un extrait du registre foncier.
 - Une fois le délai passé, atrion rappelle le contact une fois.
 - Quand un document arrive à échéance, l’équipe du mandat reçoit une tâche.

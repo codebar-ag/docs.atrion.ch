@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Eine Fehle
 
     ![Neuer Soll-Mietzins](../../../assets/screenshots/soll-mietzins/02-neuer-soll-mietzins.png)
 
-3. **Verwaltung › Portfolio › Mietzinse** zeigt alle Objekte mit Fläche, Nettomiete, Nebenkosten, Bruttomiete und Nettomiete pro m² und Jahr. Nur eine Liegenschaft siehst du über den Knopf **Mietzinse** in der Liegenschaft. Der Filter **Ohne Soll-Mietzins** zeigt, was noch fehlt.
+3. **Verwaltung › Portfolio › Soll-Mietzinse** zeigt alle Objekte mit Fläche, Nettomiete, Nebenkosten, Bruttomiete und Nettomiete pro m² und Jahr. Nur eine Liegenschaft siehst du über den Knopf **Soll-Mietzinse** in der Liegenschaft. Der Filter **Ohne Soll-Mietzins** zeigt, was noch fehlt.
 
     ![Liste der Mietzinse](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
 

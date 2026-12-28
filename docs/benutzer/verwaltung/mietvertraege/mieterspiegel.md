@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mietverträge › Mieterspiegel**. Jedes Objekt steht einmal da, mit Mietpartei, Nettomiete, Nebenkosten und Bruttomiete. Leere Objekte zeigen den Grund und seit wann.
+1. Öffne **Verwaltung › Mietverträge › Mieterspiegel**. Jedes Objekt steht einmal da, mit Mietpartei, Nettomiete, Nebenkosten und Bruttomiete. Leere Objekte zeigen den Grund.
 
     ![Mieterspiegel einer Liegenschaft](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
@@ -26,6 +26,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Hinweise
 
-- Die Liste zeigt auch die Differenz zum [Soll-Mietzins](../bestand/soll-mietzins.md), den Preis pro m² und Jahr und den Referenzzinssatz. Der Filter **Unter dem Soll-Mietzins** zeigt, wo du weniger verlangst.
+- Ein Objekt, in dem die Eigentümerschaft selbst wohnt, steht auf **Selbst bewohnt** und zählt nicht als Leerstand.
+- Fläche, Differenz zum [Soll-Mietzins](../bestand/soll-mietzins.md), Preis pro m² und Jahr und Referenzzinssatz blendest du mit dem Symbol rechts im Kopf der Liste ein. Der Filter **Unter dem Soll-Mietzins** zeigt, wo du weniger verlangst.
 - Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**.
 - Ein KI-Assistent beantwortet mit `lease_rent_roll` Fragen wie «Wer wohnt in 12/101 und seit wann?».

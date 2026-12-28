@@ -47,5 +47,6 @@ Qui voit un mandat voit ses baux.
 |---|---|---|
 | Consulter, saisir et activer les baux | oui | oui |
 | Changer de locataire, tenir les cautionnements | oui | oui |
+| Supprimer un brouillon saisi soi-même | oui | oui |
 | Corriger un changement de locataire | non | oui |
 | Archiver les baux, supprimer une saisie erronée | non | oui |

@@ -34,6 +34,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
 ## Remarques
 
+- Au-dessus des mandats figure ce qui attend : délais des 30 prochains jours, baux résiliés sans successeur, objets vacants et garanties de loyer en suspens. Un clic ouvre la liste. Les nombres concernent les mandats choisis dans le sélecteur de sociétés en haut à droite ; sans choix, tous ceux que vous voyez.
 - La vue d'ensemble ne fait que montrer. Vous modifiez dans le formulaire que **↗** ouvre.
 - Sans le filtre **Actif**, vous voyez aussi les mandats terminés et archivés.
 - Vous revenez à tout moment à la vue d'ensemble par le menu **Vue d'ensemble** ou le fil d'Ariane en haut à gauche.

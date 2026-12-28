@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Steps
 
-1. Open the lease and click **Terminate**. Under **Terminated by** choose who terminates and enter **Received on**. atrion proposes the date: with a notice period of three months and termination dates at the end of March, June and September, receipt on 15 April gives 30 September. Linked leases are listed under **Terminate too**.
+1. Open the lease and click **Terminate**. Under **Terminated by** choose who terminates and check **Received on**, which shows today. atrion proposes the date: with a notice period of three months and termination dates at the end of March, June and September, receipt on 15 April gives 30 September. Linked leases are listed under **Terminate too**.
 
     ![Terminate a lease](../../../assets/screenshots/mietvertrag-kuendigen/01-kuendigen.png)
 
@@ -34,6 +34,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 | Family home: if the landlord terminates, the termination goes to each of them separately (art. 266n CO) | Asks for both dates of receipt |
 
 - An earlier date is possible but needs a justification.
+- Until its last day the lease has the status **Notice given**, afterwards **Ended**. The filter **Notice given, no successor** shows where you still need a tenant. If there is a next lease already, **Open successor** takes you there.
 - While the lease is still running, you take the termination back with **Withdraw termination** and state the reason.
 - If a lease has already ended, for example one from your previous system, enter it as a draft and click **Record as ended**. This also works when the unit is already let again: the lease occupies it only until its last day. If it overlaps with another lease, atrion refuses it and names that lease.
 - If a linked lease goes on alone, both leases show a hint.

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
     ![Scheda Pigione del contratto](../../../assets/screenshots/mietzins/01-reiter.png)
 
-2. Fai clic su **Nuova pigione**, imposta **Valido dal** e inserisci gli importi al mese. Sotto indichi ogni voce delle spese accessorie, ad esempio riscaldamento, acqua calda o portineria, come **Acconto** o **Forfait**. La pigione precedente termina il giorno prima.
+2. Fai clic su **Nuova pigione**, controlla **Valido dal** (è proposto il primo del mese prossimo) e inserisci gli importi al mese. Sotto indichi ogni voce delle spese accessorie, ad esempio riscaldamento, acqua calda o portineria, come **Acconto** o **Forfait**. La pigione precedente termina il giorno prima.
 
     ![Nuova pigione con spese accessorie](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 

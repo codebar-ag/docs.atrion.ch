@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
     ![Rent tab of the lease](../../../assets/screenshots/mietzins/01-reiter.png)
 
-2. Click **New rent**, set **Valid from** and enter the amounts per month. Below, name every item of the ancillary costs one by one, for example heating, hot water or caretaking, each **On account** or **Flat rate**. The previous rent ends on the day before.
+2. Click **New rent**, check **Valid from** (the first of next month is proposed) and enter the amounts per month. Below, name every item of the ancillary costs one by one, for example heating, hot water or caretaking, each **On account** or **Flat rate**. The previous rent ends on the day before.
 
     ![New rent with ancillary costs](../../../assets/screenshots/mietzins/02-neuer-mietzins.png)
 

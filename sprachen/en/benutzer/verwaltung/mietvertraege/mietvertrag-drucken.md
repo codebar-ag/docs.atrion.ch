@@ -23,6 +23,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 ## Notes
 
 - atrion does not supply any contract texts. Have your template checked by a lawyer.
+- If no released template fits the lease, atrion says so. **Open templates** takes you to the templates.
 - Each lease gets its own document, with a signature line for every member of the tenant party.
 - If a detail that your template needs is missing, atrion names it and creates nothing.
 - An enclosure in a released template no longer changes. You add a new edition as a new enclosure.

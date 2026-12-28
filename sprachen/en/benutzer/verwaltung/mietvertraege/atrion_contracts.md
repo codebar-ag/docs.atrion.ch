@@ -47,5 +47,6 @@ Whoever sees a mandate sees its leases.
 |---|---|---|
 | View, record and activate leases | yes | yes |
 | Change the tenant, keep guarantees | yes | yes |
+| Discard a draft you entered yourself | yes | yes |
 | Correct a change of tenant | no | yes |
 | Archive leases, delete a mistake | no | yes |
