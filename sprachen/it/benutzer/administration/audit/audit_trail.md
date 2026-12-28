@@ -33,7 +33,7 @@ Sotto **Rapporti** si trovano anche l'**Elenco degli ancoraggi** e, per **Audit:
 
 Cosa c'è nel registro e cosa no:
 
-- **Una modifica e la sua voce vanno insieme.** Entrambe vengono salvate in un unico passaggio. Ciò che non è stato salvato non lascia né una modifica né un evento aziendale, per esempio un'esecuzione di prova o una voce non riuscita di una chiamata cumulativa.
+- **Una modifica e la sua voce vanno insieme.** Entrambe vengono salvate in un unico passaggio. Ciò che non è stato salvato non lascia né una modifica né un evento aziendale, per esempio un'esecuzione di prova o una voce non riuscita di una chiamata cumulativa. La chiamata stessa è comunque nel registro, un'esecuzione di prova con l'aggiunta «(esecuzione di prova)».
 - **Senza voce, nessuna modifica agli accessi.** Se l'audit non può scrivere, atrion rifiuta le modifiche a utenti, diritti, chiavi, aziende, client API, client OAuth, app collegate e provider di IA: «Non salvato: questa modifica deve essere registrata e non è stato possibile scrivere il registro di audit.» Per tutte le altre modifiche, nel registro c'è allora l'evento critico **Voci di registro perse**.
 - **Gli eventi indicano i record con il loro numero** o il loro nome, per esempio il numero del mandato, mai con un numero interno del database.
 - **I file** sono nel registro con nome, dimensione e somma di controllo, non con il loro contenuto.
@@ -56,6 +56,6 @@ Il tuo partner di hosting imposta tre opzioni sul server, nella sezione `[audit_
 | Diritto | Può |
 |---|---|
 | **Audit: Lettura** | Consultare la panoramica, tutto il registro, i rapporti, gli ancoraggi giornalieri e le verifiche |
-| **Audit: Amministrazione** | Inoltre regole, coda, verifica dell'integrità ed esportazione; le impostazioni se la persona è anche **Amministratore delle impostazioni** |
+| **Audit: Amministrazione** | Inoltre regole, coda, verifica dell'integrità, esportazione e impostazioni; i dati di accesso del servizio di marca temporale solo se la persona è anche **Amministratore delle impostazioni** |
 
 L'account di amministrazione ha **Audit: Amministrazione** fin dall'inizio e vede l'app **Audit** sulla pagina iniziale. A tutte le altre persone assegni i diritti singolarmente; volutamente non fanno parte di **atrion Administrator**. Eccezione: **atrion Administrator** vede le chiamate tramite REST e MCP e le connessioni delle app **API** e **MCP**. La scheda **Cronologia** di un record è visibile a ogni persona che vede il record, con i campi che può leggere. Di alcuni eventi di sicurezza e di sistema, senza **Audit: Lettura** mostra solo il tipo, e per utenti, client API, client OAuth, app collegate e provider di IA la vede solo chi ha **Audit: Lettura**. Nessuno può modificare o eliminare le voci.

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
     ![Apri l'app API](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate REST** degli ultimi 7 giorni: data e ora, risultato, persona e canale. Gli errori sono in rosso. Quale programma ha chiamato cosa lo vedi nelle colonne **Client** e **Operazione aziendale**, che aggiungi con l'icona a destra dell'intestazione dell'elenco. Con il campo di ricerca restringi ulteriormente.
+2. Fai clic su **Chiamate**. atrion apre il log dell'audit con le **Chiamate REST** degli ultimi 7 giorni: data e ora, operazione, risultato, persona e canale. L'operazione è nella colonna **Testo**, per esempio `mandate.create`. Gli errori sono in rosso. Quale programma ha effettuato la chiamata lo vedi nella colonna **Client**, che aggiungi con l'icona a destra dell'intestazione dell'elenco. Con il campo di ricerca restringi ulteriormente.
 
     ![Fai clic su Chiamate](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
@@ -28,8 +28,8 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 
 - Rimuovi il filtro **Ultimi 7 giorni** o **Ultimi 30 giorni** per vedere le voci più vecchie.
 - Le chiamate di un singolo programma si aprono con il pulsante **Chiamate** in alto nel suo [client API](api-client-anlegen.md).
-- I log non contengono token né contenuti delle richieste. L'indirizzo vi figura solo come modello, senza numeri né parametri.
-- Un'esecuzione di prova e una voce non riuscita di una chiamata cumulativa non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, e una chiamata cumulativa come esecuzione di prova figura inoltre in **Connessioni** come **Esecuzione di prova**, con il numero di voci e di errori.
+- I log non contengono token né contenuti delle richieste. L'indirizzo è nella colonna **Dettaglio**, da aggiungere allo stesso modo, e solo come modello, senza numeri né parametri.
+- Un'esecuzione di prova e una voce non riuscita di una chiamata cumulativa non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, un'esecuzione di prova con l'aggiunta «(esecuzione di prova)», per esempio `batch (esecuzione di prova)`. Con i filtri **Esecuzione di prova** e **Senza esecuzioni di prova** mostri solo queste o le nascondi. Una chiamata cumulativa come esecuzione di prova figura inoltre in **Connessioni** come **Esecuzione di prova**, con il numero di voci e di errori.
 - Gli eventi indicano un client e gli altri record con il loro codice o numero, mai con un numero interno del database.
 - Se una modifica a un client API, a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
 - Le voci non vengono mai eliminate.

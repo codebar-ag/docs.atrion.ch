@@ -33,7 +33,7 @@ Unter **Berichte** gibt es ausserdem die **Ankerliste** und, für **Audit: Admin
 
 Was im Protokoll steht und was nicht:
 
-- **Änderung und Eintrag gehören zusammen.** Beide werden in einem Schritt gespeichert. Was nicht gespeichert wurde, hinterlässt weder eine Änderung noch ein Geschäftsereignis, zum Beispiel ein Probelauf oder ein fehlgeschlagener Eintrag eines Sammelaufrufs.
+- **Änderung und Eintrag gehören zusammen.** Beide werden in einem Schritt gespeichert. Was nicht gespeichert wurde, hinterlässt weder eine Änderung noch ein Geschäftsereignis, zum Beispiel ein Probelauf oder ein fehlgeschlagener Eintrag eines Sammelaufrufs. Der Aufruf selbst steht trotzdem im Protokoll, ein Probelauf mit dem Zusatz «(Probelauf)».
 - **Ohne Eintrag keine Änderung am Zugang.** Kann das Audit nicht schreiben, lehnt atrion Änderungen an Benutzern, Rechten, Schlüsseln, Firmen, API-Clients, OAuth-Clients, verbundenen Apps und KI-Providern ab: «Nicht gespeichert: Diese Änderung muss protokolliert werden, und das Audit-Protokoll konnte nicht geschrieben werden.» Bei allen anderen Änderungen steht dann das kritische Ereignis **Protokolleinträge verloren** im Protokoll.
 - **Ereignisse nennen Datensätze mit ihrer Nummer** oder ihrem Namen, zum Beispiel der Nummer des Mandats, nie mit einer internen Datenbanknummer.
 - **Dateien** stehen mit Name, Grösse und Prüfsumme im Protokoll, nicht mit ihrem Inhalt.
@@ -56,6 +56,6 @@ Drei Angaben setzt dein Hosting-Partner auf dem Server, im Abschnitt `[audit_tra
 | Recht | Darf |
 |---|---|
 | **Audit: Lesen** | Übersicht, das ganze Protokoll, Berichte, Tagesanker und Prüfungen ansehen |
-| **Audit: Administrieren** | zusätzlich Regeln, Warteschlange, Integritätsprüfung und Export; die Einstellungen, wenn die Person auch **Administrator der Einstellungen** ist |
+| **Audit: Administrieren** | zusätzlich Regeln, Warteschlange, Integritätsprüfung, Export und Einstellungen; die Zugangsdaten des Zeitstempeldienstes nur, wenn die Person auch **Administrator der Einstellungen** ist |
 
 Das Konto der Administration hat **Audit: Administrieren** von Anfang an und sieht die App **Audit** auf der Startseite. Für alle anderen vergibst du die Rechte einzeln; sie sind bewusst nicht Teil von **atrion Administrator**. Ausnahme: **atrion Administrator** sieht die Aufrufe über REST und MCP und die Verbindungen der Apps **API** und **MCP**. Den Reiter **Verlauf** eines Datensatzes sieht jede Person, die den Datensatz sieht, mit den Feldern, die sie lesen darf. Von manchen Sicherheits- und Systemereignissen zeigt er ohne **Audit: Lesen** nur die Art, und bei Benutzern, API-Clients, OAuth-Clients, verbundenen Apps und KI-Providern sieht ihn nur, wer **Audit: Lesen** hat. Niemand kann Einträge ändern oder löschen.
