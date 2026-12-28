@@ -27,7 +27,7 @@ The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) ap
 
 ## Settings
 
-Under **Management › Settings** you enter the link to your **Privacy policy**. It is named in every information. A mandate can have a link of its own: the information then names it beside the legal owner of that mandate.
+Under [**Management › Settings**](../../verwaltung/atrion_settings.md) you enter the link to your **Privacy policy**. It is named in every information. A mandate can have a link of its own: the information then names it beside the legal owner of that mandate.
 
 ## Access rights
 

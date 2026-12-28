@@ -56,10 +56,11 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Stockwerkeigentum: Eigentümer der Objekte, Hausansicht, Wertquoten](bestand/index.md#stockwerkeigentum) | Reiter **Eigentum** im Objekt und in der Liegenschaft, Schaltfläche **Wertquoten** in der Liegenschaft, **Verwaltung › StWE** |
 | [EGID und EWID aus dem GWR](bestand/index.md#gwr) | Knöpfe **Im GWR suchen**, **EWID vorschlagen** und **Objekte aus dem GWR anlegen** im Gebäude, Filter **Ohne EGID** und **Ohne EWID** im **Portfolio** |
 | [So hängt alles zusammen](organisation/index.md) | Verwaltungsfirma, Verwaltung, Mandat, Liegenschaft, Gebäude, Objekt |
+| [Einstellungen](atrion_settings.md) | **Verwaltung › Einstellungen** (atrion Administrator) |
 | [Wer sieht was](../administration/berechtigungen/wer-sieht-was.md) | **Berechtigungen › Wer sieht was**, die Startseite der App |
 | [Team anlegen](../administration/berechtigungen/team-anlegen.md) | **Berechtigungen › Teams › Neu** |
-| [Personen einer Verwaltung](../administration/berechtigungen/personen-einer-verwaltung.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Benutzer** |
-| [Verwaltungen und Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
+| [Wer für eine Verwaltung arbeitet](../administration/berechtigungen/personen-einer-verwaltung.md) | **Verwaltung › Mandate › Verwaltungen**, Reiter **Teams** |
+| [Teams einer Person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Berechtigungen › Benutzer** |
 | [Stammdaten im Überblick](../stammdaten/stammdaten-uebersicht.md) | **Stammdaten**, alle Listen (atrion Administrator) |
 | [Stammdaten ansehen](../stammdaten/stammdaten-ansehen.md) | **Stammdaten › Kontakte, Mandate, Parteien, Portfolio** (atrion Administrator) |
 | [Stammdaten pflegen](../stammdaten/stammdaten-pflegen.md) | **Stammdaten ›** Liste **› Neu** |
@@ -77,22 +78,14 @@ Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assi
 
 ## Einstellungen
 
-Unter **Verwaltung › Einstellungen** legst du als atrion Administrator fest, welche Nummer die nächste neue Verwaltung, das nächste neue Mandat und die nächste neue Liegenschaft bekommt:
-
-| Einstellung | Bedeutung |
-|---|---|
-| **Nächste Verwaltungsnummer** | Nummer der nächsten neuen Verwaltung (Standard ab 1) |
-| **Nächste Mandatsnummer** | Nummer des nächsten neuen Mandats (Standard ab 1001) |
-| **Nächste Liegenschaftsnummer** | Nummer der nächsten neuen Liegenschaft (Standard ab 1) |
-
-Vergebene Nummern überspringt atrion. In derselben Liste stehen die Einstellungen zum [Datenschutz](../administration/datenschutz/atrion_privacy.md). Eine Einstellung hat eine Vorgabe und einen Wert für die ganze Instanz; wo es sinnvoll ist, auch einen eigenen Wert je Mandat. Jede Änderung steht im Audit. Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
+Die fachlichen Einstellungen, zum Beispiel die Nummernvergabe, stehen unter **Verwaltung › Einstellungen**, siehe [Einstellungen](atrion_settings.md). Die Firma, die verwaltet, ist die Hauptfirma der Datenbank. Wie lange ein Mandat aufbewahrt wird, steht im Mandat (Standard 10 Jahre).
 
 ## Rechte
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, Kontakte und Parteien archivieren, Fehlerfassungen mit einer Notiz korrigieren, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Verwaltungen (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, irrtümlich Erfasstes mit **Fehlerfassung löschen** entfernen, zum Beispiel Parteien, Mietverträge, Hypotheken und Übersteuerungen von Schlüsseln, Verwaltungen pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
+| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, Kontakte und Parteien archivieren, Fehlerfassungen mit einer Notiz korrigieren, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Teams (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, irrtümlich Erfasstes mit **Fehlerfassung löschen** entfernen, zum Beispiel Parteien, Mietverträge, Hypotheken und Übersteuerungen von Schlüsseln, Verwaltungen, Teams und [Einstellungen](atrion_settings.md) pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Mandate**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt oder sind alle Einträge angehakt, öffnen sich die Listen ohne ihn und zeigen alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch: Ein neuer Kontakt ohne Mandat erscheint, sobald du den Filter wegnimmst. Der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 

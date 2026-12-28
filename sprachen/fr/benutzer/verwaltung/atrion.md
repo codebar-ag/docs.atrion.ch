@@ -55,10 +55,11 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Propriété par étages : propriétaires des objets, vue de l'immeuble, quotes-parts](bestand/index.md#propriete-par-etages) | Onglet **Propriété** de l'objet et de l'immeuble, bouton **Quotes-parts** de l'immeuble, **Gérance › PPE** |
 | [EGID et EWID du RegBL](bestand/index.md#regbl) | Boutons **Rechercher dans le RegBL** et **Proposer les EWID** dans le bâtiment, filtres **Sans EGID** et **Sans EWID** dans le **Parc immobilier** |
 | [Comment tout s'organise](organisation/index.md) | Société de gérance, gérance, mandat, immeuble, bâtiment, objet |
+| [Paramètres](atrion_settings.md) | **Gérance › Paramètres** (atrion Administrator) |
 | [Qui voit quoi](../administration/berechtigungen/wer-sieht-was.md) | **Autorisations › Qui voit quoi**, la page d'accueil de l'app |
 | [Créer une équipe](../administration/berechtigungen/team-anlegen.md) | **Autorisations › Équipes › Nouveau** |
-| [Personnes d'une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Gérance › Mandats › Gérances**, onglet **Utilisateurs** |
-| [Gérances et équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
+| [Qui travaille pour une gérance](../administration/berechtigungen/personen-einer-verwaltung.md) | **Gérance › Mandats › Gérances**, onglet **Équipes** |
+| [Équipes d'une personne](../administration/berechtigungen/verwaltungen-einer-person.md) | **Autorisations › Utilisateurs** |
 | [Données de base en un coup d'œil](../stammdaten/stammdaten-uebersicht.md) | **Données de base**, toutes les listes (atrion Administrator) |
 | [Consulter les données de base](../stammdaten/stammdaten-ansehen.md) | **Données de base › Contacts, Mandats, Parties, Parc immobilier** (atrion Administrator) |
 | [Tenir les données de base à jour](../stammdaten/stammdaten-pflegen.md) | **Données de base ›** liste **› Nouveau** |
@@ -76,21 +77,13 @@ Tout ce que vous faites dans l'interface, les programmes connectés et les assis
 
 ## Paramètres
 
-Sous **Gérance › Paramètres**, en tant qu'atrion Administrator, vous fixez le numéro que reçoivent la prochaine nouvelle gérance, le prochain nouveau mandat et le prochain nouvel immeuble :
-
-| Paramètre | Signification |
-|---|---|
-| **Prochain numéro de gérance** | Numéro de la prochaine nouvelle gérance (dès 1 par défaut) |
-| **Prochain numéro de mandat** | Numéro du prochain nouveau mandat (dès 1001 par défaut) |
-| **Prochain numéro d'immeuble** | Numéro du prochain nouvel immeuble (dès 1 par défaut) |
-
-atrion saute les numéros déjà attribués. La même liste contient les paramètres de la [protection des données](../administration/datenschutz/atrion_privacy.md). Un paramètre a une valeur par défaut et une valeur pour toute l'instance ; là où c'est utile, un mandat peut aussi avoir la sienne. Chaque modification figure dans l'audit. L'entreprise qui gère est l'entreprise principale de la base de données. La durée de conservation d'un mandat figure dans le mandat (10 ans par défaut).
+Les paramètres métier, par exemple la numérotation, figurent sous **Gérance › Paramètres**, voir [Paramètres](atrion_settings.md). L'entreprise qui gère est l'entreprise principale de la base de données. La durée de conservation d'un mandat figure dans le mandat (10 ans par défaut).
 
 ## Droits
 
 | Rôle | Peut |
 |---|---|
-| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres gérances (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres équipes (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances, les équipes, les [paramètres](atrion_settings.md) et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Vous définissez le rôle sous [Définir les droits d'accès](../administration/zugriffsrechte-setzen.md), dans la section **atrion**. Avec atrion, le compte de l'administration reçoit aussi **Audit : Administration**, afin de voir tout l'audit avec sa configuration. Les données personnelles comme la date de naissance ou la nationalité ne sont visibles que pour les personnes disposant du droit correspondant.

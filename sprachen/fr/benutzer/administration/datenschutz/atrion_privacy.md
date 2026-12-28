@@ -27,7 +27,7 @@ L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.
 
 ## Paramètres
 
-Sous **Gérance › Paramètres**, vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements. Un mandat peut avoir son propre lien : il figure alors à côté du titulaire de ce mandat.
+Sous [**Gérance › Paramètres**](../../verwaltung/atrion_settings.md), vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements. Un mandat peut avoir son propre lien : il figure alors à côté du titulaire de ce mandat.
 
 ## Droits
 

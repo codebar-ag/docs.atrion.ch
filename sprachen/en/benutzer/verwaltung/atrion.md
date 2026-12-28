@@ -55,10 +55,11 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Condominium: owners of the units, house view, value quotas](bestand/index.md#condominium) | **Ownership** tab in the unit and in the property, **Value quotas** button in the property, **Management › Condominiums** |
 | [EGID and EWID from the GWR](bestand/index.md#gwr) | Buttons **Look up in the GWR**, **Propose EWIDs** and **Create units from the GWR** in the building, filters **Without EGID** and **Without EWID** in the **Portfolio** |
 | [How it fits together](organisation/index.md) | Management company, management unit, mandate, property, building, unit |
+| [Settings](atrion_settings.md) | **Management › Settings** (atrion Administrator) |
 | [Who sees what](../administration/berechtigungen/wer-sieht-was.md) | **Permissions › Who sees what**, the start page of the app |
 | [Creating a team](../administration/berechtigungen/team-anlegen.md) | **Permissions › Teams › New** |
-| [People of a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Management › Mandates › Management units**, **Users** tab |
-| [Management units and teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
+| [Who works for a management unit](../administration/berechtigungen/personen-einer-verwaltung.md) | **Management › Mandates › Management units**, **Teams** tab |
+| [Teams of a person](../administration/berechtigungen/verwaltungen-einer-person.md) | **Permissions › Users** |
 | [Master data at a glance](../stammdaten/stammdaten-uebersicht.md) | **Master data**, all lists (atrion Administrator) |
 | [Viewing master data](../stammdaten/stammdaten-ansehen.md) | **Master data › Contacts, Mandates, Parties, Portfolio** (atrion Administrator) |
 | [Maintaining master data](../stammdaten/stammdaten-pflegen.md) | **Master data ›** list **› New** |
@@ -76,21 +77,13 @@ Everything you do in the interface, connected programs and AI assistants can do 
 
 ## Settings
 
-As an atrion Administrator, under **Management › Settings** you set which number the next new management unit, mandate and property gets:
-
-| Setting | Meaning |
-|---|---|
-| **Next management unit number** | Number of the next new management unit (from 1 by default) |
-| **Next mandate number** | Number of the next new mandate (from 1001 by default) |
-| **Next property number** | Number of the next new property (from 1 by default) |
-
-atrion skips numbers already in use. The same list holds the settings for [data protection](../administration/datenschutz/atrion_privacy.md). A setting has a default and a value for the whole instance; where it makes sense, a mandate can have its own value too. Every change is in the audit. The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
+The business settings, for example the numbering, are under **Management › Settings**, see [Settings](atrion_settings.md). The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
 
 ## Access rights
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own management units (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example parties, leases, mortgages and key overrides, maintain management units and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 You set the role under [Setting access rights](../administration/zugriffsrechte-setzen.md) in the **atrion** section. With atrion, the administration account also gets **Audit: Administrator**, so that it sees the whole audit with its configuration. Personal details such as date of birth or nationality are only visible to people with the corresponding right.

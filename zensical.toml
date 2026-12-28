@@ -164,6 +164,7 @@ nav = [
         { "Verwaltungen" = "benutzer/verwaltung/organisation/verwaltungen.md" },
         { "Verwaltung anlegen" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
+      { "Einstellungen" = "benutzer/verwaltung/atrion_settings.md" },
     ] },
     { "Kai" = [
       "benutzer/kai/index.md",

@@ -167,6 +167,7 @@ nav = [
         { "Management units" = "benutzer/verwaltung/organisation/verwaltungen.md" },
         { "Creating a management unit" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
+      { "Settings" = "benutzer/verwaltung/atrion_settings.md" },
     ] },
     { "Kai" = [
       "benutzer/kai/index.md",

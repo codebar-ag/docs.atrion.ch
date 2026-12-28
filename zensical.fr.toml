@@ -167,6 +167,7 @@ nav = [
         { "Gérances" = "benutzer/verwaltung/organisation/verwaltungen.md" },
         { "Créer une gérance" = "benutzer/verwaltung/organisation/verwaltung-anlegen.md" },
       ] },
+      { "Paramètres" = "benutzer/verwaltung/atrion_settings.md" },
     ] },
     { "Kai" = [
       "benutzer/kai/index.md",
