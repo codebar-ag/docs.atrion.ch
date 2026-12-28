@@ -16,11 +16,11 @@ People with the **atrion Administrator** role. In the audit log they only see th
 
     ![Open the API app](../../assets/screenshots/api-protokolle/01-uebersicht.png)
 
-2. Click **Calls**. atrion opens the audit log with the **REST calls** of the last 7 days: timestamp, address, result, person and channel. Errors are red. The search field narrows it down further.
+2. Click **Calls**. atrion opens the audit log with the **REST calls** of the last 7 days: timestamp, result, person and channel. Errors are red. Which program called what is shown in the **Client** and **Business operation** columns, which you add with the icon at the right of the list header. The search field narrows it down further.
 
     ![Click Calls](../../assets/screenshots/api-protokolle/02-aufrufe.png)
 
-3. On the overview, click **Connections**. The list shows the last 30 days: when a program fetched a token, when a client was created or changed and when a person connected or disconnected an app.
+3. On the overview, click **Connections**. The list shows the last 30 days: when a program fetched a token, when a client was created, changed or deactivated, when a person connected or disconnected an app, refused sign-ins, exceeded rate limits and dry runs.
 
     ![Click Connections](../../assets/screenshots/api-protokolle/03-verbindungen.png)
 
@@ -28,6 +28,10 @@ People with the **atrion Administrator** role. In the audit log they only see th
 
 - Remove the **Last 7 days** or **Last 30 days** filter to see older entries.
 - The calls of a single program open with the **Calls** button at the top of its [API client](api-client-anlegen.md).
-- The logs contain no tokens and no request contents.
+- The logs contain no tokens and no request contents. The address is only there as a pattern, without numbers and parameters.
+- A dry run and a failed entry of a batch call leave no business events, because nothing was saved. The call itself is in the list, and a batch call as a dry run is also under **Connections** as **Dry run**, with the number of entries and errors.
+- Events name a client and other records by their code or number, never by an internal database number.
+- If a change to an API client, an OAuth client or a connected app cannot be logged, atrion refuses it.
+- Entries are never deleted.
 - Calls from AI assistants are under [Tracing MCP calls](../../mcp/einrichten/mcp-protokolle.md).
 - The list is part of the [audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Anyone with the **Audit: Read** right also finds there, under **Audit › Logs**, what people did in the interface.
