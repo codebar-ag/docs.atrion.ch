@@ -53,8 +53,8 @@ Connected programs and AI assistants do the same over REST and MCP: `setting_sea
 | Documents | **Recognise scans and photos** | Whether atrion also recognises the text of filed scans and photos, so that the search finds them. The [inbox](eingang/atrion_inbox.md) always recognises it. | No | no |
 | Documents | **Largest file in MB** | atrion refuses larger files, whether from people or from programs. | 50 | no |
 | AI | **Markup on AI costs in percent** | Markup atrion fills in for a new [price](../administration/ki/ki-kosten.md), 0 to 1000 | 0 | no |
-| AI | **Days to keep question and answer** | How long the token usage keeps the question, answer and error of a call; after that only the numbers stay | 30 | no |
-| AI | **Token usage: counts only** | Whether atrion keeps no question, answer or error at all | No | no |
+| AI | **Days to keep question and answer** | How long the token usage keeps question and answer when a program wants it; after that only the numbers stay | 30 | no |
+| AI | **Token usage: counts only** | Whether atrion never keeps question and answer, even when a program wants it | No | no |
 
 The numbers move on by themselves, and atrion skips numbers in use. As they have no default, you cannot empty the field: atrion then asks for the next number.
 

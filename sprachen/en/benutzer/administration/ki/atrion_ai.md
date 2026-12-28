@@ -13,7 +13,7 @@ Here you decide which AI atrion and its programs use, and see what it costs.
 
 Programs such as the atrion importer ask an AI for advice, for example how to correct a record atrion refuses during an import. Which AI that is, you decide in one place in atrion: you add the **Providers** (OpenAI, Anthropic, Azure Foundry or a service with the OpenAI interface), store their key and choose provider and model for each **Use**. Whether a provider may receive personal data is set on the provider; allow it only with a data processing agreement, because the provider then receives values of records; uses that send personal data only allow such providers.
 
-A program sends its question to atrion (`ai.ask`). atrion asks the provider, returns the answer and counts the tokens; the key never leaves the server. On its own, atrion asks an AI only for the uses **Recognise documents** and **Read scans and photos** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for them that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. If a program reports a call with its details, you also see for each call what was asked, what came back, whether an error occurred, how long the call took and which records it was about. atrion removes anything that looks like a key, shortens long texts and deletes question, answer and error after a period you set; the numbers stay.
+A program sends its question to atrion (`ai.ask`). atrion asks the provider, returns the answer and counts the tokens; the key never leaves the server. On its own, atrion asks an AI only for the uses **Recognise documents** and **Read scans and photos** of the [inbox](../../verwaltung/eingang/atrion_inbox.md), and only if you choose a provider for them that may receive personal data. Under **Token usage** you see in one place which provider and model used how much, for which use, by whom and from which program. For each call you also see whether an error occurred and how long it took. atrion keeps question and answer only if the program wants it with its question. It removes anything that looks like a key, shortens long texts and deletes them after a period you set; the numbers stay.
 
 ## Installation
 
@@ -55,7 +55,7 @@ If a use has no provider of its own and none works, it shows the reason of the f
 
 ## Settings
 
-Under **Management › Settings**, category **AI**, **Days to keep question and answer** sets how long the texts of a call stay (default 30); after that only the numbers remain. With **Token usage: counts only** atrion keeps no texts at all, only tokens, duration and status. atrion fills in the **Markup on AI costs in percent** for new prices. All settings: [Settings](../../verwaltung/atrion_settings.md).
+Under **Management › Settings**, category **AI**, **Days to keep question and answer** sets how long question and answer stay when a program wants them kept (default 30); after that only the numbers remain. With **Token usage: counts only** atrion never keeps them, only tokens, duration and status. atrion fills in the **Markup on AI costs in percent** for new prices. All settings: [Settings](../../verwaltung/atrion_settings.md).
 
 ## Access rights
 
