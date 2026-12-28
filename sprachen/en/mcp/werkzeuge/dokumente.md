@@ -14,14 +14,14 @@ File, find and download documents, generate them from templates and maintain the
 | `document_create` | writing | atrion User | Creates a document. ([REST](../../api/referenz/dokumente/document_create.md)) |
 | `document_download` | reading | atrion User | Returns the file of a document, the current version or the one atrion generated, in base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | writing | atrion User | Generates a document from a released template and files it at once as PDF/A, with its reference on the page, its type and the records it belongs to. ([REST](../../api/referenz/dokumente/document_generate.md)) |
-| `document_generate_many` | writing | atrion User | Generates up to 20 documents in one go, all or none, e.g. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
-| `document_link` | writing | atrion User | Links a document to further records of its mandate, e.g. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_generate_many` | writing | atrion User | Generates up to 20 documents in one go, all or none, e.g. the lease of a flat and that of its parking space. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
+| `document_link` | writing | atrion User | Links a document to further records of its mandate, e.g. the house rules of a property to a unit. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | reading | atrion User | Lists the documents that records should have (document_target) and lack, that ended or end soon, or that were requested. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | reading | atrion User | Reads one document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_read.md)) |
-| `document_read_again` | writing | atrion User | Reads the text of a document anew, within minutes in the background, e.g. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
+| `document_read_again` | writing | atrion User | Reads the text of a document anew, within minutes in the background, e.g. after the AI provider for scans was down or the recognition of scans was switched on. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | writing | atrion User | Asks a contact by e-mail for a missing document. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | reading | atrion User | Searches documents by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_search.md)) |
-| `document_text` | reading | atrion User | Reads the text of a document, e.g. ([REST](../../api/referenz/dokumente/document_text.md)) |
+| `document_text` | reading | atrion User | Reads the text of a document, e.g. of a PDF, in parts of 8000 characters. ([REST](../../api/referenz/dokumente/document_text.md)) |
 | `document_unlink` | writing | atrion User | Removes links of a document. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | writing | atrion User | Changes fields of a document. ([REST](../../api/referenz/dokumente/document_update.md)) |
 | `document_template_archive` | writing | atrion Administrator | Archives a document template. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |

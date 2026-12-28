@@ -19,7 +19,7 @@ Tous les modules d'atrion issus de [core.atrion.ch](https://github.com/codebar-a
 | `l10n_ch_register` | Registres suisses | `base` | Base commune des registres : récupération et exécutions ; pas de fonctions propres |
 | `l10n_ch_rent_index` | Indices des loyers | `base_setup`, `l10n_ch_register`, `mail` | [Données de base](../benutzer/stammdaten/l10n_ch_rent_index.md) |
 | `l10n_ch_zefix` | Entreprises de ZEFIX | `base_setup`, `l10n_ch_company`, `l10n_ch_register` | [Qualité des données](../benutzer/datenqualitaet/index.md) (proposition d'IDE) |
-| `l10n_ch_gwr` | Bâtiments et logements du RegBL | `base` | [Parc immobilier › RegBL](../benutzer/verwaltung/bestand/index.md#regbl) |
+| `l10n_ch_gwr` | Bâtiments et logements du RegBL | `l10n_ch_register` | [Parc immobilier › RegBL](../benutzer/verwaltung/bestand/index.md#regbl) |
 | `atrion_base` | Gérance (base), Autorisations | `atrion_precheck`, `audit_trail`, `l10n_ch`, `l10n_ch_person`, `mail`, `rpc`, `web_enterprise` | [Autorisations](../benutzer/administration/berechtigungen/index.md), [Gérances](../benutzer/verwaltung/organisation/verwaltungen.md) |
 | `atrion_settings` | Paramètres | `atrion_base` | [Paramètres](../benutzer/verwaltung/atrion_settings.md) |
 | `atrion_master_data` | Données de base | `atrion_settings`, `contacts`, `l10n_ch_address`, `l10n_ch_bank_master`, `l10n_ch_company`, `l10n_ch_locality`, `l10n_ch_rent_index`, `l10n_ch_zefix` | [Données de base](../benutzer/stammdaten/stammdaten-uebersicht.md) |
@@ -42,7 +42,7 @@ Tous les modules d'atrion issus de [core.atrion.ch](https://github.com/codebar-a
 | `atrion_theme` | atrion Theme | `auth_totp`, `web`, `web_enterprise` | Couleurs, police et favicon de l'interface ; aucune fonction propre |
 | `atrion_mail` | atrion Mail (s'installe automatiquement) | `auth_signup`, `auth_totp_mail`, `mail` | Textes des e-mails aux utilisateurs (invitation, double authentification, code de connexion) ; aucune fonction propre |
 | `atrion_du` | atrion Du (s'installe automatiquement) | `auth_signup`, `auth_totp`, `base`, `base_import`, `base_setup`, `bus`, `contacts`, `html_editor`, `mail`, `web`, `web_tour` | Les textes allemands d'Odoo à la forme «du» ; aucune fonction propre |
-| `atrion_setup` | atrion Setup | `atrion`, `atrion_api`, `atrion_precheck`, `auth_password_policy`, `auth_totp_mail` | Commande `odoo atrion_setup`, configure une instance à partir de variables d'environnement ; pas d'interface |
+| `atrion_setup` | atrion Setup | `atrion`, `atrion_ai`, `atrion_api`, `atrion_precheck`, `auth_password_policy`, `auth_totp_mail` | Commande `odoo atrion_setup`, configure une instance à partir de variables d'environnement ; pas d'interface |
 | `azure_application_insights` | Azure Application Insights | `base` | Signale erreurs et durées à Azure Application Insights si le serveur l'active ; atrion ne l'installe pas |
 
 Comment les modules s'articulent est décrit sous [atrion et Odoo](aufbau.md), leurs modèles sous [Modèle de données](datenmodell.md).

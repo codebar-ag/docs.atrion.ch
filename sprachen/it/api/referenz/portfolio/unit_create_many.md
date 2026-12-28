@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_create_many (POST /op/unit.create_many): Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es."
+description: "atrion API unit_create_many (POST /op/unit.create_many): Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es. un nuovo edificio con i suoi …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

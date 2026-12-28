@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Crea fino a 500 pigioni teoriche in una volta, tutte o nessuna, per es."
+description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Crea fino a 500 pigioni teoriche in una volta, tutte o nessuna, per es. quelle di un …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

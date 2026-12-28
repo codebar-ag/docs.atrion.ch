@@ -14,14 +14,14 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_create` | scrittura | atrion User | Crea un documento. ([REST](../../api/referenz/dokumente/document_create.md)) |
 | `document_download` | lettura | atrion User | Restituisce il file di un documento, la versione attuale o quella generata da atrion, in base64. ([REST](../../api/referenz/dokumente/document_download.md)) |
 | `document_generate` | scrittura | atrion User | Genera un documento da un modello rilasciato e lo archivia subito come PDF/A, con il riferimento sulla pagina, il suo tipo e i record a cui appartiene. ([REST](../../api/referenz/dokumente/document_generate.md)) |
-| `document_generate_many` | scrittura | atrion User | Genera fino a 20 documenti in una volta, tutti o nessuno, per es. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
-| `document_link` | scrittura | atrion User | Collega un documento ad altri record del suo mandato, per es. ([REST](../../api/referenz/dokumente/document_link.md)) |
+| `document_generate_many` | scrittura | atrion User | Genera fino a 20 documenti in una volta, tutti o nessuno, per es. il contratto di un appartamento e quello del suo posteggio. ([REST](../../api/referenz/dokumente/document_generate_many.md)) |
+| `document_link` | scrittura | atrion User | Collega un documento ad altri record del suo mandato, per es. il regolamento della casa di un immobile a un oggetto. ([REST](../../api/referenz/dokumente/document_link.md)) |
 | `document_missing` | lettura | atrion User | Elenca i documenti che i record devono avere (document_target) e che mancano, sono scaduti, scadono presto o sono stati richiesti. ([REST](../../api/referenz/dokumente/document_missing.md)) |
 | `document_read` | lettura | atrion User | Legge un documento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_read.md)) |
-| `document_read_again` | scrittura | atrion User | Legge di nuovo il testo di un documento, entro pochi minuti in background. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
+| `document_read_again` | scrittura | atrion User | Legge di nuovo il testo di un documento, entro pochi minuti in background, per es. dopo un guasto del provider di IA per le scansioni o l'attivazione del riconoscimento delle scansioni. ([REST](../../api/referenz/dokumente/document_read_again.md)) |
 | `document_request` | scrittura | atrion User | Richiede per e-mail a un contatto un documento mancante. ([REST](../../api/referenz/dokumente/document_request.md)) |
 | `document_search` | lettura | atrion User | Cerca i documenti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_search.md)) |
-| `document_text` | lettura | atrion User | Legge il testo di un documento. ([REST](../../api/referenz/dokumente/document_text.md)) |
+| `document_text` | lettura | atrion User | Legge il testo di un documento, per es. di un PDF, in parti di 8000 caratteri. ([REST](../../api/referenz/dokumente/document_text.md)) |
 | `document_unlink` | scrittura | atrion User | Rimuove collegamenti di un documento. ([REST](../../api/referenz/dokumente/document_unlink.md)) |
 | `document_update` | scrittura | atrion User | Modifica campi del documento. ([REST](../../api/referenz/dokumente/document_update.md)) |
 | `document_template_archive` | scrittura | atrion Administrator | Archivia un modello di documento. ([REST](../../api/referenz/dokumente/document_template_archive.md)) |

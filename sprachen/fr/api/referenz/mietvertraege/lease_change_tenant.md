@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Le bail actif passe à un autre locataire dès un jour donné, p. ex."
+description: "atrion API lease_change_tenant (POST /leases/{id}/change_tenant): Le bail actif passe à un autre locataire dès un jour donné, p. ex. d'un couple à l'une des …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

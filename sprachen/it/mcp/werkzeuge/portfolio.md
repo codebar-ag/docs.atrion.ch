@@ -29,7 +29,7 @@ Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il 
 | `occupancy_split_vacancy` | scrittura | atrion User | Modifica lo sfitto di un oggetto da un giorno: lo sfitto di quel giorno termina il giorno prima e ne inizia uno nuovo con il nuovo motivo. ([REST](../../api/referenz/portfolio/occupancy_split_vacancy.md)) |
 | `unit_archive` | scrittura | atrion Administrator | Archivia un oggetto con il suo ultimo giorno e un motivo: la sua occupazione termina quel giorno e il suo stato è terminato. ([REST](../../api/referenz/portfolio/unit_archive.md)) |
 | `unit_create` | scrittura | atrion User | Crea un oggetto. ([REST](../../api/referenz/portfolio/unit_create.md)) |
-| `unit_create_many` | scrittura | atrion User | Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
+| `unit_create_many` | scrittura | atrion User | Crea fino a 500 oggetti in una volta, tutti o nessuno, p. es. un nuovo edificio con i suoi appartamenti e posteggi. ([REST](../../api/referenz/portfolio/unit_create_many.md)) |
 | `unit_read` | lettura | atrion User | Legge un oggetto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/portfolio/unit_read.md)) |
 | `unit_search` | lettura | atrion User | Cerca gli oggetti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/portfolio/unit_search.md)) |
 | `unit_update` | scrittura | atrion User | Modifica campi dell'oggetto. ([REST](../../api/referenz/portfolio/unit_update.md)) |

@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_read_again (POST /documents/{id}/read_again): Reads the text of a document anew, within minutes in the background, e.g."
+description: "atrion API document_read_again (POST /documents/{id}/read_again): Reads the text of a document anew, within minutes in the background, e.g. after the AI …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

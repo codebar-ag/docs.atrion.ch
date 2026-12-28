@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_text (POST /documents/{id}/text): Lit le texte d'un document."
+description: "atrion API document_text (POST /documents/{id}/text): Lit le texte d'un document, p. ex. d'un PDF, par parties de 8000 caractères."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

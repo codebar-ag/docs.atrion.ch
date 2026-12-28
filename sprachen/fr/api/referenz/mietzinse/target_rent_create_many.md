@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Crée jusqu'à 500 loyers théoriques en une fois, tous ou aucun, p. ex."
+description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Crée jusqu'à 500 loyers théoriques en une fois, tous ou aucun, p. ex. ceux d'un …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_apply (POST /quality_findings/{id}/apply): Reprend la proposition d'un constat dont le next_step est apply."
+description: "atrion API quality_finding_apply (POST /quality_findings/{id}/apply): Reprend la proposition d'un constat dont le next_step est apply, par l'opération …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

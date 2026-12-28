@@ -27,4 +27,4 @@ Cerca fatture e registrazioni per filtro, testo libero e ordinamento. Restituisc
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `mandate` | query |  | Solo la contabilità del mandato con questo id. |
 
-**Filtri:** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[due_date]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[date_due]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

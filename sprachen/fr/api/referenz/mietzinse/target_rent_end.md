@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_end (POST /target_rents/{id}/end): Termine un loyer théorique sans en créer un nouveau, p. ex."
+description: "atrion API target_rent_end (POST /target_rents/{id}/end): Termine un loyer théorique sans en créer un nouveau, p. ex. quand le propriétaire utilise lui-même …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

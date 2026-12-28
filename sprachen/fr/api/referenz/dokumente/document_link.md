@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_link (POST /documents/{id}/link): Lie un document à d'autres enregistrements de son mandat, p. ex."
+description: "atrion API document_link (POST /documents/{id}/link): Lie un document à d'autres enregistrements de son mandat, p. ex. le règlement de maison d'un immeuble …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

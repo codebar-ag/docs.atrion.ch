@@ -1,5 +1,5 @@
 ---
-description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Legt bis zu 500 Soll-Mietzinse auf einmal an, alle oder keinen, z. B."
+description: "atrion API target_rent_create_many (POST /op/target_rent.create_many): Legt bis zu 500 Soll-Mietzinse auf einmal an, alle oder keinen, z. B. jene einer …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

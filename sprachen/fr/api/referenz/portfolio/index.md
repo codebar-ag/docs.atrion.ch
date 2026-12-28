@@ -25,7 +25,7 @@ Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la com
 [**building_archive** `POST /buildings/{id}/archive` Archive un bâtiment.](building_archive.md)
 [**building_gwr_lookup** `POST /buildings/{id}/gwr_lookup` Recherche un bâtiment dans le registre fédéral des bâtiments et des logements (RegBL) : par son EGID s'il est défini, sinon par rue, numéro et NPA.](building_gwr_lookup.md)
 [**unit_gwr_suggest** `POST /buildings/{id}/gwr_suggest` Propose l'EWID des objets d'un bâtiment dont le type a un EWID et qui n'en ont pas encore : les logements du RegBL pour l'EGID du bâtiment sont comparés à chaque objet selon l'étage, les pièces, la surface (±5 %) et le numéro de logement.](unit_gwr_suggest.md)
-[**unit_create_many** `POST /op/unit.create_many` Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex.](unit_create_many.md)
+[**unit_create_many** `POST /op/unit.create_many` Crée jusqu'à 500 objets en une fois, tous ou aucun, p. ex. un nouveau bâtiment avec ses appartements et places de parc.](unit_create_many.md)
 [**unit_search** `GET /units` Recherche les objets par filtre, texte libre et tri.](unit_search.md)
 [**unit_create** `POST /units` Crée un objet.](unit_create.md)
 [**unit_read** `GET /units/{id}` Lit un objet par son id, avec tous les champs que l'API affiche.](unit_read.md)

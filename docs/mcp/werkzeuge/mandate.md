@@ -12,6 +12,7 @@ Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen. Die Eingabe
 | `mandate_activate` | schreibend | atrion Administrator | Aktiviert ein Mandat im Entwurf, nachdem seine Grunddaten (Name, Adresse, Beginn) geprüft sind. ([REST](../../api/referenz/mandate/mandate_activate.md)) |
 | `mandate_archive` | schreibend | atrion Administrator | Archiviert ein Mandat. ([REST](../../api/referenz/mandate/mandate_archive.md)) |
 | `mandate_create` | schreibend | atrion User | Legt ein Mandat an. ([REST](../../api/referenz/mandate/mandate_create.md)) |
+| `mandate_delete_mistake` | schreibend | atrion Administrator | Löscht ein irrtümlich erfasstes Mandat endgültig: nur einen Entwurf ohne Liegenschaften und Dokumente; seine Firma bleibt archiviert bestehen. ([REST](../../api/referenz/mandate/mandate_delete_mistake.md)) |
 | `mandate_reactivate` | schreibend | atrion Administrator | Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. ([REST](../../api/referenz/mandate/mandate_reactivate.md)) |
 | `mandate_read` | lesend | atrion User | Liest ein Mandat über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mandate/mandate_read.md)) |
 | `mandate_request_activation` | schreibend | atrion User | Bittet die für seine Teams verantwortlichen Administratoren, sonst alle, ein Mandat im Entwurf zu prüfen und zu aktivieren: je eine Aufgabe. ([REST](../../api/referenz/mandate/mandate_request_activation.md)) |

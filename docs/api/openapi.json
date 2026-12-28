@@ -3358,7 +3358,7 @@
   },
   "/ai/ask": {
    "post": {
-    "description": "Asks the AI provider atrion has for a use one question and returns the answer. atrion calls the provider itself, so no client ever needs a key. The model has no tools and changes nothing. Personal data only for a use that may send it. Counts towards the limits per day of the use. It is in the token usage, with question and answer only for keep_content. Only atrion Administrator with a key that may write. The answer can take up to two minutes. Without an answer the error has a reason: too_large (the question or its answer is too long for the model: ask for less at once), quota (the limits per day of the use or the credit at the provider are used up), busy (the provider has too much to do: ask again after retry_after seconds, when it names them), declined (the model or its content filter refuses the question), unavailable (the provider cannot be reached, fails or refuses the key: later again). No reason: the answer came but cannot be used. A use that is not ready gives ai-not-configured with its not_ready_reason as reason and what to do as detail.",
+    "description": "Asks the AI provider atrion has for a use one question and returns the answer. atrion calls the provider itself, so no client ever needs a key. The model has no tools and changes nothing. Personal data only for a use that may send it. Counts towards the limits per day of the use. It is in the token usage, with question and answer only for keep_content. Only atrion Administrator with a key that may write. The answer can take up to two minutes. Without an answer the error has a reason: too_large (the question or its answer is too long for the model: ask for less at once), quota (the limits per day of the use or the credit at the provider are used up), busy (the provider has too much to do), declined (the model or its content filter refuses the question), unavailable (the provider cannot be reached, fails or refuses the key: later again). retry_after says in how many seconds to ask again, when that is known: what the provider names, or the time until midnight in Switzerland for the limits per day. No reason: the answer came but cannot be used. A use that is not ready gives ai-not-configured with its not_ready_reason as reason and what to do as detail.",
     "operationId": "ai_ask",
     "parameters": [
      {
@@ -3529,7 +3529,7 @@
   },
   "/ai_closings": {
    "get": {
-    "description": "Searches ai closings by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI closings by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_closing_search",
     "parameters": [
      {
@@ -3921,7 +3921,7 @@
       ]
      }
     ],
-    "summary": "Searches ai closings by filter, free text and sort.",
+    "summary": "Searches AI closings by filter, free text and sort.",
     "tags": [
      "ai_closing"
     ],
@@ -4255,7 +4255,7 @@
   },
   "/ai_models": {
    "get": {
-    "description": "Searches ai models by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI models by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_model_search",
     "parameters": [
      {
@@ -4603,7 +4603,7 @@
       ]
      }
     ],
-    "summary": "Searches ai models by filter, free text and sort.",
+    "summary": "Searches AI models by filter, free text and sort.",
     "tags": [
      "ai_model"
     ],
@@ -5558,7 +5558,7 @@
   },
   "/ai_prices": {
    "get": {
-    "description": "Searches ai prices by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI prices by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_price_search",
     "parameters": [
      {
@@ -5950,7 +5950,7 @@
       ]
      }
     ],
-    "summary": "Searches ai prices by filter, free text and sort.",
+    "summary": "Searches AI prices by filter, free text and sort.",
     "tags": [
      "ai_price"
     ],
@@ -6392,7 +6392,7 @@
   },
   "/ai_providers": {
    "get": {
-    "description": "Searches ai providers by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI providers by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_provider_search",
     "parameters": [
      {
@@ -6988,7 +6988,7 @@
       ]
      }
     ],
-    "summary": "Searches ai providers by filter, free text and sort.",
+    "summary": "Searches AI providers by filter, free text and sort.",
     "tags": [
      "ai_provider"
     ],
@@ -11175,7 +11175,7 @@
   },
   "/ai_usages": {
    "get": {
-    "description": "Searches ai usages by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI usages by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_usage_search",
     "parameters": [
      {
@@ -11881,7 +11881,7 @@
       ]
      }
     ],
-    "summary": "Searches ai usages by filter, free text and sort.",
+    "summary": "Searches AI usages by filter, free text and sort.",
     "tags": [
      "ai_usage"
     ],
@@ -12418,7 +12418,7 @@
   },
   "/ai_uses": {
    "get": {
-    "description": "Searches ai uses by filter, free text and sort. Returns one page and a cursor for the next.",
+    "description": "Searches AI uses by filter, free text and sort. Returns one page and a cursor for the next.",
     "operationId": "ai_use_search",
     "parameters": [
      {
@@ -12861,7 +12861,7 @@
       ]
      }
     ],
-    "summary": "Searches ai uses by filter, free text and sort.",
+    "summary": "Searches AI uses by filter, free text and sort.",
     "tags": [
      "ai_use"
     ],
@@ -51031,7 +51031,7 @@
       ]
      }
     ],
-    "summary": "Links a document to further records of its mandate, e.g.",
+    "summary": "Links a document to further records of its mandate, e.g. the house rules of a property to a unit.",
     "tags": [
      "document"
     ],
@@ -51469,7 +51469,7 @@
       ]
      }
     ],
-    "summary": "Reads the text of a document anew, within minutes in the background, e.g.",
+    "summary": "Reads the text of a document anew, within minutes in the background, e.g. after the AI provider for scans was down or the recognition of scans was switched on.",
     "tags": [
      "document"
     ],
@@ -51676,7 +51676,7 @@
       ]
      }
     ],
-    "summary": "Reads the text of a document, e.g.",
+    "summary": "Reads the text of a document, e.g. of a PDF, in parts of 8000 characters.",
     "tags": [
      "document"
     ],
@@ -61115,9 +61115,9 @@
       }
      },
      {
-      "description": "Filter on due_date; other operators as filter[due_date][<operator>]: =, <, <=, >, >=, is_null. Several values for 'in' separated by commas.",
+      "description": "Filter on date_due; other operators as filter[date_due][<operator>]: =, <, <=, >, >=, is_null. Several values for 'in' separated by commas.",
       "in": "query",
-      "name": "filter[due_date]",
+      "name": "filter[date_due]",
       "required": false,
       "schema": {
        "type": "string"
@@ -61174,8 +61174,8 @@
         "-date",
         "invoice_date",
         "-invoice_date",
-        "due_date",
-        "-due_date",
+        "date_due",
+        "-date_due",
         "amount_total",
         "-amount_total",
         "amount_open",
@@ -61188,14 +61188,14 @@
         "-amount_open": "-amount_open",
         "-amount_total": "-amount_total",
         "-date": "-date",
-        "-due_date": "-due_date",
+        "-date_due": "-date_due",
         "-id": "-id",
         "-invoice_date": "-invoice_date",
         "-number": "-number",
         "amount_open": "amount_open",
         "amount_total": "amount_total",
         "date": "date",
-        "due_date": "due_date",
+        "date_due": "date_due",
         "id": "id",
         "invoice_date": "invoice_date",
         "number": "number"
@@ -61337,7 +61337,7 @@
               "description": "Accounting date.",
               "title": "Date"
              },
-             "due_date": {
+             "date_due": {
               "anyOf": [
                {
                 "format": "date",
@@ -61571,7 +61571,7 @@
              "partner",
              "date",
              "invoice_date",
-             "due_date",
+             "date_due",
              "reference",
              "journal",
              "currency",
@@ -61778,7 +61778,7 @@
            "description": "Accounting date.",
            "title": "Date"
           },
-          "due_date": {
+          "date_due": {
            "anyOf": [
             {
              "format": "date",
@@ -62012,7 +62012,7 @@
           "partner",
           "date",
           "invoice_date",
-          "due_date",
+          "date_due",
           "reference",
           "journal",
           "currency",
@@ -62158,9 +62158,9 @@
       }
      },
      {
-      "description": "Filter on due_date; other operators as filter[due_date][<operator>]: =, <, <=, >, >=, is_null. Several values for 'in' separated by commas.",
+      "description": "Filter on date_due; other operators as filter[date_due][<operator>]: =, <, <=, >, >=, is_null. Several values for 'in' separated by commas.",
       "in": "query",
-      "name": "filter[due_date]",
+      "name": "filter[date_due]",
       "required": false,
       "schema": {
        "type": "string"
@@ -62199,8 +62199,8 @@
         "-debit",
         "credit",
         "-credit",
-        "due_date",
-        "-due_date",
+        "date_due",
+        "-date_due",
         "id",
         "-id"
        ],
@@ -62208,13 +62208,13 @@
        "x-atrion-labels": {
         "-credit": "-credit",
         "-date": "-date",
+        "-date_due": "-date_due",
         "-debit": "-debit",
-        "-due_date": "-due_date",
         "-id": "-id",
         "credit": "credit",
         "date": "date",
+        "date_due": "date_due",
         "debit": "debit",
-        "due_date": "due_date",
         "id": "id"
        }
       }
@@ -62341,19 +62341,7 @@
               "description": "Accounting date.",
               "title": "Date"
              },
-             "debit": {
-              "anyOf": [
-               {
-                "type": "number"
-               },
-               {
-                "type": "null"
-               }
-              ],
-              "description": "Debit in the currency of the company.",
-              "title": "Debit"
-             },
-             "due_date": {
+             "date_due": {
               "anyOf": [
                {
                 "format": "date",
@@ -62365,6 +62353,18 @@
               ],
               "description": "Payable until.",
               "title": "Due Date"
+             },
+             "debit": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Debit in the currency of the company.",
+              "title": "Debit"
              },
              "entry": {
               "anyOf": [
@@ -62508,7 +62508,7 @@
              "partner",
              "debit",
              "credit",
-             "due_date",
+             "date_due",
              "amount_open",
              "reconciled"
             ],
@@ -62697,19 +62697,7 @@
            "description": "Accounting date.",
            "title": "Date"
           },
-          "debit": {
-           "anyOf": [
-            {
-             "type": "number"
-            },
-            {
-             "type": "null"
-            }
-           ],
-           "description": "Debit in the currency of the company.",
-           "title": "Debit"
-          },
-          "due_date": {
+          "date_due": {
            "anyOf": [
             {
              "format": "date",
@@ -62721,6 +62709,18 @@
            ],
            "description": "Payable until.",
            "title": "Due Date"
+          },
+          "debit": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Debit in the currency of the company.",
+           "title": "Debit"
           },
           "entry": {
            "anyOf": [
@@ -62864,7 +62864,7 @@
           "partner",
           "debit",
           "credit",
-          "due_date",
+          "date_due",
           "amount_open",
           "reconciled"
          ],
@@ -86063,7 +86063,7 @@
       ]
      }
     ],
-    "summary": "The active lease passes to another tenant party from a day on, e.g.",
+    "summary": "The active lease passes to another tenant party from a day on, e.g. from a couple to one of them after a separation.",
     "tags": [
      "lease"
     ],
@@ -86665,7 +86665,7 @@
       ]
      }
     ],
-    "summary": "Fills the official form for the initial rent (Art.",
+    "summary": "Fills the official form for the initial rent (Art. 270 para. 2 CO) valid on the day of signing and files it at the lease and its tenants.",
     "tags": [
      "lease"
     ],
@@ -91398,7 +91398,7 @@
       ]
      }
     ],
-    "summary": "Copies name, ancillary rooms, shared use and note of the unit into an active lease again, e.g.",
+    "summary": "Copies name, ancillary rooms, shared use and note of the unit into an active lease again, e.g. after a wrong cellar number was corrected at the unit.",
     "tags": [
      "lease"
     ],
@@ -102722,6 +102722,145 @@
     "x-atrion-area": "mandates",
     "x-atrion-group": "atrion_base.group_admin",
     "x-atrion-operation": "mandate.archive",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/mandates/{id}/delete_mistake": {
+   "post": {
+    "description": "Deletes a mandate captured by mistake, for good: only a draft without properties and documents; its company stays, archived. What was true once is archived or ended instead. Only atrion Administrator.",
+    "operationId": "mandate_delete_mistake",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "dry_run": {
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "deleted": {
+             "description": "Always true.",
+             "type": "boolean"
+            },
+            "id": {
+             "description": "Id of the deleted record.",
+             "format": "uuid",
+             "type": "string"
+            }
+           },
+           "required": [
+            "id",
+            "deleted"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Deletes a mandate captured by mistake, for good: only a draft without properties and documents; its company stays, archived.",
+    "tags": [
+     "mandate"
+    ],
+    "x-atrion-area": "mandates",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "mandate.delete_mistake",
     "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
@@ -127090,7 +127229,7 @@
   },
   "/op/ai_closing.close": {
    "post": {
-    "description": "Closes a month: holds its AI usage and costs for the invoice, for good. Refused while a call of the month has no price; one reported later counts in the next open month. Only a system administrator.",
+    "description": "Closes a month: holds its AI usage and costs for the invoice, for good. Refused while a call of the month has no price; one logged afterwards counts in the next open month. Only a system administrator.",
     "operationId": "ai_closing_close",
     "parameters": [
      {
@@ -129939,7 +130078,7 @@
       ]
      }
     ],
-    "summary": "Generates up to 20 documents in one go, all or none, e.g.",
+    "summary": "Generates up to 20 documents in one go, all or none, e.g. the lease of a flat and that of its parking space.",
     "tags": [
      "document"
     ],
@@ -131519,6 +131658,10 @@
               "items": {
                "additionalProperties": false,
                "properties": {
+                "date_start": {
+                 "description": "Valid from this day.",
+                 "type": "string"
+                },
                 "name": {
                  "description": "What changed.",
                  "type": "string"
@@ -131530,16 +131673,12 @@
                 "url": {
                  "description": "Where the new rule is published.",
                  "type": "string"
-                },
-                "valid_from": {
-                 "description": "Valid from this day.",
-                 "type": "string"
                 }
                },
                "required": [
                 "name",
                 "text",
-                "valid_from",
+                "date_start",
                 "url"
                ],
                "type": "object"
@@ -131827,6 +131966,10 @@
               "items": {
                "additionalProperties": false,
                "properties": {
+                "date_start": {
+                 "description": "Valid from this day.",
+                 "type": "string"
+                },
                 "name": {
                  "description": "What changed.",
                  "type": "string"
@@ -131838,16 +131981,12 @@
                 "url": {
                  "description": "Where the new rule is published.",
                  "type": "string"
-                },
-                "valid_from": {
-                 "description": "Valid from this day.",
-                 "type": "string"
                 }
                },
                "required": [
                 "name",
                 "text",
-                "valid_from",
+                "date_start",
                 "url"
                ],
                "type": "object"
@@ -132057,6 +132196,10 @@
            "items": {
             "additionalProperties": false,
             "properties": {
+             "date_start": {
+              "description": "Valid from this day.",
+              "type": "string"
+             },
              "name": {
               "description": "What changed.",
               "type": "string"
@@ -132068,16 +132211,12 @@
              "url": {
               "description": "Where the new rule is published.",
               "type": "string"
-             },
-             "valid_from": {
-              "description": "Valid from this day.",
-              "type": "string"
              }
             },
             "required": [
              "name",
              "text",
-             "valid_from",
+             "date_start",
              "url"
             ],
             "type": "object"
@@ -139245,7 +139384,7 @@
       ]
      }
     ],
-    "summary": "Says whether a lease of this unit signed on a day needs the official form for the initial rent (Art.",
+    "summary": "Says whether a lease of this unit signed on a day needs the official form for the initial rent (Art. 270 para. 2 CO), and which form is the valid one.",
     "tags": [
      "lease_form_duty"
     ],
@@ -140477,7 +140616,7 @@
       ]
      }
     ],
-    "summary": "Creates up to 500 target rents in one go, all or none, e.g.",
+    "summary": "Creates up to 500 target rents in one go, all or none, e.g. those of a property or of a takeover from another system.",
     "tags": [
      "target_rent"
     ],
@@ -142441,7 +142580,7 @@
       ]
      }
     ],
-    "summary": "Creates up to 500 units in one go, all or none, e.g.",
+    "summary": "Creates up to 500 units in one go, all or none, e.g. a new building with its apartments and parking spaces.",
     "tags": [
      "unit"
     ],
@@ -173238,7 +173377,7 @@
       ]
      }
     ],
-    "summary": "Takes the proposal of a finding whose next_step is apply, through the operation a user would run (e.g.",
+    "summary": "Takes the proposal of a finding whose next_step is apply, through the operation a user would run (e.g. contact.update), and closes the finding.",
     "tags": [
      "quality_finding"
     ],
@@ -187174,7 +187313,7 @@
       ]
      }
     ],
-    "summary": "Ends a target rent without a new one, e.g.",
+    "summary": "Ends a target rent without a new one, e.g. when the unit is used by its owner.",
     "tags": [
      "target_rent"
     ],

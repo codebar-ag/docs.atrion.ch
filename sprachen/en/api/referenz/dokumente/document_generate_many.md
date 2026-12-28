@@ -1,5 +1,5 @@
 ---
-description: "atrion API document_generate_many (POST /op/document.generate_many): Generates up to 20 documents in one go, all or none, e.g."
+description: "atrion API document_generate_many (POST /op/document.generate_many): Generates up to 20 documents in one go, all or none, e.g. the lease of a flat and that …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

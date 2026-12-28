@@ -5,10 +5,10 @@ description: "Tutti gli strumenti MCP di atrion per ambito, generati dalla descr
 
 # Strumenti MCP
 
-atrion offre 303 strumenti. Ognuno corrisponde a un'operazione dell'API REST con gli stessi campi di input; i campi si trovano nel [riferimento API](../../api/referenz/index.md). Uno strumento è visibile solo a chi ne ha il diritto. Con una chiave «sola lettura» compaiono solo gli strumenti di lettura.
+atrion offre 304 strumenti. Ognuno corrisponde a un'operazione dell'API REST con gli stessi campi di input; i campi si trovano nel [riferimento API](../../api/referenz/index.md). Uno strumento è visibile solo a chi ne ha il diritto. Con una chiave «sola lettura» compaiono solo gli strumenti di lettura.
 
 <div class="atrion-karten" markdown>
-[**Mandati** 9 strumenti. Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate.md)
+[**Mandati** 10 strumenti. Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate.md)
 [**Parti e appartenenze** 13 strumenti. Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.](parteien.md)
 [**Contatti, indirizzi e relazioni** 26 strumenti. Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per esempio una curatela.](kontakte.md)
 [**Amministrazioni, team e utenti** 20 strumenti. Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).](berechtigungen.md)

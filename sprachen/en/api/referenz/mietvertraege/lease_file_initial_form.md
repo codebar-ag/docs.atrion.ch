@@ -1,5 +1,5 @@
 ---
-description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Fills the official form for the initial rent (Art."
+description: "atrion API lease_file_initial_form (POST /leases/{id}/file_initial_form): Fills the official form for the initial rent (Art. 270 para. 2 CO) valid on the …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->

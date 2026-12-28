@@ -1,5 +1,5 @@
 ---
-description: "atrion API ai_model_search (GET /ai_models): Searches ai models by filter, free text and sort."
+description: "atrion API ai_model_search (GET /ai_models): Searches AI models by filter, free text and sort."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API ai_model_search (GET /ai_models): Searches ai models by
 
 `GET /api/atrion/v1/ai_models`
 
-Searches ai models by filter, free text and sort. Returns one page and a cursor for the next.
+Searches AI models by filter, free text and sort. Returns one page and a cursor for the next.
 
 | Property | Value |
 |---|---|

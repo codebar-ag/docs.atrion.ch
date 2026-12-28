@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_apply (POST /quality_findings/{id}/apply): Accetta la proposta di un risultato il cui next_step è apply."
+description: "atrion API quality_finding_apply (POST /quality_findings/{id}/apply): Accetta la proposta di un risultato il cui next_step è apply, tramite l'operazione che …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
