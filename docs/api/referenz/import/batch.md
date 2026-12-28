@@ -8,7 +8,7 @@ description: "atrion API batch (POST /batch): Bis zu 500 Operationen ausführen"
 
 `POST /api/atrion/v1/batch`
 
-Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlgeschlagener Eintrag hält die anderen nicht auf. Ein Ergebnis je Eintrag. Eine Begrenzung der Anfragen zählt den Stapel einmal. Mit einem Idempotency-Key lässt sich derselbe Sammelaufruf noch einmal schicken: Erfolgreiche Einträge laufen nicht zweimal, ihre Ergebnisse kommen zurück; fehlgeschlagene laufen neu.
+Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlgeschlagener Eintrag hält die anderen nicht auf. Ein Ergebnis je Eintrag. Eine Begrenzung der Anfragen zählt den Stapel einmal. Mit einem Idempotency-Key lässt sich derselbe Sammelaufruf noch einmal schicken: Erfolgreiche Einträge laufen nicht zweimal, ihre Ergebnisse kommen zurück; fehlgeschlagene laufen neu, und was nur liest, wird neu gelesen.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -20,7 +20,7 @@ Die Einträge laufen der Reihe nach, jeder in einem eigenen Savepoint: Ein fehlg
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler und bei einem Probelauf läuft die Anfrage neu. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe

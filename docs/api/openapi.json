@@ -928,7 +928,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -2156,7 +2156,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -2885,7 +2885,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -3372,7 +3372,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -3710,39 +3710,51 @@
                "additionalProperties": false,
                "properties": {
                 "amount": {
+                 "description": "Amount of the line in CHF.",
                  "type": "number"
                 },
                 "cache_tokens": {
+                 "description": "Tokens of the questions that went through the cache.",
                  "type": "integer"
                 },
                 "calls": {
+                 "description": "Calls of the month.",
                  "type": "integer"
                 },
                 "errors": {
+                 "description": "Calls of them that failed.",
                  "type": "integer"
                 },
                 "input_tokens": {
+                 "description": "Tokens of the questions, cached ones included.",
                  "type": "integer"
                 },
                 "markup_percent": {
+                 "description": "Markup on it, in percent.",
                  "type": "number"
                 },
                 "model": {
+                 "description": "The model that was asked.",
                  "type": "string"
                 },
                 "output_tokens": {
+                 "description": "Tokens of the answers.",
                  "type": "integer"
                 },
                 "pages": {
+                 "description": "Pages a provider read.",
                  "type": "integer"
                 },
                 "provider": {
+                 "description": "Name of the provider when the month was closed.",
                  "type": "string"
                 },
                 "purchase_amount": {
+                 "description": "What the provider charges, in CHF.",
                  "type": "number"
                 },
                 "use": {
+                 "description": "Name of the use when the month was closed.",
                  "type": "string"
                 }
                },
@@ -4045,39 +4057,51 @@
             "additionalProperties": false,
             "properties": {
              "amount": {
+              "description": "Amount of the line in CHF.",
               "type": "number"
              },
              "cache_tokens": {
+              "description": "Tokens of the questions that went through the cache.",
               "type": "integer"
              },
              "calls": {
+              "description": "Calls of the month.",
               "type": "integer"
              },
              "errors": {
+              "description": "Calls of them that failed.",
               "type": "integer"
              },
              "input_tokens": {
+              "description": "Tokens of the questions, cached ones included.",
               "type": "integer"
              },
              "markup_percent": {
+              "description": "Markup on it, in percent.",
               "type": "number"
              },
              "model": {
+              "description": "The model that was asked.",
               "type": "string"
              },
              "output_tokens": {
+              "description": "Tokens of the answers.",
               "type": "integer"
              },
              "pages": {
+              "description": "Pages a provider read.",
               "type": "integer"
              },
              "provider": {
+              "description": "Name of the provider when the month was closed.",
               "type": "string"
              },
              "purchase_amount": {
+              "description": "What the provider charges, in CHF.",
               "type": "number"
              },
              "use": {
+              "description": "Name of the use when the month was closed.",
               "type": "string"
              }
             },
@@ -4604,7 +4628,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -5210,7 +5234,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -6253,7 +6277,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -6855,16 +6879,17 @@
                "additionalProperties": false,
                "properties": {
                 "code": {
+                 "description": "Code of the use, e.g. import_assist.",
                  "type": "string"
                 },
                 "id": {
+                 "description": "Id of the use.",
                  "format": "uuid",
                  "type": "string"
                 }
                },
                "required": [
-                "id",
-                "code"
+                "id"
                ],
                "type": "object"
               },
@@ -6988,7 +7013,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -7525,16 +7550,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -7992,16 +8018,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -8109,7 +8136,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -8635,16 +8662,17 @@
               "additionalProperties": false,
               "properties": {
                "code": {
+                "description": "Code of the use, e.g. import_assist.",
                 "type": "string"
                },
                "id": {
+                "description": "Id of the use.",
                 "format": "uuid",
                 "type": "string"
                }
               },
               "required": [
-               "id",
-               "code"
+               "id"
               ],
               "type": "object"
              },
@@ -8759,7 +8787,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -9117,16 +9145,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -9236,7 +9265,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -9594,16 +9623,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -9713,7 +9743,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -10071,16 +10101,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -10190,7 +10221,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -10570,16 +10601,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -10689,7 +10721,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -11047,16 +11079,17 @@
             "additionalProperties": false,
             "properties": {
              "code": {
+              "description": "Code of the use, e.g. import_assist.",
               "type": "string"
              },
              "id": {
+              "description": "Id of the use.",
               "format": "uuid",
               "type": "string"
              }
             },
             "required": [
-             "id",
-             "code"
+             "id"
             ],
             "type": "object"
            },
@@ -13208,7 +13241,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -15123,11 +15156,11 @@
   },
   "/batch": {
    "post": {
-    "description": "The entries run in order, each in its own savepoint: a failed entry does not stop the others. One result per entry. A rate limit counts the batch once. With an Idempotency-Key the same batch can be sent again: the entries that succeeded are not run twice, their results come back; the ones that failed are tried again.",
+    "description": "The entries run in order, each in its own savepoint: a failed entry does not stop the others. One result per entry. A rate limit counts the batch once. With an Idempotency-Key the same batch can be sent again: the entries that succeeded are not run twice, their results come back; the ones that failed are tried again, and what only reads is read again.",
     "operationId": "batch",
     "parameters": [
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -16082,7 +16115,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -17335,7 +17368,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -18063,7 +18096,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -18600,7 +18633,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -19304,7 +19337,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -21655,7 +21688,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -26249,7 +26282,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -29085,7 +29118,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -30891,7 +30924,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -31067,7 +31100,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -32824,7 +32857,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -33123,7 +33156,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -34929,7 +34962,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -36807,7 +36840,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -38592,7 +38625,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -40622,7 +40655,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -41043,7 +41076,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -41289,7 +41322,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -41469,7 +41502,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -41864,7 +41897,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -42362,7 +42395,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -42584,7 +42617,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -43292,7 +43325,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -44369,7 +44402,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -45038,7 +45071,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -45450,7 +45483,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -45589,7 +45622,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -46001,7 +46034,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -46172,7 +46205,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -47836,7 +47869,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -48903,7 +48936,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -49495,7 +49528,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -49959,7 +49992,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -50397,7 +50430,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -50540,7 +50573,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -51035,7 +51068,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -51473,7 +51506,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -51680,7 +51713,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -52465,7 +52498,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -52694,7 +52727,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -53153,7 +53186,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -54357,7 +54390,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -55939,7 +55972,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -56911,7 +56944,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -57683,7 +57716,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -58455,7 +58488,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -59227,7 +59260,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -59999,7 +60032,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -60741,7 +60774,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -63609,7 +63642,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -64765,7 +64798,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -65412,7 +65445,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -65551,7 +65584,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -66089,7 +66122,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -66633,7 +66666,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -69196,7 +69229,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -70283,7 +70316,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -70702,7 +70735,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -70841,7 +70874,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -71882,7 +71915,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -72516,7 +72549,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -75472,7 +75505,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -79097,7 +79130,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -81261,7 +81294,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -82733,7 +82766,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -84205,7 +84238,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -86067,7 +86100,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -86206,7 +86239,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -86669,7 +86702,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -88162,7 +88195,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -89776,7 +89809,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -89930,7 +89963,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -91402,7 +91435,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -93078,7 +93111,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -93272,7 +93305,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -95271,7 +95304,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -96186,7 +96219,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -96725,7 +96758,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -98052,7 +98085,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -100060,7 +100093,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -101337,7 +101370,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -102028,7 +102061,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -102719,7 +102752,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -103410,7 +103443,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -103513,7 +103546,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -110141,7 +110174,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -110621,7 +110654,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -110902,7 +110935,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -118923,7 +118956,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -119437,7 +119470,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -119740,7 +119773,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -122205,7 +122238,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -123084,7 +123117,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -123612,7 +123645,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -125884,7 +125917,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -126410,7 +126443,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -126599,7 +126632,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -126801,7 +126834,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -127071,7 +127104,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -127201,39 +127234,51 @@
             "additionalProperties": false,
             "properties": {
              "amount": {
+              "description": "Amount of the line in CHF.",
               "type": "number"
              },
              "cache_tokens": {
+              "description": "Tokens of the questions that went through the cache.",
               "type": "integer"
              },
              "calls": {
+              "description": "Calls of the month.",
               "type": "integer"
              },
              "errors": {
+              "description": "Calls of them that failed.",
               "type": "integer"
              },
              "input_tokens": {
+              "description": "Tokens of the questions, cached ones included.",
               "type": "integer"
              },
              "markup_percent": {
+              "description": "Markup on it, in percent.",
               "type": "number"
              },
              "model": {
+              "description": "The model that was asked.",
               "type": "string"
              },
              "output_tokens": {
+              "description": "Tokens of the answers.",
               "type": "integer"
              },
              "pages": {
+              "description": "Pages a provider read.",
               "type": "integer"
              },
              "provider": {
+              "description": "Name of the provider when the month was closed.",
               "type": "string"
              },
              "purchase_amount": {
+              "description": "What the provider charges, in CHF.",
               "type": "number"
              },
              "use": {
+              "description": "Name of the use when the month was closed.",
               "type": "string"
              }
             },
@@ -127401,7 +127446,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -127496,7 +127541,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -128374,7 +128419,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -128602,7 +128647,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -128762,7 +128807,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -128931,7 +128976,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -129412,7 +129457,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -129921,7 +129966,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -129937,21 +129982,24 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
+         "cursor": {
+          "description": "next_cursor of the previous page, to get the next one.",
+          "maxLength": 500,
+          "title": "Cursor",
+          "type": "string"
+         },
          "limit": {
-          "description": "Entries to return; default 50.",
+          "default": 50,
+          "description": "Entries per page, at most 200.",
           "maximum": 200,
           "minimum": 1,
+          "title": "Limit",
           "type": "integer"
          },
          "mandate": {
           "description": "Only this mandate, with all its records.",
           "format": "uuid",
           "type": "string"
-         },
-         "offset": {
-          "description": "Entries to leave out, for the next page.",
-          "minimum": 0,
-          "type": "integer"
          },
          "record": {
           "additionalProperties": false,
@@ -130168,6 +130216,18 @@
            },
            "type": "array"
           },
+          "next_cursor": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Cursor of the next page, null on the last.",
+           "title": "Next cursor"
+          },
           "total": {
            "description": "Number of entries on all pages.",
            "type": "integer"
@@ -130242,7 +130302,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -130414,7 +130474,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -130561,7 +130621,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -130577,6 +130637,12 @@
        "schema": {
         "additionalProperties": false,
         "properties": {
+         "cursor": {
+          "description": "next_cursor of the previous page, to get the next one.",
+          "maxLength": 500,
+          "title": "Cursor",
+          "type": "string"
+         },
          "kind": {
           "description": "Only buildings (egid) or only units (ewid).",
           "enum": [
@@ -130590,22 +130656,17 @@
           }
          },
          "limit": {
-          "default": 100,
-          "description": "At most this many entries.",
-          "maximum": 500,
+          "default": 50,
+          "description": "Entries per page, at most 200.",
+          "maximum": 200,
           "minimum": 1,
+          "title": "Limit",
           "type": "integer"
          },
          "mandate": {
           "description": "Only this mandate: its id.",
           "format": "uuid",
           "type": "string"
-         },
-         "offset": {
-          "default": 0,
-          "description": "Skip this many entries.",
-          "minimum": 0,
-          "type": "integer"
          }
         },
         "type": "object"
@@ -130715,8 +130776,20 @@
            },
            "type": "array"
           },
+          "next_cursor": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Cursor of the next page, null on the last.",
+           "title": "Next cursor"
+          },
           "total": {
-           "description": "Number of entries without limit and offset.",
+           "description": "Number of entries on all pages.",
            "type": "integer"
           }
          },
@@ -130785,7 +130858,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -131137,7 +131210,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -131279,7 +131352,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -131662,7 +131735,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -131920,7 +131993,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -132166,7 +132239,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -132421,7 +132494,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -137668,7 +137741,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -137962,7 +138035,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -138245,7 +138318,7 @@
               "description": "Number of rooms."
              },
              "state": {
-              "description": "let; notice: let, and the last day of the lease is known; vacant.",
+              "description": "let; notice: let, and the last day of the lease is known; owner_occupied: an owner lives there; vacant.",
               "enum": [
                "let",
                "notice",
@@ -138536,7 +138609,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -139199,7 +139272,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -139393,7 +139466,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -139591,7 +139664,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -139867,7 +139940,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -140431,7 +140504,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -142395,7 +142468,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -142687,7 +142760,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -143554,7 +143627,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -144775,7 +144848,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -145283,7 +145356,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -147582,7 +147655,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -150933,7 +151006,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -152868,7 +152941,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -154125,7 +154198,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -154264,7 +154337,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -157851,6 +157924,33 @@
       }
      },
      {
+      "description": "Filter on import_source; other operators as filter[import_source][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[import_source]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on import_internal_key; other operators as filter[import_internal_key][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[import_internal_key]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on import_reference; other operators as filter[import_reference][<operator>]: =, in. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[import_reference]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "description": "Free text, searched in the number and the name of the person.",
       "in": "query",
       "name": "text",
@@ -158101,6 +158201,52 @@
               "description": "Identity verified on",
               "title": "Identity verified on"
              },
+             "import_internal_key": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+              "title": "Internal import key"
+             },
+             "import_reference": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Number users saw in the legacy system.",
+              "title": "Import reference"
+             },
+             "import_source": {
+              "anyOf": [
+               {
+                "enum": [
+                 "rimo_r5",
+                 "immotop2",
+                 "other"
+                ],
+                "type": "string",
+                "x-atrion-labels": {
+                 "immotop2": "ImmoTop2",
+                 "other": "Other",
+                 "rimo_r5": "Rimo R5"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Legacy system this record was imported from.",
+              "title": "Import source"
+             },
              "kind": {
               "anyOf": [
                {
@@ -158269,7 +158415,10 @@
              "refusal_reason",
              "result",
              "note",
-             "active"
+             "active",
+             "import_source",
+             "import_internal_key",
+             "import_reference"
             ],
             "type": "object"
            },
@@ -158360,7 +158509,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -158409,6 +158558,31 @@
           "description": "Only check: run everything, save nothing, return all errors.",
           "title": "Dry run",
           "type": "boolean"
+         },
+         "import_internal_key": {
+          "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+          "title": "Internal import key",
+          "type": "string"
+         },
+         "import_reference": {
+          "description": "Number users saw in the legacy system.",
+          "title": "Import reference",
+          "type": "string"
+         },
+         "import_source": {
+          "description": "Legacy system this record was imported from.",
+          "enum": [
+           "rimo_r5",
+           "immotop2",
+           "other"
+          ],
+          "title": "Import source",
+          "type": "string",
+          "x-atrion-labels": {
+           "immotop2": "ImmoTop2",
+           "other": "Other",
+           "rimo_r5": "Rimo R5"
+          }
          },
          "kind": {
           "description": "What the person asks for: information, or the correction or erasure of data.",
@@ -158640,6 +158814,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -158808,7 +159028,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -159068,6 +159291,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -159236,7 +159505,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -159311,7 +159583,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -159360,6 +159632,31 @@
           "description": "Only check: run everything, save nothing, return all errors.",
           "title": "Dry run",
           "type": "boolean"
+         },
+         "import_internal_key": {
+          "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+          "title": "Internal import key",
+          "type": "string"
+         },
+         "import_reference": {
+          "description": "Number users saw in the legacy system.",
+          "title": "Import reference",
+          "type": "string"
+         },
+         "import_source": {
+          "description": "Legacy system this record was imported from.",
+          "enum": [
+           "rimo_r5",
+           "immotop2",
+           "other"
+          ],
+          "title": "Import source",
+          "type": "string",
+          "x-atrion-labels": {
+           "immotop2": "ImmoTop2",
+           "other": "Other",
+           "rimo_r5": "Rimo R5"
+          }
          },
          "kind": {
           "description": "What the person asks for: information, or the correction or erasure of data.",
@@ -159586,6 +159883,52 @@
              "description": "Identity verified on",
              "title": "Identity verified on"
             },
+            "import_internal_key": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+             "title": "Internal import key"
+            },
+            "import_reference": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Number users saw in the legacy system.",
+             "title": "Import reference"
+            },
+            "import_source": {
+             "anyOf": [
+              {
+               "enum": [
+                "rimo_r5",
+                "immotop2",
+                "other"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "immotop2": "ImmoTop2",
+                "other": "Other",
+                "rimo_r5": "Rimo R5"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Legacy system this record was imported from.",
+             "title": "Import source"
+            },
             "kind": {
              "anyOf": [
               {
@@ -159754,7 +160097,10 @@
             "refusal_reason",
             "result",
             "note",
-            "active"
+            "active",
+            "import_source",
+            "import_internal_key",
+            "import_reference"
            ],
            "type": "object"
           },
@@ -159836,7 +160182,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -160029,6 +160375,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -160197,7 +160589,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -160274,7 +160669,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -160511,6 +160906,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -160679,7 +161120,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -160756,7 +161200,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -160895,7 +161339,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -161109,6 +161553,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -161277,7 +161767,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -161354,7 +161847,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -161586,6 +162079,52 @@
            "description": "Identity verified on",
            "title": "Identity verified on"
           },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
           "kind": {
            "anyOf": [
             {
@@ -161754,7 +162293,10 @@
           "refusal_reason",
           "result",
           "note",
-          "active"
+          "active",
+          "import_source",
+          "import_internal_key",
+          "import_reference"
          ],
          "type": "object"
         }
@@ -162962,7 +163504,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -165206,7 +165748,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -166462,7 +167004,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -167304,7 +167846,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -168146,7 +168688,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -168285,7 +168827,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -169153,7 +169695,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -169256,7 +169798,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -170340,7 +170882,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -170728,7 +171270,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -172229,7 +172771,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -172733,7 +173275,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -173237,7 +173779,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -174761,7 +175303,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -175766,7 +176308,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -176285,7 +176827,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -176842,7 +177384,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -178397,7 +178939,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -180290,7 +180832,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -181430,7 +181972,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -181569,7 +182111,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -183005,7 +183547,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -183332,7 +183874,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -184674,7 +185216,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -185607,7 +186149,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -186116,7 +186658,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -186255,7 +186797,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -187032,7 +187574,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -187634,7 +188176,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -187980,7 +188522,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -188692,7 +189234,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -189480,7 +190022,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -189937,7 +190479,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -190274,7 +190816,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -190659,7 +191201,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -191044,7 +191586,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -191944,7 +192486,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -193164,7 +193706,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -193668,7 +194210,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -195896,7 +196438,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -198991,7 +199533,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -200911,7 +201453,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,
@@ -202083,7 +202625,7 @@
       }
      },
      {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, and for a dry run, the request runs again.",
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
       "in": "header",
       "name": "Idempotency-Key",
       "required": false,

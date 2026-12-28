@@ -21,13 +21,13 @@ La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, et pour un essai, la requête s'exécute à nouveau. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, pour un essai à blanc et pour ce qui ne fait que lire, la requête est exécutée à nouveau. 404 si vous n'avez plus le droit de voir l'enregistrement de la réponse enregistrée. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `cursor` | string |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `kind` | string: `egid`, `ewid` |  | Uniquement les bâtiments (egid) ou uniquement les objets (ewid). |
-| `limit` | integer |  | Au plus ce nombre d'entrées. |
+| `limit` | integer |  | Entrées par page, 200 au maximum. |
 | `mandate` | uuid |  | Uniquement ce mandat : son id. |
-| `offset` | integer |  | Ignorer ce nombre d'entrées. |

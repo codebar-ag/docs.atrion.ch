@@ -21,15 +21,15 @@ Elenca i documenti che i record devono avere (document_target) e che mancano, so
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, e per un'esecuzione di prova, la richiesta viene eseguita di nuovo. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `limit` | integer |  | Numero di voci da restituire; predefinito 50. |
+| `cursor` | string |  | next_cursor della pagina precedente, per ottenere la successiva. |
+| `limit` | integer |  | Voci per pagina, al massimo 200. |
 | `mandate` | uuid |  | Solo questo mandato, con tutti i suoi record. |
-| `offset` | integer |  | Voci da saltare, per la pagina successiva. |
 | `record` | object |  | Solo questo record: un mandato, un immobile o un oggetto. |
 | `record.id` | uuid | sì | Id del record. |
 | `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | sì | Tipo di record. |
