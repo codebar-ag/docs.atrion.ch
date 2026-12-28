@@ -34,5 +34,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Un contatto o una parte può essere titolare di un solo mandato.
 - Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine dell'amministrazione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
 - **Opzione IVA** è il valore predefinito per i nuovi immobili del mandato; l'opzione stessa è tenuta per immobile. **Assoggettato all'IVA** significa che la contabilità del mandato è iscritta nel registro IVA.
-- Con la contabilità di Odoo Enterprise, la ditta del mandato segue questi dati: se il mandato non è assoggettato all'IVA, le sue fatture non contengono l'IVA e non ci sono rendiconti IVA. Altrimenti vale il **Periodo di rendiconto IVA** del mandato, trimestrale salvo altra scelta. Per un mandato attivo lo modifichi con **Modificare i dati di base**.
+- Nella contabilità, la ditta del mandato segue questi dati: se il mandato non è assoggettato all'IVA, le sue fatture non contengono l'IVA e non ci sono rendiconti IVA. Altrimenti vale il **Periodo di rendiconto IVA** del mandato, trimestrale salvo altra scelta. Per un mandato attivo lo modifichi con **Modificare i dati di base**.
 - Come attivare poi il mandato: [Attivare un mandato](mandat-aktivieren.md).

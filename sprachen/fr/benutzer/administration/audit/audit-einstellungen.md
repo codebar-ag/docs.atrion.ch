@@ -8,7 +8,7 @@ Décider de ce que l'audit journalise et de ce qu'il ne journalise pas.
 
 ## Qui peut le faire
 
-Les personnes ayant le droit **Audit : Administration** qui sont aussi **Administrateur des paramètres**. Le compte d'administration a les deux dès le départ. Les **Règles** et la **File d'attente** ne demandent que **Audit : Administration**.
+Les personnes ayant le droit **Audit : Administration**. Seule une personne qui est aussi **Administrateur des paramètres** peut modifier les données d'accès du service d'horodatage ; tant que des données d'accès sont enregistrées, cela vaut aussi pour son adresse. Le compte d'administration a les deux droits dès le départ.
 
 ## Étapes
 
@@ -23,6 +23,7 @@ Les personnes ayant le droit **Audit : Administration** qui sont aussi **Adminis
 ## Remarques
 
 - Chaque modification de ces paramètres est elle-même journalisée comme événement critique.
+- Les mêmes paramètres figurent dans la section **Audit** des paramètres d'Odoo. Là, il vous faut en plus le droit **Administrateur des paramètres**.
 - Plus bas, vous définissez sous **3 Masquage des données sensibles** ce que l'audit rend méconnaissable, et sous **5 Intégrité** le service d'horodatage. Il n'agit qu'une fois que votre partenaire d'hébergement a déposé le certificat du service sur le serveur.
 - Sous **4 Conservation et taille**, vous voyez la taille du journal et sa croissance. Il n'y a pas de délai : les entrées ne sont jamais supprimées.
 - L'audit journalise toujours les modifications des utilisateurs, des droits, des clés, des clients API, des apps connectées et des fournisseurs d'IA, même si **Modifications** est désactivé ou si la personne figure sous **Utilisateurs techniques**.
