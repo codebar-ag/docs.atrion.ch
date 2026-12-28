@@ -24,7 +24,9 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Abdeckung und Links prüfen
+      - name: Tests der Skripte
+        run: python -m unittest discover -s tests
+      - name: Abdeckung, Links und Stand der Übersetzungen prüfen
         run: python scripts/check_docs.py
       - name: Begriffe wie im Produkt
         run: python scripts/begriffe.py

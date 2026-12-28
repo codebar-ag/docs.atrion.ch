@@ -42,6 +42,7 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
 | `scripts/check_docs.py` | Abdeckungsprüfung (CI-Gate) |
+| `scripts/uebersetzungen.py` | Meldet deutsche Seiten, die sich ohne ihre Übersetzungen geändert haben (Regel R15 in `check_docs.py`). Übersetzung nachführen, dann `--geprueft <seite>`: Das hält in `sprachen/stand.json` den Hash der deutschen Seite fest |
 | `scripts/gen_nav.py` | Erzeugt die Navigation in `zensical.toml` (ohne die Reiter in `NUR_LOKAL`; mit `--lokal` zusätzlich `zensical.lokal*.toml` mit allen) |
 | `scripts/abzug.py` | Übernimmt die API-Beschreibung von core (`addons/atrion_api/api/openapi.json`) und liest das Datenmodell aus dem laufenden Code: Wegwerf-Datenbank mit allen Modulen von `../core.atrion.ch` (Docker), danach die beiden nächsten Skripte. Mit `--check` nur vergleichen, mit `--nur-api` nur die API, ohne Docker. Nach jeder Änderung an Modellen, Operationen oder Abhängigkeiten in core laufen lassen |
 | `scripts/gen_datenmodell.py` | Erzeugt `entwickler/datenmodell.md` und die Spalte der Abhängigkeiten in `entwickler/apps.md` aus `datenmodell.json` |
@@ -76,8 +77,9 @@ Die Doku folgt dem Code. In core.atrion.ch liegt der Claude-Code-Skill `atrion-d
 1. In `scripts/capture_screenshots.py` eine Funktion mit `@seite` ergänzen, die die Schritte ausführt und je Schritt `a.bild(...)` aufruft.
 2. Markdown-Datei im passenden Thema anlegen, zum Beispiel `docs/benutzer/im-alltag/finden-und-ordnen/<slug>.md`, und auf der `index.md` des Themas als Karte verlinken. Die Datei enthält Titel, ein Satz Zweck, Abschnitte **Wer darf das**, **Schritte** (nummeriert, unter jedem Schritt der Screenshot) und **Hinweise**. Menünamen so schreiben, wie sie auf dem Screenshot stehen.
 3. Eintrag in `docs/register.yaml` ergänzen (mit `modul:`, wenn die Funktion aus einem bestimmten Modul kommt) und die Seite auf `index.md` des Bereichs verlinken (bestimmt die Reihenfolge im Menü).
-4. `python scripts/gen_nav.py` ausführen.
-5. `python scripts/check_docs.py && zensical build --strict` muss grün sein.
+4. Dieselbe Seite unter `sprachen/en`, `fr` und `it` anlegen und mit `python scripts/uebersetzungen.py --geprueft <seite>` festhalten. Das gilt auch nach jeder Änderung an einer deutschen Seite.
+5. `python scripts/gen_nav.py` ausführen.
+6. `python scripts/check_docs.py && zensical build --strict` muss grün sein.
 
 ## Screenshots neu erzeugen
 

@@ -27,6 +27,8 @@ Prüft:
       overrides/, README.md, LICENSE und scripts/.
   R14 Öffentliche Seiten verlinken keine Seite in einem Reiter, der nur lokal erscheint (NUR_LOKAL in
       sprachen.py): docs.atrion.ch baut diese Seiten nicht, der Link ginge dort ins Leere.
+  R15 Ändert sich eine deutsche Seite, wird jede Übersetzung nachgeführt und als geprüft festgehalten
+      (sprachen/stand.json, siehe uebersetzungen.py).
 """
 import hashlib
 import json
@@ -37,7 +39,8 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt, nur_lokal  # noqa: E402
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, UEBERSETZT, abschnitt, nur_lokal  # noqa: E402
+import uebersetzungen  # noqa: E402
 
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
@@ -225,6 +228,8 @@ funktionen = set()
 for sprache in SPRACHEN:
     if (sprache["docs"] / "index.md").is_file():
         funktionen = pruefen(sprache) if sprache is QUELLE else (pruefen(sprache) or funktionen)
+fehler += [f"R15 {m}" for m in uebersetzungen.pruefen(
+    uebersetzungen.deutsche_seiten(), uebersetzungen.lies(), {s["code"]: s["docs"] for s in UEBERSETZT})]
 if fehler:
     print(f"{len(fehler)} Fehler:")
     for f in fehler:
