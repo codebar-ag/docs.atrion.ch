@@ -45,9 +45,14 @@ Les deux contrôles avec ZEFIX sont désactivés au départ, car ils ont besoin 
 Une facture d'un mandat ne peut être comptabilisée que lorsque son compte bancaire est confirmé. atrion n'en confirme aucun de lui-même : une personne compare l'IBAN avec un document de la banque, par exemple un extrait de compte, et confirme le compte.
 
 1. Ouvrez **Qualité des données › Comptes bancaires des mandats**. Avec le filtre **Pas confirmé**, la liste montre les comptes en suspens des mandats avec **Titulaire**, **IBAN** et **Banque**. Les comptes des locataires et des fournisseurs n'y figurent jamais.
+
+    ![Comptes bancaires des mandats pas confirmés](../../assets/screenshots/mandatskonten/01-liste.png)
+
 2. Comparez chaque IBAN avec le document de la banque. Un clic sur la ligne ouvre le contact à qui appartient le compte.
 3. Cochez les comptes contrôlés et cliquez sur **Confirmer**.
 4. La fenêtre compte les comptes que vous confirmez et les énumère. Ceux qu'elle laisse de côté sont nommés un par un, avec le motif, sous **Ces comptes ne peuvent pas être confirmés**. Cliquez sur **Confirmer les comptes**.
+
+    ![Confirmer deux comptes bancaires](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
 
 Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des paiements. L'audit consigne qui a confirmé, et le constat est réglé. Le contact montre aussi si un compte est confirmé : onglet **Banque**, colonne **Confirmé**.
 
@@ -59,5 +64,7 @@ Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des
 | « … n'est plus utilisé » | Le compte a pris fin. Confirmez le compte valable aujourd'hui. |
 | Constat **Mandat sans compte bancaire propre** | Saisissez le compte sur le contact du mandat, onglet **Banque**. |
 | Constat **Journal de banque du mandat sans compte bancaire** | Choisissez le compte dans le journal de banque. **Vers le journal** dans le constat y mène si vous pouvez administrer la comptabilité. |
+
+![Qui peut confirmer ? nomme les personnes qui ont le droit](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
 atrion ne contrôle pas encore les mandats en brouillon. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`. Pour confirmer, vous envoyez l'`iban` que vous avez comparé avec le document de la banque.

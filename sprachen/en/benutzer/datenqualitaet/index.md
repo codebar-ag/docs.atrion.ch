@@ -45,9 +45,14 @@ The two checks with ZEFIX are switched off at the start because they need access
 An invoice of a mandate can be posted only once its bank account is confirmed. atrion confirms none by itself: a person compares the IBAN with a document of the bank, for example an account statement, and confirms the account.
 
 1. Open **Data Checks › Bank accounts of the mandates**. With the filter **Not confirmed**, the list shows the open accounts of the mandates with **Holder**, **IBAN** and **Bank**. Accounts of tenants and suppliers are never in it.
+
+    ![Unconfirmed bank accounts of the mandates](../../assets/screenshots/mandatskonten/01-liste.png)
+
 2. Compare every IBAN with the document of the bank. A click on the row opens the contact that holds the account.
 3. Tick the accounts you have checked and click **Confirm**.
 4. The dialog counts the accounts you confirm and lists them. Accounts it leaves out are named one by one with the reason under **These accounts cannot be confirmed**. Click **Confirm accounts**.
+
+    ![Confirming two bank accounts](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
 
 From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done. The contact also shows whether an account is confirmed: tab **Bank**, column **Confirmed**.
 
@@ -59,5 +64,7 @@ From then on the accounts may stand on the invoices of the mandates, and payment
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |
 | Finding **Mandate without a bank account of its own** | Enter the account on the contact of the mandate, tab **Bank**. |
 | Finding **Bank journal of the mandate without a bank account** | Choose the account in the bank journal. **Go to journal** in the finding leads there if you may administer accounting. |
+
+![Who can confirm? names the people with the right](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
 atrion does not check mandates in draft yet. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`. When confirming, you send the `iban` you compared with the document of the bank.

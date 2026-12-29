@@ -64,11 +64,13 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 
 - **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota** come frazione, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per 1/12. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
-- **Correggi**: quota, date e **Ci abita** di una registrazione errata, con una **Nota di correzione** per lo storico.
+- **Correggi**: quota, date e **Ci abita** di una registrazione errata. In **Perché si corregge?** indichi il motivo per lo storico.
 
 ![Proprietari di un oggetto con quote in frazioni](../../../assets/screenshots/eigentum/02-objekt.png)
 
 ![Cambiare proprietario](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
+![Correggere la proprietà di un oggetto](../../../assets/screenshots/eigentum/04-korrigieren.png)
 
 I proprietari degli oggetti non vengono mai cancellati, salvo con un immobile cancellato come registrazione errata. Trovi tutti i proprietari in **PPP › Proprietari**, con i filtri **Mandati scelti**, **Valido oggi** e **Ci abita**. **PPP › Immobili** mostra tutti gli immobili in PPP con la somma delle quote di valore e il numero di oggetti senza proprietario; ciò che manca ancora è in giallo.
 
@@ -153,11 +155,18 @@ Se non gestisci più un immobile, per esempio dopo una vendita, lo termini. I co
 1. Apri l'immobile in **Amministrazione › Patrimonio immobiliare › Immobili** e fai clic su **Termina**.
 2. Inserisci l'ultimo giorno in **Fine della gestione** e il **Motivo**.
 3. Se dei contratti durano più a lungo, la finestra li elenca in **Contratti che continuano** e indica quante garanzie vanno anch'esse consegnate. Metti la spunta a **Consegnare alla prossima amministrazione**.
+
+    ![Terminare un immobile in un giorno futuro](../../../assets/screenshots/liegenschaft-beenden/01-dialog.png)
+
 4. Fai clic su **Termina**.
 
 Fino all'ultimo giorno compreso gestisci l'immobile come al solito: resta **Attivo** o in **Bozza**, e puoi disdire contratti, inserirne di nuovi e adeguare le pigioni. atrion rifiuta solo ciò che inizia dopo quel giorno. La notte seguente atrion termina l'immobile da sé. Un giorno già passato lo termina subito. Se la data cambia, fai di nuovo clic su **Termina** e inserisci quella nuova.
 
+![Immobile con la fine registrata e il pulsante Annullare la fine](../../../assets/screenshots/liegenschaft-beenden/02-ende-erfasst.png)
+
 **Amministrazione › Patrimonio immobiliare › Immobili** mostra gli immobili che terminano presto con il filtro **Fine registrata**.
+
+![Immobili con il filtro Fine registrata](../../../assets/screenshots/liegenschaft-beenden/03-filter.png)
 
 Ecco cosa succede con la fine:
 
@@ -170,6 +179,8 @@ Ecco cosa succede con la fine:
 | Pigioni teoriche valide solo più tardi | atrion le archivia. |
 
 **Amministrazione › Contratti di locazione › Contratti di locazione** mostra tutti i contratti consegnati con il filtro **Gestione consegnata**, anche quelli archiviati.
+
+![Contratto con lo stato Gestione consegnata](../../../assets/screenshots/liegenschaft-beenden/04-uebergeben.png)
 
 **La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. È possibile prima dell'ultimo giorno e dopo. Proprietà, occupazione, sfitti previsti, pigioni teoriche e contratti consegnati continuano come prima; ciò che hai corretto nel frattempo resta corretto, e un oggetto archiviato nel frattempo resta archiviato.
 

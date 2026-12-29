@@ -34,5 +34,10 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - All'inizio ogni immobile ha bisogno di una polizza assicurativa e di un estratto del registro fondiario.
 - Passato il termine, atrion ricorda la richiesta al contatto una volta.
 - Il contatto può caricare più file con lo stesso link, per esempio ogni pagina da sola. atrion li archivia tutti nel record per cui hai fatto la richiesta; li vede solo chi vede il mandato. Il contatto non può scegliere un altro record.
+
+    ![Pagina dietro il link dell'e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
+
+    ![Conferma dopo il caricamento](../../../assets/screenshots/fehlende-dokumente/06-hochgeladen.png)
+
 - Quando un documento scade, una persona dei team del mandato o della sua amministrazione riceve un compito: prima l'addetto, poi il responsabile, poi gli altri membri.
 - Tramite l'interfaccia: `document_missing` e `document_request`.

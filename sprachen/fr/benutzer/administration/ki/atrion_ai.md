@@ -39,6 +39,8 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 
 **Vérifier un fournisseur.** Cliquez sur **Vérifier** sur le fournisseur. L'onglet **Vérifier** dit en une phrase ce qui se passe et ce que vous faites ; en dessous, **Réponse du fournisseur** montre ce qu'il a écrit lui-même, le plus souvent en anglais.
 
+![Onglet Vérifier avec la réponse du fournisseur](../../../assets/screenshots/atrion_ai/01-pruefen.png)
+
 | Message | Ce que vous faites |
 |---|---|
 | « Le fournisseur refuse la clé. » | Définissez une clé valable avec **Remplacer la clé**. S'il n'y en a pas encore, le bouton s'appelle **Définir la clé**. |
@@ -49,7 +51,11 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 
 **Autorisation pour les données personnelles.** **Peut recevoir des données personnelles** vaut pour l'adresse pour laquelle vous l'avez accordée. Si vous saisissez l'adresse d'un autre serveur ou une autre interface, atrion avertit : l'enregistrement met fin à l'autorisation et désactive les utilisations qui en ont besoin. La clé aussi n'appartient qu'à son serveur. Accordez à nouveau l'autorisation lorsqu'un contrat de sous-traitance couvre la nouvelle adresse, puis réactivez les utilisations.
 
+![Avertissement pour une nouvelle adresse](../../../assets/screenshots/atrion_ai/02-neue-adresse.png)
+
 **Pour toutes les utilisations adaptées.** **Utiliser pour toutes les utilisations adaptées** choisit le fournisseur pour chaque utilisation qui n'en a pas encore et qui lui convient. Le message nomme les utilisations qui l'ont maintenant et celles qui n'ont pas été retenues, chacune avec le motif. Une utilisation avec des données personnelles n'est pas retenue tant que le fournisseur ne peut pas en recevoir.
+
+![Message après Utiliser pour toutes les utilisations adaptées](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
 Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilisation, utilisateur, source, statut ou mois ; la liste affiche les totaux des jetons d'entrée et de sortie, le prix du fournisseur, la majoration et les coûts en CHF. Le filtre **Erreurs** trouve les appels auxquels le fournisseur n'a pas répondu. Un clic sur un appel ouvre ses détails avec les onglets **Erreur**, **Question** et **Réponse**. Sur un fournisseur et sur une utilisation, le bouton **Consommation de jetons** mène directement à leurs appels.
 

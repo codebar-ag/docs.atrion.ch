@@ -39,6 +39,8 @@ You set a new OpenAI key, for example when the old one has expired, under **AI â
 
 **Checking a provider.** Click **Check** on the provider. The **Check** tab says in one sentence what is wrong and what you do; below it, **Answer of the provider** shows what the provider itself wrote, usually in English.
 
+![Check tab with the answer of the provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
+
 | Message | What you do |
 |---|---|
 | "The provider refuses the key." | Set a valid one with **Replace key**. If none is stored yet, the button is called **Set key**. |
@@ -49,7 +51,11 @@ You set a new OpenAI key, for example when the old one has expired, under **AI â
 
 **Release for personal data.** **May receive personal data** holds for the address you gave it for. If you enter the address of another server or another interface, atrion warns you: saving ends the release and switches off the uses that need it. The key belongs to its server too. Give the release again when a data processing agreement covers the new address, and switch the uses on again.
 
+![Warning for a new address](../../../assets/screenshots/atrion_ai/02-neue-adresse.png)
+
 **For all fitting uses.** **Use for all fitting uses** chooses the provider for every use that has none yet and that fits it. The message names the uses that now have it and the ones left out, each with the reason. A use with personal data is left out as long as the provider may not receive any.
+
+![Message after Use for all fitting uses](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
 In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens, the provider's price, the markup and the costs in CHF. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
 

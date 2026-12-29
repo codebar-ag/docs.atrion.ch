@@ -39,7 +39,11 @@ Ist jemand doppelt erfasst, macht ein **atrion Administrator** aus zwei oder dre
 1. Öffne **Verwaltung › Kontakte › Kontakte**, wähle die Kontakte mit den Kästchen links aus und klicke oben **Zusammenführen**.
 2. Wähle unter **Kontakt, der bleibt** den richtigen und klicke **Zusammenführen**. Die anderen werden gelöscht.
 
+    ![Zwei Kontakte zusammenführen](../../../assets/screenshots/kontakt-pflegen/04-zusammenfuehren.png)
+
 - Mitgliedschaften, Adressen, Bankkonten, Mandate, Verlauf und Importkennung gehen auf den Kontakt über, der bleibt. Telefon, E-Mail und Website der anderen bleiben als Einträge unter **Weitere Kommunikation** erhalten.
 - Ein Bankkonto, das von einem gelöschten Kontakt kommt, ist danach nicht mehr bestätigt. Vergleiche die IBAN und [bestätige es neu](../../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen). Bestreitungsvermerke bleiben alle erhalten.
-- Der Reiter **Zusammengeführt** nennt Nummer, Name und Importkennung der früheren Kontakte. Ein atrion Administrator sieht dort auch die **Frühere Datenbank-ID**, mit der das Audit und die Aufrufe eines KI-Providers sie weiterhin nennen; über die Schnittstelle heisst sie `former_id`. So finden eine Auskunft und eine Löschung auch, was unter dem früheren Kontakt steht.
+- Im Reiter **Verlauf** nennt der zugeklappte Abschnitt **Zusammengeführt** Nummer, Name und Importkennung der früheren Kontakte. Ein atrion Administrator sieht dort auch die **Frühere Datenbank-ID**, mit der das Audit und die Aufrufe eines KI-Providers sie weiterhin nennen; über die Schnittstelle heisst sie `former_id`. So finden eine Auskunft und eine Löschung auch, was unter dem früheren Kontakt steht.
 - atrion lehnt ab, wenn es nicht derselbe sein kann, zum Beispiel bei einer Person und einer Firma. Auch nicht zusammenführen lassen sich ein anonymisierter Kontakt und zwei Kontakte, die miteinander zu tun haben: eine Beziehung zueinander, gleichzeitig Mitglied derselben Partei, oder der eine bürgt für den anderen. atrion nennt den Grund.
+
+![Der frühere Kontakt im Reiter Verlauf](../../../assets/screenshots/kontakt-pflegen/05-zusammengefuehrt.png)

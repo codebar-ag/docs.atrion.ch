@@ -27,4 +27,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.
 - Si le nom et la localité, la date de naissance ou l'IDE correspondent à un contact existant, le formulaire avertit et le nomme, en haut et à l'endroit même où vous saisissez le nom. S'il s'agit du même, ouvrez-le au lieu d'en créer un second. Si vous enregistrez malgré tout, l'audit le consigne.
+
+    ![Avertissement : ce contact existe déjà](../../../assets/screenshots/kontakt-anlegen/03-doppelt.png)
+
 - Un NPA en Suisse ou au Liechtenstein a 4 chiffres, dans les autres pays au plus 10 lettres et chiffres. La rue, le complément d'adresse, la localité et c/o ont chacun au plus 128 caractères. Si c'est plus long, atrion n'enregistre pas et nomme le champ. La même règle vaut pour les immeubles et les bâtiments, et par l'interface.

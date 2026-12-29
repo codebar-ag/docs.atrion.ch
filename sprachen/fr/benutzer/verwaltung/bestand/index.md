@@ -64,11 +64,13 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 - **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part** sous forme de fraction, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à 1/12. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
-- **Corriger** : part, dates et **Y habite** d'une saisie erronée, avec une **Note de correction** pour l'historique.
+- **Corriger** : part, dates et **Y habite** d'une saisie erronée. Sous **Pourquoi corriger ?**, vous indiquez le motif pour l'historique.
 
 ![Propriétaires d'un objet avec leurs parts en fractions](../../../assets/screenshots/eigentum/02-objekt.png)
 
 ![Changer de propriétaire](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
+![Corriger la propriété d'un objet](../../../assets/screenshots/eigentum/04-korrigieren.png)
 
 Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **PPE › Propriétaires**, avec les filtres **Mandats choisis**, **Valable aujourd'hui** et **Y habite**. **PPE › Immeubles** affiche tous les immeubles en PPE avec la somme des quotes-parts et le nombre d'objets sans propriétaire ; ce qui manque encore est en jaune.
 
@@ -153,11 +155,18 @@ Si vous ne gérez plus un immeuble, par exemple après une vente, vous le termin
 1. Ouvrez l'immeuble sous **Gérance › Parc immobilier › Immeubles** et cliquez sur **Terminer**.
 2. Saisissez le dernier jour sous **Fin de la gestion**, ainsi que le **Motif**.
 3. Si des baux durent plus longtemps, la fenêtre les nomme sous **Baux qui continuent** et indique combien de garanties sont aussi à remettre. Cochez **Remettre à la prochaine gérance**.
+
+    ![Terminer un immeuble à une date à venir](../../../assets/screenshots/liegenschaft-beenden/01-dialog.png)
+
 4. Cliquez sur **Terminer**.
 
 Jusqu'au dernier jour inclus, vous gérez l'immeuble comme d'habitude : il reste **Actif** ou en **Brouillon**, et vous pouvez résilier des baux, en saisir de nouveaux et adapter des loyers. atrion refuse seulement ce qui commence après ce jour. La nuit suivante, atrion termine l'immeuble de lui-même. Un jour déjà passé le termine immédiatement. Si la date change, cliquez de nouveau sur **Terminer** et saisissez la nouvelle.
 
+![Immeuble avec une fin enregistrée et le bouton Annuler la fin](../../../assets/screenshots/liegenschaft-beenden/02-ende-erfasst.png)
+
 **Gérance › Parc immobilier › Immeubles** montre les immeubles qui se terminent bientôt avec le filtre **Fin enregistrée**.
+
+![Immeubles avec le filtre Fin enregistrée](../../../assets/screenshots/liegenschaft-beenden/03-filter.png)
 
 Voici ce qui se passe à la fin :
 
@@ -170,6 +179,8 @@ Voici ce qui se passe à la fin :
 | Loyers théoriques valables seulement plus tard | atrion les archive. |
 
 **Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gestion remise**, y compris ceux qui sont archivés.
+
+![Bail avec le statut Gestion remise](../../../assets/screenshots/liegenschaft-beenden/04-uebergeben.png)
 
 **La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. C'est possible avant le dernier jour et après. La propriété, l'occupation, les vacances prévues, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé, et un objet archivé depuis reste archivé.
 
