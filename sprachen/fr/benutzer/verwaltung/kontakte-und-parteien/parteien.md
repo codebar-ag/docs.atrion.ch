@@ -28,7 +28,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 - La liste **Parties** s'ouvre avec le filtre **Mandats choisis** : elle ne montre que les parties des mandats choisis dans le sélecteur de sociétés en haut à droite : les parties titulaires de l'un de ces mandats ou propriétaires de l'un de ses immeubles ou de l'un de leurs objets en propriété par étages (propriété qui n'a pas pris fin), ainsi que les locataires et cautions de ses baux. Si seule la société de gérance est choisie en haut à droite, ou si toutes les entrées sont cochées, la liste s'ouvre sans filtre et montre toutes les parties. Si une nouvelle partie manque dans la liste, retirez le filtre dans la recherche avec **×**.
 - Les anciens membres restent dans la liste en gris, avec la date et le motif de leur départ.
-- atrion compose le nom et la formule d'appel d'une communauté à partir de ses membres.
+- atrion forme lui-même le nom d'une communauté tant que vous ne lui donnez pas de [nom propre](partei-anlegen.md#remarques). Il compose la formule d'appel à partir de ses membres.
 - Le rôle apparaît selon le sexe du membre lorsque la langue a deux formes ; sans indication, sous la forme neutre.
 - Vous ajoutez des membres avec **Ajouter un membre**. Vous corrigez une affiliation mal saisie avec le crayon **Corriger** dans sa ligne et une note. Si **Membre depuis** est vide, personne ne sait depuis quand quelqu'un en fait partie ; vous complétez ou videz la date de la même façon.
 - Chaque partie garde au moins un membre, une communauté aussi. Lorsqu'un membre change, choisissez le nouveau membre sous **Successeur** en mettant fin à l'affiliation : il reprend rôle et part dès le lendemain. Une partie qui n'existe plus est archivée avec ses membres.

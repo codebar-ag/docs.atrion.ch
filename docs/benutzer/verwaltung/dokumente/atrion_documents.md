@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.1
-quelle: c1411919
+quelle: 9c678c17
 description: "atrion Dokumente: Dokumente der Mandate ablegen, überall wiederfinden und aus eigenen Vorlagen als PDF erzeugen."
 ---
 

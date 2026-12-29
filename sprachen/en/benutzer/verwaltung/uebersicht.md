@@ -24,7 +24,7 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
     ![Filtered by management unit and name](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Click a mandate. A dialog shows its properties, each with number, name, postcode and place, property type and the number of its units.
+4. Click a mandate. A dialog shows its properties, each with number, name, postcode and city, property type and the number of its units.
 
     ![The properties of a mandate in the dialog](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 

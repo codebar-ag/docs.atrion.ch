@@ -33,7 +33,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - The list opens with the filter **Chosen mandates** and shows the mandates chosen in the company switcher at the top right; with none chosen, all.
 - At the start every property needs an insurance policy and a land register extract.
 - When the deadline has passed, atrion reminds the contact once.
-- The contact can upload several files through the same link, for example each page on its own. atrion files all of them at the record you asked for; only people who see the mandate see them. The contact cannot choose another record.
+- The page behind the link names the management unit that asks and the document it needs. The contact can upload several files through the same link, for example each page on its own. atrion files all of them at the record you asked for; only people who see the mandate see them. The contact cannot choose another record.
 
     ![Page behind the link in the e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
 

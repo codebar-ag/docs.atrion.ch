@@ -1,7 +1,7 @@
 ---
 modul: atrion_settings
 version: 20.0.1.0.0
-quelle: c1411919
+quelle: 9c678c17
 description: "Les paramètres d'atrion : une liste avec valeur par défaut, valeur pour toute l'instance et, là où c'est prévu, une valeur propre par mandat."
 ---
 

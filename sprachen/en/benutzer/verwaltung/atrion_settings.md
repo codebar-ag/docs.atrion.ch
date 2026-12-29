@@ -1,7 +1,7 @@
 ---
 modul: atrion_settings
 version: 20.0.1.0.0
-quelle: c1411919
+quelle: 9c678c17
 description: "The settings of atrion: one list with a default, a value for the whole instance and, where allowed, an own value per mandate."
 ---
 

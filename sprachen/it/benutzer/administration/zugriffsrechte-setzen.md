@@ -12,7 +12,7 @@ Solo l'amministrazione, cioè le persone con il ruolo **Amministratore**.
 
 ## Passaggi
 
-1. Apri **Impostazioni › Utenti e aziende › Utenti** e la persona. Nella scheda **Diritti di accesso** scegli sotto **Ruolo** il livello desiderato, **Utente** o **Amministratore**, e adatta sotto i diritti per ambito.
+1. Apri **Impostazioni › Utenti e aziende › Utenti** e la persona. Nella scheda **Diritti di accesso** scegli sotto **Ruolo** **Limitato**, **Utente** o **Amministratore** e adatta sotto i diritti per ambito.
 
     ![Apri Impostazioni › Utenti e aziende › Utenti e la persona](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 

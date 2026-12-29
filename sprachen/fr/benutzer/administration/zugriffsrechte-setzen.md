@@ -12,7 +12,7 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
 ## Étapes
 
-1. Ouvrez **Paramètres › Utilisateurs & Sociétés › Utilisateurs** et la personne. Dans l'onglet **Droits d'accès**, choisissez sous **Rôle** le niveau souhaité, **Utilisateur** ou **Administrateur**, et adaptez en dessous les droits par domaine.
+1. Ouvrez **Paramètres › Utilisateurs & Sociétés › Utilisateurs** et la personne. Dans l'onglet **Droits d'accès**, choisissez sous **Rôle** **Restreint**, **Utilisateur** ou **Administrateur** et adaptez en dessous les droits par domaine.
 
     ![Ouvrez Paramètres › Utilisateurs & Sociétés › Utilisateurs et la personne](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 

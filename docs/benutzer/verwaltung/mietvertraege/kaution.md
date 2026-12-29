@@ -16,17 +16,18 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
     ![Kaution hinzufügen](../../../assets/screenshots/kaution/01-vereinbart.png)
 
-2. Ist das Geld da, klickst du auf **Zahlung eintragen** und trägst Datum und Betrag ein. Der Status wechselt auf **Teilweise geleistet** oder **Geleistet**.
+2. Ist das Geld da, klickst du in der Zeile auf das Symbol **Zahlung eintragen** und trägst Datum und Betrag ein. Der Status wechselt auf **Teilweise geleistet** oder **Geleistet**.
 
     ![Zahlung einer Kaution eintragen](../../../assets/screenshots/kaution/02-zahlung.png)
 
-3. Nach dem Auszug klickst du auf **Kaution freigeben** und teilst die Kaution auf Mietpartei und Vermieterschaft auf. Beides zusammen ergibt den geleisteten Betrag.
+3. Nach dem Auszug klickst du in der Zeile auf das Symbol **Kaution freigeben** und teilst die Kaution auf Mietpartei und Vermieterschaft auf. Beides zusammen ergibt den geleisteten Betrag.
 
     ![Kaution freigeben](../../../assets/screenshots/kaution/03-freigeben.png)
 
 ## Hinweise
 
 - Es gibt fünf Arten: Barkaution, Kautionskonto, Bankgarantie, Kautionsversicherung und Anteilschein.
+- Den Namen eines Symbols siehst du, wenn du mit der Maus darauf zeigst. Bank oder Versicherung und das Datum der Zahlung blendest du mit dem Symbol rechts im Kopf der Liste ein.
 - Bei Wohnräumen sind höchstens drei Monatszinse erlaubt (Art. 257e OR). atrion rechnet mit dem Bruttomietzins und lehnt mehr ab, solange kein Grund erfasst ist.
 - Ist eine Kaution schon höher, zum Beispiel aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen, erfasst du sie, wie sie ist. Liegt der Betrag über dem Höchstbetrag, erscheint im Dialog das Feld **Grund über dem Höchstbetrag**: Nenne dort, warum. Für eine neue Vereinbarung ist das Feld nicht gedacht. Der Grund steht danach an der Kaution und in ihrem Verlauf, und die App [Datenqualität](../../datenqualitaet/index.md) meldet den Vertrag nicht mehr. Ohne Grund steht er dort unter **Höchstbetrag der Kaution**.
 

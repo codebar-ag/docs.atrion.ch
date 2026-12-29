@@ -33,7 +33,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - L'elenco si apre con il filtro **Mandati scelti** e mostra i mandati scelti nel selettore delle società in alto a destra; senza scelta, tutti.
 - All'inizio ogni immobile ha bisogno di una polizza assicurativa e di un estratto del registro fondiario.
 - Passato il termine, atrion ricorda la richiesta al contatto una volta.
-- Il contatto può caricare più file con lo stesso link, per esempio ogni pagina da sola. atrion li archivia tutti nel record per cui hai fatto la richiesta; li vede solo chi vede il mandato. Il contatto non può scegliere un altro record.
+- La pagina dietro il link indica l'amministrazione che fa la richiesta e il documento desiderato. Il contatto può caricare più file con lo stesso link, per esempio ogni pagina da sola. atrion li archivia tutti nel record per cui hai fatto la richiesta; li vede solo chi vede il mandato. Il contatto non può scegliere un altro record.
 
     ![Pagina dietro il link dell'e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
 

@@ -36,5 +36,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Si la fin du mandat est déjà fixée, saisissez la **Fin de la gestion** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
 - **Option TVA** est la valeur par défaut pour les nouveaux immeubles du mandat ; l'option elle-même est tenue par immeuble. **Assujetti à la TVA** signifie que la comptabilité du mandat est inscrite au registre de la TVA.
 - Dans la comptabilité, l'entreprise du mandat suit ces indications : si le mandat n'est pas assujetti à la TVA, ses factures ne comportent pas de TVA et il n'y a pas de décomptes TVA. Sinon, la **Période de décompte TVA** du mandat s'applique, trimestrielle sauf autre choix. Pour un mandat actif, vous la modifiez avec **Modifier les données de base**.
+- Si le titulaire habite à l'étranger, son adresse garde son pays. La comptabilité du mandat est tout de même suisse, en CHF et avec le plan comptable suisse.
 - Un **atrion Administrator** supprime un mandat saisi par erreur avec **Supprimer la saisie erronée**, tant qu'il est à l'état de brouillon et n'a ni immeubles ni documents. Son entreprise est conservée, archivée.
 - Comment activer ensuite le mandat : [Activer un mandat](mandat-aktivieren.md).

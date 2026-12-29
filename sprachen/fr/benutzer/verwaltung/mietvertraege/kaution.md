@@ -16,17 +16,18 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
     ![Ajouter une garantie de loyer](../../../assets/screenshots/kaution/01-vereinbart.png)
 
-2. Quand l'argent est arrivé, cliquez sur **Saisir un paiement** et indiquez la date et le montant. Le statut passe à **Partiellement fournie** ou **Fournie**.
+2. Quand l'argent est arrivé, cliquez dans la ligne sur l'icône **Saisir un paiement** et indiquez la date et le montant. Le statut passe à **Partiellement fournie** ou **Fournie**.
 
     ![Saisir le paiement d'une garantie](../../../assets/screenshots/kaution/02-zahlung.png)
 
-3. Après le départ, cliquez sur **Libérer la garantie** et répartissez la garantie entre le locataire et le bailleur. Les deux ensemble donnent le montant fourni.
+3. Après le départ, cliquez dans la ligne sur l'icône **Libérer la garantie** et répartissez la garantie entre le locataire et le bailleur. Les deux ensemble donnent le montant fourni.
 
     ![Libérer une garantie](../../../assets/screenshots/kaution/03-freigeben.png)
 
 ## Remarques
 
 - Il existe cinq genres : garantie en espèces, compte de garantie, garantie bancaire, assurance de garantie et part sociale.
+- Le nom d'une icône s'affiche quand vous passez la souris dessus. L'icône à droite dans l'en-tête de la liste affiche la banque ou l'assurance et la date du paiement.
 - Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage tant qu'aucun motif n'est saisi.
 - Si une garantie est déjà plus élevée, par exemple selon un accord antérieur ou reprise avec l'immeuble, saisissez-la telle quelle. Au-dessus du maximum, la fenêtre affiche le champ **Motif du dépassement du maximum** : indiquez-y pourquoi. Ce champ n'est pas prévu pour un nouvel accord. Le motif figure ensuite sur la garantie et dans son historique, et l'app [Qualité des données](../../datenqualitaet/index.md) ne signale plus le bail. Sans motif, il y figure sous **Montant maximal de la garantie**.
 

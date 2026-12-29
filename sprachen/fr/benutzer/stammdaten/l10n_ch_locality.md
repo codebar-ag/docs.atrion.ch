@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
 version: 20.0.1.30.0
-quelle: e96a4eb
+quelle: c82955d
 description: "Localités et communes : numéros postaux, communes, districts, cantons et rues officiels de Suisse dans atrion, tenus à jour."
 ---
 

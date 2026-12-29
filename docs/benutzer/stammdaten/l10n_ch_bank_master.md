@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.30.0
-quelle: e96a4eb
+quelle: c82955d
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 
@@ -13,7 +13,7 @@ Alle Banken und Finanzinstitute der Schweiz und von Liechtenstein aus dem Banken
 
 Jede Schweizer und Liechtensteiner IBAN enthält an der 5. bis 9. Stelle die Nummer ihrer Bank, die IID (früher Bankenclearing-Nummer). Der Bankenstamm von SIX nennt zu jeder IID den Namen, die Adresse, den BIC und die Teilnahme am Zahlungsverkehr. Fusioniert eine Bank, steht die Nachfolgerin darin.
 
-Erfasst du bei einem Kontakt ein Bankkonto mit Schweizer oder Liechtensteiner IBAN, setzt atrion die Bank, ihren Namen, den BIC, die Adresse und die Clearing-Nummer selbst. Ein Hinweis beim Bankkonto zeigt, wenn etwas zu beachten ist:
+Erfasst du bei einem Kontakt ein Bankkonto mit Schweizer oder Liechtensteiner IBAN, setzt atrion die Bank, ihren Namen, den BIC, die Adresse und die Clearing-Nummer selbst. Das Land des Kontos ist das der Bank, auch wenn der Kontakt im Ausland wohnt; trägst du ein anderes Land ein, bleibt es. Ein Hinweis beim Bankkonto zeigt, wenn etwas zu beachten ist:
 
 | Hinweis | Bedeutung |
 |---|---|

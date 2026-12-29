@@ -1,7 +1,7 @@
 ---
 modul: atrion_settings
 version: 20.0.1.0.0
-quelle: c1411919
+quelle: 9c678c17
 description: "Die Einstellungen von atrion: eine Liste mit Standardwert, Wert für die ganze Instanz und, wo vorgesehen, einem eigenen Wert je Mandat."
 ---
 

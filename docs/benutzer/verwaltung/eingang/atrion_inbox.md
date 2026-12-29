@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: c1411919
+quelle: 9c678c17
 description: "atrion Eingang: eingehende Dokumente lesen, erkennen und am richtigen Mandat ablegen, mit klaren Regeln für den Datenschutz."
 ---
 

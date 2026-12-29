@@ -77,6 +77,7 @@ FELDER = {
     'Member until': {'de': 'Mitglied bis', 'fr': "Membre jusqu'au", 'it': 'Membro fino al'},
     'Members': {'de': 'Mitglieder', 'fr': 'Membres', 'it': 'Membri'},
     'Name': {'de': 'Name', 'fr': 'Nom', 'it': 'Nome'},
+    'Name given by hand': {'de': 'Von Hand gesetzter Name', 'fr': 'Nom saisi à la main', 'it': 'Nome inserito a mano'},
     'Name addition': {'de': 'Namenszusatz', 'fr': 'Complément de nom', 'it': 'Complemento del nome'},
     'Name.': {'de': 'Name.', 'fr': 'Nom.', 'it': 'Nome.'},
     'Nationality': {'de': 'Nationalität', 'fr': 'Nationalité', 'it': 'Nazionalità'},

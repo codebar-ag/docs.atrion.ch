@@ -12,7 +12,7 @@ Nur die Administration, also Personen mit der Rolle **Administrator**.
 
 ## Schritte
 
-1. Öffne **Einstellungen › Benutzer & Unternehmen › Benutzer** und die Person. Wähle im Reiter **Zugriffsrechte** unter **Rolle** **Light**, **User** oder **Administrator** und passe darunter die Rechte je Bereich an.
+1. Öffne **Einstellungen › Benutzer & Unternehmen › Benutzer** und die Person. Wähle im Reiter **Zugriffsrechte** unter **Rolle** **Eingeschränkt**, **Benutzer** oder **Administrator** und passe darunter die Rechte je Bereich an.
 
     ![Öffne Einstellungen › Benutzer & Unternehmen › Benutzer und die Person](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 

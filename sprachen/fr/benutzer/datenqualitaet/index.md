@@ -20,7 +20,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Comptes bancaires | **Comptes bancaires des mandats** | Compte du mandat pas encore confirmé ou à un autre nom, mandat sans compte bancaire propre, journal de banque sans compte bancaire. | |
 | Communes et localités | **Adresses postales** | NPA, rue ou numéro inconnu, autre orthographe. | Poste |
 | Communes et localités | **Communes supprimées** | La commune n'existe plus, avec la commune dans laquelle elle a fusionné. | OFS |
-| Communes et localités | **NPA, lieu et canton** | Lieu ou canton ne correspondent pas au NPA, le NPA n'est plus valable. | swisstopo |
+| Communes et localités | **NPA, localité et canton** | Localité ou canton ne correspondent pas au NPA, le NPA n'est plus valable. | swisstopo |
 | Registre du commerce | **Registre du commerce** | Entreprise radiée ou en liquidation, nom, adresse, forme juridique, numéro du registre du commerce ou siège différent. | ZEFIX |
 | Registre du commerce | **Proposition d'IDE** | Entreprises sans IDE pour lesquelles ZEFIX connaît exactement une inscription de ce nom. | ZEFIX |
 | Registre du commerce | **IDE en double** | Entreprises avec le même IDE. | |
