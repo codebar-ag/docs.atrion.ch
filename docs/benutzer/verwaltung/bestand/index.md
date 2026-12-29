@@ -19,7 +19,7 @@ Zu einer Liegenschaft gehören:
 
 ## Gebäude
 
-Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Portfolio › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein neues Gebäude im Reiter **Gebäude** übernimmt die Adresse der Liegenschaft; du änderst nur, was anders ist, etwa die Hausnummer. Ein Gebäude hat Name, Adresse (mit Hausnummerzusatz und Kanton wie die Liegenschaft), die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID eines gespeicherten Gebäudes schreibgeschützt; du änderst sie mit **Stammdaten ändern** und gibst den Grund an. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren. Unter **Bemerkung** im Reiter **Werte** notierst du, was nur ihr intern wissen müsst; sie steht nie im Mietvertrag oder in einem Brief.
+Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Portfolio › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein neues Gebäude im Reiter **Gebäude** übernimmt die Adresse der Liegenschaft; du änderst nur, was anders ist, etwa die Hausnummer. Der Hausnummerzusatz steht dort in der Spalte **Zusatz**. Ein Gebäude hat Name, Adresse (mit Hausnummerzusatz und Kanton wie die Liegenschaft), die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID eines gespeicherten Gebäudes schreibgeschützt; du änderst sie mit **Stammdaten ändern** und gibst den Grund an. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren. Unter **Bemerkung** im Reiter **Werte** notierst du, was nur ihr intern wissen müsst; sie steht nie im Mietvertrag oder in einem Brief.
 
 ## Objekte
 
@@ -97,6 +97,8 @@ Im Reiter **Finanzen** der Liegenschaft hältst du unter **Finanzierung** ihre H
 ## Leerstand und Belegung
 
 Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. Entweder belegt es ein aktiver [Mietvertrag](../mietvertraege/index.md), oder es ist ein **Leerstand** mit Grund: Erstvermietung, Umbau, Leerstand, nicht vermietbar oder Eigennutzung. Beim Anlegen beginnt der erste Leerstand am Beginn der Liegenschaft (im Entwurf) oder heute; der Grund ist «Leerstand», bei einem Neubau wählst du «Erstvermietung». Aktivierst du einen Mietvertrag, endet der Leerstand am Tag vor dem Mietbeginn. Nach dem Vertragsende beginnt er wieder. Du änderst ihn also nur, wo kein Vertrag läuft.
+
+Der Reiter **Belegung** des Objekts zeigt alle Zeiträume, den Grund eines Leerstands in der Spalte **Leerstand**. **Art**, **Befristet bis** und **Dauer (Tage)** blendest du mit dem Symbol rechts im Kopf der Liste ein.
 
 - **Leerstand ändern** im Objekt: ab einem Datum mit neuem Grund, optional befristet bis und frei ab, zum Beispiel «ab 1.4. Umbau bis 30.6.». Der laufende Leerstand endet am Vortag; das Datum darf in der Zukunft liegen.
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.

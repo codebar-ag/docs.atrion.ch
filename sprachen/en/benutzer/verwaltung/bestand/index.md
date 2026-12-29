@@ -19,7 +19,7 @@ A property has:
 
 ## Buildings
 
-Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A new building in the tab **Buildings** takes the address of the property; you only change what differs, such as the house number. A building has a name, an address (with house number suffix and canton like the property), the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID of a saved building are read only; you change them with **Change master data** and give the reason. The last building of a property cannot be archived. Under **Note** in the tab **Values** you write what only you need to know internally; it never stands in the lease or in a letter.
+Every property has at least one building. The first one comes with the property and takes its address; add more in the tab **Buildings** of the property or under **Portfolio › Buildings**, for example one per house number. A new building in the tab **Buildings** takes the address of the property; you only change what differs, such as the house number. The house number suffix is in the column **Suffix** there. A building has a name, an address (with house number suffix and canton like the property), the **EGID** from the federal register of buildings and dwellings (each only once), a group (estate, block), year built, year renovated, floors, insurance value and volume. It has no status of its own: once the property is active, address and EGID of a saved building are read only; you change them with **Change master data** and give the reason. The last building of a property cannot be archived. Under **Note** in the tab **Values** you write what only you need to know internally; it never stands in the lease or in a letter.
 
 ## Units
 
@@ -97,6 +97,8 @@ In the **Finances** tab of the property, under **Financing**, you record its mor
 ## Vacancy and occupancy
 
 From its creation until it is closed, every unit is occupied exactly once every day. Either an active [lease](../mietvertraege/index.md) occupies it, or it is a **vacancy** with a reason: first letting, renovation, vacant, not lettable or own use. The first vacancy starts with the property (in draft) or today; its reason is «vacant», for a new building choose «first letting». When you activate a lease, the vacancy ends on the day before the lease starts. After the end of the lease it begins again. So you change it only where no lease is running.
+
+The tab **Occupancy** of the unit shows all periods, with the reason of a vacancy in the column **Vacancy**. You show **Kind**, **Planned until** and **Duration (days)** with the icon at the right of the list header.
 
 - **Change vacancy** on the unit: from a day with a new reason, optionally planned until and available from, for example «from 1 April renovation until 30 June». The running vacancy ends the day before; the day may lie in the future.
 - **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
