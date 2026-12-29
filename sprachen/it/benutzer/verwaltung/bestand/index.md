@@ -100,7 +100,7 @@ Dalla creazione alla soppressione ogni oggetto è occupato esattamente una volta
 - **Correggi** sull'occupazione: motivo, inizio, previsto fino al e libero dal di un inserimento errato, con una nota per la cronologia. L'occupazione precedente segue il nuovo inizio, non si crea nessun vuoto.
 - **Archiviare** (atrion Administrator): nella finestra **Archivia oggetto**, con il suo ultimo giorno, ieri o prima, e un motivo; confermi di nuovo con **Archiviare**. L'occupazione termina quel giorno; l'oggetto è poi «terminato» e archiviato. Il motivo figura nell'oggetto sotto **Motivo della fine**.
 
-Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», «contratto in preparazione», «affittato», «disdetto», dopo l'archiviazione «terminato»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno, e i suoi oggetti sono «terminati» dal giorno seguente, anche prima di essere archiviati. Il filtro **Terminato** li mostra.
+Nessuno imposta lo **stato** di un oggetto a mano: atrion lo deriva ogni notte dall'occupazione («sfitto», «contratto in preparazione», «affittato», «disdetto», dopo l'archiviazione «terminato»). Gli oggetti sfitti li trovi in **Patrimonio immobiliare › Oggetti** con il filtro **Sfitto**; l'elenco mostra il motivo dello sfitto di ogni oggetto. L'indicatore **Oggetti sfitti** su immobile e mandato conta solo i motivi che contano nel tasso di sfitto (prima locazione e sfitto). Quando l'immobile termina, le occupazioni dei suoi oggetti terminano lo stesso giorno, e i suoi oggetti sono «terminati» dal giorno seguente, anche prima di essere archiviati. Il filtro **Terminato** li mostra. Non comincia un nuovo periodo di sfitto.
 
 ## REA
 
@@ -137,10 +137,42 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
 - **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per ogni persona responsabile dei team del mandato e della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
-- **Terminare**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più.
+- **Termina**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più. Vedi [Terminare un immobile](#terminare-un-immobile).
+- **Annullare la fine**: finché l'immobile terminato non è archiviato.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare l'inserimento errato**: solo in bozza e senza registrazioni, con il conto analitico.
 
 Dallo stato **Attivo**, numero, nome, indirizzo, tipo, EGRID e inizio sono di sola lettura nel modulo. Li modifichi con **Modificare i dati di base** indicando il motivo, che compare poi nella cronologia. Anche REST e MCP lo richiedono, nel campo `reason`. Lo stesso vale per gli edifici (EGID, indirizzo) e gli oggetti (numero, edificio, tipo, utilizzo, EWID, quota di valore) salvati di un immobile attivo; ne aggiungi di nuovi in ogni momento. Per il resto un immobile non si elimina mai, si archivia.
 
-L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `quality_finding_ignore`.
+L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gli strumenti MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end`, `property_reactivate` e `property_archive` oltre a `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, per gli oggetti `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` e `unit_archive` (filtro `at` per una data di riferimento) e per l'occupazione `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` e `occupancy_correct`, per il REA `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` e `quality_finding_ignore`.
+
+## Terminare un immobile
+
+Se non amministri più un immobile, per esempio dopo una vendita, lo termini. I conduttori restano: non disdici i loro contratti, li consegni alla prossima amministrazione. Ti serve il ruolo **atrion Administrator**.
+
+1. Apri l'immobile in **Amministrazione › Patrimonio immobiliare › Immobili** e fai clic su **Termina**.
+2. Inserisci l'ultimo giorno in **Fine dell'amministrazione** e il **Motivo**.
+3. Se dei contratti durano più a lungo, la finestra li elenca in **Contratti che continuano** e indica quante garanzie vanno anch'esse consegnate. Metti la spunta a **Consegnare alla prossima amministrazione**.
+4. Fai clic su **Termina**.
+
+| Cosa | Cosa succede |
+|---|---|
+| Contratti in corso | Da te terminano l'ultimo giorno, senza disdetta, e hanno lo stato **Amministrazione ceduta**. |
+| Contratti in bozza o con inizio successivo | atrion li archivia. |
+| Garanzie locative | Restano registrate. atrion non ti chiede di liberarle, perché passano alla prossima amministrazione. |
+| Oggetti e proprietà | Terminano lo stesso giorno. Non segue alcuno sfitto. |
+| Pigioni teoriche valide solo più tardi | atrion le archivia. |
+
+**Amministrazione › Contratti di locazione › Contratti di locazione** mostra tutti i contratti ceduti con il filtro **Amministrazione ceduta**, anche quelli archiviati.
+
+**La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. Proprietà, occupazione, pigioni teoriche e contratti ceduti continuano come prima; ciò che hai corretto nel frattempo resta corretto.
+
+**Se atrion rifiuta**
+
+| Messaggio | Cosa fai |
+|---|---|
+| «Alcuni contratti non terminano entro il …» | Metti la spunta a **Consegnare alla prossima amministrazione**, oppure disdici prima i contratti che devono davvero finire. |
+| «Il contratto … è ceduto con l'amministrazione di …» | Un contratto ceduto non si può disdire. Annulla prima la fine dell'immobile. |
+| «Il mandato … non è attivo», quando annulli la fine | Revoca prima la disdetta del mandato. |
+
+Se finisce tutto il mandato, termini i suoi immobili in una volta: [Disdire un mandato](../mandate/mandat-kuendigen.md).

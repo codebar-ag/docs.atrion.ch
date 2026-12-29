@@ -28,6 +28,7 @@ L'app est fournie avec [atrion](../atrion.md), vous ne l'installez pas séparém
 | [Garantie de loyer](kaution.md) | Onglet **Garantie de loyer** du bail, **Gérance › Baux › Garanties de loyer** |
 | [Option TVA](mwst-option.md) | Onglet **Conditions** du bail, onglet **Finances** de l'immeuble |
 | [Résilier un bail](mietvertrag-kuendigen.md) | Bouton **Résilier** du bail |
+| [Remettre les baux à la prochaine gérance](../bestand/index.md#terminer-un-immeuble) | En terminant l'immeuble ou le mandat, filtre **Gérance remise** |
 | [État locatif](mieterspiegel.md) | **Gérance › Baux › État locatif**, bouton sur le mandat et l'immeuble |
 | [Imprimer un bail](mietvertrag-drucken.md) | Bouton **Imprimer le bail** du bail |
 
@@ -49,4 +50,5 @@ Qui voit un mandat voit ses baux.
 | Changer de locataire, tenir les cautionnements | oui | oui |
 | Supprimer un brouillon saisi soi-même | oui | oui |
 | Corriger un loyer, un changement de locataire ou un cautionnement, avec une note | oui | oui |
+| Remettre des baux à la prochaine gérance | non | oui |
 | Archiver les baux, supprimer une saisie erronée | non | oui |

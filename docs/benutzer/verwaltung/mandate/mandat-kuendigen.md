@@ -26,6 +26,8 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Mit **Kündigung zurücknehmen** setzt du ein gekündigtes Mandat wieder auf **Aktiv**. Ende und Grund werden dabei entfernt.
+- Verwaltest du noch Liegenschaften des Mandats, nennt sie der Dialog unter **Noch verwaltet**. Setze **Liegenschaften mit dem Mandat beenden**, dann enden sie am selben Tag. Laufen Mietverträge weiter, setzt du danach auch **An die nächste Verwaltung übergeben**. Was mit Mietverträgen und Kautionen geschieht, steht unter [Liegenschaft beenden](../bestand/index.md#liegenschaft-beenden).
+- Lehnt atrion ab mit «Liegenschaften des Mandats … werden noch verwaltet», fehlt dieses Häkchen. Du kannst die Liegenschaften auch zuerst einzeln beenden.
+- Mit **Kündigung zurücknehmen** setzt du ein gekündigtes Mandat wieder auf **Aktiv**. Ende und Grund werden dabei entfernt. Die Liegenschaften, die mit dem Mandat endeten, kommen mit ihren Mietverträgen zurück; eine, die schon vorher endete, bleibt beendet.
 - Die Kündigungsgründe pflegst du unter **Stammdaten › Mandate › Kündigungsgründe**.
 - Mit dem Filter **Gekündigt per < 90 Tage** in der Mandatsliste siehst du, welche Mandate bald enden.

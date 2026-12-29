@@ -31,6 +31,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Eine Fehle
 ## Hinweise
 
 - An einem Tag gilt höchstens ein Soll-Mietzins. Frühere bleiben erhalten.
+- Endet die Liegenschaft oder das Objekt, archiviert atrion die Soll-Mietzinse, die erst danach gelten würden.
 - Einen falschen Betrag oder Tag änderst du im Soll-Mietzins mit **Korrigieren** und nennst den Grund. Ein Rabatt ist ein positiver Betrag und wird abgezogen.
 - Ohne Fläche bleibt der Preis pro m² leer.
 - Pro Durchgang erfasst du bis zu 500 Objekte. Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**; dafür brauchst du in Odoo das Recht zum Exportieren.

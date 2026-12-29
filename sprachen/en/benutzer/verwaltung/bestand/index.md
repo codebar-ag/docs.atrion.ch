@@ -100,7 +100,7 @@ From its creation until it is closed, every unit is occupied exactly once every 
 - **Correct** on the occupancy: reason, start, planned until and available from of a wrong entry, with a note for the history. The previous occupancy follows the new start, no gap appears.
 - **Archive** (atrion Administrator): in the dialog **Archive unit**, with its last day, yesterday or earlier, and a reason; you confirm with **Archive** again. The occupancy ends that day; the unit is then «ended» and archived. The reason shows on the unit under **End reason**.
 
-Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», «lease in preparation», «let», «notice given», after archiving «ended»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day, and its units are «ended» from the next day, also before they are archived. The filter **Ended** shows them.
+Nobody sets the **status** of a unit by hand: atrion derives it every night from the occupancy («vacant», «lease in preparation», «let», «notice given», after archiving «ended»). You find the vacant units under **Portfolio › Units** with the filter **Vacant**; the list shows the vacancy reason of each unit. The key figure **Vacant units** on property and mandate counts only reasons that count in the vacancy rate (first letting and vacant). When the property ends, the occupancies of its units end on the same day, and its units are «ended» from the next day, also before they are archived. The filter **Ended** shows them. No new vacancy begins.
 
 ## GWR
 
@@ -137,10 +137,42 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
 - **Ask for activation** (atrion User): you ask for the activation. atrion creates a to-do for each responsible person of the teams of the mandate and its management unit who is an atrion Administrator, otherwise for every atrion Administrator. While the request is open, no second one is added.
-- **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed.
+- **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed. See [Ending a property](#ending-a-property).
+- **Take back end**: as long as the ended property is not archived.
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.
 
 From the status **Active**, number, name, address, type, EGRID and start are read only in the form. You change them with **Change master data** and give the reason; it then shows in the history. REST and MCP need it too: they send it as `reason`. The same holds for saved buildings (EGID, address) and units (number, building, type, usage, EWID, value quota) of an active property; you can add new ones at any time. Otherwise a property is never deleted but archived.
 
-The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `quality_finding_ignore`.
+The interface offers the same functions: REST at `/api/atrion/v1/properties` and the MCP tools `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end`, `property_reactivate` and `property_archive` as well as `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, for units `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` and `unit_archive` (filter `at` for a key date) and for the occupancy `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` and `occupancy_correct`, for the GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` and `quality_finding_ignore`.
+
+## Ending a property
+
+When you no longer manage a property, for example after a sale, you end it. The tenants stay: you do not terminate their leases, you hand them over to the next management. You need the role **atrion Administrator** for this.
+
+1. Open the property under **Management › Portfolio › Properties** and click **End**.
+2. Enter the last day under **End of management** and the **Reason**.
+3. If leases run longer, the dialog names them under **Leases that run on**, and you see how many deposits have to be handed over too. Tick **Hand over to the next management**.
+4. Click **End**.
+
+| What | What happens to it |
+|---|---|
+| Running leases | They end with you on the last day, without a termination, and show **Management handed over**. |
+| Leases in draft or with a later start | atrion archives them. |
+| Deposits | They stay recorded. atrion does not ask you to release them, because they go to the next management. |
+| Units and ownership | They end on the same day. No vacancy follows. |
+| Target rents that apply only later | atrion archives them. |
+
+**Management › Leases › Leases** shows all leases handed over with the filter **Management handed over**, the archived ones too.
+
+**Was the end a mistake?** Click **Take back end** in the property and confirm. Ownership, occupancy, target rents and the leases handed over run on as before; what you have corrected since stays corrected.
+
+**If atrion refuses**
+
+| Message | What you do |
+|---|---|
+| "Leases do not end by …" | Tick **Hand over to the next management**, or first terminate the leases that really are to end. |
+| "The lease … is handed over with the management of …" | A lease handed over cannot be terminated. Take back the end of the property first. |
+| "The mandate … is not active" when taking back | Take back the termination of the mandate first. |
+
+If the whole mandate ends, you end its properties in one go: [Terminating a mandate](../mandate/mandat-kuendigen.md).

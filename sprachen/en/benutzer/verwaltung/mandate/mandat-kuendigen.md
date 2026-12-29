@@ -26,6 +26,8 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- **Take back termination** sets a terminated mandate back to **Active**. End and reason are removed.
+- If you still manage properties of the mandate, the dialog names them under **Still managed**. Tick **End the properties with the mandate** and they end on the same day. If leases run on, then also tick **Hand over to the next management**. What happens to leases and deposits is described under [Ending a property](../bestand/index.md#ending-a-property).
+- If atrion refuses with "Properties of the mandate … are still managed", this tick is missing. You can also end the properties one by one first.
+- **Take back termination** sets a terminated mandate back to **Active**. End and reason are removed. The properties that ended with the mandate come back with their leases; one that ended before stays ended.
 - You maintain the termination reasons under **Master data › Mandates › Termination reasons**.
 - The **Ending within 90 days** filter in the mandate list shows which mandates end soon.

@@ -32,5 +32,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - La garantie appartient au bail principal et peut aussi couvrir les baux liés. Leurs loyers bruts comptent alors pour la limite.
 - L'argent doit être déposé sur un compte bancaire au nom du locataire. C'est pourquoi atrion affiche une remarque pour une garantie en espèces.
 - Toutes les garanties se trouvent sous **Gérance › Baux › Garanties de loyer**. Les filtres **Garantie en suspens** et **Garantie à libérer** montrent où il faut agir.
+- Si seule votre gérance prend fin, la garantie reste enregistrée et n'apparaît pas sous **Garantie à libérer** : vous la remettez à la prochaine gérance, voir [Terminer un immeuble](../bestand/index.md#terminer-un-immeuble).
 - Vous annulez une libération erronée avec **Annuler la libération** en indiquant le motif.
 - Une fois la garantie versée, vous ne modifiez son type, ses montants et sa date de paiement qu'avec un motif.
