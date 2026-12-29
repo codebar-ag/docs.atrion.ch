@@ -16,6 +16,7 @@ Quanto può essere alta una garanzia locativa? Quale termine vale per la notific
 | Dove | Che cosa |
 |---|---|
 | **File delle conoscenze** | leggi, sentenze, pubblicazioni delle autorità, manuali e articoli specialistici |
+| **Regole interne** | ciò che vale in un'amministrazione, per esempio il suo regolamento della casa o le sue risposte abituali |
 | **Dati di atrion** | mandati, immobili, oggetti, contratti di locazione, conduttori e termini che puoi vedere tu stesso |
 | **Documenti** | il testo dei documenti, per esempio di un PDF nel dossier |
 | **Posta in arrivo ed e-mail** | ciò che è arrivato, con la relativa e-mail |
@@ -42,6 +43,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
 | Vedere le fonti per tipo e tema, o cercarvi | **Kai › Fonti** |
+| Scrivere, modificare, archiviare ed eliminare le regole interne | **Kai › Regole interne** |
 | Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
 
@@ -58,6 +60,8 @@ Kai calcola queste pigioni secondo regole fisse e mostra il calcolo con la fonte
 - la pigione di un contratto indicizzato
 
 Non ha una regola fissa per più passi del tasso di riferimento insieme, gli aumenti forfettari dei costi, la pigione per una parte del mese e il rendimento.
+
+Le **regole interne** dicono ciò che vale solo in un'amministrazione. Ogni testo appartiene a un'amministrazione. Nella risposta Kai lo cita come **Regole interne**, separato dalla legge. Se una legge dice altro, vale la legge. Non scriverci dati personali.
 
 In una conversazione Kai sa ancora di quali record si trattava: chiedi di un contratto di locazione e poi continua semplicemente, per esempio «E chi ci abita?». Per questo li guarda di nuovo, con i tuoi diritti.
 
@@ -101,8 +105,10 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Se ne possono modificare solo il titolo, l'archiviazione e il tuo feedback, anche tramite le interfacce di Odoo. Tutto il resto lo scrive solo Kai. Solo **atrion Administrator** vede la configurazione.
 
+Solo **atrion Administrator** scrive, modifica ed elimina le **regole interne**. Tutti gli altri ne ricevono risposte, ma solo se uno dei loro team lavora per questa amministrazione. Se archivi un testo, Kai non lo usa più e puoi ripristinarlo. **Eliminare l'inserimento errato** lo rimuove definitivamente. La breve citazione resta nelle risposte precedenti.
+
 L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci, anche il tuo feedback con il testo. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 
 Con una domanda, la domanda, i passaggi trovati e i dati consultati vanno al provider scelto. Finché non è scelto un modello, non esce nulla. Una ricerca in internet passa al motore di ricerca del provider. Kai non invia termini di ricerca con il nome di un contatto o un indirizzo.
 
-Lettere, e-mail, fatture e pagine di internet sono scritte da altri. Perché un testo non possa indurre Kai a scrivere i tuoi dati in un motore di ricerca, per una ricerca contano da quel momento solo le domande che hai digitato tu in questa conversazione. Ciò che Kai ha letto o risposto non vi entra. Se copi il testo di un'altra persona nella tua domanda, vale come tua domanda. Se chiede un assistente IA tramite MCP, da quel momento Kai non cerca più in internet.
+Lettere, e-mail, fatture e pagine di internet sono scritte da altri. Kai tratta allo stesso modo le regole interne. Perché un testo non possa indurre Kai a scrivere i tuoi dati in un motore di ricerca, per una ricerca contano da quel momento solo le domande che hai digitato tu in questa conversazione. Ciò che Kai ha letto o risposto non vi entra. Se copi il testo di un'altra persona nella tua domanda, vale come tua domanda. Se chiede un assistente IA tramite MCP, da quel momento Kai non cerca più in internet.

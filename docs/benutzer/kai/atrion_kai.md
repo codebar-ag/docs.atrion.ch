@@ -16,6 +16,7 @@ Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai b
 | Woher | Was |
 |---|---|
 | **Wissensdatei** | Gesetze, Urteile, Veröffentlichungen von Behörden, Lehrmittel und Fachartikel |
+| **Hauswissen** | was in einer Verwaltung gilt, zum Beispiel ihre Hausordnung oder ihre üblichen Antworten |
 | **Daten von atrion** | Mandate, Liegenschaften, Objekte, Mietverträge, Mietparteien und Fristen, die du selbst sehen darfst |
 | **Dokumente** | der Text von Dokumenten, zum Beispiel aus einem PDF im Dossier |
 | **Eingang und E-Mails** | was hereingekommen ist, und die E-Mail dazu |
@@ -42,6 +43,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Antwort kopieren | unter der Antwort |
 | Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
 | Quellen nach Art und Thema ansehen oder durchsuchen | **Kai › Quellen** |
+| Hauswissen schreiben, ändern, archivieren und löschen | **Kai › Hauswissen** |
 | Sehen, was gefragt wurde und was offen blieb | **Kai › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
 
@@ -58,6 +60,8 @@ Diese Mietzinse rechnet Kai nach festen Regeln und zeigt den Rechenweg mit der a
 - den Mietzins bei einem indexierten Vertrag
 
 Mehrere Schritte des Referenzzinssatzes auf einmal, pauschale Kostensteigerungen, den Mietzins für einen Teil eines Monats und die Rendite rechnet er nicht nach festen Regeln.
+
+Im **Hauswissen** steht, was nur in einer Verwaltung gilt. Jeder Text gehört zu einer Verwaltung. Kai nennt ihn in der Antwort als **Hauswissen**, getrennt vom Gesetz. Sagt ein Gesetz etwas anderes, gilt das Gesetz. Schreib keine Personendaten hinein.
 
 In einem Gespräch weiss Kai noch, um welche Datensätze es ging: Frag nach einem Mietvertrag und dann einfach weiter, zum Beispiel «Und wer wohnt dort?». Er schaut sie dafür nochmals an, mit deinen Rechten.
 
@@ -101,8 +105,10 @@ odoo atrion_kai -c odoo.conf -d <datenbank> back
 
 Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv und dein Feedback, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
 
+**Hauswissen** schreibt, ändert und löscht nur **atrion Administrator**. Alle anderen erhalten daraus Antworten, aber nur, wenn eines ihrer Teams für diese Verwaltung arbeitet. Archivierst du einen Text, verwendet Kai ihn nicht mehr, und du kannst ihn zurückholen. **Fehlerfassung löschen** entfernt ihn endgültig. In früheren Antworten bleibt das kurze Zitat stehen.
+
 Das Audit protokolliert alles, was mit Kai geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, nachgeschlagene Daten, Suchen und geöffnete Quellen. **Kai › Protokoll** zeigt diese Einträge, auch dein Feedback mit dem Text. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
 
 Mit einer Frage gehen die Frage, die gefundenen Stellen und die nachgeschlagenen Daten an den gewählten Provider. Solange kein Modell gewählt ist, geht nichts hinaus. Eine Suche im Internet geht weiter an die Suchmaschine des Providers. Suchbegriffe mit dem Namen eines Kontakts oder einer Adresse sendet Kai nicht.
 
-Briefe, E-Mails, Rechnungen und Seiten im Internet schreiben andere. Damit ein Text darin Kai nicht dazu bringt, deine Daten in eine Suchmaschine zu schreiben, zählen für eine Suche danach nur noch die Fragen, die du in diesem Gespräch selbst getippt hast. Was Kai gelesen oder geantwortet hat, kommt nicht hinein. Kopierst du einen fremden Text in deine Frage, zählt er als deine Frage. Fragt ein KI-Assistent über MCP, sucht Kai danach gar nicht mehr im Internet.
+Briefe, E-Mails, Rechnungen und Seiten im Internet schreiben andere. Auch Hauswissen behandelt Kai so. Damit ein Text darin Kai nicht dazu bringt, deine Daten in eine Suchmaschine zu schreiben, zählen für eine Suche danach nur noch die Fragen, die du in diesem Gespräch selbst getippt hast. Was Kai gelesen oder geantwortet hat, kommt nicht hinein. Kopierst du einen fremden Text in deine Frage, zählt er als deine Frage. Fragt ein KI-Assistent über MCP, sucht Kai danach gar nicht mehr im Internet.

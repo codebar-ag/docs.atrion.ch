@@ -16,6 +16,7 @@ Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un a
 | Où | Quoi |
 |---|---|
 | **Fichier de connaissances** | lois, arrêts, publications des autorités, manuels et articles spécialisés |
+| **Règles internes** | ce qui vaut dans une gérance, par exemple son règlement de maison ou ses réponses habituelles |
 | **Données d'atrion** | mandats, immeubles, unités, baux, locataires et délais que vous pouvez voir vous-même |
 | **Documents** | le texte des documents, par exemple d'un PDF du dossier |
 | **Entrée et e-mails** | ce qui est arrivé, avec l'e-mail correspondant |
@@ -42,6 +43,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Copier la réponse | sous la réponse |
 | Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
 | Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
+| Écrire, modifier, archiver et supprimer des règles internes | **Kai › Règles internes** |
 | Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
@@ -58,6 +60,8 @@ Kai calcule ces loyers selon des règles fixes et montre le calcul avec la sourc
 - le loyer d'un bail indexé
 
 Il n'a pas de règle fixe pour plusieurs paliers du taux de référence à la fois, les hausses de coûts forfaitaires, le loyer d'une partie de mois et le rendement.
+
+Les **règles internes** disent ce qui ne vaut que dans une gérance. Chaque texte appartient à une gérance. Dans la réponse, Kai le cite comme **Règles internes**, séparé de la loi. Si une loi dit autre chose, c'est la loi qui vaut. N'y écrivez pas de données personnelles.
 
 Dans une conversation, Kai sait encore de quels enregistrements il s'agissait : posez une question sur un bail, puis continuez simplement, par exemple « Et qui y habite ? ». Il les consulte alors de nouveau, avec vos droits.
 
@@ -101,8 +105,10 @@ odoo atrion_kai -c odoo.conf -d <base> back
 
 Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur archivage et votre avis peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
 
+Seul **atrion Administrator** écrit, modifie et supprime les **règles internes**. Tous les autres en reçoivent des réponses, mais seulement si l'une de leurs équipes travaille pour cette gérance. Si vous archivez un texte, Kai ne l'utilise plus et vous pouvez le restaurer. **Supprimer la saisie erronée** l'enlève définitivement. La courte citation reste dans les réponses précédentes.
+
 L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées, y compris votre avis avec son texte. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 
 Avec une question, la question, les passages trouvés et les données consultées partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. Une recherche sur internet est transmise au moteur de recherche du fournisseur. Kai n'envoie pas de termes de recherche contenant le nom d'un contact ou une adresse.
 
-Les lettres, e-mails, factures et pages d'internet sont écrits par d'autres. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, seules les questions que vous avez saisies vous-même dans cette conversation comptent ensuite pour une recherche. Ce que Kai a lu ou répondu n'y entre pas. Si vous copiez le texte d'une autre personne dans votre question, il compte comme votre question. Si un assistant IA pose la question par MCP, Kai ne cherche ensuite plus du tout sur internet.
+Les lettres, e-mails, factures et pages d'internet sont écrits par d'autres. Kai traite les règles internes de la même manière. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, seules les questions que vous avez saisies vous-même dans cette conversation comptent ensuite pour une recherche. Ce que Kai a lu ou répondu n'y entre pas. Si vous copiez le texte d'une autre personne dans votre question, il compte comme votre question. Si un assistant IA pose la question par MCP, Kai ne cherche ensuite plus du tout sur internet.

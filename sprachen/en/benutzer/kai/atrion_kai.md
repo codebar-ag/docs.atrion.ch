@@ -16,6 +16,7 @@ How high may a deposit be? Which deadline applies to a notice of defects? Kai an
 | Where | What |
 |---|---|
 | **Knowledge file** | laws, rulings, publications of the authorities, textbooks and specialist articles |
+| **House knowledge** | what holds in one management unit, for example its house rules or its usual answers |
 | **Data of atrion** | mandates, properties, units, leases, tenants and deadlines that you may see yourself |
 | **Documents** | the text of documents, for example of a PDF in the file of a property |
 | **Inbox and e-mails** | what came in, with its e-mail |
@@ -42,6 +43,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
+| Write, change, archive and delete house knowledge | **Kai › House knowledge** |
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
@@ -58,6 +60,8 @@ Kai calculates these rents by fixed rules and shows the steps with the official 
 - the rent of an index-linked lease
 
 It has no fixed rule for several steps of the reference interest rate at once, flat-rate cost increases, the rent for part of a month and the return.
+
+**House knowledge** says what holds in one management unit only. Every text belongs to a management unit. In the answer Kai names it as **House knowledge**, apart from the law. If a law says something else, the law holds. Do not write personal data into it.
 
 Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
 
@@ -101,8 +105,10 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
+**House knowledge** is written, changed and deleted only by **atrion Administrator**. Everybody else gets answers from it, but only if one of their teams works for that management unit. Once you archive a text, Kai no longer uses it, and you can bring it back. **Delete mistake** removes it for good. Earlier answers keep the short quote.
+
 The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries, also your feedback with its text. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
 With a question, the question, the passages found and the data looked up go to the chosen provider. As long as no model is chosen, nothing goes out. A search on the internet goes on to the search engine of the provider. Kai does not send search terms with the name of a contact or an address.
 
-Letters, e-mails, invoices and pages on the internet are written by others. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When an AI assistant asks over MCP, Kai no longer searches the internet at all from then on.
+Letters, e-mails, invoices and pages on the internet are written by others. Kai treats house knowledge the same way. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When an AI assistant asks over MCP, Kai no longer searches the internet at all from then on.
