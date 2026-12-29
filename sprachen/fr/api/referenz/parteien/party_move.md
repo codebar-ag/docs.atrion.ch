@@ -38,4 +38,4 @@ Déménage une partie vers une nouvelle adresse à partir d'une date. L'ancienne
 | `po_box` | string |  | Case postale. |
 | `street` | string | oui | Rue. |
 | `street2` | string |  | Deuxième ligne d'adresse. |
-| `zip` | string | oui | NPA. |
+| `zip` | string | oui | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

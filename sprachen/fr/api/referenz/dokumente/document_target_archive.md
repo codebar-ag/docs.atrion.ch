@@ -8,7 +8,7 @@ description: "atrion API document_target_archive (POST /document_targets/{id}/ar
 
 `POST /api/atrion/v1/document_targets/{id}/archive`
 
-Archive un document requis. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive un document requis. L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

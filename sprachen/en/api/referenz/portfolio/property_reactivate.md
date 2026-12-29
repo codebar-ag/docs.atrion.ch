@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_reactivate (POST /properties/{id}/reactivate): Takes back the end of a property that is not archived: it is in draft or active as …"
+description: "atrion API property_reactivate (POST /properties/{id}/reactivate): Takes back the end of a property that is not archived, also one that lies ahead: it is in …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_reactivate (POST /properties/{id}/reactivate):
 
 `POST /api/atrion/v1/properties/{id}/reactivate`
 
-Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were. Its mandate has to be active. Only atrion Administrator.
+Takes back the end of a property that is not archived, also one that lies ahead: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were. Its mandate has to be active. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

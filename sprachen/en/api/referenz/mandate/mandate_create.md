@@ -47,7 +47,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `legal_owner.contact.last_name` | string |  | Last name of a person. |
 | `legal_owner.contact.name` | string |  | Name of a company, or the full name of a person. |
 | `legal_owner.contact.street` | string |  | Street. |
-| `legal_owner.contact.zip` | string |  | Postcode. |
+| `legal_owner.contact.zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |
 | `legal_owner.party` | object |  | An existing party (id) or the data of a new one. |
 | `legal_owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `legal_owner.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |

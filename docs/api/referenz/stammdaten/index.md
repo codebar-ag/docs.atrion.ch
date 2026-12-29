@@ -14,7 +14,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**document_type_read** `GET /document_types/{id}` Liest eine Dokumentart über die Id, mit allen Feldern, die die API zeigt.](document_type_read.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Sucht Bankkonten der Mandate nach Filter, Freitext und Sortierung.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Liest ein Bankkonto eines Mandats über die Id, mit allen Feldern, die die API zeigt.](mandate_bank_account_read.md)
-[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank.](mandate_bank_account_confirm.md)
+[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank und gib die verglichene mit.](mandate_bank_account_confirm.md)
 [**master_address_type_search** `GET /master_address_types` Sucht Adressarten nach Filter, Freitext und Sortierung.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Liest eine Adressart über die Id, mit allen Feldern, die die API zeigt.](master_address_type_read.md)
 [**master_allocation_key_search** `GET /master_allocation_keys` Sucht Verteilschlüssel nach Filter, Freitext und Sortierung.](master_allocation_key_search.md)

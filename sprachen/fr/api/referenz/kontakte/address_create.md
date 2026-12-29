@@ -47,4 +47,4 @@ Crée une adresse. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
 | `type` | Valeur : id ou code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | oui | Enregistré dans le champ type d'Odoo, qu'Odoo utilise pour les adresses de facturation et de livraison. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

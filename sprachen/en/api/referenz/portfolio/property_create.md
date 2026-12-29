@@ -53,4 +53,4 @@ Creates a property. With dry_run it only checks and returns all errors.
 | `vat_option_end` | date |  | Opted for VAT until this day; empty while it lasts. |
 | `vat_option_full` | boolean |  | The option covers the whole property: input tax share 100 %; needs vat_option_start. |
 | `vat_option_start` | date |  | Opted for VAT from this day (art. 22 VAT Act). |
-| `zip` | string | yes | Postcode. |
+| `zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

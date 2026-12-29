@@ -8,7 +8,7 @@ description: "atrion API lease_archive (POST /leases/{id}/archive): Archivia un 
 
 `POST /api/atrion/v1/leases/{id}/archive`
 
-Archivia un contratto di locazione. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un contratto di locazione. Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato.
 
 | Proprietà | Valore |
 |---|---|

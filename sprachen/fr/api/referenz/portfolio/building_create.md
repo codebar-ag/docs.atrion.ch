@@ -48,4 +48,4 @@ Crée un bâtiment. Avec dry_run, la requête vérifie seulement et renvoie tout
 | `volume_m3` | number |  | Volume en m³ (SIA 416). |
 | `year_built` | integer |  | Année de construction. |
 | `year_renovated` | integer |  | Année de la dernière rénovation. |
-| `zip` | string |  | NPA ; s'il est omis, celui de l'immeuble. |
+| `zip` | string |  | NPA ; s'il est omis, celui de l'immeuble. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

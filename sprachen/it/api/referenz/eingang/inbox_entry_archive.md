@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_archive (POST /inbox_entries/{id}/archive):
 
 `POST /api/atrion/v1/inbox_entries/{id}/archive`
 
-Archivia una voce della posta in arrivo. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia una voce della posta in arrivo. Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato.
 
 | Proprietà | Valore |
 |---|---|

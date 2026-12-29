@@ -8,7 +8,7 @@ description: "atrion API mandate_archive (POST /mandates/{id}/archive): Archive 
 
 `POST /api/atrion/v1/mandates/{id}/archive`
 
-Archive un mandat. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive un mandat. L'enregistrement reste stocké et peut être restauré avec mandate.reactivate ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

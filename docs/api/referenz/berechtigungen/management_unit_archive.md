@@ -8,7 +8,7 @@ description: "atrion API management_unit_archive (POST /management_units/{id}/ar
 
 `POST /api/atrion/v1/management_units/{id}/archive`
 
-Archiviert eine Verwaltung. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Verwaltung. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

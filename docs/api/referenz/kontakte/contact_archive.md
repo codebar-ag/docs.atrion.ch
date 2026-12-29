@@ -8,7 +8,7 @@ description: "atrion API contact_archive (POST /contacts/{id}/archive): Archivie
 
 `POST /api/atrion/v1/contacts/{id}/archive`
 
-Archiviert einen Kontakt. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert einen Kontakt. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

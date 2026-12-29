@@ -8,7 +8,7 @@ description: "atrion API document_target_archive (POST /document_targets/{id}/ar
 
 `POST /api/atrion/v1/document_targets/{id}/archive`
 
-Archiviert ein benötigtes Dokument. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert ein benötigtes Dokument. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

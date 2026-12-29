@@ -53,4 +53,4 @@ Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `vat_option_end` | date |  | Option pour la TVA jusqu'à ce jour ; vide tant qu'elle dure. |
 | `vat_option_full` | boolean |  | L'option couvre tout l'immeuble : part de l'impôt préalable 100 % ; nécessite vat_option_start. |
 | `vat_option_start` | date |  | Option pour la TVA dès ce jour (art. 22 LTVA). |
-| `zip` | string | oui | NPA. |
+| `zip` | string | oui | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

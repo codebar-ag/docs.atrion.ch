@@ -38,4 +38,4 @@ Moves a contact to a new main address from a date on. The old main address stays
 | `po_box` | string |  | PO box. |
 | `street` | string | yes | Street. |
 | `street2` | string |  | Second address line. |
-| `zip` | string | yes | Postcode. |
+| `zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

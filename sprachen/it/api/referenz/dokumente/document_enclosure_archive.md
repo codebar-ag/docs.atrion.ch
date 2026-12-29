@@ -8,7 +8,7 @@ description: "atrion API document_enclosure_archive (POST /document_enclosures/{
 
 `POST /api/atrion/v1/document_enclosures/{id}/archive`
 
-Archivia un allegato. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un allegato. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

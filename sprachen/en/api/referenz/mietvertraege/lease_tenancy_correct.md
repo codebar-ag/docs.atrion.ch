@@ -44,7 +44,7 @@ Corrects a tenant of a lease captured wrongly, with a required note, also in the
 | `tenant.contact.last_name` | string |  | Last name of a person. |
 | `tenant.contact.name` | string |  | Name of a company, or the full name of a person. |
 | `tenant.contact.street` | string |  | Street. |
-| `tenant.contact.zip` | string |  | Postcode. |
+| `tenant.contact.zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |
 | `tenant.party` | object |  | An existing party (id) or the data of a new one. |
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `tenant.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |

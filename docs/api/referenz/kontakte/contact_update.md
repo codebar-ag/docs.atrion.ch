@@ -75,4 +75,4 @@ description: "atrion API contact_update (PATCH /contacts/{id}): Ändert Felder d
 | `tags` | Liste von Wert: Id oder Code |  | Schlagwörter |
 | `vat_number` | string |  | Sie können „/“ verwenden, um anzugeben, dass der Kunde keine USt-IdNr. hat. |
 | `website` | string |  | Hauptwebsite; weitere unter communications. |
-| `zip` | string |  | PLZ |
+| `zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

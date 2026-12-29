@@ -47,7 +47,7 @@ Crea una proprietà. Con dry_run verifica soltanto e restituisce tutti gli error
 | `owner.contact.last_name` | string |  | Cognome di una persona. |
 | `owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
 | `owner.contact.street` | string |  | Via. |
-| `owner.contact.zip` | string |  | NPA. |
+| `owner.contact.zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |
 | `owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `owner.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |

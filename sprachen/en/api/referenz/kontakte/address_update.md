@@ -47,4 +47,4 @@ Changes fields of an address. Fields left out stay as they are.
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
 | `type` | Value: id or code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Kept in Odoo's own field type, which Odoo uses for invoice and delivery addresses. |
-| `zip` | string |  | Zip |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

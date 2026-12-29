@@ -51,4 +51,4 @@ Changes fields of a party. Fields left out stay as they are.
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
 | `website` | string |  | Main website of the address contact; further ones in communications. |
-| `zip` | string |  | Zip |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

@@ -59,7 +59,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `tenant.contact.last_name` | string |  | Nom de famille d'une personne. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
 | `tenant.contact.street` | string |  | Rue. |
-| `tenant.contact.zip` | string |  | NPA. |
+| `tenant.contact.zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |
 | `tenant.contacts` | Liste de object |  | Les personnes qui louent ensemble, existantes ou nouvelles. Une seule compte pour elle-même ; deux ou plus deviennent une communauté du type community_type, ou celle qu'elles forment déjà. |
 | `tenant.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |

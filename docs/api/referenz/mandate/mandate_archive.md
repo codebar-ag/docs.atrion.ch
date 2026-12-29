@@ -8,7 +8,7 @@ description: "atrion API mandate_archive (POST /mandates/{id}/archive): Archivie
 
 `POST /api/atrion/v1/mandates/{id}/archive`
 
-Archiviert ein Mandat. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert ein Mandat. Der Datensatz bleibt gespeichert und lässt sich mit mandate.reactivate wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

@@ -41,4 +41,4 @@ Hält den Auszug aus einem gekündigten Mietvertrag fest: den Tag der Rückgabe 
 | `new_address.po_box` | string |  | Postfach. |
 | `new_address.street` | string | ja | Strasse. |
 | `new_address.street2` | string |  | Zweite Adresszeile. |
-| `new_address.zip` | string | ja | PLZ. |
+| `new_address.zip` | string | ja | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

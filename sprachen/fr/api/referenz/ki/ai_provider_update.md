@@ -44,4 +44,4 @@ Modifie des champs du fournisseur d'IA. Les champs omis restent inchangés.
 | `sequence` | integer |  | Séquence |
 | `speech_model` | string |  | Modèle qui lit des textes à voix haute, p. ex. tts-1. |
 | `transcription_model` | string |  | Modèle qui transforme la parole en texte, p. ex. whisper-1. |
-| `url` | string |  | Adresse de l'API, publique et avec https. La clé appartient à son serveur : une adresse sur un autre la supprime, sauf si api_key en indique une nouvelle. |
+| `url` | string |  | Adresse de l'API, publique et avec https. La clé appartient à son serveur : une adresse sur un autre la supprime, sauf si api_key en indique une nouvelle. L'autorisation pour les données personnelles prend fin aussi, sauf si personal_data_allowed est envoyé avec elle. |

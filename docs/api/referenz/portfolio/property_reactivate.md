@@ -1,5 +1,5 @@
 ---
-description: "atrion API property_reactivate (POST /properties/{id}/reactivate): Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist: Sie ist im Entwurf …"
+description: "atrion API property_reactivate (POST /properties/{id}/reactivate): Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist, auch ein Ende in der …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API property_reactivate (POST /properties/{id}/reactivate):
 
 `POST /api/atrion/v1/properties/{id}/reactivate`
 
-Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist: Sie ist im Entwurf oder aktiv wie vorher, mit Eigentum, Belegung und Soll-Mietzinsen, und die übergebenen Mietverträge laufen weiter wie vorher. Sein Mandat muss aktiv sein. Nur atrion Administrator.
+Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist, auch ein Ende in der Zukunft: Sie ist im Entwurf oder aktiv wie vorher, mit Eigentum, Belegung und Soll-Mietzinsen, und die übergebenen Mietverträge laufen weiter wie vorher. Sein Mandat muss aktiv sein. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

@@ -56,4 +56,4 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `street2` | string |  | Rue 2 |
 | `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |
 | `website` | string |  | Site web principal du contact d'adresse ; les autres dans communications. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

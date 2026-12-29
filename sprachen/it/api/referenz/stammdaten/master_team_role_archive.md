@@ -8,7 +8,7 @@ description: "atrion API master_team_role_archive (POST /master_team_roles/{id}/
 
 `POST /api/atrion/v1/master_team_roles/{id}/archive`
 
-Archivia un ruolo nel team. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un ruolo nel team. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

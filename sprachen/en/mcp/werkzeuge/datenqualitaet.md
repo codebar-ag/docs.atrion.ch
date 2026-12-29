@@ -14,7 +14,7 @@ Run data checks and read, take or dismiss their findings. The input fields are o
 | `quality_check_search` | reading | atrion Administrator | Searches quality checks by filter, free text and sort. ([REST](../../api/referenz/datenqualitaet/quality_check_search.md)) |
 | `quality_check_update` | writing | atrion Administrator | Changes fields of a data check. ([REST](../../api/referenz/datenqualitaet/quality_check_update.md)) |
 | `quality_finding_apply` | writing | atrion User | Takes the proposal of a finding whose next_step is apply, through the operation a user would run (e.g. contact.update), and closes the finding. ([REST](../../api/referenz/datenqualitaet/quality_finding_apply.md)) |
-| `quality_finding_ignore` | writing | atrion User | Dismisses an active finding: it stays out of the open list, also when a later run finds it again. ([REST](../../api/referenz/datenqualitaet/quality_finding_ignore.md)) |
+| `quality_finding_ignore` | writing | atrion User | Dismisses an active finding: it stays out of the open list as long as a run finds it with the same facts. ([REST](../../api/referenz/datenqualitaet/quality_finding_ignore.md)) |
 | `quality_finding_read` | reading | atrion User | Reads one finding of a data check by its id with all fields the API shows. ([REST](../../api/referenz/datenqualitaet/quality_finding_read.md)) |
 | `quality_finding_reopen` | writing | atrion User | Makes a dismissed finding active again. ([REST](../../api/referenz/datenqualitaet/quality_finding_reopen.md)) |
 | `quality_finding_search` | reading | atrion User | Searches quality findings by filter, free text and sort. ([REST](../../api/referenz/datenqualitaet/quality_finding_search.md)) |

@@ -14,7 +14,7 @@ The selection lists. Locked lists are only available for reading through REST.
 [**document_type_read** `GET /document_types/{id}` Reads one document type by its id with all fields the API shows.](document_type_read.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Searches mandate bank accounts by filter, free text and sort.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Reads one bank account of a mandate by its id with all fields the API shows.](mandate_bank_account_read.md)
-[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first.](mandate_bank_account_confirm.md)
+[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared.](mandate_bank_account_confirm.md)
 [**master_address_type_search** `GET /master_address_types` Searches master address types by filter, free text and sort.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Reads one address type by its id with all fields the API shows.](master_address_type_read.md)
 [**master_allocation_key_search** `GET /master_allocation_keys` Searches master allocation keys by filter, free text and sort.](master_allocation_key_search.md)

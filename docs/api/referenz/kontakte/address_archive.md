@@ -8,7 +8,7 @@ description: "atrion API address_archive (POST /addresses/{id}/archive): Archivi
 
 `POST /api/atrion/v1/addresses/{id}/archive`
 
-Archiviert eine Adresse. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Adresse. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

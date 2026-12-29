@@ -38,4 +38,4 @@ Trasferisce una parte a un nuovo indirizzo a partire da una data. Il vecchio ind
 | `po_box` | string |  | Casella postale. |
 | `street` | string | sì | Via. |
 | `street2` | string |  | Seconda riga dell'indirizzo. |
-| `zip` | string | sì | NPA. |
+| `zip` | string | sì | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

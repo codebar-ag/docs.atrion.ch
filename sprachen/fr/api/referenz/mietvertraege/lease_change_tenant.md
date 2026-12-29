@@ -45,7 +45,7 @@ Le bail actif passe à un autre locataire dès un jour donné, p. ex. d'un coupl
 | `tenant.contact.last_name` | string |  | Nom de famille d'une personne. |
 | `tenant.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
 | `tenant.contact.street` | string |  | Rue. |
-| `tenant.contact.zip` | string |  | NPA. |
+| `tenant.contact.zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |
 | `tenant.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `tenant.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |

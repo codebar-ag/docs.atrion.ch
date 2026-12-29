@@ -41,4 +41,4 @@ Records the move-out of a terminated lease: the day the unit was returned and th
 | `new_address.po_box` | string |  | PO box. |
 | `new_address.street` | string | yes | Street. |
 | `new_address.street2` | string |  | Second address line. |
-| `new_address.zip` | string | yes | Postcode. |
+| `new_address.zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

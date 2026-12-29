@@ -8,7 +8,7 @@ description: "atrion API address_archive (POST /addresses/{id}/archive): Archive
 
 `POST /api/atrion/v1/addresses/{id}/archive`
 
-Archives an address. It stays stored and can be restored; nothing is deleted.
+Archives an address. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

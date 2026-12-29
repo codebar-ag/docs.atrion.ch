@@ -8,7 +8,7 @@ description: "atrion API document_template_archive (POST /document_templates/{id
 
 `POST /api/atrion/v1/document_templates/{id}/archive`
 
-Archivia un modello di documento. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un modello di documento. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

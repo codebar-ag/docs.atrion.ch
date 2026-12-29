@@ -8,7 +8,7 @@ description: "atrion API management_unit_archive (POST /management_units/{id}/ar
 
 `POST /api/atrion/v1/management_units/{id}/archive`
 
-Archive une gérance. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive une gérance. L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

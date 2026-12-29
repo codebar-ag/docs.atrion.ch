@@ -330,6 +330,18 @@ MUSTER = [
         "de": "Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.",
         "fr": "L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.",
         "it": "Il record resta salvato e può essere ripristinato; nulla viene eliminato."}),
+    (r"It stays stored and can be restored in atrion; nothing is deleted\.", {
+        "de": "Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.",
+        "fr": "L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.",
+        "it": "Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato."}),
+    (r"It stays stored and can be restored with (?P<f>[a-z_]+\.[a-z_]+); nothing is deleted\.", {
+        "de": "Der Datensatz bleibt gespeichert und lässt sich mit {f} wiederherstellen; nichts wird gelöscht.",
+        "fr": "L'enregistrement reste stocké et peut être restauré avec {f} ; rien n'est supprimé.",
+        "it": "Il record resta salvato e può essere ripristinato con {f}; nulla viene eliminato."}),
+    (r"It stays stored, nothing is deleted, but it cannot be restored\.", {
+        "de": "Der Datensatz bleibt gespeichert, nichts wird gelöscht, er lässt sich aber nicht wiederherstellen.",
+        "fr": "L'enregistrement reste stocké, rien n'est supprimé, mais il ne peut pas être restauré.",
+        "it": "Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato."}),
     (rf"Id of the (?P<b>{_B})\.", {"de": "Id {des}.", "fr": "Id {des}.", "it": "Id {des}."}),
     (rf"Free text, searched in the name of the (?P<b>{_B})\.", {
         "de": "Freitext, gesucht im Namen {des}.", "fr": "Texte libre, recherché dans le nom {des}.",

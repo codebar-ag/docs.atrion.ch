@@ -45,7 +45,7 @@ Ends an ownership on a day with a reason, for a sale or an inheritance, optional
 | `successor.owner.contact.last_name` | string |  | Last name of a person. |
 | `successor.owner.contact.name` | string |  | Name of a company, or the full name of a person. |
 | `successor.owner.contact.street` | string |  | Street. |
-| `successor.owner.contact.zip` | string |  | Postcode. |
+| `successor.owner.contact.zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |
 | `successor.owner.party` | object |  | An existing party (id) or the data of a new one. |
 | `successor.owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `successor.owner.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |

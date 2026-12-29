@@ -44,7 +44,7 @@ Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentu
 | `successor.owner.contact.last_name` | string |  | Nachname einer Person. |
 | `successor.owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `successor.owner.contact.street` | string |  | Strasse. |
-| `successor.owner.contact.zip` | string |  | PLZ. |
+| `successor.owner.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `successor.owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `successor.owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `successor.owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |

@@ -46,7 +46,7 @@ Legt einen Eigentümer eines Objekts an. Mit dry_run wird nur geprüft, und alle
 | `owner.contact.last_name` | string |  | Nachname einer Person. |
 | `owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `owner.contact.street` | string |  | Strasse. |
-| `owner.contact.zip` | string |  | PLZ. |
+| `owner.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |

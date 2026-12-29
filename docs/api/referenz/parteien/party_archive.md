@@ -8,7 +8,7 @@ description: "atrion API party_archive (POST /parties/{id}/archive): Archiviert 
 
 `POST /api/atrion/v1/parties/{id}/archive`
 
-Archiviert eine Partei. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Partei. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

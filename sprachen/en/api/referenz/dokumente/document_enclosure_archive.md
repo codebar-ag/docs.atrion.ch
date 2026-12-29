@@ -8,7 +8,7 @@ description: "atrion API document_enclosure_archive (POST /document_enclosures/{
 
 `POST /api/atrion/v1/document_enclosures/{id}/archive`
 
-Archives an enclosure. It stays stored and can be restored; nothing is deleted.
+Archives an enclosure. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

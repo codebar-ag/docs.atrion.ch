@@ -45,7 +45,7 @@ Crea una fideiussione di un contratto. Con dry_run verifica soltanto e restituis
 | `guarantor.contact.last_name` | string |  | Cognome di una persona. |
 | `guarantor.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
 | `guarantor.contact.street` | string |  | Via. |
-| `guarantor.contact.zip` | string |  | NPA. |
+| `guarantor.contact.zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |
 | `guarantor.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `guarantor.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `guarantor.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |

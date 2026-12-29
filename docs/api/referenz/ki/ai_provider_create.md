@@ -43,4 +43,4 @@ Legt einen KI-Provider an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `sequence` | integer |  | Reihenfolge |
 | `speech_model` | string |  | Modell, das Texte vorliest, z. B. tts-1. |
 | `transcription_model` | string |  | Modell, das Sprache in Text umwandelt, z. B. whisper-1. |
-| `url` | string |  | Adresse der API, öffentlich und mit https. Der Schlüssel gehört zu seinem Server: Eine Adresse auf einem anderen entfernt ihn, ausser api_key gibt einen neuen an. |
+| `url` | string |  | Adresse der API, öffentlich und mit https. Der Schlüssel gehört zu seinem Server: Eine Adresse auf einem anderen entfernt ihn, ausser api_key gibt einen neuen an. Auch die Freigabe für Personendaten endet, ausser personal_data_allowed kommt mit. |

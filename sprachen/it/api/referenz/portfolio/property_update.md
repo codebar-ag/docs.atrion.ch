@@ -54,4 +54,4 @@ Modifica campi dell'immobile. I campi omessi restano invariati.
 | `vat_option_end` | date |  | Opzione per l'IVA fino a questo giorno; vuoto finché dura. |
 | `vat_option_full` | boolean |  | L'opzione copre l'intero immobile: quota d'imposta precedente 100 %; richiede vat_option_start. |
 | `vat_option_start` | date |  | Opzione per l'IVA da questo giorno (art. 22 LIVA). |
-| `zip` | string |  | NPA. |
+| `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

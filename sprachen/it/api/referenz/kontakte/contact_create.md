@@ -76,4 +76,4 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `tags` | Elenco di Valore: id o codice |  | Etichette |
 | `vat_number` | string |  | È possibile utilizzare '/' per indicare che il cliente non possiede un codice fiscale. |
 | `website` | string |  | Sito web principale; gli altri in communications. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

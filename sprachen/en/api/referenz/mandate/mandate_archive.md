@@ -8,7 +8,7 @@ description: "atrion API mandate_archive (POST /mandates/{id}/archive): Archives
 
 `POST /api/atrion/v1/mandates/{id}/archive`
 
-Archives a mandate. It stays stored and can be restored; nothing is deleted.
+Archives a mandate. It stays stored and can be restored with mandate.reactivate; nothing is deleted.
 
 | Property | Value |
 |---|---|

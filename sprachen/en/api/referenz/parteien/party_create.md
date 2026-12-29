@@ -56,4 +56,4 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `street2` | string |  | Street2 |
 | `type` | Value: id or code (`individual`, `company`, `community`) | yes | Kind of party: id or code of atrion.master.party.type. |
 | `website` | string |  | Main website of the address contact; further ones in communications. |
-| `zip` | string |  | Zip |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

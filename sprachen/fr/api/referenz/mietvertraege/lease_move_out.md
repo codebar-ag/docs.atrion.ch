@@ -41,4 +41,4 @@ Enregistre le départ d'un bail résilié : le jour de la restitution et la nouv
 | `new_address.po_box` | string |  | Case postale. |
 | `new_address.street` | string | oui | Rue. |
 | `new_address.street2` | string |  | Deuxième ligne d'adresse. |
-| `new_address.zip` | string | oui | NPA. |
+| `new_address.zip` | string | oui | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |
