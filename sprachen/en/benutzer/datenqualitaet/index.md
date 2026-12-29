@@ -17,6 +17,7 @@ atrion checks your data in the background, for example addresses against the str
 |---|---|---|---|
 | Bank accounts | **Bank of the IBAN** | The bank has merged, is no longer valid or the IID is unknown. | SIX |
 | Bank accounts | **IBAN and QR-IBAN** | QR-IBAN entered as an ordinary account, wrong check digit. | |
+| Bank accounts | **Bank accounts of the mandates** | Account of the mandate not confirmed yet or held in another name, mandate without a bank account of its own, bank journal without a bank account. | |
 | Municipalities and localities | **Postal addresses** | Unknown postcode, street or house number, different spelling. | Swiss Post |
 | Municipalities and localities | **Dissolved municipalities** | The municipality no longer exists, with the municipality it went into. | FSO |
 | Municipalities and localities | **Postcode, place and canton** | Place or canton do not match the postcode, the postcode is no longer valid. | swisstopo |
@@ -37,3 +38,24 @@ atrion checks your data in the background, for example addresses against the str
 | Contacts | **Possible duplicates** | Contacts with the same name and the same address. | |
 
 The two checks with ZEFIX are switched off at the start because they need access to ZEFIX. All others run from the start.
+
+## Confirming the bank accounts of the mandates
+
+An invoice of a mandate can be posted only once its bank account is confirmed. atrion confirms none by itself: a person compares the IBAN with a document of the bank, for example an account statement, and confirms the account.
+
+1. Open **Data Checks › Bank accounts of the mandates**. With the filter **Not confirmed**, the list shows the open accounts of the mandates with **Holder**, **IBAN** and **Bank**. Accounts of tenants and suppliers are never in it.
+2. Compare every IBAN with the document of the bank. A click on the row opens the contact that holds the account.
+3. Tick the accounts you have checked and click **Confirm**.
+4. The dialog says how many accounts you confirm and which ones it leaves out because they are held in another name. Click **Confirm accounts**.
+
+From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done.
+
+| What you see | What you do |
+|---|---|
+| The button **Confirm** is missing | You lack the right **Validate bank account** in Odoo. Whoever has administrator rights in Odoo already has it and can give it to you. |
+| "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
+| "… is no longer in use" | The account has ended. Confirm the account that applies today. |
+| Finding **Mandate without a bank account of its own** | Enter the account on the contact of the mandate, tab **Bank**. |
+| Finding **Bank journal of the mandate without a bank account** | Choose the account in the bank journal. **Go to journal** in the finding leads there if you may administer accounting. |
+
+atrion does not check mandates in draft yet. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`.

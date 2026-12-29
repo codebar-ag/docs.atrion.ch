@@ -27,3 +27,4 @@ Everyone who may see the list. It works the same in every list; the pictures use
 ## Notes
 
 - Which views exist depends on the list.
+- The map view of contacts is off, because the browser sends addresses to a map service for it. Who switches it on and what is sent is described under [atrion](../../verwaltung/atrion.md#settings).

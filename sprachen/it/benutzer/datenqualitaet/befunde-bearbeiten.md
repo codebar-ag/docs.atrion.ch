@@ -26,6 +26,8 @@ Le persone con il ruolo **atrion User**. Vedono i risultati dei mandati che poss
 - Se un'esecuzione successiva non trova più il problema, il risultato è **Risolto**. Se il problema torna, il risultato torna attivo.
 - Un risultato scartato resta scartato, anche se il controllo continua a trovare il problema. **Riattivare** lo ripristina.
 - **Applica** c'è solo quando il controllo ha una proposta, per esempio la grafia della Posta, un IDI da ZEFIX o un EGID dal REA. atrion la applica con la stessa funzione che useresti a mano e registra la modifica nella cronologia.
+- Per una via sconosciuta il risultato indica le più simili del NPA; se una via con lo stesso nome si trova sotto un altro NPA della stessa località, viene per prima. Per un'azienda cancellata indica quella che l'ha ripresa, se ZEFIX ne conosce una.
+- I conti dei mandati li confermi nel risultato con **Conferma i conti**, vedi [Confermare i conti bancari dei mandati](index.md#confermare-i-conti-bancari-dei-mandati).
 - Per gestire più risultati insieme, selezionali nell'elenco e fai clic in alto su **Applica** o **Scartare**. atrion indica quanti ne ha applicati o scartati; i risultati senza proposta restano aperti.
 - In un risultato **Applica** è evidenziato se c'è una proposta, altrimenti **Apri il record**.
 - L'elenco si apre con il filtro **I miei mandati**: i risultati dei mandati seguiti da uno dei tuoi team, direttamente o tramite l'amministrazione, i risultati dei mandati senza team (nemmeno la loro amministrazione ne ha) e i risultati senza mandato. Toglilo con **×** per vedere tutto.

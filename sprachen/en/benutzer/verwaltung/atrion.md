@@ -35,6 +35,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
 | [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app, **Apply** and **Dismiss** also for several selected findings |
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration** (atrion Administrator), **Check now** button for the selected checks |
+| [Confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates) | **Data Checks › Bank accounts of the mandates**, button **Confirm** |
 | [Changing the master data of an active mandate](mandate/mandat-anlegen.md#notes) | **Change master data** button in the mandate |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
@@ -46,6 +47,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Management units](organisation/verwaltungen.md) | **Management › Mandates › Management units** |
 | [Creating a management unit](organisation/verwaltung-anlegen.md) | **Management › Mandates › Management units › New** |
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
+| [End a property, hand over its leases](bestand/index.md#ending-a-property) | **End** and **Take back end** buttons in the property (atrion Administrator) |
 | [Leases: tenant, rent, deposit, termination, rent roll](mietvertraege/index.md) | **Management › Leases** |
 | [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Target rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
@@ -68,7 +70,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Bank master](../stammdaten/l10n_ch_bank_master.md) | **Master data › Registers › Bank master**, read only |
 | [Viewing the history](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | **History** tab in every atrion record |
 
-At the top of every form, buttons lead to what belongs to it, for example in a mandate to the management, the ownership, the properties, buildings, units and vacant units, in a party to its contacts, properties and mandates and in a contact to its parties and properties. Every button shows the number; if there is only one record, it opens it directly.
+At the top of every form, buttons lead to what belongs to it, for example in a mandate to the management, the ownership, the properties, buildings, units and vacant units, in a party to its contacts, properties and mandates and in a contact to its parties and properties. Every button shows the number; if there is only one record, it opens it directly. If there is no room for all, the others are under **More**.
 
 Every record in atrion has the **History** tab with its changes and events from the [audit](../administration/audit/audit_trail.md): when, who, through which channel, before and after. Changes appear there about one minute after saving.
 
@@ -80,12 +82,14 @@ Everything you do in the interface, connected programs and AI assistants can do 
 
 The business settings, for example the numbering, are under **Management › Settings**, see [Settings](atrion_settings.md). The company that manages is the main company of the database. How long a mandate is kept is stated in the mandate (10 years by default).
 
+The **Map view** of contacts is off. A person with administrator rights in Odoo switches it on under **Settings**, in the section for contacts, for everybody at once. The browser then sends the addresses of the contacts shown, those of tenants too, to OpenStreetMap (nominatim.openstreetmap.org), with a Mapbox token to Mapbox (api.mapbox.com). Clarify first whether you may do that.
+
 ## Access rights
 
 | Role | May |
 |---|---|
 | **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, attach teams to a mandate, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, remove what was captured by mistake with **Delete mistake**, for example mandates in draft, parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, end properties, remove what was captured by mistake with **Delete mistake**, for example mandates in draft, parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 Which mandates someone sees depends only on these rights, not on the company switcher at the top right. A mandate chosen there only sets the filter **Chosen mandates** in the lists **Contacts**, **Parties**, **Mandates**, **Real estate**, **Buildings**, **Units**, **Owners of the units** and **Findings**. Remove it in the search to see everything from your mandates; if only the management company is chosen at the top right, or all entries are ticked, the lists open without it and show everything. Contacts and parties remain one shared address book: a new contact without a mandate appears as soon as you remove the filter. The filter **Without mandate** shows the contacts that belong to no mandate.
 

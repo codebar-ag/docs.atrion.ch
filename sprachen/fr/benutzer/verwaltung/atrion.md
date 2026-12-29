@@ -35,6 +35,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Archiver un mandat](mandate/mandat-archivieren.md) | Boutons **Archiver** et **Réactiver** dans le mandat |
 | [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats**, **Reprendre** et **Écarter** aussi pour plusieurs constats sélectionnés |
 | [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Configuration** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
+| [Confirmer les comptes bancaires des mandats](../datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats) | **Qualité des données › Comptes bancaires des mandats**, bouton **Confirmer** |
 | [Modifier les données de base d'un mandat actif](mandate/mandat-anlegen.md#remarques) | Bouton **Modifier les données de base** dans le mandat |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
 | [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** ; depuis l'app **Contacts** avec **Ouvrir dans atrion** |
@@ -46,6 +47,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Gérances](organisation/verwaltungen.md) | **Gérance › Mandats › Gérances** |
 | [Créer une gérance](organisation/verwaltung-anlegen.md) | **Gérance › Mandats › Gérances › Nouveau** |
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
+| [Terminer un immeuble, remettre ses baux](bestand/index.md#terminer-un-immeuble) | Boutons **Terminer** et **Annuler la fin** dans l'immeuble (atrion Administrator) |
 | [Baux : locataire, loyer, garantie de loyer, résiliation, état locatif](mietvertraege/index.md) | **Gérance › Baux** |
 | [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers théoriques** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
@@ -68,7 +70,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Répertoire des banques](../stammdaten/l10n_ch_bank_master.md) | **Données de base › Registres › Répertoire des banques**, en lecture seule |
 | [Consulter l'historique](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Onglet **Historique** dans chaque enregistrement d'atrion |
 
-En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par exemple dans un mandat à la gérance, aux propriétaires, aux immeubles, bâtiments, objets et objets vacants, dans une partie à ses contacts, immeubles et mandats, et dans un contact à ses parties et immeubles. Chaque bouton indique le nombre ; s'il n'y a qu'un seul enregistrement, il l'ouvre directement.
+En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par exemple dans un mandat à la gérance, aux propriétaires, aux immeubles, bâtiments, objets et objets vacants, dans une partie à ses contacts, immeubles et mandats, et dans un contact à ses parties et immeubles. Chaque bouton indique le nombre ; s'il n'y a qu'un seul enregistrement, il l'ouvre directement. S'il n'y a pas assez de place, les autres se trouvent sous **Plus**.
 
 Chaque enregistrement d'atrion a l'onglet **Historique** avec ses modifications et événements issus de l'[audit](../administration/audit/audit_trail.md) : quand, qui, par quel canal, avant et après. Les modifications y apparaissent environ une minute après l'enregistrement.
 
@@ -80,12 +82,14 @@ Tout ce que vous faites dans l'interface, les programmes connectés et les assis
 
 Les paramètres métier, par exemple la numérotation, figurent sous **Gérance › Paramètres**, voir [Paramètres](atrion_settings.md). L'entreprise qui gère est l'entreprise principale de la base de données. La durée de conservation d'un mandat figure dans le mandat (10 ans par défaut).
 
+La **Vue carte** des contacts est désactivée. Une personne ayant les droits d'administration dans Odoo l'active sous **Paramètres**, dans la section des contacts, pour tout le monde à la fois. Le navigateur envoie alors les adresses des contacts affichés, donc aussi celles des locataires, à OpenStreetMap (nominatim.openstreetmap.org), avec un jeton Mapbox à Mapbox (api.mapbox.com). Vérifiez d'abord si vous y êtes autorisés.
+
 ## Droits
 
 | Rôle | Peut |
 |---|---|
 | **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, affecter des équipes à un mandat, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres équipes (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des mandats en brouillon, des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances, les équipes, les [paramètres](atrion_settings.md) et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, terminer des immeubles, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des mandats en brouillon, des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances, les équipes, les [paramètres](atrion_settings.md) et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Les mandats que quelqu'un voit dépendent uniquement de ces droits, pas du sélecteur de sociétés en haut à droite. Un mandat choisi là ne pose que le filtre **Mandats choisis** dans les listes **Contacts**, **Parties**, **Mandats**, **Immeubles**, **Bâtiments**, **Objets**, **Propriétaires des objets** et **Constats**. Retirez-le dans la recherche pour tout voir de vos mandats ; si seule la société de gérance est choisie en haut à droite, ou si toutes les entrées sont cochées, les listes s'ouvrent sans lui et montrent tout. Contacts et parties restent un carnet d'adresses commun : un nouveau contact sans mandat apparaît dès que vous retirez le filtre. Le filtre **Sans mandat** montre les contacts qui n'appartiennent à aucun mandat.
 

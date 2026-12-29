@@ -43,5 +43,6 @@ People with the **atrion User** or **atrion Administrator** role.
     | Other | 1 or more | yes | optional | Member |
 
 - atrion forms the name of a community from its current members, you do not type it: "Anna and Beat Muster" for a couple, "Muster, Keller and Weber" for several, from four names on the first one with "and others", "Community of heirs" with the deceased person, "Condominium owners" with the street. When a member or its name changes, atrion adapts the name and records the change in the history.
+- Under **Note** you write down what only your team needs to know. A community has its own note; for a person or company it is the same one as on the contact.
 - A person or company is automatically its own member.
 - You add further members later in the party with **Add member**. Who already belongs to it is shown under [Viewing parties](parteien.md).

@@ -26,6 +26,8 @@ People with the role **atrion User**. They see the findings of the mandates they
 - If a later run no longer finds the problem, the finding is **Done**. If it comes back, the finding is active again.
 - A dismissed finding stays dismissed, even if the check keeps finding the problem. **Reactivate** brings it back.
 - **Apply** is only there when the check has a proposal, for example the spelling of Swiss Post, a UID from ZEFIX or an EGID from the GWR. atrion applies it with the same function you would run by hand and records the change in the history.
+- For an unknown street the finding names the closest ones of the postcode; if a street of the same name lies under another postcode of the same place, it comes first. For a deleted company it names the company that took it over, if ZEFIX knows one.
+- You confirm accounts of the mandates in the finding with **Confirm accounts**, see [Confirming the bank accounts of the mandates](index.md#confirming-the-bank-accounts-of-the-mandates).
 - To handle several findings at once, tick them in the list and click **Apply** or **Dismiss** at the top. atrion tells you how many it applied or dismissed; findings without a proposal stay open.
 - In a finding, **Apply** is highlighted when there is a proposal, otherwise **Go to record**.
 - The list opens with the filter **My mandates**: the findings of the mandates one of your teams looks after, directly or through the management unit, the findings of mandates without a team (their management unit has none either) and the findings without a mandate. Remove it with **×** to see all.

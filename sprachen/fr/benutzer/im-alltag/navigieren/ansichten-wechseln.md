@@ -27,3 +27,4 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 ## Remarques
 
 - Les vues disponibles dépendent de la liste.
+- La vue carte des contacts est désactivée, car le navigateur envoie pour elle des adresses à un service de cartes. Qui l'active et ce qui est envoyé est décrit sous [atrion](../../verwaltung/atrion.md#parametres).

@@ -23,3 +23,4 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 ## Notes
 
 - Fields that must be unique (a login, for example) are not copied unchanged.
+- **Duplicate** is not there everywhere: for management units, team members, mandates and parties you always add a new record, because each exists only once.
