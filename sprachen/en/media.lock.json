@@ -970,10 +970,10 @@
     }
   },
   "partei-anlegen": {
-    "eingabe": "8dad60255d54d54c17a00f3f9f8b9c38e275a7cc27085764cfe47e68f439a34a",
+    "eingabe": "5f90f715b999b88b31ffb5e5557feff03a3534af9dc3ae116e1de2bcec98822a",
     "screenshots": {
       "01-neu.png": "2bb2d9221fe1f1fe33c66ba6893697988df120aec6b92e552fac26ca66045610",
-      "02-formular.png": "05b32746ede47e580280fa43515075d61f2ba50f808b8b87b5d05c98896ec292"
+      "02-formular.png": "1f1b51d9e4b631e97c5fdaaf8027a6152ca2208d0e231b48cbc450752f5dcdfe"
     },
     "video": {
       "datei": "partei-anlegen.mp4",
@@ -986,10 +986,10 @@
     }
   },
   "parteien": {
-    "eingabe": "acd21371ec51d4bdcb192e0f3b1936bdce6910473c1303f07f501ba8f8ffa781",
+    "eingabe": "24efe5434f81ee29727cc646d6cc7f8a41229188888172f98daec7d6660849c0",
     "screenshots": {
       "01-liste.png": "b3f4aa14dfed70bf5980a0ddd8b4817f54a4302eac3f8830a6cd4380cb026068",
-      "02-mitglieder.png": "571daa598e38c47dc00b0bbef2deac155009b97714b20bc40561e6ed731baec1"
+      "02-mitglieder.png": "92aad6c49982b5158ff5dce0fdf15dc69a73b7b37b7505104a2455584f41d70f"
     },
     "video": {
       "datei": "parteien.mp4",

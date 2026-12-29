@@ -225,7 +225,7 @@
   "audit-auszug-person": {
     "eingabe": "6e65c90480f8b0a0eba164e6835cfeae2feba41192e2e548de5fd3cc82229bdc",
     "screenshots": {
-      "01-dialog.png": "b7d405b1ee565c26d9bba9d32ab1d9dc2645cb5aba0246488bfc34f5ac30138d"
+      "01-dialog.png": "2eb2533cf2f441ab851b039cea8dd19365c9a90df91d504535915e1c6a7e0512"
     },
     "video": {
       "datei": "audit-auszug-person.mp4",
@@ -970,10 +970,10 @@
     }
   },
   "partei-anlegen": {
-    "eingabe": "1038aa6ca0206351d0ce17ad2e0b3bd0f529bb60173a0d59913283ee46497cd3",
+    "eingabe": "e460e0281f0b308c069825f7400c85b7522fda7ed0b71ec6fe2432a557fc6244",
     "screenshots": {
       "01-neu.png": "b930732ab2befe9c67448007592b42f772637a49e57adf63c0d29da3e0f97bf3",
-      "02-formular.png": "036a3a96c7dde6744d032d82e0fec8e3a80035565f1f6acdc9e184b14d4df90c"
+      "02-formular.png": "ca8f40078ec901d700ccaf2af56b4ba9f498e9d47d0267c8a816f270f422e8a5"
     },
     "video": {
       "datei": "partei-anlegen.mp4",
@@ -986,10 +986,10 @@
     }
   },
   "parteien": {
-    "eingabe": "b0f0c55b15af455b89a69eb5ba51cf7982a6f8cec1dba870a740e91a8758650b",
+    "eingabe": "2f64e68aa96d0b1688fa153c2f40bf27af6129fca2ca305d0a0044b7c0549be3",
     "screenshots": {
       "01-liste.png": "979f13f33a410a70b34baba7630cb88d53cc3c5ae406d568592b720276c00ea7",
-      "02-mitglieder.png": "b92435c1cad56effdfac238ec9dd73fe1661c39011a5f57bca51ba639fcdf136"
+      "02-mitglieder.png": "186b14ce1220cfc5750cbfd7e423b03bcf2f7fb1785e4534de6261c1a3084e38"
     },
     "video": {
       "datei": "parteien.mp4",
