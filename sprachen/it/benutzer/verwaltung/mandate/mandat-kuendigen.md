@@ -26,8 +26,8 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Se gestisci ancora immobili del mandato, la finestra li elenca in **Ancora gestiti**. Metti la spunta a **Terminare gli immobili con il mandato**: terminano lo stesso giorno. La finestra mostra fin dall'inizio quali contratti continuano e quante garanzie ne fanno parte. Per consegnarli, metti poi la spunta anche a **Consegnare alla prossima amministrazione**. Cosa succede a contratti e garanzie è descritto in [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
+- Se gestisci ancora immobili del mandato, la finestra li elenca in **Ancora gestiti**. Un immobile che termina prima non vi figura e mantiene la sua fine. Metti la spunta a **Terminare gli immobili con il mandato**: terminano lo stesso giorno. Se quel giorno deve ancora venire, li gestisci come al solito fino ad allora; la notte seguente atrion li termina da sé. La finestra mostra fin dall'inizio quali contratti continuano e quante garanzie ne fanno parte. Per consegnarli, metti poi la spunta anche a **Consegnare alla prossima amministrazione**. Cosa succede a contratti e garanzie è descritto in [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
 - Se atrion rifiuta con «Alcuni immobili del mandato … sono ancora gestiti», manca questa spunta. Puoi anche terminare prima gli immobili uno per uno. Il messaggio indica i primi immobili e quanti altri ce ne sono.
-- **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi. Gli immobili terminati con il mandato tornano con i loro contratti; uno terminato prima resta terminato.
+- **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi. Gli immobili terminati con il mandato tornano con i loro contratti; uno con una fine propria la mantiene.
 - Aggiorni i motivi della disdetta sotto **Dati di base › Mandati › Motivi della disdetta**.
 - Il filtro **Disdetti con fine entro 90 giorni** nell'elenco dei mandati mostra quali mandati terminano presto.

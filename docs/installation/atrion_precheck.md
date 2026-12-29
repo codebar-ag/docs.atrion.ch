@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
-version: 20.0.1.1.0
-quelle: a41c528
+version: 20.0.1.2.0
+quelle: 2d5c7859
 description: "atrion-App Pre-check: Prüft, ob eine Odoo-Datenbank alles hat, was atrion braucht, und zeigt, was noch fehlt."
 ---
 
@@ -24,7 +24,7 @@ Geprüft werden unter anderem:
 | Odoo | Version und Edition: Odoo Enterprise mit der Buchhaltung (Modul `accountant`) ist Pflicht |
 | Module | Alle Odoo-Module, die atrion und seine Bereiche (Grundlage, Einstellungen, Stammdaten, Kontakte und Parteien, Mandate, Portfolio, Mietverträge, Datenqualität) brauchen, auch [Ortschaften und Gemeinden](../benutzer/stammdaten/l10n_ch_locality.md), den [Bankenstamm](../benutzer/stammdaten/l10n_ch_bank_master.md) und die Register für ZEFIX und das GWR |
 | Datenbank | Version (PostgreSQL 19 oder neuer), die Erweiterung pgvector für die KI-Funktionen und die Rechte für das Änderungsprotokoll: Im Betrieb arbeitet Odoo mit einer eigenen Datenbankrolle, die das Protokoll nur lesen und ergänzen darf; nur die Rolle für Updates darf es verwalten. Kann die Rolle im Betrieb das Protokoll ändern, oder gibt es nur eine Rolle für alles, ist das eine Warnung. Ist das [Audit](../benutzer/administration/audit/audit_trail.md) installiert, vergleicht die Vorprüfung zudem jedes Recht dieser Rolle am Protokoll mit dem vorgesehenen; auch ein Unterschied ist eine Warnung |
-| PDF-Dokumente | Ob Briefe und QR-Rechnungen erstellt werden können |
+| PDF-Dokumente | Ob Briefe und QR-Rechnungen erstellt werden können, und ob atrion den Text von Dokumenten und Scans lesen kann |
 | Lokalisierung | Deutsch, Französisch, Italienisch und Englisch; Firma in der Schweiz mit Franken; ob Postleitzahlen, Gemeinden und Bankenstamm geladen und höchstens 45 Tage alt sind (sonst eine Warnung) |
 | Sicherheit | Zwei-Faktor-Anmeldung Pflicht, Registrieren nur auf Einladung, Datenbankverwaltung aus (`list_db`), Standard-Administrator archiviert, kein Mail-Alias offen für alle. Hier gibt es nur Warnungen; sie halten die Installation nie auf |
 

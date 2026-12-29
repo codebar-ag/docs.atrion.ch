@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.4.0
-quelle: 91c879d
+version: 20.0.1.4.1
+quelle: 2d5c7859
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire costi e token di ogni chiamata."
 ---
 
@@ -36,6 +36,20 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 **Azure Foundry.** Scegli sul provider l'interfaccia **Azure Foundry** e incolla un qualsiasi indirizzo della tua risorsa, anche quello lungo del portale Azure; atrion riconosce la risorsa. Come modello inserisci il nome della distribuzione in Azure. Funziona con tutti i modelli della risorsa, per esempio di OpenAI, Mistral o Anthropic. Imposta la chiave con **Impostare la chiave**, poi verifica il provider con **Verificare**.
 
 **Modello OCR.** Un modello che legge scansioni e foto, per esempio Mistral Document AI, si inserisce sul provider in **Modello OCR**. Viene usato appena scegli il provider per **Leggere scansioni e foto** in **IA › Utilizzi**.
+
+**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del fornitore** mostra ciò che il provider stesso ha scritto, di solito in inglese.
+
+| Messaggio | Cosa fai |
+|---|---|
+| «Il fornitore rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. |
+| «Il fornitore non è raggiungibile.» o «Il fornitore non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
+| «L'indirizzo porta nella rete locale.» | Inserisci l'indirizzo pubblico del provider. |
+| «Il fornitore rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
+| «Il fornitore non risponde in tempo.», «Al momento il fornitore non accetta altre richieste.» o «Il fornitore ha un guasto.» | Riprova più tardi. |
+
+**Autorizzazione per i dati personali.** **Può ricevere dati personali** vale per l'indirizzo per cui l'hai concessa. Se inserisci l'indirizzo di un altro server o un'altra interfaccia, atrion avvisa: salvando l'autorizzazione finisce e gli utilizzi che la richiedono vengono disattivati. Anche la chiave appartiene solo al suo server. Concedi di nuovo l'autorizzazione quando per il nuovo indirizzo esiste un contratto di trattamento dei dati, poi riattiva gli utilizzi.
+
+**Per tutti gli utilizzi adatti.** **Usare per tutti gli utilizzi adatti** sceglie il provider per ogni utilizzo che non ne ha ancora uno e a cui è adatto. Il messaggio indica gli utilizzi che ora lo hanno e quelli esclusi, ognuno con il motivo. Un utilizzo con dati personali resta escluso finché il provider non può riceverne.
 
 In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra i totali dei token di input e di output, il prezzo del provider, il ricarico e i costi in CHF. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
 

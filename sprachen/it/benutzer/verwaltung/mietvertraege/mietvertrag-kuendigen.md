@@ -35,7 +35,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Una scadenza anteriore è possibile, ma richiede una motivazione.
 - Fino all'ultimo giorno il contratto ha lo stato **Disdetto**, poi **Terminato**. Il filtro **Disdetto, senza successore** mostra dove cerchi ancora un conduttore. Se esiste già un contratto successivo, **Aprire il successore** ti ci porta.
-- Se consegni la gestione dell'immobile e il conduttore resta, non disdire: consegni il contratto quando termini l'immobile, vedi [Terminare un immobile](../bestand/index.md#terminare-un-immobile). Poi ha lo stato **Gestione consegnata** e non si può più disdire.
+- Se consegni la gestione dell'immobile e il conduttore resta, non disdire: consegni il contratto quando termini l'immobile, vedi [Terminare un immobile](../bestand/index.md#terminare-un-immobile). Fino all'ultimo giorno compreso puoi ancora disdirlo. Poi ha lo stato **Gestione consegnata**; se il conduttore disdice solo allora, i tre passi necessari sono descritti nello stesso punto.
 - Finché il contratto è in corso, annulli la disdetta con **Ritirare la disdetta** e indichi il motivo.
 - Se un contratto è già terminato, per esempio uno ripreso dal vecchio sistema, registralo come bozza e clicca su **Registra come terminato**. Funziona anche se l'oggetto è già stato riaffittato: il contratto lo occupa solo fino al suo ultimo giorno. Se si sovrappone a un altro contratto, atrion lo rifiuta e indica quale.
 - Se un contratto collegato continua da solo, entrambi i contratti mostrano un avviso.

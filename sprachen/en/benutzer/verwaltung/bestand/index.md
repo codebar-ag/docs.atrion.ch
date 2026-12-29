@@ -64,7 +64,7 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 - **Add owner**: party (person, company or community, for example a married couple), **Share** as a fraction, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to 1/12. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
-- **Correct**: share and dates of an entry captured by mistake, with a **Correction note** for the history.
+- **Correct**: share, dates and **Lives there** of an entry captured by mistake, with a **Correction note** for the history.
 
 ![Owners of a unit with shares as fractions](../../../assets/screenshots/eigentum/02-objekt.png)
 
@@ -137,8 +137,8 @@ A new property is in the status **Draft**. An atrion Administrator takes it furt
 
 - **Activate**: the mandate must be active; if something is missing, atrion shows everything at once.
 - **Ask for activation** (atrion User): you ask for the activation. atrion creates a to-do for each responsible person of the teams of the mandate and its management unit who is an atrion Administrator, otherwise for every atrion Administrator. While the request is open, no second one is added.
-- **End**: last day of the management and the reason, for example sale or demolition. This also works in draft, for example for a property the previous system no longer managed. See [Ending a property](#ending-a-property).
-- **Take back end**: as long as the ended property is not archived.
+- **End**: last day of the management and the reason, for example sale or demolition. If the day still lies ahead, the property keeps its status until then. This also works in draft, for example for a property the previous system no longer managed. See [Ending a property](#ending-a-property).
+- **Take back end**: before the last day and after it, as long as the property is not archived.
 - **Archive**: in draft or after the end; the analytic account becomes inactive.
 - **Delete mistake**: only in draft and without bookings, with the analytic account.
 
@@ -155,6 +155,12 @@ When you no longer manage a property, for example after a sale, you end it. The 
 3. If leases run longer, the dialog names them under **Leases that run on**, and you see how many deposits have to be handed over too. Tick **Hand over to the next management**.
 4. Click **End**.
 
+Until and including the last day you manage the property as usual: it stays **Active** or **Draft**, and you can terminate leases, add new ones and adjust rents. atrion only refuses what begins after that day. In the night after it, atrion ends the property by itself. A day that has already passed ends it at once. If the day moves, click **End** again and enter the new one.
+
+**Management › Portfolio › Properties** shows which properties end soon, with the filter **End recorded**.
+
+This is what happens with the end:
+
 | What | What happens to it |
 |---|---|
 | Running leases | They end with you on the last day, without a termination, and show **Management handed over**. |
@@ -165,14 +171,21 @@ When you no longer manage a property, for example after a sale, you end it. The 
 
 **Management › Leases › Leases** shows all leases handed over with the filter **Management handed over**, the archived ones too.
 
-**Was the end a mistake?** Click **Take back end** in the property and confirm. Ownership, occupancy, target rents and the leases handed over run on as before; what you have corrected since stays corrected.
+**Was the end a mistake?** Click **Take back end** in the property and confirm. This works before the last day and after it. Ownership, occupancy, planned vacancies, target rents and the leases handed over run on as before; what you have corrected since stays corrected, and a unit archived since stays archived.
+
+**Does a tenant give notice after the handover?** If the property is not archived yet, it takes three steps: take back the end of the property, change the lease, then end the property again and hand over the leases. If it is archived, the lease changes only at the next management.
+
+**Do you manage an archived property again?** Create a new property with a number of its own. The archived one does not come back and keeps the EGRID and the EGIDs.
 
 **If atrion refuses**
 
 | Message | What you do |
 |---|---|
 | "Leases do not end by …" | Tick **Hand over to the next management**, or first terminate the leases that really are to end. |
-| "The lease … is handed over with the management of …" | A lease handed over cannot be terminated. Take back the end of the property first. |
+| "The lease … is handed over with the management of …" | A lease handed over cannot be terminated. Follow the three steps described above and in the message. |
+| "The management of … ends on …: nothing begins there after that day." | Choose an earlier start, or move the end of the property. |
+| "The mandate … ends on …: its properties end by then." | Choose this day or an earlier one for the property. |
+| "The property … ends with the mandate …" when taking back | Take back the [termination of the mandate](../mandate/mandat-kuendigen.md). |
 | "The mandate … is not active" when taking back | Take back the termination of the mandate first. |
 
 If the whole mandate ends, you end its properties in one go: [Terminating a mandate](../mandate/mandat-kuendigen.md).

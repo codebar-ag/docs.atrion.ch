@@ -28,7 +28,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 - There are five kinds: cash deposit, deposit account, bank guarantee, deposit insurance and share certificate.
 - For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more as long as no reason is recorded.
-- If a deposit is higher already, for example from an earlier agreement or taken over with the property, enter it as it is. Above the maximum, the dialog shows the field **Reason above the maximum**: say why there. The field is not meant for a new agreement. The reason then stands at the deposit and in its history, and the app [Data Checks](../../datenqualitaet/index.md) names the lease under **Maximum of the deposit**.
+- If a deposit is higher already, for example from an earlier agreement or taken over with the property, enter it as it is. Above the maximum, the dialog shows the field **Reason above the maximum**: say why there. The field is not meant for a new agreement. The reason then stands at the deposit and in its history, and the app [Data Checks](../../datenqualitaet/index.md) no longer reports the lease. Without a reason it is listed there under **Maximum of the deposit**.
 - Share certificates of a housing cooperative do not count towards the limit, because they are capital of the cooperative and no security. They are repaid as the statutes say; the filter **Share certificates to repay** shows them after the end of the lease.
 - The deposit belongs to the main lease and can also cover the linked leases. Their gross rents then count towards the limit.
 - Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.

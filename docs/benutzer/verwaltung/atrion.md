@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fb9c036
+quelle: 2d5c7859
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -74,7 +74,7 @@ Oben in jedem Formular führen Knöpfe zu dem, was dazugehört, zum Beispiel im 
 
 Jeder Datensatz in atrion hat den Reiter **Verlauf** mit seinen Änderungen und Ereignissen aus dem [Audit](../administration/audit/audit_trail.md): wann, wer, über welchen Kanal, vorher und nachher. Änderungen erscheinen dort etwa eine Minute nach dem Speichern.
 
-Kontakte, Parteien, Mandate, Liegenschaften, Gebäude und Objekte werden nie gelöscht, nur archiviert; einzig eine Fehlerfassung lässt sich löschen, mit der Rolle **atrion Administrator**, in der Oberfläche und über die Schnittstelle (`delete_mistake`). Spricht etwas gegen das Archivieren, nennt atrion alle Gründe auf einmal in einer nummerierten Liste, auch beim Knopf **Archivieren** unter **Aktionen** in einer Liste und über die Schnittstelle.
+Parteien, Mandate, Liegenschaften, Gebäude und Objekte werden nie gelöscht, nur archiviert; einzig eine Fehlerfassung lässt sich löschen, mit der Rolle **atrion Administrator**, in der Oberfläche und über die Schnittstelle (`delete_mistake`). Auch einen Kontakt archivierst du, wenn du ihn nicht mehr brauchst. Mit **Löschen** entfernst du ihn endgültig; das geht nur, solange nichts auf ihn verweist, zum Beispiel keine Mitgliedschaft und keine Beziehung. Spricht etwas gegen das Archivieren, nennt atrion alle Gründe auf einmal in einer nummerierten Liste, auch beim Knopf **Archivieren** unter **Aktionen** in einer Liste und über die Schnittstelle.
 
 Alles, was du in der Oberfläche tust, können angebundene Programme und KI-Assistenten über die [atrion API](../../api/atrion_api.md) ebenso tun, mit denselben Regeln und Rechten.
 

@@ -35,7 +35,9 @@ People with the **atrion Administrator** role.
 - The program uses the client ID and client secret to get a token (OAuth 2.0, client credentials), see [Basics](../grundlagen.md). Fixed API keys no longer exist.
 - If you close the window without copying the secret, generate a new one: atrion never stores it in readable form.
 - When someone changes an API client, the audit shows it. What identifies a client cannot be changed after it is created.
-- A new client secret replaces the old one immediately. That is why atrion asks first.
+- You generate the first client secret without being asked. A new one replaces the old one immediately, so atrion asks first.
+- If you change the access or the scopes, or generate a new secret, the running tokens of the client end. The program then gets a new one.
+- A deactivated client gets no client secret: restore it first.
 - To take over data from a legacy system, you create an ordinary API client. The importer may do what its user may do: give the client's user the **atrion Administrator** role so that it can create managements and teams, start import runs and take over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). The importer checks this right before every run.
 - In the atrion importer you enter both values in the **Target** step: client ID and client secret.
 - The **Calls** button at the top of the client opens every request of the client in the audit log, see [Tracing API calls](api-protokolle.md).

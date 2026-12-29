@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fb9c036
+quelle: 2d5c7859
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -74,7 +74,7 @@ At the top of every form, buttons lead to what belongs to it, for example in a m
 
 Every record in atrion has the **History** tab with its changes and events from the [audit](../administration/audit/audit_trail.md): when, who, through which channel, before and after. Changes appear there about one minute after saving.
 
-Contacts, parties, mandates, properties, buildings and units are never deleted, only archived; only a mistake can be deleted, with the **atrion Administrator** role, in the web interface and through the interface (`delete_mistake`). If something stands in the way of archiving, atrion names all reasons at once in a numbered list, also with the **Archive** button under **Actions** in a list and through the interface.
+Parties, mandates, properties, buildings and units are never deleted, only archived; only a mistake can be deleted, with the **atrion Administrator** role, in the web interface and through the interface (`delete_mistake`). You also archive a contact you no longer need. **Delete** removes it for good; that works only as long as nothing refers to it, for example no membership and no relation. If something stands in the way of archiving, atrion names all reasons at once in a numbered list, also with the **Archive** button under **Actions** in a list and through the interface.
 
 Everything you do in the interface, connected programs and AI assistants can do just the same through the [atrion API](../../api/atrion_api.md), with the same rules and rights.
 

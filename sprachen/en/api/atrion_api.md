@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
-version: 20.0.2.0.0
-quelle: fcf6a94
+version: 20.0.2.0.1
+quelle: 2d5c7859
 description: "The atrion API app: connect programs over REST and AI assistants such as Claude or ChatGPT over MCP to atrion securely."
 ---
 

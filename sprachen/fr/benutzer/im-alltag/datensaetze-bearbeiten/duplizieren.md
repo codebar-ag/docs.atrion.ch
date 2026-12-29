@@ -23,4 +23,5 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 ## Remarques
 
 - Les champs qui doivent être uniques (par exemple un identifiant) ne sont pas copiés tels quels.
-- **Dupliquer** n'existe pas partout : pour les gérances, les membres d'équipe, les mandats et les parties, vous saisissez toujours un nouvel enregistrement, car chacun n'existe qu'une fois.
+- **Dupliquer** n'existe pas partout : pour les gérances, les membres d'équipe, les mandats, les parties, les contacts, les clients API et les fournisseurs d'IA, vous saisissez toujours un nouvel enregistrement, car chacun n'existe qu'une fois.
+- Un immeuble, un bâtiment ou un objet copié ne reprend ni les identifiants officiels (EGRID, EGID, EWID) ni une fin enregistrée.

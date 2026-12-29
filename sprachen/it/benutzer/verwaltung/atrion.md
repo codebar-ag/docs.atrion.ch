@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fb9c036
+quelle: 2d5c7859
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -74,7 +74,7 @@ In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio 
 
 Ogni record di atrion ha la scheda **Cronologia** con le sue modifiche ed eventi dall'[audit](../administration/audit/audit_trail.md): quando, chi, tramite quale canale, prima e dopo. Le modifiche vi compaiono circa un minuto dopo il salvataggio.
 
-Contatti, parti, mandati, immobili, edifici e oggetti non vengono mai eliminati, solo archiviati; solo una registrazione errata si può eliminare, con il ruolo **atrion Administrator**, nell'interfaccia web e tramite l'interfaccia (`delete_mistake`). Se qualcosa impedisce l'archiviazione, atrion indica tutti i motivi in una volta in un elenco numerato, anche con il pulsante **Archivia** sotto **Azioni** in un elenco e tramite l'interfaccia.
+Parti, mandati, immobili, edifici e oggetti non vengono mai eliminati, solo archiviati; solo una registrazione errata si può eliminare, con il ruolo **atrion Administrator**, nell'interfaccia web e tramite l'interfaccia (`delete_mistake`). Archivi anche un contatto che non ti serve più. **Elimina** lo rimuove definitivamente; funziona solo finché nulla vi fa riferimento, per esempio nessuna appartenenza e nessuna relazione. Se qualcosa impedisce l'archiviazione, atrion indica tutti i motivi in una volta in un elenco numerato, anche con il pulsante **Archivia** sotto **Azioni** in un elenco e tramite l'interfaccia.
 
 Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di IA possono farlo allo stesso modo tramite l'[API atrion](../../api/atrion_api.md), con le stesse regole e gli stessi diritti.
 

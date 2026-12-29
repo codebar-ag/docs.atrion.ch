@@ -32,7 +32,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Bâtiments et objets | **Quotes-parts** | Immeubles en PPE dont les quotes-parts des objets ne totalisent pas 1000 ‰. | |
 | Baux | **Loyer définitif** | Baux actifs sans loyer, ou avec un loyer provisoire seulement. | |
 | Baux | **Base du loyer** | Taux d'intérêt de référence, état de l'indice ou niveau des coûts manquant. | |
-| Baux | **Montant maximal de la garantie** | Baux actifs de logements dont les garanties dépassent trois loyers bruts, avec le montant et le maximum. Aussi quand le motif est saisi. | |
+| Baux | **Montant maximal de la garantie** | Baux actifs de logements dont les garanties dépassent trois loyers bruts, avec le montant et le maximum. Un bail dont le motif est saisi n'y figure pas. | |
 | Baux | **Durée déterminée échue** | La durée déterminée est échue, sans résiliation et sans bail ultérieur pour l'objet. Un brouillon compte comme bail ultérieur. | |
 | Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |
@@ -54,9 +54,10 @@ Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des
 | Ce que vous voyez | Que faire |
 |---|---|
 | **Qui peut confirmer ?** remplace **Confirmer** | Il vous manque le droit **Valider le compte bancaire**. Cliquez dessus : atrion nomme les personnes qui l'ont. L'administration du système le donne sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
+| « Le compte a un autre IBAN que celui que vous avez comparé : … » | Quelqu'un a modifié l'IBAN pendant que la fenêtre était ouverte. Comparez-le à nouveau avec le document de la banque, puis confirmez. |
 | « … est au nom de …, pas de … » | Corrigez le titulaire sur le contact, ou mettez-y fin au compte. |
 | « … n'est plus utilisé » | Le compte a pris fin. Confirmez le compte valable aujourd'hui. |
 | Constat **Mandat sans compte bancaire propre** | Saisissez le compte sur le contact du mandat, onglet **Banque**. |
 | Constat **Journal de banque du mandat sans compte bancaire** | Choisissez le compte dans le journal de banque. **Vers le journal** dans le constat y mène si vous pouvez administrer la comptabilité. |
 
-atrion ne contrôle pas encore les mandats en brouillon. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`.
+atrion ne contrôle pas encore les mandats en brouillon. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`. Pour confirmer, vous envoyez l'`iban` que vous avez comparé avec le document de la banque.

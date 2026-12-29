@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.29.0
-quelle: f0594a4
+version: 20.0.1.30.0
+quelle: d4fce7d
 description: "Localities and municipalities: official Swiss postcodes, municipalities, districts, cantons and streets in atrion, kept current."
 ---
 
@@ -45,7 +45,7 @@ Only Settings administrators see the app **Swiss registers** on the home screen.
 
 Each canton exists exactly once. Its name appears in the language of the person working, and the search finds it in any language, for example with «Genève» or «Genf».
 
-The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
+The directories are read only: only the update changes them. Entries that disappear are archived, never deleted, so old addresses keep their reference. Only streets and house numbers of Swiss Post are deleted, and only once two files in a row no longer have them. Connected programs and AI assistants read postcodes and municipalities through the [atrion API](../../api/referenz/stammdaten/index.md) and the [MCP tools](../../mcp/werkzeuge/stammdaten.md).
 
 ## Settings
 

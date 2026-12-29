@@ -32,7 +32,7 @@ atrion checks your data in the background, for example addresses against the str
 | Buildings and units | **Value quotas** | Condominium properties whose value quotas of the units do not add up to 1000 ‰. | |
 | Leases | **Definitive rent** | Active leases without a rent, or with a provisional one only. | |
 | Leases | **Basis of the rent** | Reference interest rate, index or cost level missing. | |
-| Leases | **Maximum of the deposit** | Active leases of living space whose deposits are above three gross rents, with the amount and the maximum. Also when the reason is recorded. | |
+| Leases | **Maximum of the deposit** | Active leases of living space whose deposits are above three gross rents, with the amount and the maximum. A lease with a recorded reason does not appear. | |
 | Leases | **Fixed term over** | The fixed term is over, without a termination and without a later lease of the unit. A draft counts as a later lease. | |
 | Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
@@ -54,9 +54,10 @@ From then on the accounts may stand on the invoices of the mandates, and payment
 | What you see | What you do |
 |---|---|
 | **Who can confirm?** stands in place of **Confirm** | You lack the right **Validate bank account**. Click it: atrion names who has it. A system administrator gives it on the user, under **Settings › Users**. |
+| "The account has another IBAN than the one you compared: …" | Somebody changed the IBAN while the dialog was open. Compare it with the document of the bank again, then confirm. |
 | "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |
 | Finding **Mandate without a bank account of its own** | Enter the account on the contact of the mandate, tab **Bank**. |
 | Finding **Bank journal of the mandate without a bank account** | Choose the account in the bank journal. **Go to journal** in the finding leads there if you may administer accounting. |
 
-atrion does not check mandates in draft yet. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`.
+atrion does not check mandates in draft yet. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`. When confirming, you send the `iban` you compared with the document of the bank.

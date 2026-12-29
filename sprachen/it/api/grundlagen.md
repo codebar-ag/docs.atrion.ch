@@ -81,12 +81,13 @@ Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
 
 - Il corpo di una richiesta è di al massimo 64 MB, tramite MCP 1 MB. Oltre, atrion risponde `413` ([too-large](errors/too-large.md)).
 - I numeri interi sono compresi tra -2147483647 e 2147483647. atrion non accetta `NaN` e `Infinity`.
+- I limiti dei singoli campi sono nella descrizione OpenAPI come `maxLength` e `pattern`, per esempio per gli indirizzi: un NPA in Svizzera e nel Liechtenstein ha 4 cifre, altrove al massimo 10 lettere e cifre; via, complemento, località e c/o hanno al massimo 128 caratteri.
 - Il JSON è annidato al massimo per 64 livelli. I testi non contengono il carattere NUL e solo caratteri Unicode completi.
 - `HEAD` risponde come `GET`, senza corpo. Ogni metodo che un percorso non conosce dà `405`; l'intestazione `Allow` indica quelli ammessi.
 
 ## Errori
 
-Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `title`, `detail` e `instance` (il riferimento alla voce nell'audit). Con `422`, `errors[]` elenca ogni campo non valido con `field` e `text`. `text` è una frase intera che puoi mostrare, nella lingua della richiesta: invia per questo `Accept-Language`, per esempio `it-CH`. `type`, `status` e i nomi dei campi sono uguali in ogni lingua. Ciò che solo un programma può sbagliare, come un campo sconosciuto, resta in inglese.
+Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `title`, `detail` e `instance` (il riferimento alla voce nell'audit). Con `422`, `errors[]` elenca ogni campo non valido con `field` e `text`. `text` è una frase intera che puoi mostrare. `title`, `detail` e `text` sono nella lingua della richiesta: invia per questo `Accept-Language`, per esempio `it-CH`. `type`, `status` e i nomi dei campi sono uguali in ogni lingua. Restano in inglese solo gli errori il cui testo è fissato da OAuth 2.0 e JSON-RPC (MCP).
 
 | Stato | Significato |
 |---|---|

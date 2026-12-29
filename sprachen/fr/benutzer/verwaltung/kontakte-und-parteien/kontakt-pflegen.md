@@ -27,8 +27,19 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - **E-mail**, **Téléphone** et **Site web** en haut du formulaire sont les coordonnées principales du contact. Les autres apps voient les mêmes valeurs, par exemple **Contacts** ou la fenêtre d'envoi d'un e-mail. atrion met le numéro de téléphone au format international et écrit l'adresse e-mail en minuscules, comme pour les autres entrées.
-- Si vous fusionnez deux contacts, le téléphone, l'e-mail et le site web de l'autre contact sont conservés comme entrées sous **Autres moyens de communication**. L'autre contact est supprimé ; ses affiliations, adresses, comptes bancaires, mandats, son historique et sa clé d'import passent au contact conservé.
 - Passez un numéro qui n'est plus valable en inactif au lieu de le supprimer. Il reste en gris dans la liste.
 - Chaque modification apparaît dans le chatter à droite et dans l'audit.
 - Un contact dont vous n'avez plus besoin, vous l'archivez. Ce n'est possible que lorsqu'il n'est plus titulaire d'un mandat non archivé et plus membre d'une partie active. Sinon atrion montre toutes les raisons d'un coup au clic sur **Archiver**.
 - Ce que les contrôles de l'app [Qualité des données](../../datenqualitaet/index.md) trouvent sur un contact, par exemple un numéro de téléphone au mauvais format ou un doublon possible, vous le voyez là sous **Constats**.
+
+## Fusionner des contacts
+
+Si quelqu'un a été saisi deux fois, un **atrion Administrator** fait un seul contact de deux ou trois.
+
+1. Ouvrez **Gérance › Contacts › Contacts**, sélectionnez les contacts avec les cases à gauche et cliquez en haut sur **Fusionner**.
+2. Sous **Contact conservé**, choisissez le bon et cliquez sur **Fusionner**. Les autres sont supprimés.
+
+- Les affiliations, adresses, comptes bancaires, mandats, l'historique et la clé d'import passent au contact conservé. Le téléphone, l'e-mail et le site web des autres sont conservés comme entrées sous **Autres moyens de communication**.
+- Un compte bancaire qui vient d'un contact supprimé n'est plus confirmé ensuite. Comparez l'IBAN et [confirmez-le à nouveau](../../datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats). Toutes les mentions de contestation sont conservées.
+- L'onglet **Fusionnés** nomme le numéro, le nom et la clé d'import des anciens contacts. atrion retient aussi leur ancien ID de base de données, sous lequel l'audit et les appels d'un fournisseur d'IA les désignent encore. Des renseignements et un effacement trouvent ainsi aussi ce qui figure sous l'ancien contact.
+- atrion refuse s'il ne peut pas s'agir du même contact, par exemple une personne et une entreprise. Il ne fusionne pas non plus un contact anonymisé, ni deux contacts liés entre eux : une relation l'un avec l'autre, membres de la même partie en même temps, ou l'un est la caution de l'autre. atrion indique le motif.

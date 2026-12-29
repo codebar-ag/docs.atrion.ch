@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.4.0
-quelle: 91c879d
+version: 20.0.1.4.1
+quelle: 2d5c7859
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre les coûts et les jetons de chaque appel."
 ---
 
@@ -36,6 +36,20 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 **Azure Foundry.** Choisissez sur le fournisseur l'interface **Azure Foundry** et collez n'importe quelle adresse de votre ressource, même la longue du portail Azure ; atrion reconnaît la ressource. Comme modèle, saisissez le nom du déploiement dans Azure. Cela fonctionne avec tous les modèles de la ressource, par exemple d'OpenAI, de Mistral ou d'Anthropic. Définissez la clé avec **Définir la clé**, puis vérifiez le fournisseur avec **Vérifier**.
 
 **Modèle OCR.** Un modèle qui lit les scans et les photos, par exemple Mistral Document AI, se saisit sur le fournisseur sous **Modèle OCR**. Il est utilisé dès que vous choisissez le fournisseur pour **Lire les scans et les photos** sous **IA › Utilisations**.
+
+**Vérifier un fournisseur.** Cliquez sur **Vérifier** sur le fournisseur. L'onglet **Vérifier** dit en une phrase ce qui se passe et ce que vous faites ; en dessous, **Réponse du fournisseur** montre ce qu'il a écrit lui-même, le plus souvent en anglais.
+
+| Message | Ce que vous faites |
+|---|---|
+| « Le fournisseur refuse la clé. » | Définissez une clé valable avec **Remplacer la clé**. |
+| « Le fournisseur n'est pas joignable. » ou « Le fournisseur ne donne pas de liste de ses modèles. » | Vérifiez l'adresse. |
+| « L'adresse mène dans le réseau local. » | Saisissez l'adresse publique du fournisseur. |
+| « Le fournisseur renvoie atrion vers une autre adresse. » | Saisissez cette adresse. |
+| « Le fournisseur ne répond pas à temps. », « … n'accepte plus de demandes pour le moment. » ou « … a une panne. » | Réessayez plus tard. |
+
+**Autorisation pour les données personnelles.** **Peut recevoir des données personnelles** vaut pour l'adresse pour laquelle vous l'avez accordée. Si vous saisissez l'adresse d'un autre serveur ou une autre interface, atrion avertit : l'enregistrement met fin à l'autorisation et désactive les utilisations qui en ont besoin. La clé aussi n'appartient qu'à son serveur. Accordez à nouveau l'autorisation lorsqu'un contrat de sous-traitance couvre la nouvelle adresse, puis réactivez les utilisations.
+
+**Pour toutes les utilisations adaptées.** **Utiliser pour toutes les utilisations adaptées** choisit le fournisseur pour chaque utilisation qui n'en a pas encore et qui lui convient. Le message nomme les utilisations qui l'ont maintenant et celles qui n'ont pas été retenues, chacune avec le motif. Une utilisation avec des données personnelles n'est pas retenue tant que le fournisseur ne peut pas en recevoir.
 
 Dans **Consommation de jetons**, vous regroupez par fournisseur, modèle, utilisation, utilisateur, source, statut ou mois ; la liste affiche les totaux des jetons d'entrée et de sortie, le prix du fournisseur, la majoration et les coûts en CHF. Le filtre **Erreurs** trouve les appels auxquels le fournisseur n'a pas répondu. Un clic sur un appel ouvre ses détails avec les onglets **Erreur**, **Question** et **Réponse**. Sur un fournisseur et sur une utilisation, le bouton **Consommation de jetons** mène directement à leurs appels.
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: cd84485
+quelle: 2d5c7859
 description: "atrion Eingang: eingehende Dokumente lesen, erkennen und am richtigen Mandat ablegen, mit klaren Regeln für den Datenschutz."
 ---
 
@@ -32,12 +32,12 @@ Unter **Eingang › Verarbeiten** siehst du, was noch offen ist. Entferne den Fi
 | Im Dokument steht | atrion findet |
 |---|---|
 | Adresse, Nummer der Liegenschaft oder EGID | die Liegenschaft und ihr Mandat |
-| Nummer des Mandats | das Mandat |
+| Nummer des Mandats, allein, nach dem Wort Mandat oder neben dem Namen dieses Mandats | das Mandat |
 | IBAN, Kontonummer, UID oder E-Mail-Adresse des Eigentümers | das Mandat, wenn die Angabe beim Kontakt erfasst ist |
 | Name des Eigentümers, auch in anderer Reihenfolge | das Mandat; eine Person prüft es |
 | Konto oder Kundennummer aus einem früheren Dokument | das Mandat, bei dem du das frühere Dokument abgelegt hast |
 
-Führt eine Nummer zu mehreren Mandaten, sagt sie nichts mehr, und du wählst selbst.
+Führt eine Nummer zu mehreren Mandaten, sagt sie nichts mehr, und du wählst selbst. Eine andere Zahl im Text, zum Beispiel eine Postleitzahl, hält atrion nicht für die Nummer eines Mandats. Führen Nummer und Name zu verschiedenen Mandaten, entscheidet eine Person.
 
 ## Einstellungen
 

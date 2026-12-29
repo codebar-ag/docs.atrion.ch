@@ -27,8 +27,19 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - **Email**, **Phone** and **Website** at the top of the form are the contact's main details. The other apps see the same values, for example **Contacts** or the dialog for an email. atrion puts the phone number into international format and writes the email address in lower case, as for the further entries.
-- When you merge two contacts, phone, email and website of the other contact are kept as entries under **Further communication**. The other contact is deleted; its memberships, addresses, bank accounts, mandates, history and import key move to the contact that stays.
 - Switch a number that is no longer valid to inactive instead of deleting it. It stays grey in the list.
 - Every change is shown in the chatter on the right and in the audit.
 - You archive a contact you no longer need. That works only once it is no longer the legal owner of a mandate that is not archived and no longer a member of an active party. Otherwise atrion shows all reasons at once when you click **Archive**.
 - What the checks of the [Data Checks](../../datenqualitaet/index.md) app find about a contact, for example a phone number in the wrong format or a possible duplicate, you see there under **Findings**.
+
+## Merging contacts
+
+If somebody was captured twice, an **atrion Administrator** turns two or three contacts into one.
+
+1. Open **Management › Contacts › Contacts**, select the contacts with the boxes on the left and click **Merge** at the top.
+2. Under **Contact that stays**, choose the right one and click **Merge**. The others are deleted.
+
+- Memberships, addresses, bank accounts, mandates, history and import key move to the contact that stays. Phone, email and website of the others are kept as entries under **Further communication**.
+- A bank account that comes from a deleted contact is no longer confirmed afterwards. Compare the IBAN and [confirm it again](../../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates). All dispute notes are kept.
+- The **Merged** tab names number, name and import key of the former contacts. atrion also remembers their former database id, by which the audit and the calls of an AI provider still name them. That way an information request and an erasure also find what is recorded under the former contact.
+- atrion refuses when they cannot be the same, for example a person and a company. It also does not merge an anonymised contact, or two contacts that have to do with each other: a relation to one another, members of the same party at the same time, or one guarantees for the other. atrion names the reason.
