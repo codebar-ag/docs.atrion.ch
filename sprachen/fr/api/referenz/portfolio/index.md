@@ -44,7 +44,7 @@ Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la com
 [**unit_ownership_search** `GET /unit_ownerships` Recherche les propriétaires des objets par filtre, texte libre et tri.](unit_ownership_search.md)
 [**unit_ownership_create** `POST /unit_ownerships` Crée un propriétaire d'un objet.](unit_ownership_create.md)
 [**unit_ownership_read** `GET /unit_ownerships/{id}` Lit un propriétaire d'un objet par son id, avec tous les champs que l'API affiche.](unit_ownership_read.md)
-[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrige la part, les dates ou le motif de fin d'une propriété d'objet saisie de façon erronée, avec une note obligatoire.](unit_ownership_correct.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrige la part, les dates, le motif de fin ou le fait que le propriétaire y habite, d'une propriété d'objet saisie de façon erronée, avec une note obligatoire.](unit_ownership_correct.md)
 [**unit_ownership_end** `POST /unit_ownerships/{id}/end` Change le propriétaire d'un objet en propriété par étages : termine la propriété à une date avec un motif, éventuellement avec le successeur dès le lendemain.](unit_ownership_end.md)
 [**gwr_missing** `POST /op/gwr.missing` La liste de contrôle des identifiants RegBL manquants : bâtiments sans EGID et objets sans EWID (lorsque leur type en a un) des immeubles en brouillon ou actifs, chacun avec sa proposition ouverte issue de building.gwr_lookup ou unit.gwr_suggest.](gwr_missing.md)
 [**gwr_search** `POST /op/gwr.search` Recherche dans le Registre fédéral des bâtiments et des logements (RegBL) par EGID ou par rue, numéro et NPA, aussi pour un bâtiment qu'atrion n'a pas encore ; ne modifie rien.](gwr_search.md)

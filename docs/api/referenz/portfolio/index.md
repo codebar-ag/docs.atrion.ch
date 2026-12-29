@@ -44,7 +44,7 @@ Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleic
 [**unit_ownership_search** `GET /unit_ownerships` Sucht Eigentümer der Objekte nach Filter, Freitext und Sortierung.](unit_ownership_search.md)
 [**unit_ownership_create** `POST /unit_ownerships` Legt einen Eigentümer eines Objekts an.](unit_ownership_create.md)
 [**unit_ownership_read** `GET /unit_ownerships/{id}` Liest einen Eigentümer eines Objekts über die Id, mit allen Feldern, die die API zeigt.](unit_ownership_read.md)
-[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums an einem Objekt, mit einer Pflichtnotiz.](unit_ownership_correct.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Korrigiert bei einem falsch erfassten Eigentum an einem Objekt Anteil, Daten, Grund des Endes oder ob die Eigentümerschaft selbst darin wohnt, mit einer Pflichtnotiz.](unit_ownership_correct.md)
 [**unit_ownership_end** `POST /unit_ownerships/{id}/end` Wechselt den Eigentümer eines Objekts im Stockwerkeigentum: beendet das Eigentum an einem Tag mit einem Grund, optional mit der Nachfolge ab dem Folgetag.](unit_ownership_end.md)
 [**gwr_missing** `POST /op/gwr.missing` Die Prüfliste der fehlenden GWR-Kennungen: Gebäude ohne EGID und Objekte ohne EWID (wo ihre Art eine hat) von Liegenschaften im Entwurf oder aktiv, je mit ihrem offenen Vorschlag aus building.gwr_lookup oder unit.gwr_suggest.](gwr_missing.md)
 [**gwr_search** `POST /op/gwr.search` Durchsucht das eidgenössische Gebäude- und Wohnungsregister (GWR) nach EGID oder nach Strasse, Hausnummer und PLZ, auch für ein Gebäude, das atrion noch nicht hat; ändert nichts.](gwr_search.md)

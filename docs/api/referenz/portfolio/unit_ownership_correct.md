@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/correct): Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums an …"
+description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/correct): Korrigiert bei einem falsch erfassten Eigentum an einem Objekt Anteil, Daten, Grund …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/corr
 
 `POST /api/atrion/v1/unit_ownerships/{id}/correct`
 
-Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums an einem Objekt, mit einer Pflichtnotiz. Die Regeln jedes Tages gelten weiterhin.
+Korrigiert bei einem falsch erfassten Eigentum an einem Objekt Anteil, Daten, Grund des Endes oder ob die Eigentümerschaft selbst darin wohnt, mit einer Pflichtnotiz. Die Regeln jedes Tages gelten weiterhin.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -32,6 +32,7 @@ Korrigiert Anteil, Daten oder Grund des Endes eines falsch erfassten Eigentums a
 | `date_end` | date oder null |  | Korrigiertes Ende; null macht sie wieder aktuell. |
 | `date_start` | date |  | Korrigierter Beginn. |
 | `end_reason` | Wert: Id oder Code (`sale`, `death`, `divorce`, `left`, `other`) oder null |  | Korrigierter Grund des Endes. |
+| `owner_occupied` | boolean |  | Korrigiert: ob die Eigentümerschaft im Objekt wohnt. |
 | `share` | object |  | Korrigierter Anteil als Bruch. |
 | `share.denominator` | integer | ja | Untere Zahl, z. B. 3. |
 | `share.numerator` | integer | ja | Obere Zahl, z. B. 1. |

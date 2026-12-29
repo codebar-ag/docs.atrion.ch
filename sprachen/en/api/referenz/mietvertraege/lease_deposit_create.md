@@ -39,6 +39,6 @@ Creates a lease deposit. With dry_run it only checks and returns all errors.
 | `institution` | Value: id or code |  | Bank or insurance, a party: its id. |
 | `lease` | Value: id or code | yes | Lease: its id. The deposit stands at the main lease, never at a lease linked to it. |
 | `note` | string |  | Internal note. |
-| `over_limit_reason` | string |  | Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement. |
+| `over_limit_reason` | string |  | Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement. |
 | `policy_number` | string |  | Number of the policy or the guarantee. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | yes | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |

@@ -39,7 +39,7 @@ Modifie des champs de la garantie de loyer. Les champs omis restent inchangés.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `institution` | Valeur : id ou code |  | Banque ou assurance, une partie : son id. |
 | `note` | string |  | Note interne. |
-| `over_limit_reason` | string |  | Pourquoi la garantie d'un logement dépasse le maximum, p. ex. en vertu d'un accord antérieur ou reprise avec l'immeuble. Avec ce motif, une telle garantie est enregistrée et les contrôles de données la nomment ; chaque garantie ajoutée ou modifiée au-dessus du maximum a besoin du sien. Jamais pour un nouvel accord. |
+| `over_limit_reason` | string |  | Pourquoi la garantie d'un logement dépasse le maximum, p. ex. en vertu d'un accord antérieur ou reprise avec l'immeuble. Avec ce motif, une telle garantie est enregistrée ; chaque garantie ajoutée ou modifiée au-dessus du maximum a besoin du sien. Jamais pour un nouvel accord. |
 | `policy_number` | string |  | Numéro de la police ou de la garantie. |
 | `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : amount_agreed, amount_paid, date_paid, type. Conservé uniquement si l'un d'eux change. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale d'une coopérative d'habitation : capital de la coopérative, pas une sûreté). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |

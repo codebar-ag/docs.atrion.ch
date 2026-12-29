@@ -1,5 +1,5 @@
 ---
-description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/correct): Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata …"
+description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/correct): Corregge quota, date, motivo della fine o se il proprietario vi abita, di una …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API unit_ownership_correct (POST /unit_ownerships/{id}/corr
 
 `POST /api/atrion/v1/unit_ownerships/{id}/correct`
 
-Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria. Le regole di ogni giorno restano valide.
+Corregge quota, date, motivo della fine o se il proprietario vi abita, di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria. Le regole di ogni giorno restano valide.
 
 | Proprietà | Valore |
 |---|---|
@@ -32,6 +32,7 @@ Corregge quota, date o motivo della fine di una proprietà di un oggetto registr
 | `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
 | `date_start` | date |  | Inizio corretto. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
+| `owner_occupied` | boolean |  | Corretto: se il proprietario abita nell'oggetto. |
 | `share` | object |  | Quota corretta come frazione. |
 | `share.denominator` | integer | sì | Numero in basso, per es. 3. |
 | `share.numerator` | integer | sì | Numero in alto, per es. 1. |
