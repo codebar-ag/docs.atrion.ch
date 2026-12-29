@@ -56,6 +56,7 @@ import traceback
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from geheimnisse import geheimnisse  # noqa: E402
 from sprachen import NACH_CODE, QUELLE  # noqa: E402
 
 QUELLE_SPRACHE = QUELLE["odoo"]
@@ -170,7 +171,7 @@ URL = os.environ.get("ATRION_URL", f"http://localhost:{os.environ.get('ATRION_PO
 LOGIN = os.environ.get("ATRION_LOGIN", "admin")
 # Die Datenbank im Link: Neben ihr liegt der gesicherte Stand (scripts/demo_db.py), sonst fragte Odoo nach der Datenbank
 ANMELDUNG = "/web/login?db=" + urllib.parse.quote(os.environ.get("ATRION_DB", "odoo_atrion_docs"))
-PASSWORT = os.environ.get("ATRION_PASSWORD", "")
+PASSWORT = geheimnisse()["ATRION_PASSWORD"]
 # Das Jahr der Mietverträge auf den Bildern: Ihr Beginn (Mai) und der neue Mietzins (Oktober) sollen auch im Januar vorbei sein
 JAHR = int(time.strftime("%Y", time.localtime(time.time() - 270 * 86400)))
 BENUTZER = "/odoo/action-base.action_res_users"

@@ -19,7 +19,7 @@ Demodaten laufen in odoo-update mit der Rolle odoo, der Server als odoo_app. Die
 
 Umgebung, alles freiwillig: ATRION_CORE (Ordner von core.atrion.ch, Standard neben diesem Repo), ATRION_PORT
 (Standard 8075), ATRION_DB (Standard odoo_atrion_docs), ATRION_LOGIN und ATRION_PASSWORD der Demoperson (Standard
-admin und (eigenes): der Stack ist nur auf diesem Rechner erreichbar).
+admin und ein eigenes Passwort je Rechner, siehe geheimnisse.py).
 """
 import os
 import pathlib
@@ -28,6 +28,8 @@ import sys
 import time
 import urllib.request
 
+from geheimnisse import geheimnisse
+
 E = os.environ
 SCRIPTS = pathlib.Path(__file__).resolve().parent
 CORE = pathlib.Path(E.get("ATRION_CORE", SCRIPTS.parent.parent / "core.atrion.ch")).resolve()
@@ -35,7 +37,8 @@ COMPOSE = ["docker", "compose", "--progress", "quiet", "-f", str(CORE / "docker"
 DB = E.get("ATRION_DB", "odoo_atrion_docs")
 STAND = DB + "_stand"
 URL = f"http://localhost:{E.get('ATRION_PORT', '8075')}"
-LOGIN, PASSWORT = E.get("ATRION_LOGIN", "admin"), E.get("ATRION_PASSWORD", "")
+GEHEIM = geheimnisse()
+LOGIN, PASSWORT = E.get("ATRION_LOGIN", "admin"), GEHEIM["ATRION_PASSWORD"]
 ABLAGE = "/var/lib/odoo/filestore"
 SEEDER = SCRIPTS / "seed_docs_db.py"
 # Zu allen Addons von atrion dazu, wie in der Instanz; account_peppol und account_iso20022 gleich mit (siehe README)
@@ -45,7 +48,7 @@ ODOO_MODULE = "accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,acco
 def lauf(*befehl, eingabe=None, umgebung=None):
     """Startet docker compose. Werte aus umgebung stehen nie im Befehl, also auch nicht in der Ausgabe."""
     print("+", " ".join(befehl[:6]), "…" if len(befehl) > 6 else "", flush=True)
-    subprocess.run([*COMPOSE, *befehl], input=eingabe, check=True, env={**E, **(umgebung or {})})
+    subprocess.run([*COMPOSE, *befehl], input=eingabe, check=True, env={**E, **GEHEIM, **(umgebung or {})})
 
 
 def sql(*befehle):
@@ -103,7 +106,7 @@ def sichern():
 def zuruecksetzen():
     lauf("up", "-d", "--wait", "db")
     da = subprocess.run([*COMPOSE, "exec", "-T", "db", "psql", "-U", "postgres", "-Atc",
-                         f"SELECT 1 FROM pg_database WHERE datname = '{STAND}'"], capture_output=True, text=True).stdout.strip()
+                         f"SELECT 1 FROM pg_database WHERE datname = '{STAND}'"], capture_output=True, text=True, env={**E, **GEHEIM}).stdout.strip()
     if da != "1":
         sys.exit(f"Kein gesicherter Stand {STAND}: zuerst «demo_db.py aufbauen» oder «demo_db.py sichern»")
     kopieren(STAND, DB)

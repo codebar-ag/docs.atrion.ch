@@ -14,9 +14,9 @@ services:
     ports:
       - "127.0.0.1:${ATRION_PORT:-8075}:8069"
     environment: &schluessel
-      # nur für die Demodaten, darum fest und öffentlich: Der gesicherte Stand ist damit verschlüsselt
-      ATRION_AI_SECRET_KEY: ""
-      ATRION_KAI_KEY: ""
+      # eigene je Rechner, von demo_db.py gesetzt (geheimnisse.py): Der gesicherte Stand ist damit verschlüsselt
+      ATRION_AI_SECRET_KEY: ${ATRION_AI_SECRET_KEY:?über scripts/demo_db.py starten}
+      ATRION_KAI_KEY: ${ATRION_KAI_KEY:?über scripts/demo_db.py starten}
 
   odoo-update:
     environment: *schluessel
