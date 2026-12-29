@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: fb9c036
+quelle: 2d5c7859
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -74,7 +74,7 @@ En haut de chaque formulaire, des boutons mènent à ce qui en fait partie, par 
 
 Chaque enregistrement d'atrion a l'onglet **Historique** avec ses modifications et événements issus de l'[audit](../administration/audit/audit_trail.md) : quand, qui, par quel canal, avant et après. Les modifications y apparaissent environ une minute après l'enregistrement.
 
-Les contacts, parties, mandats, immeubles, bâtiments et objets ne sont jamais supprimés, seulement archivés ; seule une saisie erronée peut être supprimée, avec le rôle **atrion Administrator**, dans l'interface web et via l'interface (`delete_mistake`). Si quelque chose empêche l'archivage, atrion indique tous les motifs en une fois dans une liste numérotée, aussi avec le bouton **Archiver** sous **Actions** dans une liste et via l'interface.
+Les parties, mandats, immeubles, bâtiments et objets ne sont jamais supprimés, seulement archivés ; seule une saisie erronée peut être supprimée, avec le rôle **atrion Administrator**, dans l'interface web et via l'interface (`delete_mistake`). Vous archivez aussi un contact dont vous n'avez plus besoin. **Supprimer** le retire définitivement ; cela ne fonctionne que tant que rien n'y renvoie, par exemple aucune affiliation et aucune relation. Si quelque chose empêche l'archivage, atrion indique tous les motifs en une fois dans une liste numérotée, aussi avec le bouton **Archiver** sous **Actions** dans une liste et via l'interface.
 
 Tout ce que vous faites dans l'interface, les programmes connectés et les assistants d'IA peuvent le faire de la même façon via l'[API atrion](../../api/atrion_api.md), avec les mêmes règles et les mêmes droits.
 

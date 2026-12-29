@@ -28,6 +28,8 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Das Anonymisieren ist am Anfang ausgeschaltet. Du schaltest es unter **Verwaltung › Einstellungen** ein.
 - Läuft noch ein Mietvertrag, gilt noch eine Aufbewahrungsfrist oder hat die Person ein Benutzerkonto, lehnt atrion ab und nennt den Grund.
+- Ein Mietvertrag, der nicht zustande kam, zum Beispiel ein archivierter Entwurf, verhindert das Anonymisieren nicht. Das gilt für Mietparteien und für Bürgen.
+- Steht der Name in einer Notiz zu einem Objekt, Gebäude oder einer Liegenschaft, die die Person gemietet, verbürgt oder besessen hat, ersetzt atrion ihn auch dort. Ihre Bankkonten sind danach nicht mehr bestätigt.
 - Frühere Werte im Audit und abgelegte Dokumente bleiben unverändert. Die Vorschau nennt sie unter **Bleibt**.
 - Müssen Daten bleiben und bestreitet die Person eine Angabe, trägst du einen **Bestreitungsvermerk** ein. Er steht oben am Kontakt.
 - Verlangt die Person eine Berichtigung, wählst du diese Art und änderst die Angaben mit **Kontakt berichtigen**.

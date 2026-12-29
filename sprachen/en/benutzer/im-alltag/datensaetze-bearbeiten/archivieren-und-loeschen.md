@@ -29,3 +29,4 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 - You find archived records with the **Inactive …** filter and bring them back with **Unarchive**.
 - **Delete** removes the record for good. Where possible, archive instead of deleting.
 - Records of atrion such as parties, properties, mandates or leases have no **Delete**. An atrion Administrator removes what was captured by mistake with **Delete mistake**.
+- Contacts have **Delete**. It works only as long as nothing refers to the contact, for example no membership in a party and no relation. Otherwise you archive it. If a contact was captured twice, [merge](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#merging-contacts) the two.

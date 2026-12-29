@@ -33,5 +33,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Die Liste öffnet sich mit dem Filter **Gewählte Mandate** und zeigt die Mandate, die du oben rechts im Firmenwechsler gewählt hast; ohne Auswahl alle.
 - Am Anfang braucht jede Liegenschaft eine Versicherungspolice und einen Grundbuchauszug.
 - Ist die Frist vorbei, erinnert atrion den Kontakt einmal.
+- Der Kontakt kann über denselben Link mehrere Dateien hochladen, zum Beispiel jede Seite einzeln. atrion legt alle am Datensatz ab, für den du angefordert hast; sehen kann sie nur, wer das Mandat sieht. Einen anderen Datensatz kann der Kontakt nicht wählen.
 - Läuft ein Dokument ab, erhält eine Person aus den Teams des Mandats oder seiner Verwaltung eine Aufgabe: zuerst die Sachbearbeitung, dann die Verantwortung, dann die übrigen Mitglieder.
 - Über die Schnittstelle: `document_missing` und `document_request`.

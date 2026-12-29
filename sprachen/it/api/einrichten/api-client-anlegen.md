@@ -35,7 +35,9 @@ Le persone con il ruolo **atrion Administrator**.
 - Il programma ottiene un token con l'ID client e il segreto del client (OAuth 2.0, client credentials), vedi [Principi](../grundlagen.md). Le chiavi API fisse non esistono più.
 - Se chiudi la finestra senza copiare il segreto, generane uno nuovo: atrion non lo salva mai in forma leggibile.
 - Se qualcuno modifica un client API, l'audit lo mostra. Ciò che identifica un client non si può più modificare dopo la creazione.
-- Un nuovo segreto del client sostituisce subito quello vecchio. Per questo atrion chiede prima conferma.
+- Il primo segreto del client lo generi senza conferma. Uno nuovo sostituisce subito quello vecchio; per questo atrion chiede prima conferma.
+- Se modifichi l'accesso o gli ambiti, o generi un nuovo segreto, i token in corso del client terminano. Il programma ne ottiene allora uno nuovo.
+- Un client disattivato non riceve alcun segreto: prima ripristinalo.
 - Per riprendere i dati da un sistema precedente crei un normale client API. L'importatore può fare ciò che può fare il suo utente: dai all'utente del client il ruolo **atrion Administrator**, affinché possa creare amministrazioni e team, avviare importazioni e riprendere i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). L'importatore verifica questo diritto prima di ogni importazione.
 - Nell'importatore di atrion inserisci entrambi i valori nel passaggio della destinazione: ID client e segreto del client.
 - Il pulsante **Chiamate** in alto nel client apre ogni richiesta del client nel log dell'audit, vedi [Ricostruire le chiamate API](api-protokolle.md).

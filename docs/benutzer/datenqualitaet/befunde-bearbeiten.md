@@ -24,7 +24,7 @@ Personen mit der Rolle **atrion User**. Sie sehen die Befunde der Mandate, die s
 
 - Die Spalte **Nächster Schritt** sagt, was zu tun ist. **Übernehmbar**: atrion hat genau einen sicheren Vorschlag, **Übernehmen** genügt. **Auswahl nötig**: Mehrere Treffer kommen in Frage; mit **Auswählen** siehst du sie mit ihrer Übereinstimmung und wählst den richtigen. **Von Hand ergänzen**: Es gibt keinen Vorschlag, du korrigierst den Datensatz selbst. Danach kannst du filtern und gruppieren.
 - Findet ein späterer Lauf das Problem nicht mehr, ist der Befund **Erledigt**. Kommt es wieder, ist er wieder aktiv.
-- Ein verworfener Befund bleibt verworfen, auch wenn die Prüfung das Problem weiter findet. Mit **Reaktivieren** holst du ihn zurück.
+- Ein verworfener Befund bleibt verworfen, solange die Prüfung dasselbe findet. Ändern sich die Angaben, ist er wieder aktiv; ist das Problem behoben, ist er **Erledigt**. Mit **Reaktivieren** holst du ihn zurück.
 - **Übernehmen** gibt es nur, wo die Prüfung einen Vorschlag hat, zum Beispiel die Schreibweise der Post, eine UID aus ZEFIX oder eine EGID aus dem GWR. atrion übernimmt ihn mit derselben Funktion, die du auch von Hand ausführen würdest, und hält die Änderung im Verlauf fest.
 - Zu einer unbekannten Strasse nennt der Befund die ähnlichsten der Postleitzahl; liegt eine Strasse gleichen Namens unter einer anderen Postleitzahl desselben Orts, steht sie zuoberst. Zu einer gelöschten Firma nennt er die Firma, die sie übernommen hat, wenn ZEFIX eine kennt.
 - Konten der Mandate bestätigst du im Befund mit **Konten bestätigen**, siehe [Bankkonten der Mandate bestätigen](index.md#bankkonten-der-mandate-bestatigen).

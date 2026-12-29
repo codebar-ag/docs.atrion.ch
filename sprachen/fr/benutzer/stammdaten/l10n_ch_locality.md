@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.29.0
-quelle: f0594a4
+version: 20.0.1.30.0
+quelle: d4fce7d
 description: "Localités et communes : numéros postaux, communes, districts, cantons et rues officiels de Suisse dans atrion, tenus à jour."
 ---
 
@@ -45,7 +45,7 @@ Seuls les administrateurs des paramètres voient l'application **Registres suiss
 
 Chaque canton n'existe qu'une seule fois. Son nom s'affiche dans la langue de la personne qui travaille, et la recherche le trouve dans toutes les langues, par exemple avec « Genève » ou « Genf ».
 
-Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les entrées qui disparaissent sont archivées, jamais supprimées, afin que les anciennes adresses gardent leur référence. Les programmes connectés et les assistants d'IA lisent les numéros postaux et les communes via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md).
+Les répertoires sont en lecture seule : seule la mise à jour les modifie. Les entrées qui disparaissent sont archivées, jamais supprimées, afin que les anciennes adresses gardent leur référence. Seuls les rues et les numéros de maison de la Poste sont supprimés, et seulement quand ils manquent dans deux fichiers de suite. Les programmes connectés et les assistants d'IA lisent les numéros postaux et les communes via l'[API atrion](../../api/referenz/stammdaten/index.md) et les [outils MCP](../../mcp/werkzeuge/stammdaten.md).
 
 ## Paramètres
 

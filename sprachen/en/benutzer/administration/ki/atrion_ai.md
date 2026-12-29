@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.4.0
-quelle: 91c879d
+version: 20.0.1.4.1
+quelle: 2d5c7859
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the costs and token usage of every AI call."
 ---
 
@@ -36,6 +36,20 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 **Azure Foundry.** Choose the interface **Azure Foundry** on the provider and paste any address of your resource, also the long one from the Azure portal; atrion recognises the resource. As the model, enter the name of the deployment in Azure. This works with all models of the resource, for example from OpenAI, Mistral or Anthropic. Set the key with **Set key**, then check the provider with **Check**.
 
 **OCR model.** A model that reads scans and photos, for example Mistral Document AI, goes under **OCR model** on the provider. It is used once you choose the provider for **Read scans and photos** under **AI › Uses**.
+
+**Checking a provider.** Click **Check** on the provider. The **Check** tab says in one sentence what is wrong and what you do; below it, **Answer of the provider** shows what the provider itself wrote, usually in English.
+
+| Message | What you do |
+|---|---|
+| "The provider refuses the key." | Set a valid one with **Replace key**. |
+| "The provider cannot be reached." or "The provider gives no list of its models." | Check the address. |
+| "The address leads into the local network." | Enter the public address of the provider. |
+| "The provider sends atrion on to another address." | Enter that address. |
+| "The provider does not answer in time.", "… takes no more requests at the moment." or "… has a fault." | Try again later. |
+
+**Release for personal data.** **May receive personal data** holds for the address you gave it for. If you enter the address of another server or another interface, atrion warns you: saving ends the release and switches off the uses that need it. The key belongs to its server too. Give the release again when a data processing agreement covers the new address, and switch the uses on again.
+
+**For all fitting uses.** **Use for all fitting uses** chooses the provider for every use that has none yet and that fits it. The message names the uses that now have it and the ones left out, each with the reason. A use with personal data is left out as long as the provider may not receive any.
 
 In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens, the provider's price, the markup and the costs in CHF. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
 

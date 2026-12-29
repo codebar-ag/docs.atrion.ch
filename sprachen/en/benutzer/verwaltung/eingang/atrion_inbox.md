@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: cd84485
+quelle: 2d5c7859
 description: "atrion Inbox: read incoming documents, recognise them and file them at the right mandate, with clear rules for data protection."
 ---
 
@@ -32,12 +32,12 @@ Under **Inbox › Process** you see what is still open. Remove the filter **Not 
 | In the document | atrion finds |
 |---|---|
 | Address, number of the property or EGID | the property and its mandate |
-| Number of the mandate | the mandate |
+| Number of the mandate, alone, after the word mandate or beside the name of that mandate | the mandate |
 | IBAN, account number, UID or email address of the owner | the mandate, if this is entered at the contact |
 | Name of the owner, also in another order | the mandate; a person checks it |
 | Account or customer number from an earlier document | the mandate at which you filed the earlier document |
 
-If a number leads to several mandates, it no longer says anything and you choose yourself.
+If a number leads to several mandates, it no longer says anything and you choose yourself. atrion does not take another number in the text, for example a postcode, for the number of a mandate. If number and name lead to different mandates, a person decides.
 
 ## Settings
 

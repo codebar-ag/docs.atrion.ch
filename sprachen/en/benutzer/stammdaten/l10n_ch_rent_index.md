@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.27.0
-quelle: 55c2d71
+version: 20.0.1.30.0
+quelle: d4fce7d
 description: "Reference interest rate and consumer price index in atrion: the official figures for Swiss rents, with a reminder and updates."
 ---
 

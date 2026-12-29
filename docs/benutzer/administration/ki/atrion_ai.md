@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
-version: 20.0.1.4.0
-quelle: 91c879d
+version: 20.0.1.4.1
+quelle: 2d5c7859
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und Kosten und Token-Verbrauch jedes Aufrufs sehen."
 ---
 
@@ -36,6 +36,20 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 **Azure Foundry.** Wähle beim Provider die Schnittstelle **Azure Foundry** und füge als Adresse irgendeine Adresse deiner Ressource ein, auch die lange aus dem Azure-Portal; atrion erkennt die Ressource. Als Modell trägst du den Namen der Bereitstellung in Azure ein. Das geht mit allen Modellen der Ressource, zum Beispiel von OpenAI, Mistral oder Anthropic. Den Schlüssel setzt du mit **Schlüssel setzen**, danach prüfst du den Provider mit **Prüfen**.
 
 **OCR-Modell.** Ein Modell, das Scans und Fotos liest, zum Beispiel Mistral Document AI, trägst du beim Provider unter **OCR-Modell** ein. Benutzt wird es, sobald du den Provider unter **KI › Verwendungen** für **Scans und Fotos lesen** wählst.
+
+**Einen Provider prüfen.** Klicke beim Provider **Prüfen**. Der Reiter **Prüfen** sagt in einem Satz, was los ist und was du tust; darunter steht unter **Antwort des Providers**, was er selbst geschrieben hat, meist auf Englisch.
+
+| Meldung | Was du tust |
+|---|---|
+| «Der Provider lehnt den Schlüssel ab.» | Setze mit **Schlüssel ersetzen** einen gültigen. |
+| «Der Provider ist nicht erreichbar.» oder «Der Provider liefert keine Liste seiner Modelle.» | Prüfe die Adresse. |
+| «Die Adresse führt ins lokale Netz.» | Gib die öffentliche Adresse des Providers ein. |
+| «Der Provider leitet atrion an eine andere Adresse weiter.» | Gib diese Adresse ein. |
+| «Der Provider antwortet nicht rechtzeitig.», «… nimmt im Moment keine weiteren Anfragen an.» oder «… hat eine Störung.» | Versuche es später noch einmal. |
+
+**Freigabe für Personendaten.** **Darf Personendaten bekommen** gilt für die Adresse, für die du sie erteilt hast. Trägst du die Adresse eines anderen Servers oder eine andere Schnittstelle ein, warnt atrion: Beim Speichern endet die Freigabe, und die Verwendungen, die sie brauchen, werden ausgeschaltet. Auch der Schlüssel gilt nur für seinen Server. Erteile die Freigabe wieder, wenn für die neue Adresse ein Vertrag zur Auftragsbearbeitung besteht, und schalte die Verwendungen wieder ein.
+
+**Für alle passenden Verwendungen.** Mit **Für alle passenden Verwendungen verwenden** wählst du den Provider bei allen Verwendungen, die noch keinen haben und zu ihm passen. Die Meldung nennt, welche ihn jetzt nutzen und welche ausgelassen wurden, je mit dem Grund. Eine Verwendung mit Personendaten wird ausgelassen, solange der Provider keine erhalten darf.
 
 Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summen der Eingabe- und Ausgabe-Tokens, den Preis des Providers, den Zuschlag und die Kosten in CHF. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
 

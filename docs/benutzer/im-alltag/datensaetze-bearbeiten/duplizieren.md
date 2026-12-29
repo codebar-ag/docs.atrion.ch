@@ -23,4 +23,5 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 ## Hinweise
 
 - Felder, die eindeutig sein müssen (zum Beispiel ein Login), übernimmt atrion nicht unverändert.
-- **Duplizieren** gibt es nicht überall: Bei Verwaltungen, Teammitgliedern, Mandaten und Parteien erfasst du immer einen neuen Eintrag, weil es jeden nur einmal gibt.
+- **Duplizieren** gibt es nicht überall: Bei Verwaltungen, Teammitgliedern, Mandaten, Parteien, Kontakten, API-Clients und KI-Providern erfasst du immer einen neuen Eintrag, weil es jeden nur einmal gibt.
+- Eine kopierte Liegenschaft, ein kopiertes Gebäude oder Objekt übernimmt keine amtlichen Kennungen (EGRID, EGID, EWID) und kein erfasstes Ende.

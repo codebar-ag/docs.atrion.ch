@@ -27,3 +27,4 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 ## Notes
 
 - Changes that have already been saved cannot be undone this way.
+- If somebody else has changed the same field since you opened the record, atrion saves nothing. The message names the fields: "Somebody else has changed this since you opened it: …". Click **Discard** to see the current values, then enter your change again. This also applies when you have the same record open in two windows yourself. It holds for contacts and all records of atrion.

@@ -64,7 +64,7 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 
 - **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil** als Bruch, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu 1/12. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
-- **Korrigieren**: Anteil und Daten einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
+- **Korrigieren**: Anteil, Daten und **Wohnt selbst** einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
 
 ![Eigentümer eines Objekts mit Anteilen als Bruch](../../../assets/screenshots/eigentum/02-objekt.png)
 
@@ -137,8 +137,8 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 
 - **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
 - **Aktivierung anfragen** (atrion User): du bittest um die Aktivierung. atrion legt dafür je eine Aufgabe für die verantwortlichen Personen der Teams des Mandats und seiner Verwaltung an, die atrion Administrator sind, sonst für alle atrion Administratoren. Solange die Anfrage offen ist, kommt keine zweite dazu.
-- **Beenden**: letzter Tag der Bewirtschaftung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr bewirtschaftet wurde. Siehe [Liegenschaft beenden](#liegenschaft-beenden).
-- **Ende zurücknehmen**: solange die beendete Liegenschaft nicht archiviert ist.
+- **Beenden**: letzter Tag der Bewirtschaftung und Grund, zum Beispiel Verkauf oder Abbruch. Liegt der Tag noch vor dir, bleibt die Liegenschaft bis dahin im gleichen Status. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr bewirtschaftet wurde. Siehe [Liegenschaft beenden](#liegenschaft-beenden).
+- **Ende zurücknehmen**: vor dem letzten Tag und danach, solange die Liegenschaft nicht archiviert ist.
 - **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
 - **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.
 
@@ -155,6 +155,12 @@ Bewirtschaftet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf
 3. Laufen Mietverträge länger, nennt sie der Dialog unter **Mietverträge, die weiterlaufen**, und du siehst, wie viele Kautionen auch zu übergeben sind. Setze das Häkchen **An die nächste Bewirtschaftung übergeben**.
 4. Klicke **Beenden**.
 
+Bis und mit dem letzten Tag bewirtschaftest du die Liegenschaft wie gewohnt: Sie bleibt im Status **Aktiv** oder **Entwurf**, und du kannst Mietverträge kündigen, neue erfassen und Mietzinse anpassen. Nur was erst nach diesem Tag beginnt, lehnt atrion ab. In der Nacht darauf beendet atrion die Liegenschaft von selbst. Ein Tag, der schon vorbei ist, beendet sie sofort. Verschiebt sich der Tag, klickst du noch einmal **Beenden** und trägst den neuen ein.
+
+Welche Liegenschaften bald enden, zeigt **Verwaltung › Portfolio › Liegenschaften** mit dem Filter **Ende erfasst**.
+
+Mit dem Ende geschieht Folgendes:
+
 | Was | Was damit geschieht |
 |---|---|
 | Laufende Mietverträge | Sie enden bei dir am letzten Tag, ohne Kündigung, und stehen auf **Bewirtschaftung übergeben**. |
@@ -165,14 +171,21 @@ Bewirtschaftet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf
 
 Alle übergebenen Mietverträge zeigt **Verwaltung › Mietverträge › Mietverträge** mit dem Filter **Bewirtschaftung übergeben**, auch die archivierten.
 
-**War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Eigentum, Belegung, Soll-Mietzinse und die übergebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert.
+**War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Das geht vor dem letzten Tag und danach. Eigentum, Belegung, geplante Leerstände, Soll-Mietzinse und die übergebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert, und ein seither archiviertes Objekt bleibt archiviert.
+
+**Kündigt eine Mietpartei nach der Übergabe?** Ist die Liegenschaft noch nicht archiviert, sind es drei Schritte: Nimm das Ende der Liegenschaft zurück, ändere den Mietvertrag, beende die Liegenschaft wieder und übergib dabei die Mietverträge. Ist sie archiviert, ändert sich der Vertrag nur noch bei der nächsten Bewirtschaftung.
+
+**Bewirtschaftet ihr eine archivierte Liegenschaft wieder?** Erfasse eine neue Liegenschaft mit eigener Nummer. Die archivierte kommt nicht zurück und behält EGRID und EGID.
 
 **Wenn atrion ablehnt**
 
 | Meldung | Was du tust |
 |---|---|
 | «Mietverträge enden nicht bis zum …» | Setze **An die nächste Bewirtschaftung übergeben**, oder kündige zuerst die Verträge, die wirklich enden sollen. |
-| «Der Mietvertrag … wurde mit der Bewirtschaftung von … übergeben» | Ein übergebener Vertrag lässt sich nicht kündigen. Nimm zuerst das Ende der Liegenschaft zurück. |
+| «Der Mietvertrag … wurde mit der Bewirtschaftung von … übergeben» | Ein übergebener Vertrag lässt sich nicht kündigen. Geh in den drei Schritten vor, die oben und in der Meldung stehen. |
+| «Die Bewirtschaftung von … endet am …: Nach diesem Tag beginnt dort nichts mehr.» | Wähle einen früheren Beginn, oder verschiebe das Ende der Liegenschaft. |
+| «Das Mandat … endet am …: Seine Liegenschaften enden spätestens dann.» | Wähle für die Liegenschaft diesen Tag oder einen früheren. |
+| «Die Liegenschaft … endet mit dem Mandat …» beim Zurücknehmen | Nimm die [Kündigung des Mandats](../mandate/mandat-kuendigen.md) zurück. |
 | «Das Mandat … ist nicht aktiv» beim Zurücknehmen | Nimm zuerst die Kündigung des Mandats zurück. |
 
 Endet das ganze Mandat, beendest du seine Liegenschaften in einem Zug: [Mandat kündigen](../mandate/mandat-kuendigen.md).

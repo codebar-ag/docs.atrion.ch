@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: cd84485
+quelle: 2d5c7859
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 
@@ -32,12 +32,12 @@ Sotto **Posta in arrivo › Elabora** vedi ciò che è ancora aperto. Togli il f
 | Nel documento | atrion trova |
 |---|---|
 | Indirizzo, numero dell'immobile o EGID | l'immobile e il suo mandato |
-| Numero del mandato | il mandato |
+| Numero del mandato, da solo, dopo la parola mandato o accanto al nome di quel mandato | il mandato |
 | IBAN, numero di conto, IDI o indirizzo e-mail del proprietario | il mandato, se il dato è registrato nel contatto |
 | Nome del proprietario, anche in un altro ordine | il mandato; lo verifica una persona |
 | Conto o numero cliente di un documento precedente | il mandato in cui hai archiviato il documento precedente |
 
-Se un numero porta a più mandati, non dice più nulla e scegli tu.
+Se un numero porta a più mandati, non dice più nulla e scegli tu. atrion non scambia un altro numero nel testo, per esempio un NPA, per il numero di un mandato. Se numero e nome portano a mandati diversi, decide una persona.
 
 ## Impostazioni
 

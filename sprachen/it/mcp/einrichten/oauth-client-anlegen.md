@@ -29,3 +29,4 @@ Le persone con il ruolo **atrion Administrator**.
 - Molti assistenti di IA si registrano da sé al primo collegamento. Compaiono allora qui con l'origine **Automatico**.
 - Chi si collega conferma il collegamento con il proprio accesso e lavora poi con i propri diritti.
 - Vedi quali persone sono collegate in [App collegate](verbundene-apps.md).
+- Crei il segreto con **Genera segreto**. Il primo arriva senza conferma; uno nuovo sostituisce subito quello vecchio, perciò atrion chiede prima conferma. Un client archiviato non ne riceve: prima ripristinalo.

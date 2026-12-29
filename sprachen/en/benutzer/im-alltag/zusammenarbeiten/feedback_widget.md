@@ -1,7 +1,7 @@
 ---
 modul: feedback_widget
 version: 20.0.1.2.0
-quelle: d583a48
+quelle: 2c48daa
 description: "Feedback app in atrion: report a problem or a wish straight from atrion, with a message and a picture of the page you are on."
 ---
 

@@ -81,12 +81,13 @@ Vous recherchez avec `GET` sur la liste, par exemple `/mandates` :
 
 - Le corps d'une requête fait au plus 64 Mo, via MCP 1 Mo. Au-delà, atrion répond `413` ([too-large](errors/too-large.md)).
 - Les nombres entiers sont compris entre -2147483647 et 2147483647. atrion n'accepte ni `NaN` ni `Infinity`.
+- Les limites des champs figurent dans la description OpenAPI sous `maxLength` et `pattern`, par exemple pour les adresses : un NPA en Suisse et au Liechtenstein a 4 chiffres, ailleurs au plus 10 lettres et chiffres ; la rue, le complément, la localité et c/o ont au plus 128 caractères.
 - Le JSON est imbriqué sur 64 niveaux au plus. Les textes ne contiennent pas de caractère NUL et uniquement des caractères Unicode complets.
 - `HEAD` répond comme `GET`, sans corps. Toute méthode qu'un chemin ne connaît pas donne `405` ; l'en-tête `Allow` indique celles qui sont permises.
 
 ## Erreurs
 
-Les erreurs arrivent en `application/problem+json` (RFC 9457) avec `status`, `title`, `detail` et `instance` (la référence à l'entrée dans l'audit). Avec `422`, `errors[]` liste chaque champ invalide avec `field` et `text`. `text` est une phrase entière que vous pouvez afficher, dans la langue de la requête : envoyez pour cela `Accept-Language`, par exemple `fr-CH`. `type`, `status` et les noms de champs sont les mêmes dans toutes les langues. Ce que seul un programme peut faire faux, comme un champ inconnu, reste en anglais.
+Les erreurs arrivent en `application/problem+json` (RFC 9457) avec `status`, `title`, `detail` et `instance` (la référence à l'entrée dans l'audit). Avec `422`, `errors[]` liste chaque champ invalide avec `field` et `text`. `text` est une phrase entière que vous pouvez afficher. `title`, `detail` et `text` sont dans la langue de la requête : envoyez pour cela `Accept-Language`, par exemple `fr-CH`. `type`, `status` et les noms de champs sont les mêmes dans toutes les langues. Seules les erreurs dont le texte est fixé par OAuth 2.0 et JSON-RPC (MCP) restent en anglais.
 
 | Statut | Signification |
 |---|---|

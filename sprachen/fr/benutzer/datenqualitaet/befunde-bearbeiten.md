@@ -24,7 +24,7 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 
 - La colonne **Prochaine étape** dit ce qu'il faut faire. **Peut être repris** : atrion a exactement une proposition sûre, **Reprendre** suffit. **Choix nécessaire** : plusieurs résultats sont possibles ; **Choisir** les montre avec leur concordance et vous prenez le bon. **Compléter à la main** : il n'y a pas de proposition, vous corrigez l'enregistrement vous-même. Vous pouvez filtrer et regrouper par cette colonne.
 - Si une exécution ultérieure ne trouve plus le problème, le constat est **Réglé**. S'il revient, le constat redevient actif.
-- Un constat écarté reste écarté, même si le contrôle trouve encore le problème. **Réactiver** le rétablit.
+- Un constat écarté le reste tant que le contrôle trouve la même chose. Si les faits changent, il redevient actif ; une fois le problème corrigé, il est **Réglé**. **Réactiver** le rétablit.
 - **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.
 - Pour une rue inconnue, le constat nomme les plus proches du NPA ; si une rue du même nom se trouve sous un autre NPA de la même localité, elle vient en premier. Pour une entreprise radiée, il nomme celle qui l'a reprise, si ZEFIX en connaît une.
 - Vous confirmez les comptes des mandats dans le constat avec **Confirmer les comptes**, voir [Confirmer les comptes bancaires des mandats](index.md#confirmer-les-comptes-bancaires-des-mandats).

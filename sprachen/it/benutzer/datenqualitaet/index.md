@@ -32,7 +32,7 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 | Edifici e oggetti | **Quote di valore** | Immobili in PPP le cui quote di valore degli oggetti non sommano a 1000 ‰. | |
 | Contratti di locazione | **Pigione definitiva** | Contratti attivi senza pigione, o solo con una provvisoria. | |
 | Contratti di locazione | **Base della pigione** | Manca il tasso di riferimento, lo stato dell'indice o il livello dei costi. | |
-| Contratti di locazione | **Importo massimo della garanzia** | Contratti attivi di abitazioni le cui garanzie superano tre pigioni lorde, con l'importo e il massimo. Anche se il motivo è registrato. | |
+| Contratti di locazione | **Importo massimo della garanzia** | Contratti attivi di abitazioni le cui garanzie superano tre pigioni lorde, con l'importo e il massimo. Un contratto con il motivo registrato non compare. | |
 | Contratti di locazione | **Durata determinata scaduta** | La durata determinata è scaduta, senza disdetta e senza un contratto successivo per l'oggetto. Una bozza conta come contratto successivo. | |
 | Contatti | **Telefono ed e-mail** | Numeri e indirizzi non validi, in alto nel contatto come sotto **Altri recapiti**, o non nel formato che atrion usa. | |
 | Contatti | **Persone** | Persone decedute ancora membri o proprietari, permessi di dimora scaduti. | |
@@ -54,9 +54,10 @@ Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pa
 | Cosa vedi | Cosa fai |
 |---|---|
 | Al posto di **Conferma** c'è **Chi può confermare?** | Ti manca il diritto **Convalida conto bancario**. Fai clic: atrion indica chi lo ha. L'amministrazione del sistema lo assegna all'utente, in **Impostazioni › Utenti**. |
+| «Il conto ha un IBAN diverso da quello che hai confrontato: …» | Qualcuno ha modificato l'IBAN mentre la finestra era aperta. Confrontalo di nuovo con il documento della banca, poi conferma. |
 | «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto. |
 | «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |
 | Risultato **Mandato senza conto bancario proprio** | Inserisci il conto sul contatto del mandato, scheda **Banca**. |
 | Risultato **Giornale di banca del mandato senza conto bancario** | Scegli il conto nel giornale di banca. **Vai al giornale** nel risultato ti ci porta, se puoi amministrare la contabilità. |
 
-atrion non controlla ancora i mandati in bozza. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`.
+atrion non controlla ancora i mandati in bozza. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`. Per confermare invii l'`iban` che hai confrontato con il documento della banca.

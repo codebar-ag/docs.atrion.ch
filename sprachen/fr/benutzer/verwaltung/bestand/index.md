@@ -64,7 +64,7 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 - **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part** sous forme de fraction, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à 1/12. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
 - **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
-- **Corriger** : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
+- **Corriger** : part, dates et **Y habite** d'une saisie erronée, avec une **Note de correction** pour l'historique.
 
 ![Propriétaires d'un objet avec leurs parts en fractions](../../../assets/screenshots/eigentum/02-objekt.png)
 
@@ -137,8 +137,8 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
 - **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour chaque personne responsable des équipes du mandat et de sa gérance qui est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
-- **Terminer** : dernier jour de la gestion et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
-- **Annuler la fin** : tant que l'immeuble terminé n'est pas archivé.
+- **Terminer** : dernier jour de la gestion et motif, par exemple vente ou démolition. Si ce jour est à venir, l'immeuble garde son statut jusque-là. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
+- **Annuler la fin** : avant le dernier jour et après, tant que l'immeuble n'est pas archivé.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
 
@@ -155,6 +155,12 @@ Si vous ne gérez plus un immeuble, par exemple après une vente, vous le termin
 3. Si des baux durent plus longtemps, la fenêtre les nomme sous **Baux qui continuent** et indique combien de garanties sont aussi à remettre. Cochez **Remettre à la prochaine gérance**.
 4. Cliquez sur **Terminer**.
 
+Jusqu'au dernier jour inclus, vous gérez l'immeuble comme d'habitude : il reste **Actif** ou en **Brouillon**, et vous pouvez résilier des baux, en saisir de nouveaux et adapter des loyers. atrion refuse seulement ce qui commence après ce jour. La nuit suivante, atrion termine l'immeuble de lui-même. Un jour déjà passé le termine immédiatement. Si la date change, cliquez de nouveau sur **Terminer** et saisissez la nouvelle.
+
+**Gérance › Parc immobilier › Immeubles** montre les immeubles qui se terminent bientôt avec le filtre **Fin enregistrée**.
+
+Voici ce qui se passe à la fin :
+
 | Quoi | Ce qui se passe |
 |---|---|
 | Baux en cours | Ils se terminent chez vous le dernier jour, sans résiliation, et portent le statut **Gestion remise**. |
@@ -165,14 +171,21 @@ Si vous ne gérez plus un immeuble, par exemple après une vente, vous le termin
 
 **Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gestion remise**, y compris ceux qui sont archivés.
 
-**La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. La propriété, l'occupation, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé.
+**La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. C'est possible avant le dernier jour et après. La propriété, l'occupation, les vacances prévues, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé, et un objet archivé depuis reste archivé.
+
+**Un locataire résilie après la remise ?** Si l'immeuble n'est pas encore archivé, il faut trois étapes : annulez la fin de l'immeuble, modifiez le bail, puis terminez à nouveau l'immeuble en remettant les baux. S'il est archivé, le bail ne change plus que chez la prochaine gérance.
+
+**Vous gérez de nouveau un immeuble archivé ?** Créez un nouvel immeuble avec son propre numéro. L'immeuble archivé ne revient pas et garde l'EGRID et les EGID.
 
 **Si atrion refuse**
 
 | Message | Que faire |
 |---|---|
 | « Des baux ne se terminent pas d'ici au … » | Cochez **Remettre à la prochaine gérance**, ou résiliez d'abord les baux qui doivent vraiment prendre fin. |
-| « Le bail … est remis avec la gestion de … » | Un bail remis ne peut pas être résilié. Annulez d'abord la fin de l'immeuble. |
+| « Le bail … est remis avec la gestion de … » | Un bail remis ne peut pas être résilié. Suivez les trois étapes décrites ci-dessus et dans le message. |
+| « La gestion de … se termine le … : rien n'y commence après ce jour. » | Choisissez un début antérieur ou déplacez la fin de l'immeuble. |
+| « Le mandat … se termine le … : ses immeubles se terminent au plus tard ce jour-là. » | Choisissez ce jour ou un jour antérieur pour l'immeuble. |
+| « L'immeuble … se termine avec le mandat … », lors de l'annulation | Révoquez la [résiliation du mandat](../mandate/mandat-kuendigen.md). |
 | « Le mandat … n'est pas actif », lors de l'annulation | Révoquez d'abord la résiliation du mandat. |
 
 Si tout le mandat prend fin, vous terminez ses immeubles en une fois : [Résilier un mandat](../mandate/mandat-kuendigen.md).

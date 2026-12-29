@@ -81,12 +81,13 @@ You search with `GET` on the list, for example `/mandates`:
 
 - The body of a request is at most 64 MB, through MCP 1 MB. More gives `413` ([too-large](errors/too-large.md)).
 - Whole numbers lie between -2147483647 and 2147483647. atrion does not accept `NaN` and `Infinity`.
+- Limits of single fields are in the OpenAPI description as `maxLength` and `pattern`, for example for addresses: a postcode in Switzerland and Liechtenstein has 4 digits, elsewhere at most 10 letters and digits; street, second line, town and c/o have at most 128 characters.
 - JSON is nested at most 64 levels deep. Texts contain no NUL character and only complete Unicode characters.
 - `HEAD` answers like `GET`, without a body. Any method a path does not know gives `405`; the header `Allow` names the permitted ones.
 
 ## Errors
 
-Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`. `text` is a whole sentence you can show, in the language of the request: send `Accept-Language` for it, for example `en-GB`. `type`, `status` and the field names are the same in every language. What only a program can get wrong, such as an unknown field, stays English.
+Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`. `text` is a whole sentence you can show. `title`, `detail` and `text` are in the language of the request: send `Accept-Language` for it, for example `en-GB`. `type`, `status` and the field names are the same in every language. Only the errors whose wording OAuth 2.0 and JSON-RPC (MCP) set stay English.
 
 | Status | Meaning |
 |---|---|

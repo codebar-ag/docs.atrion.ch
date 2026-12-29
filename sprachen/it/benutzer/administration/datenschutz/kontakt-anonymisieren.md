@@ -28,6 +28,8 @@ Le persone con il ruolo **atrion Administrator**.
 
 - All'inizio l'anonimizzazione è disattivata. La attivi sotto **Amministrazione › Impostazioni**.
 - Se un contratto è ancora in corso, se vale ancora un termine di conservazione o se la persona ha un account utente, atrion rifiuta e indica il motivo.
+- Un contratto che non ha avuto luogo, per esempio una bozza archiviata, non impedisce l'anonimizzazione. Vale per i conduttori e per i fideiussori.
+- Se il nome compare in una nota su un oggetto, un edificio o un immobile che la persona ha preso in locazione, garantito o posseduto, atrion lo sostituisce anche lì. I suoi conti bancari poi non sono più confermati.
 - I valori precedenti nell'audit e i documenti archiviati non vengono modificati. L'anteprima li indica sotto **Resta**.
 - Se i dati devono restare e la persona contesta un'indicazione, inserisci una **Menzione di contestazione**. Compare in alto nel contatto.
 - Se la persona chiede una rettifica, scegli questo tipo e modifica i dati con **Rettifica contatto**.

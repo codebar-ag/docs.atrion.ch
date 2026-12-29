@@ -64,7 +64,7 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 
 - **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota** come frazione, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per 1/12. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
 - **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
-- **Correggi**: quota e date di una registrazione errata, con una **Nota di correzione** per lo storico.
+- **Correggi**: quota, date e **Ci abita** di una registrazione errata, con una **Nota di correzione** per lo storico.
 
 ![Proprietari di un oggetto con quote in frazioni](../../../assets/screenshots/eigentum/02-objekt.png)
 
@@ -137,8 +137,8 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
 - **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per ogni persona responsabile dei team del mandato e della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
-- **Termina**: ultimo giorno della gestione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non gestiva più. Vedi [Terminare un immobile](#terminare-un-immobile).
-- **Annullare la fine**: finché l'immobile terminato non è archiviato.
+- **Termina**: ultimo giorno della gestione e motivo, per esempio vendita o demolizione. Se il giorno deve ancora venire, l'immobile mantiene il suo stato fino ad allora. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non gestiva più. Vedi [Terminare un immobile](#terminare-un-immobile).
+- **Annullare la fine**: prima dell'ultimo giorno e dopo, finché l'immobile non è archiviato.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare l'inserimento errato**: solo in bozza e senza registrazioni, con il conto analitico.
 
@@ -155,6 +155,12 @@ Se non gestisci più un immobile, per esempio dopo una vendita, lo termini. I co
 3. Se dei contratti durano più a lungo, la finestra li elenca in **Contratti che continuano** e indica quante garanzie vanno anch'esse consegnate. Metti la spunta a **Consegnare alla prossima amministrazione**.
 4. Fai clic su **Termina**.
 
+Fino all'ultimo giorno compreso gestisci l'immobile come al solito: resta **Attivo** o in **Bozza**, e puoi disdire contratti, inserirne di nuovi e adeguare le pigioni. atrion rifiuta solo ciò che inizia dopo quel giorno. La notte seguente atrion termina l'immobile da sé. Un giorno già passato lo termina subito. Se la data cambia, fai di nuovo clic su **Termina** e inserisci quella nuova.
+
+**Amministrazione › Patrimonio immobiliare › Immobili** mostra gli immobili che terminano presto con il filtro **Fine registrata**.
+
+Ecco cosa succede con la fine:
+
 | Cosa | Cosa succede |
 |---|---|
 | Contratti in corso | Da te terminano l'ultimo giorno, senza disdetta, e hanno lo stato **Gestione consegnata**. |
@@ -165,14 +171,21 @@ Se non gestisci più un immobile, per esempio dopo una vendita, lo termini. I co
 
 **Amministrazione › Contratti di locazione › Contratti di locazione** mostra tutti i contratti consegnati con il filtro **Gestione consegnata**, anche quelli archiviati.
 
-**La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. Proprietà, occupazione, pigioni teoriche e contratti consegnati continuano come prima; ciò che hai corretto nel frattempo resta corretto.
+**La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. È possibile prima dell'ultimo giorno e dopo. Proprietà, occupazione, sfitti previsti, pigioni teoriche e contratti consegnati continuano come prima; ciò che hai corretto nel frattempo resta corretto, e un oggetto archiviato nel frattempo resta archiviato.
+
+**Un conduttore disdice dopo la consegna?** Se l'immobile non è ancora archiviato, servono tre passi: annulla la fine dell'immobile, modifica il contratto, poi termina di nuovo l'immobile consegnando i contratti. Se è archiviato, il contratto cambia solo presso la prossima amministrazione.
+
+**Gestisci di nuovo un immobile archiviato?** Crea un nuovo immobile con un numero proprio. Quello archiviato non torna e mantiene l'EGRID e gli EGID.
 
 **Se atrion rifiuta**
 
 | Messaggio | Cosa fai |
 |---|---|
 | «Alcuni contratti non terminano entro il …» | Metti la spunta a **Consegnare alla prossima amministrazione**, oppure disdici prima i contratti che devono davvero finire. |
-| «Il contratto … è consegnato con la gestione di …» | Un contratto consegnato non si può disdire. Annulla prima la fine dell'immobile. |
+| «Il contratto … è consegnato con la gestione di …» | Un contratto consegnato non si può disdire. Segui i tre passi descritti sopra e nel messaggio. |
+| «La gestione di … termina il …: dopo quel giorno non vi inizia più nulla.» | Scegli un inizio precedente o sposta la fine dell'immobile. |
+| «Il mandato … termina il …: i suoi immobili terminano al più tardi quel giorno.» | Scegli per l'immobile quel giorno o uno precedente. |
+| «L'immobile … termina con il mandato …», quando annulli la fine | Revoca la [disdetta del mandato](../mandate/mandat-kuendigen.md). |
 | «Il mandato … non è attivo», quando annulli la fine | Revoca prima la disdetta del mandato. |
 
 Se finisce tutto il mandato, termini i suoi immobili in una volta: [Disdire un mandato](../mandate/mandat-kuendigen.md).
