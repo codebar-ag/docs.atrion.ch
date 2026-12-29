@@ -60,8 +60,8 @@ atrion: mandat. Module `atrion_accounting, atrion_api, atrion_base, atrion_contr
 | `company_id` | → `res.company` | oui | Entreprise |
 | `contract_rent` | monetary |  | Loyer contractuel par mois: Loyer brut par mois des baux en cours aujourd'hui. *(calculé)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
-| `date_end` | date |  | Fin de la gérance |
-| `date_start` | date | oui | Début de la gérance |
+| `date_end` | date |  | Fin de la gestion |
+| `date_start` | date | oui | Début de la gestion |
 | `lang` | selection | oui | Langue |
 | `lease_count` | integer |  | Nombre de baux *(calculé)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Ou choisir un contact: Une personne ou une entreprise : atrion utilise sa partie ou la crée à l'enregistrement. *(calculé)* |
@@ -87,7 +87,7 @@ atrion: mandat. Module `atrion_accounting, atrion_api, atrion_base, atrion_contr
 | `vacancy_count` | integer |  | Objets vacants: Objets vacants aujourd'hui pour un motif compté dans le taux de vacance. *(calculé)* |
 | `vat_liable` | boolean |  | Assujetti à la TVA: La comptabilité du mandat est inscrite au registre TVA, avec le numéro TVA de la société du mandat. |
 | `vat_liable_start` | date |  | Assujetti à la TVA dès le |
-| `vat_option` | boolean |  | Option TVA: Valeur par défaut pour les nouveaux immeubles du mandat : option TVA dès le début de leur gérance. L'option elle-même est tenue par immeuble (#129). |
+| `vat_option` | boolean |  | Option TVA: Valeur par défaut pour les nouveaux immeubles du mandat : option TVA dès le début de leur gestion. L'option elle-même est tenue par immeuble (#129). |
 | `vat_period` | selection | oui | Période de décompte TVA: À quelle fréquence un mandat assujetti remet son décompte TVA. |
 
 
@@ -140,7 +140,7 @@ atrion: affiliation. Module `atrion_parties`, hérite de `atrion.import.mixin`, 
 | `contact_id` | → `res.partner` | oui | Membre |
 | `correction_note` | text |  | Note de correction |
 | `date_end` | date |  | Membre jusqu'au: Dernier jour de validité ; vide tant que la période est ouverte. |
-| `date_start` | date | oui | Membre depuis |
+| `date_start` | date |  | Membre depuis: Vide si personne ne sait depuis quand. |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motif de fin |
 | `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
 | `is_single` | boolean |  | Membre unique: La partie est une personne ou une entreprise : elle n'a qu'un membre à la fois. |
@@ -387,10 +387,10 @@ atrion : immeuble. Module `atrion_contracts, atrion_documents, atrion_properties
 | `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
 | `country_id` | → `res.country` | oui | Pays |
 | `currency_id` | → `res.currency` |  | Devise *(calculé)* |
-| `date_end` | date |  | Fin de la gérance |
-| `date_start` | date | oui | Début de la gérance |
+| `date_end` | date |  | Fin de la gestion |
+| `date_start` | date | oui | Début de la gestion |
 | `egrid` | char |  | EGRID: Identificateur fédéral de l'immeuble au registre foncier : CH et 12 chiffres. |
-| `end_reason` | text |  | Motif de fin: Pourquoi la gérance de l'immeuble se termine. |
+| `end_reason` | text |  | Motif de fin: Pourquoi la gestion de l'immeuble se termine. |
 | `is_condominium` | boolean |  | PPE (propriété par étages): Le mandat est de type PPE : les objets ont leurs propres propriétaires. *(calculé)* |
 | `l10n_ch_bfs_number` | integer |  | Numéro OFS *(calculé)* |
 | `l10n_ch_house_number_suffix` | char |  | Complément du numéro de maison: Par exemple a dans 12a. |
@@ -469,6 +469,7 @@ atrion : bâtiment. Module `atrion_documents, atrion_properties, atrion_quality`
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Commune: Commune de l'adresse, d'après le répertoire officiel des localités. |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
 | `name` | char | oui | Nom: Proposé à partir de la rue et du numéro si vide. |
+| `note` | text |  | Remarque: Interne ; jamais dans le bail ni dans une lettre. |
 | `property_id` | → `atrion.property` | oui | Immeuble |
 | `property_number` | char |  | Numéro de l'immeuble: Unique dans toute l'instance ; proposé par la séquence si vide. *(calculé)* |
 | `property_state` | selection |  | Statut de l'immeuble *(calculé)* |
@@ -524,6 +525,7 @@ atrion : objet. Module `atrion_contracts, atrion_documents, atrion_properties, a
 | `lease_tenant_id` | → `atrion.party` |  | Locataire actuel *(calculé)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
 | `name` | char | oui | Nom: Proposé selon le type, les pièces, l'étage et la position, p. ex. « Appartement de 3.5 pièces, 2e étage gauche ». |
+| `note` | text |  | Remarque: Interne ; jamais dans le bail ni dans une lettre. |
 | `number` | char | oui | Numéro: Unique dans l'immeuble ; vide, le prochain numéro libre. |
 | `number_sort` | integer |  | Numéro (pour le tri) |
 | `occupancy_count` | integer |  | Nombre d'occupations *(calculé)* |
@@ -764,7 +766,7 @@ atrion: bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, h
 | `correspondence_to` | selection | oui | Lettres à: L'adresse de l'immeuble vaut du début à la fin du bail. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Couvert par les garanties |
 | `currency_id` | → `res.currency` |  | Devise *(calculé)* |
-| `date_end` | date |  | Fin du bail: Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gérance. |
+| `date_end` | date |  | Fin du bail: Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gestion. |
 | `date_fixed_end` | date |  | Durée déterminée jusqu’au: Vide : durée indéterminée. |
 | `date_signed` | date |  | Date du bail: Quand le bail a été signé. |
 | `date_start` | date | oui | Début du bail |
@@ -773,7 +775,7 @@ atrion: bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, h
 | `family_home` | boolean |  | Logement de la famille: Logement d’une famille : une résiliation exige l’accord des deux conjoints ou partenaires et est notifiée à chacun (art. 266m et 266n CO). |
 | `furnished_room` | boolean |  | Chambre meublée: Une chambre meublée louée séparément : un délai de deux semaines suffit (art. 266e CO). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Cautionnements |
-| `handed_over` | boolean |  | Gérance remise: Le bail est passé à la prochaine gérance avec l'immeuble : il n'a pas été résilié. |
+| `handed_over` | boolean |  | Gestion remise: Le bail est passé à la prochaine gérance avec l'immeuble : il n'a pas été résilié. |
 | `initial_form_checksum` | char |  | Somme de contrôle de la formule remplie: Indique si le bail correspond encore à la formule. |
 | `initial_form_document_id` | → `documents.document` |  | Formule classée *(calculé)* |
 | `initial_form_first_letting` | boolean |  | Première location: L'objet n'a jamais été loué : il n'y a pas de loyer précédent. |
@@ -977,6 +979,8 @@ atrion : garantie d'un bail. Module `atrion_contracts`, hérite de `atrion.chose
 | `mandate_id` | → `atrion.mandate` |  | Mandat |
 | `note` | text |  | Remarque |
 | `outstanding` | boolean |  | Garantie en suspens: Le bail est en cours ou va commencer et la garantie n'est pas entièrement fournie. *(calculé)* |
+| `over_limit` | boolean |  | Au-dessus du maximum *(calculé)* |
+| `over_limit_reason` | text |  | Motif du dépassement du maximum |
 | `policy_number` | char |  | Numéro de police ou de garantie |
 | `property_id` | → `atrion.property` |  | Immeuble |
 | `state` | selection |  | Statut |

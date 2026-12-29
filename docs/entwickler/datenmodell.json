@@ -4078,6 +4078,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Intern; nie im Mietvertrag oder in einem Brief.",
+      "en": "Internal; never in the lease or in a letter.",
+      "fr": "Interne ; jamais dans le bail ni dans une lettre.",
+      "it": "Interna; mai nel contratto né in una lettera."
+     },
+     "label": {
+      "de": "Bemerkung",
+      "en": "Note",
+      "fr": "Remarque",
+      "it": "Osservazione"
+     },
+     "name": "note",
+     "pflicht": false,
+     "typ": "text",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -7399,7 +7418,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_base, atrion_privacy"
+   "modul": "atrion_base, atrion_documents, atrion_privacy"
   },
   "atrion.idempotency": {
    "abstrakt": false,
@@ -10309,10 +10328,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Verwaltung.",
+      "de": "Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Bewirtschaftung.",
       "en": "The last day once it is known: from a termination, or the end of the management.",
-      "fr": "Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gérance.",
-      "it": "L'ultimo giorno appena è noto: da una disdetta, oppure la fine dell'amministrazione."
+      "fr": "Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gestion.",
+      "it": "L'ultimo giorno appena è noto: da una disdetta, oppure la fine della gestione."
      },
      "label": {
       "de": "Mietende",
@@ -10480,16 +10499,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Der Mietvertrag ging mit der Liegenschaft an die nächste Verwaltung: Er wurde nicht gekündigt.",
+      "de": "Der Mietvertrag ging mit der Liegenschaft an die nächste Bewirtschaftung: Er wurde nicht gekündigt.",
       "en": "The lease went to the next management with the property: it was not terminated.",
       "fr": "Le bail est passé à la prochaine gérance avec l'immeuble : il n'a pas été résilié.",
       "it": "Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto."
      },
      "label": {
-      "de": "Verwaltung abgegeben",
+      "de": "Bewirtschaftung übergeben",
       "en": "Management handed over",
-      "fr": "Gérance remise",
-      "it": "Amministrazione ceduta"
+      "fr": "Gestion remise",
+      "it": "Gestione consegnata"
      },
      "name": "handed_over",
      "pflicht": false,
@@ -12593,6 +12612,44 @@
      "name": "outstanding",
      "pflicht": false,
      "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Über dem Höchstbetrag",
+      "en": "Above the maximum",
+      "fr": "Au-dessus du maximum",
+      "it": "Oltre il massimo"
+     },
+     "name": "over_limit",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Grund über dem Höchstbetrag",
+      "en": "Reason above the maximum",
+      "fr": "Motif du dépassement du maximum",
+      "it": "Motivo del superamento del massimo"
+     },
+     "name": "over_limit_reason",
+     "pflicht": false,
+     "typ": "text",
      "ziel": ""
     },
     {
@@ -17248,10 +17305,10 @@
       "it": ""
      },
      "label": {
-      "de": "Ende der Verwaltung",
+      "de": "Ende der Bewirtschaftung",
       "en": "End of management",
-      "fr": "Fin de la gérance",
-      "it": "Fine dell'amministrazione"
+      "fr": "Fin de la gestion",
+      "it": "Fine della gestione"
      },
      "name": "date_end",
      "pflicht": false,
@@ -17267,10 +17324,10 @@
       "it": ""
      },
      "label": {
-      "de": "Beginn der Verwaltung",
+      "de": "Beginn der Bewirtschaftung",
       "en": "Start of management",
-      "fr": "Début de la gérance",
-      "it": "Inizio dell'amministrazione"
+      "fr": "Début de la gestion",
+      "it": "Inizio della gestione"
      },
      "name": "date_start",
      "pflicht": true,
@@ -17812,10 +17869,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Vorgabe für neue Liegenschaften des Mandats: für die MWST optiert ab Beginn ihrer Verwaltung. Die Option selbst wird je Liegenschaft geführt (#129).",
+      "de": "Vorgabe für neue Liegenschaften des Mandats: für die MWST optiert ab Beginn ihrer Bewirtschaftung. Die Option selbst wird je Liegenschaft geführt (#129).",
       "en": "Default for new properties of the mandate: opted for VAT from the start of their management. The option itself is kept per property (#129).",
-      "fr": "Valeur par défaut pour les nouveaux immeubles du mandat : option TVA dès le début de leur gérance. L'option elle-même est tenue par immeuble (#129).",
-      "it": "Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro amministrazione. L'opzione stessa è gestita per immobile (#129)."
+      "fr": "Valeur par défaut pour les nouveaux immeubles du mandat : option TVA dès le début de leur gestion. L'option elle-même est tenue par immeuble (#129).",
+      "it": "Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro gestione. L'opzione stessa è gestita per immobile (#129)."
      },
      "label": {
       "de": "MWST-Option",
@@ -27587,10 +27644,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Leer, wenn niemand weiss, seit wann.",
+      "en": "Empty when nobody knows since when.",
+      "fr": "Vide si personne ne sait depuis quand.",
+      "it": "Vuoto se nessuno sa da quando."
      },
      "label": {
       "de": "Mitglied ab",
@@ -27599,7 +27656,7 @@
       "it": "Membro dal"
      },
      "name": "date_start",
-     "pflicht": true,
+     "pflicht": false,
      "typ": "date",
      "ziel": ""
     },
@@ -28814,10 +28871,10 @@
       "it": ""
      },
      "label": {
-      "de": "Ende der Verwaltung",
+      "de": "Ende der Bewirtschaftung",
       "en": "End of management",
-      "fr": "Fin de la gérance",
-      "it": "Fine dell'amministrazione"
+      "fr": "Fin de la gestion",
+      "it": "Fine della gestione"
      },
      "name": "date_end",
      "pflicht": false,
@@ -28833,10 +28890,10 @@
       "it": ""
      },
      "label": {
-      "de": "Beginn der Verwaltung",
+      "de": "Beginn der Bewirtschaftung",
       "en": "Start of management",
-      "fr": "Début de la gérance",
-      "it": "Inizio dell'amministrazione"
+      "fr": "Début de la gestion",
+      "it": "Inizio della gestione"
      },
      "name": "date_start",
      "pflicht": true,
@@ -28865,10 +28922,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Weshalb die Verwaltung der Liegenschaft endet.",
+      "de": "Weshalb die Bewirtschaftung der Liegenschaft endet.",
       "en": "Why the management of the property ends.",
-      "fr": "Pourquoi la gérance de l'immeuble se termine.",
-      "it": "Perché l'amministrazione dell'immobile termina."
+      "fr": "Pourquoi la gestion de l'immeuble se termine.",
+      "it": "Perché la gestione dell'immobile termina."
      },
      "label": {
       "de": "Grund des Endes",
@@ -34635,6 +34692,25 @@
      "name": "name",
      "pflicht": true,
      "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Intern; nie im Mietvertrag oder in einem Brief.",
+      "en": "Internal; never in the lease or in a letter.",
+      "fr": "Interne ; jamais dans le bail ni dans une lettre.",
+      "it": "Interna; mai nel contratto né in una lettera."
+     },
+     "label": {
+      "de": "Bemerkung",
+      "en": "Note",
+      "fr": "Remarque",
+      "it": "Osservazione"
+     },
+     "name": "note",
+     "pflicht": false,
+     "typ": "text",
      "ziel": ""
     },
     {
@@ -46132,7 +46208,7 @@
   }
  },
  "quelle": {
-  "commit": "f082aa1b5222a146ba0423526cc3cdbbd621e912+local",
+  "commit": "4131971af0bc1d3f062079e0245f6b5f19847182",
   "module": {
    "atrion": [
     "atrion_accounting",
