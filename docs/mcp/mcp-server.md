@@ -13,7 +13,7 @@ description: "Der MCP-Server von atrion: KI-Assistenten wie Claude mit atrion ve
 
 ## Adresse
 
-Der MCP-Server läuft unter `/atrion/mcp` auf der Adresse deiner Instanz, zum Beispiel `https://kunde.atrion.ch/atrion/mcp`. Er spricht Streamable HTTP ohne Sitzungen: jede Nachricht ist ein JSON-RPC-`POST`.
+Der MCP-Server läuft unter `/atrion/mcp` auf der Adresse deiner Instanz, zum Beispiel `https://kunde.atrion.ch/atrion/mcp`. Er spricht Streamable HTTP ohne Sitzungen: jede Nachricht ist ein JSON-RPC-`POST`. Er versteht genau eine Fassung des Protokolls, `2026-07-28`: Jede Anfrage nennt sie in `params._meta` und in der Kopfzeile `MCP-Protocol-Version`. Einem älteren Client, der mit `initialize` beginnt, antwortet er mit `400` und nennt diese Fassung.
 
 ## Anmelden
 
@@ -26,7 +26,7 @@ Ohne oder mit falschem Token antwortet der Server mit `401` und einem Hinweis `W
 
 ## Werkzeuge
 
-Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. `tools/list` zeigt nur, was die Person darf; ein Client «nur lesen» sieht nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
+Jede [Operation der API](../api/referenz/index.md) ist ein Werkzeug mit demselben Namen und denselben Eingabefeldern, zum Beispiel `mandate_search` oder `membership_create`. Nur über REST gibt es wenige: Fragen an die KI (`ai.ask`), KI-Provider verwalten und die festen Listen der Stammdaten. `tools/list` zeigt nur, was die Person darf; ein Client «nur lesen» sieht nur lesende Werkzeuge. Schreibende Werkzeuge kennen `dry_run`, um zuerst nur zu prüfen. Wo ein Grund (`reason`) oder eine Notiz (`note`) Pflicht ist, verlangt sie das Werkzeug wie die Weboberfläche, siehe [Schreiben](../api/grundlagen.md#schreiben). Suchen liefern 50 Einträge je Seite mit einem Cursor für die nächste.
 
 ## Wissen über atrion
 

@@ -18,6 +18,7 @@ Alle, die den Datensatz sehen dürfen. Du siehst nur die Felder, die du auch im 
 
 ## Hinweise
 
+- Mietvertrag, Objekt und Liegenschaft zeigen auch, was mit dem geschah, was dazugehört: Kaution, Mietzins, Bürgschaft, Leerstand, Soll-Mietzins, Eigentum und Dokumente. **Ausgelöst von** nennt dann den Datensatz. Du siehst davon nur, was du auch sonst sehen darfst.
 - Unter den Änderungen stehen zugeklappt **System** (wer den Datensatz wann angelegt hat) und, bei importierten Datensätzen, **Import** (Altsystem und alte Nummer). Ein Klick öffnet sie.
 - Eine Änderung erscheint im Verlauf etwa eine Minute nach dem Speichern.
 - Ändert jemand denselben Datensatz in einem Schritt mehrmals, steht eine Zeile mit dem ersten alten und dem letzten neuen Wert da.

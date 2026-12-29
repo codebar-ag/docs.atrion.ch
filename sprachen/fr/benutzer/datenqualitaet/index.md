@@ -17,9 +17,10 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 |---|---|---|---|
 | Comptes bancaires | **Banque de l'IBAN** | La banque a fusionné, n'est plus valable ou l'IID est inconnu. | SIX |
 | Comptes bancaires | **IBAN et QR-IBAN** | QR-IBAN saisi comme compte ordinaire, chiffre de contrôle faux. | |
+| Comptes bancaires | **Comptes bancaires des mandats** | Compte du mandat pas encore confirmé ou à un autre nom, mandat sans compte bancaire propre, journal de banque sans compte bancaire. | |
 | Communes et localités | **Adresses postales** | NPA, rue ou numéro inconnu, autre orthographe. | Poste |
 | Communes et localités | **Communes supprimées** | La commune n'existe plus, avec la commune dans laquelle elle a fusionné. | OFS |
-| Communes et localités | **NPA, lieu et canton** | Lieu ou canton ne correspondent pas au NPA, le NPA n'est plus valable. | swisstopo |
+| Communes et localités | **NPA, localité et canton** | Localité ou canton ne correspondent pas au NPA, le NPA n'est plus valable. | swisstopo |
 | Registre du commerce | **Registre du commerce** | Entreprise radiée ou en liquidation, nom, adresse, forme juridique, numéro du registre du commerce ou siège différent. | ZEFIX |
 | Registre du commerce | **Proposition d'IDE** | Entreprises sans IDE pour lesquelles ZEFIX connaît exactement une inscription de ce nom. | ZEFIX |
 | Registre du commerce | **IDE en double** | Entreprises avec le même IDE. | |
@@ -31,9 +32,39 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Bâtiments et objets | **Quotes-parts** | Immeubles en PPE dont les quotes-parts des objets ne totalisent pas 1000 ‰. | |
 | Baux | **Loyer définitif** | Baux actifs sans loyer, ou avec un loyer provisoire seulement. | |
 | Baux | **Base du loyer** | Taux d'intérêt de référence, état de l'indice ou niveau des coûts manquant. | |
+| Baux | **Montant maximal de la garantie** | Baux actifs de logements dont les garanties dépassent trois loyers bruts, avec le montant et le maximum. Un bail dont le motif est saisi n'y figure pas. | |
 | Baux | **Durée déterminée échue** | La durée déterminée est échue, sans résiliation et sans bail ultérieur pour l'objet. Un brouillon compte comme bail ultérieur. | |
 | Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |
 | Contacts | **Doublons possibles** | Contacts avec le même nom et la même adresse. | |
 
 Les deux contrôles avec ZEFIX sont désactivés au départ, car ils ont besoin de l'accès à ZEFIX. Tous les autres tournent dès le début.
+
+## Confirmer les comptes bancaires des mandats
+
+Une facture d'un mandat ne peut être comptabilisée que lorsque son compte bancaire est confirmé. atrion n'en confirme aucun de lui-même : une personne compare l'IBAN avec un document de la banque, par exemple un extrait de compte, et confirme le compte.
+
+1. Ouvrez **Qualité des données › Comptes bancaires des mandats**. Avec le filtre **Pas confirmé**, la liste montre les comptes en suspens des mandats avec **Titulaire**, **IBAN** et **Banque**. Les comptes des locataires et des fournisseurs n'y figurent jamais.
+
+    ![Comptes bancaires des mandats pas confirmés](../../assets/screenshots/mandatskonten/01-liste.png)
+
+2. Comparez chaque IBAN avec le document de la banque. Un clic sur la ligne ouvre le contact à qui appartient le compte.
+3. Cochez les comptes contrôlés et cliquez sur **Confirmer**.
+4. La fenêtre compte les comptes que vous confirmez et les énumère. Ceux qu'elle laisse de côté sont nommés un par un, avec le motif, sous **Ces comptes ne peuvent pas être confirmés**. Cliquez sur **Confirmer les comptes**.
+
+    ![Confirmer deux comptes bancaires](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+
+Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des paiements. L'audit consigne qui a confirmé, et le constat est réglé. Le contact montre aussi si un compte est confirmé : onglet **Banque**, colonne **Confirmé**.
+
+| Ce que vous voyez | Que faire |
+|---|---|
+| **Qui peut confirmer ?** remplace **Confirmer** | Il vous manque le droit **Valider le compte bancaire**. Cliquez dessus : atrion nomme les personnes qui l'ont. L'administration du système le donne sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
+| « Le compte a un autre IBAN que celui que vous avez comparé : … » | Quelqu'un a modifié l'IBAN pendant que la fenêtre était ouverte. Comparez-le à nouveau avec le document de la banque, puis confirmez. |
+| « … est au nom de …, pas de … » | Corrigez le titulaire sur le contact, ou mettez-y fin au compte. |
+| « … n'est plus utilisé » | Le compte a pris fin. Confirmez le compte valable aujourd'hui. |
+| Constat **Mandat sans compte bancaire propre** | Saisissez le compte sur le contact du mandat, onglet **Banque**. |
+| Constat **Journal de banque du mandat sans compte bancaire** | Choisissez le compte dans le journal de banque. **Vers le journal** dans le constat y mène si vous pouvez administrer la comptabilité. |
+
+![Qui peut confirmer ? nomme les personnes qui ont le droit](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
+
+atrion ne contrôle pas encore les mandats en brouillon. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`. Pour confirmer, vous envoyez l'`iban` que vous avez comparé avec le document de la banque.

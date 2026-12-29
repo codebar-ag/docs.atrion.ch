@@ -1,5 +1,5 @@
 ---
-description: "atrion API zefix_lookup (POST /op/zefix.lookup): I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede."
+description: "atrion API zefix_lookup (POST /op/zefix.lookup): I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede e, per un'azienda ripresa, le …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API zefix_lookup (POST /op/zefix.lookup): I dettagli di una
 
 `POST /api/atrion/v1/op/zefix.lookup`
 
-I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede. Usa l'accesso impostato in atrion; non modifica nulla.
+I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede e, per un'azienda ripresa, le aziende che le succedono. Usa l'accesso impostato in atrion; non modifica nulla.
 
 | Proprietà | Valore |
 |---|---|
@@ -21,7 +21,7 @@ I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede. Usa
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 
 ## Input
 

@@ -14,6 +14,7 @@ Parti (persona, azienda, comunione) e i loro membri con ruolo e quota.
 [**party_read** `GET /parties/{id}` Legge una parte tramite il suo id, con tutti i campi che l'API mostra.](party_read.md)
 [**party_update** `PATCH /parties/{id}` Modifica campi della parte.](party_update.md)
 [**party_archive** `POST /parties/{id}/archive` Archivia una parte.](party_archive.md)
+[**party_delete_mistake** `POST /parties/{id}/delete_mistake` Elimina definitivamente una parte registrata per errore: solo finché nessun mandato, contratto, garanzia locativa o immobile vi rinvia, con le sue appartenenze e l'indirizzo di una comunione.](party_delete_mistake.md)
 [**party_move** `POST /parties/{id}/move` Trasferisce una parte a un nuovo indirizzo a partire da una data.](party_move.md)
 [**membership_search** `GET /memberships` Cerca le appartenenze per filtro, testo libero e ordinamento.](membership_search.md)
 [**membership_create** `POST /memberships` Crea un'appartenenza.](membership_create.md)

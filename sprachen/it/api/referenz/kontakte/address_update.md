@@ -22,29 +22,29 @@ Modifica campi dell'indirizzo. I campi omessi restano invariati.
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
-| `name` | string |  | Nome del destinatario se diverso. |
-| `street` | string |  | Nome via |
+| `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
+| `canton` | Valore: id o codice |  | Stato |
+| `care_of` | string |  | c/o |
+| `city` | string |  | Località |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
+| `date_end` | date |  | Valido fino al |
+| `date_start` | date |  | Valido dal |
 | `house_number` | string |  | Civico |
 | `house_number_suffix` | string |  | Per esempio a in 12a. |
-| `street2` | string |  | Indirizzo 2 |
-| `zip` | string |  | NPA |
-| `city` | string |  | Località |
-| `canton` | Valore: id o codice |  | Stato |
-| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `care_of` | string |  | c/o |
-| `po_box` | string |  | Numero della casella postale. |
-| `address_block_manual` | boolean |  | Mantenere il blocco indirizzo come inserito; non viene più generato. |
-| `date_start` | date |  | Valido dal |
-| `date_end` | date |  | Valido fino al |
-| `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
 | `import_internal_key` | string |  | Chiave d'importazione interna |
 | `import_reference` | string |  | Numero precedente |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
+| `name` | string |  | Nome del destinatario se diverso. |
+| `po_box` | string |  | Numero della casella postale. |
+| `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |
+| `street` | string |  | Nome via |
+| `street2` | string |  | Indirizzo 2 |
+| `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
+| `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

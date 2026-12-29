@@ -1,14 +1,14 @@
 ---
-description: "Die App Berechtigungen in atrion: Teams anlegen und festlegen, welche Personen für welche Verwaltung arbeiten und deren Mandate sehen."
+description: "Die App Berechtigungen in atrion: Teams anlegen, Personen mit ihrer Rolle aufnehmen und festlegen, welche Mandate ein Team betreut und damit sieht."
 ---
 
 # Berechtigungen
 
-Die App **Berechtigungen** gehört zu atrion und steht nur atrion Administrator offen. Hier legst du Teams an und legst fest, wer für welche Verwaltung arbeitet und damit welche Mandate sieht.
+Die App **Berechtigungen** gehört zu atrion und steht nur atrion Administrator offen. Wer welche Mandate sieht, bestimmen die Teams: Eine Person ist mit einer Rolle in einem Team, und das Team ist einer Verwaltung oder einem Mandat zugeordnet.
 
 <div class="atrion-karten" markdown>
-[**Wer sieht was** Prüfen, welche Mandate eine Person sieht, nur betreut oder nicht sieht.](wer-sieht-was.md)
-[**Team anlegen** Ein Team mit verantwortlicher Person, Sachbearbeitung, Mitgliedern und Verwaltungen anlegen.](team-anlegen.md)
-[**Personen einer Verwaltung** Festlegen, wer für eine Verwaltung arbeitet und ihre Mandate sieht.](personen-einer-verwaltung.md)
-[**Verwaltungen und Teams einer Person** Einer Person Verwaltungen und Teams zuweisen.](verwaltungen-einer-person.md)
+[**Wer sieht was** Prüfen, welche Mandate eine Person sieht und warum.](wer-sieht-was.md)
+[**Team anlegen** Ein Team mit Mitgliedern, ihren Rollen, Verwaltungen und Mandaten anlegen.](team-anlegen.md)
+[**Wer für eine Verwaltung arbeitet** Teams einer Verwaltung oder einem einzelnen Mandat zuordnen.](personen-einer-verwaltung.md)
+[**Teams einer Person** Eine Person in Teams aufnehmen und ihre Rolle wählen.](verwaltungen-einer-person.md)
 </div>

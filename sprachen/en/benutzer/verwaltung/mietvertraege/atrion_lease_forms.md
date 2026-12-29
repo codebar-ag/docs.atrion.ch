@@ -1,7 +1,7 @@
 ---
 modul: atrion_lease_forms
 version: 20.0.1.0.0
-quelle: a43acde
+quelle: 4373e9af
 description: "The atrion app for initial rent forms: knows where the official form is required, fills it and files it with the lease."
 ---
 
@@ -15,7 +15,7 @@ For every lease the app checks whether the official form is required at the plac
 
 ## Installation
 
-The app needs the apps [Leases](atrion_contracts.md) and [Documents](../dokumente/atrion_documents.md). Install it under **Apps** as *atrion Lease Forms*.
+The app is part of every atrion installation, you do not install it separately. It builds on the apps [Leases](atrion_contracts.md) and [Documents](../dokumente/atrion_documents.md).
 
 ## Features
 

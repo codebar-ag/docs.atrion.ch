@@ -21,7 +21,7 @@ Crea una pigione teorica. Con dry_run verifica soltanto e restituisce tutti gli 
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -29,10 +29,10 @@ Crea una pigione teorica. Con dry_run verifica soltanto e restituisce tutti gli 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `components` | Elenco di object | sì | L'elenco completo delle componenti, ognuna una volta. |
-| `unit` | Valore: id o codice | sì | Oggetto: il suo id. |
-| `date_start` | date |  | Primo giorno; predefinito oggi. La pigione teorica aperta dell'oggetto termina il giorno prima. |
 | `date_end` | date |  | Ultimo giorno; null finché è aperta. |
-| `note` | string |  | Osservazione. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `date_start` | date |  | Primo giorno; predefinito oggi. La pigione teorica aperta dell'oggetto termina il giorno prima. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `note` | string |  | Osservazione. |
+| `unit` | Valore: id o codice | sì | Oggetto: il suo id. |

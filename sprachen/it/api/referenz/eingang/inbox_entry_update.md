@@ -22,22 +22,22 @@ Modifica campi della voce della posta in arrivo. I campi omessi restano invariat
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `name` | string |  | Nome del file con la sua estensione. In caso di modifica, null fa ricreare il nome ad atrion. |
+| `building` | Valore: id o codice |  | Edificio; immobile e mandato ne derivano. |
+| `date` | date |  | Data del documento. |
 | `document_type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Tipo di documento: id o codice di atrion.document.type, p. es. termination. |
 | `mandate` | Valore: id o codice |  | Mandato. |
-| `property` | Valore: id o codice |  | Immobile; il suo mandato ne deriva. |
-| `building` | Valore: id o codice |  | Edificio; immobile e mandato ne derivano. |
-| `unit` | Valore: id o codice |  | Oggetto; edificio, immobile e mandato ne derivano. |
-| `scope` | string: `mandate`, `property` |  | property o mandate: il documento riguarda l'insieme, anche se il suo tipo di solito richiede un oggetto. |
-| `party` | Valore: id o codice |  | Parte a cui appartiene il documento, p. es. il locatario. |
-| `sender` | Valore: id o codice |  | Parte che ha inviato il documento. |
-| `date` | date |  | Data del documento. |
-| `valid_until` | date |  | Ultimo giorno di validità del documento. |
+| `name` | string |  | Nome del file con la sua estensione. In caso di modifica, null fa ricreare il nome ad atrion. |
 | `new_version_of` | Valore: id o codice |  | Documento di cui questo file è una nuova versione: viene archiviato lì e non serve altro. |
+| `party` | Valore: id o codice |  | Parte a cui appartiene il documento, p. es. il locatario. |
+| `property` | Valore: id o codice |  | Immobile; il suo mandato ne deriva. |
+| `scope` | string: `mandate`, `property` |  | property o mandate: il documento riguarda l'insieme, anche se il suo tipo di solito richiede un oggetto. |
+| `sender` | Valore: id o codice |  | Parte che ha inviato il documento. |
+| `unit` | Valore: id o codice |  | Oggetto; edificio, immobile e mandato ne derivano. |
+| `valid_until` | date |  | Ultimo giorno di validità del documento. |

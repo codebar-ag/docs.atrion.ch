@@ -1,7 +1,7 @@
 ---
 modul: atrion_privacy
-version: 20.0.1.0.0
-quelle: ad3be95
+version: 20.0.1.0.1
+quelle: 4373e9af
 description: "Die App Datenschutz von atrion: Auskunft über alle Daten einer Person, Register der Begehren mit Frist, Adress- und Geburtstagsliste."
 ---
 
@@ -15,7 +15,7 @@ Jede Person darf erfahren, welche Daten du über sie bearbeitest. Die App stellt
 
 ## Installation
 
-Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und die [API](../../../api/index.md). Installiere sie unter **Apps** mit *atrion Data protection*.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Sie baut auf der App [Dokumente](../../verwaltung/dokumente/atrion_documents.md) und der [API](../../../api/index.md) auf.
 
 ## Funktionen
 
@@ -27,7 +27,7 @@ Die App braucht die App [Dokumente](../../verwaltung/dokumente/atrion_documents.
 
 ## Einstellungen
 
-Unter **Einstellungen › atrion Datenschutz** trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft.
+Unter [**Verwaltung › Einstellungen**](../../verwaltung/atrion_settings.md) trägst du den Link zu deiner **Datenschutzerklärung** ein. Er steht in jeder Auskunft. Ein Mandat kann einen eigenen Link haben: Dann nennt die Auskunft ihn beim Rechtsträger dieses Mandats.
 
 ## Rechte
 

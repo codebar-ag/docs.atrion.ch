@@ -26,6 +26,6 @@ Recherche les relations par filtre, texte libre et tri. Renvoie une page et un c
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : uniquement les relations en cours ce jour-là. |
-| `contact_id` | requête |  | Uniquement les relations de ce contact, dans les deux sens (représenté ou représentant). |
+| `contact` | requête |  | Uniquement les relations de ce contact, dans les deux sens (représenté ou représentant). |
 
 **Filtres :** `filter[contact]`, `filter[related_contact]`, `filter[relation_type]`, `filter[category]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[correspondence_to]`, `filter[scope]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

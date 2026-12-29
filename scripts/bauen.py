@@ -4,13 +4,15 @@
 1. Kopiert die gemeinsamen Dateien aus docs/assets/ (Schrift, Logo, Stylesheets, Skripte) in
    jede Sprache unter sprachen/<code>/assets/ (dort von Git ignoriert).
 2. Baut zuerst Deutsch nach site/ (das leert site/), dann jede weitere Sprache nach site/<code>/.
-3. Legt mit gen_agenten.py Markdown, llms.txt und llms-full.txt für KI-Agenten ab.
+3. Legt mit gen_agenten.py Markdown, llms.txt und llms-full.txt für KI-Agenten ab und knowledge.json,
+   das Bündel für den MCP-Server in core.atrion.ch.
 
 Aufruf:
     python scripts/bauen.py              # alles bauen
     python scripts/bauen.py --strict     # abbrechen bei Warnungen (CI)
     python scripts/bauen.py --kopieren   # nur die gemeinsamen Dateien kopieren (für zensical serve -f …)
-    python scripts/bauen.py --lokal      # mit den Reitern, die nur lokal erscheinen (NUR_LOKAL in sprachen.py)
+    python scripts/bauen.py --lokal      # mit den Reitern, die nur lokal erscheinen (NUR_LOKAL in sprachen.py),
+                                         # nach site-lokal/, damit sie nie mit site/ veröffentlicht werden
 """
 import shutil
 import subprocess

@@ -1,5 +1,5 @@
 ---
-description: "Archiviare in atrion un mandato disdetto una volta terminata l'amministrazione, e riattivare un mandato archiviato."
+description: "Archiviare in atrion un mandato disdetto una volta terminata la gestione, e riattivare un mandato archiviato."
 ---
 
 # Archiviare un mandato
@@ -12,9 +12,9 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri il mandato disdetto la cui **Fine dell'amministrazione** è passata e fai clic su **Archiviare**.
+1. Apri il mandato disdetto la cui **Fine della gestione** è passata e fai clic su **Archiviare**.
 
-    ![Apri il mandato disdetto la cui fine dell'amministrazione è passata e fai clic su Archiviare](../../../assets/screenshots/mandat-archivieren/01-gekuendigt.png)
+    ![Apri il mandato disdetto la cui fine della gestione è passata e fai clic su Archiviare](../../../assets/screenshots/mandat-archivieren/01-gekuendigt.png)
 
 2. Il mandato è **Archiviato** e porta la fascia rossa. Nell'elenco dei mandati lo trovi solo con il filtro **Archiviato**.
 
@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Puoi archiviare solo quando la fine dell'amministrazione è nel passato e nessun immobile del mandato è ancora in bozza o attivo. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
-- Un mandato archiviato resta conservato con tutti i dati e tutta la cronologia. **Riattivare** lo riporta allo stato **Attivo**; disdetta e fine dell'amministrazione vengono rimosse.
+- Puoi archiviare solo quando la fine della gestione è nel passato e nessun immobile del mandato è ancora in bozza o attivo. Gli immobili che terminano con il mandato, atrion li termina la notte dopo l'ultimo giorno. Se manca qualcosa, atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
+- Un mandato archiviato resta conservato con tutti i dati e tutta la cronologia. **Riattivare** lo riporta allo stato **Attivo**; disdetta e fine della gestione vengono rimosse. Gli immobili terminati con il mandato e non archiviati riprendono.
 - Il periodo di conservazione (10 anni per impostazione predefinita) si trova nella scheda **Apertura**.

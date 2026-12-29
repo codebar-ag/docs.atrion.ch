@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustifi
 
     ![La panoramica dei costi dell'IA di un anno](../../../assets/screenshots/ki-kosten/01-uebersicht.png)
 
-2. Apri **IA › Prezzi** e scegli un modello. A sinistra c'è il prezzo del provider per 1 milione di token nella sua valuta, a destra ciò che viene fatturato con **Cambio in CHF** e **Ricarico (%)**. Inserisci un nuovo prezzo con **Nuovo**: provider, modello esattamente come nel **Consumo di token**, **Valido dal**, valuta, cambio, ricarico e prezzi. Per un modello che legge documenti vale il prezzo per **1000 pagine**.
+2. Apri **IA › Prezzi** e scegli un modello. A sinistra c'è il **Prezzo del provider per 1 milione di token** nella sua valuta, a destra ciò che viene fatturato con **Cambio in CHF** e **Ricarico (%)**. Inserisci un nuovo prezzo con **Nuovo**: provider, modello esattamente come nel **Consumo di token**, **Valido dal**, valuta, cambio, ricarico e prezzi. Per un modello che legge documenti vale il prezzo per **1000 pagine**.
 
     ![Un prezzo con cambio e ricarico](../../../assets/screenshots/ki-kosten/02-preis.png)
 
@@ -29,7 +29,7 @@ Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustifi
 - I costi di una chiamata sono fissi appena viene fatta, con il prezzo, il cambio e il ricarico del suo giorno. Un nuovo prezzo vale solo dal proprio giorno.
 - Un prezzo già usato per un calcolo è bloccato. Per un altro prezzo, cambio o ricarico inseriscine uno nuovo con il proprio **Valido dal**; il modo più rapido è **Duplica**.
 - Dopo l'installazione il listino è vuoto. Se manca il prezzo di un modello, la panoramica lo segnala e le sue chiamate non sono nei costi. Inserisci il prezzo con un **Valido dal** adatto e clicca su **Calcola i costi mancanti**.
-- Per i nuovi prezzi atrion propone il ricarico impostato in **IA › Impostazioni**. Ogni prezzo può avere il proprio.
+- Per i nuovi prezzi atrion propone il ricarico impostato in **Amministrazione › Impostazioni**. Ogni prezzo può avere il proprio.
 - Se le chiamate di una riga hanno ricarichi diversi, la riga ne mostra la media.
-- Un mese chiuso non cambia più. Si può chiudere solo quando ogni chiamata ha un prezzo. Una chiamata comunicata più tardi conta nel prossimo mese aperto.
+- Un mese chiuso non cambia più. Si può chiudere solo quando ogni chiamata ha un prezzo. Una chiamata registrata solo dopo conta nel prossimo mese aperto.
 - Gli importi sono senza IVA. atrion calcola con i prezzi che inserisci; non li confronta con la fattura del provider.

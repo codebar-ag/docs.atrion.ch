@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
-version: 20.0.2.0.0
-quelle: fcf6a94
+version: 20.0.2.0.1
+quelle: 4373e9af
 description: "L'app atrion API: collegare in modo sicuro ad atrion programmi tramite REST e assistenti di IA come Claude o ChatGPT tramite MCP."
 ---
 
@@ -22,7 +22,7 @@ Entrambe le vie passano da OAuth 2.0. Per REST e MCP atrion non accetta chiavi f
 
 ## Installazione
 
-Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/verwaltung/atrion.md). È il passo 4 della configurazione. Poi sulla pagina iniziale compaiono le app **API** e **MCP**. Entrambe sono strutturate allo stesso modo: **Panoramica** con i pulsanti **Chiamate** e **Connessioni**, i client, **App collegate**, ciò che è disponibile (**Endpoint API** o **Strumenti MCP**) e **Configurazione** con **Impostazioni** e **Limiti di richieste**. Le chiamate e le connessioni sono nel log dell'audit; i pulsanti lo aprono già filtrato.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Sulla pagina iniziale ci sono le app **API** e **MCP**. Entrambe sono strutturate allo stesso modo: **Panoramica** con i pulsanti **Chiamate** e **Connessioni**, i client, **App collegate**, ciò che è disponibile (**Endpoint API** o **Strumenti MCP**) e **Configurazione** con **Impostazioni** e **Limiti di richieste**. Le chiamate e le connessioni sono nel log dell'audit; i pulsanti lo aprono già filtrato.
 
 ## Funzioni
 
@@ -43,7 +43,7 @@ Cerca *atrion API* sotto **App** e installala. Dipende da [atrion](../benutzer/v
 
 I dettagli tecnici sono nella [documentazione dell'API](grundlagen.md) e nella [documentazione MCP](../mcp/mcp-server.md).
 
-**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Una prova a vuoto dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. Ciò che l'importatore ha creato resta come ogni altro record: annullare un'intera esecuzione in una volta o eliminare tutti i dati non è possibile tramite l'interfaccia.
+**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Un'esecuzione di prova dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. L'importatore crea soltanto e non modifica alcun record esistente. C'è una sola importazione per istanza: atrion ne rifiuta una seconda. Un'esecuzione interrotta non viene proseguita; l'istanza viene reinstallata e l'importazione ricomincia. Un'esecuzione non si può annullare tramite l'interfaccia. L'importatore non conferma mai conti bancari: lo fa poi una persona, vedi [Confermare i conti bancari dei mandati](../benutzer/datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati).
 
 ## Impostazioni
 

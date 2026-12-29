@@ -22,6 +22,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- The list opens with the filter **Chosen mandates**: with a mandate chosen in the company switcher at the top right, it shows only the contacts of that mandate. A new contact does not belong to a mandate yet: remove the filter in the search with **×** to see everything.
+- The **Contacts** list opens with the filter **Chosen mandates**: it shows only the contacts of the mandates you have chosen in the company switcher at the top right. A contact belongs to a mandate if it is its legal owner, owns one of its properties or one of their condominium units (ownership that has not ended), is tenant or guarantor of one of its leases, or is a member of such a party today. If only the management company is chosen at the top right, or all entries are ticked, the list opens without a filter and shows all contacts.
+- The contacts are one shared address book for all mandates. The filter only narrows the list, it takes no contacts away from you. A new contact does not belong to a mandate yet: if it is missing in the list, remove the filter in the search with **×**. The filter **Without mandate** finds the contacts that belong to no mandate.
 - The history on the right shows every change to the contact, for example when it joined a party.
 - The contacts in atrion are the same as in the **Contacts** app. In atrion you only see those that atrion manages. If you open such a contact in the **Contacts** app, it shows «This contact is managed in atrion.» at the top with the button **Open in atrion**: it shows the same contact in the atrion form, with parties, roles and history.

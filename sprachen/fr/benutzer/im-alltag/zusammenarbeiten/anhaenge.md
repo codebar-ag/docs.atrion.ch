@@ -23,3 +23,4 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 ## Remarques
 
 - Les pièces jointes apparaissent au-dessus de l'historique ; un clic ouvre l'aperçu.
+- Un fichier peut avoir au plus la taille fixée sous [Paramètres](../../verwaltung/atrion_settings.md), 50 Mo après l'installation.

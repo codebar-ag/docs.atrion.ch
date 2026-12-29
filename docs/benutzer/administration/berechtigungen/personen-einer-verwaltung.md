@@ -1,31 +1,32 @@
 ---
-description: "In atrion festlegen, welche Personen für eine Verwaltung arbeiten. atrion User sehen danach genau die Mandate ihrer Verwaltungen."
+description: "In atrion festlegen, welche Teams für eine Verwaltung oder ein einzelnes Mandat arbeiten. Ihre Mitglieder sehen danach genau diese Mandate."
 ---
 
-# Personen einer Verwaltung
+# Wer für eine Verwaltung arbeitet
 
-Festlegen, wer für eine Verwaltung arbeitet und damit deren Mandate sieht.
+Festlegen, welche Teams für eine Verwaltung oder ein einzelnes Mandat arbeiten und damit deren Mandate sehen. Zugeordnet wird immer ein Team, nie eine einzelne Person.
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator**.
+Einer Verwaltung ordnen nur Personen mit der Rolle **atrion Administrator** Teams zu. Einem Mandat ordnet auch **atrion User** Teams zu, bei den Mandaten, die sie sehen.
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mandate › Verwaltungen**. Die Liste zeigt jede Verwaltung mit ihren Personen und Teams. Öffne die Verwaltung.
+1. Öffne **Verwaltung › Mandate › Verwaltungen**. Die Liste zeigt jede Verwaltung mit ihren Teams. Öffne die Verwaltung.
 
     ![Öffne Verwaltung › Mandate › Verwaltungen](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. Im Reiter **Benutzer** fügst du mit **Zeile hinzufügen** Personen hinzu oder entfernst sie. Im Reiter **Teams** siehst du die Teams, die für die Verwaltung arbeiten. Speichere mit **Speichern**.
+2. Im Reiter **Teams** fügst du mit **Zeile hinzufügen** Teams hinzu oder entfernst sie. Du siehst bei jedem Team, wer verantwortlich ist und wer dazugehört. Speichere mit **Speichern**.
 
-    ![Im Reiter Benutzer die Personen der Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
+    ![Teams einer Verwaltung](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255243711?dnt=1&title=0&byline=0&portrait=0" title="Video: Personen einer Verwaltung" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+3. Soll ein Team nur ein einzelnes Mandat betreuen, öffnest du das Mandat und wählst das Team im Feld **Teams**. Ein Mandat kann mehrere Teams haben.
+
+    ![Teams eines einzelnen Mandats](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Hinweise
 
-- Eine Person mit der Rolle **atrion User** sieht danach die Mandate dieser Verwaltungen und die Mandate im Entwurf, die sie selbst eröffnet hat, ab dem nächsten Seitenaufruf. Neue Mandate einer Verwaltung sieht sie sofort.
-- **atrion Administrator** sieht immer alle Mandate, unabhängig von den Verwaltungen.
-- Dieselbe Zuordnung findest du auch bei der Person unter [Verwaltungen und Teams einer Person](verwaltungen-einer-person.md).
+- Die Mitglieder mit der Rolle **atrion User** sehen danach alle Mandate der Verwaltung, auch neue, oder nur das eine Mandat, ab dem nächsten Seitenaufruf. Dazu kommen die Mandate im Entwurf, die sie selbst eröffnet haben.
+- **atrion Administrator** sieht immer alle Mandate.
+- Archivierst du eine Verwaltung, sehen ihre Teams deren Mandate weiterhin. Soll das enden, entferne die Teams.
+- Dieselbe Zuordnung änderst du auch beim [Team](team-anlegen.md). Wer im Team ist, legst du dort oder [bei der Person](verwaltungen-einer-person.md) fest.

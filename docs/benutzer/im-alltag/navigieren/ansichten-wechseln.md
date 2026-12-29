@@ -27,3 +27,4 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 ## Hinweise
 
 - Welche Ansichten es gibt, hängt von der Liste ab.
+- Die Kartenansicht der Kontakte ist ausgeschaltet, weil der Browser dafür Adressen an einen Kartendienst sendet. Wer sie einschaltet und was gesendet wird, steht unter [atrion](../../verwaltung/atrion.md#einstellungen).

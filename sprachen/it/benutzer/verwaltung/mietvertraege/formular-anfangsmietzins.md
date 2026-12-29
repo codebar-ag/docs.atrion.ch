@@ -20,7 +20,7 @@ I moduli li compilano le persone con il ruolo **atrion User** o **atrion Adminis
 
     ![Compilare e controllare il modulo](../../../assets/screenshots/formular-anfangsmietzins/02-formular.png)
 
-3. Consegna il modulo al più tardi alla consegna dell'oggetto, fai clic su **Modulo consegnato** e inserisci il giorno.
+3. Consegna il modulo al più tardi alla consegna dell'oggetto, fai clic su **Modulo consegnato** e inserisci il giorno. Se il modulo è stato compilato da atrion, il giorno non può precedere quello della compilazione.
 
     ![Inserire la consegna del modulo](../../../assets/screenshots/formular-anfangsmietzins/03-uebergabe.png)
 
@@ -36,6 +36,7 @@ I moduli li compilano le persone con il ruolo **atrion User** o **atrion Adminis
 ## Note
 
 - Il giorno della firma determina se il modulo è obbligatorio e quale versione vale.
-- Se la pigione iniziale cambia dopo la compilazione, atrion lo segnala.
+- Se dopo la compilazione cambia qualcosa che figura sul modulo, questo è **Superato**: l'inizio, l'oggetto, i conduttori, la pigione precedente o nuova o le tue indicazioni come il motivo. Compilalo di nuovo prima di consegnarlo. Il nuovo indirizzo di una persona non conta.
+- Se più tardi archivi un altro modulo, devi consegnare anche quello e inserire il giorno.
 - L'obbligo per Cantone, distretto e Comune si trova sotto **Dati di base › Patrimonio immobiliare › Obbligo del modulo per la pigione iniziale**. Non lo gestisci tu.
 - Controlla il modulo compilato prima di firmarlo.

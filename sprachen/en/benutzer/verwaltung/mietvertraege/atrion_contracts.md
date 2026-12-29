@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 0919790
+quelle: 4373e9af
 description: "The Leases app of atrion: one lease per unit with its tenant, terms, linked leases and guarantees."
 ---
 
@@ -28,6 +28,7 @@ The app comes with [atrion](../atrion.md), you do not install it separately.
 | [Deposit](kaution.md) | **Deposit** tab of the lease, **Management › Leases › Deposits** |
 | [VAT option](mwst-option.md) | **Terms** tab of the lease, **Finances** tab of the property |
 | [Terminate a lease](mietvertrag-kuendigen.md) | **Terminate** button in the lease |
+| [Hand over leases to the next management](../bestand/index.md#ending-a-property) | When ending the property or the mandate, filter **Management handed over** |
 | [Rent roll](mieterspiegel.md) | **Management › Leases › Rent roll**, button on mandate and property |
 | [Print a lease](mietvertrag-drucken.md) | **Print lease** button in the lease |
 
@@ -48,5 +49,6 @@ Whoever sees a mandate sees its leases.
 | View, record and activate leases | yes | yes |
 | Change the tenant, keep guarantees | yes | yes |
 | Discard a draft you entered yourself | yes | yes |
-| Correct a change of tenant | no | yes |
+| Correct a rent, a change of tenant or a guarantee, with a note | yes | yes |
+| Hand over leases to the next management | no | yes |
 | Archive leases, delete a mistake | no | yes |

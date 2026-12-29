@@ -27,6 +27,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 ## Hinweise
 
 - Eine Ansprechperson ist ein eigener Kontakt mit Adresse, Telefon, E-Mail und Verlauf. Telefon und E-Mail pflegst du dort wie bei jedem Kontakt (siehe [Kontakt pflegen](kontakt-pflegen.md)).
+- **Adresse wie die Firma:** Lässt du die Adresse der Person leer oder trägst du dieselbe ein, gilt für sie die Adresse der Firma. Zieht die Firma um, zieht die Person mit, auch eine archivierte.
+- **Eigene Adresse:** Weicht eine Angabe ab, zum Beispiel die Strasse, der Hausnummerzusatz, ein eigenes **c/o** oder ein anderes **Postfach**, ist die ganze Adresse die eigene der Person. Sie bleibt, auch wenn die Firma umzieht, und die Person bleibt Ansprechperson. Soll wieder die Adresse der Firma gelten, leerst du die ganze Adresse der Person und speicherst, oder du trägst genau die der Firma ein. Nur eine einzelne Angabe zu leeren genügt nicht.
+- **Andere Firma:** Wählst du bei der Person eine andere Firma, übernimmt sie deren Adresse, wenn sie bisher die der alten Firma oder keine hatte. Eine eigene Adresse bleibt.
+- Was du bei der Person einträgst, ändert die Firma nie. Ihre Adresse änderst du bei der Firma selbst.
 - Eine archivierte Ansprechperson bleibt grau in der Liste, damit du siehst, wer früher zuständig war.
 - Aktionäre und Eigentümer einer Firma werden hier nicht erfasst. Wem eine Liegenschaft gehört, steht in der Liegenschaft im Reiter **Eigentum** (siehe [Portfolio](../bestand/index.md#eigentum)).
 - Über die Schnittstelle legst du eine Ansprechperson mit `contact_create` und der Firma unter `company` an.

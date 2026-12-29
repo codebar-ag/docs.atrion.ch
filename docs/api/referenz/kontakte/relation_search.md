@@ -26,6 +26,6 @@ Sucht Beziehungen nach Filter, Freitext und Sortierung. Gibt eine Seite und eine
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `at` | Abfrage |  | Stichtag: nur Beziehungen, die an diesem Tag laufen. |
-| `contact_id` | Abfrage |  | Nur Beziehungen dieses Kontakts, in beide Richtungen (vertreten oder vertretend). |
+| `contact` | Abfrage |  | Nur Beziehungen dieses Kontakts, in beide Richtungen (vertreten oder vertretend). |
 
 **Filter:** `filter[contact]`, `filter[related_contact]`, `filter[relation_type]`, `filter[category]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[correspondence_to]`, `filter[scope]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

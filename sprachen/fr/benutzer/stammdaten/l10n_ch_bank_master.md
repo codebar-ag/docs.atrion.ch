@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.18.0
-quelle: 7b7a11a
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Répertoire des banques : toutes les banques suisses du répertoire de SIX dans atrion, mis à jour chaque mois ; la banque découle de l'IBAN."
 ---
 
@@ -13,7 +13,7 @@ Toutes les banques et institutions financières de Suisse et du Liechtenstein du
 
 Chaque IBAN suisse et liechtensteinois contient aux positions 5 à 9 le numéro de sa banque, l'IID (anciennement numéro de clearing bancaire). Le répertoire des banques de SIX indique pour chaque IID le nom, l'adresse, le BIC et la participation au trafic des paiements. Lorsqu'une banque fusionne, sa successeure y figure.
 
-Lorsque vous saisissez pour un contact un compte bancaire avec un IBAN suisse ou liechtensteinois, atrion remplit lui-même la banque, son nom, le BIC, l'adresse et le numéro de clearing. Un avis sur le compte bancaire signale ce qui demande votre attention :
+Lorsque vous saisissez pour un contact un compte bancaire avec un IBAN suisse ou liechtensteinois, atrion remplit lui-même la banque, son nom, le BIC, l'adresse et le numéro de clearing. Le pays du compte est celui de la banque, même si le contact habite à l'étranger ; si vous en saisissez un autre, il reste. Un avis sur le compte bancaire signale ce qui demande votre attention :
 
 | Avis | Signification |
 |---|---|

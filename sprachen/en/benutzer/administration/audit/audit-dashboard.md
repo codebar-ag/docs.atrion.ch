@@ -22,6 +22,6 @@ People with the **Audit: Read** right. The administration account has it from th
 
 ## Notes
 
-- An integrity warning with "No check yet" means that no integrity check has run yet. See [Checking integrity](integritaet-pruefen.md).
+- **Integrity: Warning** with "No check yet" means that no integrity check has run yet. See [Checking integrity](integritaet-pruefen.md).
 - The log cannot be changed or deleted, not even by the administration.
 - A click on a tile opens the matching entries, for example today's changes.

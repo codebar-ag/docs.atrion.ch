@@ -21,17 +21,17 @@ The rent roll on a key date: every unit with its tenant, rents, difference to th
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `at` | date |  | Key date, also in the past or the future; default today. |
+| `cursor` | string |  | next_cursor of the previous page, to get the next one. |
+| `limit` | integer |  | Entries per page, at most 200. |
 | `mandate` | uuid |  | Only the units of this mandate. |
 | `property` | uuid |  | Only the units of this property. |
-| `unit` | uuid |  | Only this unit. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Only units with this status on the key date. |
 | `text` | string |  | Only units whose number or tenant contains this, e.g. 12/101. |
-| `state` | string: `let`, `notice`, `vacant` |  | Only units with this status on the key date. |
-| `limit` | integer |  | Units to return; default 50. |
-| `offset` | integer |  | Units to leave out, for the next page. |
+| `unit` | uuid |  | Only this unit. |

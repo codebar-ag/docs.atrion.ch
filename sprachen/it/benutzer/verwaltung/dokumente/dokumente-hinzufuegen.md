@@ -25,4 +25,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - atrion archivia anche gli allegati nei messaggi di un record.
 - Una nuova versione mantiene il riferimento; le versioni precedenti restano.
 - I documenti vengono archiviati. Si possono eliminare solo dopo il periodo di conservazione, che dipende dal tipo di documento e dal mandato.
+- Un file può avere al massimo la dimensione impostata sotto [Impostazioni](../atrion_settings.md), 50 MB dopo l'installazione.
 - Tramite l'interfaccia: `document_create`, `document_update` e `document_archive`.

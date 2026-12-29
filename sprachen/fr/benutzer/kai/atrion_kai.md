@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 5782657
+quelle: 4373e9af
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -28,7 +28,7 @@ Les sources récentes et contraignantes comptent plus que les anciennes. Si la l
 
 ## Installation
 
-Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. Kai a ensuite besoin de deux choses, toutes deux sous **Kai › Configuration** : le fichier de connaissances et un modèle. Tant que l'un manque, la page d'accueil indique **Kai n'est pas encore configuré**.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Votre hébergeur place d'abord la clé du fichier de connaissances sur le serveur. Pour que Kai réponde à deux questions en même temps, Odoo y a besoin de `max_cron_threads` d'au moins 3. Kai a ensuite besoin de deux choses, toutes deux sous **Kai › Configuration** : le fichier de connaissances et un modèle. Tant que l'un manque, la page d'accueil indique **Kai n'est pas encore configuré**.
 
 ## Fonctions
 
@@ -42,9 +42,9 @@ Cherchez *atrion Kai* sous **Apps** et installez-la. Elle dépend de `atrion_ai`
 | Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
-Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Mietkaution**.
+Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Kaution**.
 
-Vous pouvez quitter la page pendant que Kai répond : la question reste, et la réponse est là quand vous revenez. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
+Kai répond en arrière-plan, à deux questions au plus en même temps. Si d'autres questions précèdent la vôtre, elle attend un moment. Vous pouvez quitter la page : la question reste, et la réponse est là quand vous revenez. Si atrion est brièvement inaccessible, par exemple lors d'un redémarrage, la page continue d'attendre et affiche la réponse dès qu'elle est là. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
 
 D'une source, Kai montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
 
@@ -62,13 +62,25 @@ Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.
 | **Comptabilité** | Si Kai lit la comptabilité, pour les personnes avec un rôle dans la comptabilité d'Odoo |
 | **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche. |
 | **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
-| **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Il remplace l'actuel ; si atrion ne peut pas le lire, l'actuel reste. |
+| **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Kai l'utilise aussitôt, et le précédent est conservé jusqu'à ce que vous confirmiez le nouveau. atrion contrôle d'abord tout le fichier et y fait une recherche d'essai. Si cela échoue, rien ne change. |
+| **Confirmer le nouveau fichier**, **Revenir au fichier précédent** | Apparaissent après le chargement. Confirmer supprime le fichier précédent, revenir supprime le nouveau. Les deux ne valent que pour le fichier affiché : si quelqu'un en a chargé un autre entre-temps, rechargez la page et vérifiez à nouveau. |
 
-Le fichier de connaissances est chiffré. Sans la clé sur le serveur, il ne s'ouvre pas.
+**Configuration** montre aussi quel fichier de connaissances Kai utilise : **Préparé** (quand il a été créé), **Format**, **Modèle d'embedding** et le nombre de **Sources** et de **Passages**. Si vous chargez plusieurs fichiers de suite sans confirmer, seuls restent le dernier nouveau et le dernier confirmé.
+
+Le fichier de connaissances est chiffré. Sans la clé sur le serveur, il ne s'ouvre pas. Si la clé doit changer, confirmez d'abord le nouveau fichier ; votre hébergeur ne change la clé qu'ensuite : le fichier précédent a encore besoin de l'ancienne. Après le changement, Kai répond de nouveau dès qu'un fichier avec la nouvelle clé est chargé.
+
+La personne qui exploite le serveur fait la même chose en ligne de commande : afficher l'état, charger un fichier, le confirmer ou revenir en arrière. Avec `--json`, le résultat est au format JSON.
+
+```bash
+odoo atrion_kai -c odoo.conf -d <base> status
+odoo atrion_kai -c odoo.conf -d <base> load knowledge.sqlite
+odoo atrion_kai -c odoo.conf -d <base> confirm
+odoo atrion_kai -c odoo.conf -d <base> back
+```
 
 ## Droits
 
-Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seul **atrion Administrator** voit la configuration.
+Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur archivage et l'évaluation d'une réponse peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
 
 L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 

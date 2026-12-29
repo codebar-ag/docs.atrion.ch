@@ -35,9 +35,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 - Un terme plus proche est possible, mais il faut une justification.
 - Jusqu'à son dernier jour, le bail a le statut **Résilié**, ensuite **Terminé**. Le filtre **Résilié, sans successeur** montre où vous cherchez encore un locataire. S'il existe déjà un prochain bail, **Ouvrir le successeur** y mène.
+- Si vous remettez la gestion de l'immeuble et que le locataire reste, ne résiliez pas : vous remettez le bail en terminant l'immeuble, voir [Terminer un immeuble](../bestand/index.md#terminer-un-immeuble). Jusqu'au dernier jour inclus, vous pouvez encore le résilier. Il porte ensuite le statut **Gestion remise** ; si le locataire ne résilie qu'à ce moment-là, les trois étapes à suivre sont décrites au même endroit.
 - Tant que le bail est en cours, vous annulez la résiliation avec **Retirer la résiliation** en indiquant le motif.
 - Si un bail est déjà terminé, par exemple un bail repris de l'ancien système, vous le saisissez comme brouillon et cliquez sur **Saisir comme terminé**. Cela fonctionne aussi si l'objet est déjà reloué : le bail ne l'occupe que jusqu'à son dernier jour. S'il chevauche un autre bail, atrion le refuse et nomme ce dernier.
 - Si un bail lié continue seul, une remarque figure sur les deux baux.
 - Si les termes de résiliation usuels diffèrent, saisissez-les sur l'immeuble.
 - Sous **Gérance › Baux › Échéances**, vous voyez toutes les dates à venir : baux résiliés, baux à durée déterminée et fin des durées minimales.
+- Si la durée minimale prend fin le même jour pour les deux parties, **Échéances** montre une seule ligne : **Fin de la durée minimale**. Sinon il y en a deux, et chacune indique d'abord pour qui elle vaut, par exemple **Locataire : fin de la durée minimale**.
 - atrion ne crée pas encore la lettre de résiliation ni la formule officielle.

@@ -20,7 +20,7 @@ Formulare füllen Personen mit der Rolle **atrion User** oder **atrion Administr
 
     ![Formular ausfüllen und prüfen](../../../assets/screenshots/formular-anfangsmietzins/02-formular.png)
 
-3. Übergib das Formular spätestens bei der Übergabe des Objekts, klicke auf **Formular übergeben** und trage den Tag ein.
+3. Übergib das Formular spätestens bei der Übergabe des Objekts, klicke auf **Formular übergeben** und trage den Tag ein. Hat atrion das Formular ausgefüllt, kann er nicht vor dem Tag des Ausfüllens liegen.
 
     ![Übergabe des Formulars eintragen](../../../assets/screenshots/formular-anfangsmietzins/03-uebergabe.png)
 
@@ -36,6 +36,7 @@ Formulare füllen Personen mit der Rolle **atrion User** oder **atrion Administr
 ## Hinweise
 
 - Ob die Pflicht gilt und welche Fassung zählt, richtet sich nach dem Tag der Unterzeichnung.
-- Ändert sich der Anfangsmietzins nach dem Ausfüllen, weist atrion darauf hin.
+- Ändert sich nach dem Ausfüllen etwas, das auf dem Formular steht, gilt es als **Überholt**: Beginn, Objekt, Mietpartei, bisheriger oder neuer Mietzins oder deine Angaben wie die Begründung. Fülle es dann vor der Übergabe neu aus. Eine neue Adresse einer Person zählt nicht.
+- Legst du später ein weiteres Formular ab, musst du auch dieses übergeben und den Tag eintragen.
 - Die Pflicht je Kanton, Bezirk und Gemeinde steht unter **Stammdaten › Portfolio › Formularpflicht Anfangsmietzins**. Du pflegst sie nicht selbst.
 - Prüfe das ausgefüllte Formular, bevor du es unterschreibst.

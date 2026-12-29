@@ -21,7 +21,7 @@ Recherche les entrées de l'application Entrée par filtre, texte libre et tri. 
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `text` | requête |  | Texte libre, recherché dans le nom de l'entrée de l'application Entrée. |
+| `text` | requête |  | Texte libre, recherché dans le nom, le nom de fichier d'origine, l'objet, l'expéditeur et le texte du fichier. |
 | `sort` | requête |  | Champ de tri ; un signe moins en tête trie par ordre décroissant. |
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |

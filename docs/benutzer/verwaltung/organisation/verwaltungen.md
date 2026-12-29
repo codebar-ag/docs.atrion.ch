@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 
     ![Öffne Verwaltung › Mandate › Verwaltungen](../../../assets/screenshots/verwaltungen/01-liste.png)
 
-2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma, in den Reitern **Benutzer** und **Teams** wer für sie arbeitet und im Reiter **Übersetzungen** den Namen in allen Sprachen.
+2. Öffne eine Verwaltung. Du siehst Name, Code, Adresse, die Verwaltungsfirma, im Reiter **Teams**, wer für sie arbeitet, und im Reiter **Übersetzungen** den Namen in allen Sprachen.
 
     ![Öffne eine Verwaltung](../../../assets/screenshots/verwaltungen/02-eintrag.png)
 
@@ -27,4 +27,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Ändern da
 ## Hinweise
 
 - Jedes Mandat gehört zu genau einer Verwaltung. Gibt es nur eine, setzt atrion sie bei neuen Mandaten selbst ein.
+- Welche Teams für eine Verwaltung arbeiten, legt atrion Administrator fest, siehe [Wer für eine Verwaltung arbeitet](../../administration/berechtigungen/personen-einer-verwaltung.md). Auch die Teams einer archivierten Verwaltung sehen deren Mandate.
 - Die Verwaltungen gehören zur Organisation deines Unternehmens. Darum stehen sie in der App **Verwaltung** und nicht unter **Stammdaten**.

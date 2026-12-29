@@ -16,7 +16,7 @@ For the AI, people with the role **atrion Administrator**. For the e-mail addres
 
     ![The use Recognise documents](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 
-2. Open **Inbox › Configuration**. Enter a name under **Address**, for example `documents`. Under **Accept e-mails from** you decide who may write to it. Click **Save**.
+2. Open **Inbox › Configuration**. Enter a name under **Address**, for example `documents`. Under **Accept e-mails from** you decide who may write to it: **Everybody** or only **Known contacts**. **Own staff** is offered only when the Odoo app **Employees** is installed. Click **Save**.
 
     ![The e-mail address of the inbox](../../../assets/screenshots/eingang-einrichten/02-adresse.png)
 

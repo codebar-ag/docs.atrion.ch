@@ -14,6 +14,7 @@ Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.
 [**party_read** `GET /parties/{id}` Lit une partie par son id, avec tous les champs que l'API affiche.](party_read.md)
 [**party_update** `PATCH /parties/{id}` Modifie des champs de la partie.](party_update.md)
 [**party_archive** `POST /parties/{id}/archive` Archive une partie.](party_archive.md)
+[**party_delete_mistake** `POST /parties/{id}/delete_mistake` Supprime définitivement une partie saisie par erreur : seulement tant qu'aucun mandat, bail, garantie de loyer ou immeuble n'y renvoie, avec ses affiliations et l'adresse d'une communauté.](party_delete_mistake.md)
 [**party_move** `POST /parties/{id}/move` Déménage une partie vers une nouvelle adresse à partir d'une date.](party_move.md)
 [**membership_search** `GET /memberships` Recherche les affiliations par filtre, texte libre et tri.](membership_search.md)
 [**membership_create** `POST /memberships` Crée une affiliation.](membership_create.md)

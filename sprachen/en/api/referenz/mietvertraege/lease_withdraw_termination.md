@@ -22,11 +22,11 @@ Withdraws the termination of a lease that still runs: the lease, its tenant and 
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `reason` | string | yes | Why the termination is withdrawn. |
 | `linked_leases` | List of uuid |  | Linked leases whose termination is withdrawn too. |
+| `reason` | string | yes | Why the termination is withdrawn. |

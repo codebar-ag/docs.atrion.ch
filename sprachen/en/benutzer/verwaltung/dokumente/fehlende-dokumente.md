@@ -20,7 +20,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
     ![Missing documents in the tab](../../../assets/screenshots/fehlende-dokumente/02-reiter.png)
 
-3. Choose the contact under **Request from**, check the number of days and click **Request**. The contact gets an e-mail with a link and uploads the document there. atrion files it in the right place.
+3. Choose the contact under **Request from**, check the deadline under **Deadline in** and click **Request**. The contact gets an e-mail with a link and uploads the document there. atrion files it in the right place.
 
     ![Request a document](../../../assets/screenshots/fehlende-dokumente/03-anfordern.png)
 
@@ -33,5 +33,11 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - The list opens with the filter **Chosen mandates** and shows the mandates chosen in the company switcher at the top right; with none chosen, all.
 - At the start every property needs an insurance policy and a land register extract.
 - When the deadline has passed, atrion reminds the contact once.
-- When a document ends, the team of the mandate gets a task.
+- The page behind the link names the management unit that asks and the document it needs. The contact can upload several files through the same link, for example each page on its own. atrion files all of them at the record you asked for; only people who see the mandate see them. The contact cannot choose another record.
+
+    ![Page behind the link in the e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
+
+    ![Confirmation after the upload](../../../assets/screenshots/fehlende-dokumente/06-hochgeladen.png)
+
+- When a document ends, one person from the teams of the mandate or its management unit gets a task: first the clerk, then the responsible person, then the other members.
 - Through the interface: `document_missing` and `document_request`.

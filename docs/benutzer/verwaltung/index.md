@@ -16,4 +16,5 @@ In der App **Verwaltung** arbeitest du mit den Mandaten deiner Verwaltung, mit d
 [**Eingang** Eingehende Dokumente erkennen lassen, prüfen und ablegen.](eingang/index.md)
 [**Kontakte und Parteien** Personen und Firmen erfassen und sehen, wer zu einer Partei gehört.](kontakte-und-parteien/index.md)
 [**Organisation** Die Verwaltungen deines Unternehmens.](organisation/index.md)
+[**Einstellungen** Nummernvergabe, Datenschutz und weitere Einstellungen mit Standardwert und eigenem Wert je Mandat.](atrion_settings.md)
 </div>

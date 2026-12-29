@@ -8,7 +8,7 @@ description: "atrion API address_archive (POST /addresses/{id}/archive): Archive
 
 `POST /api/atrion/v1/addresses/{id}/archive`
 
-Archives an address. It stays stored and can be restored; nothing is deleted.
+Archives an address. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|
@@ -22,4 +22,4 @@ Archives an address. It stays stored and can be restored; nothing is deleted.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |

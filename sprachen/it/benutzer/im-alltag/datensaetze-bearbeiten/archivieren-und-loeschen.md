@@ -28,3 +28,6 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
 - Ritrovi i record archiviati con il filtro **Non attivo** e li ripristini con **Annulla archiviazione**.
 - **Elimina** rimuove il record definitivamente. Se possibile, archivia invece di eliminare.
+- Quando atrion chiede conferma prima di un passaggio, un pulsante porta il nome del passaggio, per esempio **Eliminare l'inserimento errato** o **Eliminare la bozza**. Con **Annulla** non succede nulla.
+- I record di atrion come parti, immobili, mandati o contratti di locazione non hanno **Elimina**. Un atrion Administrator rimuove ciò che è stato registrato per errore con **Eliminare l'inserimento errato**.
+- I contatti hanno **Elimina**. Funziona solo finché nulla fa riferimento al contatto, per esempio nessuna appartenenza a una parte e nessuna relazione. Altrimenti lo archivi. Se un contatto è stato registrato due volte, [unisci](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#unire-contatti) i due.

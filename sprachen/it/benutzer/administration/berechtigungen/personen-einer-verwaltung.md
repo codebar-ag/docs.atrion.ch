@@ -1,31 +1,32 @@
 ---
-description: "Decidere in atrion quali persone lavorano per un'amministrazione. Gli atrion User vedono poi esattamente i mandati delle loro amministrazioni."
+description: "Definire in atrion quali team lavorano per un'amministrazione o un singolo mandato. I loro membri vedono poi esattamente questi mandati."
 ---
 
-# Persone di un'amministrazione
+# Chi lavora per un'amministrazione
 
-Decidere chi lavora per un'amministrazione e quindi ne vede i mandati.
+Definire quali team lavorano per un'amministrazione o un singolo mandato e quindi ne vedono i mandati. Si assegna sempre un team, mai una singola persona.
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion Administrator**.
+Solo le persone con il ruolo **atrion Administrator** assegnano team a un'amministrazione. Un **atrion User** assegna anche team a un mandato, per i mandati che vede.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Mandati › Amministrazioni**. L'elenco mostra ogni amministrazione con le sue persone e i suoi team. Apri l'amministrazione.
+1. Apri **Amministrazione › Mandati › Amministrazioni**. L'elenco mostra ogni amministrazione con i suoi team. Apri l'amministrazione.
 
     ![Apri Amministrazione › Mandati › Amministrazioni](../../../assets/screenshots/personen-einer-verwaltung/01-liste.png)
 
-2. Nella scheda **Utenti** aggiungi persone con **Aggiungi riga** o le rimuovi. La scheda **Team** mostra i team che lavorano per l'amministrazione. Salva con l'icona della nuvola.
+2. Nella scheda **Team** aggiungi team con **Aggiungi riga** o li rimuovi. Per ogni team vedi chi è responsabile e chi ne fa parte. Salva con **Salva**.
 
-    ![Le persone dell'amministrazione nella scheda Utenti](../../../assets/screenshots/personen-einer-verwaltung/02-benutzer.png)
+    ![Team di un'amministrazione](../../../assets/screenshots/personen-einer-verwaltung/02-teams.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255250961?dnt=1&title=0&byline=0&portrait=0" title="Video: Persone di un'amministrazione" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+3. Se un team deve seguire solo un singolo mandato, apri il mandato e scegli il team nel campo **Team**. Un mandato può avere più team.
+
+    ![Team di un singolo mandato](../../../assets/screenshots/personen-einer-verwaltung/03-mandat.png)
 
 ## Note
 
-- Una persona con il ruolo **atrion User** vede poi i mandati di queste amministrazioni e i mandati in bozza che ha aperto personalmente, dal suo prossimo caricamento della pagina. Vede subito i nuovi mandati di un'amministrazione.
-- **atrion Administrator** vede sempre tutti i mandati, indipendentemente dalle amministrazioni.
-- Trovi la stessa assegnazione sulla persona in [Amministrazioni e team di una persona](verwaltungen-einer-person.md).
+- I membri con il ruolo **atrion User** vedono poi tutti i mandati dell'amministrazione, anche quelli nuovi, o solo quel mandato, dal loro prossimo caricamento della pagina. Si aggiungono i mandati in bozza che hanno aperto personalmente.
+- **atrion Administrator** vede sempre tutti i mandati.
+- Se archivi un'amministrazione, i suoi team ne vedono ancora i mandati. Per porvi fine, rimuovi i team.
+- Puoi cambiare la stessa assegnazione anche nel [team](team-anlegen.md). Chi fa parte del team lo definisci lì o [sulla persona](verwaltungen-einer-person.md).

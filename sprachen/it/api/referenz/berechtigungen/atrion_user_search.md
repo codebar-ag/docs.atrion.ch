@@ -26,4 +26,4 @@ Cerca gli utenti atrion per filtro, testo libero e ordinamento. Restituisce una 
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
-**Filtri:** `filter[name]`, `filter[login]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[name]`, `filter[login]`, `filter[active]`, `filter[teams]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

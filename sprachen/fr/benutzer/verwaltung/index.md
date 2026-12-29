@@ -16,4 +16,5 @@ Dans l'app **Gérance**, vous travaillez avec les mandats de votre gérance, ave
 [**Entrée** Faire reconnaître les documents reçus, les vérifier et les classer.](eingang/index.md)
 [**Contacts et parties** Saisir des personnes et des entreprises et voir qui fait partie d'une partie.](kontakte-und-parteien/index.md)
 [**Organisation** Les gérances de votre entreprise.](organisation/index.md)
+[**Paramètres** Numérotation, protection des données et autres paramètres avec valeur par défaut et valeur propre par mandat.](atrion_settings.md)
 </div>

@@ -33,4 +33,5 @@ People and companies with their further addresses and the relations between them
 [**relation_update** `PATCH /relations/{id}` Changes fields of a relation.](relation_update.md)
 [**relation_correct** `POST /relations/{id}/correct` Corrects kind or dates of a relation afterwards, with a required note.](relation_correct.md)
 [**relation_end** `POST /relations/{id}/end` Ends a relation on a date with a reason.](relation_end.md)
+[**communication_normalize** `POST /op/communication.normalize` Formats and checks phone numbers and email addresses exactly like atrion does when a contact saves them: numbers in E.164 by the country, email addresses in lower case.](communication_normalize.md)
 </div>

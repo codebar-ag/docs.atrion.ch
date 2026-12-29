@@ -26,4 +26,4 @@ Sucht Gebiete mit Formularpflicht für den Anfangsmietzins nach Filter, Freitext
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[district_bfs]`, `filter[municipality_bfs]`, `filter[valid_from]`, `filter[valid_to]`, `filter[yearly]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[district_bfs]`, `filter[municipality_bfs]`, `filter[date_start]`, `filter[date_end]`, `filter[yearly]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

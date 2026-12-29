@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez la liste dans Données de base, par exemple Contacts › Branches et professions](../../assets/screenshots/stammdaten-pflegen/01-liste.png)
 
-2. Cliquez sur **Nouveau** et saisissez **Nom** et **Code**. L'onglet **Traductions** montre le nom dans toutes les langues. Enregistrez avec l'icône de nuage.
+2. Cliquez sur **Nouveau** et saisissez **Nom** et **Code**. L'onglet **Traductions** montre le nom dans toutes les langues. Enregistrez avec **Enregistrer**.
 
     ![Cliquez sur Nouveau et saisissez nom et code](../../assets/screenshots/stammdaten-pflegen/02-neu.png)
 

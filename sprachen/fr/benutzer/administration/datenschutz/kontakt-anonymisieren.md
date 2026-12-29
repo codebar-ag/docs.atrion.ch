@@ -26,8 +26,10 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Au départ, l'anonymisation est désactivée. Vous l'activez sous **Paramètres › atrion Protection des données**.
+- Au départ, l'anonymisation est désactivée. Vous l'activez sous **Gérance › Paramètres**.
 - Si un bail est en cours, si un délai de conservation court encore ou si la personne a un compte utilisateur, atrion refuse et indique le motif.
+- Un bail qui n'a pas eu lieu, par exemple un brouillon archivé, n'empêche pas l'anonymisation. Cela vaut pour les locataires et pour les cautions.
+- Si le nom figure dans une note sur un objet, un bâtiment ou un immeuble que la personne a loué, cautionné ou possédé, atrion l'y remplace aussi. Ses comptes bancaires ne sont ensuite plus confirmés.
 - Les anciennes valeurs dans l'audit et les documents classés ne sont pas modifiés. L'aperçu les indique sous **Reste**.
 - Si des données doivent rester et que la personne conteste une indication, vous saisissez une **Mention de contestation**. Elle figure en haut du contact.
 - Si la personne demande une rectification, choisissez ce type et modifiez les données avec **Rectifier le contact**.

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
-version: 20.0.1.18.0
-quelle: 7b7a11a
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Anagrafica bancaria: tutte le banche svizzere dall'anagrafica bancaria di SIX in atrion, aggiornata ogni mese; la banca deriva dall'IBAN."
 ---
 
@@ -13,7 +13,7 @@ Tutte le banche e gli istituti finanziari della Svizzera e del Liechtenstein dal
 
 Ogni IBAN svizzero e del Liechtenstein contiene nelle posizioni da 5 a 9 il numero della sua banca, l'IID (in passato numero di clearing bancario). L'anagrafica bancaria di SIX indica per ogni IID il nome, l'indirizzo, il BIC e la partecipazione al traffico dei pagamenti. Quando una banca si fonde, vi figura la succeditrice.
 
-Quando registri per un contatto un conto bancario con IBAN svizzero o del Liechtenstein, atrion imposta da sé la banca, il suo nome, il BIC, l'indirizzo e il numero di clearing. Un avviso sul conto bancario mostra quando c'è qualcosa da considerare:
+Quando registri per un contatto un conto bancario con IBAN svizzero o del Liechtenstein, atrion imposta da sé la banca, il suo nome, il BIC, l'indirizzo e il numero di clearing. Il paese del conto è quello della banca, anche se il contatto abita all'estero; se ne inserisci un altro, resta. Un avviso sul conto bancario mostra quando c'è qualcosa da considerare:
 
 | Avviso | Significato |
 |---|---|

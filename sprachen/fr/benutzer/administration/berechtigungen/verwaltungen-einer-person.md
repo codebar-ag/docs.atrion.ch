@@ -1,10 +1,10 @@
 ---
-description: "Attribuer à une personne dans atrion les gérances pour lesquelles elle travaille et les équipes dont elle est membre."
+description: "Définir dans atrion de quelles équipes une personne fait partie et avec quel rôle, et voir quelles gérances elle voit ainsi."
 ---
 
-# Gérances et équipes d'une personne
+# Équipes d'une personne
 
-Attribuer pour quelles gérances une personne travaille et dans quelles équipes elle se trouve.
+Définir de quelles équipes une personne fait partie et quel rôle elle y a.
 
 ## Qui peut le faire
 
@@ -12,19 +12,21 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Autorisations › Utilisateurs**. La liste montre chaque personne avec ses gérances et ses équipes. Ouvrez la personne.
+1. Ouvrez **Autorisations › Utilisateurs**. La liste montre chaque personne avec ses équipes. Ouvrez la personne.
 
     ![Ouvrez Autorisations › Utilisateurs](../../../assets/screenshots/verwaltungen-einer-person/01-liste.png)
 
-2. Dans l'onglet **Gérances**, vous ajoutez ou retirez des gérances, dans l'onglet **Équipes** les équipes. Enregistrez avec l'icône de nuage.
+2. Dans l'onglet **Équipes**, ajoutez une équipe avec **Ajouter une ligne** et choisissez le **Rôle** de la personne dans cette équipe. **Retirer** dans la ligne la retire de l'équipe. Enregistrez avec **Enregistrer**.
 
-    ![Les gérances de la personne dans l'onglet Gérances](../../../assets/screenshots/verwaltungen-einer-person/02-verwaltungen.png)
+    ![Équipes d'une personne avec son rôle](../../../assets/screenshots/verwaltungen-einer-person/02-teams.png)
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255249195?dnt=1&title=0&byline=0&portrait=0" title="Vidéo: Gérances et équipes d'une personne" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+3. L'onglet **Gérances** montre pour quelles gérances la personne travaille par ses équipes, et par quelle équipe.
+
+    ![Gérances d'une personne](../../../assets/screenshots/verwaltungen-einer-person/03-verwaltungen.png)
 
 ## Remarques
 
-- Ici, vous ne modifiez que les gérances et les équipes. Le rôle, le mot de passe et tout le reste de la personne se trouvent sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**, voir [Définir les droits d'accès](../zugriffsrechte-setzen.md).
-- Une personne ayant le rôle **atrion User** voit exactement les mandats de ses gérances.
+- Une personne ayant le rôle **atrion User** voit exactement les mandats de ses équipes et les mandats en brouillon qu'elle a ouverts elle-même.
+- La société d'un mandat ne peut être la société principale d'une personne que tant qu'elle voit le mandat par ses équipes ou comme son propre brouillon. Si elle le perd, la société de gérance le remplace aussitôt. Un **atrion Administrator** peut avoir n'importe quel mandat comme société principale.
+- Vous réintégrez une personne retirée sous **Autorisations › Membres des équipes**, voir [Créer une équipe](team-anlegen.md#remarques).
+- Ici, vous ne modifiez que les équipes. Le rôle dans atrion, le mot de passe et tout le reste de la personne se trouvent sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**, voir [Définir les droits d'accès](../zugriffsrechte-setzen.md).

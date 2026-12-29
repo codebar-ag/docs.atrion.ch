@@ -8,7 +8,7 @@ The overview shows at a glance how your management is organised: the management 
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your management units and those you opened yourself while they are in draft, as atrion Administrator all of them.
+People with the **atrion User** or **atrion Administrator** role. You see the same mandates here as in the **Mandates** list: as atrion User the mandates of your teams and those you opened yourself while they are in draft, as atrion Administrator all of them.
 
 ## Steps
 
@@ -24,7 +24,7 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
     ![Filtered by management unit and name](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Click a mandate. A dialog shows its properties, each with number, name, postcode and place, property type and the number of its units.
+4. Click a mandate. A dialog shows its properties, each with number, name, postcode and city, property type and the number of its units.
 
     ![The properties of a mandate in the dialog](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 

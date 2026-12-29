@@ -16,20 +16,27 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
     ![Add a deposit](../../../assets/screenshots/kaution/01-vereinbart.png)
 
-2. Once the money has arrived, click **Enter payment** and enter the date and amount. The status changes to **Partly provided** or **Provided**.
+2. Once the money has arrived, click the icon **Enter payment** in the row and enter the date and amount. The status changes to **Partly provided** or **Provided**.
 
     ![Enter the payment of a deposit](../../../assets/screenshots/kaution/02-zahlung.png)
 
-3. After the move-out, click **Release deposit** and split the deposit between tenant and landlord. Together they make up the amount provided.
+3. After the move-out, click the icon **Release deposit** in the row and split the deposit between tenant and landlord. Together they make up the amount provided.
 
     ![Release a deposit](../../../assets/screenshots/kaution/03-freigeben.png)
 
 ## Notes
 
 - There are five kinds: cash deposit, deposit account, bank guarantee, deposit insurance and share certificate.
-- For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more.
+- Point at an icon with the mouse to see its name. Use the icon at the right of the list header to show the bank or insurance and the date of the payment.
+- For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more as long as no reason is recorded.
+- If a deposit is higher already, for example from an earlier agreement or taken over with the property, enter it as it is. Above the maximum, the dialog shows the field **Reason above the maximum**: say why there. The field is not meant for a new agreement. The reason then stands at the deposit and in its history, and the app [Data Checks](../../datenqualitaet/index.md) no longer reports the lease. Without a reason it is listed there under **Maximum of the deposit**.
+
+    ![Deposit above the maximum with its reason](../../../assets/screenshots/kaution/04-ueber-dem-hoechstbetrag.png)
+
 - Share certificates of a housing cooperative do not count towards the limit, because they are capital of the cooperative and no security. They are repaid as the statutes say; the filter **Share certificates to repay** shows them after the end of the lease.
 - The deposit belongs to the main lease and can also cover the linked leases. Their gross rents then count towards the limit.
 - Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.
 - All deposits are under **Management › Leases › Deposits**. The filters **Deposit outstanding** and **Deposit to release** show where something needs doing.
+- If only your management ends, the deposit stays recorded and does not appear under **Deposit to release**: you hand it over to the next management, see [Ending a property](../bestand/index.md#ending-a-property).
 - You undo a mistaken release with **Take back release** and state the reason.
+- Once the deposit is paid, you change its kind, amounts and payment date only with a reason.

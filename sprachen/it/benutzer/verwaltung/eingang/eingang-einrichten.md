@@ -16,7 +16,7 @@ Per l'IA le persone con il ruolo **atrion Administrator**. Per l'indirizzo e-mai
 
     ![L'utilizzo Riconoscere i documenti](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 
-2. Apri **Posta in arrivo › Configurazione**. Inserisci un nome sotto **Indirizzo**, per esempio `documenti`. Sotto **Accetta e-mail da** decidi chi può scrivere a questo indirizzo. Salva.
+2. Apri **Posta in arrivo › Configurazione**. Inserisci un nome sotto **Indirizzo**, per esempio `documenti`. Sotto **Accetta e-mail da** decidi chi può scrivere a questo indirizzo: **Tutti** o solo i **Contatti noti**. **Personale interno** si può scegliere solo se è installata l'app di Odoo **Dipendenti**. Salva.
 
     ![L'indirizzo e-mail della posta in arrivo](../../../assets/screenshots/eingang-einrichten/02-adresse.png)
 

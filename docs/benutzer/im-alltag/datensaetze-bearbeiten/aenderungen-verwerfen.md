@@ -27,3 +27,6 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 ## Hinweise
 
 - Bereits gespeicherte Änderungen lassen sich so nicht zurücknehmen.
+- Hat jemand anders dasselbe Feld geändert, seit du den Eintrag geöffnet hast, speichert atrion nichts. Die Meldung nennt die Felder, wie sie im Formular heissen: «Das hat jemand anders geändert, seit du es geöffnet hast: …». Klicke auf **Verwerfen**, dann siehst du die aktuellen Werte, und gib deine Änderung neu ein. Das gilt auch, wenn du denselben Eintrag selbst in zwei Fenstern offen hast. Es gilt bei Kontakten und allen Datensätzen von atrion.
+
+    ![Jemand anders hat dasselbe Feld geändert](../../../assets/screenshots/aenderungen-verwerfen/03-jemand-anders.png)

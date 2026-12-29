@@ -16,7 +16,7 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 
     ![In the list, click New at the top left](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Fill in the fields. atrion saves automatically when you leave the form; the cloud icon next to the title saves immediately.
+2. Fill in the fields. atrion saves automatically when you leave the form; **Save** next to the title saves immediately.
 
     ![Fill in the fields](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
@@ -27,4 +27,5 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 ## Notes
 
 - If a required field is missing, atrion marks it red and does not save.
+- If you enter a day that does not exist, for example 31.02.2027, atrion empties the field and says so: "31.02.2027" is not a date, the field is empty now. Enter the right day before you go on. This holds in every form, dialog, list and filter.
 - You open existing records with a click in the list and edit them directly.

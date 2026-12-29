@@ -6,18 +6,27 @@
   <link rel="alternate" type="text/markdown"> (overrides/main.html).
 - site/llms.txt: Übersicht nach llmstxt.org, alle Seiten in Menü-Reihenfolge mit Beschreibung.
 - site/llms-full.txt: die ganze Doku in einer Datei.
+- site/knowledge.json: das Bündel für core.atrion.ch, alle Seiten in allen Sprachen mit dem Commit, aus dem
+  es gebaut ist. docker/sync_docs.py holt es dort ab und legt es in den MCP-Server; aufbereitet werden die
+  Texte nur hier (fuer_wissen). Ohne die API-Referenz: MCP gibt die Felder schon mit jedem Werkzeug.
 
 Aufruf nach «zensical build»:
     python scripts/gen_agenten.py            # schreibt nach site/
     python scripts/gen_agenten.py --check    # prüft nur, ob jede Seite im Menü umgewandelt werden kann
-    python scripts/gen_agenten.py --lokal    # nach «bauen.py --lokal»: mit den Reitern, die nur lokal erscheinen
+    python scripts/gen_agenten.py --lokal    # nach «bauen.py --lokal»: alle Reiter nach site-lokal/, ohne knowledge.json
 """
-import pathlib
+import json
+import posixpath
 import re
+import subprocess
 import sys
 import tomllib
 
-from sprachen import SITE_URL, SPRACHEN, lokal_konfig
+from sprachen import ROOT, SITE_URL, SPRACHEN, lokal_konfig, zielordner
+
+WISSEN_FORMAT = 1  # ändert sich, wenn docker/sync_docs.py in core.atrion.ch das Bündel anders lesen muss
+WISSEN_OHNE = ("api/referenz/",)
+REPOSITORY = "https://github.com/codebar-ag/docs.atrion.ch"
 
 HINWEIS = {
     "de": "Jede Seite gibt es auch als Markdown: an die Adresse der Seite .md statt / anhängen, zum Beispiel {beispiel}. "
@@ -37,6 +46,8 @@ SNIPPET_FIGUR = re.compile(r'<figure class="atrion-abbildung"[^>]*>\s*--8<-- "[^
 KOMMENTAR = re.compile(r"<!--.*?-->\n?", re.S)
 KARTEN = re.compile(r'<div class="atrion-karten[^"]*" markdown>\n(.*?)\n</div>', re.S)
 KARTE = re.compile(r"^\[\*\*(.+?)\*\* ?(.*)\]\(([^)]+)\)$")
+BILD = re.compile(r"^[ \t]*!\[[^\]]*\]\([^)]*\)[ \t]*\n?", re.M)
+LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
 
 
 def seiten(config):
@@ -86,10 +97,60 @@ def sauber(text):
     return text.strip() + "\n"
 
 
+def adresse(url, pfad):
+    """Öffentliche Adresse einer Seite: x/index.md ist der Ordner, x.md ist x/."""
+    seite = pfad.removesuffix(".md")
+    if seite == "index" or seite.endswith("/index"):
+        return url + seite[:-len("index")]
+    return f"{url}{seite}/"
+
+
+def fuer_wissen(text, pfad, url):
+    """Die Seite für den MCP-Server: sauber, ohne Bilder, Links als Adresse auf docs.atrion.ch."""
+    def ganz(m):
+        name, ziel = m.groups()
+        if re.match(r"^[a-z]+:", ziel) or ziel.startswith("#"):
+            return m.group(0)
+        ziel, _, anker = ziel.partition("#")
+        ziel = posixpath.normpath(posixpath.join(posixpath.dirname(pfad), ziel))
+        ganze = adresse(url, ziel) if ziel.endswith(".md") else url + ziel
+        return f"[{name}]({ganze}{'#' + anker if anker else ''})"
+    text = LINK.sub(ganz, BILD.sub("", sauber(text)))
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+
+
+def commit():
+    """Commit, aus dem gebaut wird; «+local», wenn Dateien davon abweichen, damit das Bündel nichts Falsches sagt."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout.strip()
+    try:
+        return git("rev-parse", "HEAD") + ("+local" if git("status", "--porcelain") else "")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def wissen():
+    """Das Bündel für core.atrion.ch: immer nur, was öffentlich im Menü steht."""
+    sprachen = {}
+    for sprache in SPRACHEN:
+        config = tomllib.loads(sprache["konfig"].read_text(encoding="utf-8"))["project"]
+        url, eintraege = SITE_URL + sprache["pfad"], []
+        for pfad, reiter in seiten(config):
+            if pfad.startswith(WISSEN_OHNE):
+                continue
+            text = (sprache["docs"] / pfad).read_text(encoding="utf-8")
+            seite = pfad.removesuffix(".md")
+            eintraege.append({"path": seite, "title": titel(text) or seite, "description": beschreibung(text),
+                              "section": reiter, "url": adresse(url, pfad), "text": fuer_wissen(text, pfad, url)})
+        sprachen[sprache["code"]] = eintraege
+    return {"format": WISSEN_FORMAT, "source": {"repository": REPOSITORY, "commit": commit()}, "languages": sprachen}
+
+
 def sprache_schreiben(sprache, pruefen, lokal=False):
     datei = lokal_konfig(sprache) if lokal else sprache["konfig"]
     config = tomllib.loads(datei.read_text(encoding="utf-8"))["project"]
-    docs, site, url = sprache["docs"], sprache["site"], SITE_URL + sprache["pfad"]
+    docs, site, url = sprache["docs"], zielordner(sprache, lokal), SITE_URL + sprache["pfad"]
     liste = list(seiten(config))
     if pruefen:
         fehlt = [p for p, _ in liste if not (docs / p).is_file()]
@@ -124,12 +185,20 @@ def sprache_schreiben(sprache, pruefen, lokal=False):
 
 
 def main():
-    pruefen = "--check" in sys.argv
+    pruefen, lokal = "--check" in sys.argv, "--lokal" in sys.argv
     for sprache in SPRACHEN:
         if not sprache["konfig"].exists():
             continue
-        n = sprache_schreiben(sprache, pruefen, "--lokal" in sys.argv)
+        n = sprache_schreiben(sprache, pruefen, lokal)
         print(f"{'OK' if pruefen else 'Geschrieben'}: {sprache['name']}, {n} Seiten für Agenten.")
+    buendel = wissen()
+    pfade = {code: [e["path"] for e in eintraege] for code, eintraege in buendel["languages"].items()}
+    if any(sorted(p) != sorted(pfade["de"]) for p in pfade.values()):
+        sys.exit("knowledge.json: nicht jede Sprache hat dieselben Seiten.")
+    if not pruefen and not lokal:
+        ziel = zielordner(SPRACHEN[0]) / "knowledge.json"
+        ziel.write_text(json.dumps(buendel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{'OK' if pruefen or lokal else 'Geschrieben'}: knowledge.json, {len(pfade['de'])} Seiten je Sprache.")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 ---
 modul: atrion_lease_forms
 version: 20.0.1.0.0
-quelle: a43acde
+quelle: 4373e9af
 description: "Die App Formulare Anfangsmietzins von atrion: weiss, wo das amtliche Formular Pflicht ist, füllt es aus und legt es beim Vertrag ab."
 ---
 
@@ -15,7 +15,7 @@ Die App prüft bei jedem Mietvertrag, ob am Ort des Objekts das amtliche Formula
 
 ## Installation
 
-Die App braucht die Apps [Mietverträge](atrion_contracts.md) und [Dokumente](../dokumente/atrion_documents.md). Installiere sie unter **Apps** mit *atrion Lease Forms*.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Sie baut auf den Apps [Mietverträge](atrion_contracts.md) und [Dokumente](../dokumente/atrion_documents.md) auf.
 
 ## Funktionen
 

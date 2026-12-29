@@ -4,13 +4,13 @@ description: "Le parc immobilier dans atrion : les immeubles d'un mandat avec nu
 
 # Parc immobilier
 
-Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Un immeuble appartient à un seul mandat ; vous ne voyez que les immeubles des mandats choisis en haut à droite dans le sélecteur de société. Si vous n'y avez choisi aucun mandat mais seulement la société de gérance, vous voyez les immeubles de tous vos mandats.
+Dans le menu **Parc immobilier › Immeubles**, vous tenez les immeubles de vos mandats. Vous affichez immeubles, bâtiments et objets en liste ou en cartes ; sur un téléphone, ils s'ouvrent en cartes avec numéro, nom, adresse et les chiffres principaux. Un immeuble appartient à un seul mandat. Les mandats que vous pouvez voir dépendent uniquement de vos droits, par exemple des gérances où vous êtes inscrit (voir [Qui voit quoi](../../administration/berechtigungen/wer-sieht-was.md)).
 
-Choisissez un mandat dans le sélecteur de sociétés en haut à droite (il s'affiche «numéro · nom») : toutes les listes sous **Parc immobilier** ne montrent alors que ses immeubles, bâtiments, objets et propriétés, et un nouvel immeuble appartient par défaut à ce mandat. Si aucun mandat n'y est choisi, vous choisissez parmi tous vos mandats. Choisissez plusieurs mandats ensemble comme dans Odoo. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. Les immeubles, bâtiments et objets s'affichent en liste ou en cartes ; sur un téléphone, ils s'ouvrent en cartes avec numéro, nom, adresse et les chiffres principaux. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
+Le sélecteur de sociétés en haut à droite ne pose dans les listes qu'un filtre de recherche. Si vous y choisissez un mandat (il s'affiche «numéro · nom»), les listes sous **Parc immobilier** s'ouvrent avec le filtre **Mandats choisis** et ne montrent que ce mandat, ses immeubles, bâtiments, objets et propriétés ; un nouvel immeuble appartient par défaut à ce mandat. Un clic sur le nom ne choisit que ce mandat ; vous en choisissez plusieurs avec les cases et **Confirmer**. Si vous retirez le filtre dans la recherche avec **×**, vous voyez tout de tous les mandats que vous pouvez voir. Si aucun mandat n'est choisi en haut à droite mais seulement la société de gérance, ou si toutes les entrées sont cochées, les listes montrent tout, et pour un nouvel immeuble vous choisissez parmi tous vos mandats. Dans le mandat, les boutons **Immeubles**, **Objets** et **Objets vacants** mènent directement au parc immobilier. L'interface n'a pas de sélecteur de sociétés ; filtrez avec `mandate`.
 
 Un immeuble comprend :
 
-- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Paramètres › atrion › Numérotation**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
+- le **numéro** : atrion propose le prochain numéro libre (dès 1, la valeur de départ se modifie sous **Gérance › Paramètres**), vous pouvez le remplacer ; chaque numéro n'existe qu'une fois,
 - le **nom** : laissé vide, atrion reprend la rue et le numéro,
 - l'**adresse** : rue, numéro avec complément (par exemple 12a), NPA et localité ; dès que vous tapez le NPA, atrion propose la localité et le canton comme pour un contact, et complète la commune à partir du répertoire des localités,
 - le **type** (habitation, commerce, mixte, stationnement, terrain à bâtir) et l'**EGRID** du registre foncier (CH et 12 chiffres),
@@ -19,11 +19,11 @@ Un immeuble comprend :
 
 ## Bâtiments
 
-Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID d'un bâtiment enregistré sont en lecture seule ; vous les modifiez avec **Modifier les données de base** en indiquant le motif. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
+Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID d'un bâtiment enregistré sont en lecture seule ; vous les modifiez avec **Modifier les données de base** en indiquant le motif. Le dernier bâtiment d'un immeuble ne peut pas être archivé. Sous **Remarque**, dans l'onglet **Valeurs**, vous notez ce que vous seuls devez savoir ; elle ne figure jamais dans le bail ni dans une lettre.
 
 ## Objets
 
-Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position. Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois. Si le RegBL connaît les logements d'un bâtiment, **Créer les objets depuis le RegBL** les crée tous en une fois (voir [RegBL](#regbl)).
+Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**, où vous en créez aussi de nouveaux, en brouillon et pour un immeuble actif. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position, par exemple «Appartement de 3.5 pièces, 2e étage gauche». Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois. Si le RegBL connaît les logements d'un bâtiment, **Créer les objets depuis le RegBL** les crée tous en une fois (voir [RegBL](#regbl)). Ce que vous seuls devez savoir se note sous **Remarque** ; elle ne figure jamais dans le bail ni dans une lettre.
 
 Le loyer théorique, ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à l'objet, vous les tenez dans des onglets propres de l'objet :
 
@@ -52,9 +52,9 @@ Si la part d'un objet doit s'écarter de la valeur par défaut, ajoutez sous **D
 
 ## Propriété
 
-Dans l'onglet **Propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part en pour cent, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus 100 %, il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
+Dans l'onglet **Propriété** de l'immeuble, **Ajouter une partie comme propriétaire** enregistre qui le possède : une partie (personne, entreprise ou communauté), sa part sous forme de fraction comme au registre foncier, par exemple 1/3 ou 50/1000, dès quand et si elle est le **bailleur** dans les baux. Chaque jour, les parts totalisent au plus le tout (trois tiers font exactement 100 % ; atrion calcule le pourcentage, que vous affichez avec l'icône à droite dans l'en-tête de la liste), il y a au plus un bailleur et la même partie n'apparaît qu'une fois. Moins de 100 % est permis ; l'immeuble affiche alors «Propriété incomplète (90 %)» et le filtre **Propriété incomplète** le trouve. Quand l'immeuble se termine, la propriété ouverte se termine le même jour. Par l'interface, `ownership_create` crée aussi une nouvelle partie, comme pour le mandat.
 
-Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Un atrion Administrator corrige une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Si la partie n'existe pas encore, choisissez dans la fenêtre un contact sous **Ou choisir un contact**, ou créez-en un ; atrion en forme la partie. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
+Pour une vente ou une succession, choisissez **Terminer** sur la ligne : dernier jour, motif et au besoin le successeur, propriétaire dès le lendemain avec la même part et le même rôle de bailleur si vous ne les changez pas. Avec deux héritiers, ajoutez le second ensuite avec **Ajouter une partie comme propriétaire**. Vous corrigez une saisie erronée avec **Corriger** (part, dates, bailleur, motif) et une note ; les règles de chaque jour restent valables. Si la partie n'existe pas encore, choisissez dans la fenêtre un contact sous **Ou choisir un contact**, ou créez-en un ; atrion en forme la partie. Chaque partie montre ses immeubles dans l'onglet **Propriété**. Par l'interface : `ownership_end` et `ownership_correct`.
 
 ## Propriété par étages
 
@@ -62,19 +62,27 @@ Si l'immeuble appartient à un mandat de type **PPE (propriété par étages)**,
 
 **Dans l'objet**, onglet **Propriété** :
 
-- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part**, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à un douzième. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
-- **Changer de propriétaire** dans la ligne : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
-- **Corriger** (atrion Administrator) : part et dates d'une saisie erronée, avec une **Note de correction** pour l'historique.
+- **Ajouter un propriétaire** : partie (personne, entreprise ou communauté, par exemple un couple marié), **Part** sous forme de fraction, depuis quand, si elle **Y habite**, et une **Remarque**. Un objet peut avoir plusieurs propriétaires, par exemple une place de parc à 1/12. Chaque jour, les parts d'un objet totalisent au plus 100 %. Au lieu d'une partie, vous pouvez aussi choisir un contact sous **Ou choisir un contact**, même nouveau. Si l'objet n'a pas encore de **Quote-part**, vous la saisissez en même temps.
+- **Changer de propriétaire** (icône avec deux flèches dans la ligne) : dernier jour, **Motif de fin** (par exemple vente ou succession) et le **Successeur**, qui reprend dès le lendemain, avec part et **Y habite**. S'il y a plusieurs héritiers, ajoutez les autres ensuite avec **Ajouter un propriétaire**. L'ancien propriétaire reste grisé dans la liste.
+- **Corriger** (crayon dans la ligne) : part, dates et **Y habite** d'une saisie erronée. Sous **Pourquoi corriger ?**, vous indiquez le motif pour l'historique.
+
+![Propriétaires d'un objet avec leurs parts en fractions](../../../assets/screenshots/eigentum/02-objekt.png)
+
+![Changer de propriétaire](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
+![Corriger la propriété d'un objet](../../../assets/screenshots/eigentum/04-korrigieren.png)
 
 Les propriétaires d'objets ne sont jamais supprimés, sauf avec un immeuble supprimé comme saisie erronée. Vous trouvez tous les propriétaires sous **PPE › Propriétaires**, avec les filtres **Mandats choisis**, **Valable aujourd'hui** et **Y habite**. **PPE › Immeubles** affiche tous les immeubles en PPE avec la somme des quotes-parts et le nombre d'objets sans propriétaire ; ce qui manque encore est en jaune.
 
 **Dans l'immeuble**, onglet **Propriété**, sous **Lots PPE** : la vue de l'immeuble montre les étages de haut en bas, pour chaque objet ses propriétaires et sa quote-part ; un objet sans propriétaire est signalé. En dessous, un tableau indique propriétaire, depuis quand, adresse et utilisation : **Habité par le propriétaire**, sinon le statut de l'objet, par exemple vacant. Tant que des objets n'ont pas de propriétaire, saisissez-les l'un après l'autre avec **Ajouter les propriétaires objet par objet** : **Ajouter et objet suivant** ouvre aussitôt le suivant. Le bouton **Quotes-parts** en haut montre la somme des quotes-parts des objets actifs ; si elle n'atteint pas 1000 ‰, il est jaune et s'appelle **⚠ Quotes-parts**. Le contrôle **Quotes-parts** de l'app [Qualité des données](../../datenqualitaet/index.md) trouve ces immeubles chaque semaine.
 
+![Onglet Propriété d'un immeuble en propriété par étages](../../../assets/screenshots/eigentum/01-liegenschaft.png)
+
 **Les membres de la communauté des propriétaires par étages** ne sont pas tenus à la main : ils découlent des propriétaires des objets. Qui possède un objet devient membre ce jour-là ; qui n'en possède plus aucun sort, avec le motif vente. La partie indique d'où viennent ses membres, et atrion refuse les modifications manuelles.
 
-- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin la veille.
+- Lorsque l'immeuble prend fin, les propriétaires de ses objets prennent fin aussi. Lorsqu'un objet est archivé, ses propriétaires prennent fin à son dernier jour.
 - Une partie qui possède un objet ne peut pas être archivée.
-- Via l'interface : `unit_ownership_search` (avec `at` pour la date de référence), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (avec successeur) et `unit_ownership_correct` (atrion Administrator).
+- Via l'interface : `unit_ownership_search` (avec `at` pour la date de référence), `unit_ownership_read`, `unit_ownership_create`, `unit_ownership_end` (avec successeur) et `unit_ownership_correct`.
 
 ## Financement
 
@@ -92,9 +100,9 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 
 - **Modifier la vacance** sur l'objet : à partir d'une date avec un nouveau motif, au besoin prévu jusqu'au et libre dès, par exemple «dès le 1er avril rénovation jusqu'au 30 juin». La vacance en cours se termine la veille ; la date peut être dans le futur.
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
-- **Archiver** (atrion Administrator) : dans le dialogue **Archiver l'objet**, à partir d'une date, aujourd'hui ou avant, avec un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine la veille ; l'objet est ensuite «terminé» et archivé. Le motif figure dans l'objet sous **Motif de fin**.
+- **Archiver** (atrion Administrator) : dans le dialogue **Archiver l'objet**, avec son dernier jour, hier ou avant, et un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine ce jour-là ; l'objet est ensuite «terminé» et archivé. Le motif figure dans l'objet sous **Motif de fin**. Si l'objet a été réuni avec un autre ou divisé, choisissez les nouveaux dans le dialogue sous **Objets suivants**. Ceux-ci indiquent ensuite l'ancien sous **Remplace**, bien qu'il soit archivé.
 
-Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», «bail en préparation», «loué», «résilié», après l'archivage «terminé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour, et ses objets sont «terminés» dès le lendemain, même avant d'être archivés. Le filtre **Terminé** les affiche.
+Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», «bail en préparation», «loué», «résilié», après l'archivage «terminé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour, et ses objets sont «terminés» dès le lendemain, même avant d'être archivés. Le filtre **Terminé** les affiche. Aucune nouvelle vacance ne commence.
 
 ## RegBL
 
@@ -103,7 +111,7 @@ Reprenez l'EGID des bâtiments et l'EWID des logements du registre fédéral des
 - **Rechercher dans le RegBL** dans le bâtiment : atrion cherche le bâtiment par son adresse (ou par son EGID, s'il est déjà saisi) et affiche les résultats, le meilleur d'abord. Avec **Reprendre** sur une ligne, atrion reprend l'EGID, l'année de construction et les étages ; ce que le RegBL ne connaît pas reste inchangé.
 - **Proposer les EWID** dans le bâtiment, dès qu'il a un EGID : atrion compare les logements du RegBL avec les objets sans EWID, selon l'étage, les pièces, la surface, le numéro de logement et la position (gauche, droite, milieu). Si une attribution est claire, atrion reprend l'EWID tout de suite et indique combien d'objets en ont reçu un. Les autres figurent avec leur proposition comme constats du contrôle **Identifiants RegBL manquants** dans l'app [Qualité des données](../../datenqualitaet/befunde-bearbeiten.md).
 - **Créer les objets depuis le RegBL** dans le bâtiment, dès qu'il a un EGID et que l'immeuble est en brouillon ou actif : atrion crée un appartement pour chaque logement que le RegBL connaît pour le bâtiment et qui n'est pas encore un objet, avec EWID, étage, pièces, surface et numéros de logement. Numéro et nom sont attribués comme pour tout nouvel objet. Vérifiez ensuite le type d'objet, le nom et la désignation dans le bail, par exemple pour un studio. Un deuxième clic ne crée rien en double.
-- Vous trouvez les bâtiments sans EGID sous **Parc immobilier › Bâtiments** avec le filtre **Sans EGID**, et les objets sans EWID sous **Parc immobilier › Objets** avec le filtre **Sans EWID**. Les programmes connectés lisent toute la liste de contrôle avec la meilleure proposition par entrée via `gwr_missing` et reprennent ou écartent les propositions avec `gwr_take` et `gwr_dismiss`. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois. L'app [Qualité des données](../../datenqualitaet/index.md) les recherche régulièrement dans le RegBL et les liste avec une proposition comme constats du contrôle **Identifiants RegBL manquants**. Vous y reprenez la meilleure proposition avec **Reprendre** ou l'écartez avec **Écarter**. Une proposition écartée le reste lorsque le contrôle repasse ; elle ne revient que si vous recherchez le bâtiment à la main avec **Rechercher dans le RegBL**. D'autres contrôles comparent bâtiments, objets et EGRID avec le RegBL.
+- Vous trouvez les bâtiments sans EGID sous **Parc immobilier › Bâtiments** avec le filtre **Sans EGID**, et les objets sans EWID sous **Parc immobilier › Objets** avec le filtre **Sans EWID**. Les programmes connectés lisent toute la liste de contrôle avec la meilleure proposition par entrée via `gwr_missing` et reprennent ou écartent les propositions avec `gwr_take` et `quality_finding_ignore`. Un EWID déjà attribué entre-temps dans le bâtiment n'est pas repris une deuxième fois. L'app [Qualité des données](../../datenqualitaet/index.md) les recherche régulièrement dans le RegBL et les liste avec une proposition comme constats du contrôle **Identifiants RegBL manquants**. Vous y reprenez la meilleure proposition avec **Reprendre** ou l'écartez avec **Écarter**. Une proposition écartée le reste lorsque le contrôle repasse ; elle ne revient que si vous recherchez le bâtiment à la main avec **Rechercher dans le RegBL**. D'autres contrôles comparent bâtiments, objets et EGRID avec le RegBL.
 
 Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses sont gardées un jour.
 
@@ -121,7 +129,7 @@ Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses
 | Immeuble, **Propriété** | **Forme de propriété** | Comme au registre foncier. atrion la propose d'après les parties qui possèdent l'immeuble aujourd'hui : une partie, propriété individuelle ; plusieurs, copropriété ; une communauté héréditaire ou une société simple, propriété commune. Si le registre foncier indique autre chose, modifiez-la |
 | Immeuble, **Finances** | **Option effective (art. 22 LTVA)** | Les loyers sont imposés par une option effective |
 | Immeuble, **Finances** | **Option pour tout l'immeuble (100 %)** | L'option vaut pour tous les objets, la part d'impôt préalable est de 100 % |
-| **Historique**, **Import** | **Source d'import**, **Ancien numéro**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. La section est repliée sous les modifications, seulement pour les enregistrements importés |
+| **Historique**, **Import** | **Source d'import**, **Référence d'import**, **Clé d'import interne** | D'où vient un enregistrement importé : l'ancien système, le numéro qui y était visible et sa clé dans ce système. La section est repliée sous les modifications, seulement pour les enregistrements importés |
 | **Historique**, **Système** | ID, création et modification | Qui a créé l'enregistrement et qui l'a modifié en dernier, et quand |
 | **Historique** | | Chaque modification avec la personne, le canal, la valeur avant et après, la plus récente en premier. Une modification apparaît environ une minute après l'enregistrement |
 
@@ -130,11 +138,65 @@ Si le RegBL ne répond pas, atrion ne change rien et vous le dit ; les réponses
 Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait avancer avec les boutons :
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
-- **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour la personne responsable de l'équipe si elle est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
-- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus.
+- **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour chaque personne responsable des équipes du mandat et de sa gérance qui est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
+- **Terminer** : dernier jour de la gestion et motif, par exemple vente ou démolition. Si ce jour est à venir, l'immeuble garde son statut jusque-là. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
+- **Annuler la fin** : avant le dernier jour et après, tant que l'immeuble n'est pas archivé.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
 
-Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. Il en va de même pour les bâtiments (EGID, adresse) et les objets (numéro, bâtiment, type, utilisation, EWID, quote-part) enregistrés d'un immeuble actif ; vous pouvez en ajouter de nouveaux à tout moment. Sinon, un immeuble n'est jamais supprimé mais archivé.
+Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. REST et MCP l'exigent aussi, dans le champ `reason`. Il en va de même pour les bâtiments (EGID, adresse) et les objets (numéro, bâtiment, type, utilisation, EWID, quote-part) enregistrés d'un immeuble actif ; vous pouvez en ajouter de nouveaux à tout moment. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `gwr_dismiss`.
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end`, `property_reactivate` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `quality_finding_ignore`.
+
+## Terminer un immeuble
+
+Si vous ne gérez plus un immeuble, par exemple après une vente, vous le terminez. Les locataires restent : vous ne résiliez pas leurs baux, vous les remettez à la prochaine gérance. Il faut pour cela le rôle **atrion Administrator**.
+
+1. Ouvrez l'immeuble sous **Gérance › Parc immobilier › Immeubles** et cliquez sur **Terminer**.
+2. Saisissez le dernier jour sous **Fin de la gestion**, ainsi que le **Motif**.
+3. Si des baux durent plus longtemps, la fenêtre les nomme sous **Baux qui continuent** et indique combien de garanties sont aussi à remettre. Cochez **Remettre à la prochaine gérance**.
+
+    ![Terminer un immeuble à une date à venir](../../../assets/screenshots/liegenschaft-beenden/01-dialog.png)
+
+4. Cliquez sur **Terminer**.
+
+Jusqu'au dernier jour inclus, vous gérez l'immeuble comme d'habitude : il reste **Actif** ou en **Brouillon**, et vous pouvez résilier des baux, en saisir de nouveaux et adapter des loyers. atrion refuse seulement ce qui commence après ce jour. La nuit suivante, atrion termine l'immeuble de lui-même. Un jour déjà passé le termine immédiatement. Si la date change, cliquez de nouveau sur **Terminer** et saisissez la nouvelle.
+
+![Immeuble avec une fin enregistrée et le bouton Annuler la fin](../../../assets/screenshots/liegenschaft-beenden/02-ende-erfasst.png)
+
+**Gérance › Parc immobilier › Immeubles** montre les immeubles qui se terminent bientôt avec le filtre **Fin enregistrée**.
+
+![Immeubles avec le filtre Fin enregistrée](../../../assets/screenshots/liegenschaft-beenden/03-filter.png)
+
+Voici ce qui se passe à la fin :
+
+| Quoi | Ce qui se passe |
+|---|---|
+| Baux en cours | Ils se terminent chez vous le dernier jour, sans résiliation, et portent le statut **Gestion remise**. |
+| Baux en brouillon ou qui commencent plus tard | atrion les archive. |
+| Garanties de loyer | Elles restent enregistrées. atrion ne vous demande pas de les libérer, car elles passent à la prochaine gérance. |
+| Objets et propriété | Ils se terminent le même jour. Aucune vacance ne suit. |
+| Loyers théoriques valables seulement plus tard | atrion les archive. |
+
+**Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gestion remise**, y compris ceux qui sont archivés.
+
+![Bail avec le statut Gestion remise](../../../assets/screenshots/liegenschaft-beenden/04-uebergeben.png)
+
+**La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. C'est possible avant le dernier jour et après. La propriété, l'occupation, les vacances prévues, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé, et un objet archivé depuis reste archivé.
+
+**Un locataire résilie après la remise ?** Si l'immeuble n'est pas encore archivé, il faut trois étapes : annulez la fin de l'immeuble, modifiez le bail, puis terminez à nouveau l'immeuble en remettant les baux. S'il est archivé, le bail ne change plus que chez la prochaine gérance.
+
+**Vous gérez de nouveau un immeuble archivé ?** Créez un nouvel immeuble avec son propre numéro. L'immeuble archivé ne revient pas et garde l'EGRID et les EGID.
+
+**Si atrion refuse**
+
+| Message | Que faire |
+|---|---|
+| « Des baux ne se terminent pas d'ici au … » | Cochez **Remettre à la prochaine gérance**, ou résiliez d'abord les baux qui doivent vraiment prendre fin. |
+| « Le bail … est remis avec la gestion de … » | Un bail remis ne peut pas être résilié. Suivez les trois étapes décrites ci-dessus et dans le message. |
+| « La gestion de … se termine le … : rien n'y commence après ce jour. » | Choisissez un début antérieur ou déplacez la fin de l'immeuble. |
+| « Le mandat … se termine le … : ses immeubles se terminent au plus tard ce jour-là. » | Choisissez ce jour ou un jour antérieur pour l'immeuble. |
+| « L'immeuble … se termine avec le mandat … », lors de l'annulation | Révoquez la [résiliation du mandat](../mandate/mandat-kuendigen.md). |
+| « Le mandat … n'est pas actif », lors de l'annulation | Révoquez d'abord la résiliation du mandat. |
+
+Si tout le mandat prend fin, vous terminez ses immeubles en une fois : [Résilier un mandat](../mandate/mandat-kuendigen.md).

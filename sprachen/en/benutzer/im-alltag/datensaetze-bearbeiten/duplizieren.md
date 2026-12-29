@@ -23,3 +23,5 @@ Everyone who may edit the record. It works the same in every form; the pictures 
 ## Notes
 
 - Fields that must be unique (a login, for example) are not copied unchanged.
+- **Duplicate** is not there everywhere: for management units, team members, mandates, parties, contacts, API clients and AI providers you always add a new record, because each exists only once.
+- A copied property, building or unit takes over no official identifiers (EGRID, EGID, EWID) and no recorded end.

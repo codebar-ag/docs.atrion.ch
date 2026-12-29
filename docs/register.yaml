@@ -182,12 +182,6 @@
   - komponente:web.ExportDataDialog
   screenshots: assets/screenshots/exportieren
   vimeo: "1255243390"
-- funktion: arbeiten-mit-atrion.importieren
-  seite: benutzer/im-alltag/daten-austauschen/importieren
-  sichten:
-  - komponente:base_import.ImportAction
-  screenshots: assets/screenshots/importieren
-  vimeo: "1255243427"
 - funktion: zusammenarbeit.chatter
   seite: benutzer/im-alltag/zusammenarbeiten/chatter
   sichten:
@@ -256,7 +250,7 @@
   - atrion_base.view_team_list
   - atrion_base.view_team_form
   screenshots: assets/screenshots/team-anlegen
-  vimeo: "1255243661"
+  vimeo: ''
 - funktion: berechtigungen.personen-einer-verwaltung
   seite: benutzer/administration/berechtigungen/personen-einer-verwaltung
   modul: atrion
@@ -264,7 +258,7 @@
   - atrion_base.view_management_unit_list
   - atrion_base.view_management_unit_form
   screenshots: assets/screenshots/personen-einer-verwaltung
-  vimeo: "1255243711"
+  vimeo: ''
 - funktion: berechtigungen.verwaltungen-einer-person
   seite: benutzer/administration/berechtigungen/verwaltungen-einer-person
   modul: atrion
@@ -272,13 +266,13 @@
   - atrion_base.view_users_atrion_list
   - atrion_base.view_users_atrion_form
   screenshots: assets/screenshots/verwaltungen-einer-person
-  vimeo: "1255243748"
+  vimeo: ''
 - funktion: modul.atrion_precheck
   seite: installation/atrion_precheck
   modul: atrion_precheck
-- funktion: modul.atrion_feedback
-  seite: benutzer/im-alltag/zusammenarbeiten/atrion_feedback
-  modul: atrion_feedback
+- funktion: modul.feedback_widget
+  seite: benutzer/im-alltag/zusammenarbeiten/feedback_widget
+  modul: feedback_widget
 - funktion: modul.audit_trail
   seite: benutzer/administration/audit/audit_trail
   modul: audit_trail
@@ -312,6 +306,9 @@
 - funktion: modul.atrion
   seite: benutzer/verwaltung/atrion
   modul: atrion
+- funktion: modul.atrion_settings
+  seite: benutzer/verwaltung/atrion_settings
+  modul: atrion_settings
 - funktion: modul.partner_company_manual
   seite: benutzer/verwaltung/kontakte-und-parteien/partner_company_manual
   modul: partner_company_manual
@@ -666,6 +663,7 @@
   screenshots: assets/screenshots/doku-oeffnen
   vimeo: "1255160199"
 - seite: api/grundlagen
+- seite: api/json-2
 - seite: mcp/mcp-server
 - seite: entwickler/aufbau
 - seite: entwickler/datenmodell

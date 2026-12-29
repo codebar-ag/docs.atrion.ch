@@ -22,13 +22,13 @@ Was die Kündigung eines Mietvertrags braucht, bevor sie erfasst wird: das näch
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | ja | Wer kündigt. unknown nur, wenn der Vertrag schon beendet ist. |
-| `date_sent` | date |  | Tag des Versands; die Kündigungsfrist zählt ab ihm, solange date_received offen ist. |
 | `date_received` | date |  | Tag des Eingangs; bei einer einvernehmlichen Auflösung der Tag der Vereinbarung. |
 | `date_received_partner` | date |  | Familienwohnung, durch die Vermieterschaft gekündigt: Tag des Eingangs bei Ehegattin, Ehegatte, Partnerin oder Partner (Art. 266n OR). |
+| `date_sent` | date |  | Tag des Versands; die Kündigungsfrist zählt ab ihm, solange date_received offen ist. |
+| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | ja | Wer kündigt. unknown nur, wenn der Vertrag schon beendet ist. |

@@ -16,7 +16,7 @@ Für die KI Personen mit der Rolle **atrion Administrator**. Für die E-Mail-Adr
 
     ![Die Verwendung Dokumente erkennen](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 
-2. Öffne **Eingang › Konfiguration**. Gib unter **Adresse** einen Namen ein, zum Beispiel `dokumente`. Unter **E-Mails annehmen von** bestimmst du, wer dorthin schreiben darf. Klicke auf **Speichern**.
+2. Öffne **Eingang › Konfiguration**. Gib unter **Adresse** einen Namen ein, zum Beispiel `dokumente`. Unter **E-Mails annehmen von** bestimmst du, wer dorthin schreiben darf: **Allen** oder nur **Bekannten Kontakten**. **Eigenen Mitarbeitenden** steht nur zur Wahl, wenn die Odoo-App **Mitarbeiter** installiert ist. Klicke auf **Speichern**.
 
     ![Die E-Mail-Adresse des Eingangs](../../../assets/screenshots/eingang-einrichten/02-adresse.png)
 

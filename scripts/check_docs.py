@@ -4,7 +4,7 @@
 Prüft:
   R1  Jede Seite im Register existiert als Markdown-Datei.
   R2  Jede Seite unter installation/, benutzer/, api/, mcp/ und entwickler/ (ausser index.md und den erzeugten
-      Seiten unter api/referenz/ und mcp/werkzeuge/) steht im Register.
+      Seiten unter api/referenz/, api/errors/ und mcp/werkzeuge/) steht im Register.
   R3  Jeder Funktionsschlüssel kommt höchstens einmal vor.
   R4  Benutzer-, Einrichtungs- und Modulseiten haben ihre Pflichtabschnitte (PFLICHT).
   R5  Jeder relative Link und jedes Bild zeigt auf eine vorhandene Datei.
@@ -27,6 +27,8 @@ Prüft:
       overrides/, README.md, LICENSE und scripts/.
   R14 Öffentliche Seiten verlinken keine Seite in einem Reiter, der nur lokal erscheint (NUR_LOKAL in
       sprachen.py): docs.atrion.ch baut diese Seiten nicht, der Link ginge dort ins Leere.
+  R15 Ändert sich eine deutsche Seite, wird jede Übersetzung nachgeführt und als geprüft festgehalten
+      (sprachen/stand.json, siehe uebersetzungen.py).
 """
 import hashlib
 import json
@@ -37,7 +39,8 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, abschnitt, nur_lokal  # noqa: E402
+from sprachen import GEMEINSAM, GEMEINSAM_WEITERE, PFLICHT, QUELLE, ROOT, SPRACHEN, UEBERSETZT, abschnitt, nur_lokal  # noqa: E402
+import uebersetzungen  # noqa: E402
 
 BEREICHE = ("benutzer", "einrichtung", "module", "technik")
 MIT_SCREENSHOT = ("benutzer", "einrichtung")
@@ -102,8 +105,8 @@ def pruefen(sprache):
         text = datei.read_text(encoding="utf-8")
         bereich = art(rel, MODUL_RELS)
         if bereich in BEREICHE and datei.name != "index.md":
-            # Die Seiten je API-Operation erzeugt gen_api_referenz.py; sie stehen nicht einzeln im Register
-            if rel not in seiten_im_register and not rel.startswith(("api/referenz/", "mcp/werkzeuge/")):
+            # Die Seiten je API-Operation erzeugt gen_api_referenz.py, die je Fehlertyp gen_fehler.py; sie stehen nicht einzeln im Register
+            if rel not in seiten_im_register and not rel.startswith(("api/referenz/", "api/errors/", "mcp/werkzeuge/")):
                 fehler.append(f"R2 Seite nicht im Register: {QUELLE_TEXT}/{rel}.md")
             for kopf in [abschnitt(k, sprache) for k in PFLICHT.get(bereich, [])]:
                 if not re.search(rf"^{re.escape(kopf)}\s*$", text, re.M):
@@ -225,6 +228,8 @@ funktionen = set()
 for sprache in SPRACHEN:
     if (sprache["docs"] / "index.md").is_file():
         funktionen = pruefen(sprache) if sprache is QUELLE else (pruefen(sprache) or funktionen)
+fehler += [f"R15 {m}" for m in uebersetzungen.pruefen(
+    uebersetzungen.deutsche_seiten(), uebersetzungen.lies(), {s["code"]: s["docs"] for s in UEBERSETZT})]
 if fehler:
     print(f"{len(fehler)} Fehler:")
     for f in fehler:

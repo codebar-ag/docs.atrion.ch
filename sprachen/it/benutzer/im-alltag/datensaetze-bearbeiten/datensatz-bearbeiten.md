@@ -16,7 +16,7 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 
     ![Nell'elenco fai clic in alto a sinistra su Nuovo](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Compila i campi. atrion salva automaticamente quando lasci il modulo; l'icona della nuvola accanto al titolo salva subito.
+2. Compila i campi. atrion salva automaticamente quando lasci il modulo; **Salva** accanto al titolo salva subito.
 
     ![Compila i campi](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
@@ -27,4 +27,5 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 ## Note
 
 - Se manca un campo obbligatorio, atrion lo segna in rosso e non salva.
+- Se inserisci un giorno che non esiste, per esempio il 31.02.2027, atrion svuota il campo e lo indica: «31.02.2027» non è una data, il campo ora è vuoto. Inserisci il giorno giusto prima di continuare. Vale in ogni modulo, finestra, elenco e filtro.
 - I record esistenti si aprono con un clic nell'elenco e si modificano direttamente.

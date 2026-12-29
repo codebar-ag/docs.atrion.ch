@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne Verwaltung › Kontakte › Parteien und klicke Neu](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du die Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Den Namen bildet atrion selbst aus den Mitgliedern. Speichere dann mit **Speichern**.
+2. Wähle die **Art**. Für eine Gemeinschaft wählst du **Gemeinschaft** und dazu die **Art der Gemeinschaft**, zum Beispiel **Erbengemeinschaft**. Trage die Adresse ein, an die Briefe gehen. Im Reiter **Mitglieder** trägst du die Mitglieder ein, mit Rolle, Anteil und **Mitglied ab**. Den Namen bildet atrion selbst; einen eigenen tippst du oben im Titel ein. Speichere dann mit **Speichern**.
 
     ![Wähle die Art und trage die Adresse ein](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -38,10 +38,15 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
     | Wohngemeinschaft | ab 1 | nein | keine | Mitbewohnende |
     | Erbengemeinschaft | ab 1 | ja | keine | Erbberechtigte Person |
     | Miteigentum | ab 1 | ja | Pflicht, zusammen 100 % | Miteigentum |
-    | Stockwerkeigentum | ab 1 | ja | keine | Mitglied |
+    | Stockwerkeigentümergemeinschaft | ab 1 | ja | keine | Mitglied |
     | Einfache Gesellschaft | ab 1 | ja | freiwillig | Gesellschafter |
-    | Andere | ab 1 | ja | freiwillig | Mitglied |
+    | Anderes | ab 1 | ja | freiwillig | Mitglied |
 
-- Den Namen einer Gemeinschaft bildet atrion aus ihren aktuellen Mitgliedern, du tippst ihn nicht: «Anna und Beat Muster» für ein Paar, «Muster, Keller und Weber» für mehrere, ab vier Namen «Muster und Mitbeteiligte», «Erbengemeinschaft» mit der verstorbenen Person, «STWEG» mit der Strasse. Wechselt ein Mitglied oder sein Name, passt atrion den Namen an und hält die Änderung im Verlauf fest.
+- Ohne eigenen Namen bildet atrion den Namen einer Gemeinschaft aus ihren aktuellen Mitgliedern: «Anna und Beat Muster» für ein Paar, «Muster, Keller und Weber» für mehrere, ab vier Namen «Muster und Mitbeteiligte», «Erbengemeinschaft» mit der verstorbenen Person, «STWEG» mit der Strasse ihrer Liegenschaft. Wechselt ein Mitglied oder sein Name, passt atrion den Namen an und hält die Änderung im Verlauf fest.
+- Eine STWEG ohne Liegenschaft heisst nach ihrer eigenen Strasse, aber nie nach einer Adresse mit **c/o**. Fehlt auch diese, heisst sie **Stockwerkeigentümergemeinschaft**, bis du die Liegenschaft erfasst.
+- Einen eigenen Namen gibst du jeder Gemeinschaft im Titel, zum Beispiel «Familie Muster». Er bleibt, auch wenn Mitglieder oder Adresse ändern; **Von Hand gesetzter Name** ist dann angekreuzt. Leerst du den Titel und speicherst, bildet atrion den Namen wieder selbst.
+- Unter **Bemerkung** notierst du, was nur ihr intern wissen müsst. Eine Gemeinschaft hat eine eigene Bemerkung; bei einer Person oder Firma ist es dieselbe wie beim Kontakt.
 - Eine Person oder Firma ist automatisch ihr eigenes Mitglied.
+- Legt ein Programm über die Schnittstelle eine Gemeinschaft an, die es mit denselben Mitgliedern schon gibt, lehnt atrion ab. Verglichen werden nur Gemeinschaften: Die eigene Partei einer Person zählt nicht als doppelt.
+- **Mitglied ab** ist bei einer Gemeinschaft auf heute gesetzt. Weiss niemand, seit wann jemand dazugehört, leerst du das Feld: Die Mitgliedschaft gilt dann für jeden Tag. Bei einer Person oder Firma bleibt es leer.
 - Weitere Mitglieder fügst du später in der Partei mit **Mitglied hinzufügen** hinzu. Wer schon dazugehört, siehst du unter [Parteien ansehen](parteien.md).

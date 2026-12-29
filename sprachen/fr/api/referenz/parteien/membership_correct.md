@@ -8,12 +8,12 @@ description: "atrion API membership_correct (POST /memberships/{id}/correct): Co
 
 `POST /api/atrion/v1/memberships/{id}/correct`
 
-Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une note obligatoire. Uniquement atrion Administrator.
+Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une note obligatoire.
 
 | Propriété | Valeur |
 |---|---|
 | Outil MCP | `membership_correct` |
-| Droit | atrion Administrator |
+| Droit | atrion User |
 | Type | écriture |
 | Opération | `membership.correct` version 1 |
 
@@ -22,15 +22,15 @@ Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une n
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, pour un essai à blanc et pour ce qui ne fait que lire, la requête est exécutée à nouveau. 404 si vous n'avez plus le droit de voir l'enregistrement de la réponse enregistrée. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date_start` | date |  | Début corrigé. |
-| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
-| `share` | number ou null |  | Part corrigée. |
-| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
-| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
 | `correction_note` | string | oui | Pourquoi les données sont corrigées. |
+| `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
+| `date_start` | date ou null |  | Début corrigé ; null : personne ne sait depuis quand. |
+| `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
+| `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
+| `share` | object ou null |  | Part corrigée sous forme de fraction ; null la supprime. |

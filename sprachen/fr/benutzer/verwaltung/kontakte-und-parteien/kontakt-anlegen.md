@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Contacts › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
-2. Pour une personne, laissez l'interrupteur **Entreprise** désactivé et saisissez **Prénom** et **Nom** dans l'onglet **Personne** ; pour une entreprise, activez-le et saisissez le nom en haut. En dessous, vous saisissez **Adresse**, **Langue**, **Canal de notification** et d'autres données, et enregistrez avec l'icône de nuage.
+2. Pour une personne, laissez l'interrupteur **Entreprise** désactivé et saisissez **Prénom** et **Nom** dans l'onglet **Personne** ; pour une entreprise, activez-le et saisissez le nom en haut. En dessous, vous saisissez **Adresse**, **Langue**, **Canal de notification** et d'autres données, et enregistrez avec **Enregistrer**.
 
     ![Pour une personne, laissez l'interrupteur Entreprise désactivé et saisissez prénom et nom](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
@@ -26,3 +26,8 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros et adresses (facture, correspondance) dans l'onglet **Adresses et communication**, les coordonnées bancaires dans l'onglet **Banque**.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.
+- Si le nom et la localité, la date de naissance ou l'IDE correspondent à un contact existant, le formulaire avertit et le nomme, en haut et à l'endroit même où vous saisissez le nom. S'il s'agit du même, ouvrez-le au lieu d'en créer un second. Si vous enregistrez malgré tout, l'audit le consigne.
+
+    ![Avertissement : ce contact existe déjà](../../../assets/screenshots/kontakt-anlegen/03-doppelt.png)
+
+- Un NPA en Suisse ou au Liechtenstein a 4 chiffres, dans les autres pays au plus 10 lettres et chiffres. La rue, le complément d'adresse, la localité et c/o ont chacun au plus 128 caractères. Si c'est plus long, atrion n'enregistre pas et nomme le champ. La même règle vaut pour les immeubles et les bâtiments, et par l'interface.

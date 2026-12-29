@@ -27,4 +27,3 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 ## Note
 
 - Salvi una selezione di campi come modello con **Seleziona un modello...**.
-- **Solo campi aggiornabili** mostra solo i campi che potrai importare di nuovo in seguito.

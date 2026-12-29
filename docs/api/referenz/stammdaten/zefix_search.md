@@ -21,11 +21,11 @@ Sucht in ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister, nach Na
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `query` | string | ja | Name (mindestens drei Zeichen, der Anfang des Namens) oder UID (CHE-123.456.789). |
 | `active_only` | boolean |  | Nur Einträge, die nicht gelöscht sind. |
+| `query` | string | ja | Name (mindestens drei Zeichen, der Anfang des Namens) oder UID (CHE-123.456.789). |

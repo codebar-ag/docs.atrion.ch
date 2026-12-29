@@ -27,4 +27,5 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 ## Hinweise
 
 - Mit dem **×** im Kästchen hebst du die Suche wieder auf.
+- Du findest einen Eintrag auch mit dem Namen, den atrion für ihn zeigt, getippt oder kopiert: «1001 · Muster AG», «8000 Zürich» oder «Dezember 2026» bei einem Monatsbeleg.
 - Mehrere Begriffe im selben Feld werden mit **oder** verknüpft, Begriffe in verschiedenen Feldern mit **und**.

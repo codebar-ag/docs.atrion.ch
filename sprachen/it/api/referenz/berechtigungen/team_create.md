@@ -21,7 +21,7 @@ Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 | `dry_run` | query |  | Solo verifica: eseguire tutto, non salvare nulla, restituire {valid, errors} con tutti gli errori. |
 
 ## Input
@@ -29,14 +29,11 @@ Crea un team. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `code` | string |  | Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
-| `name` | string | sì | Nome |
-| `sequence` | integer |  | Sequenza |
-| `responsible_user` | Valore: id o codice |  | Responsabile |
-| `clerk_user` | Valore: id o codice |  | Addetto |
-| `members` | Elenco di Valore: id o codice |  | Membri |
-| `management_units` | Elenco di Valore: id o codice |  | Le amministrazioni per cui lavora il team. |
-| `phone` | string |  | Telefono |
 | `email` | string |  | E-mail |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `management_units` | Elenco di Valore: id o codice |  | Il team lavora per tutti i mandati di queste amministrazioni. |
+| `name` | string | sì | Nome |
+| `phone` | string |  | Telefono |
+| `sequence` | integer |  | Sequenza |

@@ -16,13 +16,14 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
     ![Öffne Audit › Protokolle](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
-2. Öffne eine Änderung. Im Reiter **Alt/Neu** steht für jedes Feld der alte und der neue Wert. Mit **Datensatz öffnen** springst du zum geänderten Datensatz, mit **Anfrage öffnen** zur Anfrage, in der die Änderung geschah.
+2. Öffne eine Änderung. Im Reiter **Alt/Neu** steht für jedes Feld der alte und der neue Wert, bei verknüpften Datensätzen der Name und dahinter in Klammern die interne Nummer. Mit **Datensatz öffnen** springst du zum geänderten Datensatz, mit **Anfrage öffnen** zur Anfrage, in der die Änderung geschah.
 
     ![Öffne eine Änderung](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 
 ## Hinweise
 
-- Die **Anfragen** (jeder Aufruf in der Oberfläche und über die Schnittstellen) blendet die Liste am Anfang aus, weil sie die meisten Einträge sind. Du nimmst sie mit dem Filter **Anfragen** dazu.
+- Die **Anfragen** (jeder Aufruf in der Oberfläche und über die Schnittstellen) blendet die Liste am Anfang aus, weil sie die meisten Einträge sind. Du nimmst sie mit dem Filter **Anfragen** dazu. Aufrufe über REST und MCP stehen mit dem Namen ihrer Operation da, zum Beispiel `mandate.create`; die Route zeigt die Spalte **Detail**, die du über das Symbol rechts in der Kopfzeile der Liste einblendest.
+- Ein Probelauf über die Schnittstellen trägt den Zusatz «(Probelauf)», zum Beispiel `batch (Probelauf)`, denn er hat nichts gespeichert. Die Filter **Probelauf** und **Ohne Probeläufe** zeigen nur Probeläufe oder blenden sie aus.
 - Ändert jemand einen Datensatz in einem Schritt mehrmals, steht eine Änderung mit dem ersten alten und dem letzten neuen Wert da. Wurde die Änderung durch einen anderen Vorgang ausgelöst, zum Beispiel durch das Anlegen einer Firma, steht dieser unter **Ausgelöst von**.
 - Die Änderungen eines einzelnen Datensatzes siehst du auch direkt in seinem Reiter [Verlauf](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md).
-- Lesezugriffe werden ohne Feldwerte protokolliert. Geheimnisse wie Passwörter speichert das Audit nie.
+- Lesezugriffe werden ohne Feldwerte protokolliert. Hat eine Anfrage Datensätze gelesen, nennt ihr Reiter **Angesehen** sie; sonst fehlt der Reiter. Das gilt auch für Programme, die über REST oder MCP lesen: Dort stehen zusätzlich der Client und die Operation. Geheimnisse wie Passwörter speichert das Audit nie.

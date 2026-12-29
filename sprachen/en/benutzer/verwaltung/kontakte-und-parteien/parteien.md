@@ -26,10 +26,13 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- The list opens with the filter **Chosen mandates**: with a mandate chosen in the company switcher at the top right, it shows only the parties of that mandate. A new party does not belong to a mandate yet: remove the filter in the search with **×** to see everything.
+- The **Parties** list opens with the filter **Chosen mandates**: it shows only the parties of the mandates you have chosen in the company switcher at the top right: the parties that are the legal owner of one of these mandates or own one of its properties or one of their condominium units (ownership that has not ended), and the tenants and guarantors of its leases. If only the management company is chosen at the top right, or all entries are ticked, the list opens without a filter and shows all parties. If a new party is missing in the list, remove the filter in the search with **×**.
 - Former members stay in the list in grey, with the date and the reason they left.
-- atrion puts together the name and salutation of a community from its members.
-- You add members with **Add member**. Only **atrion Administrator** may correct a membership.
+- atrion forms the name of a community itself as long as you do not give it a [name of its own](partei-anlegen.md#notes). atrion puts together the salutation from its members.
+- The role appears according to the gender of the member where the language has two forms, as in German; without that information in the neutral form.
+- You add members with **Add member**. You correct a membership captured wrongly with the pencil **Correct** in its row and a note. If **Member from** is empty, nobody knows since when somebody belongs to it; you fill it in, or clear it, the same way.
 - Every party keeps at least one member, a community too. When a member changes, choose the new member under **Successor** when ending the membership: they take over role and share from the next day. A party that no longer exists is archived together with its members.
 - A party can only be archived once it is no longer the legal owner of a mandate that is not archived and no longer owns a property in draft or active or a condominium unit. Otherwise atrion shows all reasons when you click **Archive**. An archived party releases its members.
 - The members of a community of condominium owners are not maintained by hand: they follow from the owners of its units (see [Condominium](../bestand/index.md#condominium)). The party tells you where its members come from; **Add member**, **End** and **Correct** are then not shown.
+- A party captured by mistake is deleted by an **atrion Administrator** with **Delete mistake**, as long as no mandate refers to it. Otherwise it is archived, so that its history is kept.
+- The **History** tab shows every change of the party: when, who, through which channel, and what it was before and after. Like every atrion form, every contact, mandate and master data list has this tab.

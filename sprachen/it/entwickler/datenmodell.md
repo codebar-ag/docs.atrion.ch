@@ -22,7 +22,6 @@ erDiagram
     Appartenenza }o--|| Contatto : "membro"
     Comunicazione }o--|| Contatto : "contatto"
     Amministrazione }o--|| Azienda : "società di amministrazione"
-    Mandato }o--o| Team : "team"
     Immobile }o--|| Mandato : "mandato"
     Edificio }o--|| Immobile : "immobile"
     Oggetto }o--|| Immobile : "immobile"
@@ -45,7 +44,7 @@ Un mandato è un immobile amministrato. Ogni mandato ha la propria azienda Odoo 
 
 ### atrion.mandate
 
-atrion: mandato. Modulo `atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandato. Modulo `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -56,12 +55,13 @@ atrion: mandato. Modulo `atrion_api, atrion_base, atrion_contracts, atrion_docum
 | `atrion_map_sight` | selection |  | Diritto *(calcolato)* |
 | `atrion_map_user_id` | → `res.users` |  | Utente *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `building_count` | integer |  | Numero di edifici *(calcolato)* |
 | `company_id` | → `res.company` | sì | Ditta |
 | `contract_rent` | monetary |  | Pigione contrattuale al mese: Pigione lorda al mese dei contratti in corso oggi. *(calcolato)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Valuta della pigione contrattuale *(calcolato)* |
-| `date_end` | date |  | Fine dell'amministrazione |
-| `date_start` | date | sì | Inizio dell'amministrazione |
+| `date_end` | date |  | Fine della gestione |
+| `date_start` | date | sì | Inizio della gestione |
 | `lang` | selection | sì | Lingua |
 | `lease_count` | integer |  | Numero di contratti di locazione *(calcolato)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Oppure scegliere un contatto: Una persona o un'azienda: atrion usa la sua parte o la crea al salvataggio. *(calcolato)* |
@@ -80,14 +80,15 @@ atrion: mandato. Modulo `atrion_api, atrion_base, atrion_contracts, atrion_docum
 | `property_ids` | ⇇ `atrion.property` |  | Proprietà |
 | `retention_years` | integer | sì | Conservazione (anni): Almeno 10 anni (CO art. 958f). |
 | `state` | selection | sì | Stato |
-| `team_id` | → `atrion.team` |  | Team: Il team che segue questo mandato. |
+| `team_ids` | ⇄ `atrion.team` |  | Team: I team che seguono questo mandato, oltre a quelli della sua amministrazione. |
 | `termination_date` | date |  | Disdetto il |
 | `termination_reason_id` | → `atrion.master.termination.reason` |  | Motivo della disdetta |
 | `unit_count` | integer |  | Numero di oggetti *(calcolato)* |
 | `vacancy_count` | integer |  | Oggetti sfitti: Oggetti sfitti oggi per un motivo che conta nel tasso di sfitto. *(calcolato)* |
 | `vat_liable` | boolean |  | Assoggettato all'IVA: La contabilità del mandato è iscritta nel registro IVA, con il numero IVA della società del mandato. |
 | `vat_liable_start` | date |  | Assoggettato all'IVA dal |
-| `vat_option` | boolean |  | Opzione IVA: Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro amministrazione. L'opzione stessa è gestita per immobile (#129). |
+| `vat_option` | boolean |  | Opzione IVA: Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro gestione. L'opzione stessa è gestita per immobile (#129). |
+| `vat_period` | selection | sì | Periodo di rendiconto IVA: Con quale frequenza un mandato assoggettato presenta il rendiconto IVA. |
 
 
 ## Parti e appartenenze
@@ -103,6 +104,7 @@ atrion: parte. Modulo `atrion_contracts, atrion_documents, atrion_mandates, atri
 | `active` | boolean |  | Attivo |
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `community_default_role_id` | → `atrion.master.membership.role` |  | Ruolo predefinito dei membri: Ruolo che riceve un nuovo membro se non ne è indicato un altro. *(calcolato)* |
 | `community_name_rule` | selection |  | Regola del nome: Come atrion forma il nome di una comunione di questo tipo dai suoi membri attuali. *(calcolato)* |
 | `community_type_id` | → `atrion.master.community.type` |  | Tipo di comunione |
@@ -128,23 +130,26 @@ atrion: parte. Modulo `atrion_contracts, atrion_documents, atrion_mandates, atri
 
 ### atrion.party.membership
 
-atrion: appartenenza a una parte. Modulo `atrion_parties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+atrion: appartenenza a una parte. Modulo `atrion_parties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.share.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `contact_id` | → `res.partner` | sì | Membro |
 | `correction_note` | text |  | Nota di correzione |
 | `date_end` | date |  | Membro fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
-| `date_start` | date | sì | Membro dal |
+| `date_start` | date |  | Membro dal: Vuoto se nessuno sa da quando. |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motivo della fine |
 | `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
+| `is_single` | boolean |  | Unico membro: La parte è una persona o un'impresa: ha un solo membro alla volta. |
 | `party_has_shares` | boolean |  | La parte ha quote: Solo una comunione il cui tipo prevede quote ne ha; persona, ditta e tipi senza quote non mostrano la colonna Quota. *(calcolato)* |
 | `party_id` | → `atrion.party` | sì | Parte |
 | `role_id` | → `atrion.master.membership.role` | sì | Ruolo |
 | `role_label` | char |  | Ruolo del membro: Il ruolo secondo il genere del membro: proprietaria, proprietario, altrimenti neutro. *(calcolato)* |
-| `share` | float |  | Quota: Frazione tra 0 e 1, per esempio una quota di comproprietà. |
+| `share` | char |  | Quota: Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero. |
+| `share_percent` | float |  | Quota (%): La quota in percento, arrotondata. Calcolata dalla frazione. |
 
 
 ## Contatti
@@ -157,12 +162,15 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_address_company_id` | → `res.partner` |  | Azienda dell'indirizzo mostrato *(calcolato)* |
 | `atrion_anonymised_on` | datetime |  | Anonimizzato il: I dati personali di questo contatto sono stati cancellati definitivamente. |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Altri recapiti: Numeri di telefono, indirizzi e-mail e siti web oltre ai valori principali del contatto. |
 | `atrion_contact_person_ids` | ⇇ `res.partner` |  | Persone di contatto: Persone che lavorano per questa azienda (#248). |
 | `atrion_dispute_note` | text |  | Menzione di contestazione: La persona contesta dati che non possono essere verificati o che devono essere conservati; la menzione accompagna i dati ovunque siano mostrati (art. 32 cpv. 3 LPD). |
-| `atrion_has_mandate` | boolean |  | Appartiene a un mandato: Titolare di un mandato, proprietario di uno dei suoi immobili o oggetti, o membro di una tale parte. *(calcolato)* |
+| `atrion_duplicate_hint` | char |  | Possibili doppioni: Contatti con lo stesso nome già presenti in atrion, mostrati mentre si inserisce un nuovo contatto. *(calcolato)* |
+| `atrion_has_mandate` | boolean |  | Appartiene a un mandato: Titolare giuridico di un mandato, proprietario di uno dei suoi immobili o oggetti, conduttore o garante di un contratto, o membro di una tale parte. *(calcolato)* |
 | `atrion_is_party_address` | boolean |  | Indirizzo di una comunione: Il contatto indirizzo di una parte comunione; non è mai esso stesso membro. |
 | `atrion_lease_count` | integer |  | Contratti del contatto: Contratti di locazione delle parti di cui il contatto è o era membro. *(calcolato)* |
 | `atrion_managed` | boolean |  | Contatto atrion: Impostato da atrion quando utilizza questo contatto. Le viste di atrion, REST e MCP mostrano solo questi. |
@@ -178,6 +186,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `atrion_search_key` | char |  | Chiave di ricerca: Nome breve per trovare rapidamente il contatto. |
 | `atrion_self_id` | → `res.partner` |  | Nome: Il contatto stesso, affinché un elenco mostri il suo nome come link. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_type` | selection |  | Tipo di contatto: Passa da persona a ditta e viceversa; equivale a «È un'azienda». *(calcolato)* |
 | `industry_id` | → `res.partner.industry` |  | Settore/professione: Settore di un'azienda o professione di una persona; gestito nei dati di base. |
 | `is_company` | boolean |  | È un'azienda: Spunta se il contatto è un'azienda, altrimenti è una persona |
@@ -232,6 +241,7 @@ atrion: comunicazione. Modulo `atrion_parties, atrion_privacy`, eredita `atrion.
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `communication_type_code` | char |  | Codice del tipo: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. *(calcolato)* |
 | `communication_type_id` | → `atrion.master.communication.type` | sì | Tipo |
 | `note` | char |  | Osservazione: Per esempio: solo la sera. |
@@ -250,8 +260,10 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `atrion_date_start` | date |  | Valido dal |
 | `atrion_holder_address` | char |  | Indirizzo del titolare del conto: Indirizzo di un titolare del conto diverso. |
 | `atrion_note` | char |  | Osservazione |
+| `atrion_own_mandate_ids` | ⇄ `atrion.mandate` |  | Mandati: I mandati la cui società detiene questo conto. *(calcolato)* |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Utilizzo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `l10n_ch_bank_id` | → `l10n_ch.bank` |  | Banca (anagrafica): La banca dell'IID nell'anagrafica bancaria di SIX, ricavata dall'IBAN. |
 | `l10n_ch_bank_notice` | selection |  | Avviso sulla banca |
 | `l10n_ch_bank_notice_text` | char |  | Testo dell'avviso sulla banca *(calcolato)* |
@@ -268,18 +280,23 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `account_return_periodicity` | selection | sì | Unità di ritardo: Periodicità |
 | `atrion_is_management_company` | boolean |  | Società di amministrazione: L'amministrazione immobiliare stessa, a differenza delle società dei suoi mandati. |
 | `atrion_mandate_id` | → `atrion.mandate` |  | Mandato: Impostato per la società di un mandato. |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `extract_bank_statement_digitalization_mode` | selection |  | Modalità digitalizzazione su estratti conto bancari |
+| `extract_in_invoice_digitalization_mode` | selection |  | Modalità digitalizzazione fatture fornitore |
 
 
 ### atrion.management.unit
 
-atrion: amministrazione. Modulo `atrion_base, atrion_documents, atrion_properties`, eredita `atrion.master.mixin`, `mail.thread`.
+atrion: amministrazione. Modulo `atrion_base, atrion_documents, atrion_properties`, eredita `atrion.master.mixin`, `atrion.team.link.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
 | `letterhead_color` | char | sì | Colore: Colore del nome e dei titoli, ad es. #0B1F3A. |
 | `letterhead_font` | selection | sì | Carattere |
@@ -299,30 +316,31 @@ atrion: amministrazione. Modulo `atrion_base, atrion_documents, atrion_propertie
 | `partner_id` | → `res.partner` |  | Indirizzo: Indirizzo e mittente delle lettere di questa amministrazione. |
 | `property_count` | integer |  | Numero di immobili *(calcolato)* |
 | `sequence` | integer |  | Sequenza |
-| `team_ids` | ⇄ `atrion.team` |  | Team: I team che lavorano per questa amministrazione. |
+| `team_ids` | ⇄ `atrion.team` |  | Team: I team che lavorano per questa amministrazione; i loro membri ne vedono i mandati. |
 | `unit_count` | integer |  | Numero di oggetti *(calcolato)* |
-| `user_ids` | ⇄ `res.users` |  | Utenti: Gli atrion User che vedono i mandati di questa amministrazione. |
 
 
 ### atrion.team
 
-atrion: team. Modulo `atrion_base`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.thread`.
+atrion: team. Modulo `atrion_base`, eredita `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
-| `clerk_user_id` | → `res.users` |  | Addetto |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `clerk_user_ids` | ⇄ `res.users` |  | Addetto: I membri il cui ruolo svolge il lavoro quotidiano. |
 | `code` | char |  | Codice: Chiave breve fissa del team, ad es. il suo numero in Rimo (``verwgebiet``). |
 | `email` | char |  | E-mail |
-| `management_unit_ids` | ⇄ `atrion.management.unit` |  | Amministrazioni: Le amministrazioni per cui lavora il team. |
-| `mandate_count` | integer |  | Numero di mandati *(calcolato)* |
-| `mandate_ids` | ⇇ `atrion.mandate` |  | Mandati |
-| `member_ids` | ⇄ `res.users` |  | Membri |
+| `management_unit_ids` | ⇄ `atrion.management.unit` |  | Amministrazioni: Il team lavora per tutti i mandati di queste amministrazioni. |
+| `mandate_count` | integer |  | Numero di mandati: I mandati a cui il team è assegnato, direttamente o tramite un'amministrazione. *(calcolato)* |
+| `mandate_ids` | ⇄ `atrion.mandate` |  | Mandati: I mandati a cui il team è assegnato direttamente. |
+| `member_ids` | ⇇ `atrion.team.member` |  | Membri |
 | `name` | char | sì | Nome |
 | `phone` | char |  | Telefono |
-| `responsible_user_id` | → `res.users` |  | Responsabile |
+| `responsible_user_ids` | ⇄ `res.users` |  | Responsabile: I membri il cui ruolo risponde dei mandati del team. |
 | `sequence` | integer |  | Sequenza |
+| `user_ids` | ⇄ `res.users` |  | Persone |
 
 
 ### res.users
@@ -331,9 +349,11 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
-| `atrion_management_unit_ids` | ⇄ `atrion.management.unit` |  | Amministrazioni: Un atrion User vede solo i mandati di queste amministrazioni. |
+| `atrion_management_unit_ids` | ⇄ `atrion.management.unit` |  | Amministrazioni: Le amministrazioni a cui sono assegnati i team della persona: un atrion User ne vede i mandati. *(calcolato)* |
 | `atrion_team_ids` | ⇄ `atrion.team` |  | Team: I team di cui l'utente è membro. |
+| `atrion_team_member_ids` | ⇇ `atrion.team.member` |  | Team e ruoli |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 
 
 ## Patrimonio immobiliare
@@ -353,6 +373,8 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_documents_folder_id` | → `documents.document` |  | Cartella dei documenti |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `before_end` | json |  | Prima della fine: Ciò che è terminato con l'immobile, per ripristinarlo quando la fine viene annullata. |
 | `building_count` | integer |  | Numero di edifici *(calcolato)* |
 | `building_ids` | ⇇ `atrion.building` |  | Edifici |
 | `canton_id` | → `res.country.state` |  | Cantone |
@@ -365,10 +387,10 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `contract_rent_currency_id` | → `res.currency` |  | Valuta della pigione contrattuale *(calcolato)* |
 | `country_id` | → `res.country` | sì | Paese |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
-| `date_end` | date |  | Fine dell'amministrazione |
-| `date_start` | date | sì | Inizio dell'amministrazione |
+| `date_end` | date |  | Fine della gestione |
+| `date_start` | date | sì | Inizio della gestione |
 | `egrid` | char |  | EGRID: Identificatore federale del fondo: CH e 12 cifre. |
-| `end_reason` | text |  | Motivo della fine: Perché l'amministrazione dell'immobile termina. |
+| `end_reason` | text |  | Motivo della fine: Perché la gestione dell'immobile termina. |
 | `is_condominium` | boolean |  | Proprietà per piani (PPP): Il mandato è di tipo PPP: gli oggetti hanno propri proprietari. *(calcolato)* |
 | `l10n_ch_bfs_number` | integer |  | Numero UST *(calcolato)* |
 | `l10n_ch_house_number_suffix` | char |  | Complemento del numero civico: Per esempio a in 12a. |
@@ -429,6 +451,7 @@ atrion: edificio. Modulo `atrion_documents, atrion_properties, atrion_quality`, 
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `city` | char | sì | Luogo |
 | `city_id` | → `res.city` |  | Località: La località ufficiale del numero postale. |
 | `company_id` | → `res.company` |  | Ditta |
@@ -446,6 +469,7 @@ atrion: edificio. Modulo `atrion_documents, atrion_properties, atrion_quality`, 
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Comune: Comune dell'indirizzo, secondo l'elenco ufficiale delle località. |
 | `mandate_id` | → `atrion.mandate` |  | Mandato *(calcolato)* |
 | `name` | char | sì | Nome: Proposto da via e numero se vuoto. |
+| `note` | text |  | Osservazione: Interna; mai nel contratto né in una lettera. |
 | `property_id` | → `atrion.property` | sì | Immobile |
 | `property_number` | char |  | Numero dell'immobile: Unico in tutta l'istanza; proposto dalla sequenza se vuoto. *(calcolato)* |
 | `property_state` | selection |  | Stato dell'immobile *(calcolato)* |
@@ -469,11 +493,12 @@ atrion: oggetto. Modulo `atrion_contracts, atrion_documents, atrion_properties, 
 | `active` | boolean |  | Attivo |
 | `admin_number` | char |  | Numero amministrativo d'abitazione |
 | `allocation_keys_html` | html |  | Chiavi di ripartizione *(calcolato)* |
-| `ancillary_room_ids` | ⇇ `atrion.unit.ancillary.room` |  | Locali accessori: Locali che gli inquilini usano da soli, ad es. la cantina K 05. |
+| `ancillary_room_ids` | ⇇ `atrion.unit.ancillary.room` |  | Locali accessori: Locali che i conduttori usano da soli, ad es. la cantina K 05. |
 | `area_m2` | float |  | Superficie (m²): Superficie locabile. |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `building_id` | → `atrion.building` |  | Edificio: Obbligatorio tranne per oggetti esterni, p. es. un posteggio esterno. |
 | `building_name` | char |  | Nome dell'edificio: Proposto da via e numero se vuoto. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
@@ -500,6 +525,7 @@ atrion: oggetto. Modulo `atrion_contracts, atrion_documents, atrion_properties, 
 | `lease_tenant_id` | → `atrion.party` |  | Conduttore attuale *(calcolato)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandato *(calcolato)* |
 | `name` | char | sì | Nome: Proposto da tipo, locali, piano e posizione, p. es. «Appartamento di 3.5 locali, 2° piano sinistra». |
+| `note` | text |  | Osservazione: Interna; mai nel contratto né in una lettera. |
 | `number` | char | sì | Numero: Unico nell'immobile; vuoto, il prossimo numero libero. |
 | `number_sort` | integer |  | Numero (per l'ordinamento) |
 | `occupancy_count` | integer |  | Numero di occupazioni *(calcolato)* |
@@ -521,7 +547,7 @@ atrion: oggetto. Modulo `atrion_contracts, atrion_documents, atrion_properties, 
 | `property_state` | selection |  | Stato dell'immobile *(calcolato)* |
 | `room_height` | float |  | Altezza locale (m) |
 | `rooms` | float |  | Locali |
-| `shared_facility_ids` | ⇄ `atrion.master.shared.facility` |  | Uso comune: Locali e superfici che gli inquilini condividono con altri, ad es. la lavanderia. |
+| `shared_facility_ids` | ⇄ `atrion.master.shared.facility` |  | Uso comune: Locali e superfici che i conduttori condividono con altri, ad es. la lavanderia. |
 | `successor_ids` | ⇄ `atrion.unit` |  | Oggetti successivi: Oggetti che sostituiscono questo quando è stato unito a un altro o diviso. Secondo la regola dell'Ufficio federale di statistica (UST), un'abitazione unita o divisa riceve un nuovo EWID nel REA e quello vecchio non viene riassegnato; lo stesso vale per il numero amministrativo. |
 | `target_charges` | monetary |  | Spese accessorie: Spese accessorie al mese, in acconto e a forfait. *(calcolato)* |
 | `target_gross` | monetary |  | Pigione lorda: Pigione netta e spese accessorie al mese. *(calcolato)* |
@@ -543,13 +569,14 @@ atrion: oggetto. Modulo `atrion_contracts, atrion_documents, atrion_properties, 
 
 ### atrion.property.ownership
 
-atrion: proprietà di un immobile. Modulo `atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+atrion: proprietà di un immobile. Modulo `atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.share.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
 | `date_end` | date |  | Proprietario fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
@@ -562,18 +589,20 @@ atrion: proprietà di un immobile. Modulo `atrion_properties`, eredita `atrion.c
 | `note` | char |  | Osservazione |
 | `party_id` | → `atrion.party` | sì | Proprietario/a: Una persona, una ditta o una comunione. |
 | `property_id` | → `atrion.property` | sì | Immobile |
-| `share` | float | sì | Quota: Frazione tra 0 e 1, mostrata in %; p. es. 0.5 per la metà. |
+| `share` | char | sì | Quota: Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero. |
+| `share_percent` | float |  | Quota (%): La quota in percento, arrotondata. Calcolata dalla frazione. |
 
 
 ### atrion.unit.ownership
 
-atrion: proprietario di un oggetto PPP. Modulo `atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
+atrion: proprietario di un oggetto PPP. Modulo `atrion_properties`, eredita `atrion.chosen.mandates.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.share.mixin`, `atrion.time.slice.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
 | `date_end` | date |  | Proprietario fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
@@ -584,7 +613,8 @@ atrion: proprietario di un oggetto PPP. Modulo `atrion_properties`, eredita `atr
 | `owner_occupied` | boolean |  | Ci abita: Il proprietario abita nell'oggetto. |
 | `party_id` | → `atrion.party` | sì | Proprietario/a: Una persona, una ditta o una comunione, p. es. una coppia sposata. |
 | `property_id` | → `atrion.property` |  | Immobile |
-| `share` | float | sì | Quota: Frazione tra 0 e 1, mostrata in %; 1 quando la parte possiede l'oggetto da sola. |
+| `share` | char | sì | Quota: Una frazione come nel registro fondiario, per esempio 1/3 o 50/1000; 1/1 è l'intero. |
+| `share_percent` | float |  | Quota (%): La quota in percento, arrotondata. Calcolata dalla frazione. |
 | `unit_id` | → `atrion.unit` | sì | Oggetto |
 
 
@@ -597,6 +627,7 @@ atrion: pigione teorica di un oggetto. Modulo `atrion_properties`, eredita `atri
 | `active` | boolean |  | Attivo |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `charges` | monetary |  | Spese accessorie: Spese accessorie al mese, in acconto e a forfait. |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
@@ -621,6 +652,7 @@ atrion: componente di una pigione teorica. Modulo `atrion_properties`, eredita `
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `amount` | monetary | sì | Importo al mese: CHF al mese, mai negativo: uno sconto viene dedotto dalla sua componente. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `component_id` | → `atrion.master.rent.component` | sì | Componente |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
@@ -637,6 +669,7 @@ atrion: locale accessorio di un oggetto. Modulo `atrion_properties`, eredita `at
 | `active` | boolean |  | Attivo |
 | `area_m2` | float |  | Superficie (m²) |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `number` | char |  | Numero: Numero del locale, ad es. K 05. |
 | `property_id` | → `atrion.property` |  | Immobile *(calcolato)* |
@@ -648,15 +681,17 @@ atrion: locale accessorio di un oggetto. Modulo `atrion_properties`, eredita `at
 
 ### atrion.unit.external.number
 
-atrion: numero esterno di un oggetto. Modulo `atrion_properties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`.
+atrion: numero esterno di un oggetto. Modulo `atrion_properties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `date_end` | date |  | Fino al: Vuoto finché il numero è valido. |
-| `date_start` | date |  | Dal |
+| `date_start` | date |  | Dal: Vuoto se nessuno sa da quando. |
+| `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
 | `kind_code` | char |  | Codice del tipo: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. *(calcolato)* |
 | `kind_id` | → `atrion.master.external.number.kind` | sì | Tipo |
 | `number` | char | sì | Numero |
@@ -672,6 +707,7 @@ atrion: sovrascrittura di una chiave di ripartizione di un oggetto. Modulo `atri
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `date_end` | date |  | Fino al: Vuoto finché vale la sovrascrittura; dopo vale di nuovo il predefinito. |
 | `date_start` | date | sì | Dal |
@@ -684,19 +720,21 @@ atrion: sovrascrittura di una chiave di ripartizione di un oggetto. Modulo `atri
 
 ### atrion.property.mortgage
 
-atrion: ipoteca di un immobile. Modulo `atrion_properties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`.
+atrion: ipoteca di un immobile. Modulo `atrion_properties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `amount` | monetary | sì | Importo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `collateral` | char |  | Pegno immobiliare: Cartella ipotecaria o altra garanzia nel registro fondiario, ad es. cartella ipotecaria registrale CHF 2’000’000, 1° grado. |
 | `company_id` | → `res.company` |  | Ditta |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
 | `date_end` | date |  | Fino al: Fine della durata; vuoto per un’ipoteca senza durata fissa. |
 | `date_start` | date | sì | Dal |
 | `interest_rate` | float |  | Tasso d’interesse (%): Tasso annuo in percento, ad es. 1.85; per un’ipoteca SARON il margine. |
+| `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
 | `lender_id` | → `atrion.party` | sì | Mutuante: Chi presta il denaro, di solito una banca. |
 | `mortgage_type_id` | → `atrion.master.mortgage.type` | sì | Tipo |
 | `note` | char |  | Osservazione |
@@ -720,6 +758,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `correspondence_address` | text |  | Indirizzo per le lettere *(calcolato)* |
 | `correspondence_contact_for_id` | → `atrion.party` |  | Contatto per le lettere valido per: Il conduttore per il quale è stato scelto il contatto: un conduttore successivo non lo riprende. |
@@ -727,7 +766,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `correspondence_to` | selection | sì | Lettere a: L'indirizzo dell'immobile vale dall'inizio alla fine del contratto. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Coperto dalle garanzie |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
-| `date_end` | date |  | Fine della locazione: L’ultimo giorno, non appena noto da una disdetta. |
+| `date_end` | date |  | Fine della locazione: L'ultimo giorno appena è noto: da una disdetta, oppure la fine della gestione. |
 | `date_fixed_end` | date |  | A tempo determinato fino al: Vuoto: a tempo indeterminato. |
 | `date_signed` | date |  | Data del contratto: Quando il contratto è stato firmato. |
 | `date_start` | date | sì | Inizio della locazione |
@@ -736,14 +775,15 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `family_home` | boolean |  | Abitazione familiare: Abitazione di una famiglia: una disdetta richiede il consenso di entrambi i coniugi o partner ed è notificata a ciascuno (art. 266m e 266n CO). |
 | `furnished_room` | boolean |  | Camera ammobiliata: Una camera ammobiliata locata separatamente: bastano due settimane di preavviso (art. 266e CO). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Fideiussioni |
+| `handed_over` | boolean |  | Gestione consegnata: Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto. |
+| `initial_form_checksum` | char |  | Somma di controllo del modulo compilato: Indica se il contratto corrisponde ancora al modulo. |
 | `initial_form_document_id` | → `documents.document` |  | Modulo archiviato *(calcolato)* |
 | `initial_form_first_letting` | boolean |  | Prima locazione: L'oggetto non è mai stato locato: non c'è una pigione precedente. |
-| `initial_form_gross` | monetary |  | Pigione lorda sul modulo |
+| `initial_form_handed_over_id` | → `documents.document` |  | Modulo consegnato: Anche un modulo archiviato in seguito deve essere consegnato. |
 | `initial_form_handed_over_on` | date |  | Consegnato il: Giorno in cui i conduttori hanno ricevuto il modulo ufficiale: al più tardi alla consegna dell'oggetto. |
 | `initial_form_improvements` | boolean |  | Aumento per migliorie: La pigione aumenta per migliorie di valore. |
 | `initial_form_increase_reason` | text |  | Motivo dell'aumento: Obbligatorio se la pigione iniziale è più alta della precedente, e per una prima locazione. Nella lingua del modulo. |
 | `initial_form_late` | boolean |  | Consegnato troppo tardi *(calcolato)* |
-| `initial_form_net` | monetary |  | Pigione netta sul modulo |
 | `initial_form_previous_advance` | monetary |  | Acconti spese accessorie precedenti |
 | `initial_form_previous_cost_level` | date |  | Livello dei costi della pigione precedente: Gli aumenti dei costi sono compensati fino a questo giorno. |
 | `initial_form_previous_flat` | monetary |  | Spese accessorie precedenti forfettarie |
@@ -755,7 +795,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `initial_form_previous_until` | date |  | Pigione precedente fino al |
 | `initial_form_reason` | selection |  | Perché da verificare *(calcolato)* |
 | `initial_form_reservations` | text |  | Riserve: Per aumenti futuri, dal contratto precedente o dall'ultimo adeguamento. |
-| `initial_form_state` | selection |  | Modulo ufficiale: Modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO). Superato: la pigione iniziale è diversa da quella sul modulo archiviato. *(calcolato)* |
+| `initial_form_state` | selection |  | Modulo ufficiale: Modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO). Superato: il contratto non è più come indicato sul modulo archiviato, per esempio la pigione, l'inizio o un conduttore. *(calcolato)* |
 | `initial_form_subsidies` | selection |  | Contributi per migliorie: Solo se la pigione aumenta per migliorie di valore: se sono stati ricevuti contributi pubblici. |
 | `invoice_address` | text |  | Indirizzo per le fatture *(calcolato)* |
 | `invoice_contact_for_id` | → `atrion.party` |  | Contatto per le fatture valido per: Il conduttore per il quale è stato scelto il contatto: un conduttore successivo non lo riprende. |
@@ -769,6 +809,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `mandate_id` | → `atrion.mandate` |  | Mandato |
 | `min_end_landlord` | date |  | Fine minima per il locatore: Durata minima: il locatore può terminare il contratto al più presto in questo giorno. |
 | `min_end_tenant` | date |  | Fine minima per il conduttore: Durata minima: il conduttore può terminare il contratto al più presto in questo giorno. |
+| `needs_successor` | boolean |  | Disdetto, senza successore *(calcolato)* |
 | `note` | text |  | Osservazione |
 | `notice_dates` | char |  | Scadenze di disdetta: Giorni dell’anno per i quali si può disdire, ad es. 31.3., 30.6., 30.9.; vuoto: ogni fine mese. |
 | `notice_months` | integer |  | Termine di disdetta (mesi): Proposto dal tipo di contratto. |
@@ -787,6 +828,8 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `several_liable` | boolean |  | Più responsabili: Il conduttore ha più membri responsabili in solido, oppure c'è una fideiussione. *(calcolato)* |
 | `shared_facility_ids` | ⇄ `atrion.master.shared.facility` |  | A uso comune |
 | `state` | selection | sì | Stato |
+| `status` | selection |  | Stato odierno: Lo stato con la disdetta: disdetto dalla disdetta all'ultimo giorno. |
+| `successor_id` | → `atrion.lease` |  | Successore: Il prossimo contratto dell'oggetto dopo la fine di questo, anche in bozza. *(calcolato)* |
 | `tenancy_ids` | ⇇ `atrion.lease.tenancy` |  | Conduttori |
 | `tenant_id` | → `atrion.party` |  | Conduttore: Il conduttore di oggi; prima dell’inizio il primo, dopo la fine l’ultimo. *(calcolato)* |
 | `tenant_membership_ids` | ⇄ `atrion.party.membership` |  | Membri: Chi fa parte del conduttore oggi, prima dell'inizio del contratto al primo giorno. *(calcolato)* |
@@ -813,6 +856,7 @@ atrion: conduttore di un contratto. Modulo `atrion_contracts`, eredita `atrion.i
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
 | `date_end` | date |  | Conduttore fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
@@ -833,6 +877,7 @@ atrion: pigione di un contratto. Modulo `atrion_contracts`, eredita `atrion.chos
 | `active` | boolean |  | Attivo: Non attiva: prevista per un giorno dopo la fine del contratto. |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `charges` | monetary |  | Spese accessorie: Spese accessorie al mese, in acconto e a forfait. |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
@@ -884,6 +929,7 @@ atrion: componente della pigione di un contratto. Modulo `atrion_contracts`, ere
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `amount` | monetary | sì | Importo al mese: CHF al mese, mai negativo: uno sconto viene dedotto dalla sua componente. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `component_id` | → `atrion.master.rent.component` | sì | Componente |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
@@ -897,6 +943,7 @@ atrion: spesa accessoria indicata in un contratto. Modulo `atrion_contracts`, er
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `billing` | selection | sì | Fatturazione: In acconto con conteggio annuale, o a forfait. |
 | `company_id` | → `res.company` |  | Ditta |
 | `cost_id` | → `atrion.master.ancillary.cost` | sì | Spesa accessoria |
@@ -918,6 +965,7 @@ atrion: garanzia di un contratto di locazione. Modulo `atrion_contracts`, eredit
 | `amount_tenant` | monetary |  | Al conduttore |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `covered_lease_ids` | ⇄ `atrion.lease` |  | Copre anche: Contratti collegati a questo che la garanzia copre anche, ad es. quello del posteggio. |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
@@ -931,6 +979,8 @@ atrion: garanzia di un contratto di locazione. Modulo `atrion_contracts`, eredit
 | `mandate_id` | → `atrion.mandate` |  | Mandato |
 | `note` | text |  | Osservazione |
 | `outstanding` | boolean |  | Garanzia in sospeso: Il contratto è in corso o sta per iniziare e la garanzia non è interamente prestata. *(calcolato)* |
+| `over_limit` | boolean |  | Oltre il massimo *(calcolato)* |
+| `over_limit_reason` | text |  | Motivo del superamento del massimo |
 | `policy_number` | char |  | Numero di polizza o di garanzia |
 | `property_id` | → `atrion.property` |  | Immobile |
 | `state` | selection |  | Stato |
@@ -948,12 +998,15 @@ atrion: fideiussione di un contratto. Modulo `atrion_contracts`, eredita `atrion
 | `active` | boolean |  | Attivo |
 | `amount` | monetary |  | Importo: Importo massimo garantito dal fideiussore; 0 se non è stato concordato alcun importo. |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `correction_note` | text |  | Nota di correzione |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
 | `date_end` | date |  | Valido fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
 | `date_start` | date | sì | Valido dal |
+| `end_reason_id` | → `atrion.master.guarantee.end.reason` |  | Motivo della fine |
 | `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
+| `is_ended` | boolean |  | Terminato: Il suo ultimo giorno è passato. *(calcolato)* |
 | `lease_id` | → `atrion.lease` | sì | Contratto di locazione |
 | `note` | char |  | Osservazione |
 | `party_id` | → `atrion.party` | sì | Fideiussore: La persona, l'azienda o la comunità che garantisce per il conduttore; non il conduttore. |
@@ -968,6 +1021,7 @@ atrion: disdetta di un contratto. Modulo `atrion_contracts`, eredita `atrion.imp
 | `active` | boolean |  | Attivo |
 | `address_ids` | ⇄ `res.partner` |  | Nuovi indirizzi |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `date_earliest` | date |  | Prossima scadenza ordinaria: Primo giorno possibile secondo il termine, le scadenze di disdetta e la durata minima. |
 | `date_end` | date | sì | Disdetto per il: Ultimo giorno del contratto. |
@@ -995,6 +1049,7 @@ atrion: locale accessorio in un contratto. Modulo `atrion_contracts`, eredita `a
 | `active` | boolean |  | Attivo |
 | `area_m2` | float |  | Superficie (m²) |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `lease_id` | → `atrion.lease` | sì | Contratto di locazione |
 | `number` | char |  | Numero: Numero del locale, ad es. K 05. |
@@ -1011,10 +1066,12 @@ atrion: scadenza di un contratto. Modulo `atrion_contracts`, eredita `atrion.cho
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `date` | date |  | Data |
-| `kind` | selection |  | Tipo |
+| `is_repeated` | boolean |  | Già detto da un'altra riga |
+| `kind` | selection |  | Tipo (per parte) |
 | `lease_id` | → `atrion.lease` |  | Contratto di locazione |
 | `mandate_id` | → `atrion.mandate` |  | Mandato |
 | `property_id` | → `atrion.property` |  | Immobile |
+| `shown_kind` | selection |  | Tipo |
 | `tenant_id` | → `atrion.party` |  | Conduttore: Il conduttore di oggi; prima dell’inizio il primo, dopo la fine l’ultimo. *(calcolato)* |
 | `unit_id` | → `atrion.unit` |  | Oggetto |
 
@@ -1028,6 +1085,7 @@ atrion: occupazione di un oggetto. Modulo `atrion_contracts, atrion_properties`,
 | `active` | boolean |  | Attivo |
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `available_from` | date |  | Libero dal: Da quando l'oggetto può essere affittato, per la commercializzazione. |
 | `company_id` | → `res.company` |  | Ditta |
 | `counts_vacant` | boolean |  | Conta come sfitto: Conta nel tasso di sfitto. *(calcolato)* |
@@ -1069,6 +1127,7 @@ atrion: specchietto locativo. Modulo `atrion_contracts`, eredita `atrion.chosen.
 | `number` | char |  | Numero dell'oggetto |
 | `number_sort` | integer |  | Numero (per l'ordinamento) |
 | `property_id` | → `atrion.property` |  | Immobile |
+| `reason_is_state` | boolean |  | Il motivo dice la stessa cosa dello stato *(calcolato)* |
 | `reference_rate` | float |  | Tasso di riferimento (%) |
 | `rent_id` | → `atrion.lease.rent` |  | Pigione |
 | `rooms` | float |  | Locali |
@@ -1095,6 +1154,7 @@ atrion: modulo cantonale per la pigione iniziale. Modulo `atrion_lease_forms`, e
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `approved_on` | date |  | Approvato il: Giorno in cui il Cantone ha approvato il modulo proprio di atrion; prima non viene utilizzato. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `canton_id` | → `res.country.state` | sì | Cantone |
 | `checksum` | char | sì | SHA-256: Del file ufficiale; un altro non viene usato. |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
@@ -1102,6 +1162,7 @@ atrion: modulo cantonale per la pigione iniziale. Modulo `atrion_lease_forms`, e
 | `file_name` | char | sì | Nome del file |
 | `file_state` | selection |  | File su questo server *(calcolato)* |
 | `language` | selection | sì | Lingua |
+| `layout` | char | sì | Layout: Quale punto del PDF riceve quale valore; cambia solo con i campi del modulo. |
 | `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
 | `name` | char | sì | Nome |
 | `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
@@ -1119,6 +1180,7 @@ atrion: obbligo del modulo per la pigione iniziale. Modulo `atrion_lease_forms`,
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `canton_id` | → `res.country.state` | sì | Cantone |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
 | `district_bfs` | integer |  | Distretto (numero UST): Vuoto: tutti i distretti. |
@@ -1146,7 +1208,7 @@ I file stessi si trovano in `documents.document` di Odoo. atrion aggiunge il tip
 
 ### atrion.document.type
 
-atrion: tipo di documento. Modulo `atrion_documents`, eredita `atrion.master.locked.mixin`.
+atrion: tipo di documento. Modulo `atrion_documents, atrion_inbox`, eredita `atrion.master.locked.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1157,6 +1219,7 @@ atrion: tipo di documento. Modulo `atrion_documents`, eredita `atrion.master.loc
 | `allow_party` | boolean |  | Parte |
 | `allow_property` | boolean |  | Immobile |
 | `allow_unit` | boolean |  | Oggetto |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
 | `has_validity` | boolean |  | Ha una validità: I documenti di questo tipo hanno di solito una scadenza, p. es. un contratto o una polizza. |
 | `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
@@ -1174,6 +1237,7 @@ atrion: record a cui appartiene un documento. Modulo `atrion_documents`, eredita
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `document_id` | → `documents.document` | sì | Documento |
 | `name` | char |  | Nome *(calcolato)* |
@@ -1189,6 +1253,7 @@ atrion: documento richiesto. Modulo `atrion_documents`, eredita `atrion.public.i
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `document_type_id` | → `atrion.document.type` | sì | Tipo di documento |
 | `has_validity` | boolean |  | Ha una validità: I documenti di questo tipo hanno di solito una scadenza, p. es. un contratto o una polizza. *(calcolato)* |
 | `kind` | selection | sì | Tipo di record |
@@ -1198,10 +1263,11 @@ atrion: documento richiesto. Modulo `atrion_documents`, eredita `atrion.public.i
 
 ### atrion.document.gap
 
-atrion: documento mancante. Modulo `atrion_documents`.
+atrion: documento mancante. Modulo `atrion_documents`, eredita `atrion.chosen.mandates.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `deadline` | date |  | Termine |
 | `document_id` | → `documents.document` |  | Ultimo documento |
@@ -1225,6 +1291,7 @@ atrion: modello di documento. Modulo `atrion_documents`, eredita `atrion.archive
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `body_de` | html |  | Testo (tedesco): HTML. Un segnaposto è <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>, una sezione mostrata solo se KEY ha un valore o è vero è <div class="o_atrion_section" data-oe-expression="KEY">…</div>; le chiavi vengono da document_template.placeholders. |
 | `body_en` | html |  | Testo (inglese): Come il testo tedesco; se è vuoto, vale quello tedesco. |
 | `body_fr` | html |  | Testo (francese): Come il testo tedesco; se è vuoto, vale quello tedesco. |
@@ -1251,6 +1318,7 @@ atrion: versione rilasciata di un modello di documento. Modulo `atrion_documents
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `body_de` | html |  | Testo (tedesco): HTML. Un segnaposto è <span class="o_atrion_placeholder" data-oe-expression="KEY"></span>, una sezione mostrata solo se KEY ha un valore o è vero è <div class="o_atrion_section" data-oe-expression="KEY">…</div>; le chiavi vengono da document_template.placeholders. |
 | `body_en` | html |  | Testo (inglese): Come il testo tedesco; se è vuoto, vale quello tedesco. |
 | `body_fr` | html |  | Testo (francese): Come il testo tedesco; se è vuoto, vale quello tedesco. |
@@ -1276,6 +1344,7 @@ atrion: allegato dei documenti generati. Modulo `atrion_documents`, eredita `atr
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `edition` | char | sì | Edizione: Anno o data dell'edizione, ad es. 2026. |
 | `file` | binary | sì | File (PDF) |
 | `in_use` | boolean |  | In uso: Un modello rilasciato lo usa: non cambia più. *(calcolato)* |
@@ -1291,12 +1360,13 @@ Una richiesta di una persona interessata: informazione o cancellazione, con term
 
 ### atrion.privacy.request
 
-atrion: domanda di una persona interessata. Modulo `atrion_privacy`, eredita `atrion.archive.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: domanda di una persona interessata. Modulo `atrion_privacy`, eredita `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `contact_id` | → `res.partner` | sì | Persona: Il contatto che presenta la domanda, una persona o un’azienda. |
 | `date_closed` | date |  | Chiuso il: Giorno in cui la risposta è stata inviata o la domanda rifiutata. |
 | `date_due` | date |  | Scade il: 30 giorni dopo la ricezione; più tardi solo se la persona ne è stata informata. |
@@ -1331,6 +1401,7 @@ Tutti gli elenchi di selezione hanno gli stessi campi di `atrion.master.mixin`. 
 | `atrion.master.external.number.kind` | tipo di numero esterno | no, bloccato |
 | `atrion.master.fit.out.standard` | standard di finitura | no, bloccato |
 | `atrion.master.floor` | piano | no, bloccato |
+| `atrion.master.guarantee.end.reason` | motivo della fine della fideiussione di un contratto | no, bloccato |
 | `atrion.master.lease.termination.reason` | motivo di disdetta di un contratto | no, bloccato |
 | `atrion.master.lease.type` | tipo di contratto | no, bloccato |
 | `atrion.master.management.scope` | tipo di amministrazione | no, bloccato |
@@ -1346,6 +1417,7 @@ Tutti gli elenchi di selezione hanno gli stessi campi di `atrion.master.mixin`. 
 | `atrion.master.relation.type` | tipo di relazione | no, bloccato |
 | `atrion.master.rent.component` | componente della pigione | no, bloccato |
 | `atrion.master.shared.facility` | uso comune | no, bloccato |
+| `atrion.master.team.role` | ruolo in un team | sì |
 | `atrion.master.termination.reason` | motivo della disdetta | no, bloccato |
 | `atrion.master.unit.type` | tipo di oggetto | no, bloccato |
 | `atrion.master.unit.usage` | utilizzo | no, bloccato |
@@ -1356,6 +1428,7 @@ Campi comuni:
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `code` | char | sì | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
 | `default_source` | selection |  | Predefinito da: Da dove proviene il valore di un oggetto se non è sovrascritto; senza predefinito, il valore si inserisce per oggetto. |
 | `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
@@ -1392,7 +1465,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 ### l10n_ch.municipality
 
-Comune (Svizzera). Modulo `l10n_ch_locality`.
+Comune (Svizzera). Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1446,7 +1519,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 ### l10n_ch.locality.run
 
-Aggiornamento delle località o dei comuni svizzeri. Modulo `l10n_ch_locality`.
+Aggiornamento delle località o dei comuni svizzeri. Modulo `l10n_ch_locality`, eredita `l10n_ch.register.run`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1477,7 +1550,7 @@ Aggiornamento delle località o dei comuni svizzeri. Modulo `l10n_ch_locality`.
 
 ### l10n_ch.bank
 
-Voce dell'anagrafica bancaria (IID). Modulo `l10n_ch_bank_master`.
+Voce dell'anagrafica bancaria (IID). Modulo `l10n_ch_bank_master`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1518,7 +1591,7 @@ Voce dell'anagrafica bancaria (IID). Modulo `l10n_ch_bank_master`.
 
 ### l10n_ch.bank.run
 
-Aggiornamento dell'anagrafica bancaria. Modulo `l10n_ch_bank_master`.
+Aggiornamento dell'anagrafica bancaria. Modulo `l10n_ch_bank_master`, eredita `l10n_ch.register.run`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1536,7 +1609,6 @@ Aggiornamento dell'anagrafica bancaria. Modulo `l10n_ch_bank_master`.
 | `file_size` | integer |  | Byte |
 | `finished_at` | datetime |  | Terminato |
 | `message` | text |  | Messaggio |
-| `register` | selection | sì | Registro |
 | `source_url` | char |  | Fonte |
 | `started_at` | datetime | sì | Avviato |
 | `state` | selection | sì | Stato |
@@ -1628,7 +1700,6 @@ atrion: app collegata. Modulo `atrion_api`, eredita `atrion.history.mixin`.
 | `client_id` | → `atrion.oauth.client` | sì | App |
 | `expires_at` | datetime | sì | Valido fino al |
 | `last_used_at` | datetime |  | Ultimo rinnovo |
-| `previous_hashes` | json |  | Hash precedenti |
 | `refresh_token_hash` | char |  | Hash del token di aggiornamento |
 | `revoked_at` | datetime |  | Revocato il |
 | `scopes` | char | sì | Ambiti |
@@ -1683,3 +1754,878 @@ atrion: chiave di idempotenza. Modulo `atrion_api`.
 | `response` | json |  | Risposta |
 | `status_code` | integer | sì | Stato |
 | `user_id` | → `res.users` | sì | Utente |
+
+
+## Altri modelli
+
+Tutti gli altri modelli, per modulo e nome: relazioni, posta in arrivo, contabilità, IA, Kai, controlli di qualità, impostazioni e modelli ausiliari dei registri.
+
+### atrion.ai.closing
+
+atrion: giustificativo mensile del consumo IA. Modulo `atrion_ai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `amount` | float |  | Importo CHF |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `cache_tokens` | integer |  | Di cui dalla cache |
+| `calls` | integer |  | Chiamate |
+| `customer` | char |  | Ditta |
+| `errors` | integer |  | Errori |
+| `input_tokens` | integer |  | Token di input |
+| `line_ids` | ⇇ `atrion.ai.closing.line` |  | Consumo di token |
+| `markup_percent` | float |  | Ricarico (%) |
+| `month` | date | sì | Primo giorno |
+| `name` | char |  | Mese *(calcolato)* |
+| `output_tokens` | integer |  | Token di output |
+| `pages` | integer |  | Pagine |
+| `purchase_amount` | float |  | Prezzo provider CHF |
+
+
+### atrion.ai.closing.line
+
+atrion: riga di un giustificativo mensile del consumo IA. Modulo `atrion_ai`, eredita `atrion.history.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `amount` | float |  | Importo CHF |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `cache_tokens` | integer |  | Di cui dalla cache |
+| `calls` | integer |  | Chiamate |
+| `closing_id` | → `atrion.ai.closing` | sì | Giustificativo mensile |
+| `errors` | integer |  | Errori |
+| `input_tokens` | integer |  | Token di input |
+| `markup_percent` | float |  | Ricarico (%) |
+| `model` | char |  | Modello |
+| `output_tokens` | integer |  | Token di output |
+| `pages` | integer |  | Pagine |
+| `provider` | char |  | Provider |
+| `purchase_amount` | float |  | Prezzo provider CHF |
+| `use` | char |  | Utilizzo |
+
+
+### atrion.ai.price
+
+atrion: prezzo di un modello di IA. Modulo `atrion_ai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `cache_read_price` | float |  | Letto dalla cache |
+| `cache_write_price` | float |  | Scritto nella cache |
+| `charged_cache_read` | float |  | Letto dalla cache CHF *(calcolato)* |
+| `charged_cache_write` | float |  | Scritto nella cache CHF *(calcolato)* |
+| `charged_input` | float |  | Input CHF *(calcolato)* |
+| `charged_output` | float |  | Output CHF *(calcolato)* |
+| `charged_page` | float |  | 1000 pagine CHF *(calcolato)* |
+| `chf_rate` | float | sì | Cambio in CHF: Quanto costa un’unità della valuta in CHF. |
+| `currency` | selection | sì | Valuta |
+| `date_end` | date |  | Valido fino al *(calcolato)* |
+| `date_start` | date | sì | Valido dal |
+| `input_price` | float |  | Input |
+| `markup_percent` | float | sì | Ricarico (%): Si aggiunge al prezzo del provider. |
+| `model` | char | sì | Modello |
+| `output_price` | float |  | Output |
+| `page_price` | float |  | 1000 pagine: Per un modello che legge documenti e fattura per pagina. |
+| `provider_id` | → `atrion.ai.provider` | sì | Provider |
+| `used` | boolean |  | Utilizzato *(calcolato)* |
+
+
+### atrion.ai.provider.model
+
+atrion: modello di un provider di IA. Modulo `atrion_ai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `category` | selection | sì | Categoria: Dedotta dal nome; correggila se è sbagliata. |
+| `listed` | boolean |  | Offerto: Il provider ha indicato il modello all'ultima verifica. |
+| `name` | char | sì | Modello |
+| `provider_id` | → `atrion.ai.provider` | sì | Provider |
+| `reasoning` | selection |  | Accetta uno sforzo di ragionamento: Vuoto: dedotto dal nome del modello. |
+| `token_parameter` | selection |  | Limite della risposta: Come l'interfaccia chiama il limite della risposta. Vuoto: dedotto dal nome del modello. atrion lo compila quando il provider accetta solo l'altro nome. |
+| `web_search` | selection |  | Cerca in Internet: Vuoto: dedotto dal nome del modello. |
+| `withdrawn` | boolean |  | Non più offerto: Il provider indicava il modello in precedenza, ma non all'ultimo controllo. |
+
+
+### atrion.ai.reservation
+
+atrion: chiamata IA in corso. Modulo `atrion_ai`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `use_id` | → `atrion.ai.use` | sì | Utilizzo |
+
+
+### atrion.ai.secret
+
+atrion: chiave cifrata di un provider di IA. Modulo `atrion_ai`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `encrypted_key` | char | sì | Chiave cifrata: Token Fernet (Base64 sicuro per URL). |
+| `key_version` | char |  | Chiave del server: Identificativo della chiave del server con cui è stato creato il token. |
+| `provider_id` | → `atrion.ai.provider` | sì | Provider |
+
+
+### atrion.ai.usage
+
+atrion: consumo di token IA. Modulo `atrion_ai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `cache_read_tokens` | integer |  | Token letti dalla cache: Parte dei token di input, con un prezzo proprio. |
+| `cache_write_tokens` | integer |  | Token scritti nella cache: Parte dei token di input, con un prezzo proprio. |
+| `called_at` | datetime | sì | Chiamato il |
+| `channel` | char |  | Canale |
+| `chf_rate` | float |  | Cambio in CHF |
+| `client` | char |  | Client API |
+| `content_removed` | boolean |  | Contenuto rimosso |
+| `content_until` | datetime |  | Contenuto conservato fino al: Domanda, risposta, errore e oggetto della chiamata vengono allora svuotati; i conteggi restano. |
+| `cost` | float |  | Costi CHF: Fissato al momento della chiamata, con il ricarico di quel giorno; un prezzo successivo non lo cambia. |
+| `cost_state` | selection |  | Costi: Prezzo mancante: il listino non ne ha per provider, modello e giorno. |
+| `day` | date |  | Giorno di fatturazione: Giorno della chiamata in Svizzera. Una chiamata registrata dopo la chiusura del suo mese conta nel prossimo mese aperto. |
+| `duration_ms` | integer |  | Durata (ms) |
+| `error` | text |  | Errore |
+| `input_tokens` | integer |  | Token di input |
+| `kind` | selection |  | Tipo: Chat: domande e risposte. Embedding: testi come vettori. Riconoscimento del testo: il testo di scansioni e foto. |
+| `markup_percent` | float |  | Ricarico (%) |
+| `model` | char | sì | Modello |
+| `output_tokens` | integer |  | Token di output |
+| `pages` | integer |  | Pagine: Pagine di documenti lette da un provider. |
+| `price_id` | → `atrion.ai.price` |  | Prezzo |
+| `provider_id` | → `atrion.ai.provider` | sì | Provider |
+| `provider_request_id` | char |  | ID della richiesta presso il provider |
+| `purchase_cost` | float |  | Prezzo provider CHF: Quanto chiede il provider, senza il ricarico. |
+| `record_id` | integer |  | ID del record |
+| `record_label` | char |  | Riferimento: L'oggetto della chiamata, secondo il client, p. es. un record dell'importazione. |
+| `record_model` | char |  | Modello del record |
+| `record_ref` | reference |  | Record *(calcolato)* |
+| `request_text` | text |  | Domanda: Ciò che il client ha inviato al provider, senza chiavi, tagliato dopo 50'000 caratteri. |
+| `response_text` | text |  | Risposta: Ciò che il provider ha risposto, senza chiavi, tagliato dopo 50'000 caratteri. |
+| `source` | char |  | Origine: L'app o la funzione che ha chiamato il provider, p. es. importer. |
+| `status` | selection | sì | Stato |
+| `total_tokens` | integer |  | Token |
+| `use_id` | → `atrion.ai.use` | sì | Utilizzo |
+| `user_id` | → `res.users` | sì | Utente |
+
+
+### atrion.ai.use
+
+atrion: utilizzo IA. Modulo `atrion_ai`, eredita `atrion.public.id.mixin`, `mail.activity.mixin`, `mail.thread`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `by_atrion` | boolean |  | Interpellato da atrion: atrion interpella di propria iniziativa; per gli altri utilizzi la domanda la pone un client. |
+| `code` | char | sì | Codice |
+| `daily_limit` | integer |  | Chiamate al giorno: atrion interroga il provider al massimo questo numero di volte al giorno; 0: mai. Vale il giorno in Svizzera. |
+| `daily_pages` | integer |  | Pagine al giorno: Dopo questo numero di pagine lette da un provider atrion non ne invia più in quel giorno. 0: nessun limite. |
+| `daily_tokens` | integer |  | Token al giorno: Dopo questo numero di token di domande e risposte atrion non interroga più in quel giorno; le chiamate in corso terminano. 0: nessun limite. |
+| `description` | text |  | Descrizione |
+| `effective_model` | char |  | Modello usato *(calcolato)* |
+| `effective_provider_id` | → `atrion.ai.provider` |  | Provider usato: Il provider scelto, altrimenti il primo provider attivo e raggiungibile adatto al tipo e che, per i dati personali, può riceverli. Un utilizzo in cui è atrion a interrogare ha solo quello scelto. *(calcolato)* |
+| `kind` | selection | sì | Tipo: Chat: domande e risposte. Embedding: testi come vettori. Riconoscimento del testo: il testo di scansioni e foto. |
+| `model` | char |  | Modello: Lasciare vuoto per il modello del provider. |
+| `model_choice` | boolean |  | Modelli tra cui scegliere *(calcolato)* |
+| `model_id` | → `atrion.ai.provider.model` |  | Modello dall'elenco: I modelli offerti dal provider all'ultima verifica. Lasciare vuoto per il modello del provider. *(calcolato)* |
+| `model_placeholder` | char |  | Modello del provider *(calcolato)* |
+| `name` | char | sì | Nome |
+| `not_ready_reason` | selection |  | Perché non pronto *(calcolato)* |
+| `personal_data` | boolean |  | Invia dati personali: Si possono scegliere solo provider che possono ricevere dati personali. |
+| `provider_id` | → `atrion.ai.provider` |  | Provider |
+| `provider_placeholder` | char |  | Senza provider scelto *(calcolato)* |
+| `ready` | boolean |  | Pronto: Attivo, un provider scelto e raggiungibile, un modello e, dove serve, una chiave. *(calcolato)* |
+| `sequence` | integer |  | Sequenza |
+
+
+### atrion.ai.provider
+
+atrion: provider di IA. Modulo `atrion_ai, atrion_privacy`, eredita `atrion.privacy.recipient.mixin`, `atrion.public.id.mixin`, `mail.thread`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `chat_model` | char |  | Modello chat |
+| `chat_model_id` | → `atrion.ai.provider.model` |  | Modello di chat dall'elenco *(calcolato)* |
+| `check_detail` | char |  | Risposta del provider |
+| `check_error` | char |  | Esito della verifica *(calcolato)* |
+| `check_problem` | char |  | Problema |
+| `checked_at` | datetime |  | Verificato il |
+| `embedding_dimensions` | integer |  | Dimensioni dell'embedding: Lunghezza dei vettori del modello di embedding, p. es. 1536. |
+| `embedding_model` | char |  | Modello di embedding |
+| `embedding_model_id` | → `atrion.ai.provider.model` |  | Modello di embedding dall'elenco *(calcolato)* |
+| `image_model` | char |  | Modello di immagini: Modello che crea o legge immagini, ad es. gpt-image-2. |
+| `image_model_id` | → `atrion.ai.provider.model` |  | Modello di immagini dall'elenco *(calcolato)* |
+| `key_changed_at` | datetime |  | Chiave impostata il |
+| `key_fingerprint` | char |  | Impronta della chiave |
+| `key_hint` | char |  | La chiave termina con |
+| `key_set` | boolean |  | Chiave impostata |
+| `kind` | selection | sì | Tipo: Interfaccia del provider. Compatibile con OpenAI: qualsiasi servizio con l'interfaccia OpenAI (Mistral, Ollama, Qwen, server propri) a un indirizzo HTTPS pubblico. Azure Foundry: una risorsa con uno qualsiasi dei suoi modelli. |
+| `model_count` | integer |  | Modelli trovati *(calcolato)* |
+| `model_ids` | ⇇ `atrion.ai.provider.model` |  | Modelli del provider |
+| `name` | char | sì | Nome |
+| `ocr_model` | char |  | Modello OCR: Modello di Mistral che legge scansioni e foto (Document AI): mistral-ocr-latest presso Mistral, presso Azure Foundry il nome della distribuzione, ad es. mistral-document-ai-2512. |
+| `ocr_model_id` | → `atrion.ai.provider.model` |  | Modello OCR dall'elenco *(calcolato)* |
+| `personal_data_allowed` | boolean |  | Può ricevere dati personali: Il provider può ricevere valori dei record. Solo con un contratto di elaborazione dei dati. |
+| `recipient_area` | selection |  | Area invece di uno Stato: Se il destinatario si impegna solo per un’area o per nessuna. |
+| `recipient_country_id` | → `res.country` |  | Trattamento dei dati in: Lo Stato in cui il destinatario tratta dati personali; l’informazione alla persona lo indica. |
+| `recipient_incomplete` | boolean |  | Stato o garanzia mancante *(calcolato)* |
+| `recipient_safeguard` | char |  | Garanzia all’estero: Ciò che protegge i dati fuori dalla Svizzera, ad esempio la protezione adeguata dello Stato (allegato 1 OPDa) o clausole contrattuali tipo. |
+| `sequence` | integer |  | Sequenza |
+| `speech_model` | char |  | Modello di sintesi vocale: Modello che legge i testi ad alta voce, ad es. tts-1. |
+| `speech_model_id` | → `atrion.ai.provider.model` |  | Modello di sintesi vocale dall'elenco *(calcolato)* |
+| `status` | selection | sì | Stato |
+| `transcription_model` | char |  | Modello di trascrizione: Modello che trasforma il parlato in testo, ad es. whisper-1. |
+| `transcription_model_id` | → `atrion.ai.provider.model` |  | Modello di trascrizione dall'elenco *(calcolato)* |
+| `url` | char | sì | Indirizzo: Indirizzo dell'API senza / alla fine, ad es. https://api.openai.com/v1. Per Azure Foundry un indirizzo qualsiasi della risorsa, ad es. https://example.services.ai.azure.com. |
+| `use_ids` | ⇇ `atrion.ai.use` |  | Utilizzi |
+
+
+### atrion.oauth.used.token
+
+atrion: token di aggiornamento usato. Modulo `atrion_api`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `grant_id` | → `atrion.oauth.grant` | sì | App collegata |
+| `token_hash` | char | sì | Hash |
+
+
+### res.users.apikeys
+
+Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_oauth` | boolean |  | Token OAuth: Emesso dal server OAuth di atrion; solo queste chiavi aprono REST e MCP. |
+
+
+### atrion.dry.run.session
+
+atrion: esecuzione di prova in più lotti. Modulo `atrion_base`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `key` | char | sì | Chiave: Scelta dal client, una per prova. |
+| `memory` | json |  | Memoria: Per tipo, ciò che questo lotto della sessione avrebbe creato. |
+| `user_id` | → `res.users` | sì | Utente |
+
+
+### atrion.import.run
+
+atrion: importazione. Modulo `atrion_base`, eredita `atrion.never.delete.mixin`, `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `counts` | json |  | Record creati: Quanti record di ogni tipo ha creato l'importazione, contati dall'importatore. |
+| `counts_text` | text |  | Creati *(calcolato)* |
+| `date_end` | datetime |  | Termina |
+| `date_start` | datetime |  | Inizio |
+| `importer_version` | char |  | Versione dell'importatore |
+| `source` | selection | sì | Fonte d'importazione: Sistema precedente da cui provengono i dati. |
+| `state` | selection | sì | Stato |
+| `user_id` | → `res.users` |  | Avviata da |
+
+
+### atrion.team.member
+
+atrion: membro di un team. Modulo `atrion_base`, eredita `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `role_id` | → `atrion.master.team.role` | sì | Ruolo: Che cosa fa la persona in questo team. |
+| `team_id` | → `atrion.team` | sì | Team |
+| `user_id` | → `res.users` | sì | Persona |
+
+
+### documents.document
+
+Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_date` | date |  | Data del documento |
+| `atrion_document_type_id` | → `atrion.document.type` |  | Tipo di documento |
+| `atrion_filing` | selection |  | Archiviazione: Di un documento della posta in arrivo. Automatico: atrion lo ha archiviato da solo. Verificato: lo ha archiviato una persona. |
+| `atrion_folder` | boolean |  | Cartella di atrion |
+| `atrion_language` | selection |  | Lingua: Lingua del testo generato. |
+| `atrion_link_ids` | ⇇ `atrion.document.link` |  | Appartiene a |
+| `atrion_origin` | selection |  | Origine: Aggiunto: proviene dall’esterno. Generato: atrion lo ha creato da un modello. |
+| `atrion_out_of_sight` | boolean |  | Non mostrato in Documenti *(calcolato)* |
+| `atrion_reference` | char |  | Riferimento: Numero del documento, p. es. D-2026-1042; uguale per tutte le sue versioni. |
+| `atrion_reminded_for` | date |  | Promemoria inviato per: La fine della validità, o il termine di una richiesta, che atrion ha ricordato. |
+| `atrion_retain_until` | date |  | Conservato fino al: Ultimo giorno della conservazione; prima il documento può essere archiviato, non eliminato. Vuoto: conservato per sempre. |
+| `atrion_sender_id` | → `atrion.party` |  | Mittente |
+| `atrion_signed` | boolean |  | Firmato: La versione attuale è la scansione del documento firmato. |
+| `atrion_template_version_id` | → `atrion.document.template.version` |  | Creato da: La versione rilasciata del modello da cui è stato creato il documento. |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `atrion_valid_until` | date |  | Valido fino al |
+| `atrion_waiting` | boolean |  | In attesa di archiviazione: È arrivato e non appartiene ancora a nessun record. |
+| `audit_history_html` | html |  | Cronologia delle modifiche: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `is_atrion` | boolean |  | Documento di atrion |
+
+
+### atrion.setting
+
+atrion: impostazione. Modulo `atrion_documents, atrion_settings`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `category` | char | sì | Categoria |
+| `default` | char |  | Valore predefinito: Vale finché non è impostato alcun valore. |
+| `description` | char |  | Descrizione: Che cosa fa l’impostazione. |
+| `is_set` | boolean |  | Valore impostato: Se l’istanza ha un valore proprio; altrimenti vale il valore predefinito. *(calcolato)* |
+| `key` | char | sì | Chiave: Nome fisso dell’impostazione, <area>.<nome>. |
+| `maximum` | char |  | Massimo |
+| `minimum` | char |  | Minimo |
+| `name` | char | sì | Nome |
+| `per_mandate` | boolean |  | Valore proprio per mandato: Se un mandato può avere un valore proprio. |
+| `sequence` | integer |  | Sequenza |
+| `sequence_id` | → `ir.sequence` |  | Sequenza di numeri |
+| `stored_value` | char |  | Valore salvato |
+| `type` | selection | sì | Tipo: Il genere di valore che accetta. |
+| `value_boolean` | boolean |  | Sì *(calcolato)* |
+| `value_display` | char |  | Valore *(calcolato)* |
+| `value_ids` | ⇇ `atrion.setting.value` |  | Valori dei mandati |
+| `value_text` | char |  | Testo *(calcolato)* |
+
+
+### atrion.inbox.entry
+
+atrion: documento nella posta in arrivo. Modulo `atrion_inbox`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `again_count` | integer |  | Riletture in quel giorno |
+| `again_on` | date |  | Riletto il: L'ultimo giorno in cui una persona l'ha chiesto. |
+| `ai_model` | char |  | Riconosciuto da: Modello del provider di IA. |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `attempts` | integer |  | Tentativi |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `building_id` | → `atrion.building` |  | Edificio |
+| `candidates` | json |  | Possibile: I record possibili per i dati aperti, per campo. |
+| `corrected` | boolean |  | Corretto: Una persona ha modificato ciò che atrion aveva trovato. |
+| `date` | date |  | Data |
+| `document_id` | → `documents.document` | sì | Documento |
+| `document_type_id` | → `atrion.document.type` |  | Tipo di documento |
+| `duplicate_id` | → `documents.document` |  | Stesso file di |
+| `erased` | boolean |  | Dati cancellati: I dati di una persona anonimizzata ne sono stati cancellati: non viene più letto. |
+| `error` | char |  | Errore |
+| `file_name` | char | sì | File originale: Nome del file al suo arrivo. |
+| `filed_at` | datetime |  | Archiviato il |
+| `filed_by_id` | → `res.users` |  | Archiviato da |
+| `filing` | selection |  | Archiviazione: Automatico: atrion lo ha archiviato da solo. Verificato: lo ha archiviato una persona. |
+| `given` | json |  | Inserito a mano: I dati inseriti da una persona; atrion non li tocca. |
+| `hint` | selection |  | Avviso |
+| `identified` | boolean |  | Comprovato: Più di un nome porta ai record: un indirizzo, un numero o un conto. |
+| `identifier_ids` | ⇇ `atrion.inbox.identifier` |  | Conti e numeri |
+| `mandate_id` | → `atrion.mandate` |  | Mandato |
+| `name` | char |  | Nome: Nome del file del documento, ad es. 2026-12-22 Disdetta Esempio.pdf. |
+| `next_try_at` | datetime |  | Prossimo tentativo |
+| `own_name` | char |  | Nome inserito a mano |
+| `page_count` | integer |  | Numero di pagine |
+| `page_ids` | ⇇ `atrion.inbox.page` |  | Pagine |
+| `party_id` | → `atrion.party` |  | Parte |
+| `property_id` | → `atrion.property` |  | Immobile |
+| `proposal` | json |  | Proposta di atrion: I dati che atrion ha trovato da solo. |
+| `reading_model` | char |  | Letto da: Modello del provider di IA che ha letto la scansione; vuoto: la ha letta atrion. |
+| `recognised` | json |  | Dati riconosciuti: Ciò che l’IA ha letto: per ogni dato il valore, il passaggio e la posizione. |
+| `reference` | char |  | Riferimento: Numero del documento, p. es. D-2026-1042; uguale per tutte le sue versioni. *(calcolato)* |
+| `replaces_id` | → `documents.document` |  | Nuova versione di: Archiviato come nuova versione di questo documento. |
+| `scope` | selection |  | Riguarda: Il documento riguarda l’intero immobile o l’intero mandato, non un singolo oggetto. |
+| `sender_email` | char |  | Inviato da |
+| `sender_id` | → `atrion.party` |  | Mittente |
+| `source` | selection | sì | Arrivato tramite |
+| `starts` | integer |  | Avvii del passo: Quante volte il passo è iniziato senza terminare. |
+| `state` | selection | sì | Stato dell'elaborazione |
+| `status` | selection |  | Stato |
+| `step` | selection |  | Passo |
+| `subject` | char |  | Oggetto |
+| `task_id` | → `mail.activity` |  | Compito |
+| `thorough` | boolean |  | Leggi di nuovo: Richiesto da una persona: la prossima lettura confronta più modi di leggere le pagine. |
+| `unit_id` | → `atrion.unit` |  | Oggetto |
+| `valid_until` | date |  | Valido fino al |
+
+
+### atrion.inbox.identifier
+
+atrion: numero di conto o di cliente in un documento della posta in arrivo. Modulo `atrion_inbox`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `entry_id` | → `atrion.inbox.entry` | sì | Documento |
+| `kind` | selection | sì | Tipo |
+| `value` | char | sì | Valore |
+
+
+### atrion.inbox.page
+
+atrion: pagina di un documento nella posta in arrivo. Modulo `atrion_inbox`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `entry_id` | → `atrion.inbox.entry` | sì | Voce |
+| `image` | binary |  | Immagine |
+| `number` | integer | sì | Pagina |
+| `ratio` | float |  | Altezza per larghezza |
+| `words` | json |  | Parole: [testo, sinistra, alto, larghezza, altezza] di ogni parola, come parti della larghezza e dell’altezza. |
+
+
+### atrion.inbox.rule
+
+atrion: regola della posta in arrivo. Modulo `atrion_inbox`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `checked_count` | integer |  | Verificato: Documenti riconosciuti da atrion e archiviati da una persona. *(calcolato)* |
+| `document_type_id` | → `atrion.document.type` | sì | Tipo di documento |
+| `filing` | selection | sì | Archiviazione: Archiviare automaticamente: senza una persona, se tipo, record e date sono chiari. Un documento che richiede una parte è sempre verificato. |
+| `needs_party` | boolean |  | Richiede una parte: Ad es. una disdetta, ma non una polizza assicurativa. *(calcolato)* |
+| `right_share` | float |  | Riconosciuti correttamente (%): Documenti verificati di cui nessuno ha modificato ciò che atrion aveva trovato. *(calcolato)* |
+| `sequence` | integer |  | Sequenza |
+| `task` | char |  | Compito: Cosa c’è da fare, ad es. confermare la disdetta. |
+| `task_user_id` | → `res.users` |  | Compito per: Riceve un compito per ogni documento archiviato. |
+
+
+### atrion.kai
+
+atrion: Kai. Modulo `atrion_kai`, eredita `atrion.history.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `access` | selection |  | Fare domande *(calcolato)* |
+| `accounting` | boolean |  | Contabilità: Kai legge fatture, pagamenti, partite aperte e saldi per le persone con diritti nella contabilità. Quello che trova va al provider di IA. |
+| `areas` | char |  | Ambiti *(calcolato)* |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `created` | datetime |  | Preparato |
+| `documents` | boolean |  | Documenti: Kai trova documenti e ne legge il testo, con i diritti della persona che chiede. Il testo va al provider di IA. |
+| `embedding_model` | char |  | Modello di embedding: Il modello nel file che trasforma una domanda in numeri, con l'inizio della sua revisione. *(calcolato)* |
+| `file_format` | char |  | Formato *(calcolato)* |
+| `file_id` | integer |  | File *(calcolato)* |
+| `has_previous` | boolean |  | File precedente conservato *(calcolato)* |
+| `inbox` | boolean |  | Posta in arrivo ed e-mail: Kai legge i documenti e le e-mail della posta in arrivo per le persone con il ruolo atrion Posta in arrivo. Il testo va al provider di IA. |
+| `mcp` | boolean |  | Kai tramite MCP |
+| `model` | selection |  | Modello *(calcolato)* |
+| `passage_count` | integer |  | Passaggi |
+| `problem` | char |  | Perché Kai non può rispondere *(calcolato)* |
+| `records` | boolean |  | Dati di atrion: Kai consulta tutto ciò che atrion offre tramite MCP, per esempio mandati, immobili, oggetti, contratti di locazione e conduttori, con i diritti della persona che chiede. Quello che trova va al provider di IA con la domanda. |
+| `source_count` | integer |  | Fonti |
+| `state` | selection |  | File delle conoscenze *(calcolato)* |
+| `web` | boolean |  | Internet: Kai cerca in internet quando le sue conoscenze non bastano, tramite OpenAI o Azure Foundry. Il provider addebita ogni ricerca e la passa al suo motore di ricerca; Kai omette persone e indirizzi e non cerca più in una conversazione in cui ha letto documenti, e-mail o la contabilità. |
+
+
+### atrion.kai.message
+
+atrion: risposta di Kai. Modulo `atrion_kai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `answer` | json |  | Risposta: Blocchi di testo, ciascuno con i numeri delle sue fonti. |
+| `answer_text` | text |  | Risposta come testo *(calcolato)* |
+| `asked_in` | json |  | Chiesto in: Lingua, fuso orario e società della pagina. |
+| `asked_on` | datetime | sì | Chiesto il |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `error` | char |  | Problema: Perché Kai non ha risposto. |
+| `feedback` | selection |  | Feedback |
+| `interrupted` | boolean |  | Interrotto *(calcolato)* |
+| `model` | char |  | Modello |
+| `outside` | boolean |  | Ha letto testi di altri: Kai ha letto documenti, e-mail o la contabilità: questa conversazione non cerca più in internet. |
+| `question_id` | → `atrion.kai.question` | sì | Domanda |
+| `sources` | json |  | Fonti: I passaggi su cui si basa la risposta, come erano allora. |
+| `started_on` | datetime |  | Risposta iniziata il |
+| `state` | selection | sì | Stato |
+| `text` | text | sì | Chiesto il |
+
+
+### atrion.kai.question
+
+atrion: domanda a Kai. Modulo `atrion_kai`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `message_ids` | ⇇ `atrion.kai.message` |  | Messaggi |
+| `name` | char | sì | Titolo |
+| `number` | integer | sì | Numero |
+
+
+### res.partner.industry
+
+Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono o modificano.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `code` | char |  | Codice: Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `sequence` | integer |  | Sequenza |
+
+
+### l10n_ch.address.type
+
+Tipo di indirizzo. Modulo `atrion_master_data, l10n_ch_address`, eredita `atrion.master.locked.mixin`, `l10n_ch.address.code.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `code` | char | sì | Codice: Chiave tecnica; le interfacce vi fanno riferimento per indicare il valore. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name` | char | sì | Nome |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `official_code` | char |  | Codice ufficiale: Codice dello standard svizzero (eCH). |
+| `partner_type` | char | sì | Tipo di indirizzo Odoo: Valore del campo tipo di un indirizzo di questo tipo. |
+| `sequence` | integer |  | Sequenza |
+
+
+### l10n_ch.legal.form
+
+Forma giuridica. Modulo `atrion_master_data, l10n_ch_company`, eredita `atrion.master.locked.mixin`, `l10n_ch.company.code.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `code` | char | sì | Codice: Chiave tecnica; le interfacce vi fanno riferimento per indicare il valore. |
+| `commercial_register` | boolean |  | Nel registro di commercio: Forme giuridiche del gruppo 01, iscritte nel registro di commercio. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name` | char | sì | Nome |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `official_code` | char |  | Codice ufficiale: Codice dello standard svizzero (eCH). |
+| `sequence` | integer |  | Sequenza |
+
+
+### l10n_ch.gender
+
+Sesso. Modulo `atrion_master_data, l10n_ch_person`, eredita `atrion.master.locked.mixin`, `l10n_ch.person.code.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `code` | char | sì | Codice: Chiave tecnica; le interfacce vi fanno riferimento per indicare il valore. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name` | char | sì | Nome |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `official_code` | char |  | Codice ufficiale: Codice dello standard svizzero (eCH). |
+| `sequence` | integer |  | Sequenza |
+
+
+### l10n_ch.marital.status
+
+Stato civile. Modulo `atrion_master_data, l10n_ch_person`, eredita `atrion.master.locked.mixin`, `l10n_ch.person.code.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `code` | char | sì | Codice: Chiave tecnica; le interfacce vi fanno riferimento per indicare il valore. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name` | char | sì | Nome |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `official_code` | char |  | Codice ufficiale: Codice dello standard svizzero (eCH). |
+| `sequence` | integer |  | Sequenza |
+
+
+### l10n_ch.residence.permit
+
+Permesso per stranieri. Modulo `atrion_master_data, l10n_ch_person`, eredita `atrion.master.locked.mixin`, `l10n_ch.person.code.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `card_letter` | char |  | Lettera del permesso: Lettera del permesso, ad esempio B. |
+| `code` | char | sì | Codice: Chiave tecnica; le interfacce vi fanno riferimento per indicare il valore. |
+| `locked` | boolean |  | Bloccato: Fornito con atrion e di sola lettura: atrion si basa sui suoi codici. *(calcolato)* |
+| `name` | char | sì | Nome |
+| `name_translations` | html |  | Traduzioni: Il nome in ogni lingua attiva. *(calcolato)* |
+| `official_code` | char |  | Codice ufficiale: Codice dello standard svizzero (eCH). |
+| `sequence` | integer |  | Sequenza |
+
+
+### atrion.contact.relation
+
+atrion: relazione tra due contatti. Modulo `atrion_parties`, eredita `atrion.import.mixin`, `atrion.public.id.mixin`, `atrion.time.slice.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `category` | selection |  | Categoria |
+| `contact_id` | → `res.partner` | sì | Contatto: Il contatto rappresentato, ad es. la persona sotto curatela. |
+| `correction_note` | text |  | Nota di correzione |
+| `correspondence_to` | selection | sì | Posta a: Predefinito dal tipo; modificabile per relazione. |
+| `date_end` | date |  | Fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
+| `date_start` | date | sì | Dal |
+| `end_reason_id` | → `atrion.master.relation.end.reason` |  | Motivo della fine |
+| `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
+| `note` | text |  | Osservazione |
+| `other_contact_id` | → `res.partner` |  | Persona *(calcolato)* |
+| `reference` | char |  | Base: Ad es. decisione ARP del 12.02.2027, procura del … |
+| `related_contact_id` | → `res.partner` | sì | Rappresentanza: La rappresentanza, ad es. la curatela. |
+| `relation_type_id` | → `atrion.master.relation.type` | sì | Tipo |
+| `scope` | selection | sì | Portata: Solo informazione: atrion la mostra con il contratto e non verifica firme. |
+| `side_label` | char |  | Relazione *(calcolato)* |
+
+
+### atrion.merged.contact
+
+atrion: contatto unito. Modulo `atrion_parties`, eredita `atrion.history.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `former_id` | integer |  | ID precedente del database: Con esso il registro di audit e le chiamate di un provider di IA indicano ancora il contatto unito. |
+| `merged_contact_uuid` | char |  | ID precedente |
+| `merged_on` | datetime |  | Unito il |
+| `name` | char |  | Nome precedente |
+| `number` | char |  | Numero precedente |
+| `partner_id` | → `res.partner` | sì | Unito in |
+
+
+### atrion.quality.check
+
+atrion: controllo dei dati. Modulo `atrion_quality`, eredita `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `batch_size` | integer |  | Record per esecuzione: Per i controlli che interrogano un registro online: dopo questo numero di record i risultati vengono salvati. L'esecuzione prosegue finché ha tempo, la successiva riprende da lì. |
+| `category` | selection |  | Categoria |
+| `code` | char | sì | Codice |
+| `cursor` | integer |  | Ultimo record controllato: Dove riprende l'esecuzione successiva, per i controlli eseguiti a parti. |
+| `description` | text |  | Descrizione |
+| `enabled` | boolean |  | Attivo: Il controllo viene eseguito in background al suo intervallo. |
+| `finding_ids` | ⇇ `atrion.quality.finding` |  | Risultati |
+| `interval` | selection | sì | Intervallo |
+| `last_checked` | integer |  | Controllati nell'ultima esecuzione |
+| `last_error` | char |  | Errore dell'ultima esecuzione |
+| `last_run_at` | datetime |  | Ultima esecuzione |
+| `name` | char | sì | Nome |
+| `next_run_at` | datetime |  | Prossima esecuzione |
+| `open_count` | integer |  | Risultati attivi *(calcolato)* |
+| `run_requested` | boolean |  | In attesa di esecuzione: Avviato a mano dall'elenco: viene eseguito in background nei prossimi minuti. |
+| `sequence` | integer |  | Sequenza |
+| `source` | selection |  | Fonte: Il registro con cui il controllo confronta. |
+
+
+### atrion.quality.finding
+
+atrion: risultato di un controllo dei dati. Modulo `atrion_quality`, eredita `atrion.chosen.mandates.mixin`, `atrion.public.id.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
+| `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `category` | selection |  | Categoria |
+| `check_id` | → `atrion.quality.check` | sì | Controllo |
+| `company_id` | → `res.company` |  | Ditta |
+| `details` | char |  | Valore attuale salvato |
+| `details_shown` | char |  | Valore attuale *(calcolato)* |
+| `done_at` | datetime |  | Risolto |
+| `first_found_at` | datetime |  | Trovato |
+| `last_found_at` | datetime |  | Ultimo rilevamento |
+| `mandate_id` | → `atrion.mandate` |  | Mandato |
+| `next_step` | selection |  | Prossimo passo |
+| `personal` | boolean |  | Dati personali protetti |
+| `problem` | selection | sì | Problema |
+| `record_name` | char |  | Record |
+| `res_id` | many2one_reference | sì | ID del record |
+| `res_model` | char | sì | Modello |
+| `state` | selection | sì | Stato |
+| `suggestion` | char |  | Proposta salvata |
+| `suggestion_data` | json |  | Dati della proposta |
+| `suggestion_shown` | char |  | Proposta *(calcolato)* |
+| `translations` | json |  | Testi in ogni lingua |
+| `without_egid` | boolean |  | Edificio senza EGID *(calcolato)* |
+
+
+### atrion.setting.value
+
+atrion: valore di un’impostazione per un mandato. Modulo `atrion_settings`, eredita `atrion.history.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `mandate_id` | → `atrion.mandate` | sì | Mandato |
+| `setting_id` | → `atrion.setting` | sì | Impostazione |
+| `stored_value` | char | sì | Valore salvato |
+| `value_display` | char |  | Valore *(calcolato)* |
+
+
+### l10n_ch.gwr.cache
+
+Svizzera: risposta del REA conservata per un giorno. Modulo `l10n_ch_gwr`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `fetched_at` | datetime | sì | Recuperato il |
+| `key` | char | sì | Chiave |
+| `payload` | text | sì | Contenuto |
+
+
+### l10n_ch.post.house
+
+Numero civico della Posta. Modulo `l10n_ch_locality`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `building_names` | text |  | Nomi degli edifici: Uno per riga. |
+| `hauskey` | integer | sì | Chiave della casa |
+| `missing_since` | date |  | Manca dal: Se la voce manca anche nel file successivo, viene eliminata. |
+| `number` | char |  | Numero: Con il suffisso, ad es. 12a; vuoto se la via non ne ha. |
+| `official` | boolean |  | Ufficiale: Numero della misurazione ufficiale. |
+| `street_id` | → `l10n_ch.post.street` | sì | Via |
+
+
+### l10n_ch.post.postcode
+
+NPA della Posta. Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `additional_number` | char |  | Cifra supplementare |
+| `bfs_number` | integer |  | Numero UST |
+| `canton` | char |  | Cantone |
+| `language` | selection |  | Lingua |
+| `name` | char | sì | Nome |
+| `onrp` | integer | sì | ONRP: Chiave del NPA presso la Posta. |
+| `other_names` | text |  | Altri nomi: Uno per riga. |
+| `run_id` | → `l10n_ch.locality.run` |  | Ultimo aggiornamento |
+| `short_name` | char |  | Nome breve: 18 caratteri. |
+| `valid_from` | date |  | Valido dal |
+| `valid_to` | date |  | Valido fino al |
+| `zip` | char | sì | NPA |
+| `zip_type` | selection | sì | Tipo di NPA |
+
+
+### l10n_ch.post.street
+
+Via o nome di edificio della Posta. Modulo `l10n_ch_locality`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `canton` | char |  | Cantone *(calcolato)* |
+| `house_count` | integer |  | Numero di numeri civici *(calcolato)* |
+| `house_ids` | ⇇ `l10n_ch.post.house` |  | Numeri civici |
+| `kind` | selection | sì | Tipo |
+| `locality` | char |  | Località *(calcolato)* |
+| `missing_since` | date |  | Manca dal: Se la voce manca anche nel file successivo, viene eliminata. |
+| `name` | char | sì | Nome |
+| `official` | boolean |  | Ufficiale: Nome della misurazione ufficiale. |
+| `other_names` | text |  | Altri nomi: Uno per riga. |
+| `postcode_id` | → `l10n_ch.post.postcode` | sì | NPA della Posta |
+| `short_name` | char |  | Nome breve |
+| `strid` | integer | sì | STRID: Chiave della via presso la Posta. |
+| `zip` | char | sì | NPA |
+
+
+### l10n_ch.postcode
+
+NPA svizzero. Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `additional_number` | char |  | Cifra supplementare |
+| `canton` | char |  | Sigla del cantone |
+| `city_id` | → `res.city` |  | Località |
+| `coord_e` | float |  | Est (MN95) *(calcolato)* |
+| `coord_n` | float |  | Nord (MN95) *(calcolato)* |
+| `country_id` | → `res.country` |  | Paese |
+| `language` | selection |  | Lingua |
+| `municipality_id` | → `l10n_ch.municipality` |  | Comune *(calcolato)* |
+| `municipality_ids` | ⇄ `l10n_ch.municipality` |  | Tutti i comuni: Tutti i comuni in cui si estende la località. *(calcolato)* |
+| `name` | char |  | Nome |
+| `post_postcode_id` | → `l10n_ch.post.postcode` |  | NPA della Posta |
+| `source` | selection |  | Fonte |
+| `state_id` | → `res.country.state` |  | Cantone |
+| `valid_from` | date |  | Valido dal |
+| `valid_to` | date |  | Valido fino al |
+| `zip` | char |  | NPA |
+| `zip_type` | selection |  | Tipo di NPA |
+
+
+### l10n_ch.price.index
+
+Indice nazionale dei prezzi al consumo. Modulo `l10n_ch_rent_index`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `base_month` | date | sì | Base dell'indice: Il mese il cui indice è di 100 punti. |
+| `manual` | boolean |  | Inserito a mano |
+| `month` | date | sì | Mese |
+| `published_on` | date |  | Pubblicato il: Senza giorno, il valore è considerato pubblicato dal secondo mese dopo il proprio. |
+| `run_id` | → `l10n_ch.price.index.run` |  | Ultimo aggiornamento |
+| `value` | float | sì | Indice |
+
+
+### l10n_ch.price.index.run
+
+Aggiornamento dell'indice nazionale dei prezzi al consumo. Modulo `l10n_ch_rent_index`, eredita `l10n_ch.register.run`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `count_archived` | integer |  | Non più valido |
+| `count_created` | integer |  | Nuovi |
+| `count_kept` | integer |  | Inserimenti manuali mantenuti |
+| `count_reactivated` | integer |  | Di nuovo validi |
+| `count_read` | integer |  | Lette |
+| `count_unchanged` | integer |  | Invariati |
+| `count_updated` | integer |  | Modificati |
+| `data_date` | date |  | Stato dei dati al |
+| `file_hash` | char |  | SHA-256 |
+| `file_name` | char |  | File |
+| `file_size` | integer |  | Byte |
+| `finished_at` | datetime |  | Terminato |
+| `message` | text |  | Messaggio |
+| `source_url` | char |  | Fonte |
+| `started_at` | datetime | sì | Avviato |
+| `state` | selection | sì | Stato |
+| `trigger` | selection | sì | Attivazione |
+| `unchanged_file` | boolean |  | Stesso file dell'ultima volta |
+| `user_id` | → `res.users` |  | Avviato da |
+
+
+### l10n_ch.reference.rate
+
+Tasso ipotecario di riferimento svizzero. Modulo `l10n_ch_rent_index`, eredita `mail.activity.mixin`, `mail.thread`.
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `active` | boolean |  | Attivo |
+| `checked_on` | date | sì | Ultima conferma il: Il giorno in cui questo tasso è stato confrontato l'ultima volta con la pubblicazione dell'Ufficio federale delle abitazioni. |
+| `rate` | float | sì | Tasso (%) |
+| `source_url` | char |  | Fonte |
+| `valid_from` | date | sì | Valido dal |

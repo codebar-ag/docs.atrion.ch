@@ -29,7 +29,7 @@ People with the role **atrion Administrator** see costs, prices and monthly rece
 - The costs of a call are fixed once it is made, with the price, rate and markup of its day. A new price applies only from its own day.
 - A price that calls were calculated with is locked. For another price, rate or markup, add a new one with its own **Valid from**; **Duplicate** is the quickest way.
 - After the installation the price list is empty. If the price of a model is missing, the overview says so and its calls are not in the costs. Add the price with a matching **Valid from** and click **Calculate missing costs**.
-- atrion fills in the markup from **AI › Settings** for new prices. Every price can have its own.
+- atrion fills in the markup from **Management › Settings** for new prices. Every price can have its own.
 - If the calls of a row have different markups, it shows their average.
-- A closed month never changes. It can be closed only once every call has a price. A call reported later counts in the next open month.
+- A closed month never changes. It can be closed only once every call has a price. A call logged only afterwards counts in the next open month.
 - The amounts are without VAT. atrion calculates with the prices you enter; it does not compare them with the provider's invoice.

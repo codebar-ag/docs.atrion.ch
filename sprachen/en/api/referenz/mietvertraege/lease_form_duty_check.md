@@ -21,11 +21,11 @@ Says whether a lease of this unit signed on a day needs the official form for th
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `unit` | uuid | yes | Unit: its id. |
 | `date_signed` | date |  | Day the lease is signed; default today. It decides, not the start. |
+| `unit` | uuid | yes | Unit: its id. |

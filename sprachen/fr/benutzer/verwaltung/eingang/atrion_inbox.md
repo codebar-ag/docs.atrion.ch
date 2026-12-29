@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: cd84485
+quelle: 4373e9af
 description: "atrion Entrée : lire les documents reçus, les reconnaître et les classer dans le bon mandat, avec des règles claires de protection des données."
 ---
 
@@ -15,7 +15,7 @@ Résiliations, polices, factures et rapports de travail arrivent par bien des ch
 
 ## Installation
 
-L’application a besoin des applications [Documents](../dokumente/atrion_documents.md) et [IA](../../administration/ki/atrion_ai.md). Installez-la sous **Applications** avec *atrion Inbox*. Pour les scans et les photos, le serveur a besoin des programmes Tesseract et Poppler ; votre hébergeur les installe, et la vérification préalable indique s’ils sont présents.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Elle s'appuie sur les applications [Documents](../dokumente/atrion_documents.md) et [IA](../../administration/ki/atrion_ai.md). Pour les scans et les photos, le serveur a besoin des programmes Tesseract et Poppler ; votre hébergeur les installe, et la vérification préalable indique s’ils sont présents.
 
 ## Fonctions
 
@@ -32,12 +32,12 @@ Sous **Entrée › Traiter**, vous voyez ce qui est encore ouvert. Retirez le fi
 | Dans le document | atrion trouve |
 |---|---|
 | Adresse, numéro de l’immeuble ou EGID | l’immeuble et son mandat |
-| Numéro du mandat | le mandat |
+| Numéro du mandat, seul, après le mot mandat ou à côté du nom de ce mandat | le mandat |
 | IBAN, numéro de compte, IDE ou adresse e-mail du propriétaire | le mandat, si cette indication est saisie dans le contact |
 | Nom du propriétaire, aussi dans un autre ordre | le mandat ; une personne le vérifie |
 | Compte ou numéro de client d’un document antérieur | le mandat dans lequel vous avez classé le document antérieur |
 
-Si un numéro mène à plusieurs mandats, il ne dit plus rien et vous choisissez vous-même.
+Si un numéro mène à plusieurs mandats, il ne dit plus rien et vous choisissez vous-même. atrion ne prend pas un autre nombre du texte, par exemple un NPA, pour le numéro d'un mandat. Si le numéro et le nom mènent à des mandats différents, une personne décide.
 
 ## Paramètres
 

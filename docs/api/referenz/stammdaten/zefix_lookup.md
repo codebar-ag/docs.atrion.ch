@@ -1,5 +1,5 @@
 ---
-description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse."
+description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse und bei einer übernommenen …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines
 
 `POST /api/atrion/v1/op/zefix.lookup`
 
-Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse. Verwendet den in atrion gesetzten Zugang; ändert nichts.
+Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse und bei einer übernommenen Firma ihren Nachfolgerinnen. Verwendet den in atrion gesetzten Zugang; ändert nichts.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,7 +21,7 @@ Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse. 
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 

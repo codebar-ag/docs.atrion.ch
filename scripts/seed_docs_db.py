@@ -1,7 +1,7 @@
 # Fiktive Demodaten für die Screenshot-Datenbank (zum Beispiel odoo_atrion_docs).
 #
 # Läuft in der Odoo-Shell gegen eine eigene Datenbank, nie gegen die produktive Instanz:
-#   ATRION_PASSWORD=… odoo-bin shell -c <odoo.conf> -d odoo_atrion_docs --no-http < scripts/seed_docs_db.py
+#   python scripts/demo_db.py aufbauen   (spielt es in odoo-update ein, mit der Rolle odoo)
 #
 # Das Passwort für Max Mustermann (Login wie in ATRION_LOGIN, Standard "admin") und
 # jutta.musterfrau@example.ch kommt nur aus der Umgebung. Das Skript lässt sich mehrfach ausführen
@@ -77,6 +77,9 @@ for i, (name, funktion, ort) in enumerate(LEUTE):
 leute["Jutta Musterfrau"].write({"password": E["ATRION_PASSWORD"],
                                  "group_ids": [(4, env.ref("base.group_user_regular").id)]})
 
+# Keine Einführungstouren von Odoo: ihr Zeiger läge auf den Bildern der Startseite
+env["res.users"].with_context(active_test=False).search([("tour_enabled", "=", True)]).write({"tour_enabled": False})
+
 # Zwei-Faktor und Passkeys zurücksetzen, damit jeder Lauf gleich beginnt
 ids = tuple([admin.id] + [u.id for u in leute.values()])
 env.cr.execute("UPDATE res_users SET totp_secret = NULL WHERE id IN %s", [ids])
@@ -117,28 +120,40 @@ if "atrion.mandate" in env:
 
     einheiten = {c: wert("atrion.management.unit", c, n) for c, n in
                  [("ZH", "Bewirtschaftung Zürich"), ("BE", "Bewirtschaftung Bern"), ("STW", "Stockwerkeigentum")]}
-    # Jutta und Max bewirtschaften die Verwaltungen
-    for user, einheit in [(admin, "ZH"), (leute["Jutta Musterfrau"], "ZH"), (leute["Eva Schneider"], "BE")]:
-        if "user_ids" in einheiten[einheit]._fields:
-            einheiten[einheit].user_ids = [(4, user.id)]
-    # Teams: wer ein Mandat betreut
+    # Teams: wer die Mandate einer Verwaltung betreut und sieht
     teams = {}
     if "atrion.team" in env:
         Team = env["atrion.team"].with_context(active_test=False)
-        for code, name, einheit, verantwortlich, sachbearbeitung, telefon in [
-                ("ZH-S", "Team Zürich Stadt", "ZH", admin, leute["Jutta Musterfrau"], "+41 44 000 10 10"),
-                ("ZH-L", "Team Zürichsee", "STW", leute["Jutta Musterfrau"], admin, "+41 44 000 10 20"),
-                ("BE-M", "Team Bern", "BE", leute["Eva Schneider"], leute["Eva Schneider"], "+41 31 000 10 30")]:
+        jutta, eva, claudia, david, fabio = (leute[n] for n in ("Jutta Musterfrau", "Eva Schneider", "Claudia Meier", "David Frei", "Fabio Rossi"))
+        for code, name, einheit, telefon, mitglieder in [
+                ("ZH-S", "Team Zürich Stadt", "ZH", "+41 44 000 10 10",
+                 [(admin, "responsible"), (jutta, "clerk"), (claudia, "accounting"), (david, "technical")]),
+                ("ZH-L", "Team Zürichsee", "STW", "+41 44 000 10 20", [(jutta, "responsible"), (admin, "clerk"), (claudia, "accounting")]),
+                ("BE-M", "Team Bern", "BE", "+41 31 000 10 30", [(eva, "responsible"), (fabio, "assistant")])]:
             team = Team.search([("code", "=", code)], limit=1) or Team.create({
-                "code": code, "name": name, "responsible_user_id": verantwortlich.id,
-                "clerk_user_id": sachbearbeitung.id, "member_ids": [(6, 0, (verantwortlich | sachbearbeitung).ids)],
+                "code": code, "name": name,
                 "phone": telefon, "email": f"{code.lower()}@project-atrion.example.ch",
                 "management_unit_ids": [(6, 0, einheiten[einheit].ids)]})
+            for user, rolle in mitglieder:
+                if user not in team.user_ids:
+                    env["atrion.team.member"].create({"team_id": team.id, "user_id": user.id,
+                                                      "role_id": env.ref(f"atrion_base.master_team_role_{rolle}").id})
             teams[code] = team
-    # Rechte: Max ist atrion Administrator, Jutta atrion User
-    leute["Jutta Musterfrau"].group_ids = [(4, env.ref("atrion_base.group_user").id)]
+    # Rechte: Max ist atrion Administrator, die Mitglieder der Teams sind atrion User
+    admin.group_ids = [(4, env.ref("atrion_base.group_admin").id)]
+    for name in ("Jutta Musterfrau", "Eva Schneider", "Claudia Meier", "David Frei", "Fabio Rossi"):
+        leute[name].group_ids = [(4, env.ref("atrion_base.group_user").id)]
     # Max sieht im Audit auch Konfiguration, Integritätsprüfung und Export
     admin.group_ids = [(4, env.ref("audit_trail.group_audit_admin").id)]
+
+    # Orte der Adressen: Ohne sie meldet jedes Formular «Die Postleitzahl … ist nicht im amtlichen Verzeichnis»
+    schweiz = env.ref("base.ch")
+    for plz, ort, kanton in [("1003", "Lausanne", "VD"), ("3011", "Bern", "BE"), ("4051", "Basel", "BS"), ("4057", "Basel", "BS"),
+                             ("6900", "Lugano", "TI"), ("8000", "Zürich", "ZH"), ("8001", "Zürich", "ZH"),
+                             ("8002", "Zürich", "ZH"), ("8004", "Zürich", "ZH"), ("8005", "Zürich", "ZH"), ("8800", "Thalwil", "ZH")]:
+        if not env["res.city"].search_count([("country_id", "=", schweiz.id), ("zipcode", "=", plz)]):
+            env["res.city"].create({"name": ort, "zipcode": plz, "country_id": schweiz.id, "state_id": env["res.country.state"].search(
+                [("country_id", "=", schweiz.id), ("code", "=", kanton)], limit=1).id})
 
     Partner = env["res.partner"].with_context(active_test=False)
 
@@ -173,17 +188,17 @@ if "atrion.mandate" in env:
 
     Party = env["atrion.party"].with_context(active_test=False)
     if not Party.search([("member_ids", "in", ruth.ids)], limit=1):
-        op("party.create", {"type": "community", "subtype": "couple", "members": [
-            {"contact_id": ruth.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"},
-            {"contact_id": peter.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"}]})
+        op("party.create", {"type": "community", "community_type": "couple", "members": [
+            {"contact": ruth.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"},
+            {"contact": peter.atrion_uuid, "role": "co_owner", "date_start": "2019-04-01"}]})
     ehepaar = Party.search([("member_ids", "in", ruth.ids)], limit=1)
     if not ehepaar.partner_id.street:
         ehepaar.partner_id.write({"street_name": "Seestrasse", "street_number": "12", "zip": "8002", "city": "Zürich"})
     if not Party.search([("member_ids", "in", lea.ids)], limit=1):
-        op("party.create", {"type": "community", "subtype": "heirs", "members": [
-            {"contact_id": lea.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
-            {"contact_id": marco.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
-            {"contact_id": sophie.atrion_uuid, "role": "heir", "date_start": "2024-02-01"}]})
+        op("party.create", {"type": "community", "community_type": "heirs", "members": [
+            {"contact": lea.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
+            {"contact": marco.atrion_uuid, "role": "heir", "date_start": "2024-02-01"},
+            {"contact": sophie.atrion_uuid, "role": "heir", "date_start": "2024-02-01"}]})
 
     Mandat = env["atrion.mandate"].with_context(active_test=False)
 
@@ -195,8 +210,8 @@ if "atrion.mandate" in env:
         uuid = op("mandate.create", {"number": nummer, "type": typ, "date_start": start,
                                      "management_unit": einheiten[einheit].id, "legal_owner": owner})["id"]
         rec = Mandat.search([("atrion_uuid", "=", uuid)])
-        if team in teams and "team_id" in rec._fields:
-            rec.team_id = teams[team]
+        if team in teams:
+            rec.team_ids = teams[team]
         if status in ("active", "terminated", "archived"):
             op("mandate.activate", {"id": rec.atrion_uuid})
         if status in ("terminated", "archived"):
@@ -234,6 +249,18 @@ if "atrion.mandate" in env:
         liegenschaft(m2001, "301", "residential", "Sonnenhalde", "7", "8800", "Thalwil",
                      ["apartment", "apartment", "apartment", "apartment", "garage_space"])
         liegenschaft(m1003, "401", "residential", "Seestrasse", "14", "8002", "Zürich", ["house"])
+
+        # Stockwerkeigentum: Geschosse, Wertquoten und wem die Objekte gehören, mit Anteilen als Bruch
+        stwe = env["atrion.unit"].search([("property_id.number", "=", "301")], order="id")
+        for objekt, etage, quote in zip(stwe, ("eg", "og1", "og1", "og2", "ug1"), (230, 240, 250, 260, 20)):
+            objekt.write({"floor_id": env.ref(f"atrion_master_data.master_floor_{etage}").id, "value_quota": quote})
+        if not env["atrion.unit.ownership"].search_count([]):
+            for nummer, eigentuemer in (("1", [(anlagen, 1, 1)]), ("2", [(sophie, 1, 2), (marco, 1, 2)]),
+                                        ("5", [(anlagen, 1, 3), (sophie, 2, 3)])):
+                objekt = env["atrion.unit"].search([("property_id.number", "=", "301"), ("number", "=", nummer)])
+                for kontakt_rec, zaehler, nenner in eigentuemer:
+                    op("unit_ownership.create", {"unit": objekt.atrion_uuid, "owner": {"contact": {"id": kontakt_rec.atrion_uuid}},
+                                                 "share": {"numerator": zaehler, "denominator": nenner}, "date_start": "2020-01-01"})
 
     # Soll-Mietzinse der Liegenschaft 101 (ein Einstellplatz bleibt ohne), für die Mietzinsliste und erzeugte Dokumente
     if "atrion.unit.target.rent" in env and not env["atrion.unit.target.rent"].search_count([]):
@@ -302,6 +329,14 @@ if "atrion.mandate" in env:
                 while eingang.state == "processing":
                     eingang._atrion_do_step()
 
+# Einstellungen: ein Wert der Instanz und der eigene Wert eines Mandats. Neue Mandate und Liegenschaften zählen nach denen oben weiter
+if "atrion.setting" in env:
+    einstellung = env["atrion.setting"]._atrion_by_key
+    einstellung("numbering.next_mandate")._atrion_set(3001)
+    einstellung("numbering.next_property")._atrion_set(501)
+    einstellung("privacy.policy_url")._atrion_set("https://www.project-atrion.example.ch/datenschutz")
+    einstellung("privacy.policy_url")._atrion_set("https://www.pk-beispiel.example.ch/datenschutz", m1002)
+
 # KI: Preise, die Aufrufe des laufenden Jahres und Monatsbelege, damit die Übersicht etwas zeigt. Alles erfunden.
 if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
     import calendar
@@ -310,9 +345,12 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
 
     zufall = random.Random(7)
     heute = datetime.date.today()
+    # im ersten Quartal auch das Vorjahr, sonst gäbe es noch keinen Monatsbeleg
+    monate = [(jahr, monat) for jahr in range(heute.year - (heute.month < 4), heute.year + 1) for monat in range(1, 13)
+              if (jahr, monat) <= (heute.year, heute.month)]
     provider = env["atrion.ai.provider"].search([("name", "=", "KI-Provider Beispiel")], limit=1)
-    env["ir.config_parameter"].sudo().set_float("atrion_ai.markup_percent", 20)
-    preis = {"provider_id": provider.id, "valid_from": f"{heute.year}-01-01", "currency": "USD", "chf_rate": 0.8}
+    env["atrion.setting"]._atrion_by_key("ai.markup_percent")._atrion_set(20)
+    preis = {"provider_id": provider.id, "date_start": f"{monate[0][0]}-01-01", "currency": "USD", "chf_rate": 0.8}
     env["atrion.ai.price"].create([
         {**preis, "model": "modell-gross", "input_price": 4, "cache_read_price": 0.4, "cache_write_price": 5, "output_price": 16},
         {**preis, "model": "modell-klein", "input_price": 0.5, "cache_read_price": 0.05, "output_price": 2},
@@ -320,12 +358,12 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
     dokumente, lesen = env.ref("atrion_inbox.use_documents"), env.ref("atrion_inbox.use_reading")
     importer = env.ref("atrion_ai.use_import_assist")
     aufrufe = []
-    for monat in range(1, heute.month + 1):
-        tage = heute.day - 1 if monat == heute.month else calendar.monthrange(heute.year, monat)[1]
+    for jahr, monat in monate:
+        tage = heute.day - 1 if (jahr, monat) == monate[-1] else calendar.monthrange(jahr, monat)[1]
         for tag in range(1, tage + 1):
-            werktag = datetime.date(heute.year, monat, tag).weekday() < 5
+            werktag = datetime.date(jahr, monat, tag).weekday() < 5
             for _ in range(round((8 if werktag else 1) * (0.3 + monat / 12) * (0.6 + zufall.random() * 0.8))):
-                basis = {"called_at": datetime.datetime(heute.year, monat, tag, 6 + zufall.randrange(11), zufall.randrange(60)),
+                basis = {"called_at": datetime.datetime(jahr, monat, tag, 6 + zufall.randrange(11), zufall.randrange(60)),
                          "provider_id": provider.id, "duration_ms": 1500 + zufall.randrange(7000)}
                 if zufall.random() < 0.65:
                     aufrufe.append({**basis, "use_id": lesen.id, "model": "modell-ocr", "source": "inbox", "user_id": 1,
@@ -341,8 +379,8 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
                                     "output_tokens": 0 if fehler else 300 + zufall.randrange(700)})
     env["atrion.ai.usage"].search([]).unlink()
     env["atrion.ai.usage"].create(aufrufe)
-    for monat in range(1, heute.month - 1):
-        env["atrion.ai.closing"].with_context(lang="de_CH")._atrion_close(datetime.date(heute.year, monat, 1))
+    for jahr, monat in monate[:-2]:
+        env["atrion.ai.closing"].with_context(lang="de_CH")._atrion_close(datetime.date(jahr, monat, 1))
 
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()

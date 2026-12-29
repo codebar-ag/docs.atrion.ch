@@ -21,14 +21,14 @@ Génère un document à partir d'un modèle validé et le classe aussitôt en PD
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, pour un essai à blanc et pour ce qui ne fait que lire, la requête est exécutée à nouveau. 404 si vous n'avez plus le droit de voir l'enregistrement de la réponse enregistrée. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `template` | uuid | oui | Modèle validé ; son type de document et sa mise en page s'appliquent. |
-| `record` | string | oui | Id de l'enregistrement pour lequel il est créé : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |
-| `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie, du locataire ou du mandat. |
 | `date` | date |  | Date du document ; par défaut aujourd'hui. |
-| `mandate` | uuid |  | Mandat auquel appartient le document d'une partie et dont il porte l'en-tête ; obligatoire pour une partie. |
+| `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie, du locataire ou du mandat. |
+| `mandate` | uuid |  | Mandat auquel appartient le document d'une partie et dont il porte l'en-tête ; obligatoire pour une partie. Tout autre enregistrement a son propre mandat, un autre est refusé. |
+| `record` | uuid | oui | Id de l'enregistrement pour lequel il est créé : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |
+| `template` | uuid | oui | Modèle validé ; son type de document et sa mise en page s'appliquent. |

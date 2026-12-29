@@ -8,7 +8,7 @@ Tra due contatti registri chi rappresenta chi o chi appartiene a chi, ad esempio
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion User** o **atrion Administrator** vedono e aggiungono relazioni e le terminano. Solo un **atrion Administrator** può correggerle.
+Le persone con il ruolo **atrion User** o **atrion Administrator** vedono e aggiungono relazioni, le terminano e le correggono.
 
 ## Passaggi
 
@@ -41,6 +41,7 @@ I tipi sono fissi: curatela (ARP), tutela, rappresentanza legale (genitori), per
 ## Note
 
 - Una relazione non viene mai cancellata. Quando finisce, fai clic su **Termina** nella sua riga, scegli l'ultimo giorno e un **Motivo della fine**, ad esempio «Revocata dall'autorità» o «Decesso». Resta in grigio nell'elenco.
-- Un atrion Administrator corregge una registrazione errata con **Correggi**: tipo, dal, fino al e motivo della fine, con una nota sotto **Perché si corregge?** per la cronologia.
+- Correggi una registrazione errata con **Correggi**: tipo, dal, fino al e motivo della fine, con una nota sotto **Perché si corregge?** per la cronologia.
+- Se apri il contatto del rappresentante, la stessa scheda indica chi rappresenta e in quale ruolo.
 - Due relazioni dello stesso tipo tra gli stessi contatti non possono decorrere contemporaneamente, e un contatto non può essere in relazione con se stesso.
 - Tramite l'interfaccia: `relation_create`, `relation_end` e `relation_correct`.
