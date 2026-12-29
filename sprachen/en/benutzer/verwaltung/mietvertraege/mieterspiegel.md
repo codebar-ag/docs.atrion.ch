@@ -27,6 +27,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 ## Notes
 
 - A unit its owner lives in shows **Lived in by the owner** and does not count as vacant.
+- If you give up the management of a property, the unit stays let until the last day, without notice given. After that it does not count as vacant, because you no longer manage it.
 - Use the icon at the right of the list header to show the area, the difference to the [target rent](../bestand/soll-mietzins.md), the price per m² and year and the reference interest rate. The filter **Below the target rent** shows where you charge less.
 - For Excel, select the rows and then **Actions › Export**.
 - With `lease_rent_roll`, an AI assistant answers questions such as “Who lives in 12/101, and since when?”.

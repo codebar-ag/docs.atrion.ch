@@ -32,5 +32,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Die Kaution steht am Hauptvertrag und kann die verknüpften Verträge mit abdecken. Dann zählen ihre Bruttomietzinse zur Obergrenze.
 - Geld gehört auf ein Bankkonto auf den Namen der Mietpartei. Darum zeigt atrion bei der Barkaution einen Hinweis.
 - Alle Kautionen stehen unter **Verwaltung › Mietverträge › Kautionen**. Die Filter **Kaution ausstehend** und **Kaution freizugeben** zeigen, wo etwas zu tun ist.
+- Endet nur eure Verwaltung, bleibt die Kaution erfasst und steht nicht unter **Kaution freizugeben**: Du übergibst sie der nächsten Verwaltung, siehe [Liegenschaft beenden](../bestand/index.md#liegenschaft-beenden).
 - Eine irrtümliche Freigabe nimmst du mit **Freigabe zurücknehmen** zurück und nennst den Grund.
 - Ist die Kaution einmal geleistet, änderst du Art, Beträge und Zahlungsdatum nur noch mit einem Grund.

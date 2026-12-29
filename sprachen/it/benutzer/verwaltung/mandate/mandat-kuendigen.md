@@ -26,6 +26,8 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi.
+- Se amministri ancora immobili del mandato, la finestra li elenca in **Ancora amministrati**. Metti la spunta a **Terminare gli immobili con il mandato**: terminano lo stesso giorno. Se dei contratti continuano, metti poi la spunta anche a **Consegnare alla prossima amministrazione**. Cosa succede a contratti e garanzie è descritto in [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
+- Se atrion rifiuta con «Alcuni immobili del mandato … sono ancora amministrati», manca questa spunta. Puoi anche terminare prima gli immobili uno per uno.
+- **Revocare la disdetta** riporta un mandato disdetto allo stato **Attivo**. Fine e motivo vengono rimossi. Gli immobili terminati con il mandato tornano con i loro contratti; uno terminato prima resta terminato.
 - Aggiorni i motivi della disdetta sotto **Dati di base › Mandati › Motivi della disdetta**.
 - Il filtro **Disdetti con fine entro 90 giorni** nell'elenco dei mandati mostra quali mandati terminano presto.

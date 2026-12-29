@@ -100,7 +100,7 @@ Jedes Objekt ist vom Anlegen bis zum Aufheben an jedem Tag genau einmal belegt. 
 - **Korrigieren** in der Belegung: Grund, Beginn, befristet bis und frei ab einer Fehlerfassung, mit Notiz für den Verlauf. Die vorherige Belegung folgt dem neuen Beginn, es entsteht keine Lücke.
 - **Archivieren** (atrion Administrator): im Dialog **Objekt archivieren** mit dem letzten Tag, gestern oder früher, und dem Grund; bestätigt wird wieder mit **Archivieren**. Die Belegung endet an diesem Tag, das Objekt ist danach «beendet» und archiviert. Der Grund steht im Objekt unter **Grund des Endes**.
 
-Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», «Vertrag in Vorbereitung», «vermietet», «gekündigt», nach dem Archivieren «beendet»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag, und ihre Objekte sind ab dem nächsten Tag «beendet», auch bevor sie archiviert sind. Der Filter **Beendet** zeigt sie.
+Den **Status** eines Objekts setzt niemand von Hand: atrion leitet ihn jede Nacht aus der Belegung ab («leer», «Vertrag in Vorbereitung», «vermietet», «gekündigt», nach dem Archivieren «beendet»). Die leeren Objekte findest du unter **Portfolio › Objekte** mit dem Filter **Leerstand**; die Liste zeigt bei jedem Objekt den Leerstandsgrund. Die Kennzahl **Leere Objekte** an Liegenschaft und Mandat zählt nur Gründe, die in die Leerstandsquote zählen (Erstvermietung und Leerstand). Endet die Liegenschaft, enden die Belegungen ihrer Objekte am selben Tag, und ihre Objekte sind ab dem nächsten Tag «beendet», auch bevor sie archiviert sind. Der Filter **Beendet** zeigt sie. Ein neuer Leerstand beginnt dabei nicht.
 
 ## GWR
 
@@ -137,10 +137,42 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 
 - **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
 - **Aktivierung anfragen** (atrion User): du bittest um die Aktivierung. atrion legt dafür je eine Aufgabe für die verantwortlichen Personen der Teams des Mandats und seiner Verwaltung an, die atrion Administrator sind, sonst für alle atrion Administratoren. Solange die Anfrage offen ist, kommt keine zweite dazu.
-- **Beenden**: letzter Tag der Verwaltung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr verwaltet wurde.
+- **Beenden**: letzter Tag der Verwaltung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr verwaltet wurde. Siehe [Liegenschaft beenden](#liegenschaft-beenden).
+- **Ende zurücknehmen**: solange die beendete Liegenschaft nicht archiviert ist.
 - **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
 - **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.
 
 Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im Formular schreibgeschützt. Du änderst sie mit **Stammdaten ändern** und gibst den Grund an; er steht danach im Verlauf. Auch REST und MCP verlangen ihn: Sie schicken ihn als `reason` mit. Dasselbe gilt für die gespeicherten Gebäude (EGID, Adresse) und Objekte (Nummer, Gebäude, Art, Nutzung, EWID, Wertquote) einer aktiven Liegenschaft; neue fügst du jederzeit hinzu. Sonst wird eine Liegenschaft nie gelöscht, sondern archiviert.
 
-Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`, für Objekte `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` und `unit_archive` (Filter `at` für den Stichtag) und für die Belegung `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` und `occupancy_correct`, für das GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` und `quality_finding_ignore`.
+Über die Schnittstelle stehen dieselben Funktionen bereit: REST unter `/api/atrion/v1/properties` und die MCP-Werkzeuge `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end`, `property_reactivate` und `property_archive` sowie `building_search`, `building_read`, `building_create`, `building_update` und `building_archive`, für Objekte `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` und `unit_archive` (Filter `at` für den Stichtag) und für die Belegung `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` und `occupancy_correct`, für das GWR `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` und `quality_finding_ignore`.
+
+## Liegenschaft beenden
+
+Verwaltet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf, beendest du sie. Die Mietparteien bleiben wohnen: Du kündigst ihre Mietverträge nicht, sondern gibst sie an die nächste Verwaltung ab. Dafür brauchst du die Rolle **atrion Administrator**.
+
+1. Öffne die Liegenschaft unter **Verwaltung › Portfolio › Liegenschaften** und klicke **Beenden**.
+2. Trage unter **Ende der Verwaltung** den letzten Tag ein, dazu den **Grund**.
+3. Laufen Mietverträge länger, nennt sie der Dialog unter **Mietverträge, die weiterlaufen**, und du siehst, wie viele Kautionen auch zu übergeben sind. Setze das Häkchen **An die nächste Verwaltung übergeben**.
+4. Klicke **Beenden**.
+
+| Was | Was damit geschieht |
+|---|---|
+| Laufende Mietverträge | Sie enden bei dir am letzten Tag, ohne Kündigung, und stehen auf **Verwaltung abgegeben**. |
+| Mietverträge im Entwurf oder mit späterem Beginn | atrion archiviert sie. |
+| Kautionen | Sie bleiben erfasst. atrion fordert dich nicht auf, sie freizugeben, denn sie gehen an die nächste Verwaltung. |
+| Objekte und Eigentum | Sie enden am selben Tag. Es entsteht kein Leerstand. |
+| Soll-Mietzinse, die erst später gelten | atrion archiviert sie. |
+
+Alle abgegebenen Mietverträge zeigt **Verwaltung › Mietverträge › Mietverträge** mit dem Filter **Verwaltung abgegeben**, auch die archivierten.
+
+**War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Eigentum, Belegung, Soll-Mietzinse und die abgegebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert.
+
+**Wenn atrion ablehnt**
+
+| Meldung | Was du tust |
+|---|---|
+| «Mietverträge enden nicht bis zum …» | Setze **An die nächste Verwaltung übergeben**, oder kündige zuerst die Verträge, die wirklich enden sollen. |
+| «Der Mietvertrag … wird mit der Verwaltung von … abgegeben» | Ein abgegebener Vertrag lässt sich nicht kündigen. Nimm zuerst das Ende der Liegenschaft zurück. |
+| «Das Mandat … ist nicht aktiv» beim Zurücknehmen | Nimm zuerst die Kündigung des Mandats zurück. |
+
+Endet das ganze Mandat, beendest du seine Liegenschaften in einem Zug: [Mandat kündigen](../mandate/mandat-kuendigen.md).

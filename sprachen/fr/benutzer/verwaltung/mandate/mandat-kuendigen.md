@@ -26,6 +26,8 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- **Révoquer la résiliation** remet un mandat résilié au statut **Actif**. La fin et le motif sont supprimés.
+- Si vous gérez encore des immeubles du mandat, la fenêtre les nomme sous **Encore gérés**. Cochez **Terminer les immeubles avec le mandat** : ils se terminent le même jour. Si des baux continuent, cochez ensuite aussi **Remettre à la prochaine gérance**. Ce qui arrive aux baux et aux garanties est décrit sous [Terminer un immeuble](../bestand/index.md#terminer-un-immeuble).
+- Si atrion refuse avec « Des immeubles du mandat … sont encore gérés », cette coche manque. Vous pouvez aussi terminer d'abord les immeubles un par un.
+- **Révoquer la résiliation** remet un mandat résilié au statut **Actif**. La fin et le motif sont supprimés. Les immeubles terminés avec le mandat reviennent avec leurs baux ; un immeuble terminé auparavant le reste.
 - Vous tenez à jour les motifs de résiliation sous **Données de base › Mandats › Motifs de résiliation**.
 - Le filtre **Fin dans moins de 90 jours** de la liste des mandats montre quels mandats prennent bientôt fin.

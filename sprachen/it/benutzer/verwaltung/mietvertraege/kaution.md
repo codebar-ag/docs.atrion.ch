@@ -32,5 +32,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - La garanzia appartiene al contratto principale e può coprire anche i contratti collegati. In tal caso le loro pigioni lorde contano per il limite.
 - Il denaro va depositato su un conto bancario intestato al conduttore. Per questo atrion mostra un avviso per la garanzia in contanti.
 - Tutte le garanzie si trovano sotto **Amministrazione › Contratti di locazione › Garanzie locative**. I filtri **Garanzia in sospeso** e **Garanzia da liberare** mostrano dove c'è qualcosa da fare.
+- Se finisce solo la tua amministrazione, la garanzia resta registrata e non compare in **Garanzia da liberare**: la consegni alla prossima amministrazione, vedi [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
 - Annulli una liberazione errata con **Annullare la liberazione** e indichi il motivo.
 - Una volta versata la garanzia, ne modifichi tipo, importi e data di pagamento solo con un motivo.

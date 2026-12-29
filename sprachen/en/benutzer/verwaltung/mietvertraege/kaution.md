@@ -32,5 +32,6 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - The deposit belongs to the main lease and can also cover the linked leases. Their gross rents then count towards the limit.
 - Money belongs in a bank account in the name of the tenant. That is why atrion shows a hint for a cash deposit.
 - All deposits are under **Management › Leases › Deposits**. The filters **Deposit outstanding** and **Deposit to release** show where something needs doing.
+- If only your management ends, the deposit stays recorded and does not appear under **Deposit to release**: you hand it over to the next management, see [Ending a property](../bestand/index.md#ending-a-property).
 - You undo a mistaken release with **Take back release** and state the reason.
 - Once the deposit is paid, you change its kind, amounts and payment date only with a reason.

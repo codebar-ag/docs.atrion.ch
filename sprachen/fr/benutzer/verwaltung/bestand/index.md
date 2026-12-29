@@ -100,7 +100,7 @@ De sa création à sa suppression, chaque objet est occupé exactement une fois 
 - **Corriger** sur l'occupation : motif, début, prévu jusqu'au et libre dès d'une saisie erronée, avec une note pour l'historique. L'occupation précédente suit le nouveau début, aucun vide n'apparaît.
 - **Archiver** (atrion Administrator) : dans le dialogue **Archiver l'objet**, avec son dernier jour, hier ou avant, et un motif ; vous confirmez de nouveau avec **Archiver**. L'occupation se termine ce jour-là ; l'objet est ensuite «terminé» et archivé. Le motif figure dans l'objet sous **Motif de fin**.
 
-Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», «bail en préparation», «loué», «résilié», après l'archivage «terminé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour, et ses objets sont «terminés» dès le lendemain, même avant d'être archivés. Le filtre **Terminé** les affiche.
+Personne ne fixe le **statut** d'un objet à la main : atrion le déduit chaque nuit de l'occupation («vacant», «bail en préparation», «loué», «résilié», après l'archivage «terminé»). Vous trouvez les objets vacants sous **Parc immobilier › Objets** avec le filtre **Vacant** ; la liste indique le motif de vacance de chaque objet. L'indicateur **Objets vacants** sur l'immeuble et le mandat ne compte que les motifs comptés dans le taux de vacance (première location et vacant). Quand l'immeuble se termine, les occupations de ses objets se terminent le même jour, et ses objets sont «terminés» dès le lendemain, même avant d'être archivés. Le filtre **Terminé** les affiche. Aucune nouvelle vacance ne commence.
 
 ## RegBL
 
@@ -137,10 +137,42 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
 - **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour chaque personne responsable des équipes du mandat et de sa gérance qui est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
-- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus.
+- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
+- **Annuler la fin** : tant que l'immeuble terminé n'est pas archivé.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
 
 Dès le statut **Actif**, numéro, nom, adresse, type, EGRID et début sont en lecture seule dans le formulaire. Vous les modifiez avec **Modifier les données de base** en indiquant le motif ; il figure ensuite dans l'historique. REST et MCP l'exigent aussi, dans le champ `reason`. Il en va de même pour les bâtiments (EGID, adresse) et les objets (numéro, bâtiment, type, utilisation, EWID, quote-part) enregistrés d'un immeuble actif ; vous pouvez en ajouter de nouveaux à tout moment. Sinon, un immeuble n'est jamais supprimé mais archivé.
 
-L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `quality_finding_ignore`.
+L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` et les outils MCP `property_search`, `property_read`, `property_create`, `property_update`, `property_activate`, `property_end`, `property_reactivate` et `property_archive` ainsi que `building_search`, `building_read`, `building_create`, `building_update`, `building_archive`, pour les objets `unit_search`, `unit_read`, `unit_create`, `unit_create_many`, `unit_update` et `unit_archive` (filtre `at` pour une date de référence) et pour l'occupation `occupancy_search`, `occupancy_read`, `occupancy_split_vacancy` et `occupancy_correct`, pour le RegBL `building_gwr_lookup`, `unit_gwr_suggest`, `gwr_missing`, `gwr_take` et `quality_finding_ignore`.
+
+## Terminer un immeuble
+
+Si vous ne gérez plus un immeuble, par exemple après une vente, vous le terminez. Les locataires restent : vous ne résiliez pas leurs baux, vous les remettez à la prochaine gérance. Il faut pour cela le rôle **atrion Administrator**.
+
+1. Ouvrez l'immeuble sous **Gérance › Parc immobilier › Immeubles** et cliquez sur **Terminer**.
+2. Saisissez le dernier jour sous **Fin de la gérance**, ainsi que le **Motif**.
+3. Si des baux durent plus longtemps, la fenêtre les nomme sous **Baux qui continuent** et indique combien de garanties sont aussi à remettre. Cochez **Remettre à la prochaine gérance**.
+4. Cliquez sur **Terminer**.
+
+| Quoi | Ce qui se passe |
+|---|---|
+| Baux en cours | Ils se terminent chez vous le dernier jour, sans résiliation, et portent le statut **Gérance remise**. |
+| Baux en brouillon ou qui commencent plus tard | atrion les archive. |
+| Garanties de loyer | Elles restent enregistrées. atrion ne vous demande pas de les libérer, car elles passent à la prochaine gérance. |
+| Objets et propriété | Ils se terminent le même jour. Aucune vacance ne suit. |
+| Loyers théoriques valables seulement plus tard | atrion les archive. |
+
+**Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gérance remise**, y compris ceux qui sont archivés.
+
+**La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. La propriété, l'occupation, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé.
+
+**Si atrion refuse**
+
+| Message | Que faire |
+|---|---|
+| « Des baux ne se terminent pas d'ici au … » | Cochez **Remettre à la prochaine gérance**, ou résiliez d'abord les baux qui doivent vraiment prendre fin. |
+| « Le bail … est remis avec la gérance de … » | Un bail remis ne peut pas être résilié. Annulez d'abord la fin de l'immeuble. |
+| « Le mandat … n'est pas actif », lors de l'annulation | Révoquez d'abord la résiliation du mandat. |
+
+Si tout le mandat prend fin, vous terminez ses immeubles en une fois : [Résilier un mandat](../mandate/mandat-kuendigen.md).

@@ -27,6 +27,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 ## Hinweise
 
 - Ein Objekt, in dem die Eigentümerschaft selbst wohnt, steht auf **Selbst bewohnt** und zählt nicht als Leerstand.
+- Gebt ihr die Verwaltung einer Liegenschaft ab, bleibt das Objekt bis zum letzten Tag vermietet, nicht gekündigt. Danach zählt es nicht als leer, denn ihr verwaltet es nicht mehr.
 - Fläche, Differenz zum [Soll-Mietzins](../bestand/soll-mietzins.md), Preis pro m² und Jahr und Referenzzinssatz blendest du mit dem Symbol rechts im Kopf der Liste ein. Der Filter **Unter dem Soll-Mietzins** zeigt, wo du weniger verlangst.
 - Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**.
 - Ein KI-Assistent beantwortet mit `lease_rent_roll` Fragen wie «Wer wohnt in 12/101 und seit wann?».
