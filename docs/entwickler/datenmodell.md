@@ -692,7 +692,6 @@ atrion: externe Nummer eines Objekts. Modul `atrion_properties`, erbt `atrion.im
 | `date_end` | date |  | Bis: Leer, solange die Nummer gilt. |
 | `date_start` | date |  | Ab: Leer, wenn niemand weiss, seit wann. |
 | `is_current` | boolean |  | Aktuell: Gilt heute. *(berechnet)* |
-| `kind_code` | char |  | Code der Art: Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. *(berechnet)* |
 | `kind_id` | → `atrion.master.external.number.kind` | ja | Art |
 | `number` | char | ja | Nummer |
 | `provider_id` | → `atrion.party` |  | Anbieter: Wer die Nummer vergeben hat, z. B. die Ablesefirma. |
@@ -2424,7 +2423,6 @@ atrion: Datenprüfung. Modul `atrion_quality`, erbt `atrion.public.id.mixin`.
 | `cursor` | integer |  | Zuletzt geprüfter Datensatz: Wo der nächste Lauf weitermacht, bei Prüfungen, die in Teilen laufen. |
 | `description` | text |  | Beschreibung |
 | `enabled` | boolean |  | Aktiv: Die Prüfung läuft im Hintergrund in ihrem Intervall. |
-| `finding_ids` | ⇇ `atrion.quality.finding` |  | Befunde |
 | `interval` | selection | ja | Intervall |
 | `last_checked` | integer |  | Im letzten Lauf geprüft |
 | `last_error` | char |  | Fehler des letzten Laufs |

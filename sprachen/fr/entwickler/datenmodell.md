@@ -692,7 +692,6 @@ atrion : numéro externe d'un objet. Module `atrion_properties`, hérite de `atr
 | `date_end` | date |  | Jusqu'au: Vide tant que le numéro est valable. |
 | `date_start` | date |  | Dès: Vide si personne ne sait depuis quand. |
 | `is_current` | boolean |  | Actuel: Valable aujourd'hui. *(calculé)* |
-| `kind_code` | char |  | Code du type: Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle. *(calculé)* |
 | `kind_id` | → `atrion.master.external.number.kind` | oui | Type |
 | `number` | char | oui | Numéro |
 | `provider_id` | → `atrion.party` |  | Fournisseur: Qui a attribué le numéro, p. ex. l'entreprise de relevé. |
@@ -2424,7 +2423,6 @@ atrion : contrôle des données. Module `atrion_quality`, hérite de `atrion.pub
 | `cursor` | integer |  | Dernier enregistrement contrôlé: Où reprend l'exécution suivante, pour les contrôles qui s'exécutent par parties. |
 | `description` | text |  | Description |
 | `enabled` | boolean |  | Actif: Le contrôle s'exécute en arrière-plan à son intervalle. |
-| `finding_ids` | ⇇ `atrion.quality.finding` |  | Constats |
 | `interval` | selection | oui | Intervalle |
 | `last_checked` | integer |  | Contrôlés lors de la dernière exécution |
 | `last_error` | char |  | Erreur de la dernière exécution |

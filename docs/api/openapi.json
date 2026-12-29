@@ -123034,7 +123034,7 @@
               "title": "Name"
              },
              "rent_loss": {
-              "description": "The owner accounting books it as loss of rent (from Bauphase 2).",
+              "description": "For the owner accounting: the vacancy is a loss of rent.",
               "title": "Loss of rent",
               "type": "boolean"
              },
@@ -123217,7 +123217,7 @@
            "title": "Name"
           },
           "rent_loss": {
-           "description": "The owner accounting books it as loss of rent (from Bauphase 2).",
+           "description": "For the owner accounting: the vacancy is a loss of rent.",
            "title": "Loss of rent",
            "type": "boolean"
           },

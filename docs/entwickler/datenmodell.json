@@ -25371,10 +25371,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Die Eigentümerabrechnung bucht den Leerstand als Mietzinsausfall (ab Bauphase 2).",
-      "en": "The owner accounting books the vacancy as loss of rent (from Bauphase 2).",
-      "fr": "Le décompte propriétaire comptabilise la vacance comme perte de loyer (dès la phase 2).",
-      "it": "Il conteggio proprietario contabilizza lo sfitto come perdita di pigione (dalla fase 2)."
+      "de": "Für die Eigentümerabrechnung: Der Leerstand ist ein Mietzinsausfall.",
+      "en": "For the owner accounting: the vacancy is a loss of rent.",
+      "fr": "Pour le décompte propriétaire : la vacance est une perte de loyer.",
+      "it": "Per il conteggio proprietario: lo sfitto è una perdita di pigione."
      },
      "label": {
       "de": "Mietzinsausfall",
@@ -31042,25 +31042,6 @@
       "it": ""
      },
      "label": {
-      "de": "Befunde",
-      "en": "Findings",
-      "fr": "Constats",
-      "it": "Risultati"
-     },
-     "name": "finding_ids",
-     "pflicht": false,
-     "typ": "one2many",
-     "ziel": "atrion.quality.finding"
-    },
-    {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
       "de": "Intervall",
       "en": "Interval",
       "fr": "Intervalle",
@@ -36055,25 +36036,6 @@
      "name": "is_current",
      "pflicht": false,
      "typ": "boolean",
-     "ziel": ""
-    },
-    {
-     "gespeichert": false,
-     "hilfe": {
-      "de": "Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert.",
-      "en": "Fixed technical key; REST, MCP and the importer refer to the value by it.",
-      "fr": "Clé technique fixe ; REST, MCP et l'importateur désignent la valeur par elle.",
-      "it": "Chiave tecnica fissa; REST, MCP e l'importatore indicano il valore con essa."
-     },
-     "label": {
-      "de": "Code der Art",
-      "en": "Kind code",
-      "fr": "Code du type",
-      "it": "Codice del tipo"
-     },
-     "name": "kind_code",
-     "pflicht": false,
-     "typ": "char",
      "ziel": ""
     },
     {

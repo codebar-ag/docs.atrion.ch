@@ -692,7 +692,6 @@ atrion: external number of a unit. Module `atrion_properties`, inherits `atrion.
 | `date_end` | date |  | Until: Empty while the number is valid. |
 | `date_start` | date |  | From: Empty when nobody knows since when. |
 | `is_current` | boolean |  | Current: Holds today. *(computed)* |
-| `kind_code` | char |  | Kind code: Fixed technical key; REST, MCP and the importer refer to the value by it. *(computed)* |
 | `kind_id` | → `atrion.master.external.number.kind` | yes | Kind |
 | `number` | char | yes | Number |
 | `provider_id` | → `atrion.party` |  | Provider of the number: Who gave the number, e.g. the meter reading company. |
@@ -2424,7 +2423,6 @@ atrion: data check. Module `atrion_quality`, inherits `atrion.public.id.mixin`.
 | `cursor` | integer |  | Last record checked: Where the next run goes on, for checks that run in parts. |
 | `description` | text |  | Description |
 | `enabled` | boolean |  | Active: The check runs in the background at its interval. |
-| `finding_ids` | ⇇ `atrion.quality.finding` |  | Findings |
 | `interval` | selection | yes | Interval |
 | `last_checked` | integer |  | Checked in the last run |
 | `last_error` | char |  | Error of the last run |
