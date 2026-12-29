@@ -29,7 +29,7 @@ Crée une affiliation. Avec dry_run, la requête vérifie seulement et renvoie t
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `contact` | Valeur : id ou code | oui | Membre |
-| `date_start` | date |  | Membre depuis |
+| `date_start` | date |  | Membre depuis ; par défaut aujourd'hui, null : personne ne sait depuis quand. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |

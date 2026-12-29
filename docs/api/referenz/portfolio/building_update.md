@@ -43,6 +43,7 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 | `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
 | `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
 | `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
+| `note` | string |  | Interne Bemerkung; nie im Mietvertrag oder in einem Brief. |
 | `property` | Wert: Id oder Code |  | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
 | `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: city, country, egid, house_number, house_number_suffix, property, street, zip. Gespeichert nur, wenn sich eines davon ändert. |
 | `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |

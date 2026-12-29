@@ -50,6 +50,7 @@ Crea una fideiussione di un contratto. Con dry_run verifica soltanto e restituis
 | `guarantor.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `guarantor.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `guarantor.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `guarantor.party.date_start` | date o null |  | Per il tipo persona o azienda: il giorno dal quale è il proprio membro; null, anche il valore predefinito: nessuno lo sa, vale per ogni giorno. |
 | `guarantor.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `guarantor.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `guarantor.party.members` | Elenco di object |  | Membri di una nuova comunione. |

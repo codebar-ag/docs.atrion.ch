@@ -42,6 +42,7 @@ Creates a building. With dry_run it only checks and returns all errors.
 | `insurance_value` | number |  | Building insurance value in the currency of the mandate. |
 | `insurance_value_date` | date |  | Day the insurance value applies from. |
 | `name` | string |  | Name of the building; «street number» when left out. |
+| `note` | string |  | Internal note; never in the lease or in a letter. |
 | `property` | Value: id or code | yes | Property the building belongs to: its id. Moves only while the property is in draft. |
 | `street` | string |  | Street; from the property when left out. |
 | `volume_m3` | number |  | Volume in m³ (SIA 416). |

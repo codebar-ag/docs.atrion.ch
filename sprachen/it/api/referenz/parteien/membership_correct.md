@@ -30,7 +30,7 @@ Corregge a posteriori date, quota o ruolo di un'appartenenza, con una nota obbli
 |---|---|---|---|
 | `correction_note` | string | sì | Perché i dati vengono corretti. |
 | `date_end` | date o null |  | Fine corretta; null la rende di nuovo attuale. |
-| `date_start` | date |  | Inizio corretto. |
+| `date_start` | date o null |  | Inizio corretto; null: nessuno sa da quando. |
 | `end_reason` | Valore: id o codice (`sale`, `death`, `divorce`, `left`, `other`) o null |  | Motivo della fine corretto. |
 | `role` | Valore: id o codice (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Ruolo corretto: id o codice di atrion.master.membership.role. |
 | `share` | object o null |  | Quota corretta come frazione; null la rimuove. |

@@ -51,6 +51,7 @@ Legt einen Eigentümer eines Objekts an. Mit dry_run wird nur geprüft, und alle
 | `owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `owner.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `owner.party.date_start` | date oder null |  | Bei der Art Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |

@@ -30,7 +30,7 @@ Corrige après coup les dates, la part ou le rôle d'une affiliation, avec une n
 |---|---|---|---|
 | `correction_note` | string | oui | Pourquoi les données sont corrigées. |
 | `date_end` | date ou null |  | Fin corrigée ; null la rend de nouveau actuelle. |
-| `date_start` | date |  | Début corrigé. |
+| `date_start` | date ou null |  | Début corrigé ; null : personne ne sait depuis quand. |
 | `end_reason` | Valeur : id ou code (`sale`, `death`, `divorce`, `left`, `other`) ou null |  | Motif de fin corrigé. |
 | `role` | Valeur : id ou code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Rôle corrigé : id ou code de atrion.master.membership.role. |
 | `share` | object ou null |  | Part corrigée sous forme de fraction ; null la supprime. |

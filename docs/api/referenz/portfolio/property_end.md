@@ -29,5 +29,5 @@ Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: I
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `date_end` | date | ja | Letzter Tag der Verwaltung der Liegenschaft. |
-| `hand_over_leases` | boolean |  | True: Die Mietverträge, die nach date_end weiterlaufen, gehen an die nächste Verwaltung. Sie enden hier an date_end ohne Kündigung (Mietvertrag: handed_over); Verträge im Entwurf oder mit späterem Beginn werden archiviert. Ohne diese Angabe verhindern solche Verträge das Ende, und die Antwort nennt sie. |
+| `hand_over_leases` | boolean |  | True: Die Mietverträge, die nach date_end weiterlaufen, gehen an die nächste Bewirtschaftung. Sie enden hier an date_end ohne Kündigung (Mietvertrag: handed_over); Verträge im Entwurf oder mit späterem Beginn werden archiviert. Ohne diese Angabe verhindern solche Verträge das Ende, und die Antwort nennt sie. |
 | `reason` | string | ja | Warum es endet, z. B. Verkauf oder Abbruch. |

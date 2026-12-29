@@ -37,7 +37,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type de communauté : id ou code de atrion.master.community.type ; uniquement pour le type communauté. |
 | `contact` | uuid |  | Pour le type personne ou entreprise : le contact existant. Sans lui, un nouveau contact est créé à partir de name. |
 | `country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
-| `date_start` | date |  | Pour une personne ou une entreprise : membre depuis ; par défaut aujourd'hui. |
+| `date_start` | date ou null |  | Pour une personne ou une entreprise : le jour dès lequel elle est son propre membre ; null, aussi la valeur par défaut : personne ne le sait, cela vaut pour tous les jours. |
 | `decedent` | Valeur : id ou code |  | Pour une communauté héréditaire : la personne décédée (contact) ; la communauté porte son nom. |
 | `email` | string |  | Adresse e-mail principale du contact d'adresse, enregistrée en minuscules ; les autres dans communications. |
 | `house_number` | string |  | Maison |

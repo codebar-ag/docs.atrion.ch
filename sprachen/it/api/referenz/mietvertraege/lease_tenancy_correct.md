@@ -49,6 +49,7 @@ Corregge un conduttore registrato male in un contratto, con una nota obbligatori
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `tenant.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `tenant.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `tenant.party.date_start` | date o null |  | Per il tipo persona o azienda: il giorno dal quale è il proprio membro; null, anche il valore predefinito: nessuno lo sa, vale per ogni giorno. |
 | `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `tenant.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `tenant.party.members` | Elenco di object |  | Membri di una nuova comunione. |

@@ -29,7 +29,7 @@ Creates a membership. With dry_run it only checks and returns all errors.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `contact` | Value: id or code | yes | Member |
-| `date_start` | date |  | Member from |
+| `date_start` | date |  | Member from; default today, null: nobody knows since when. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |

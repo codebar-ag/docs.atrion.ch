@@ -31,7 +31,7 @@ Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `buildings` | Elenco di object |  | Edifici del nuovo immobile, ciascuno come building.create senza property; i campi d'indirizzo omessi vengono dall'immobile. Senza edifici, ne viene creato uno con l'indirizzo dell'immobile. |
 | `city` | string | sì | Località; per la Svizzera la località ufficiale del NPA. |
 | `country` | Valore: id o codice |  | Paese: id o codice ISO; per default la Svizzera. |
-| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. |
+| `date_start` | date |  | Inizio della gestione; predefinito oggi. |
 | `egrid` | string |  | Identificatore federale del fondo (EGRID): CH e 12 cifre; univoco. |
 | `house_number` | string |  | Numero civico. |
 | `house_number_suffix` | string |  | Complemento del numero civico, p. es. a in 12a. |

@@ -31,7 +31,7 @@ Legt eine Liegenschaft an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `buildings` | Liste von object |  | Gebäude der neuen Liegenschaft, je wie building.create ohne property; fehlende Adressfelder kommen von der Liegenschaft. Ohne Gebäude wird eines mit der Adresse der Liegenschaft angelegt. |
 | `city` | string | ja | Ort; für die Schweiz die amtliche Ortschaft der Postleitzahl. |
 | `country` | Wert: Id oder Code |  | Land: Id oder ISO-Code; Standard Schweiz. |
-| `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
+| `date_start` | date |  | Beginn der Bewirtschaftung; Standard heute. |
 | `egrid` | string |  | Eidgenössischer Grundstücksidentifikator (EGRID): CH und 12 Ziffern; eindeutig. |
 | `house_number` | string |  | Hausnummer. |
 | `house_number_suffix` | string |  | Hausnummerzusatz, z. B. a in 12a. |

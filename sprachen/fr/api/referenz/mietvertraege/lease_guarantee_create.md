@@ -50,6 +50,7 @@ Crée un cautionnement d'un bail. Avec dry_run, la requête vérifie seulement e
 | `guarantor.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `guarantor.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `guarantor.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `guarantor.party.date_start` | date ou null |  | Pour le type personne ou entreprise : le jour dès lequel elle est son propre membre ; null, aussi la valeur par défaut : personne ne le sait, cela vaut pour tous les jours. |
 | `guarantor.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `guarantor.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `guarantor.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |

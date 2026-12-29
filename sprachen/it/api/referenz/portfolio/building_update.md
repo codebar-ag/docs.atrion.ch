@@ -43,6 +43,7 @@ Modifica campi dell'edificio. I campi omessi restano invariati.
 | `insurance_value` | number |  | Valore d'assicurazione dell'edificio nella valuta del mandato. |
 | `insurance_value_date` | date |  | Giorno dal quale vale il valore d'assicurazione. |
 | `name` | string |  | Nome dell'edificio; se omesso, «via numero». |
+| `note` | string |  | Osservazione interna; mai nel contratto né in una lettera. |
 | `property` | Valore: id o codice |  | Immobile a cui appartiene l'edificio: il suo id. Cambia solo finché l'immobile è in bozza. |
 | `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: city, country, egid, house_number, house_number_suffix, property, street, zip. Conservato solo se uno di essi cambia. |
 | `street` | string |  | Via; se omessa, quella dell'immobile. |

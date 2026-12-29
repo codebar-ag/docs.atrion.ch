@@ -30,6 +30,6 @@ Kündigt ein aktives Mandat auf date_end, den letzten Tag seiner Verwaltung. Kei
 |---|---|---|---|
 | `date_end` | date | ja | Letzter Tag der Verwaltung. |
 | `end_properties` | boolean |  | True: Die Liegenschaften, die noch im Entwurf oder aktiv sind, enden mit dem Mandat an date_end. Ohne diese Angabe wird ein Mandat mit solchen Liegenschaften abgelehnt, und die Antwort nennt sie. |
-| `hand_over_leases` | boolean |  | Mit end_properties, wie bei property.end: true übergibt die weiterlaufenden Mietverträge an die nächste Verwaltung; ohne diese Angabe verhindern sie die Kündigung. |
+| `hand_over_leases` | boolean |  | Mit end_properties, wie bei property.end: true übergibt die weiterlaufenden Mietverträge an die nächste Bewirtschaftung; ohne diese Angabe verhindern sie die Kündigung. |
 | `termination_date` | date | ja | Tag, an dem gekündigt wurde. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | ja | Warum das Mandat endet: Id oder Code; unknown für importierte Altdaten. |

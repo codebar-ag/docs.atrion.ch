@@ -31,7 +31,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `activate` | boolean |  | Activate the leases at once; false: they stay in draft. |
 | `deposit` | object |  | The deposit, with the fields of lease_deposit.create; a new one needs type and amount_agreed. It stands at the first lease; when that has one not yet released, it is changed and what is left out stays as it is. |
 | `deposit.account_number` | string |  | IBAN or account number; an IBAN is checked. |
-| `deposit.amount_agreed` | number |  | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count. |
+| `deposit.amount_agreed` | number |  | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count. |
 | `deposit.amount_paid` | number |  | Amount provided so far in CHF, at most the agreed one. Give a new payment with lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Whether it covers the other leases given here too; default true for a new deposit. |
 | `deposit.date_paid` | date |  | Day of the last payment, or of the guarantee. Give a new payment with lease_deposit.pay. |
@@ -40,6 +40,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `deposit.institution` | Value: id or code |  | Bank or insurance, a party: its id. |
 | `deposit.note` | string |  | Internal note. |
+| `deposit.over_limit_reason` | string |  | Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement. |
 | `deposit.policy_number` | string |  | Number of the policy or the guarantee. |
 | `deposit.reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: amount_agreed, amount_paid, date_paid, type. Kept only with a change of one of them. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |
@@ -64,6 +65,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `tenant.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `tenant.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
+| `tenant.party.date_start` | date or null |  | For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day. |
 | `tenant.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `tenant.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `tenant.party.members` | List of object |  | Members of a new community. |

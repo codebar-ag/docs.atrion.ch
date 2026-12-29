@@ -29,7 +29,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date_start` | date |  | Beginn der Verwaltung; Standard heute. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
+| `date_start` | date |  | Beginn der Bewirtschaftung; Standard heute. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
@@ -52,6 +52,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `legal_owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `legal_owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `legal_owner.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `legal_owner.party.date_start` | date oder null |  | Bei der Art Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `legal_owner.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `legal_owner.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `legal_owner.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |

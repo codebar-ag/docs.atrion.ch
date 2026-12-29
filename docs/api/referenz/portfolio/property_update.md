@@ -31,7 +31,7 @@ description: "atrion API property_update (PATCH /properties/{id}): Ändert Felde
 |---|---|---|---|
 | `city` | string |  | Ort; für die Schweiz die amtliche Ortschaft der Postleitzahl. |
 | `country` | Wert: Id oder Code |  | Land: Id oder ISO-Code; Standard Schweiz. |
-| `date_start` | date |  | Beginn der Verwaltung; Standard heute. |
+| `date_start` | date |  | Beginn der Bewirtschaftung; Standard heute. |
 | `egrid` | string |  | Eidgenössischer Grundstücksidentifikator (EGRID): CH und 12 Ziffern; eindeutig. |
 | `house_number` | string |  | Hausnummer. |
 | `house_number_suffix` | string |  | Hausnummerzusatz, z. B. a in 12a. |

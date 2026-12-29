@@ -31,7 +31,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `activate` | boolean |  | Activer les baux tout de suite ; false : ils restent en brouillon. |
 | `deposit` | object |  | La garantie de loyer, avec les champs de lease_deposit.create ; une nouvelle exige type et amount_agreed. Elle se trouve sur le premier bail ; s'il en a déjà une non libérée, celle-ci est modifiée et ce qui est omis reste inchangé. |
 | `deposit.account_number` | string |  | IBAN ou numéro de compte ; un IBAN est vérifié. |
-| `deposit.amount_agreed` | number |  | Montant convenu en CHF, supérieur à 0. Pour les habitations, toutes les garanties non encore libérées s'élèvent ensemble à trois loyers bruts au plus des baux couverts (art. 257e al. 2 CO) ; un montant supérieur est refusé. Les parts sociales ne comptent pas. |
+| `deposit.amount_agreed` | number |  | Montant convenu en CHF, supérieur à 0. Pour un logement, toutes les garanties non encore libérées font ensemble au plus trois loyers bruts des baux couverts (art. 257e al. 2 CO) ; davantage est refusé sans over_limit_reason. Les parts sociales ne comptent pas. |
 | `deposit.amount_paid` | number |  | Montant fourni jusqu'ici en CHF, au plus le montant convenu. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Si elle couvre aussi les autres baux indiqués ici ; par défaut true pour une nouvelle garantie. |
 | `deposit.date_paid` | date |  | Jour du dernier paiement ou de la garantie. Saisir un nouveau paiement avec lease_deposit.pay. |
@@ -40,6 +40,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `deposit.institution` | Valeur : id ou code |  | Banque ou assurance, une partie : son id. |
 | `deposit.note` | string |  | Note interne. |
+| `deposit.over_limit_reason` | string |  | Pourquoi la garantie d'un logement dépasse le maximum, p. ex. en vertu d'un accord antérieur ou reprise avec l'immeuble. Avec ce motif, une telle garantie est enregistrée et les contrôles de données la nomment ; chaque garantie ajoutée ou modifiée au-dessus du maximum a besoin du sien. Jamais pour un nouvel accord. |
 | `deposit.policy_number` | string |  | Numéro de la police ou de la garantie. |
 | `deposit.reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : amount_agreed, amount_paid, date_paid, type. Conservé uniquement si l'un d'eux change. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale d'une coopérative d'habitation : capital de la coopérative, pas une sûreté). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |
@@ -64,6 +65,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `tenant.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `tenant.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `tenant.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `tenant.party.date_start` | date ou null |  | Pour le type personne ou entreprise : le jour dès lequel elle est son propre membre ; null, aussi la valeur par défaut : personne ne le sait, cela vaut pour tous les jours. |
 | `tenant.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `tenant.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `tenant.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |
