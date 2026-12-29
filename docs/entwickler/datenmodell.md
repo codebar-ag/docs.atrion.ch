@@ -116,6 +116,7 @@ atrion: Partei. Modul `atrion_contracts, atrion_documents, atrion_mandates, atri
 | `member_ids` | ⇄ `res.partner` |  | Aktuelle Mitglieder *(berechnet)* |
 | `members_source` | char |  | Mitglieder ergeben sich aus: Woher die Mitglieder kommen, wenn sie nicht von Hand geführt werden. *(berechnet)* |
 | `membership_ids` | ⇇ `atrion.party.membership` |  | Mitgliedschaften |
+| `name_manual` | boolean |  | Von Hand gesetzter Name: Die Gemeinschaft hat einen eigenen Namen. Er bleibt, wenn Mitglieder oder Adressen ändern. Ohne eigenen Namen wird er daraus gebildet. |
 | `number` | char |  | Nummer: Wird beim Erfassen aus der Nummernfolge atrion.party.number vergeben. |
 | `ownership_ids` | ⇇ `atrion.property.ownership` |  | Eigentum |
 | `partner_id` | → `res.partner` | ja | Adresse: Briefe und Rechnungen gehen an diesen Kontakt. Bei einer Person oder Firma ist es der Kontakt selbst. |
@@ -267,6 +268,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 | `l10n_ch_bank_id` | → `l10n_ch.bank` |  | Bank (Bankenstamm): Die Bank der IID im Bankenstamm von SIX, aus der IBAN gesetzt. |
 | `l10n_ch_bank_notice` | selection |  | Bankhinweis |
 | `l10n_ch_bank_notice_text` | char |  | Text des Bankhinweises *(berechnet)* |
+| `l10n_ch_country_entered` | boolean |  | Land erfasst: Jemand hat ein anderes Land gewählt als das der Bank oder des Kontoinhabers: Es bleibt. |
 | `l10n_ch_iid` | integer |  | IID: Stellen 5 bis 9 einer IBAN aus der Schweiz oder Liechtenstein. |
 
 

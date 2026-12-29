@@ -17,7 +17,7 @@
    "beschreibung": {
     "de": "atrion: Monatsbeleg des KI-Verbrauchs",
     "en": "atrion: monthly receipt of the AI usage",
-    "fr": "atrion: justificatif mensuel de la consommation IA",
+    "fr": "atrion : justificatif mensuel de la consommation IA",
     "it": "atrion: giustificativo mensile del consumo IA"
    },
    "erbt": [
@@ -317,7 +317,7 @@
    "beschreibung": {
     "de": "atrion: Zeile eines Monatsbelegs des KI-Verbrauchs",
     "en": "atrion: line of a monthly receipt of the AI usage",
-    "fr": "atrion: ligne d’un justificatif mensuel de la consommation IA",
+    "fr": "atrion : ligne d’un justificatif mensuel de la consommation IA",
     "it": "atrion: riga di un giustificativo mensile del consumo IA"
    },
    "erbt": [
@@ -598,7 +598,7 @@
    "beschreibung": {
     "de": "atrion: Preis eines KI-Modells",
     "en": "atrion: price of an AI model",
-    "fr": "atrion: prix d’un modèle d’IA",
+    "fr": "atrion : prix d’un modèle d’IA",
     "it": "atrion: prezzo di un modello di IA"
    },
    "erbt": [
@@ -1782,7 +1782,7 @@
      "hilfe": {
       "de": "Ergibt sich aus dem Namen; korrigiere sie, wo sie nicht stimmt.",
       "en": "Told from the name; correct it where it is wrong.",
-      "fr": "Déduite du nom; corrigez-la si elle est fausse.",
+      "fr": "Déduite du nom ; corrigez-la si elle est fausse.",
       "it": "Dedotta dal nome; correggila se è sbagliata."
      },
      "label": {
@@ -1858,7 +1858,7 @@
      "hilfe": {
       "de": "Leer: ergibt sich aus dem Namen des Modells.",
       "en": "Empty: told from the name of the model.",
-      "fr": "Vide: déduit du nom du modèle.",
+      "fr": "Vide : déduit du nom du modèle.",
       "it": "Vuoto: dedotto dal nome del modello."
      },
      "label": {
@@ -1877,7 +1877,7 @@
      "hilfe": {
       "de": "Wie die Schnittstelle die Grenze der Antwort nennt. Leer: ergibt sich aus dem Namen des Modells. atrion füllt es aus, wenn der Provider nur die andere Bezeichnung annimmt.",
       "en": "What the interface calls the limit of the answer. Empty: told from the name of the model. atrion fills it in when the provider takes only the other one.",
-      "fr": "Le nom que l'interface donne à la limite de la réponse. Vide: déduit du nom du modèle. atrion le remplit quand le fournisseur n'accepte que l'autre nom.",
+      "fr": "Le nom que l'interface donne à la limite de la réponse. Vide : déduit du nom du modèle. atrion le remplit quand le fournisseur n'accepte que l'autre nom.",
       "it": "Come l'interfaccia chiama il limite della risposta. Vuoto: dedotto dal nome del modello. atrion lo compila quando il provider accetta solo l'altro nome."
      },
      "label": {
@@ -1896,7 +1896,7 @@
      "hilfe": {
       "de": "Leer: ergibt sich aus dem Namen des Modells.",
       "en": "Empty: told from the name of the model.",
-      "fr": "Vide: déduit du nom du modèle.",
+      "fr": "Vide : déduit du nom du modèle.",
       "it": "Vuoto: dedotto dal nome del modello."
      },
      "label": {
@@ -1937,7 +1937,7 @@
    "beschreibung": {
     "de": "atrion: laufender KI-Aufruf",
     "en": "atrion: AI call under way",
-    "fr": "atrion: appel d'IA en cours",
+    "fr": "atrion : appel d'IA en cours",
     "it": "atrion: chiamata IA in corso"
    },
    "erbt": [],
@@ -2222,7 +2222,7 @@
      "hilfe": {
       "de": "Frage, Antwort, Fehler und worum es ging, werden dann geleert; die Zahlen bleiben.",
       "en": "Question, answer, error and what the call was about are emptied then; the counts stay.",
-      "fr": "La question, la réponse, l'erreur et l'objet de l'appel sont alors vidés; les chiffres restent.",
+      "fr": "La question, la réponse, l'erreur et l'objet de l'appel sont alors vidés ; les chiffres restent.",
       "it": "Domanda, risposta, errore e oggetto della chiamata vengono allora svuotati; i conteggi restano."
      },
      "label": {
@@ -2809,7 +2809,7 @@
      "hilfe": {
       "de": "atrion fragt von sich aus; bei den anderen Verwendungen stellt ein Client die Frage.",
       "en": "atrion asks by itself; for the other uses a client gives the question.",
-      "fr": "atrion interroge de lui-même; pour les autres utilisations, c’est un client qui pose la question.",
+      "fr": "atrion interroge de lui-même ; pour les autres utilisations, c’est un client qui pose la question.",
       "it": "atrion interpella di propria iniziativa; per gli altri utilizzi la domanda la pone un client."
      },
      "label": {
@@ -2847,7 +2847,7 @@
      "hilfe": {
       "de": "So oft fragt atrion den Provider höchstens pro Tag; 0: nie. Es gilt der Tag in der Schweiz.",
       "en": "atrion asks the provider at most this often a day; 0: never. A day is one in Switzerland.",
-      "fr": "atrion interroge le fournisseur au plus ce nombre de fois par jour; 0: jamais. C'est le jour en Suisse qui compte.",
+      "fr": "atrion interroge le fournisseur au plus ce nombre de fois par jour ; 0 : jamais. C'est le jour en Suisse qui compte.",
       "it": "atrion interroga il provider al massimo questo numero di volte al giorno; 0: mai. Vale il giorno in Svizzera."
      },
      "label": {
@@ -2866,7 +2866,7 @@
      "hilfe": {
       "de": "Nach so vielen Seiten, die ein Provider gelesen hat, sendet atrion an diesem Tag keine mehr. 0: keine Grenze.",
       "en": "After so many pages a provider read atrion sends no more that day. 0: no limit.",
-      "fr": "Après ce nombre de pages lues par un fournisseur, atrion n'en envoie plus ce jour-là. 0: pas de limite.",
+      "fr": "Après ce nombre de pages lues par un fournisseur, atrion n'en envoie plus ce jour-là. 0 : pas de limite.",
       "it": "Dopo questo numero di pagine lette da un provider atrion non ne invia più in quel giorno. 0: nessun limite."
      },
      "label": {
@@ -2885,7 +2885,7 @@
      "hilfe": {
       "de": "Nach so vielen Token von Fragen und Antworten fragt atrion an diesem Tag nicht mehr; laufende Aufrufe gehen zu Ende. 0: keine Grenze.",
       "en": "After so many tokens of questions and answers atrion asks no more that day; calls under way are finished. 0: no limit.",
-      "fr": "Après ce nombre de jetons de questions et de réponses, atrion n'interroge plus ce jour-là; les appels en cours se terminent. 0: pas de limite.",
+      "fr": "Après ce nombre de jetons de questions et de réponses, atrion n'interroge plus ce jour-là ; les appels en cours se terminent. 0 : pas de limite.",
       "it": "Dopo questo numero di token di domande e risposte atrion non interroga più in quel giorno; le chiamate in corso terminano. 0: nessun limite."
      },
      "label": {
@@ -3743,9 +3743,9 @@
      },
      "label": {
       "de": "Ort",
-      "en": "Place",
-      "fr": "Lieu",
-      "it": "Luogo"
+      "en": "City",
+      "fr": "Localité",
+      "it": "Località"
      },
      "name": "city",
      "pflicht": true,
@@ -3757,8 +3757,8 @@
      "hilfe": {
       "de": "Die amtliche Ortschaft der Postleitzahl.",
       "en": "The official locality of the postcode.",
-      "fr": "La localité officielle du numéro postal.",
-      "it": "La località ufficiale del numero postale."
+      "fr": "La localité officielle du NPA.",
+      "it": "La località ufficiale dell'NPA."
      },
      "label": {
       "de": "Ortschaft",
@@ -3953,8 +3953,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -4402,7 +4402,7 @@
    "beschreibung": {
     "de": "atrion: Kommunikation",
     "en": "atrion: communication",
-    "fr": "atrion: communication",
+    "fr": "atrion : communication",
     "it": "atrion: comunicazione"
    },
    "erbt": [
@@ -4535,8 +4535,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -4567,7 +4567,7 @@
      "hilfe": {
       "de": "Zum Beispiel: nur abends.",
       "en": "For example: only in the evening.",
-      "fr": "Par exemple: seulement le soir.",
+      "fr": "Par exemple : seulement le soir.",
       "it": "Per esempio: solo la sera."
      },
      "label": {
@@ -4887,8 +4887,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -5331,7 +5331,7 @@
    "beschreibung": {
     "de": "atrion: fehlendes Dokument",
     "en": "atrion: missing document",
-    "fr": "atrion: document manquant",
+    "fr": "atrion : document manquant",
     "it": "atrion: documento mancante"
    },
    "erbt": [
@@ -5753,7 +5753,7 @@
    "beschreibung": {
     "de": "atrion: benötigtes Dokument",
     "en": "atrion: required document",
-    "fr": "atrion: document requis",
+    "fr": "atrion : document requis",
     "it": "atrion: documento richiesto"
    },
    "erbt": [
@@ -7144,8 +7144,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -7233,7 +7233,7 @@
      "hilfe": {
       "de": "Der Datensatz, bei dem ein hereinkommendes Dokument abgelegt werden muss, z.B. eine Kündigung bei einem Objekt; leer: irgendein Datensatz.",
       "en": "The record a document that comes in must be filed at, e.g. a termination at a unit; empty: any record.",
-      "fr": "L’enregistrement auquel un document reçu doit être classé, p. ex. une résiliation à un objet; vide: n’importe lequel.",
+      "fr": "L’enregistrement auquel un document reçu doit être classé, p. ex. une résiliation à un objet ; vide : n’importe lequel.",
       "it": "Il record presso cui un documento in arrivo deve essere archiviato, ad es. una disdetta presso un oggetto; vuoto: qualsiasi record."
      },
      "label": {
@@ -7609,7 +7609,7 @@
    "beschreibung": {
     "de": "atrion: Importkennungen aus Altsystemen",
     "en": "atrion: import keys from legacy systems",
-    "fr": "atrion: clés d'import des anciens systèmes",
+    "fr": "atrion : clés d'import des anciens systèmes",
     "it": "atrion: chiavi d'importazione dai sistemi precedenti"
    },
    "erbt": [],
@@ -7644,8 +7644,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -7885,7 +7885,7 @@
    "beschreibung": {
     "de": "atrion: Dokument im Eingang",
     "en": "atrion: document in the inbox",
-    "fr": "atrion: document dans l’entrée",
+    "fr": "atrion : document dans l’entrée",
     "it": "atrion: documento nella posta in arrivo"
    },
    "erbt": [
@@ -8258,7 +8258,7 @@
      "hilfe": {
       "de": "Automatisch: atrion hat es allein abgelegt. Geprüft: eine Person hat es abgelegt.",
       "en": "Automatic: atrion filed it alone. Checked: a person did.",
-      "fr": "Automatique: atrion l’a classé seul. Vérifié: une personne l’a classé.",
+      "fr": "Automatique : atrion l’a classé seul. Vérifié : une personne l’a classé.",
       "it": "Automatico: atrion lo ha archiviato da solo. Verificato: lo ha archiviato una persona."
      },
      "label": {
@@ -8277,7 +8277,7 @@
      "hilfe": {
       "de": "Die Angaben, die eine Person gesetzt hat; atrion lässt sie stehen.",
       "en": "The data a person gave; atrion leaves them alone.",
-      "fr": "Les données saisies par une personne; atrion n’y touche pas.",
+      "fr": "Les données saisies par une personne ; atrion n’y touche pas.",
       "it": "I dati inseriti da una persona; atrion non li tocca."
      },
      "label": {
@@ -8543,7 +8543,7 @@
      "hilfe": {
       "de": "Was die KI gelesen hat: pro Angabe der Wert, die Stelle im Text und wo sie steht.",
       "en": "What the AI read: per fact its value, the passage and where it stands.",
-      "fr": "Ce que l’IA a lu: par donnée la valeur, le passage et sa position.",
+      "fr": "Ce que l’IA a lu : par donnée la valeur, le passage et sa position.",
       "it": "Ciò che l’IA ha letto: per ogni dato il valore, il passaggio e la posizione."
      },
      "label": {
@@ -8850,7 +8850,7 @@
    "beschreibung": {
     "de": "atrion: Konto- oder Kundennummer in einem Dokument des Eingangs",
     "en": "atrion: account or customer number in a document of the inbox",
-    "fr": "atrion: numéro de compte ou de client dans un document de l’entrée",
+    "fr": "atrion : numéro de compte ou de client dans un document de l’entrée",
     "it": "atrion: numero di conto o di cliente in un documento della posta in arrivo"
    },
    "erbt": [],
@@ -8920,7 +8920,7 @@
    "beschreibung": {
     "de": "atrion: Seite eines Dokuments im Eingang",
     "en": "atrion: page of a document in the inbox",
-    "fr": "atrion: page d’un document dans l’entrée",
+    "fr": "atrion : page d’un document dans l’entrée",
     "it": "atrion: pagina di un documento nella posta in arrivo"
    },
    "erbt": [],
@@ -9028,7 +9028,7 @@
    "beschreibung": {
     "de": "atrion: Regel des Eingangs",
     "en": "atrion: rule of the inbox",
-    "fr": "atrion: règle de l’entrée",
+    "fr": "atrion : règle de l’entrée",
     "it": "atrion: regola della posta in arrivo"
    },
    "erbt": [
@@ -9116,7 +9116,7 @@
      "hilfe": {
       "de": "Automatisch ablegen: ohne eine Person, wenn Art, Datensätze und Daten klar sind. Ein Dokument, das eine Partei braucht, wird immer geprüft.",
       "en": "File automatically: without a person when type, records and dates are clear. A document that needs a party is always checked.",
-      "fr": "Classer automatiquement: sans personne, si le type, les enregistrements et les dates sont clairs. Un document qui nécessite une partie est toujours vérifié.",
+      "fr": "Classer automatiquement : sans personne, si le type, les enregistrements et les dates sont clairs. Un document qui nécessite une partie est toujours vérifié.",
       "it": "Archiviare automaticamente: senza una persona, se tipo, record e date sono chiari. Un documento che richiede una parte è sempre verificato."
      },
      "label": {
@@ -10071,7 +10071,7 @@
    "beschreibung": {
     "de": "atrion: ein Datensatz wird über den angezeigten Namen gefunden",
     "en": "atrion: a record is found by the name it shows",
-    "fr": "atrion: un enregistrement se trouve par le nom affiché",
+    "fr": "atrion : un enregistrement se trouve par le nom affiché",
     "it": "atrion: un record si trova con il nome mostrato"
    },
    "erbt": [],
@@ -10083,7 +10083,7 @@
    "beschreibung": {
     "de": "atrion: Mietvertrag",
     "en": "atrion: lease",
-    "fr": "atrion: bail",
+    "fr": "atrion : bail",
     "it": "atrion: contratto di locazione"
    },
    "erbt": [
@@ -10273,7 +10273,7 @@
      "hilfe": {
       "de": "Die Mietpartei, für die der Kontakt gewählt wurde: Eine spätere Mietpartei übernimmt ihn nicht.",
       "en": "The tenant the contact was chosen for: a later tenant does not take it over.",
-      "fr": "Le locataire pour lequel le contact a été choisi: un locataire suivant ne le reprend pas.",
+      "fr": "Le locataire pour lequel le contact a été choisi : un locataire suivant ne le reprend pas.",
       "it": "Il conduttore per il quale è stato scelto il contatto: un conduttore successivo non lo riprende."
      },
      "label": {
@@ -10583,8 +10583,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -10976,7 +10976,7 @@
      "hilfe": {
       "de": "Amtliches Formular für den Anfangsmietzins (Art. 270 Abs. 2 OR). Überholt: Der Mietvertrag ist nicht mehr so, wie er auf dem abgelegten Formular steht, zum Beispiel Mietzins, Beginn oder Mietpartei.",
       "en": "Official form for the initial rent (Art. 270 para. 2 CO). Outdated: the lease is no longer what the filed form says, for example the rent, the start or a tenant.",
-      "fr": "Formule officielle pour le loyer initial (art. 270 al. 2 CO). Dépassée: le bail n'est plus tel que l'indique la formule classée, par exemple le loyer, le début ou un locataire.",
+      "fr": "Formule officielle pour le loyer initial (art. 270 al. 2 CO). Dépassée : le bail n'est plus tel que l'indique la formule classée, par exemple le loyer, le début ou un locataire.",
       "it": "Modulo ufficiale per la pigione iniziale (art. 270 cpv. 2 CO). Superato: il contratto non è più come indicato sul modulo archiviato, per esempio la pigione, l'inizio o un conduttore."
      },
      "label": {
@@ -11033,7 +11033,7 @@
      "hilfe": {
       "de": "Die Mietpartei, für die der Kontakt gewählt wurde: Eine spätere Mietpartei übernimmt ihn nicht.",
       "en": "The tenant the contact was chosen for: a later tenant does not take it over.",
-      "fr": "Le locataire pour lequel le contact a été choisi: un locataire suivant ne le reprend pas.",
+      "fr": "Le locataire pour lequel le contact a été choisi : un locataire suivant ne le reprend pas.",
       "it": "Il conduttore per il quale è stato scelto il contatto: un conduttore successivo non lo riprende."
      },
      "label": {
@@ -11071,7 +11071,7 @@
      "hilfe": {
       "de": "Adresse der Mietpartei: ihre Rechnungsadresse, sonst dorthin, wohin die Briefe gehen.",
       "en": "Address of the tenant: its invoice address, else where the letters go.",
-      "fr": "Adresse du locataire: son adresse de facturation, sinon celle des lettres.",
+      "fr": "Adresse du locataire : son adresse de facturation, sinon celle des lettres.",
       "it": "Indirizzo del conduttore: il suo indirizzo di fatturazione, altrimenti quello delle lettere."
      },
      "label": {
@@ -11948,7 +11948,7 @@
    "beschreibung": {
     "de": "atrion: Knopf mit den Mietverträgen eines Datensatzes",
     "en": "atrion: button with the leases of a record",
-    "fr": "atrion: bouton avec les baux d’un enregistrement",
+    "fr": "atrion : bouton avec les baux d’un enregistrement",
     "it": "atrion: pulsante con i contratti di un record"
    },
    "erbt": [],
@@ -11980,7 +11980,7 @@
    "beschreibung": {
     "de": "atrion: Frist eines Vertrags",
     "en": "atrion: deadline of a lease",
-    "fr": "atrion: échéance d’un bail",
+    "fr": "atrion : échéance d’un bail",
     "it": "atrion: scadenza di un contratto"
    },
    "erbt": [
@@ -12549,8 +12549,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -12881,7 +12881,7 @@
      "hilfe": {
       "de": "Tag, an dem der Kanton das eigene Formular von atrion genehmigt hat; vorher wird es nicht verwendet.",
       "en": "Day the canton approved atrion's own form; not used before.",
-      "fr": "Jour où le canton a approuvé la formule propre d'atrion; elle n'est pas utilisée avant.",
+      "fr": "Jour où le canton a approuvé la formule propre d'atrion ; elle n'est pas utilisée avant.",
       "it": "Giorno in cui il Cantone ha approvato il modulo proprio di atrion; prima non viene utilizzato."
      },
      "label": {
@@ -13058,8 +13058,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -13453,8 +13453,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -13754,7 +13754,7 @@
    "beschreibung": {
     "de": "atrion: Bürgschaft eines Mietvertrags",
     "en": "atrion: guarantee of a lease",
-    "fr": "atrion: cautionnement d'un bail",
+    "fr": "atrion : cautionnement d'un bail",
     "it": "atrion: fideiussione di un contratto"
    },
    "erbt": [
@@ -13983,8 +13983,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -14396,7 +14396,7 @@
      "hilfe": {
       "de": "Z. B. 1, 4, 7, 10; leer: jeden Monat.",
       "en": "E.g. 1, 4, 7, 10; empty: every month.",
-      "fr": "P. ex. 1, 4, 7, 10; vide : chaque mois.",
+      "fr": "P. ex. 1, 4, 7, 10 ; vide : chaque mois.",
       "it": "P. es. 1, 4, 7, 10; vuoto: ogni mese."
      },
      "label": {
@@ -14478,8 +14478,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -15023,7 +15023,7 @@
      "hilfe": {
       "de": "Nettomiete abzüglich jener des Soll-Mietzinses bei Mietbeginn; nur beim ersten Mietzins.",
       "en": "Net rent less that of the target rent at the start of the lease; only for the first rent.",
-      "fr": "Loyer net moins celui du loyer théorique au début du bail; seulement pour le premier loyer.",
+      "fr": "Loyer net moins celui du loyer théorique au début du bail ; seulement pour le premier loyer.",
       "it": "Pigione netta meno quella della pigione teorica all'inizio del contratto; solo per la prima pigione."
      },
      "label": {
@@ -15563,7 +15563,7 @@
    "beschreibung": {
     "de": "atrion: Nebenraum im Mietvertrag",
     "en": "atrion: ancillary room in a lease",
-    "fr": "atrion: local annexe dans un bail",
+    "fr": "atrion : local annexe dans un bail",
     "it": "atrion: locale accessorio in un contratto"
    },
    "erbt": [
@@ -15696,8 +15696,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -15807,7 +15807,7 @@
    "beschreibung": {
     "de": "atrion: Mietpartei eines Vertrags",
     "en": "atrion: tenant of a lease",
-    "fr": "atrion: locataire d’un bail",
+    "fr": "atrion : locataire d’un bail",
     "it": "atrion: conduttore di un contratto"
    },
    "erbt": [
@@ -15979,8 +15979,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -16109,7 +16109,7 @@
    "beschreibung": {
     "de": "atrion: Kündigung eines Vertrags",
     "en": "atrion: termination of a lease",
-    "fr": "atrion: résiliation d’un bail",
+    "fr": "atrion : résiliation d’un bail",
     "it": "atrion: disdetta di un contratto"
    },
    "erbt": [
@@ -16376,8 +16376,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -16617,7 +16617,7 @@
    "beschreibung": {
     "de": "atrion: Verwaltung",
     "en": "atrion: management unit",
-    "fr": "atrion: gérance",
+    "fr": "atrion : gérance",
     "it": "atrion: amministrazione"
    },
    "erbt": [
@@ -16713,8 +16713,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -17128,7 +17128,7 @@
    "beschreibung": {
     "de": "atrion: Mandat",
     "en": "atrion: mandate",
-    "fr": "atrion: mandat",
+    "fr": "atrion : mandat",
     "it": "atrion: mandato"
    },
    "erbt": [
@@ -17440,8 +17440,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -18101,8 +18101,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -18306,8 +18306,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -18511,8 +18511,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -18716,8 +18716,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -18921,8 +18921,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -19164,8 +19164,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -19383,7 +19383,7 @@
    "beschreibung": {
     "de": "atrion: Ausstattung eines Objekts",
     "en": "atrion: equipment of a unit",
-    "fr": "atrion: équipement d'un objet",
+    "fr": "atrion : équipement d'un objet",
     "it": "atrion: dotazione di un oggetto"
    },
    "erbt": [
@@ -19477,8 +19477,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -19682,8 +19682,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -19793,7 +19793,7 @@
    "beschreibung": {
     "de": "atrion: Ausbaustandard",
     "en": "atrion: fit-out standard",
-    "fr": "atrion: standard d'aménagement",
+    "fr": "atrion : standard d'aménagement",
     "it": "atrion: standard di finitura"
    },
    "erbt": [
@@ -19887,8 +19887,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -20111,8 +20111,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -20316,8 +20316,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -20427,7 +20427,7 @@
    "beschreibung": {
     "de": "atrion: Kündigungsgrund eines Vertrags",
     "en": "atrion: termination reason of a lease",
-    "fr": "atrion: motif de résiliation d’un bail",
+    "fr": "atrion : motif de résiliation d’un bail",
     "it": "atrion: motivo di disdetta di un contratto"
    },
    "erbt": [
@@ -20521,8 +20521,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -20632,7 +20632,7 @@
    "beschreibung": {
     "de": "atrion: Vertragsart",
     "en": "atrion: kind of lease",
-    "fr": "atrion: type de bail",
+    "fr": "atrion : type de bail",
     "it": "atrion: tipo di contratto"
    },
    "erbt": [
@@ -20726,8 +20726,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -20988,8 +20988,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -21193,8 +21193,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -21398,8 +21398,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -21603,8 +21603,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -21808,8 +21808,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -22053,8 +22053,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -22258,8 +22258,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -22463,8 +22463,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -22668,8 +22668,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -22873,8 +22873,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -23078,8 +23078,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -23283,8 +23283,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -23564,8 +23564,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -23864,8 +23864,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -24107,8 +24107,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -24312,8 +24312,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -24555,8 +24555,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -24798,8 +24798,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -25060,8 +25060,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -25284,8 +25284,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -25414,7 +25414,7 @@
    "beschreibung": {
     "de": "atrion: zusammengeführter Kontakt",
     "en": "atrion: merged contact",
-    "fr": "atrion: contact fusionné",
+    "fr": "atrion : contact fusionné",
     "it": "atrion: contatto unito"
    },
    "erbt": [
@@ -25489,8 +25489,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -26809,8 +26809,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -26860,7 +26860,7 @@
      "hilfe": {
       "de": "Was das Objekt belegt: nichts (Leerstand) oder ein Mietvertrag.",
       "en": "What occupies the unit: nothing (vacancy) or a lease.",
-      "fr": "Ce qui occupe l'objet: rien (vacance) ou un bail.",
+      "fr": "Ce qui occupe l'objet : rien (vacance) ou un bail.",
       "it": "Che cosa occupa l'oggetto: nulla (sfitto) o un contratto di locazione."
      },
      "label": {
@@ -27034,7 +27034,7 @@
    "beschreibung": {
     "de": "atrion: Operationen",
     "en": "atrion: operations",
-    "fr": "atrion: opérations",
+    "fr": "atrion : opérations",
     "it": "atrion: operazioni"
    },
    "erbt": [],
@@ -27058,7 +27058,7 @@
    "beschreibung": {
     "de": "atrion: Partei",
     "en": "atrion: party",
-    "fr": "atrion: partie",
+    "fr": "atrion : partie",
     "it": "atrion: parte"
    },
    "erbt": [
@@ -27291,8 +27291,8 @@
      "label": {
       "de": "Alte Nummer der Partei",
       "en": "Party import reference",
-      "fr": "Ancien numéro de la partie",
-      "it": "Numero precedente della parte"
+      "fr": "Référence d'import de la partie",
+      "it": "Riferimento d'importazione della parte"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -27412,6 +27412,25 @@
      "pflicht": false,
      "typ": "one2many",
      "ziel": "atrion.party.membership"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Die Gemeinschaft hat einen eigenen Namen. Er bleibt, wenn Mitglieder oder Adressen ändern. Ohne eigenen Namen wird er daraus gebildet.",
+      "en": "The community has a name of its own, which stays when its members or addresses change. Without one the name is formed from them.",
+      "fr": "La communauté a son propre nom, qui reste lorsque ses membres ou ses adresses changent. Sans nom propre, il est formé à partir de ceux-ci.",
+      "it": "La comunione ha un nome proprio, che resta quando cambiano i membri o gli indirizzi. Senza nome proprio, il nome è formato da questi."
+     },
+     "label": {
+      "de": "Von Hand gesetzter Name",
+      "en": "Name given by hand",
+      "fr": "Nom saisi à la main",
+      "it": "Nome inserito a mano"
+     },
+     "name": "name_manual",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -27611,7 +27630,7 @@
    "beschreibung": {
     "de": "atrion: Mitgliedschaft",
     "en": "atrion: party membership",
-    "fr": "atrion: affiliation",
+    "fr": "atrion : affiliation",
     "it": "atrion: appartenenza a una parte"
    },
    "erbt": [
@@ -27804,8 +27823,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -28015,7 +28034,7 @@
    "beschreibung": {
     "de": "atrion: Staat und Garantie eines Empfängers von Personendaten",
     "en": "atrion: country and safeguard of a recipient of personal data",
-    "fr": "atrion: État et garantie d’un destinataire de données personnelles",
+    "fr": "atrion : État et garantie d’un destinataire de données personnelles",
     "it": "atrion: Stato e garanzia di un destinatario di dati personali"
    },
    "erbt": [],
@@ -28354,8 +28373,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -28796,9 +28815,9 @@
      },
      "label": {
       "de": "Ort",
-      "en": "Place",
-      "fr": "Lieu",
-      "it": "Luogo"
+      "en": "City",
+      "fr": "Localité",
+      "it": "Località"
      },
      "name": "city",
      "pflicht": true,
@@ -28810,8 +28829,8 @@
      "hilfe": {
       "de": "Die amtliche Ortschaft der Postleitzahl.",
       "en": "The official locality of the postcode.",
-      "fr": "La localité officielle du numéro postal.",
-      "it": "La località ufficiale del numero postale."
+      "fr": "La localité officielle du NPA.",
+      "it": "La località ufficiale dell'NPA."
      },
      "label": {
       "de": "Ortschaft",
@@ -29063,8 +29082,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -30220,8 +30239,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -30620,8 +30639,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -30924,7 +30943,7 @@
      "hilfe": {
       "de": "Bei Prüfungen, die ein Register online abfragen: nach so vielen Datensätzen werden die Befunde gespeichert. Der Lauf geht weiter, solange er Zeit hat, der nächste ab dort.",
       "en": "For checks that ask a register online: how many records are checked before the findings are saved. The run goes on while it has time, the next one from there.",
-      "fr": "Pour les contrôles qui interrogent un registre en ligne: après ce nombre d'enregistrements, les constats sont sauvegardés. Le passage continue tant qu'il a le temps, le suivant reprend à partir de là.",
+      "fr": "Pour les contrôles qui interrogent un registre en ligne : après ce nombre d'enregistrements, les constats sont sauvegardés. Le passage continue tant qu'il a le temps, le suivant reprend à partir de là.",
       "it": "Per i controlli che interrogano un registro online: dopo questo numero di record i risultati vengono salvati. L'esecuzione prosegue finché ha tempo, la successiva riprende da lì."
      },
      "label": {
@@ -32864,7 +32883,7 @@
    "beschreibung": {
     "de": "atrion: Einstellung",
     "en": "atrion: setting",
-    "fr": "atrion: paramètre",
+    "fr": "atrion : paramètre",
     "it": "atrion: impostazione"
    },
    "erbt": [
@@ -32971,7 +32990,7 @@
      "hilfe": {
       "de": "Ob die Instanz einen eigenen Wert hat; sonst gilt der Standardwert.",
       "en": "Whether the instance has a value of its own; otherwise the default applies.",
-      "fr": "Si l’instance a sa propre valeur; sinon la valeur par défaut s’applique.",
+      "fr": "Si l’instance a sa propre valeur ; sinon la valeur par défaut s’applique.",
       "it": "Se l’istanza ha un valore proprio; altrimenti vale il valore predefinito."
      },
      "label": {
@@ -33240,7 +33259,7 @@
    "beschreibung": {
     "de": "atrion: Wert einer Einstellung für ein Mandat",
     "en": "atrion: value of a setting for a mandate",
-    "fr": "atrion: valeur d’un paramètre pour un mandat",
+    "fr": "atrion : valeur d’un paramètre pour un mandat",
     "it": "atrion: valore di un’impostazione per un mandato"
    },
    "erbt": [
@@ -33556,8 +33575,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -33870,8 +33889,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -34496,8 +34515,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -35690,8 +35709,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -35992,8 +36011,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -36275,8 +36294,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -36618,8 +36637,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -37055,8 +37074,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -37515,7 +37534,7 @@
      "hilfe": {
       "de": "Eines Dokuments aus dem Eingang. Automatisch: atrion hat es allein abgelegt. Geprüft: eine Person hat es abgelegt.",
       "en": "Of a document from the inbox. Automatic: atrion filed it alone. Checked: a person did.",
-      "fr": "D’un document de l’entrée. Automatique: atrion l’a classé seul. Vérifié: une personne l’a classé.",
+      "fr": "D’un document de l’entrée. Automatique : atrion l’a classé seul. Vérifié : une personne l’a classé.",
       "it": "Di un documento della posta in arrivo. Automatico: atrion lo ha archiviato da solo. Verificato: lo ha archiviato una persona."
      },
      "label": {
@@ -38319,8 +38338,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -39911,8 +39930,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -40121,10 +40140,10 @@
   "l10n_ch.label.mixin": {
    "abstrakt": true,
    "beschreibung": {
-    "de": "Entry of a register found by the name it shows",
+    "de": "Eintrag eines Registers, gefunden über den angezeigten Namen",
     "en": "Entry of a register found by the name it shows",
-    "fr": "Entry of a register found by the name it shows",
-    "it": "Entry of a register found by the name it shows"
+    "fr": "Entrée d’un registre trouvée par le nom affiché",
+    "it": "Voce di un registro trovata tramite il nome visualizzato"
    },
    "erbt": [],
    "felder": [],
@@ -40249,8 +40268,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -40926,8 +40945,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -43572,8 +43591,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -44497,8 +44516,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "atrion_import_reference",
      "pflicht": false,
@@ -44529,7 +44548,7 @@
      "hilfe": {
       "de": "Die Anschrift einer Gemeinschaft; sie ist nie selbst Mitglied.",
       "en": "The address contact of a community party; it is never a member itself.",
-      "fr": "Le contact d'adresse d'une communauté; il n'est jamais membre lui-même.",
+      "fr": "Le contact d'adresse d'une communauté ; il n'est jamais membre lui-même.",
       "it": "Il contatto indirizzo di una parte comunione; non è mai esso stesso membro."
      },
      "label": {
@@ -44928,7 +44947,7 @@
      "hilfe": {
       "de": "Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt.",
       "en": "Keep the address block as typed; it is no longer generated.",
-      "fr": "Conserver le bloc d'adresse tel que saisi; il n'est plus généré.",
+      "fr": "Conserver le bloc d'adresse tel que saisi ; il n'est plus généré.",
       "it": "Mantenere il blocco indirizzo come inserito; non viene più generato."
      },
      "label": {
@@ -45768,8 +45787,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "atrion_import_reference",
      "pflicht": false,
@@ -45950,6 +45969,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Jemand hat ein anderes Land gewählt als das der Bank oder des Kontoinhabers: Es bleibt.",
+      "en": "Somebody chose another country than the one of the bank or of the holder: it stays.",
+      "fr": "Quelqu'un a choisi un autre pays que celui de la banque ou du titulaire : il reste.",
+      "it": "Qualcuno ha scelto un paese diverso da quello della banca o del titolare: resta."
+     },
+     "label": {
+      "de": "Land erfasst",
+      "en": "Country entered",
+      "fr": "Pays saisi",
+      "it": "Paese inserito"
+     },
+     "name": "l10n_ch_country_entered",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "Stellen 5 bis 9 einer IBAN aus der Schweiz oder Liechtenstein.",
       "en": "Positions 5 to 9 of a Swiss or Liechtenstein IBAN.",
       "fr": "Positions 5 à 9 d'un IBAN suisse ou liechtensteinois.",
@@ -45967,7 +46005,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_parties, atrion_privacy, atrion_quality, l10n_ch_bank_master"
+   "modul": "atrion_accounting, atrion_parties, atrion_privacy, atrion_quality, l10n_ch_bank_master"
   },
   "res.partner.industry": {
    "abstrakt": false,
@@ -46049,8 +46087,8 @@
      "label": {
       "de": "Alte Nummer",
       "en": "Import reference",
-      "fr": "Ancien numéro",
-      "it": "Numero precedente"
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
      },
      "name": "import_reference",
      "pflicht": false,
@@ -46248,7 +46286,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_api, atrion_base, audit_trail"
+   "modul": "atrion_api, atrion_base, atrion_du, audit_trail"
   },
   "res.users.apikeys": {
    "abstrakt": false,
@@ -46284,7 +46322,7 @@
   }
  },
  "quelle": {
-  "commit": "c1411919f97d328de4b8b9313d5c8adfdfb116de",
+  "commit": "1da5b1170646a77dabec1cdb61c2b20ea4beaeba",
   "module": {
    "atrion": [
     "atrion_accounting",

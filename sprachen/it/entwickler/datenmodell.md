@@ -116,6 +116,7 @@ atrion: parte. Modulo `atrion_contracts, atrion_documents, atrion_mandates, atri
 | `member_ids` | ⇄ `res.partner` |  | Membri attuali *(calcolato)* |
 | `members_source` | char |  | I membri derivano da: Da dove vengono i membri quando non sono gestiti a mano. *(calcolato)* |
 | `membership_ids` | ⇇ `atrion.party.membership` |  | Appartenenze |
+| `name_manual` | boolean |  | Nome inserito a mano: La comunione ha un nome proprio, che resta quando cambiano i membri o gli indirizzi. Senza nome proprio, il nome è formato da questi. |
 | `number` | char |  | Numero: Attribuito dalla sequenza atrion.party.number alla creazione della parte. |
 | `ownership_ids` | ⇇ `atrion.property.ownership` |  | Proprietà |
 | `partner_id` | → `res.partner` | sì | Indirizzo: Lettere e fatture vanno a questo contatto. Per una persona o una ditta è il contatto stesso. |
@@ -267,6 +268,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `l10n_ch_bank_id` | → `l10n_ch.bank` |  | Banca (anagrafica): La banca dell'IID nell'anagrafica bancaria di SIX, ricavata dall'IBAN. |
 | `l10n_ch_bank_notice` | selection |  | Avviso sulla banca |
 | `l10n_ch_bank_notice_text` | char |  | Testo dell'avviso sulla banca *(calcolato)* |
+| `l10n_ch_country_entered` | boolean |  | Paese inserito: Qualcuno ha scelto un paese diverso da quello della banca o del titolare: resta. |
 | `l10n_ch_iid` | integer |  | IID: Posizioni da 5 a 9 di un IBAN svizzero o del Liechtenstein. |
 
 
@@ -378,8 +380,8 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `building_count` | integer |  | Numero di edifici *(calcolato)* |
 | `building_ids` | ⇇ `atrion.building` |  | Edifici |
 | `canton_id` | → `res.country.state` |  | Cantone |
-| `city` | char | sì | Luogo |
-| `city_id` | → `res.city` |  | Località: La località ufficiale del numero postale. |
+| `city` | char | sì | Località |
+| `city_id` | → `res.city` |  | Località: La località ufficiale dell'NPA. |
 | `company_id` | → `res.company` |  | Ditta |
 | `condominium_house_html` | html |  | Vista dell'immobile *(calcolato)* |
 | `condominium_html` | html |  | Unità PPP *(calcolato)* |
@@ -452,8 +454,8 @@ atrion: edificio. Modulo `atrion_documents, atrion_properties, atrion_quality`, 
 | `atrion_document_count` | integer |  | Numero di documenti *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
 | `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
-| `city` | char | sì | Luogo |
-| `city_id` | → `res.city` |  | Località: La località ufficiale del numero postale. |
+| `city` | char | sì | Località |
+| `city_id` | → `res.city` |  | Località: La località ufficiale dell'NPA. |
 | `company_id` | → `res.company` |  | Ditta |
 | `country_id` | → `res.country` | sì | Paese |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |

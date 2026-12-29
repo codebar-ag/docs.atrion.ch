@@ -116,6 +116,7 @@ atrion: party. Module `atrion_contracts, atrion_documents, atrion_mandates, atri
 | `member_ids` | ⇄ `res.partner` |  | Current members *(computed)* |
 | `members_source` | char |  | Members follow from: Where the members come from when they are not kept by hand. *(computed)* |
 | `membership_ids` | ⇇ `atrion.party.membership` |  | Memberships |
+| `name_manual` | boolean |  | Name given by hand: The community has a name of its own, which stays when its members or addresses change. Without one the name is formed from them. |
 | `number` | char |  | Number: Given from the sequence atrion.party.number when the party is created. |
 | `ownership_ids` | ⇇ `atrion.property.ownership` |  | Ownership |
 | `partner_id` | → `res.partner` | yes | Address: Letters and invoices go to this contact. For a person or company it is the contact itself. |
@@ -267,6 +268,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `l10n_ch_bank_id` | → `l10n_ch.bank` |  | Bank (master): The bank of the IID in the SIX bank master, set from the IBAN. |
 | `l10n_ch_bank_notice` | selection |  | Bank notice |
 | `l10n_ch_bank_notice_text` | char |  | Bank notice text *(computed)* |
+| `l10n_ch_country_entered` | boolean |  | Country entered: Somebody chose another country than the one of the bank or of the holder: it stays. |
 | `l10n_ch_iid` | integer |  | IID: Positions 5 to 9 of a Swiss or Liechtenstein IBAN. |
 
 
@@ -378,7 +380,7 @@ atrion: property. Module `atrion_contracts, atrion_documents, atrion_properties,
 | `building_count` | integer |  | Number of buildings *(computed)* |
 | `building_ids` | ⇇ `atrion.building` |  | Buildings |
 | `canton_id` | → `res.country.state` |  | Canton |
-| `city` | char | yes | Place |
+| `city` | char | yes | City |
 | `city_id` | → `res.city` |  | Locality: The official locality of the postcode. |
 | `company_id` | → `res.company` |  | Company |
 | `condominium_house_html` | html |  | House view *(computed)* |
@@ -452,7 +454,7 @@ atrion: building. Module `atrion_documents, atrion_properties, atrion_quality`, 
 | `atrion_document_count` | integer |  | Number of documents *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
-| `city` | char | yes | Place |
+| `city` | char | yes | City |
 | `city_id` | → `res.city` |  | Locality: The official locality of the postcode. |
 | `company_id` | → `res.company` |  | Company |
 | `country_id` | → `res.country` | yes | Country |
