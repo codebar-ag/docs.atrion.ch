@@ -23,7 +23,7 @@ Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un a
 | **Documentation d'atrion** | comment faire quelque chose dans atrion, avec le lien vers la page |
 | **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales : d'abord sur les sites de la Confédération, des cantons, des tribunaux et des villes, puis partout |
 
-Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit.
+Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit. Si une affirmation est suivie de **Sans source** ou de **Pas dans la source** avec un chiffre ou un article, atrion n'a pas pu la confirmer : vérifiez-la vous-même.
 
 Les sources récentes et contraignantes comptent plus que les anciennes. Si la loi a changé depuis une source, Kai le signale. Kai ne remplace pas un conseil juridique : vérifiez les points importants dans la source.
 
@@ -38,6 +38,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Poser une question et la suivante | **Kai › Questions** |
 | Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
+| Interroger Kai sur un bail, une unité, un immeuble ou un contact | **Demander à Kai** en haut du formulaire |
 | Copier la réponse | sous la réponse |
 | Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
 | Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
@@ -45,6 +46,18 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Kaution**.
+
+Si vous ouvrez Kai avec **Demander à Kai** dans un formulaire, il sait de quoi il s'agit : « À combien s'élève la garantie ? » concerne alors ce bail.
+
+Kai compte et additionne aussi, par exemple les unités vacantes par immeuble ou les loyers par mandat. Sur demande, il vous dit ce qui a changé sur un enregistrement, quels commentaires et e-mails s'y trouvent et quelles tâches sont ouvertes. Pour les commentaires et les e-mails, **Entrée et e-mails** doit aussi être activé.
+
+Kai calcule ces loyers selon des règles fixes et montre le calcul avec la source officielle :
+
+- une modification du taux de référence d'un palier de 0,25 point, tant qu'il est inférieur à 5 pour cent
+- la part du renchérissement qui peut être répercutée sur le loyer
+- le loyer d'un bail indexé
+
+Il n'a pas de règle fixe pour plusieurs paliers du taux de référence à la fois, les hausses de coûts forfaitaires, le loyer d'une partie de mois et le rendement.
 
 Dans une conversation, Kai sait encore de quels enregistrements il s'agissait : posez une question sur un bail, puis continuez simplement, par exemple « Et qui y habite ? ». Il les consulte alors de nouveau, avec vos droits.
 

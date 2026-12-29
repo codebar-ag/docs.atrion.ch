@@ -23,7 +23,7 @@ Quanto può essere alta una garanzia locativa? Quale termine vale per la notific
 | **Documentazione di atrion** | come si fa qualcosa in atrion, con il link alla pagina |
 | **Internet** | se il resto non basta, per esempio per i tassi attuali o i moduli cantonali: prima sui siti di Confederazione, cantoni, tribunali e città, poi ovunque |
 
-Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice.
+Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice. Se dopo un'affermazione c'è **Senza fonte** o **Non nella fonte** con una cifra o un articolo, atrion non ha potuto confermarla: verificala tu stesso.
 
 Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cambiata dopo una fonte, Kai lo segnala. Kai non sostituisce una consulenza legale: verifica i punti importanti nella fonte.
 
@@ -38,6 +38,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Fare una domanda e continuare | **Kai › Domande** |
 | Ritrovare domande per numero o parola, archiviarle e ripristinarle | **Kai › Domande**, a sinistra |
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
+| Chiedere a Kai di un contratto, un oggetto, un immobile o un contatto | **Chiedi a Kai** in alto nel modulo |
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
 | Vedere le fonti per tipo e tema, o cercarvi | **Kai › Fonti** |
@@ -45,6 +46,18 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
 
 Ogni domanda ha un titolo breve e un numero, per esempio **#2 Höhe der Kaution**.
+
+Se apri Kai con **Chiedi a Kai** in un modulo, sa di che cosa si tratta: «A quanto ammonta la garanzia?» riguarda allora questo contratto di locazione.
+
+Kai conta e somma anche, per esempio gli oggetti sfitti per immobile o le pigioni per mandato. Su richiesta ti dice che cosa è cambiato in un record, quali commenti ed e-mail contiene e quali attività sono aperte. Per i commenti e le e-mail deve essere attivo anche **Posta in arrivo ed e-mail**.
+
+Kai calcola queste pigioni secondo regole fisse e mostra il calcolo con la fonte ufficiale:
+
+- una modifica del tasso di riferimento di un passo di 0,25 punti percentuali, finché è inferiore al 5 per cento
+- la parte del rincaro che può essere riportata sulla pigione
+- la pigione di un contratto indicizzato
+
+Non ha una regola fissa per più passi del tasso di riferimento insieme, gli aumenti forfettari dei costi, la pigione per una parte del mese e il rendimento.
 
 In una conversazione Kai sa ancora di quali record si trattava: chiedi di un contratto di locazione e poi continua semplicemente, per esempio «E chi ci abita?». Per questo li guarda di nuovo, con i tuoi diritti.
 

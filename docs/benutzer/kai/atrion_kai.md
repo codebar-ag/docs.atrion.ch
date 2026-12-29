@@ -23,7 +23,7 @@ Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai b
 | **Dokumentation von atrion** | wie etwas in atrion geht, mit dem Link auf die Seite |
 | **Internet** | wenn das andere nicht reicht, zum Beispiel für aktuelle Zinssätze oder kantonale Formulare: zuerst auf Seiten von Bund, Kantonen, Gerichten und Städten, danach überall |
 
-Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das.
+Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das. Steht hinter einer Aussage **Ohne Quelle** oder **Nicht in der Quelle** mit einer Zahl oder einem Artikel, konnte atrion sie nicht belegen: Prüfe sie selbst.
 
 Neuere und verbindliche Quellen zählen mehr als ältere. Hat sich das Gesetz seit einer Quelle geändert, steht das dabei. Kai ersetzt keine Rechtsberatung: Prüfe wichtige Punkte in der Quelle.
 
@@ -38,6 +38,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Frage stellen und weiterfragen | **Kai › Fragen** |
 | Frühere Fragen über Nummer oder Wort finden, archivieren und wiederherstellen | **Kai › Fragen**, links |
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
+| Kai zu einem Mietvertrag, Objekt, einer Liegenschaft oder einem Kontakt fragen | **Kai fragen** oben im Formular |
 | Antwort kopieren | unter der Antwort |
 | Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
 | Quellen nach Art und Thema ansehen oder durchsuchen | **Kai › Quellen** |
@@ -45,6 +46,18 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Kaution**.
+
+Öffnest du Kai über **Kai fragen** in einem Formular, weiss er, worum es geht: «Wie hoch ist die Kaution?» meint dann diesen Mietvertrag.
+
+Kai zählt und summiert auch, zum Beispiel leere Objekte pro Liegenschaft oder Mietzinse pro Mandat. Auf Wunsch sagt er dir, was sich an einem Datensatz geändert hat, welche Kommentare und E-Mails dort stehen und welche Aufgaben offen sind. Für Kommentare und E-Mails muss auch **Eingang und E-Mails** eingeschaltet sein.
+
+Diese Mietzinse rechnet Kai nach festen Regeln und zeigt den Rechenweg mit der amtlichen Quelle:
+
+- eine Änderung des Referenzzinssatzes um einen Schritt von 0.25 Prozentpunkten, solange er unter 5 Prozent liegt
+- den Teil der Teuerung, der auf den Mietzins überwälzt werden darf
+- den Mietzins bei einem indexierten Vertrag
+
+Mehrere Schritte des Referenzzinssatzes auf einmal, pauschale Kostensteigerungen, den Mietzins für einen Teil eines Monats und die Rendite rechnet er nicht nach festen Regeln.
 
 In einem Gespräch weiss Kai noch, um welche Datensätze es ging: Frag nach einem Mietvertrag und dann einfach weiter, zum Beispiel «Und wer wohnt dort?». Er schaut sie dafür nochmals an, mit deinen Rechten.
 

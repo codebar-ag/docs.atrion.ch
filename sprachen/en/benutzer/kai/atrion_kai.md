@@ -23,7 +23,7 @@ How high may a deposit be? Which deadline applies to a notice of defects? Kai an
 | **Documentation of atrion** | how something works in atrion, with the link to the page |
 | **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms: first on the sites of the Confederation, cantons, courts and cities, then everywhere |
 
-Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so.
+Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so. If a statement is followed by **Without a source** or **Not in the source** with a number or an article, atrion could not confirm it: check it yourself.
 
 Newer and binding sources count more than older ones. If the law has changed since a source was written, Kai says so. Kai does not replace legal advice: check important points in the source.
 
@@ -38,6 +38,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Ask a question and ask further | **Kai › Questions** |
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
+| Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
@@ -45,6 +46,18 @@ The app is part of every atrion installation, you do not install it separately. 
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
 Every question has a short title and a number, for example **#2 Höhe der Kaution**.
+
+If you open Kai with **Ask Kai** in a form, it knows what you mean: “How high is the deposit?” is then about this lease.
+
+Kai also counts and adds up, for example vacant units per property or rents per mandate. If you ask, it tells you what changed on a record, which comments and e-mails are there and which tasks are open. For comments and e-mails, **Inbox and e-mails** must be switched on as well.
+
+Kai calculates these rents by fixed rules and shows the steps with the official source:
+
+- a change of the reference interest rate by one step of 0.25 percentage points, as long as it is below 5 percent
+- the part of inflation that may be passed on to the rent
+- the rent of an index-linked lease
+
+It has no fixed rule for several steps of the reference interest rate at once, flat-rate cost increases, the rent for part of a month and the return.
 
 Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
 
