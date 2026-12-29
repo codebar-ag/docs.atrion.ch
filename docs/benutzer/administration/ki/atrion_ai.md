@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 2d5c7859
+quelle: c1411919
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und Kosten und Token-Verbrauch jedes Aufrufs sehen."
 ---
 
@@ -41,7 +41,7 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 
 | Meldung | Was du tust |
 |---|---|
-| «Der Provider lehnt den Schlüssel ab.» | Setze mit **Schlüssel ersetzen** einen gültigen. |
+| «Der Provider lehnt den Schlüssel ab.» | Setze mit **Schlüssel ersetzen** einen gültigen. Ist noch keiner hinterlegt, heisst der Knopf **Schlüssel setzen**. |
 | «Der Provider ist nicht erreichbar.» oder «Der Provider liefert keine Liste seiner Modelle.» | Prüfe die Adresse. |
 | «Die Adresse führt ins lokale Netz.» | Gib die öffentliche Adresse des Providers ein. |
 | «Der Provider leitet atrion an eine andere Adresse weiter.» | Gib diese Adresse ein. |

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Bankenstamm: alle Banken der Schweiz aus dem Bankenstamm von SIX in atrion, monatlich aktualisiert; die Bank folgt aus der IBAN."
 ---
 

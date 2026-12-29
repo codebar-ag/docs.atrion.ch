@@ -1,7 +1,7 @@
 ---
 modul: audit_trail
 version: 20.0.1.16.0
-quelle: 7600987
+quelle: 50a7a1a
 description: "L'app Audit : un journal immuable de toutes les modifications, connexions et accès dans atrion, avec extraits et contrôles d'intégrité."
 ---
 
@@ -36,12 +36,12 @@ Ce qui figure dans le journal et ce qui n'y figure pas :
 - **Une modification et son entrée vont ensemble.** Les deux sont enregistrées en une seule étape. Ce qui n'a pas été enregistré ne laisse ni modification ni événement métier, par exemple un essai à blanc ou une entrée échouée d'un appel groupé. L'appel lui-même figure malgré tout dans le journal, un essai à blanc avec la mention « (essai à blanc) ».
 - **Sans entrée, pas de modification des accès.** Si l'audit ne peut pas écrire, atrion refuse les modifications des utilisateurs, des droits, des clés, des sociétés, des clients API, des clients OAuth, des apps connectées et des fournisseurs d'IA : « Non enregistré : cette modification doit être journalisée et le journal d’audit n’a pas pu être écrit. » Pour toutes les autres modifications, l'événement critique **Entrées de journal perdues** figure alors dans le journal.
 - **Les événements désignent les enregistrements par leur numéro** ou leur nom, par exemple le numéro du mandat, jamais par un numéro interne de la base de données.
-- **Les fichiers** figurent dans le journal avec leur nom, leur taille et leur somme de contrôle, pas avec leur contenu.
+- **Les fichiers** figurent dans le journal avec leur nom, leur taille et leur somme de contrôle, pas avec leur contenu. Pour un export et un extrait, l'événement indique la somme de contrôle (SHA-256) du fichier. Vous prouvez ainsi quel fichier est sorti.
 - **Les connexions échouées** avec un identifiant inconnu montrent une empreinte au lieu de l'identifiant, car quelqu'un pourrait y avoir saisi son mot de passe.
 
 ## Paramètres
 
-Sous **Audit › Configuration › Paramètres**, vous décidez de ce qui est journalisé : modifications, connexions, périmètre dans l'interface, appels via API et MCP, exécutions des actions planifiées et accès en lecture sensibles, et de ce qui en est exclu. S'y ajoutent le masquage des données sensibles, la taille du journal et le service d'horodatage pour les ancrages quotidiens. Sous **Audit › Configuration › Règles** se trouvent les règles sur ce qui est exclu ou masqué ; les règles avec la source **Dans le code** sont fournies par atrion et ne peuvent pas être modifiées. Chaque modification de ces paramètres est elle-même un événement critique dans le journal.
+Sous **Audit › Configuration › Paramètres**, vous décidez de ce qui est journalisé : modifications, connexions, périmètre dans l'interface, appels via API et MCP, exécutions des actions planifiées et accès en lecture sensibles, et de ce qui en est exclu. S'y ajoutent le masquage des données sensibles, la taille du journal et le service d'horodatage pour les ancrages quotidiens. Sous **Audit › Configuration › Règles** se trouvent les règles sur ce qui est exclu ou masqué ; les règles avec la source **Dans le code** sont fournies par atrion et ne peuvent pas être modifiées. Elles disent en toutes lettres à quoi elles s'appliquent, par exemple « Chaque champ qui affiche sa valeur sous forme de points ». Chaque modification de ces paramètres est elle-même un événement critique dans le journal.
 
 Votre partenaire d'hébergement définit trois options sur le serveur, dans la section `[audit_trail]` de `odoo.conf`. Personne ne peut les modifier dans atrion :
 

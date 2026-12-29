@@ -42,5 +42,6 @@ Les types sont fixes : curatelle (APEA), tutelle, représentation légale (paren
 
 - Une relation n'est jamais supprimée. Lorsqu'elle prend fin, cliquez sur **Terminer** dans sa ligne, choisissez le dernier jour et un **Motif de fin**, par exemple « Levée par l'autorité » ou « Décès ». Elle reste en gris dans la liste.
 - Vous corrigez une saisie erronée avec **Corriger** : type, depuis, jusqu'au et motif de fin, avec une note sous **Pourquoi corriger?** pour l'historique.
+- Si vous ouvrez le contact du représentant, le même onglet indique qui il représente et à quel titre.
 - Deux relations du même type entre les mêmes contacts ne peuvent pas courir en même temps, et un contact ne peut pas être en relation avec lui-même.
 - Par l'interface : `relation_create`, `relation_end` et `relation_correct`.

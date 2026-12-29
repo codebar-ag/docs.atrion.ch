@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_address
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Indirizzi svizzeri: c/o, casella postale, complemento del numero, blocco indirizzo secondo la Posta, tipi di indirizzo con validità e traslochi."
 ---
 

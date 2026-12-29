@@ -41,4 +41,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Si un bail lié continue seul, une remarque figure sur les deux baux.
 - Si les termes de résiliation usuels diffèrent, saisissez-les sur l'immeuble.
 - Sous **Gérance › Baux › Échéances**, vous voyez toutes les dates à venir : baux résiliés, baux à durée déterminée et fin des durées minimales.
+- Si la durée minimale prend fin le même jour pour les deux parties, **Échéances** montre une seule ligne : **Fin de la durée minimale**. Sinon il y en a deux, et chacune indique d'abord pour qui elle vaut, par exemple **Locataire : fin de la durée minimale**.
 - atrion ne crée pas encore la lettre de résiliation ni la formule officielle.

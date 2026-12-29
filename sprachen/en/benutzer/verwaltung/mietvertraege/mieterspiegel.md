@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Steps
 
-1. Open **Management › Leases › Rent roll**. Every unit is listed once, with tenant, net rent, ancillary costs and gross rent. Vacant units show the reason.
+1. Open **Management › Leases › Rent roll**. Every unit is listed once, with tenant, net rent, ancillary costs and gross rent. Vacant units show the reason when it says more than "Vacant", for example "Renovation".
 
     ![Rent roll of a property](../../../assets/screenshots/mieterspiegel/01-liste.png)
 

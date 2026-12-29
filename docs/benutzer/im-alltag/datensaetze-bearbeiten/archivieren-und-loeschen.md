@@ -28,5 +28,6 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 
 - Archivierte Einträge findest du über den Filter **Inaktive …** und holst sie mit **Archivierung aufheben** zurück.
 - **Löschen** entfernt den Eintrag endgültig. Wo möglich, archiviere statt zu löschen.
+- Fragt atrion vor einem Schritt nach, trägt der eine Knopf den Namen des Schritts, zum Beispiel **Fehlerfassung löschen** oder **Entwurf verwerfen**. Mit **Abbrechen** geschieht nichts.
 - Datensätze von atrion wie Parteien, Liegenschaften, Mandate oder Mietverträge haben kein **Löschen**. Was irrtümlich erfasst wurde, entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
 - Kontakte haben **Löschen**. Es geht nur, solange nichts auf den Kontakt verweist, zum Beispiel keine Mitgliedschaft in einer Partei und keine Beziehung. Sonst archivierst du ihn. Bei einem doppelt erfassten Kontakt führst du die beiden [zusammen](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#kontakte-zusammenfuhren).

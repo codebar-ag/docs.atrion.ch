@@ -41,4 +41,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Läuft ein verknüpfter Vertrag allein weiter, steht an beiden Verträgen ein Hinweis.
 - Weichen die ortsüblichen Kündigungstermine ab, trägst du sie an der Liegenschaft ein.
 - Unter **Verwaltung › Mietverträge › Fristen** siehst du alle kommenden Termine: gekündigte Verträge, befristete Verträge und das Ende von Mindestdauern.
+- Endet die Mindestdauer für beide Seiten am selben Tag, steht unter **Fristen** eine Zeile: **Mindestdauer endet**. Sonst sind es zwei, und jede nennt zuerst, für wen sie gilt, zum Beispiel **Mietpartei: Mindestdauer endet**.
 - Das Kündigungsschreiben und das amtliche Formular erstellt atrion noch nicht.

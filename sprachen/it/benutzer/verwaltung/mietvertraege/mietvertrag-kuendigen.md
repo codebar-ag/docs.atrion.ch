@@ -41,4 +41,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Se un contratto collegato continua da solo, entrambi i contratti mostrano un avviso.
 - Se le scadenze di disdetta usuali sono diverse, inseriscile sull'immobile.
 - In **Amministrazione › Contratti di locazione › Scadenze** vedi tutte le date in arrivo: contratti disdetti, contratti a tempo determinato e fine delle durate minime.
+- Se la durata minima finisce lo stesso giorno per entrambe le parti, **Scadenze** mostra una sola riga: **Fine della durata minima**. Altrimenti sono due, e ognuna indica prima per chi vale, per esempio **Conduttore: fine della durata minima**.
 - atrion non crea ancora la lettera di disdetta e il modulo ufficiale.

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Schweizer Personendaten: Name, Geschlecht, Geburtsdatum, Heimatort, Zivilstand und Ausländerausweis mit amtlichen Codes, dazu die Anrede."
 ---
 

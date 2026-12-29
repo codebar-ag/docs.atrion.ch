@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 ## Schritte
 
-1. Öffne **Verwaltung › Mietverträge › Mieterspiegel**. Jedes Objekt steht einmal da, mit Mietpartei, Nettomiete, Nebenkosten und Bruttomiete. Leere Objekte zeigen den Grund.
+1. Öffne **Verwaltung › Mietverträge › Mieterspiegel**. Jedes Objekt steht einmal da, mit Mietpartei, Nettomiete, Nebenkosten und Bruttomiete. Leere Objekte zeigen den Grund, wenn er mehr sagt als «Leerstand», zum Beispiel «Umbau».
 
     ![Mieterspiegel einer Liegenschaft](../../../assets/screenshots/mieterspiegel/01-liste.png)
 

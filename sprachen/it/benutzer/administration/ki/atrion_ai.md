@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 2d5c7859
+quelle: c1411919
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire costi e token di ogni chiamata."
 ---
 
@@ -41,7 +41,7 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 | Messaggio | Cosa fai |
 |---|---|
-| «Il fornitore rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. |
+| «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Impostare la chiave**. |
 | «Il fornitore non è raggiungibile.» o «Il fornitore non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
 | «L'indirizzo porta nella rete locale.» | Inserisci l'indirizzo pubblico del provider. |
 | «Il fornitore rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |

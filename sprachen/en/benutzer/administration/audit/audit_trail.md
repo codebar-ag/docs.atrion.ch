@@ -1,7 +1,7 @@
 ---
 modul: audit_trail
 version: 20.0.1.16.0
-quelle: 7600987
+quelle: 50a7a1a
 description: "The Audit app: an unchangeable log of all changes, sign-ins and access in atrion, with extracts and integrity checks."
 ---
 
@@ -36,12 +36,12 @@ What is in the log and what is not:
 - **A change and its entry belong together.** Both are saved in one step. What was not saved leaves neither a change nor a business event, for example a dry run or a failed entry of a batch call. The call itself is still in the log, a dry run with the addition "(dry run)".
 - **No entry, no change to access.** If the audit cannot write, atrion refuses changes to users, rights, keys, companies, API clients, OAuth clients, connected apps and AI providers: "Not saved: this change must be logged, and the audit log could not be written." For all other changes, the critical event **Log entries lost** is then in the log.
 - **Events name records by their number** or their name, for example the number of the mandate, never by an internal database number.
-- **Files** are in the log with name, size and checksum, not with their content.
+- **Files** are in the log with name, size and checksum, not with their content. For an export and an extract, the event names the checksum (SHA-256) of the file. That way you prove which file went out.
 - **Failed sign-ins** with an unknown login show a fingerprint instead of the login, because someone could have typed their password there.
 
 ## Settings
 
-Under **Audit › Configuration › Settings** you decide what is logged: changes, sign-ins, the scope in the interface, calls through API and MCP, runs of scheduled actions and sensitive read access, and what is excluded from it. On top come the masking of sensitive data, the size of the log and the timestamp service for the daily anchors. Under **Audit › Configuration › Rules** you find the rules on what is excluded or masked; the rules with the source **In the code** come with atrion and cannot be changed. Every change to these settings is itself a critical event in the log.
+Under **Audit › Configuration › Settings** you decide what is logged: changes, sign-ins, the scope in the interface, calls through API and MCP, runs of scheduled actions and sensitive read access, and what is excluded from it. On top come the masking of sensitive data, the size of the log and the timestamp service for the daily anchors. Under **Audit › Configuration › Rules** you find the rules on what is excluded or masked; the rules with the source **In the code** come with atrion and cannot be changed. They say in words what they apply to, for example "Every field that shows its value as dots". Every change to these settings is itself a critical event in the log.
 
 Your hosting partner sets three options on the server, in the section `[audit_trail]` of `odoo.conf`. Nobody can change them in atrion:
 
