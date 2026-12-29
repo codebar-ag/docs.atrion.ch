@@ -60,8 +60,8 @@ atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contra
 | `company_id` | → `res.company` | ja | Firma |
 | `contract_rent` | monetary |  | Vertragsmietzins pro Monat: Bruttomiete pro Monat der heute laufenden Mietverträge. *(berechnet)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Währung des Vertragsmietzinses *(berechnet)* |
-| `date_end` | date |  | Ende der Verwaltung |
-| `date_start` | date | ja | Beginn der Verwaltung |
+| `date_end` | date |  | Ende der Bewirtschaftung |
+| `date_start` | date | ja | Beginn der Bewirtschaftung |
 | `lang` | selection | ja | Sprache |
 | `lease_count` | integer |  | Anzahl Mietverträge *(berechnet)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Oder Kontakt wählen: Eine Person oder Firma: atrion verwendet ihre Partei oder legt sie beim Speichern an. *(berechnet)* |
@@ -87,7 +87,7 @@ atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contra
 | `vacancy_count` | integer |  | Leere Objekte: Heute leere Objekte mit einem Grund, der in die Leerstandsquote zählt. *(berechnet)* |
 | `vat_liable` | boolean |  | MWST-pflichtig: Die Buchhaltung des Mandats ist im MWST-Register eingetragen, mit der MWST-Nummer der Mandatsfirma. |
 | `vat_liable_start` | date |  | MWST-pflichtig ab |
-| `vat_option` | boolean |  | MWST-Option: Vorgabe für neue Liegenschaften des Mandats: für die MWST optiert ab Beginn ihrer Verwaltung. Die Option selbst wird je Liegenschaft geführt (#129). |
+| `vat_option` | boolean |  | MWST-Option: Vorgabe für neue Liegenschaften des Mandats: für die MWST optiert ab Beginn ihrer Bewirtschaftung. Die Option selbst wird je Liegenschaft geführt (#129). |
 | `vat_period` | selection | ja | MWST-Abrechnungsperiode: Wie oft ein MWST-pflichtiges Mandat die MWST abrechnet. |
 
 
@@ -140,7 +140,7 @@ atrion: Mitgliedschaft. Modul `atrion_parties`, erbt `atrion.import.mixin`, `atr
 | `contact_id` | → `res.partner` | ja | Mitglied |
 | `correction_note` | text |  | Korrekturvermerk |
 | `date_end` | date |  | Mitglied bis: Letzter gültiger Tag; leer, solange offen. |
-| `date_start` | date | ja | Mitglied ab |
+| `date_start` | date |  | Mitglied ab: Leer, wenn niemand weiss, seit wann. |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | Grund des Endes |
 | `is_current` | boolean |  | Aktuell: Gilt heute. *(berechnet)* |
 | `is_single` | boolean |  | Einziges Mitglied: Die Partei ist eine Person oder Firma: Sie hat jeweils nur ein Mitglied. |
@@ -387,10 +387,10 @@ atrion: Liegenschaft. Modul `atrion_contracts, atrion_documents, atrion_properti
 | `contract_rent_currency_id` | → `res.currency` |  | Währung des Vertragsmietzinses *(berechnet)* |
 | `country_id` | → `res.country` | ja | Land |
 | `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
-| `date_end` | date |  | Ende der Verwaltung |
-| `date_start` | date | ja | Beginn der Verwaltung |
+| `date_end` | date |  | Ende der Bewirtschaftung |
+| `date_start` | date | ja | Beginn der Bewirtschaftung |
 | `egrid` | char |  | EGRID: Eidgenössischer Grundstücksidentifikator: CH und 12 Ziffern. |
-| `end_reason` | text |  | Grund des Endes: Weshalb die Verwaltung der Liegenschaft endet. |
+| `end_reason` | text |  | Grund des Endes: Weshalb die Bewirtschaftung der Liegenschaft endet. |
 | `is_condominium` | boolean |  | Stockwerkeigentum: Das Mandat ist vom Typ Stockwerkeigentum: Objekte haben eigene Eigentümer. *(berechnet)* |
 | `l10n_ch_bfs_number` | integer |  | BFS-Nummer *(berechnet)* |
 | `l10n_ch_house_number_suffix` | char |  | Hausnummerzusatz: Zum Beispiel a in 12a. |
@@ -469,6 +469,7 @@ atrion: Gebäude. Modul `atrion_documents, atrion_properties, atrion_quality`, e
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Gemeinde: Gemeinde der Adresse, aus dem amtlichen Ortschaftenverzeichnis. |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(berechnet)* |
 | `name` | char | ja | Name: Aus Strasse und Nummer vorgeschlagen, wenn leer. |
+| `note` | text |  | Bemerkung: Intern; nie im Mietvertrag oder in einem Brief. |
 | `property_id` | → `atrion.property` | ja | Liegenschaft |
 | `property_number` | char |  | Liegenschaftsnummer: Eindeutig in der ganzen Instanz; aus dem Nummernkreis vorgeschlagen, wenn leer. *(berechnet)* |
 | `property_state` | selection |  | Status der Liegenschaft *(berechnet)* |
@@ -524,6 +525,7 @@ atrion: Objekt. Modul `atrion_contracts, atrion_documents, atrion_properties, at
 | `lease_tenant_id` | → `atrion.party` |  | Aktuelle Mietpartei *(berechnet)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(berechnet)* |
 | `name` | char | ja | Name: Vorschlag aus Art, Zimmern, Geschoss und Lage, z. B. «3.5-Zimmer-Wohnung, 2. OG links». |
+| `note` | text |  | Bemerkung: Intern; nie im Mietvertrag oder in einem Brief. |
 | `number` | char | ja | Nummer: Eindeutig in der Liegenschaft; leer die nächste freie Nummer. |
 | `number_sort` | integer |  | Nummer (zum Sortieren) |
 | `occupancy_count` | integer |  | Anzahl Belegungen *(berechnet)* |
@@ -764,7 +766,7 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `correspondence_to` | selection | ja | Briefe an: Die Adresse der Liegenschaft gilt vom Mietbeginn bis zum Vertragsende. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Durch Kautionen abgedeckt |
 | `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
-| `date_end` | date |  | Mietende: Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Verwaltung. |
+| `date_end` | date |  | Mietende: Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Bewirtschaftung. |
 | `date_fixed_end` | date |  | Befristet bis: Leer: unbefristet. |
 | `date_signed` | date |  | Vertragsdatum: Wann der Vertrag unterzeichnet wurde. |
 | `date_start` | date | ja | Mietbeginn |
@@ -773,7 +775,7 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `family_home` | boolean |  | Familienwohnung: Wohnung einer Familie: Eine Kündigung braucht die Zustimmung beider Ehe- oder eingetragenen Partner und wird beiden einzeln zugestellt (Art. 266m und 266n OR). |
 | `furnished_room` | boolean |  | Möbliertes Zimmer: Ein einzeln vermietetes möbliertes Zimmer: Zwei Wochen Kündigungsfrist genügen (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Bürgschaften |
-| `handed_over` | boolean |  | Verwaltung abgegeben: Der Mietvertrag ging mit der Liegenschaft an die nächste Verwaltung: Er wurde nicht gekündigt. |
+| `handed_over` | boolean |  | Bewirtschaftung übergeben: Der Mietvertrag ging mit der Liegenschaft an die nächste Bewirtschaftung: Er wurde nicht gekündigt. |
 | `initial_form_checksum` | char |  | Prüfsumme des ausgefüllten Formulars: Zeigt, ob der Mietvertrag noch dem Formular entspricht. |
 | `initial_form_document_id` | → `documents.document` |  | Abgelegtes Formular *(berechnet)* |
 | `initial_form_first_letting` | boolean |  | Erstvermietung: Das Objekt war noch nie vermietet: Es gibt keinen bisherigen Mietzins. |
@@ -977,6 +979,8 @@ atrion: Kaution eines Mietvertrags. Modul `atrion_contracts`, erbt `atrion.chose
 | `mandate_id` | → `atrion.mandate` |  | Mandat |
 | `note` | text |  | Bemerkung |
 | `outstanding` | boolean |  | Kaution ausstehend: Der Mietvertrag läuft oder beginnt bald und die Kaution ist nicht vollständig geleistet. *(berechnet)* |
+| `over_limit` | boolean |  | Über dem Höchstbetrag *(berechnet)* |
+| `over_limit_reason` | text |  | Grund über dem Höchstbetrag |
 | `policy_number` | char |  | Policen- oder Garantienummer |
 | `property_id` | → `atrion.property` |  | Liegenschaft |
 | `state` | selection |  | Status |

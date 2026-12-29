@@ -140,7 +140,7 @@ atrion: party membership. Module `atrion_parties`, inherits `atrion.import.mixin
 | `contact_id` | → `res.partner` | yes | Member |
 | `correction_note` | text |  | Correction note |
 | `date_end` | date |  | Member until: Last day it holds; empty while it is open. |
-| `date_start` | date | yes | Member from |
+| `date_start` | date |  | Member from: Empty when nobody knows since when. |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | End reason |
 | `is_current` | boolean |  | Current: Holds today. *(computed)* |
 | `is_single` | boolean |  | Only member: The party is a person or company: it has one member at a time. |
@@ -469,6 +469,7 @@ atrion: building. Module `atrion_documents, atrion_properties, atrion_quality`, 
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Municipality: Municipality of the address, from the official locality register. |
 | `mandate_id` | → `atrion.mandate` |  | Mandate *(computed)* |
 | `name` | char | yes | Name: Proposed from street and number when left empty. |
+| `note` | text |  | Note: Internal; never in the lease or in a letter. |
 | `property_id` | → `atrion.property` | yes | Property |
 | `property_number` | char |  | Property number: Unique in the whole instance; proposed from the sequence when left empty. *(computed)* |
 | `property_state` | selection |  | Status of the property *(computed)* |
@@ -524,6 +525,7 @@ atrion: unit. Module `atrion_contracts, atrion_documents, atrion_properties, atr
 | `lease_tenant_id` | → `atrion.party` |  | Current tenant *(computed)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandate *(computed)* |
 | `name` | char | yes | Name: Proposed from type, rooms, floor and position, e.g. «3.5-room apartment, 2nd floor left». |
+| `note` | text |  | Note: Internal; never in the lease or in a letter. |
 | `number` | char | yes | Number: Unique in the property; the next free number when left empty. |
 | `number_sort` | integer |  | Number (for sorting) |
 | `occupancy_count` | integer |  | Number of occupancies *(computed)* |
@@ -977,6 +979,8 @@ atrion: deposit of a lease. Module `atrion_contracts`, inherits `atrion.chosen.m
 | `mandate_id` | → `atrion.mandate` |  | Mandate |
 | `note` | text |  | Note |
 | `outstanding` | boolean |  | Deposit outstanding: The lease runs or is about to start and the deposit is not fully provided. *(computed)* |
+| `over_limit` | boolean |  | Above the maximum *(computed)* |
+| `over_limit_reason` | text |  | Reason above the maximum |
 | `policy_number` | char |  | Policy or guarantee number |
 | `property_id` | → `atrion.property` |  | Property |
 | `state` | selection |  | Status |

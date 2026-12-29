@@ -60,8 +60,8 @@ atrion: mandato. Modulo `atrion_accounting, atrion_api, atrion_base, atrion_cont
 | `company_id` | → `res.company` | sì | Ditta |
 | `contract_rent` | monetary |  | Pigione contrattuale al mese: Pigione lorda al mese dei contratti in corso oggi. *(calcolato)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Valuta della pigione contrattuale *(calcolato)* |
-| `date_end` | date |  | Fine dell'amministrazione |
-| `date_start` | date | sì | Inizio dell'amministrazione |
+| `date_end` | date |  | Fine della gestione |
+| `date_start` | date | sì | Inizio della gestione |
 | `lang` | selection | sì | Lingua |
 | `lease_count` | integer |  | Numero di contratti di locazione *(calcolato)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Oppure scegliere un contatto: Una persona o un'azienda: atrion usa la sua parte o la crea al salvataggio. *(calcolato)* |
@@ -87,7 +87,7 @@ atrion: mandato. Modulo `atrion_accounting, atrion_api, atrion_base, atrion_cont
 | `vacancy_count` | integer |  | Oggetti sfitti: Oggetti sfitti oggi per un motivo che conta nel tasso di sfitto. *(calcolato)* |
 | `vat_liable` | boolean |  | Assoggettato all'IVA: La contabilità del mandato è iscritta nel registro IVA, con il numero IVA della società del mandato. |
 | `vat_liable_start` | date |  | Assoggettato all'IVA dal |
-| `vat_option` | boolean |  | Opzione IVA: Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro amministrazione. L'opzione stessa è gestita per immobile (#129). |
+| `vat_option` | boolean |  | Opzione IVA: Valore predefinito per i nuovi immobili del mandato: opzione IVA dall'inizio della loro gestione. L'opzione stessa è gestita per immobile (#129). |
 | `vat_period` | selection | sì | Periodo di rendiconto IVA: Con quale frequenza un mandato assoggettato presenta il rendiconto IVA. |
 
 
@@ -140,7 +140,7 @@ atrion: appartenenza a una parte. Modulo `atrion_parties`, eredita `atrion.impor
 | `contact_id` | → `res.partner` | sì | Membro |
 | `correction_note` | text |  | Nota di correzione |
 | `date_end` | date |  | Membro fino al: Ultimo giorno di validità; vuoto finché il periodo è aperto. |
-| `date_start` | date | sì | Membro dal |
+| `date_start` | date |  | Membro dal: Vuoto se nessuno sa da quando. |
 | `end_reason_id` | → `atrion.master.membership.end.reason` |  | Motivo della fine |
 | `is_current` | boolean |  | Attuale: Valido oggi. *(calcolato)* |
 | `is_single` | boolean |  | Unico membro: La parte è una persona o un'impresa: ha un solo membro alla volta. |
@@ -387,10 +387,10 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `contract_rent_currency_id` | → `res.currency` |  | Valuta della pigione contrattuale *(calcolato)* |
 | `country_id` | → `res.country` | sì | Paese |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
-| `date_end` | date |  | Fine dell'amministrazione |
-| `date_start` | date | sì | Inizio dell'amministrazione |
+| `date_end` | date |  | Fine della gestione |
+| `date_start` | date | sì | Inizio della gestione |
 | `egrid` | char |  | EGRID: Identificatore federale del fondo: CH e 12 cifre. |
-| `end_reason` | text |  | Motivo della fine: Perché l'amministrazione dell'immobile termina. |
+| `end_reason` | text |  | Motivo della fine: Perché la gestione dell'immobile termina. |
 | `is_condominium` | boolean |  | Proprietà per piani (PPP): Il mandato è di tipo PPP: gli oggetti hanno propri proprietari. *(calcolato)* |
 | `l10n_ch_bfs_number` | integer |  | Numero UST *(calcolato)* |
 | `l10n_ch_house_number_suffix` | char |  | Complemento del numero civico: Per esempio a in 12a. |
@@ -469,6 +469,7 @@ atrion: edificio. Modulo `atrion_documents, atrion_properties, atrion_quality`, 
 | `l10n_ch_municipality_id` | → `l10n_ch.municipality` |  | Comune: Comune dell'indirizzo, secondo l'elenco ufficiale delle località. |
 | `mandate_id` | → `atrion.mandate` |  | Mandato *(calcolato)* |
 | `name` | char | sì | Nome: Proposto da via e numero se vuoto. |
+| `note` | text |  | Osservazione: Interna; mai nel contratto né in una lettera. |
 | `property_id` | → `atrion.property` | sì | Immobile |
 | `property_number` | char |  | Numero dell'immobile: Unico in tutta l'istanza; proposto dalla sequenza se vuoto. *(calcolato)* |
 | `property_state` | selection |  | Stato dell'immobile *(calcolato)* |
@@ -524,6 +525,7 @@ atrion: oggetto. Modulo `atrion_contracts, atrion_documents, atrion_properties, 
 | `lease_tenant_id` | → `atrion.party` |  | Conduttore attuale *(calcolato)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandato *(calcolato)* |
 | `name` | char | sì | Nome: Proposto da tipo, locali, piano e posizione, p. es. «Appartamento di 3.5 locali, 2° piano sinistra». |
+| `note` | text |  | Osservazione: Interna; mai nel contratto né in una lettera. |
 | `number` | char | sì | Numero: Unico nell'immobile; vuoto, il prossimo numero libero. |
 | `number_sort` | integer |  | Numero (per l'ordinamento) |
 | `occupancy_count` | integer |  | Numero di occupazioni *(calcolato)* |
@@ -764,7 +766,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `correspondence_to` | selection | sì | Lettere a: L'indirizzo dell'immobile vale dall'inizio alla fine del contratto. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Coperto dalle garanzie |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
-| `date_end` | date |  | Fine della locazione: L'ultimo giorno appena è noto: da una disdetta, oppure la fine dell'amministrazione. |
+| `date_end` | date |  | Fine della locazione: L'ultimo giorno appena è noto: da una disdetta, oppure la fine della gestione. |
 | `date_fixed_end` | date |  | A tempo determinato fino al: Vuoto: a tempo indeterminato. |
 | `date_signed` | date |  | Data del contratto: Quando il contratto è stato firmato. |
 | `date_start` | date | sì | Inizio della locazione |
@@ -773,7 +775,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `family_home` | boolean |  | Abitazione familiare: Abitazione di una famiglia: una disdetta richiede il consenso di entrambi i coniugi o partner ed è notificata a ciascuno (art. 266m e 266n CO). |
 | `furnished_room` | boolean |  | Camera ammobiliata: Una camera ammobiliata locata separatamente: bastano due settimane di preavviso (art. 266e CO). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Fideiussioni |
-| `handed_over` | boolean |  | Amministrazione ceduta: Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto. |
+| `handed_over` | boolean |  | Gestione consegnata: Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto. |
 | `initial_form_checksum` | char |  | Somma di controllo del modulo compilato: Indica se il contratto corrisponde ancora al modulo. |
 | `initial_form_document_id` | → `documents.document` |  | Modulo archiviato *(calcolato)* |
 | `initial_form_first_letting` | boolean |  | Prima locazione: L'oggetto non è mai stato locato: non c'è una pigione precedente. |
@@ -977,6 +979,8 @@ atrion: garanzia di un contratto di locazione. Modulo `atrion_contracts`, eredit
 | `mandate_id` | → `atrion.mandate` |  | Mandato |
 | `note` | text |  | Osservazione |
 | `outstanding` | boolean |  | Garanzia in sospeso: Il contratto è in corso o sta per iniziare e la garanzia non è interamente prestata. *(calcolato)* |
+| `over_limit` | boolean |  | Oltre il massimo *(calcolato)* |
+| `over_limit_reason` | text |  | Motivo del superamento del massimo |
 | `policy_number` | char |  | Numero di polizza o di garanzia |
 | `property_id` | → `atrion.property` |  | Immobile |
 | `state` | selection |  | Stato |
