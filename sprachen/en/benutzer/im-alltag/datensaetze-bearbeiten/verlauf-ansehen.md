@@ -18,6 +18,7 @@ Everyone who can see the record. You only see the fields you can also read in th
 
 ## Notes
 
+- A lease, a unit and a property also show what happened to what belongs to them: deposit, rent, guarantee, vacancy, target rent, ownership and documents. **Triggered by** then names the record. You only see what you may see elsewhere too.
 - Below the changes, collapsed, are **System** (who created the record and when) and, on imported records, **Import** (legacy system and old number). A click opens them.
 - A change appears in the history about a minute after saving.
 - If someone changes the same record several times in one step, there is one row with the first old and the last new value.

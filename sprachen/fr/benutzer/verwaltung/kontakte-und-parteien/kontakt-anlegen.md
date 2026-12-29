@@ -26,4 +26,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 - Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros et adresses (facture, correspondance) dans l'onglet **Adresses et communication**, les coordonnées bancaires dans l'onglet **Banque**.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.
-- Si le nom et la localité, la date de naissance ou l'IDE correspondent à un contact existant, le formulaire avertit et le nomme. S'il s'agit du même, ouvrez-le au lieu d'en créer un second. Si vous enregistrez malgré tout, l'audit le consigne.
+- Si le nom et la localité, la date de naissance ou l'IDE correspondent à un contact existant, le formulaire avertit et le nomme, en haut et à l'endroit même où vous saisissez le nom. S'il s'agit du même, ouvrez-le au lieu d'en créer un second. Si vous enregistrez malgré tout, l'audit le consigne.

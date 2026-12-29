@@ -4,7 +4,7 @@ description: "Ein Mandat in atrion aktivieren: vom Entwurf in den Status Aktiv. 
 
 # Mandat aktivieren
 
-Ein Mandat im Entwurf in den Status Aktiv setzen, sobald die Verwaltung beginnt.
+Ein Mandat im Entwurf in den Status Aktiv setzen, sobald die Bewirtschaftung beginnt.
 
 ## Wer darf das
 

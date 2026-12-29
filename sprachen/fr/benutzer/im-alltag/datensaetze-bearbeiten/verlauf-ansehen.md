@@ -18,6 +18,7 @@ Toutes les personnes qui voient l'enregistrement. Vous ne voyez que les champs q
 
 ## Remarques
 
+- Un bail, un objet et un immeuble montrent aussi ce qui est arrivé à ce qui en fait partie : garantie, loyer, cautionnement, vacance, loyer théorique, propriété et documents. **Déclenché par** nomme alors l'enregistrement. Vous ne voyez que ce que vous pouvez voir ailleurs aussi.
 - Sous les modifications se trouvent, repliés, **Système** (qui a créé l'enregistrement et quand) et, pour les enregistrements importés, **Import** (ancien système et ancien numéro). Un clic les ouvre.
 - Une modification apparaît dans l'historique environ une minute après l'enregistrement.
 - Si quelqu'un modifie le même enregistrement plusieurs fois en une étape, il y a une seule ligne avec la première ancienne et la dernière nouvelle valeur.

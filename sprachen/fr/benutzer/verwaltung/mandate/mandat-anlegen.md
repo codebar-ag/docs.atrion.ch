@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), les **Équipes** qui s'occupent du mandat en plus de celles de sa gérance ; leurs membres le voient. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), les **Équipes** qui s'occupent du mandat en plus de celles de sa gérance ; leurs membres le voient. Le **Début de la gestion** est aujourd'hui ; vous pouvez le modifier.
 
     ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
@@ -32,8 +32,8 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 - Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.
 - Le titulaire est toujours une partie : une personne, une entreprise ou une communauté. Une partie ne peut être titulaire que d'un seul mandat.
-- Dès que le mandat est actif, le titulaire, le type de gérance, l'option TVA et la gérance sont en lecture seule. Vous les modifiez avec le bouton **Modifier les données de base** en indiquant un motif ; il figure ensuite dans l'historique du mandat.
-- Si la fin du mandat est déjà fixée, saisissez la **Fin de la gérance** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
+- Dès que le mandat est actif, le titulaire, le type de gérance, l'option TVA et la gérance sont en lecture seule. Vous les modifiez avec le bouton **Modifier les données de base** en indiquant un motif ; il figure ensuite dans l'historique du mandat. Si vous n'avez rien modifié dans la fenêtre, atrion le dit et n'écrit rien dans l'historique.
+- Si la fin du mandat est déjà fixée, saisissez la **Fin de la gestion** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
 - **Option TVA** est la valeur par défaut pour les nouveaux immeubles du mandat ; l'option elle-même est tenue par immeuble. **Assujetti à la TVA** signifie que la comptabilité du mandat est inscrite au registre de la TVA.
 - Dans la comptabilité, l'entreprise du mandat suit ces indications : si le mandat n'est pas assujetti à la TVA, ses factures ne comportent pas de TVA et il n'y a pas de décomptes TVA. Sinon, la **Période de décompte TVA** du mandat s'applique, trimestrielle sauf autre choix. Pour un mandat actif, vous la modifiez avec **Modifier les données de base**.
 - Un **atrion Administrator** supprime un mandat saisi par erreur avec **Supprimer la saisie erronée**, tant qu'il est à l'état de brouillon et n'a ni immeubles ni documents. Son entreprise est conservée, archivée.

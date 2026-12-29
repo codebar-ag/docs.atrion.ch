@@ -32,6 +32,7 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 | Edifici e oggetti | **Quote di valore** | Immobili in PPP le cui quote di valore degli oggetti non sommano a 1000 ‰. | |
 | Contratti di locazione | **Pigione definitiva** | Contratti attivi senza pigione, o solo con una provvisoria. | |
 | Contratti di locazione | **Base della pigione** | Manca il tasso di riferimento, lo stato dell'indice o il livello dei costi. | |
+| Contratti di locazione | **Importo massimo della garanzia** | Contratti attivi di abitazioni le cui garanzie superano tre pigioni lorde, con l'importo e il massimo. Anche se il motivo è registrato. | |
 | Contratti di locazione | **Durata determinata scaduta** | La durata determinata è scaduta, senza disdetta e senza un contratto successivo per l'oggetto. Una bozza conta come contratto successivo. | |
 | Contatti | **Telefono ed e-mail** | Numeri e indirizzi non validi, in alto nel contatto come sotto **Altri recapiti**, o non nel formato che atrion usa. | |
 | Contatti | **Persone** | Persone decedute ancora membri o proprietari, permessi di dimora scaduti. | |
@@ -46,13 +47,13 @@ Una fattura di un mandato si può registrare solo quando il suo conto bancario �
 1. Apri **Qualità dei dati › Conti bancari dei mandati**. Con il filtro **Non confermato** l'elenco mostra i conti aperti dei mandati con **Intestatario**, **IBAN** e **Banca**. I conti di conduttori e fornitori non vi compaiono mai.
 2. Confronta ogni IBAN con il documento della banca. Un clic sulla riga apre il contatto a cui appartiene il conto.
 3. Seleziona i conti controllati e fai clic su **Conferma**.
-4. La finestra indica quanti conti confermi e quanti ne esclude perché intestati a un altro nome. Sotto sono elencati i conti che confermi. Fai clic su **Conferma i conti**.
+4. La finestra conta i conti che confermi e li elenca. Quelli che esclude sono indicati uno per uno, con il motivo, sotto **Questi conti non possono essere confermati**. Fai clic su **Conferma i conti**.
 
-Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto.
+Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto. Anche il contatto mostra se un conto è confermato: scheda **Banca**, colonna **Confermato**.
 
 | Cosa vedi | Cosa fai |
 |---|---|
-| Manca il pulsante **Conferma** | In Odoo ti manca il diritto **Convalida conto bancario**. Chi ha i diritti di amministrazione in Odoo lo ha già e può dartelo. |
+| Al posto di **Conferma** c'è **Chi può confermare?** | Ti manca il diritto **Convalida conto bancario**. Fai clic: atrion indica chi lo ha. L'amministrazione del sistema lo assegna all'utente, in **Impostazioni › Utenti**. |
 | «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto. |
 | «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |
 | Risultato **Mandato senza conto bancario proprio** | Inserisci il conto sul contatto del mandato, scheda **Banca**. |

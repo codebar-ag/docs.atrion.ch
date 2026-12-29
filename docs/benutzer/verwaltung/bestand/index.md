@@ -19,11 +19,11 @@ Zu einer Liegenschaft gehören:
 
 ## Gebäude
 
-Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Portfolio › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein neues Gebäude im Reiter **Gebäude** übernimmt die Adresse der Liegenschaft; du änderst nur, was anders ist, etwa die Hausnummer. Ein Gebäude hat Name, Adresse (mit Hausnummerzusatz und Kanton wie die Liegenschaft), die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID eines gespeicherten Gebäudes schreibgeschützt; du änderst sie mit **Stammdaten ändern** und gibst den Grund an. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren.
+Zu jeder Liegenschaft gehört mindestens ein Gebäude. Das erste entsteht mit der Liegenschaft und übernimmt ihre Adresse; weitere fügst du im Reiter **Gebäude** der Liegenschaft oder unter **Portfolio › Gebäude** hinzu, zum Beispiel eines je Hausnummer. Ein neues Gebäude im Reiter **Gebäude** übernimmt die Adresse der Liegenschaft; du änderst nur, was anders ist, etwa die Hausnummer. Ein Gebäude hat Name, Adresse (mit Hausnummerzusatz und Kanton wie die Liegenschaft), die **EGID** aus dem Gebäude- und Wohnungsregister (jede nur einmal), Gruppe (Überbauung, Block), Baujahr, Renovationsjahr, Geschosse, Versicherungswert und Volumen. Es hat keinen eigenen Status: ist die Liegenschaft aktiv, sind Adresse und EGID eines gespeicherten Gebäudes schreibgeschützt; du änderst sie mit **Stammdaten ändern** und gibst den Grund an. Das letzte Gebäude einer Liegenschaft lässt sich nicht archivieren. Unter **Bemerkung** im Reiter **Werte** notierst du, was nur ihr intern wissen müsst; sie steht nie im Mietvertrag oder in einem Brief.
 
 ## Objekte
 
-Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Portfolio › Objekte**, wo du auch neue anlegst, im Entwurf und bei einer aktiven Liegenschaft. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Kennt das GWR die Wohnungen eines Gebäudes, legst du sie mit **Objekte aus dem GWR anlegen** auf einmal an (siehe [GWR](#gwr)). Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an.
+Objekte sind Wohnungen, Büros, Läden, Parkplätze und alles weitere, das vermietet wird. Du findest sie im Reiter **Objekte** der Liegenschaft und unter **Portfolio › Objekte**, wo du auch neue anlegst, im Entwurf und bei einer aktiven Liegenschaft. atrion schlägt die nächste freie Nummer in der Liegenschaft vor; zusammen mit der Liegenschaftsnummer heisst das Objekt zum Beispiel **12/101**. In der Suche findest du es auch mit «12-101» oder «12 101». Den Namen bildet atrion aus Art, Zimmern, Geschoss und Lage, etwa «3.5-Zimmer-Wohnung, 2. OG links» oder «Einstellplatz 14». Hat die Liegenschaft genau ein Gebäude, wird es vorbelegt; nur Objekte im Freien wie ein Aussenparkplatz brauchen keines. Die Nutzung kommt aus der Objektart, die EWID aus dem GWR gibt es nur bei Wohnungen, Einfamilienhäusern und Studios. Ein Gebäude mit aktiven Objekten lässt sich nicht archivieren. Kennt das GWR die Wohnungen eines Gebäudes, legst du sie mit **Objekte aus dem GWR anlegen** auf einmal an (siehe [GWR](#gwr)). Über die Schnittstelle legst du mit `unit_create_many` bis 500 Objekte auf einmal an. Was nur ihr intern wissen müsst, notierst du unter **Bemerkung**; sie steht nie im Mietvertrag oder in einem Brief.
 
 Den Soll-Mietzins, was der Mietvertrag ausser dem Objekt nennt und welche Nummern andere dem Objekt geben, führst du in eigenen Reitern des Objekts:
 
@@ -137,7 +137,7 @@ Eine neue Liegenschaft ist im Status **Entwurf**. Ein atrion Administrator führ
 
 - **Aktivieren**: das Mandat muss aktiv sein; fehlt etwas, zeigt atrion alles auf einmal.
 - **Aktivierung anfragen** (atrion User): du bittest um die Aktivierung. atrion legt dafür je eine Aufgabe für die verantwortlichen Personen der Teams des Mandats und seiner Verwaltung an, die atrion Administrator sind, sonst für alle atrion Administratoren. Solange die Anfrage offen ist, kommt keine zweite dazu.
-- **Beenden**: letzter Tag der Verwaltung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr verwaltet wurde. Siehe [Liegenschaft beenden](#liegenschaft-beenden).
+- **Beenden**: letzter Tag der Bewirtschaftung und Grund, zum Beispiel Verkauf oder Abbruch. Das geht auch im Entwurf, etwa für eine Liegenschaft, die schon im bisherigen System nicht mehr bewirtschaftet wurde. Siehe [Liegenschaft beenden](#liegenschaft-beenden).
 - **Ende zurücknehmen**: solange die beendete Liegenschaft nicht archiviert ist.
 - **Archivieren**: im Entwurf oder nach dem Ende; das Analytikkonto wird inaktiv.
 - **Fehlerfassung löschen**: nur im Entwurf und ohne Buchungen, mit dem Analytikkonto.
@@ -148,31 +148,31 @@ Ab dem Status **Aktiv** sind Nummer, Name, Adresse, Art, EGRID und Beginn im For
 
 ## Liegenschaft beenden
 
-Verwaltet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf, beendest du sie. Die Mietparteien bleiben wohnen: Du kündigst ihre Mietverträge nicht, sondern gibst sie an die nächste Verwaltung ab. Dafür brauchst du die Rolle **atrion Administrator**.
+Bewirtschaftet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf, beendest du sie. Die Mietparteien bleiben wohnen: Du kündigst ihre Mietverträge nicht, sondern übergibst sie der nächsten Bewirtschaftung. Dafür brauchst du die Rolle **atrion Administrator**.
 
 1. Öffne die Liegenschaft unter **Verwaltung › Portfolio › Liegenschaften** und klicke **Beenden**.
-2. Trage unter **Ende der Verwaltung** den letzten Tag ein, dazu den **Grund**.
-3. Laufen Mietverträge länger, nennt sie der Dialog unter **Mietverträge, die weiterlaufen**, und du siehst, wie viele Kautionen auch zu übergeben sind. Setze das Häkchen **An die nächste Verwaltung übergeben**.
+2. Trage unter **Ende der Bewirtschaftung** den letzten Tag ein, dazu den **Grund**.
+3. Laufen Mietverträge länger, nennt sie der Dialog unter **Mietverträge, die weiterlaufen**, und du siehst, wie viele Kautionen auch zu übergeben sind. Setze das Häkchen **An die nächste Bewirtschaftung übergeben**.
 4. Klicke **Beenden**.
 
 | Was | Was damit geschieht |
 |---|---|
-| Laufende Mietverträge | Sie enden bei dir am letzten Tag, ohne Kündigung, und stehen auf **Verwaltung abgegeben**. |
+| Laufende Mietverträge | Sie enden bei dir am letzten Tag, ohne Kündigung, und stehen auf **Bewirtschaftung übergeben**. |
 | Mietverträge im Entwurf oder mit späterem Beginn | atrion archiviert sie. |
-| Kautionen | Sie bleiben erfasst. atrion fordert dich nicht auf, sie freizugeben, denn sie gehen an die nächste Verwaltung. |
+| Kautionen | Sie bleiben erfasst. atrion fordert dich nicht auf, sie freizugeben, denn sie gehen an die nächste Bewirtschaftung. |
 | Objekte und Eigentum | Sie enden am selben Tag. Es entsteht kein Leerstand. |
 | Soll-Mietzinse, die erst später gelten | atrion archiviert sie. |
 
-Alle abgegebenen Mietverträge zeigt **Verwaltung › Mietverträge › Mietverträge** mit dem Filter **Verwaltung abgegeben**, auch die archivierten.
+Alle übergebenen Mietverträge zeigt **Verwaltung › Mietverträge › Mietverträge** mit dem Filter **Bewirtschaftung übergeben**, auch die archivierten.
 
-**War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Eigentum, Belegung, Soll-Mietzinse und die abgegebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert.
+**War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Eigentum, Belegung, Soll-Mietzinse und die übergebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert.
 
 **Wenn atrion ablehnt**
 
 | Meldung | Was du tust |
 |---|---|
-| «Mietverträge enden nicht bis zum …» | Setze **An die nächste Verwaltung übergeben**, oder kündige zuerst die Verträge, die wirklich enden sollen. |
-| «Der Mietvertrag … wird mit der Verwaltung von … abgegeben» | Ein abgegebener Vertrag lässt sich nicht kündigen. Nimm zuerst das Ende der Liegenschaft zurück. |
+| «Mietverträge enden nicht bis zum …» | Setze **An die nächste Bewirtschaftung übergeben**, oder kündige zuerst die Verträge, die wirklich enden sollen. |
+| «Der Mietvertrag … wurde mit der Bewirtschaftung von … übergeben» | Ein übergebener Vertrag lässt sich nicht kündigen. Nimm zuerst das Ende der Liegenschaft zurück. |
 | «Das Mandat … ist nicht aktiv» beim Zurücknehmen | Nimm zuerst die Kündigung des Mandats zurück. |
 
 Endet das ganze Mandat, beendest du seine Liegenschaften in einem Zug: [Mandat kündigen](../mandate/mandat-kuendigen.md).

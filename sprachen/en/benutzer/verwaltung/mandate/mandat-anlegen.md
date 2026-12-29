@@ -32,7 +32,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 - If you leave the **Number** empty, atrion assigns it when saving. After activation it can no longer be changed, nor can the mandate type.
 - The legal owner is always a party: a person, a company or a community. A party can be the legal owner of only one mandate.
-- Once the mandate is active, the legal owner, the kind of management, the VAT option and the management unit are read-only. You change them with the **Change master data** button and give a reason; it then shows in the history of the mandate.
+- Once the mandate is active, the legal owner, the kind of management, the VAT option and the management unit are read-only. You change them with the **Change master data** button and give a reason; it then shows in the history of the mandate. If you changed nothing in the dialog, atrion says so and writes nothing to the history.
 - If the end of the mandate is already fixed, enter **End of management** and the **Termination reason** when creating it. The mandate then starts as terminated (**atrion Administrator** only).
 - **Opted for VAT** is the default for new properties of the mandate; the option itself is kept per property. **Liable for VAT** means that the bookkeeping of the mandate is registered for VAT.
 - In accounting, the company of the mandate follows these details: if the mandate is not liable for VAT, its invoices have no VAT and there are no VAT returns. Otherwise the **VAT period** applies, quarterly unless you choose another. For an active mandate, change it with **Change master data**.

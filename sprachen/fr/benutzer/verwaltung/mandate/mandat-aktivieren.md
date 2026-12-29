@@ -4,7 +4,7 @@ description: "Activer un mandat dans atrion : du brouillon au statut Actif. atri
 
 # Activer un mandat
 
-Passer un mandat en brouillon au statut Actif dès que la gérance commence.
+Passer un mandat en brouillon au statut Actif dès que la gestion commence.
 
 ## Qui peut le faire
 

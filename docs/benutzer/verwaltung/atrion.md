@@ -47,7 +47,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Verwaltungen](organisation/verwaltungen.md) | **Verwaltung › Mandate › Verwaltungen** |
 | [Verwaltung anlegen](organisation/verwaltung-anlegen.md) | **Verwaltung › Mandate › Verwaltungen › Neu** |
 | [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
-| [Liegenschaft beenden, Mietverträge abgeben](bestand/index.md#liegenschaft-beenden) | Knöpfe **Beenden** und **Ende zurücknehmen** in der Liegenschaft (atrion Administrator) |
+| [Liegenschaft beenden, Mietverträge übergeben](bestand/index.md#liegenschaft-beenden) | Knöpfe **Beenden** und **Ende zurücknehmen** in der Liegenschaft (atrion Administrator) |
 | [Mietverträge: Mietpartei, Mietzins, Kaution, Kündigung, Mieterspiegel](mietvertraege/index.md) | **Verwaltung › Mietverträge** |
 | [Soll-Mietzins](bestand/soll-mietzins.md) | Reiter **Mietzins** im Objekt, **Verwaltung › Portfolio › Soll-Mietzinse** |
 | [Objekt für den Mietvertrag](bestand/objekt-mietvertrag.md) | Reiter **Mietvertrag** im Objekt: Bezeichnung, Nebenräume, Mitbenützung, Notiz |

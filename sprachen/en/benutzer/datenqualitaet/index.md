@@ -32,6 +32,7 @@ atrion checks your data in the background, for example addresses against the str
 | Buildings and units | **Value quotas** | Condominium properties whose value quotas of the units do not add up to 1000 ‰. | |
 | Leases | **Definitive rent** | Active leases without a rent, or with a provisional one only. | |
 | Leases | **Basis of the rent** | Reference interest rate, index or cost level missing. | |
+| Leases | **Maximum of the deposit** | Active leases of living space whose deposits are above three gross rents, with the amount and the maximum. Also when the reason is recorded. | |
 | Leases | **Fixed term over** | The fixed term is over, without a termination and without a later lease of the unit. A draft counts as a later lease. | |
 | Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
@@ -46,13 +47,13 @@ An invoice of a mandate can be posted only once its bank account is confirmed. a
 1. Open **Data Checks › Bank accounts of the mandates**. With the filter **Not confirmed**, the list shows the open accounts of the mandates with **Holder**, **IBAN** and **Bank**. Accounts of tenants and suppliers are never in it.
 2. Compare every IBAN with the document of the bank. A click on the row opens the contact that holds the account.
 3. Tick the accounts you have checked and click **Confirm**.
-4. The dialog says how many accounts you confirm and how many it leaves out because they are held in another name. Below it lists the accounts you confirm. Click **Confirm accounts**.
+4. The dialog counts the accounts you confirm and lists them. Accounts it leaves out are named one by one with the reason under **These accounts cannot be confirmed**. Click **Confirm accounts**.
 
-From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done.
+From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done. The contact also shows whether an account is confirmed: tab **Bank**, column **Confirmed**.
 
 | What you see | What you do |
 |---|---|
-| The button **Confirm** is missing | You lack the right **Validate bank account** in Odoo. Whoever has administrator rights in Odoo already has it and can give it to you. |
+| **Who can confirm?** stands in place of **Confirm** | You lack the right **Validate bank account**. Click it: atrion names who has it. A system administrator gives it on the user, under **Settings › Users**. |
 | "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |
 | Finding **Mandate without a bank account of its own** | Enter the account on the contact of the mandate, tab **Bank**. |

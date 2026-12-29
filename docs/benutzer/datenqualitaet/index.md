@@ -32,6 +32,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Gebäude und Objekte | **Wertquoten** | Liegenschaften im Stockwerkeigentum, deren Wertquoten der Objekte nicht 1000 ‰ ergeben. | |
 | Mietverträge | **Definitiver Mietzins** | Aktive Mietverträge ohne Mietzins oder nur mit einem provisorischen. | |
 | Mietverträge | **Mietzinsbasis** | Referenzzinssatz, Indexstand oder Kostenstand fehlt. | |
+| Mietverträge | **Höchstbetrag der Kaution** | Aktive Mietverträge für Wohnraum, deren Kautionen über drei Bruttomietzinsen liegen, mit Betrag und Höchstbetrag. Auch wenn der Grund erfasst ist. | |
 | Mietverträge | **Befristung abgelaufen** | Die Befristung ist vorbei, ohne Kündigung und ohne späteren Vertrag für das Objekt. Ein Entwurf zählt als späterer Vertrag. | |
 | Kontakte | **Telefon und E-Mail** | Ungültige Nummern und Adressen, oben im Kontakt wie unter **Weitere Kommunikation**, oder nicht im Format, das atrion verwendet. | |
 | Kontakte | **Personen** | Verstorbene, die noch Mitglied oder Eigentümer sind, abgelaufene Aufenthaltsbewilligungen. | |
@@ -46,13 +47,13 @@ Eine Rechnung eines Mandats lässt sich erst buchen, wenn sein Bankkonto bestät
 1. Öffne **Datenqualität › Bankkonten der Mandate**. Die Liste zeigt mit dem Filter **Nicht bestätigt** die offenen Konten der Mandate mit **Inhaber**, **IBAN** und **Bank**. Konten von Mietparteien und Lieferanten stehen nie darin.
 2. Vergleiche jede IBAN mit dem Dokument der Bank. Ein Klick auf die Zeile öffnet den Kontakt, dem das Konto gehört.
 3. Wähle die geprüften Konten mit den Kästchen links aus und klicke **Bestätigen**.
-4. Der Dialog nennt, wie viele Konten du bestätigst und wie viele er weglässt, weil sie auf einen anderen Namen lauten. Darunter stehen die Konten, die du bestätigst. Klicke **Konten bestätigen**.
+4. Der Dialog zählt die Konten, die du bestätigst, und listet sie auf. Konten, die er weglässt, stehen einzeln mit dem Grund unter **Diese Konten können nicht bestätigt werden**. Klicke **Konten bestätigen**.
 
-Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt.
+Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt. Ob ein Konto bestätigt ist, siehst du auch im Kontakt, Reiter **Bank**, Spalte **Bestätigt**.
 
 | Was du siehst | Was du tust |
 |---|---|
-| Der Knopf **Bestätigen** fehlt | Dir fehlt in Odoo das Recht **Bankkonto validieren**. Wer Administratorrechte in Odoo hat, hat es bereits und kann es dir geben. |
+| Statt **Bestätigen** steht **Wer kann bestätigen?** | Dir fehlt das Recht **Bankkonto validieren**. Klicke darauf: atrion nennt, wer es hat. Die Systemadministration vergibt es beim Benutzer, unter **Einstellungen › Benutzer**. |
 | «… lautet auf …, nicht auf …» | Korrigiere den Inhaber im Kontakt, oder beende das Konto dort. |
 | «… wird nicht mehr verwendet» | Das Konto ist beendet. Bestätige das Konto, das heute gilt. |
 | Befund **Mandat ohne eigenes Bankkonto** | Erfasse das Konto im Kontakt des Mandats, Reiter **Bank**. |

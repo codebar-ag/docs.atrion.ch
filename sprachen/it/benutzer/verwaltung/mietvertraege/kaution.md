@@ -27,11 +27,12 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 ## Note
 
 - Ci sono cinque tipi: garanzia in contanti, conto di garanzia, garanzia bancaria, assicurazione della garanzia e quota sociale.
-- Per i locali d'abitazione sono ammesse al massimo tre pigioni mensili (art. 257e CO). atrion calcola con la pigione lorda e rifiuta importi superiori.
+- Per i locali d'abitazione sono ammesse al massimo tre pigioni mensili (art. 257e CO). atrion calcola con la pigione lorda e rifiuta importi superiori finché non è registrato un motivo.
+- Se una garanzia è già più alta, per esempio per un accordo precedente o ripresa con l'immobile, inseriscila così com'è. Oltre il massimo la finestra mostra il campo **Motivo del superamento del massimo**: indica lì il perché. Il campo non è pensato per un nuovo accordo. Il motivo compare poi nella garanzia e nella sua cronologia, e l'app [Qualità dei dati](../../datenqualitaet/index.md) indica il contratto in **Importo massimo della garanzia**.
 - Le quote sociali di una cooperativa d'abitazione non contano per il limite, perché sono capitale della cooperativa e non una garanzia. Vengono rimborsate secondo gli statuti; il filtro **Quote sociali da rimborsare** le mostra dopo la fine del contratto.
 - La garanzia appartiene al contratto principale e può coprire anche i contratti collegati. In tal caso le loro pigioni lorde contano per il limite.
 - Il denaro va depositato su un conto bancario intestato al conduttore. Per questo atrion mostra un avviso per la garanzia in contanti.
 - Tutte le garanzie si trovano sotto **Amministrazione › Contratti di locazione › Garanzie locative**. I filtri **Garanzia in sospeso** e **Garanzia da liberare** mostrano dove c'è qualcosa da fare.
-- Se finisce solo la tua amministrazione, la garanzia resta registrata e non compare in **Garanzia da liberare**: la consegni alla prossima amministrazione, vedi [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
+- Se finisce solo la tua gestione, la garanzia resta registrata e non compare in **Garanzia da liberare**: la consegni alla prossima amministrazione, vedi [Terminare un immobile](../bestand/index.md#terminare-un-immobile).
 - Annulli una liberazione errata con **Annullare la liberazione** e indichi il motivo.
 - Una volta versata la garanzia, ne modifichi tipo, importi e data di pagamento solo con un motivo.
