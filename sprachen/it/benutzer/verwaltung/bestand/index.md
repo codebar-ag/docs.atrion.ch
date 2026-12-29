@@ -19,11 +19,11 @@ Un immobile comprende:
 
 ## Edifici
 
-Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un nuovo edificio nella scheda **Edifici** riprende l'indirizzo dell'immobile; cambi solo ciò che è diverso, per esempio il numero civico. Un edificio ha nome, indirizzo (con complemento del numero civico e cantone come l'immobile), l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID di un edificio salvato sono di sola lettura; li modifichi con **Modificare i dati di base** indicando il motivo. L'ultimo edificio di un immobile non può essere archiviato.
+Ogni immobile ha almeno un edificio. Il primo nasce con l'immobile e ne riprende l'indirizzo; aggiungine altri nella scheda **Edifici** dell'immobile o in **Patrimonio immobiliare › Edifici**, per esempio uno per numero civico. Un nuovo edificio nella scheda **Edifici** riprende l'indirizzo dell'immobile; cambi solo ciò che è diverso, per esempio il numero civico. Un edificio ha nome, indirizzo (con complemento del numero civico e cantone come l'immobile), l'**EGID** del registro federale degli edifici e delle abitazioni (ognuno una sola volta), gruppo (complesso, blocco), anno di costruzione e di ristrutturazione, piani, valore assicurativo e volume. Non ha uno stato proprio: quando l'immobile è attivo, indirizzo ed EGID di un edificio salvato sono di sola lettura; li modifichi con **Modificare i dati di base** indicando il motivo. L'ultimo edificio di un immobile non può essere archiviato. In **Osservazione**, nella scheda **Valori**, annoti ciò che serve solo a voi; non compare mai nel contratto né in una lettera.
 
 ## Oggetti
 
-Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**, dove ne crei anche di nuovi, in bozza e per un immobile attivo. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione, per esempio «Appartamento di 3.5 locali, 2° piano sinistra». Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta. Se il REA conosce le abitazioni di un edificio, **Creare gli oggetti dal REA** le crea tutte in una volta (vedi [REA](#rea)).
+Gli oggetti sono appartamenti, uffici, negozi, posteggi e tutto ciò che si affitta. Li trovi nella scheda **Oggetti** dell'immobile e in **Patrimonio immobiliare › Oggetti**, dove ne crei anche di nuovi, in bozza e per un immobile attivo. atrion propone il prossimo numero libero nell'immobile; con il numero dell'immobile l'oggetto si chiama per esempio **12/101**. La ricerca lo trova anche con «12-101» o «12 101». atrion forma il nome da tipo, locali, piano e posizione, per esempio «Appartamento di 3.5 locali, 2° piano sinistra». Se l'immobile ha un solo edificio, viene preimpostato; solo gli oggetti esterni come un posteggio esterno non ne hanno bisogno. L'uso viene dal tipo d'oggetto; l'EWID del REA esiste solo per appartamenti, case unifamiliari e studi. Un edificio con oggetti attivi non può essere archiviato. Tramite l'interfaccia, `unit_create_many` crea fino a 500 oggetti alla volta. Se il REA conosce le abitazioni di un edificio, **Creare gli oggetti dal REA** le crea tutte in una volta (vedi [REA](#rea)). Ciò che serve solo a voi lo annoti in **Osservazione**; non compare mai nel contratto né in una lettera.
 
 La pigione teorica, ciò che il contratto nomina oltre all'oggetto, e i numeri che altri danno all'oggetto, li tieni in schede proprie dell'oggetto:
 
@@ -137,7 +137,7 @@ Un nuovo immobile è nello stato **Bozza**. Un atrion Administrator lo porta ava
 
 - **Attivare**: il mandato deve essere attivo; se manca qualcosa, atrion mostra tutto in una volta.
 - **Richiedi l'attivazione** (atrion User): chiedi l'attivazione. atrion crea un'attività per ogni persona responsabile dei team del mandato e della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator. Finché la richiesta è aperta, non se ne aggiunge una seconda.
-- **Termina**: ultimo giorno dell'amministrazione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non amministrava più. Vedi [Terminare un immobile](#terminare-un-immobile).
+- **Termina**: ultimo giorno della gestione e motivo, per esempio vendita o demolizione. Funziona anche in bozza, per esempio per un immobile che il sistema precedente non gestiva più. Vedi [Terminare un immobile](#terminare-un-immobile).
 - **Annullare la fine**: finché l'immobile terminato non è archiviato.
 - **Archiviare**: in bozza o dopo la fine; il conto analitico diventa inattivo.
 - **Eliminare l'inserimento errato**: solo in bozza e senza registrazioni, con il conto analitico.
@@ -148,31 +148,31 @@ L'interfaccia offre le stesse funzioni: REST in `/api/atrion/v1/properties` e gl
 
 ## Terminare un immobile
 
-Se non amministri più un immobile, per esempio dopo una vendita, lo termini. I conduttori restano: non disdici i loro contratti, li consegni alla prossima amministrazione. Ti serve il ruolo **atrion Administrator**.
+Se non gestisci più un immobile, per esempio dopo una vendita, lo termini. I conduttori restano: non disdici i loro contratti, li consegni alla prossima amministrazione. Ti serve il ruolo **atrion Administrator**.
 
 1. Apri l'immobile in **Amministrazione › Patrimonio immobiliare › Immobili** e fai clic su **Termina**.
-2. Inserisci l'ultimo giorno in **Fine dell'amministrazione** e il **Motivo**.
+2. Inserisci l'ultimo giorno in **Fine della gestione** e il **Motivo**.
 3. Se dei contratti durano più a lungo, la finestra li elenca in **Contratti che continuano** e indica quante garanzie vanno anch'esse consegnate. Metti la spunta a **Consegnare alla prossima amministrazione**.
 4. Fai clic su **Termina**.
 
 | Cosa | Cosa succede |
 |---|---|
-| Contratti in corso | Da te terminano l'ultimo giorno, senza disdetta, e hanno lo stato **Amministrazione ceduta**. |
+| Contratti in corso | Da te terminano l'ultimo giorno, senza disdetta, e hanno lo stato **Gestione consegnata**. |
 | Contratti in bozza o con inizio successivo | atrion li archivia. |
 | Garanzie locative | Restano registrate. atrion non ti chiede di liberarle, perché passano alla prossima amministrazione. |
 | Oggetti e proprietà | Terminano lo stesso giorno. Non segue alcuno sfitto. |
 | Pigioni teoriche valide solo più tardi | atrion le archivia. |
 
-**Amministrazione › Contratti di locazione › Contratti di locazione** mostra tutti i contratti ceduti con il filtro **Amministrazione ceduta**, anche quelli archiviati.
+**Amministrazione › Contratti di locazione › Contratti di locazione** mostra tutti i contratti consegnati con il filtro **Gestione consegnata**, anche quelli archiviati.
 
-**La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. Proprietà, occupazione, pigioni teoriche e contratti ceduti continuano come prima; ciò che hai corretto nel frattempo resta corretto.
+**La fine era un errore?** Fai clic su **Annullare la fine** nell'immobile e conferma. Proprietà, occupazione, pigioni teoriche e contratti consegnati continuano come prima; ciò che hai corretto nel frattempo resta corretto.
 
 **Se atrion rifiuta**
 
 | Messaggio | Cosa fai |
 |---|---|
 | «Alcuni contratti non terminano entro il …» | Metti la spunta a **Consegnare alla prossima amministrazione**, oppure disdici prima i contratti che devono davvero finire. |
-| «Il contratto … è ceduto con l'amministrazione di …» | Un contratto ceduto non si può disdire. Annulla prima la fine dell'immobile. |
+| «Il contratto … è consegnato con la gestione di …» | Un contratto consegnato non si può disdire. Annulla prima la fine dell'immobile. |
 | «Il mandato … non è attivo», quando annulli la fine | Revoca prima la disdetta del mandato. |
 
 Se finisce tutto il mandato, termini i suoi immobili in una volta: [Disdire un mandato](../mandate/mandat-kuendigen.md).

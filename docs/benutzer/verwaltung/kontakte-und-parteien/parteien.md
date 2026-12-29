@@ -30,7 +30,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - Ehemalige Mitglieder bleiben in der Liste stehen und sind grau, mit dem Datum und dem Grund des Endes.
 - Den Namen und die Anrede einer Gemeinschaft setzt atrion aus ihren Mitgliedern zusammen, zum Beispiel «Sehr geehrte Frau und Sehr geehrter Herr Beispiel».
 - Die Rolle erscheint nach dem Geschlecht des Mitglieds, zum Beispiel **Eigentümerin** oder **Eigentümer**, ohne Angabe in der neutralen Form.
-- Mitglieder fügst du mit **Mitglied hinzufügen** hinzu. Eine falsch erfasste Mitgliedschaft korrigierst du mit **Korrigieren** und einer Notiz.
+- Mitglieder fügst du mit **Mitglied hinzufügen** hinzu. Eine falsch erfasste Mitgliedschaft korrigierst du mit dem Stift **Korrigieren** in ihrer Zeile und einer Notiz. Ist **Mitglied ab** leer, weiss niemand, seit wann jemand dazugehört; auf demselben Weg trägst du den Tag nach oder leerst ihn.
 - Eine Partei lässt sich erst archivieren, wenn sie nicht mehr Rechtsträger eines Mandats ist, das nicht archiviert ist, keine Liegenschaft im Entwurf oder aktiv und kein Objekt im Stockwerkeigentum mehr besitzt. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe. Eine archivierte Partei gibt ihre Mitglieder frei.
 - Die Mitglieder einer Stockwerkeigentümergemeinschaft pflegst du nicht von Hand: Sie ergeben sich aus den Eigentümern ihrer Objekte (siehe [Stockwerkeigentum](../bestand/index.md#stockwerkeigentum)). Die Partei sagt dir, woher ihre Mitglieder kommen; **Mitglied hinzufügen**, **Beenden** und **Korrigieren** fehlen dann.
 - Eine irrtümlich erfasste Partei löscht **atrion Administrator** mit **Fehlerfassung löschen**, solange kein Mandat auf sie verweist. Sonst wird sie archiviert, damit ihre Historie erhalten bleibt.

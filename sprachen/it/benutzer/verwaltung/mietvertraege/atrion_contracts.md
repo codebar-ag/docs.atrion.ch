@@ -28,7 +28,7 @@ L'app è inclusa in [atrion](../atrion.md), non la installi separatamente.
 | [Garanzia locativa](kaution.md) | Scheda **Garanzia locativa** del contratto, **Amministrazione › Contratti di locazione › Garanzie locative** |
 | [Opzione IVA](mwst-option.md) | Scheda **Condizioni** del contratto, scheda **Finanze** dell'immobile |
 | [Disdire un contratto di locazione](mietvertrag-kuendigen.md) | Pulsante **Disdire** nel contratto |
-| [Consegnare i contratti alla prossima amministrazione](../bestand/index.md#terminare-un-immobile) | Quando termini l'immobile o il mandato, filtro **Amministrazione ceduta** |
+| [Consegnare i contratti alla prossima amministrazione](../bestand/index.md#terminare-un-immobile) | Quando termini l'immobile o il mandato, filtro **Gestione consegnata** |
 | [Specchietto locativo](mieterspiegel.md) | **Amministrazione › Contratti di locazione › Specchietto locativo**, pulsante su mandato e immobile |
 | [Stampare un contratto di locazione](mietvertrag-drucken.md) | Pulsante **Stampare il contratto** nel contratto |
 

@@ -28,4 +28,4 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
 - Vous retrouvez les enregistrements archivés avec le filtre **Inactif** et les rétablissez avec **Désarchiver**.
 - **Supprimer** retire l'enregistrement définitivement. Dans la mesure du possible, archivez plutôt que de supprimer.
-- Les enregistrements d'atrion comme les contacts, les parties, les mandats ou les baux n'ont pas de **Supprimer**. Un atrion Administrator retire ce qui a été saisi par erreur avec **Supprimer la saisie erronée**.
+- Les enregistrements d'atrion comme les parties, les immeubles, les mandats ou les baux n'ont pas de **Supprimer**. Un atrion Administrator retire ce qui a été saisi par erreur avec **Supprimer la saisie erronée**.

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri Amministrazione › Mandati › Mandati e fai clic su Nuovo](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), i **Team** che seguono il mandato oltre a quelli della sua amministrazione; i loro membri lo vedono. L'**Inizio dell'amministrazione** è oggi; puoi modificarlo.
+2. Sotto **Dati di base** scegli il **Tipo di mandato** (ad esempio Immobile locativo o Proprietà per piani), l'**Amministrazione** e, con l'app [Autorizzazioni](../../administration/berechtigungen/index.md), i **Team** che seguono il mandato oltre a quelli della sua amministrazione; i loro membri lo vedono. L'**Inizio della gestione** è oggi; puoi modificarlo.
 
     ![Sotto Dati di base scegli tipo di mandato, amministrazione e team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
@@ -32,8 +32,8 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 - Se lasci vuoto il **Numero**, atrion lo assegna al salvataggio. Dopo l'attivazione non si può più modificare, come il tipo di mandato.
 - Il titolare è sempre una parte: una persona, un'azienda o una comunione. Una parte può essere titolare di un solo mandato.
-- Quando il mandato è attivo, titolare, tipo di amministrazione, opzione IVA e amministrazione sono in sola lettura. Li modifichi con il pulsante **Modificare i dati di base** indicando un motivo, che compare poi nella cronologia del mandato.
-- Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine dell'amministrazione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
+- Quando il mandato è attivo, titolare, tipo di amministrazione, opzione IVA e amministrazione sono in sola lettura. Li modifichi con il pulsante **Modificare i dati di base** indicando un motivo, che compare poi nella cronologia del mandato. Se nella finestra non hai cambiato nulla, atrion lo dice e non scrive nulla nella cronologia.
+- Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine della gestione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
 - **Opzione IVA** è il valore predefinito per i nuovi immobili del mandato; l'opzione stessa è tenuta per immobile. **Assoggettato all'IVA** significa che la contabilità del mandato è iscritta nel registro IVA.
 - Nella contabilità, la ditta del mandato segue questi dati: se il mandato non è assoggettato all'IVA, le sue fatture non contengono l'IVA e non ci sono rendiconti IVA. Altrimenti vale il **Periodo di rendiconto IVA** del mandato, trimestrale salvo altra scelta. Per un mandato attivo lo modifichi con **Modificare i dati di base**.
 - Un **atrion Administrator** elimina un mandato inserito per errore con **Eliminare l'inserimento errato**, finché è in bozza e non ha né immobili né documenti. La sua ditta resta, archiviata.

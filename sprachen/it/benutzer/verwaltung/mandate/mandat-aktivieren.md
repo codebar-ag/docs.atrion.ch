@@ -4,7 +4,7 @@ description: "Attivare un mandato in atrion: dalla bozza allo stato Attivo. atri
 
 # Attivare un mandato
 
-Portare un mandato in bozza allo stato Attivo appena inizia l'amministrazione.
+Portare un mandato in bozza allo stato Attivo appena inizia la gestione.
 
 ## Chi può farlo
 

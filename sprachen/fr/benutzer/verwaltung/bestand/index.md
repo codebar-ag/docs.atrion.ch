@@ -19,11 +19,11 @@ Un immeuble comprend :
 
 ## Bâtiments
 
-Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID d'un bâtiment enregistré sont en lecture seule ; vous les modifiez avec **Modifier les données de base** en indiquant le motif. Le dernier bâtiment d'un immeuble ne peut pas être archivé.
+Chaque immeuble a au moins un bâtiment. Le premier est créé avec l'immeuble et reprend son adresse ; ajoutez-en d'autres dans l'onglet **Bâtiments** de l'immeuble ou sous **Parc immobilier › Bâtiments**, par exemple un par numéro. Un nouveau bâtiment dans l'onglet **Bâtiments** reprend l'adresse de l'immeuble ; vous ne modifiez que ce qui diffère, comme le numéro. Un bâtiment a un nom, une adresse (avec complément du numéro et canton comme l'immeuble), l'**EGID** du registre fédéral des bâtiments et des logements (chacun une seule fois), un groupe (lotissement, bloc), l'année de construction et de rénovation, les étages, la valeur d'assurance et le volume. Il n'a pas de statut propre : dès que l'immeuble est actif, l'adresse et l'EGID d'un bâtiment enregistré sont en lecture seule ; vous les modifiez avec **Modifier les données de base** en indiquant le motif. Le dernier bâtiment d'un immeuble ne peut pas être archivé. Sous **Remarque**, dans l'onglet **Valeurs**, vous notez ce que vous seuls devez savoir ; elle ne figure jamais dans le bail ni dans une lettre.
 
 ## Objets
 
-Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**, où vous en créez aussi de nouveaux, en brouillon et pour un immeuble actif. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position, par exemple «Appartement de 3.5 pièces, 2e étage gauche». Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois. Si le RegBL connaît les logements d'un bâtiment, **Créer les objets depuis le RegBL** les crée tous en une fois (voir [RegBL](#regbl)).
+Les objets sont les appartements, bureaux, magasins, places de parc et tout ce qui se loue. Vous les trouvez dans l'onglet **Objets** de l'immeuble et sous **Parc immobilier › Objets**, où vous en créez aussi de nouveaux, en brouillon et pour un immeuble actif. atrion propose le prochain numéro libre dans l'immeuble ; avec le numéro de l'immeuble, l'objet s'appelle par exemple **12/101**. La recherche le trouve aussi avec « 12-101 » ou « 12 101 ». atrion forme le nom à partir du type, des pièces, de l'étage et de la position, par exemple «Appartement de 3.5 pièces, 2e étage gauche». Si l'immeuble a un seul bâtiment, il est prérempli ; seuls les objets extérieurs comme une place de parc extérieure n'en ont pas besoin. L'affectation vient du type d'objet ; l'EWID du RegBL n'existe que pour les appartements, maisons individuelles et studios. Un bâtiment avec des objets actifs ne peut pas être archivé. Par l'interface, `unit_create_many` crée jusqu'à 500 objets à la fois. Si le RegBL connaît les logements d'un bâtiment, **Créer les objets depuis le RegBL** les crée tous en une fois (voir [RegBL](#regbl)). Ce que vous seuls devez savoir se note sous **Remarque** ; elle ne figure jamais dans le bail ni dans une lettre.
 
 Le loyer théorique, ce que le bail nomme en plus de l'objet, et les numéros que d'autres donnent à l'objet, vous les tenez dans des onglets propres de l'objet :
 
@@ -137,7 +137,7 @@ Un nouvel immeuble est au statut **Brouillon**. Un atrion Administrator le fait 
 
 - **Activer** : le mandat doit être actif ; s'il manque quelque chose, atrion affiche tout en une fois.
 - **Demander l'activation** (atrion User) : vous demandez l'activation. atrion crée une tâche pour chaque personne responsable des équipes du mandat et de sa gérance qui est atrion Administrator, sinon pour tous les atrion Administrator. Tant que la demande est ouverte, aucune deuxième n'est ajoutée.
-- **Terminer** : dernier jour de la gérance et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
+- **Terminer** : dernier jour de la gestion et motif, par exemple vente ou démolition. Cela fonctionne aussi en brouillon, par exemple pour un immeuble que l'ancien système ne gérait déjà plus. Voir [Terminer un immeuble](#terminer-un-immeuble).
 - **Annuler la fin** : tant que l'immeuble terminé n'est pas archivé.
 - **Archiver** : en brouillon ou après la fin ; le compte analytique devient inactif.
 - **Supprimer la saisie erronée** : seulement en brouillon et sans écritures, avec le compte analytique.
@@ -151,19 +151,19 @@ L'interface offre les mêmes fonctions : REST sous `/api/atrion/v1/properties` e
 Si vous ne gérez plus un immeuble, par exemple après une vente, vous le terminez. Les locataires restent : vous ne résiliez pas leurs baux, vous les remettez à la prochaine gérance. Il faut pour cela le rôle **atrion Administrator**.
 
 1. Ouvrez l'immeuble sous **Gérance › Parc immobilier › Immeubles** et cliquez sur **Terminer**.
-2. Saisissez le dernier jour sous **Fin de la gérance**, ainsi que le **Motif**.
+2. Saisissez le dernier jour sous **Fin de la gestion**, ainsi que le **Motif**.
 3. Si des baux durent plus longtemps, la fenêtre les nomme sous **Baux qui continuent** et indique combien de garanties sont aussi à remettre. Cochez **Remettre à la prochaine gérance**.
 4. Cliquez sur **Terminer**.
 
 | Quoi | Ce qui se passe |
 |---|---|
-| Baux en cours | Ils se terminent chez vous le dernier jour, sans résiliation, et portent le statut **Gérance remise**. |
+| Baux en cours | Ils se terminent chez vous le dernier jour, sans résiliation, et portent le statut **Gestion remise**. |
 | Baux en brouillon ou qui commencent plus tard | atrion les archive. |
 | Garanties de loyer | Elles restent enregistrées. atrion ne vous demande pas de les libérer, car elles passent à la prochaine gérance. |
 | Objets et propriété | Ils se terminent le même jour. Aucune vacance ne suit. |
 | Loyers théoriques valables seulement plus tard | atrion les archive. |
 
-**Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gérance remise**, y compris ceux qui sont archivés.
+**Gérance › Baux › Baux** montre tous les baux remis avec le filtre **Gestion remise**, y compris ceux qui sont archivés.
 
 **La fin était une erreur ?** Cliquez sur **Annuler la fin** dans l'immeuble et confirmez. La propriété, l'occupation, les loyers théoriques et les baux remis continuent comme avant ; ce que vous avez corrigé depuis reste corrigé.
 
@@ -172,7 +172,7 @@ Si vous ne gérez plus un immeuble, par exemple après une vente, vous le termin
 | Message | Que faire |
 |---|---|
 | « Des baux ne se terminent pas d'ici au … » | Cochez **Remettre à la prochaine gérance**, ou résiliez d'abord les baux qui doivent vraiment prendre fin. |
-| « Le bail … est remis avec la gérance de … » | Un bail remis ne peut pas être résilié. Annulez d'abord la fin de l'immeuble. |
+| « Le bail … est remis avec la gestion de … » | Un bail remis ne peut pas être résilié. Annulez d'abord la fin de l'immeuble. |
 | « Le mandat … n'est pas actif », lors de l'annulation | Révoquez d'abord la résiliation du mandat. |
 
 Si tout le mandat prend fin, vous terminez ses immeubles en une fois : [Résilier un mandat](../mandate/mandat-kuendigen.md).

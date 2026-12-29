@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Fai clic sulla freccia del campo di ricerca](../../../assets/screenshots/mandate-finden/02-filter.png)
 
-3. Scegli ad esempio **Disdetto**. L'elenco mostra solo i mandati disdetti, con la fine dell'amministrazione.
+3. Scegli ad esempio **Disdetto**. L'elenco mostra solo i mandati disdetti, con la fine della gestione.
 
     ![Scegli ad esempio Disdetto](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 

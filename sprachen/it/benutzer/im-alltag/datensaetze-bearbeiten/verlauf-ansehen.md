@@ -18,6 +18,7 @@ Tutte le persone che vedono il record. Vedi solo i campi che puoi leggere anche 
 
 ## Note
 
+- Contratto di locazione, oggetto e immobile mostrano anche cosa è successo a ciò che ne fa parte: garanzia, pigione, fideiussione, sfitto, pigione teorica, proprietà e documenti. **Attivato da** indica allora il record. Vedi solo ciò che puoi vedere anche altrove.
 - Sotto le modifiche si trovano, chiusi, **Sistema** (chi ha creato il record e quando) e, per i record importati, **Importazione** (vecchio sistema e vecchio numero). Un clic li apre.
 - Una modifica compare nella cronologia circa un minuto dopo il salvataggio.
 - Se qualcuno modifica lo stesso record più volte in un passaggio, c'è una sola riga con il primo valore precedente e l'ultimo nuovo.

@@ -28,7 +28,7 @@ Die App kommt mit [atrion](../atrion.md), du installierst sie nicht einzeln.
 | [Kaution](kaution.md) | Reiter **Kaution** im Mietvertrag, **Verwaltung › Mietverträge › Kautionen** |
 | [MWST-Option](mwst-option.md) | Reiter **Konditionen** im Mietvertrag, Reiter **Finanzen** der Liegenschaft |
 | [Mietvertrag kündigen](mietvertrag-kuendigen.md) | Knopf **Kündigen** im Mietvertrag |
-| [Verträge an die nächste Verwaltung abgeben](../bestand/index.md#liegenschaft-beenden) | Beim Beenden der Liegenschaft oder des Mandats, Filter **Verwaltung abgegeben** |
+| [Verträge an die nächste Bewirtschaftung übergeben](../bestand/index.md#liegenschaft-beenden) | Beim Beenden der Liegenschaft oder des Mandats, Filter **Bewirtschaftung übergeben** |
 | [Mieterspiegel](mieterspiegel.md) | **Verwaltung › Mietverträge › Mieterspiegel**, Knopf an Mandat und Liegenschaft |
 | [Mietvertrag drucken](mietvertrag-drucken.md) | Knopf **Mietvertrag drucken** im Mietvertrag |
 
@@ -50,5 +50,5 @@ Wer ein Mandat sieht, sieht seine Mietverträge.
 | Mietpartei wechseln, Bürgschaften führen | ja | ja |
 | Einen selbst erfassten Entwurf verwerfen | ja | ja |
 | Mietzins, Wechsel der Mietpartei und Bürgschaft korrigieren, mit Notiz | ja | ja |
-| Mietverträge an die nächste Verwaltung abgeben | nein | ja |
+| Mietverträge an die nächste Bewirtschaftung übergeben | nein | ja |
 | Mietverträge archivieren, Fehlerfassung löschen | nein | ja |

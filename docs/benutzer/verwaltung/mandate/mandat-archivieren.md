@@ -1,5 +1,5 @@
 ---
-description: "Ein gekündigtes Mandat in atrion archivieren, sobald die Verwaltung zu Ende ist, und ein archiviertes Mandat wieder reaktivieren."
+description: "Ein gekündigtes Mandat in atrion archivieren, sobald die Bewirtschaftung zu Ende ist, und ein archiviertes Mandat wieder reaktivieren."
 ---
 
 # Mandat archivieren
@@ -12,9 +12,9 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne das gekündigte Mandat, dessen **Ende der Verwaltung** vorbei ist, und klicke **Archivieren**.
+1. Öffne das gekündigte Mandat, dessen **Ende der Bewirtschaftung** vorbei ist, und klicke **Archivieren**.
 
-    ![Öffne das gekündigte Mandat, dessen Ende der Verwaltung vorbei ist, und klicke Archivieren](../../../assets/screenshots/mandat-archivieren/01-gekuendigt.png)
+    ![Öffne das gekündigte Mandat, dessen Ende der Bewirtschaftung vorbei ist, und klicke Archivieren](../../../assets/screenshots/mandat-archivieren/01-gekuendigt.png)
 
 2. Das Mandat ist **Archiviert** und trägt das rote Band. In der Mandatsliste findest du es nur noch mit dem Filter **Archiviert**.
 
@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Archivieren geht erst, wenn das Ende der Verwaltung in der Vergangenheit liegt und keine Liegenschaft des Mandats mehr im Entwurf oder aktiv ist. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.
-- Ein archiviertes Mandat bleibt mit allen Daten und dem ganzen Verlauf erhalten. Mit **Reaktivieren** holst du es zurück in den Status **Aktiv**; Kündigung und Ende der Verwaltung werden dabei entfernt. Liegenschaften, die mit dem Mandat endeten und nicht archiviert sind, laufen wieder.
+- Archivieren geht erst, wenn das Ende der Bewirtschaftung in der Vergangenheit liegt und keine Liegenschaft des Mandats mehr im Entwurf oder aktiv ist. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.
+- Ein archiviertes Mandat bleibt mit allen Daten und dem ganzen Verlauf erhalten. Mit **Reaktivieren** holst du es zurück in den Status **Aktiv**; Kündigung und Ende der Bewirtschaftung werden dabei entfernt. Liegenschaften, die mit dem Mandat endeten und nicht archiviert sind, laufen wieder.
 - Die Aufbewahrungsdauer (Standard 10 Jahre) steht im Reiter **Eröffnung**.

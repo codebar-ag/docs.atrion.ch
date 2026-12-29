@@ -27,11 +27,12 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 ## Remarques
 
 - Il existe cinq genres : garantie en espèces, compte de garantie, garantie bancaire, assurance de garantie et part sociale.
-- Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage.
+- Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage tant qu'aucun motif n'est saisi.
+- Si une garantie est déjà plus élevée, par exemple selon un accord antérieur ou reprise avec l'immeuble, saisissez-la telle quelle. Au-dessus du maximum, la fenêtre affiche le champ **Motif du dépassement du maximum** : indiquez-y pourquoi. Ce champ n'est pas prévu pour un nouvel accord. Le motif figure ensuite sur la garantie et dans son historique, et l'app [Qualité des données](../../datenqualitaet/index.md) nomme le bail sous **Montant maximal de la garantie**.
 - Les parts sociales d'une coopérative d'habitation ne comptent pas dans la limite, car elles sont du capital de la coopérative et non une sûreté. Elles sont remboursées selon les statuts ; le filtre **Parts sociales à rembourser** les affiche après la fin du bail.
 - La garantie appartient au bail principal et peut aussi couvrir les baux liés. Leurs loyers bruts comptent alors pour la limite.
 - L'argent doit être déposé sur un compte bancaire au nom du locataire. C'est pourquoi atrion affiche une remarque pour une garantie en espèces.
 - Toutes les garanties se trouvent sous **Gérance › Baux › Garanties de loyer**. Les filtres **Garantie en suspens** et **Garantie à libérer** montrent où il faut agir.
-- Si seule votre gérance prend fin, la garantie reste enregistrée et n'apparaît pas sous **Garantie à libérer** : vous la remettez à la prochaine gérance, voir [Terminer un immeuble](../bestand/index.md#terminer-un-immeuble).
+- Si seule votre gestion prend fin, la garantie reste enregistrée et n'apparaît pas sous **Garantie à libérer** : vous la remettez à la prochaine gérance, voir [Terminer un immeuble](../bestand/index.md#terminer-un-immeuble).
 - Vous annulez une libération erronée avec **Annuler la libération** en indiquant le motif.
 - Une fois la garantie versée, vous ne modifiez son type, ses montants et sa date de paiement qu'avec un motif.
