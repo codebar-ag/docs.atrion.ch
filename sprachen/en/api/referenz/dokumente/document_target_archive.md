@@ -8,7 +8,7 @@ description: "atrion API document_target_archive (POST /document_targets/{id}/ar
 
 `POST /api/atrion/v1/document_targets/{id}/archive`
 
-Archives a required document. It stays stored and can be restored; nothing is deleted.
+Archives a required document. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

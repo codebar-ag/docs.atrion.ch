@@ -8,7 +8,7 @@ description: "atrion API lease_archive (POST /leases/{id}/archive): Archives a l
 
 `POST /api/atrion/v1/leases/{id}/archive`
 
-Archives a lease. It stays stored and can be restored; nothing is deleted.
+Archives a lease. It stays stored, nothing is deleted, but it cannot be restored.
 
 | Property | Value |
 |---|---|

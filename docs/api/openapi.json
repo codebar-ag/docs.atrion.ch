@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "4131971af0bc1d3f062079e0245f6b5f19847182"
+  "x-atrion-commit": "24d1e00a98cc2930a4b372e278a6f47e729e7c7d"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -809,7 +809,7 @@
                 "type": "null"
                }
               ],
-              "description": "Zip",
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
               "title": "Zip"
              }
             },
@@ -990,11 +990,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -1055,11 +1057,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -1095,6 +1099,7 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
@@ -1106,11 +1111,13 @@
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -1159,7 +1166,8 @@
           "x-atrion-resource": "l10n_ch.address.type"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -1566,7 +1574,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -2053,7 +2061,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -2218,11 +2226,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -2276,11 +2286,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -2316,6 +2328,7 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
@@ -2327,11 +2340,13 @@
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -2380,7 +2395,8 @@
           "x-atrion-resource": "l10n_ch.address.type"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -2775,7 +2791,7 @@
                "type": "null"
               }
              ],
-             "description": "Zip",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Zip"
             }
            },
@@ -2861,7 +2877,7 @@
   },
   "/addresses/{id}/archive": {
    "post": {
-    "description": "Archives an address. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives an address. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "address_archive",
     "parameters": [
      {
@@ -3277,7 +3293,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -6556,6 +6572,18 @@
               "description": "Chat model",
               "title": "Chat model"
              },
+             "check_detail": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+              "title": "Answer of the provider"
+             },
              "check_error": {
               "anyOf": [
                {
@@ -6565,7 +6593,7 @@
                 "type": "null"
                }
               ],
-              "description": "Check result",
+              "description": "What the last check found, in one sentence; null when all is well.",
               "title": "Check result"
              },
              "checked_at": {
@@ -6870,7 +6898,7 @@
                 "type": "null"
                }
               ],
-              "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+              "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
               "title": "Address"
              },
              "uses": {
@@ -6912,6 +6940,7 @@
              "status",
              "checked_at",
              "check_error",
+             "check_detail",
              "key_set",
              "key_hint",
              "key_fingerprint",
@@ -7177,7 +7206,7 @@
           "type": "string"
          },
          "url": {
-          "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+          "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
           "maxLength": 2048,
           "title": "Address",
           "type": "string"
@@ -7227,6 +7256,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -7236,7 +7277,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -7541,7 +7582,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -7583,6 +7624,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -7695,6 +7737,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -7704,7 +7758,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -8009,7 +8063,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -8051,6 +8105,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -8300,7 +8355,7 @@
           "type": "string"
          },
          "url": {
-          "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+          "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
           "maxLength": 2048,
           "title": "Address",
           "type": "string"
@@ -8339,6 +8394,18 @@
              "description": "Chat model",
              "title": "Chat model"
             },
+            "check_detail": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+             "title": "Answer of the provider"
+            },
             "check_error": {
              "anyOf": [
               {
@@ -8348,7 +8415,7 @@
                "type": "null"
               }
              ],
-             "description": "Check result",
+             "description": "What the last check found, in one sentence; null when all is well.",
              "title": "Check result"
             },
             "checked_at": {
@@ -8653,7 +8720,7 @@
                "type": "null"
               }
              ],
-             "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+             "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
              "title": "Address"
             },
             "uses": {
@@ -8695,6 +8762,7 @@
             "status",
             "checked_at",
             "check_error",
+            "check_detail",
             "key_set",
             "key_hint",
             "key_fingerprint",
@@ -8763,7 +8831,7 @@
   },
   "/ai_providers/{id}/archive": {
    "post": {
-    "description": "Archives an AI provider. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives an AI provider. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "ai_provider_archive",
     "parameters": [
      {
@@ -8822,6 +8890,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -8831,7 +8911,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -9136,7 +9216,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -9178,6 +9258,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -9300,6 +9381,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -9309,7 +9402,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -9614,7 +9707,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -9656,6 +9749,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -9778,6 +9872,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -9787,7 +9893,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -10092,7 +10198,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -10134,6 +10240,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -10278,6 +10385,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -10287,7 +10406,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -10592,7 +10711,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -10634,6 +10753,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -10756,6 +10876,18 @@
            "description": "Chat model",
            "title": "Chat model"
           },
+          "check_detail": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What the provider answered at the last check, in its own words; the names of missing models.",
+           "title": "Answer of the provider"
+          },
           "check_error": {
            "anyOf": [
             {
@@ -10765,7 +10897,7 @@
              "type": "null"
             }
            ],
-           "description": "Check result",
+           "description": "What the last check found, in one sentence; null when all is well.",
            "title": "Check result"
           },
           "checked_at": {
@@ -11070,7 +11202,7 @@
              "type": "null"
             }
            ],
-           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one.",
+           "description": "Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it.",
            "title": "Address"
           },
           "uses": {
@@ -11112,6 +11244,7 @@
           "status",
           "checked_at",
           "check_error",
+          "check_detail",
           "key_set",
           "key_hint",
           "key_fingerprint",
@@ -16006,7 +16139,7 @@
                 "type": "null"
                }
               ],
-              "description": "Postcode; from the property when left out.",
+              "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
               "title": "Postcode"
              }
             },
@@ -16155,6 +16288,7 @@
         "properties": {
          "city": {
           "description": "Place; from the property when left out, for Switzerland the official locality.",
+          "maxLength": 128,
           "title": "Place",
           "type": "string"
          },
@@ -16228,6 +16362,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix of the house number, e.g. a in 12a; from the property when left out.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -16286,6 +16421,7 @@
          },
          "street": {
           "description": "Street; from the property when left out.",
+          "maxLength": 128,
           "title": "Street",
           "type": "string"
          },
@@ -16309,8 +16445,9 @@
           "type": "integer"
          },
          "zip": {
-          "description": "Postcode; from the property when left out.",
+          "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
           "maxLength": 16,
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Postcode",
           "type": "string"
          }
@@ -16766,7 +16903,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode; from the property when left out.",
+           "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -17306,7 +17443,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode; from the property when left out.",
+           "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -17439,6 +17576,7 @@
         "properties": {
          "city": {
           "description": "Place; from the property when left out, for Switzerland the official locality.",
+          "maxLength": 128,
           "title": "Place",
           "type": "string"
          },
@@ -17512,6 +17650,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix of the house number, e.g. a in 12a; from the property when left out.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -17576,6 +17715,7 @@
          },
          "street": {
           "description": "Street; from the property when left out.",
+          "maxLength": 128,
           "title": "Street",
           "type": "string"
          },
@@ -17599,8 +17739,9 @@
           "type": "integer"
          },
          "zip": {
-          "description": "Postcode; from the property when left out.",
+          "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
           "maxLength": 16,
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Postcode",
           "type": "string"
          }
@@ -18045,7 +18186,7 @@
                "type": "null"
               }
              ],
-             "description": "Postcode; from the property when left out.",
+             "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Postcode"
             }
            },
@@ -18134,7 +18275,7 @@
   },
   "/buildings/{id}/archive": {
    "post": {
-    "description": "Archives a building. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a building. It stays stored, nothing is deleted, but it cannot be restored.",
     "operationId": "building_archive",
     "parameters": [
      {
@@ -18600,7 +18741,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode; from the property when left out.",
+           "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -19182,7 +19323,7 @@
                "type": "null"
               }
              ],
-             "description": "Postcode; from the property when left out.",
+             "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Postcode"
             }
            },
@@ -21629,7 +21770,7 @@
                 "type": "null"
                }
               ],
-              "description": "Zip",
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
               "title": "Zip"
              }
             },
@@ -22149,11 +22290,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -22402,11 +22545,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -22761,6 +22906,7 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
@@ -22835,11 +22981,13 @@
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -22864,7 +23012,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -24499,7 +24648,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -26253,7 +26402,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -26752,11 +26901,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -27005,11 +27156,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -27359,6 +27512,7 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
@@ -27433,11 +27587,13 @@
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -27462,7 +27618,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -29089,7 +29246,7 @@
                "type": "null"
               }
              ],
-             "description": "Zip",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Zip"
             }
            },
@@ -30902,7 +31059,7 @@
                "type": "null"
               }
              ],
-             "description": "Zip",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Zip"
             }
            },
@@ -31199,7 +31356,7 @@
   },
   "/contacts/{id}/archive": {
    "post": {
-    "description": "Archives a contact. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a contact. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "contact_archive",
     "parameters": [
      {
@@ -32847,7 +33004,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -34954,7 +35111,7 @@
                "type": "null"
               }
              ],
-             "description": "Zip",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Zip"
             }
            },
@@ -35195,7 +35352,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix, for example a.",
-          "maxLength": 8,
+          "maxLength": 16,
           "type": "string"
          },
          "po_box": {
@@ -35214,8 +35371,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Postcode.",
-          "maxLength": 16,
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "type": "string"
          }
         },
@@ -36844,7 +37001,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -38636,7 +38793,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -40400,7 +40557,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -41456,7 +41613,7 @@
   },
   "/document_enclosures/{id}/archive": {
    "post": {
-    "description": "Archives an enclosure. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives an enclosure. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "document_enclosure_archive",
     "parameters": [
      {
@@ -42751,7 +42908,7 @@
   },
   "/document_targets/{id}/archive": {
    "post": {
-    "description": "Archives a required document. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a required document. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "document_target_archive",
     "parameters": [
      {
@@ -45205,7 +45362,7 @@
   },
   "/document_templates/{id}/archive": {
    "post": {
-    "description": "Archives a document template. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a document template. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "document_template_archive",
     "parameters": [
      {
@@ -50126,7 +50283,7 @@
   },
   "/documents/{id}/archive": {
    "post": {
-    "description": "Archives a document. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a document. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "document_archive",
     "parameters": [
      {
@@ -57078,7 +57235,7 @@
   },
   "/inbox_entries/{id}/archive": {
    "post": {
-    "description": "Archives an inbox entry. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives an inbox entry. It stays stored, nothing is deleted, but it cannot be restored.",
     "operationId": "inbox_entry_archive",
     "parameters": [
      {
@@ -69678,8 +69835,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -72327,8 +72484,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -76201,8 +76358,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -79863,8 +80020,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -83116,7 +83273,7 @@
   },
   "/leases/{id}/archive": {
    "post": {
-    "description": "Archives a lease. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a lease. It stays stored, nothing is deleted, but it cannot be restored.",
     "operationId": "lease_archive",
     "parameters": [
      {
@@ -84764,8 +84921,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -88720,7 +88877,7 @@
            },
            "house_number_suffix": {
             "description": "Suffix, for example a.",
-            "maxLength": 8,
+            "maxLength": 16,
             "type": "string"
            },
            "po_box": {
@@ -88739,8 +88896,8 @@
             "type": "string"
            },
            "zip": {
-            "description": "Postcode.",
-            "maxLength": 16,
+            "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+            "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
             "type": "string"
            }
           },
@@ -97169,7 +97326,7 @@
   },
   "/management_units/{id}/archive": {
    "post": {
-    "description": "Archives a management unit. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a management unit. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "management_unit_archive",
     "parameters": [
      {
@@ -98030,7 +98187,7 @@
   },
   "/mandate_bank_accounts/{id}/confirm": {
    "post": {
-    "description": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first. Refused for an account in another name and for one that is no longer in use. Needs the right «Validate bank account».",
+    "description": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared. Refused when the account has another IBAN, for an account in another name and for one that is no longer in use. Needs the right «Validate bank account».",
     "operationId": "mandate_bank_account_confirm",
     "parameters": [
      {
@@ -98064,6 +98221,27 @@
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "iban": {
+          "description": "The IBAN compared with the document of the bank, with or without spaces.",
+          "maxLength": 64,
+          "type": "string"
+         }
+        },
+        "required": [
+         "iban"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
     "responses": {
      "200": {
       "content": {
@@ -98220,7 +98398,7 @@
       ]
      }
     ],
-    "summary": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first.",
+    "summary": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared.",
     "tags": [
      "mandate_bank_account"
     ],
@@ -99385,8 +99563,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -101406,8 +101584,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -103192,7 +103370,7 @@
   },
   "/mandates/{id}/archive": {
    "post": {
-    "description": "Archives a mandate. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a mandate. It stays stored and can be restored with mandate.reactivate; nothing is deleted.",
     "operationId": "mandate_archive",
     "parameters": [
      {
@@ -112215,7 +112393,7 @@
   },
   "/master_industries/{id}/archive": {
    "post": {
-    "description": "Archives an industry or occupation. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives an industry or occupation. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "master_industry_archive",
     "parameters": [
      {
@@ -121053,7 +121231,7 @@
   },
   "/master_team_roles/{id}/archive": {
    "post": {
-    "description": "Archives a role in a team. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a role in a team. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "master_team_role_archive",
     "parameters": [
      {
@@ -134175,8 +134353,8 @@
                     "type": "string"
                    },
                    "zip": {
-                    "description": "Postcode.",
-                    "maxLength": 16,
+                    "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+                    "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
                     "type": "string"
                    }
                   },
@@ -135155,8 +135333,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -135509,11 +135687,13 @@
               },
               "care_of": {
                "description": "c/o",
+               "maxLength": 128,
                "title": "c/o",
                "type": "string"
               },
               "city": {
                "description": "City",
+               "maxLength": 128,
                "title": "City",
                "type": "string"
               },
@@ -135756,11 +135936,13 @@
               },
               "house_number": {
                "description": "House",
+               "maxLength": 16,
                "title": "House",
                "type": "string"
               },
               "house_number_suffix": {
                "description": "For example a in 12a.",
+               "maxLength": 16,
                "title": "House number suffix",
                "type": "string"
               },
@@ -136120,6 +136302,7 @@
               },
               "po_box": {
                "description": "Number of the PO box.",
+               "maxLength": 32,
                "title": "PO box",
                "type": "string"
               },
@@ -136194,11 +136377,13 @@
               },
               "street": {
                "description": "Street Name",
+               "maxLength": 128,
                "title": "Street Name",
                "type": "string"
               },
               "street2": {
                "description": "Street2",
+               "maxLength": 128,
                "title": "Street2",
                "type": "string"
               },
@@ -136223,7 +136408,8 @@
                "type": "string"
               },
               "zip": {
-               "description": "Zip",
+               "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+               "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
                "title": "Zip",
                "type": "string"
               }
@@ -145474,8 +145660,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -147222,8 +147408,8 @@
                 "type": "string"
                },
                "zip": {
-                "description": "Postcode.",
-                "maxLength": 16,
+                "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+                "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
                 "type": "string"
                }
               },
@@ -149263,7 +149449,7 @@
                 "type": "null"
                }
               ],
-              "description": "Zip",
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
               "title": "Zip"
              }
             },
@@ -149713,11 +149899,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -149966,11 +150154,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -150187,16 +150377,19 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -150246,7 +150439,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -151422,7 +151616,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -152689,7 +152883,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -153118,11 +153312,13 @@
          },
          "care_of": {
           "description": "c/o",
+          "maxLength": 128,
           "title": "c/o",
           "type": "string"
          },
          "city": {
           "description": "City",
+          "maxLength": 128,
           "title": "City",
           "type": "string"
          },
@@ -153354,11 +153550,13 @@
          },
          "house_number": {
           "description": "House",
+          "maxLength": 16,
           "title": "House",
           "type": "string"
          },
          "house_number_suffix": {
           "description": "For example a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -153458,16 +153656,19 @@
          },
          "po_box": {
           "description": "Number of the PO box.",
+          "maxLength": 32,
           "title": "PO box",
           "type": "string"
          },
          "street": {
           "description": "Street Name",
+          "maxLength": 128,
           "title": "Street Name",
           "type": "string"
          },
          "street2": {
           "description": "Street2",
+          "maxLength": 128,
           "title": "Street2",
           "type": "string"
          },
@@ -153477,7 +153678,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Zip",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Zip",
           "type": "string"
          }
@@ -154642,7 +154844,7 @@
                "type": "null"
               }
              ],
-             "description": "Zip",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Zip"
             }
            },
@@ -154738,7 +154940,7 @@
   },
   "/parties/{id}/archive": {
    "post": {
-    "description": "Archives a party. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a party. It stays stored and can be restored in atrion; nothing is deleted.",
     "operationId": "party_archive",
     "parameters": [
      {
@@ -155924,7 +156126,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -156274,7 +156476,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix, for example a.",
-          "maxLength": 8,
+          "maxLength": 16,
           "type": "string"
          },
          "po_box": {
@@ -156293,8 +156495,8 @@
           "type": "string"
          },
          "zip": {
-          "description": "Postcode.",
-          "maxLength": 16,
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "type": "string"
          }
         },
@@ -157461,7 +157663,7 @@
              "type": "null"
             }
            ],
-           "description": "Zip",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Zip"
           }
          },
@@ -162019,7 +162221,7 @@
   },
   "/privacy_requests/{id}/archive": {
    "post": {
-    "description": "Archives a privacy request. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a privacy request. It stays stored, nothing is deleted, but it cannot be restored.",
     "operationId": "privacy_request_archive",
     "parameters": [
      {
@@ -164682,7 +164884,7 @@
                 "type": "null"
                }
               ],
-              "description": "End of management, set by property.end.",
+              "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
               "title": "End of management"
              },
              "date_start": {
@@ -165236,7 +165438,7 @@
                 "type": "null"
                }
               ],
-              "description": "Postcode.",
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
               "title": "Postcode"
              }
             },
@@ -165397,6 +165599,7 @@
            "properties": {
             "city": {
              "description": "Place; from the property when left out, for Switzerland the official locality.",
+             "maxLength": 128,
              "title": "Place",
              "type": "string"
             },
@@ -165464,6 +165667,7 @@
             },
             "house_number_suffix": {
              "description": "Suffix of the house number, e.g. a in 12a; from the property when left out.",
+             "maxLength": 16,
              "title": "House number suffix",
              "type": "string"
             },
@@ -165515,6 +165719,7 @@
             },
             "street": {
              "description": "Street; from the property when left out.",
+             "maxLength": 128,
              "title": "Street",
              "type": "string"
             },
@@ -165538,8 +165743,9 @@
              "type": "integer"
             },
             "zip": {
-             "description": "Postcode; from the property when left out.",
+             "description": "Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "maxLength": 16,
+             "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
              "title": "Postcode",
              "type": "string"
             }
@@ -165551,6 +165757,7 @@
          },
          "city": {
           "description": "Place; for Switzerland the official locality of the postcode.",
+          "maxLength": 128,
           "title": "Place",
           "type": "string"
          },
@@ -165610,6 +165817,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix of the house number, e.g. a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -165848,6 +166056,7 @@
          },
          "street": {
           "description": "Street.",
+          "maxLength": 128,
           "title": "Street",
           "type": "string"
          },
@@ -165923,8 +166132,9 @@
           "type": "string"
          },
          "zip": {
-          "description": "Postcode.",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
           "maxLength": 16,
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Postcode",
           "type": "string"
          }
@@ -166115,7 +166325,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -166669,7 +166879,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -166947,7 +167157,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -167501,7 +167711,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -167641,6 +167851,7 @@
         "properties": {
          "city": {
           "description": "Place; for Switzerland the official locality of the postcode.",
+          "maxLength": 128,
           "title": "Place",
           "type": "string"
          },
@@ -167700,6 +167911,7 @@
          },
          "house_number_suffix": {
           "description": "Suffix of the house number, e.g. a in 12a.",
+          "maxLength": 16,
           "title": "House number suffix",
           "type": "string"
          },
@@ -167944,6 +168156,7 @@
          },
          "street": {
           "description": "Street.",
+          "maxLength": 128,
           "title": "Street",
           "type": "string"
          },
@@ -168019,8 +168232,9 @@
           "type": "string"
          },
          "zip": {
-          "description": "Postcode.",
+          "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
           "maxLength": 16,
+          "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
           "title": "Postcode",
           "type": "string"
          }
@@ -168196,7 +168410,7 @@
                "type": "null"
               }
              ],
-             "description": "End of management, set by property.end.",
+             "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
              "title": "End of management"
             },
             "date_start": {
@@ -168750,7 +168964,7 @@
                "type": "null"
               }
              ],
-             "description": "Postcode.",
+             "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
              "title": "Postcode"
             }
            },
@@ -169043,7 +169257,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -169597,7 +169811,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -169688,7 +169902,7 @@
   },
   "/properties/{id}/archive": {
    "post": {
-    "description": "Archives a property. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a property. It stays stored, nothing is deleted, but it cannot be restored.",
     "operationId": "property_archive",
     "parameters": [
      {
@@ -169885,7 +170099,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -170439,7 +170653,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -170669,7 +170883,7 @@
   },
   "/properties/{id}/end": {
    "post": {
-    "description": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. property.reactivate takes it back, archive it afterwards. Only atrion Administrator.",
+    "description": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day; an end that lies ahead is recorded until then. property.reactivate takes it back, archive it afterwards. Only atrion Administrator.",
     "operationId": "property_end",
     "parameters": [
      {
@@ -170710,13 +170924,13 @@
         "additionalProperties": false,
         "properties": {
          "date_end": {
-          "description": "Last day of the management of the property.",
+          "description": "Last day of the management of the property. A day that has passed ends it at once. Until and including today or a later day it stays in its status and is managed as usual, only that nothing begins after that day; the night after, it ends. Given again, the day moves.",
           "format": "date",
           "type": "string"
          },
          "hand_over_leases": {
           "default": false,
-          "description": "True: the leases that run on after date_end go to the next management. They end here on date_end without a termination (lease: handed_over); leases in draft or starting later are archived. Without it such leases refuse the end, and the answer names them.",
+          "description": "True: the leases that then run on after date_end go to the next management. They end here on date_end without a termination (lease: handed_over); leases in draft or starting later are archived. Without it such leases refuse the end, and the answer names them.",
           "type": "boolean"
          },
          "reason": {
@@ -170897,7 +171111,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -171451,7 +171665,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -171529,7 +171743,7 @@
       ]
      }
     ],
-    "summary": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day.",
+    "summary": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day; an end that lies ahead is recorded until then.",
     "tags": [
      "property"
     ],
@@ -171542,7 +171756,7 @@
   },
   "/properties/{id}/reactivate": {
    "post": {
-    "description": "Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were. Its mandate has to be active. Only atrion Administrator.",
+    "description": "Takes back the end of a property that is not archived, also one that lies ahead: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were. Its mandate has to be active. Only atrion Administrator.",
     "operationId": "property_reactivate",
     "parameters": [
      {
@@ -171739,7 +171953,7 @@
              "type": "null"
             }
            ],
-           "description": "End of management, set by property.end.",
+           "description": "Last day of the management, set by property.end or mandate.terminate. The status is terminated from the day after.",
            "title": "End of management"
           },
           "date_start": {
@@ -172293,7 +172507,7 @@
              "type": "null"
             }
            ],
-           "description": "Postcode.",
+           "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
            "title": "Postcode"
           }
          },
@@ -172371,7 +172585,7 @@
       ]
      }
     ],
-    "summary": "Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were.",
+    "summary": "Takes back the end of a property that is not archived, also one that lies ahead: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were.",
     "tags": [
      "property"
     ],
@@ -174881,7 +175095,7 @@
                 "type": "null"
                }
               ],
-              "description": "open: active; done: applied or no longer found; ignored: dismissed, also when it is found again.",
+              "description": "open: active; done: applied or no longer found; ignored: dismissed, until it is found with other facts.",
               "title": "Status"
              }
             },
@@ -175411,7 +175625,7 @@
              "type": "null"
             }
            ],
-           "description": "open: active; done: applied or no longer found; ignored: dismissed, also when it is found again.",
+           "description": "open: active; done: applied or no longer found; ignored: dismissed, until it is found with other facts.",
            "title": "Status"
           }
          },
@@ -175925,7 +176139,7 @@
              "type": "null"
             }
            ],
-           "description": "open: active; done: applied or no longer found; ignored: dismissed, also when it is found again.",
+           "description": "open: active; done: applied or no longer found; ignored: dismissed, until it is found with other facts.",
            "title": "Status"
           }
          },
@@ -175994,7 +176208,7 @@
   },
   "/quality_findings/{id}/ignore": {
    "post": {
-    "description": "Dismisses an active finding: it stays out of the open list, also when a later run finds it again. For a proposal from the GWR, the id stays missing until the building or unit is looked up again.",
+    "description": "Dismisses an active finding: it stays out of the open list as long as a run finds it with the same facts. With others it is active again, and done once it is corrected. For a proposal from the GWR, the id stays missing until the building or unit is looked up again.",
     "operationId": "quality_finding_ignore",
     "parameters": [
      {
@@ -176439,7 +176653,7 @@
              "type": "null"
             }
            ],
-           "description": "open: active; done: applied or no longer found; ignored: dismissed, also when it is found again.",
+           "description": "open: active; done: applied or no longer found; ignored: dismissed, until it is found with other facts.",
            "title": "Status"
           }
          },
@@ -176495,7 +176709,7 @@
       ]
      }
     ],
-    "summary": "Dismisses an active finding: it stays out of the open list, also when a later run finds it again.",
+    "summary": "Dismisses an active finding: it stays out of the open list as long as a run finds it with the same facts.",
     "tags": [
      "quality_finding"
     ],
@@ -176953,7 +177167,7 @@
              "type": "null"
             }
            ],
-           "description": "open: active; done: applied or no longer found; ignored: dismissed, also when it is found again.",
+           "description": "open: active; done: applied or no longer found; ignored: dismissed, until it is found with other facts.",
            "title": "Status"
           }
          },
@@ -193218,7 +193432,7 @@
   },
   "/teams/{id}/archive": {
    "post": {
-    "description": "Archives a team. It stays stored and can be restored; nothing is deleted.",
+    "description": "Archives a team. It stays stored and can be restored with team.restore; nothing is deleted.",
     "operationId": "team_archive",
     "parameters": [
      {
@@ -195412,8 +195626,8 @@
               "type": "string"
              },
              "zip": {
-              "description": "Postcode.",
-              "maxLength": 16,
+              "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+              "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
               "type": "string"
              }
             },
@@ -197156,8 +197370,8 @@
                 "type": "string"
                },
                "zip": {
-                "description": "Postcode.",
-                "maxLength": 16,
+                "description": "Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens.",
+                "pattern": "^[\\s-]*([^\\s-][\\s-]*){0,10}$",
                 "type": "string"
                }
               },

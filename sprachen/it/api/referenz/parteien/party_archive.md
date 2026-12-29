@@ -8,7 +8,7 @@ description: "atrion API party_archive (POST /parties/{id}/archive): Archivia un
 
 `POST /api/atrion/v1/parties/{id}/archive`
 
-Archivia una parte. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia una parte. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

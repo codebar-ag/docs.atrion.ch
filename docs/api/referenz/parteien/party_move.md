@@ -38,4 +38,4 @@ Zügelt eine Partei ab einem Datum an eine neue Adresse. Die alte Adresse bleibt
 | `po_box` | string |  | Postfach. |
 | `street` | string | ja | Strasse. |
 | `street2` | string |  | Zweite Adresszeile. |
-| `zip` | string | ja | PLZ. |
+| `zip` | string | ja | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

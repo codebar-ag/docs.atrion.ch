@@ -45,7 +45,7 @@ Legt eine Bürgschaft eines Mietvertrags an. Mit dry_run wird nur geprüft, und 
 | `guarantor.contact.last_name` | string |  | Nachname einer Person. |
 | `guarantor.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `guarantor.contact.street` | string |  | Strasse. |
-| `guarantor.contact.zip` | string |  | PLZ. |
+| `guarantor.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `guarantor.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `guarantor.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `guarantor.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |

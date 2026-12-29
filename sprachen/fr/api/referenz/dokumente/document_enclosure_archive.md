@@ -8,7 +8,7 @@ description: "atrion API document_enclosure_archive (POST /document_enclosures/{
 
 `POST /api/atrion/v1/document_enclosures/{id}/archive`
 
-Archive une annexe. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive une annexe. L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

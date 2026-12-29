@@ -8,7 +8,7 @@ description: "atrion API document_template_archive (POST /document_templates/{id
 
 `POST /api/atrion/v1/document_templates/{id}/archive`
 
-Archives a document template. It stays stored and can be restored; nothing is deleted.
+Archives a document template. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

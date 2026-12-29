@@ -38,4 +38,4 @@ Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse. Die alte Hauptad
 | `po_box` | string |  | Postfach. |
 | `street` | string | ja | Strasse. |
 | `street2` | string |  | Zweite Adresszeile. |
-| `zip` | string | ja | PLZ. |
+| `zip` | string | ja | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

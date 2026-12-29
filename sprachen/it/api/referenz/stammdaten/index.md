@@ -14,7 +14,7 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**document_type_read** `GET /document_types/{id}` Legge un tipo di documento tramite il suo id, con tutti i campi che l'API mostra.](document_type_read.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Cerca i conti bancari dei mandati per filtro, testo libero e ordinamento.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Legge un conto bancario di un mandato tramite il suo id, con tutti i campi mostrati dall'API.](mandate_bank_account_read.md)
-[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Conferma come autentico un conto di un mandato, affinché Odoo registri fatture con esso: confronta prima l'IBAN con un documento della banca.](mandate_bank_account_confirm.md)
+[**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Conferma come autentico un conto di un mandato, affinché Odoo registri fatture con esso: confronta prima l'IBAN con un documento della banca e indica quello confrontato.](mandate_bank_account_confirm.md)
 [**master_address_type_search** `GET /master_address_types` Cerca i tipi di indirizzo per filtro, testo libero e ordinamento.](master_address_type_search.md)
 [**master_address_type_read** `GET /master_address_types/{id}` Legge un tipo di indirizzo tramite il suo id, con tutti i campi che l'API mostra.](master_address_type_read.md)
 [**master_allocation_key_search** `GET /master_allocation_keys` Cerca le chiavi di ripartizione per filtro, testo libero e ordinamento.](master_allocation_key_search.md)

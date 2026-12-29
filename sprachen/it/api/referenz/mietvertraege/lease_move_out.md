@@ -41,4 +41,4 @@ Registra la partenza da un contratto disdetto: il giorno della riconsegna e il n
 | `new_address.po_box` | string |  | Casella postale. |
 | `new_address.street` | string | sì | Via. |
 | `new_address.street2` | string |  | Seconda riga dell'indirizzo. |
-| `new_address.zip` | string | sì | NPA. |
+| `new_address.zip` | string | sì | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

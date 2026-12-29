@@ -8,7 +8,7 @@ description: "atrion API document_enclosure_archive (POST /document_enclosures/{
 
 `POST /api/atrion/v1/document_enclosures/{id}/archive`
 
-Archiviert eine Beilage. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Beilage. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_archive (POST /inbox_entries/{id}/archive):
 
 `POST /api/atrion/v1/inbox_entries/{id}/archive`
 
-Archive une entrée de l'application Entrée. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive une entrée de l'application Entrée. L'enregistrement reste stocké, rien n'est supprimé, mais il ne peut pas être restauré.
 
 | Propriété | Valeur |
 |---|---|

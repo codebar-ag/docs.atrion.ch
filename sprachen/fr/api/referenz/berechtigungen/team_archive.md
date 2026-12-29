@@ -8,7 +8,7 @@ description: "atrion API team_archive (POST /teams/{id}/archive): Archive une é
 
 `POST /api/atrion/v1/teams/{id}/archive`
 
-Archive une équipe. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive une équipe. L'enregistrement reste stocké et peut être restauré avec team.restore ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

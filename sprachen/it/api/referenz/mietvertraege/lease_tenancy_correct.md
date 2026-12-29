@@ -44,7 +44,7 @@ Corregge un conduttore registrato male in un contratto, con una nota obbligatori
 | `tenant.contact.last_name` | string |  | Cognome di una persona. |
 | `tenant.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
 | `tenant.contact.street` | string |  | Via. |
-| `tenant.contact.zip` | string |  | NPA. |
+| `tenant.contact.zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |
 | `tenant.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `tenant.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |

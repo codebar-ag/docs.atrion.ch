@@ -8,7 +8,7 @@ description: "atrion API ai_provider_archive (POST /ai_providers/{id}/archive): 
 
 `POST /api/atrion/v1/ai_providers/{id}/archive`
 
-Archive un fournisseur d'IA. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive un fournisseur d'IA. L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

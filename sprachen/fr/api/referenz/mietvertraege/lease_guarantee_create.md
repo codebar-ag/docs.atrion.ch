@@ -45,7 +45,7 @@ Crée un cautionnement d'un bail. Avec dry_run, la requête vérifie seulement e
 | `guarantor.contact.last_name` | string |  | Nom de famille d'une personne. |
 | `guarantor.contact.name` | string |  | Nom d'une entreprise, ou nom complet d'une personne. |
 | `guarantor.contact.street` | string |  | Rue. |
-| `guarantor.contact.zip` | string |  | NPA. |
+| `guarantor.contact.zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |
 | `guarantor.party` | object |  | Une partie existante (id) ou les données d'une nouvelle. |
 | `guarantor.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `guarantor.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |

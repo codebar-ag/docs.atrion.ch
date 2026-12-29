@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Termina un im
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupazione e la sua proprietà terminano lo stesso giorno. property.reactivate annulla la fine; si archivia dopo. Solo atrion Administrator.
+Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupazione e la sua proprietà terminano lo stesso giorno; una fine futura è solo registrata fino ad allora. property.reactivate annulla la fine; si archivia dopo. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
@@ -28,6 +28,6 @@ Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupa
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `date_end` | date | sì | Ultimo giorno dell'amministrazione dell'immobile. |
-| `hand_over_leases` | boolean |  | True: i contratti che continuano dopo date_end passano alla prossima amministrazione. Qui terminano a date_end senza disdetta (contratto: handed_over); i contratti in bozza o con inizio successivo vengono archiviati. Senza questa indicazione tali contratti impediscono la fine, e la risposta li indica. |
+| `date_end` | date | sì | Ultimo giorno dell'amministrazione dell'immobile. Un giorno passato lo termina subito. Con oggi o un giorno successivo mantiene il suo stato fino a quel giorno compreso ed è gestito come al solito, solo che dopo quel giorno non inizia più nulla; termina la notte dopo. Indicato di nuovo, il giorno si sposta. |
+| `hand_over_leases` | boolean |  | True: i contratti che allora continuano dopo date_end passano alla prossima amministrazione. Qui terminano a date_end senza disdetta (contratto: handed_over); i contratti in bozza o con inizio successivo vengono archiviati. Senza questa indicazione tali contratti impediscono la fine, e la risposta li indica. |
 | `reason` | string | sì | Perché termina, p. es. vendita o demolizione. |

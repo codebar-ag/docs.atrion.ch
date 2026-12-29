@@ -8,7 +8,7 @@ description: "atrion API contact_archive (POST /contacts/{id}/archive): Archives
 
 `POST /api/atrion/v1/contacts/{id}/archive`
 
-Archives a contact. It stays stored and can be restored; nothing is deleted.
+Archives a contact. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

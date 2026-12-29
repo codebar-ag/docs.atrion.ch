@@ -8,7 +8,7 @@ description: "atrion API privacy_request_archive (POST /privacy_requests/{id}/ar
 
 `POST /api/atrion/v1/privacy_requests/{id}/archive`
 
-Archivia una richiesta di protezione dei dati. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia una richiesta di protezione dei dati. Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato.
 
 | Proprietà | Valore |
 |---|---|

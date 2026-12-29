@@ -53,4 +53,4 @@ Crea un immobile. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `vat_option_end` | date |  | Opzione per l'IVA fino a questo giorno; vuoto finché dura. |
 | `vat_option_full` | boolean |  | L'opzione copre l'intero immobile: quota d'imposta precedente 100 %; richiede vat_option_start. |
 | `vat_option_start` | date |  | Opzione per l'IVA da questo giorno (art. 22 LIVA). |
-| `zip` | string | sì | NPA. |
+| `zip` | string | sì | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

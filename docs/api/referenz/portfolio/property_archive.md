@@ -8,7 +8,7 @@ description: "atrion API property_archive (POST /properties/{id}/archive): Archi
 
 `POST /api/atrion/v1/properties/{id}/archive`
 
-Archiviert eine Liegenschaft. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Liegenschaft. Der Datensatz bleibt gespeichert, nichts wird gelöscht, er lässt sich aber nicht wiederherstellen.
 
 | Eigenschaft | Wert |
 |---|---|

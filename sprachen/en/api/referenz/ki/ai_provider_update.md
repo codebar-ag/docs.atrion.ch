@@ -44,4 +44,4 @@ Changes fields of an AI provider. Fields left out stay as they are.
 | `sequence` | integer |  | Sequence |
 | `speech_model` | string |  | Model that reads texts aloud, e.g. tts-1. |
 | `transcription_model` | string |  | Model that turns speech into text, e.g. whisper-1. |
-| `url` | string |  | Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. |
+| `url` | string |  | Address of the API, public and with https. The key belongs to its server: an address on another one removes it, unless api_key gives a new one. The release for personal data ends too, unless personal_data_allowed comes with it. |

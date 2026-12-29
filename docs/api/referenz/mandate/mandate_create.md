@@ -47,7 +47,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `legal_owner.contact.last_name` | string |  | Nachname einer Person. |
 | `legal_owner.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `legal_owner.contact.street` | string |  | Strasse. |
-| `legal_owner.contact.zip` | string |  | PLZ. |
+| `legal_owner.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `legal_owner.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `legal_owner.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `legal_owner.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |

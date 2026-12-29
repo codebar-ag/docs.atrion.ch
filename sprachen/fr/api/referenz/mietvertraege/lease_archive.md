@@ -8,7 +8,7 @@ description: "atrion API lease_archive (POST /leases/{id}/archive): Archive un b
 
 `POST /api/atrion/v1/leases/{id}/archive`
 
-Archive un bail. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive un bail. L'enregistrement reste stocké, rien n'est supprimé, mais il ne peut pas être restauré.
 
 | Propriété | Valeur |
 |---|---|

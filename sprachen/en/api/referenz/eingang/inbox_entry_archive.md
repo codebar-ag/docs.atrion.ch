@@ -8,7 +8,7 @@ description: "atrion API inbox_entry_archive (POST /inbox_entries/{id}/archive):
 
 `POST /api/atrion/v1/inbox_entries/{id}/archive`
 
-Archives an inbox entry. It stays stored and can be restored; nothing is deleted.
+Archives an inbox entry. It stays stored, nothing is deleted, but it cannot be restored.
 
 | Property | Value |
 |---|---|

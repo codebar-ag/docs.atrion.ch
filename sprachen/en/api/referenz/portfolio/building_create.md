@@ -48,4 +48,4 @@ Creates a building. With dry_run it only checks and returns all errors.
 | `volume_m3` | number |  | Volume in m³ (SIA 416). |
 | `year_built` | integer |  | Year built. |
 | `year_renovated` | integer |  | Year of the last renovation. |
-| `zip` | string |  | Postcode; from the property when left out. |
+| `zip` | string |  | Postcode; from the property when left out. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

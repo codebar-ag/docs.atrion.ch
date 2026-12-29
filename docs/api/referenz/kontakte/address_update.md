@@ -47,4 +47,4 @@ description: "atrion API address_update (PATCH /addresses/{id}): Ändert Felder 
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |
 | `type` | Wert: Id oder Code (`correspondence`, `invoice`, `delivery`, `payout`, `other`) |  | Wird in Odoos eigenem Feld Art gespeichert, das Odoo für Rechnungs- und Lieferadressen verwendet. |
-| `zip` | string |  | PLZ |
+| `zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

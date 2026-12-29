@@ -8,7 +8,7 @@ description: "atrion API property_archive (POST /properties/{id}/archive): Archi
 
 `POST /api/atrion/v1/properties/{id}/archive`
 
-Archives a property. It stays stored and can be restored; nothing is deleted.
+Archives a property. It stays stored, nothing is deleted, but it cannot be restored.
 
 | Property | Value |
 |---|---|

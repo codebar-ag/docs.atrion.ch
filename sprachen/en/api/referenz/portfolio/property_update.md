@@ -54,4 +54,4 @@ Changes fields of a property. Fields left out stay as they are.
 | `vat_option_end` | date |  | Opted for VAT until this day; empty while it lasts. |
 | `vat_option_full` | boolean |  | The option covers the whole property: input tax share 100 %; needs vat_option_start. |
 | `vat_option_start` | date |  | Opted for VAT from this day (art. 22 VAT Act). |
-| `zip` | string |  | Postcode. |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

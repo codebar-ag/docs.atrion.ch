@@ -45,7 +45,7 @@ Der aktive Mietvertrag geht ab einem Tag an eine andere Mietpartei über, z. B. 
 | `tenant.contact.last_name` | string |  | Nachname einer Person. |
 | `tenant.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `tenant.contact.street` | string |  | Strasse. |
-| `tenant.contact.zip` | string |  | PLZ. |
+| `tenant.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `tenant.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `tenant.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `tenant.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |

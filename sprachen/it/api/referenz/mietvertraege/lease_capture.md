@@ -59,7 +59,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `tenant.contact.last_name` | string |  | Cognome di una persona. |
 | `tenant.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
 | `tenant.contact.street` | string |  | Via. |
-| `tenant.contact.zip` | string |  | NPA. |
+| `tenant.contact.zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |
 | `tenant.contacts` | Elenco di object |  | Le persone che locano insieme, esistenti o nuove. Una vale per sé; due o più diventano una comunione del tipo community_type, o quella che già formano. |
 | `tenant.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |

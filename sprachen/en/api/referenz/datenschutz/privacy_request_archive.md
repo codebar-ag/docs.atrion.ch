@@ -8,7 +8,7 @@ description: "atrion API privacy_request_archive (POST /privacy_requests/{id}/ar
 
 `POST /api/atrion/v1/privacy_requests/{id}/archive`
 
-Archives a privacy request. It stays stored and can be restored; nothing is deleted.
+Archives a privacy request. It stays stored, nothing is deleted, but it cannot be restored.
 
 | Property | Value |
 |---|---|

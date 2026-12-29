@@ -15,6 +15,6 @@ Exécuter les contrôles des données et lire, reprendre ou écarter leurs const
 [**quality_finding_search** `GET /quality_findings` Recherche les constats par filtre, texte libre et tri.](quality_finding_search.md)
 [**quality_finding_read** `GET /quality_findings/{id}` Lit un constat d'un contrôle des données par son id, avec tous les champs que l'API affiche.](quality_finding_read.md)
 [**quality_finding_apply** `POST /quality_findings/{id}/apply` Reprend la proposition d'un constat dont le next_step est apply, par l'opération qu'une personne utiliserait (p. ex. contact.update), et clôt le constat.](quality_finding_apply.md)
-[**quality_finding_ignore** `POST /quality_findings/{id}/ignore` Écarte un constat actif : il reste hors de la liste ouverte, même si une exécution ultérieure le retrouve.](quality_finding_ignore.md)
+[**quality_finding_ignore** `POST /quality_findings/{id}/ignore` Écarte un constat actif : il reste hors de la liste ouverte tant qu'une exécution le trouve avec les mêmes faits.](quality_finding_ignore.md)
 [**quality_finding_reopen** `POST /quality_findings/{id}/reopen` Rend de nouveau actif un constat écarté.](quality_finding_reopen.md)
 </div>

@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Écarte un constat actif : il reste hors de la liste ouverte, même si une exécution …"
+description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Écarte un constat actif : il reste hors de la liste ouverte tant qu'une exécution le …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ign
 
 `POST /api/atrion/v1/quality_findings/{id}/ignore`
 
-Écarte un constat actif : il reste hors de la liste ouverte, même si une exécution ultérieure le retrouve. Pour une proposition du RegBL, l'identifiant reste manquant jusqu'à une nouvelle recherche du bâtiment ou de l'objet.
+Écarte un constat actif : il reste hors de la liste ouverte tant qu'une exécution le trouve avec les mêmes faits. Avec d'autres, il redevient actif ; il est réglé dès qu'il est corrigé. Pour une proposition du RegBL, l'identifiant reste manquant jusqu'à une nouvelle recherche du bâtiment ou de l'objet.
 
 | Propriété | Valeur |
 |---|---|

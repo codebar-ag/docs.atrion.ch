@@ -59,7 +59,7 @@ Erfasst einen Mietvertrag in einem Durchgang: ein Vertrag je Objekt, verknüpft 
 | `tenant.contact.last_name` | string |  | Nachname einer Person. |
 | `tenant.contact.name` | string |  | Name einer Firma oder der volle Name einer Person. |
 | `tenant.contact.street` | string |  | Strasse. |
-| `tenant.contact.zip` | string |  | PLZ. |
+| `tenant.contact.zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |
 | `tenant.contacts` | Liste von object |  | Die Personen, die zusammen mieten, bestehende oder neue. Eine steht für sich; zwei oder mehr werden eine Gemeinschaft der Art community_type oder jene, die sie schon bilden. |
 | `tenant.party` | object |  | Eine bestehende Partei (Id) oder die Daten einer neuen. |
 | `tenant.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |

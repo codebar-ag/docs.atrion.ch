@@ -8,7 +8,7 @@ description: "atrion API ai_provider_archive (POST /ai_providers/{id}/archive): 
 
 `POST /api/atrion/v1/ai_providers/{id}/archive`
 
-Archivia un provider di IA. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un provider di IA. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

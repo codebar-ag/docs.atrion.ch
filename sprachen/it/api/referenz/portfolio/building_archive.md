@@ -8,7 +8,7 @@ description: "atrion API building_archive (POST /buildings/{id}/archive): Archiv
 
 `POST /api/atrion/v1/buildings/{id}/archive`
 
-Archivia un edificio. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un edificio. Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato.
 
 | Proprietà | Valore |
 |---|---|

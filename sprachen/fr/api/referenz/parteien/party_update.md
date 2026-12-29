@@ -51,4 +51,4 @@ Modifie des champs de la partie. Les champs omis restent inchangés.
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
 | `website` | string |  | Site web principal du contact d'adresse ; les autres dans communications. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

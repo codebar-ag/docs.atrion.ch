@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Ignora un risultato attivo: resta fuori dall'elenco aperto, anche se un'esecuzione …"
+description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Scarta un risultato attivo: resta fuori dall'elenco aperto finché un'esecuzione lo …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ign
 
 `POST /api/atrion/v1/quality_findings/{id}/ignore`
 
-Ignora un risultato attivo: resta fuori dall'elenco aperto, anche se un'esecuzione successiva lo ritrova. Per una proposta del REA, l'identificativo resta mancante finché l'edificio o l'oggetto non viene cercato di nuovo.
+Scarta un risultato attivo: resta fuori dall'elenco aperto finché un'esecuzione lo trova con gli stessi fatti. Con altri torna attivo; è risolto non appena viene corretto. Per una proposta del REA, l'identificativo resta mancante finché l'edificio o l'oggetto non viene cercato di nuovo.
 
 | Proprietà | Valore |
 |---|---|

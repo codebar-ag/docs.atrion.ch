@@ -8,7 +8,7 @@ description: "atrion API document_archive (POST /documents/{id}/archive): Archiv
 
 `POST /api/atrion/v1/documents/{id}/archive`
 
-Archivia un documento. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un documento. Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato.
 
 | Proprietà | Valore |
 |---|---|

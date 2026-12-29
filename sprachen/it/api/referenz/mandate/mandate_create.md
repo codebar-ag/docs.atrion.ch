@@ -47,7 +47,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `legal_owner.contact.last_name` | string |  | Cognome di una persona. |
 | `legal_owner.contact.name` | string |  | Nome di un'azienda, o nome completo di una persona. |
 | `legal_owner.contact.street` | string |  | Via. |
-| `legal_owner.contact.zip` | string |  | NPA. |
+| `legal_owner.contact.zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |
 | `legal_owner.party` | object |  | Una parte esistente (id) o i dati di una nuova. |
 | `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `legal_owner.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |

@@ -75,4 +75,4 @@ Changes fields of a contact. Fields left out stay as they are.
 | `tags` | List of Value: id or code |  | Tags |
 | `vat_number` | string |  | You can use '/' to indicate that the customer has no Tax ID. |
 | `website` | string |  | Main website; further ones in communications. |
-| `zip` | string |  | Zip |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

@@ -8,7 +8,7 @@ description: "atrion API master_industry_archive (POST /master_industries/{id}/a
 
 `POST /api/atrion/v1/master_industries/{id}/archive`
 
-Archive une branche ou profession. L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.
+Archive une branche ou profession. L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.
 
 | Propriété | Valeur |
 |---|---|

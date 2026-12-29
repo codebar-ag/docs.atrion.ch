@@ -75,4 +75,4 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `tags` | Liste de Valeur : id ou code |  | Étiquettes |
 | `vat_number` | string |  | Vous pouvez utiliser '/' pour indiquer que le client ne possède pas de numéro d'identification fiscale. |
 | `website` | string |  | Site web principal ; les autres dans communications. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

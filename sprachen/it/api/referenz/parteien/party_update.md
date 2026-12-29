@@ -51,4 +51,4 @@ Modifica campi della parte. I campi omessi restano invariati.
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |
 | `website` | string |  | Sito web principale del contatto dell'indirizzo; gli altri in communications. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

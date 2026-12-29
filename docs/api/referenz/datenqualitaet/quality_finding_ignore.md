@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Verwirft einen aktiven Befund: Er bleibt aus der offenen Liste, auch wenn ihn ein …"
+description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Verwirft einen aktiven Befund: Er bleibt aus der offenen Liste, solange ihn ein Lauf …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ign
 
 `POST /api/atrion/v1/quality_findings/{id}/ignore`
 
-Verwirft einen aktiven Befund: Er bleibt aus der offenen Liste, auch wenn ihn ein späterer Lauf wieder findet. Bei einem Vorschlag aus dem GWR fehlt die Id weiter, bis das Gebäude oder Objekt erneut nachgeschlagen wird.
+Verwirft einen aktiven Befund: Er bleibt aus der offenen Liste, solange ihn ein Lauf mit denselben Tatsachen findet. Mit anderen ist er wieder aktiv, und erledigt, sobald er korrigiert ist. Bei einem Vorschlag aus dem GWR fehlt die Id weiter, bis das Gebäude oder Objekt erneut nachgeschlagen wird.
 
 | Eigenschaft | Wert |
 |---|---|

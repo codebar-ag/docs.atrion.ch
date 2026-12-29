@@ -51,4 +51,4 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |
 | `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
-| `zip` | string |  | PLZ |
+| `zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

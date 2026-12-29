@@ -8,7 +8,7 @@ description: "atrion API lease_archive (POST /leases/{id}/archive): Archiviert e
 
 `POST /api/atrion/v1/leases/{id}/archive`
 
-Archiviert einen Mietvertrag. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert einen Mietvertrag. Der Datensatz bleibt gespeichert, nichts wird gelöscht, er lässt sich aber nicht wiederherstellen.
 
 | Eigenschaft | Wert |
 |---|---|

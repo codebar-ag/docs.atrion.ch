@@ -8,7 +8,7 @@ description: "atrion API party_archive (POST /parties/{id}/archive): Archives a 
 
 `POST /api/atrion/v1/parties/{id}/archive`
 
-Archives a party. It stays stored and can be restored; nothing is deleted.
+Archives a party. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|

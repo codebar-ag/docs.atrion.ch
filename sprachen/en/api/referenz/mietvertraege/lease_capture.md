@@ -59,7 +59,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `tenant.contact.last_name` | string |  | Last name of a person. |
 | `tenant.contact.name` | string |  | Name of a company, or the full name of a person. |
 | `tenant.contact.street` | string |  | Street. |
-| `tenant.contact.zip` | string |  | Postcode. |
+| `tenant.contact.zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |
 | `tenant.contacts` | List of object |  | The people who rent together, existing or new. One stands for itself; two or more become a community of the kind community_type, or the one they already form. |
 | `tenant.party` | object |  | An existing party (id) or the data of a new one. |
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |

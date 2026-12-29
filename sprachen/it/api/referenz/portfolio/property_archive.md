@@ -8,7 +8,7 @@ description: "atrion API property_archive (POST /properties/{id}/archive): Archi
 
 `POST /api/atrion/v1/properties/{id}/archive`
 
-Archivia un immobile. Il record resta salvato e può essere ripristinato; nulla viene eliminato.
+Archivia un immobile. Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato.
 
 | Proprietà | Valore |
 |---|---|

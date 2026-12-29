@@ -50,4 +50,4 @@ description: "atrion API building_update (PATCH /buildings/{id}): Ändert Felder
 | `volume_m3` | number |  | Volumen in m³ (SIA 416). |
 | `year_built` | integer |  | Baujahr. |
 | `year_renovated` | integer |  | Jahr der letzten Renovation. |
-| `zip` | string |  | Postleitzahl; fehlt sie, von der Liegenschaft. |
+| `zip` | string |  | Postleitzahl; fehlt sie, von der Liegenschaft. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

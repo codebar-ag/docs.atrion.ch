@@ -8,7 +8,7 @@ description: "atrion API master_industry_archive (POST /master_industries/{id}/a
 
 `POST /api/atrion/v1/master_industries/{id}/archive`
 
-Archiviert eine Branche oder einen Beruf. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Branche oder einen Beruf. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

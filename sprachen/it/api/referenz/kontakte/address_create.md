@@ -47,4 +47,4 @@ Crea un indirizzo. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |
 | `type` | Valore: id o codice (`correspondence`, `invoice`, `delivery`, `payout`, `other`) | sì | Salvato nel campo tipo di Odoo, che Odoo usa per gli indirizzi di fatturazione e di consegna. |
-| `zip` | string |  | NPA |
+| `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

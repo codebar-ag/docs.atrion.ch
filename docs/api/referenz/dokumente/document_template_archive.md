@@ -8,7 +8,7 @@ description: "atrion API document_template_archive (POST /document_templates/{id
 
 `POST /api/atrion/v1/document_templates/{id}/archive`
 
-Archiviert eine Dokumentvorlage. Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.
+Archiviert eine Dokumentvorlage. Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.
 
 | Eigenschaft | Wert |
 |---|---|

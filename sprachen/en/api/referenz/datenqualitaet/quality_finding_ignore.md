@@ -1,5 +1,5 @@
 ---
-description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Dismisses an active finding: it stays out of the open list, also when a later run …"
+description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ignore): Dismisses an active finding: it stays out of the open list as long as a run finds it …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API quality_finding_ignore (POST /quality_findings/{id}/ign
 
 `POST /api/atrion/v1/quality_findings/{id}/ignore`
 
-Dismisses an active finding: it stays out of the open list, also when a later run finds it again. For a proposal from the GWR, the id stays missing until the building or unit is looked up again.
+Dismisses an active finding: it stays out of the open list as long as a run finds it with the same facts. With others it is active again, and done once it is corrected. For a proposal from the GWR, the id stays missing until the building or unit is looked up again.
 
 | Property | Value |
 |---|---|

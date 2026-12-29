@@ -8,7 +8,7 @@ description: "atrion API management_unit_archive (POST /management_units/{id}/ar
 
 `POST /api/atrion/v1/management_units/{id}/archive`
 
-Archives a management unit. It stays stored and can be restored; nothing is deleted.
+Archives a management unit. It stays stored and can be restored in atrion; nothing is deleted.
 
 | Property | Value |
 |---|---|
