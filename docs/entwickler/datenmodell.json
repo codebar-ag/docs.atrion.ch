@@ -1125,12 +1125,50 @@
       "it": ""
      },
      "label": {
+      "de": "Antwort des Providers",
+      "en": "Answer of the provider",
+      "fr": "Réponse du fournisseur",
+      "it": "Risposta del provider"
+     },
+     "name": "check_detail",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
       "de": "Ergebnis der Prüfung",
       "en": "Check result",
       "fr": "Résultat de la vérification",
       "it": "Esito della verifica"
      },
      "name": "check_error",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Problem",
+      "en": "Problem",
+      "fr": "Problème",
+      "it": "Problema"
+     },
+     "name": "check_problem",
      "pflicht": false,
      "typ": "char",
      "ziel": ""
@@ -12015,10 +12053,29 @@
       "it": ""
      },
      "label": {
-      "de": "Art",
-      "en": "Kind",
-      "fr": "Type",
-      "it": "Tipo"
+      "de": "Steht schon in einer anderen Zeile",
+      "en": "Said by another row",
+      "fr": "Déjà dit par une autre ligne",
+      "it": "Già detto da un'altra riga"
+     },
+     "name": "is_repeated",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Art (je Partei)",
+      "en": "Kind (for each party)",
+      "fr": "Type (par partie)",
+      "it": "Tipo (per parte)"
      },
      "name": "kind",
      "pflicht": false,
@@ -12081,6 +12138,25 @@
      "pflicht": false,
      "typ": "many2one",
      "ziel": "atrion.property"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Art",
+      "en": "Kind",
+      "fr": "Type",
+      "it": "Tipo"
+     },
+     "name": "shown_kind",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
     },
     {
      "gespeichert": false,
@@ -25367,6 +25443,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Unter ihr nennen das Audit und die Aufrufe eines KI-Providers den zusammengeführten Kontakt weiterhin.",
+      "en": "By it the audit log and the calls of an AI provider still name the contact that was merged.",
+      "fr": "C'est par lui que le journal d'audit et les appels d'un fournisseur d'IA désignent encore le contact fusionné.",
+      "it": "Con esso il registro di audit e le chiamate di un provider di IA indicano ancora il contatto unito."
+     },
+     "label": {
+      "de": "Frühere Datenbank-ID",
+      "en": "Former database id",
+      "fr": "Ancien ID de base de données",
+      "it": "ID precedente del database"
+     },
+     "name": "former_id",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -32373,6 +32468,25 @@
      "pflicht": false,
      "typ": "many2one",
      "ziel": "atrion.property"
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Grund sagt dasselbe wie der Status",
+      "en": "Reason says the same as the status",
+      "fr": "Le motif dit la même chose que le statut",
+      "it": "Il motivo dice la stessa cosa dello stato"
+     },
+     "name": "reason_is_state",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -46208,7 +46322,7 @@
   }
  },
  "quelle": {
-  "commit": "4131971af0bc1d3f062079e0245f6b5f19847182",
+  "commit": "c1411919f97d328de4b8b9313d5c8adfdfb116de",
   "module": {
    "atrion": [
     "atrion_accounting",

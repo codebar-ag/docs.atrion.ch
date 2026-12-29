@@ -1066,10 +1066,12 @@ atrion: deadline of a lease. Module `atrion_contracts`, inherits `atrion.chosen.
 | `atrion_chosen_mandate` | boolean |  | In the chosen mandates: Belongs to a mandate ticked in the company switcher; with none ticked, every record. *(computed)* |
 | `company_id` | → `res.company` |  | Company |
 | `date` | date |  | Date |
-| `kind` | selection |  | Kind |
+| `is_repeated` | boolean |  | Said by another row |
+| `kind` | selection |  | Kind (for each party) |
 | `lease_id` | → `atrion.lease` |  | Lease |
 | `mandate_id` | → `atrion.mandate` |  | Mandate |
 | `property_id` | → `atrion.property` |  | Property |
+| `shown_kind` | selection |  | Kind |
 | `tenant_id` | → `atrion.party` |  | Tenant: The tenant party today; before the start of the lease the first one, after its end the last one. *(computed)* |
 | `unit_id` | → `atrion.unit` |  | Unit |
 
@@ -1125,6 +1127,7 @@ atrion: rent roll. Module `atrion_contracts`, inherits `atrion.chosen.mandates.m
 | `number` | char |  | Unit number |
 | `number_sort` | integer |  | Number (for sorting) |
 | `property_id` | → `atrion.property` |  | Property |
+| `reason_is_state` | boolean |  | Reason says the same as the status *(computed)* |
 | `reference_rate` | float |  | Reference interest rate (%) |
 | `rent_id` | → `atrion.lease.rent` |  | Rent |
 | `rooms` | float |  | Rooms |
@@ -1955,7 +1958,9 @@ atrion: AI provider. Module `atrion_ai, atrion_privacy`, inherits `atrion.privac
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `chat_model` | char |  | Chat model |
 | `chat_model_id` | → `atrion.ai.provider.model` |  | Chat model from the list *(computed)* |
-| `check_error` | char |  | Check result |
+| `check_detail` | char |  | Answer of the provider |
+| `check_error` | char |  | Check result *(computed)* |
+| `check_problem` | char |  | Problem |
 | `checked_at` | datetime |  | Checked at |
 | `embedding_dimensions` | integer |  | Embedding dimensions: Length of the vectors of the embedding model, e.g. 1536. |
 | `embedding_model` | char |  | Embedding model |
@@ -2397,6 +2402,7 @@ atrion: merged contact. Module `atrion_parties`, inherits `atrion.history.mixin`
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `former_id` | integer |  | Former database id: By it the audit log and the calls of an AI provider still name the contact that was merged. |
 | `merged_contact_uuid` | char |  | Former id |
 | `merged_on` | datetime |  | Merged on |
 | `name` | char |  | Former name |

@@ -1066,10 +1066,12 @@ atrion: échéance d’un bail. Module `atrion_contracts`, hérite de `atrion.ch
 | `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
 | `company_id` | → `res.company` |  | Entreprise |
 | `date` | date |  | Date |
-| `kind` | selection |  | Type |
+| `is_repeated` | boolean |  | Déjà dit par une autre ligne |
+| `kind` | selection |  | Type (par partie) |
 | `lease_id` | → `atrion.lease` |  | Bail |
 | `mandate_id` | → `atrion.mandate` |  | Mandat |
 | `property_id` | → `atrion.property` |  | Immeuble |
+| `shown_kind` | selection |  | Type |
 | `tenant_id` | → `atrion.party` |  | Locataire: Le locataire aujourd’hui ; avant le début du bail le premier, après sa fin le dernier. *(calculé)* |
 | `unit_id` | → `atrion.unit` |  | Objet |
 
@@ -1125,6 +1127,7 @@ atrion : état locatif. Module `atrion_contracts`, hérite de `atrion.chosen.man
 | `number` | char |  | Numéro de l'objet |
 | `number_sort` | integer |  | Numéro (pour le tri) |
 | `property_id` | → `atrion.property` |  | Immeuble |
+| `reason_is_state` | boolean |  | Le motif dit la même chose que le statut *(calculé)* |
 | `reference_rate` | float |  | Taux d'intérêt de référence (%) |
 | `rent_id` | → `atrion.lease.rent` |  | Loyer |
 | `rooms` | float |  | Pièces |
@@ -1955,7 +1958,9 @@ atrion : fournisseur d'IA. Module `atrion_ai, atrion_privacy`, hérite de `atrio
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `chat_model` | char |  | Modèle de chat |
 | `chat_model_id` | → `atrion.ai.provider.model` |  | Modèle de chat de la liste *(calculé)* |
-| `check_error` | char |  | Résultat de la vérification |
+| `check_detail` | char |  | Réponse du fournisseur |
+| `check_error` | char |  | Résultat de la vérification *(calculé)* |
+| `check_problem` | char |  | Problème |
 | `checked_at` | datetime |  | Vérifié le |
 | `embedding_dimensions` | integer |  | Dimensions de l'embedding: Longueur des vecteurs du modèle d'embedding, p. ex. 1536. |
 | `embedding_model` | char |  | Modèle d'embedding |
@@ -2397,6 +2402,7 @@ atrion: contact fusionné. Module `atrion_parties`, hérite de `atrion.history.m
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
+| `former_id` | integer |  | Ancien ID de base de données: C'est par lui que le journal d'audit et les appels d'un fournisseur d'IA désignent encore le contact fusionné. |
 | `merged_contact_uuid` | char |  | Ancien ID |
 | `merged_on` | datetime |  | Fusionné le |
 | `name` | char |  | Ancien nom |

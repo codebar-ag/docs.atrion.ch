@@ -1066,10 +1066,12 @@ atrion: scadenza di un contratto. Modulo `atrion_contracts`, eredita `atrion.cho
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `company_id` | → `res.company` |  | Ditta |
 | `date` | date |  | Data |
-| `kind` | selection |  | Tipo |
+| `is_repeated` | boolean |  | Già detto da un'altra riga |
+| `kind` | selection |  | Tipo (per parte) |
 | `lease_id` | → `atrion.lease` |  | Contratto di locazione |
 | `mandate_id` | → `atrion.mandate` |  | Mandato |
 | `property_id` | → `atrion.property` |  | Immobile |
+| `shown_kind` | selection |  | Tipo |
 | `tenant_id` | → `atrion.party` |  | Conduttore: Il conduttore di oggi; prima dell’inizio il primo, dopo la fine l’ultimo. *(calcolato)* |
 | `unit_id` | → `atrion.unit` |  | Oggetto |
 
@@ -1125,6 +1127,7 @@ atrion: specchietto locativo. Modulo `atrion_contracts`, eredita `atrion.chosen.
 | `number` | char |  | Numero dell'oggetto |
 | `number_sort` | integer |  | Numero (per l'ordinamento) |
 | `property_id` | → `atrion.property` |  | Immobile |
+| `reason_is_state` | boolean |  | Il motivo dice la stessa cosa dello stato *(calcolato)* |
 | `reference_rate` | float |  | Tasso di riferimento (%) |
 | `rent_id` | → `atrion.lease.rent` |  | Pigione |
 | `rooms` | float |  | Locali |
@@ -1955,7 +1958,9 @@ atrion: provider di IA. Modulo `atrion_ai, atrion_privacy`, eredita `atrion.priv
 | `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
 | `chat_model` | char |  | Modello chat |
 | `chat_model_id` | → `atrion.ai.provider.model` |  | Modello di chat dall'elenco *(calcolato)* |
-| `check_error` | char |  | Esito della verifica |
+| `check_detail` | char |  | Risposta del provider |
+| `check_error` | char |  | Esito della verifica *(calcolato)* |
+| `check_problem` | char |  | Problema |
 | `checked_at` | datetime |  | Verificato il |
 | `embedding_dimensions` | integer |  | Dimensioni dell'embedding: Lunghezza dei vettori del modello di embedding, p. es. 1536. |
 | `embedding_model` | char |  | Modello di embedding |
@@ -2397,6 +2402,7 @@ atrion: contatto unito. Modulo `atrion_parties`, eredita `atrion.history.mixin`.
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
 | `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `former_id` | integer |  | ID precedente del database: Con esso il registro di audit e le chiamate di un provider di IA indicano ancora il contatto unito. |
 | `merged_contact_uuid` | char |  | ID precedente |
 | `merged_on` | datetime |  | Unito il |
 | `name` | char |  | Nome precedente |
