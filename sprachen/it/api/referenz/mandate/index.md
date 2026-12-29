@@ -17,5 +17,5 @@ Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita
 [**mandate_delete_mistake** `POST /mandates/{id}/delete_mistake` Elimina definitivamente un mandato registrato per errore: solo una bozza senza immobili né documenti; la sua azienda resta, archiviata.](mandate_delete_mistake.md)
 [**mandate_reactivate** `POST /mandates/{id}/reactivate` Ritira una disdetta, o riporta attivo un mandato archiviato.](mandate_reactivate.md)
 [**mandate_request_activation** `POST /mandates/{id}/request_activation` Chiede agli amministratori responsabili dei suoi team, altrimenti a tutti, di verificare e attivare un mandato in bozza: un'attività per ciascuno.](mandate_request_activation.md)
-[**mandate_terminate** `POST /mandates/{id}/terminate` Disdice un mandato attivo: resta attivo fino a date_end.](mandate_terminate.md)
+[**mandate_terminate** `POST /mandates/{id}/terminate` Disdice un mandato attivo per date_end, l'ultimo giorno della sua amministrazione.](mandate_terminate.md)
 </div>

@@ -17,7 +17,7 @@ Stato HTTP **422**, `type` termina con `rule-violation`.
 
 ## Che cosa puoi fare
 
-- Elimina i motivi indicati e invia di nuovo la richiesta. I testi sono nella lingua dell'utente e si possono mostrare.
+- Elimina i motivi indicati e invia di nuovo la richiesta. I testi sono nella lingua della richiesta (`Accept-Language`) e si possono mostrare.
 - La stessa regola vale nell'interfaccia e tramite MCP. Non c'è modo di aggirarla.
 
 ## Esempio

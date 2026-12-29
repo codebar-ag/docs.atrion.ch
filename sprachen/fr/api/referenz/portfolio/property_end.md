@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Termine un im
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son occupation et sa propriété se terminent le même jour. L'archiver ensuite. Uniquement atrion Administrator.
+Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son occupation et sa propriété se terminent le même jour. property.reactivate annule la fin ; l'archivage vient ensuite. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,4 +29,5 @@ Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `date_end` | date | oui | Dernier jour de la gérance de l'immeuble. |
+| `hand_over_leases` | boolean |  | True : les baux qui continuent après date_end passent à la prochaine gérance. Ils se terminent ici à date_end sans résiliation (bail : handed_over) ; les baux en brouillon ou qui commencent plus tard sont archivés. Sans cette indication, ces baux empêchent la fin, et la réponse les nomme. |
 | `reason` | string | oui | Pourquoi cela se termine, p. ex. vente ou démolition. |

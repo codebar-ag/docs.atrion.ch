@@ -5,14 +5,14 @@ description: "All atrion MCP tools by area, generated from the OpenAPI descripti
 
 # MCP tools
 
-atrion offers 304 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
+atrion offers 305 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
 
 <div class="atrion-karten" markdown>
 [**Mandates** 10 tools. Create, search and change mandates and take them through their life cycle.](mandate.md)
 [**Parties and memberships** 13 tools. Parties (person, company, community) and their members with role and share.](parteien.md)
 [**Contacts, addresses and relations** 26 tools. People and companies with their further addresses and the relations between them, for example a deputyship.](kontakte.md)
 [**Management units, teams and users** 20 tools. Management units, teams and which people work for which management unit (Permissions app).](berechtigungen.md)
-[**Portfolio** 40 tools. Properties, buildings and units with occupancy and ownership, and the comparison with the GWR.](portfolio.md)
+[**Portfolio** 41 tools. Properties, buildings and units with occupancy and ownership, and the comparison with the GWR.](portfolio.md)
 [**Leases** 50 tools. Enter, activate and terminate leases, with tenant, rent, deposit, guarantee, rent roll, deadlines and official form.](mietvertraege.md)
 [**Rents** 11 tools. Target rents of the units, the reference interest rate and the consumer price index.](mietzinse.md)
 [**Accounting** 8 tools. Read the invoices, journal entries and payments of a mandate, with balances and open items.](buchhaltung.md)

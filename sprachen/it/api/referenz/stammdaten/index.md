@@ -30,7 +30,7 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Trova la banca di un IBAN svizzero o del Liechtenstein nell'anagrafica bancaria di SIX: la voce del suo IID, la banca i cui dati valgono (la succeditrice di una banca fusa, la titolare di un QR-IID) e un avviso per QR-IBAN e banche fuse, non valide o sconosciute.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Restituisce tutti gli elenchi di dati di base di atrion in una volta: per elenco i suoi valori con id, codice, etichette in tedesco, francese, italiano e inglese, posizione e indicatore attivo.](master_data_lists.md)
 [**rent_index_lookup** `POST /op/rent_index.lookup` Le due cifre su cui si basa una pigione in Svizzera, per un giorno: il tasso di riferimento in vigore e l'ultimo indice dei prezzi al consumo pubblicato.](rent_index_lookup.md)
-[**zefix_lookup** `POST /op/zefix.lookup` I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede.](zefix_lookup.md)
+[**zefix_lookup** `POST /op/zefix.lookup` I dettagli di una voce ZEFIX tramite il suo IDI, con l'indirizzo della sede e, per un'azienda ripresa, le aziende che le succedono.](zefix_lookup.md)
 [**zefix_search** `POST /op/zefix.search` Cerca in ZEFIX, l'indice centrale delle ditte dei registri di commercio svizzeri, per nome o IDI.](zefix_search.md)
 [**master_equipment_search** `GET /master_equipment_features` Cerca gli elementi della dotazione per filtro, testo libero e ordinamento.](master_equipment_search.md)
 [**master_equipment_read** `GET /master_equipment_features/{id}` Legge un elemento della dotazione tramite il suo id, con tutti i campi che l'API mostra.](master_equipment_read.md)

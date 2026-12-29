@@ -86,7 +86,7 @@ Cerchi con `GET` sull'elenco, ad esempio `/mandates`:
 
 ## Errori
 
-Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `title`, `detail` e `instance` (il riferimento alla voce nell'audit). Con `422`, `errors[]` elenca ogni campo non valido con `field` e `text`.
+Gli errori arrivano come `application/problem+json` (RFC 9457) con `status`, `title`, `detail` e `instance` (il riferimento alla voce nell'audit). Con `422`, `errors[]` elenca ogni campo non valido con `field` e `text`. `text` è una frase intera che puoi mostrare, nella lingua della richiesta: invia per questo `Accept-Language`, per esempio `it-CH`. `type`, `status` e i nomi dei campi sono uguali in ogni lingua. Ciò che solo un programma può sbagliare, come un campo sconosciuto, resta in inglese.
 
 | Stato | Significato |
 |---|---|

@@ -17,7 +17,7 @@ HTTP-Status **422**, `type` endet auf `rule-violation`.
 
 ## Was du tun kannst
 
-- Behebe die genannten Gründe und schicke die Anfrage neu. Die Texte kommen in der Sprache des Benutzers und eignen sich zum Anzeigen.
+- Behebe die genannten Gründe und schicke die Anfrage neu. Die Texte kommen in der Sprache der Anfrage (`Accept-Language`) und eignen sich zum Anzeigen.
 - Dieselbe Regel gilt in der Oberfläche und über MCP. Einen Weg daran vorbei gibt es nicht.
 
 ## Beispiel

@@ -16,6 +16,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 [**property_archive** `POST /properties/{id}/archive` Archives a property.](property_archive.md)
 [**property_delete_mistake** `POST /properties/{id}/delete_mistake` Deletes a property captured by mistake, for good: only a draft without bookings, with its buildings, units, owners and analytic account.](property_delete_mistake.md)
 [**property_end** `POST /properties/{id}/end` Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day.](property_end.md)
+[**property_reactivate** `POST /properties/{id}/reactivate` Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were.](property_reactivate.md)
 [**property_request_activation** `POST /properties/{id}/request_activation` Asks the administrators responsible for its teams, otherwise every one, to check and activate a property in draft: a to-do for each.](property_request_activation.md)
 [**property_vat_share** `POST /properties/{id}/vat_share` Opted share of a property on a key date for the input tax, by area and by net rent.](property_vat_share.md)
 [**building_search** `GET /buildings` Searches buildings by filter, free text and sort.](building_search.md)

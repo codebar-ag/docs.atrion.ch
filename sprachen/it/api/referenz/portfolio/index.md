@@ -16,6 +16,7 @@ Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il 
 [**property_archive** `POST /properties/{id}/archive` Archivia un immobile.](property_archive.md)
 [**property_delete_mistake** `POST /properties/{id}/delete_mistake` Elimina definitivamente un immobile registrato per errore: solo una bozza senza registrazioni contabili, con edifici, oggetti, proprietari e conto analitico.](property_delete_mistake.md)
 [**property_end** `POST /properties/{id}/end` Termina un immobile in bozza o attivo in un giorno, con un motivo: la sua occupazione e la sua proprietà terminano lo stesso giorno.](property_end.md)
+[**property_reactivate** `POST /properties/{id}/reactivate` Annulla la fine di un immobile non archiviato: è in bozza o attivo come prima, con proprietà, occupazione e pigioni teoriche, e i contratti ceduti continuano come prima.](property_reactivate.md)
 [**property_request_activation** `POST /properties/{id}/request_activation` Chiede agli amministratori responsabili dei suoi team, altrimenti a tutti, di verificare e attivare un immobile in bozza: un'attività per ciascuno.](property_request_activation.md)
 [**property_vat_share** `POST /properties/{id}/vat_share` Quota optata di un immobile in un giorno di riferimento per l'imposta precedente, per superficie e per pigione netta.](property_vat_share.md)
 [**building_search** `GET /buildings` Cerca gli edifici per filtro, testo libero e ordinamento.](building_search.md)

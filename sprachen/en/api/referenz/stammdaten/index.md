@@ -30,7 +30,7 @@ The selection lists. Locked lists are only available for reading through REST.
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Finds the bank of a Swiss or Liechtenstein IBAN in the SIX bank master: the entry of its IID, the bank whose details apply (the successor of a merged bank, the owner of a QR-IID) and a notice for QR-IBANs, merged, invalid and unknown banks.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Returns every master data list of atrion at once: per list its values with id, code, labels in German, French, Italian and English, position and active flag.](master_data_lists.md)
 [**rent_index_lookup** `POST /op/rent_index.lookup` The two figures a rent in Switzerland is based on, for one day: the mortgage reference interest rate in force and the last published consumer price index.](rent_index_lookup.md)
-[**zefix_lookup** `POST /op/zefix.lookup` The details of one ZEFIX entry by its UID, with the legal address.](zefix_lookup.md)
+[**zefix_lookup** `POST /op/zefix.lookup` The details of one ZEFIX entry by its UID, with the legal address and, for a company taken over, its successors.](zefix_lookup.md)
 [**zefix_search** `POST /op/zefix.search` Searches ZEFIX, the central business name index of the Swiss commercial registers, by name or UID.](zefix_search.md)
 [**master_equipment_search** `GET /master_equipment_features` Searches master equipment features by filter, free text and sort.](master_equipment_search.md)
 [**master_equipment_read** `GET /master_equipment_features/{id}` Reads one equipment feature by its id with all fields the API shows.](master_equipment_read.md)

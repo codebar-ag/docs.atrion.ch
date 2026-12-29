@@ -30,7 +30,7 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**bank_lookup_iban** `POST /op/bank.lookup_iban` Findet die Bank einer Schweizer oder Liechtensteiner IBAN im Bankenstamm von SIX: den Eintrag ihrer IID, die Bank, deren Angaben gelten (die Nachfolgerin einer fusionierten Bank, die Inhaberin einer QR-IID), und einen Hinweis für QR-IBAN sowie fusionierte, ungültige und unbekannte Banken.](bank_lookup_iban.md)
 [**master_data_lists** `POST /op/master_data.lists` Gibt alle Stammdatenlisten von atrion auf einmal zurück: je Liste ihre Werte mit Id, Code, Bezeichnungen auf Deutsch, Französisch, Italienisch und Englisch, Position und Aktiv-Kennzeichen.](master_data_lists.md)
 [**rent_index_lookup** `POST /op/rent_index.lookup` Die zwei Zahlen, auf denen ein Mietzins in der Schweiz beruht, für einen Tag: der gültige Referenzzinssatz und der letzte publizierte Landesindex der Konsumentenpreise.](rent_index_lookup.md)
-[**zefix_lookup** `POST /op/zefix.lookup` Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse.](zefix_lookup.md)
+[**zefix_lookup** `POST /op/zefix.lookup` Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse und bei einer übernommenen Firma ihren Nachfolgerinnen.](zefix_lookup.md)
 [**zefix_search** `POST /op/zefix.search` Sucht in ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister, nach Name oder UID.](zefix_search.md)
 [**master_equipment_search** `GET /master_equipment_features` Sucht Ausstattungsmerkmale nach Filter, Freitext und Sortierung.](master_equipment_search.md)
 [**master_equipment_read** `GET /master_equipment_features/{id}` Liest ein Ausstattungsmerkmal über die Id, mit allen Feldern, die die API zeigt.](master_equipment_read.md)

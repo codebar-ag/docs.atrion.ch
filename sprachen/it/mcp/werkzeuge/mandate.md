@@ -17,5 +17,5 @@ Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita
 | `mandate_read` | lettura | atrion User | Legge un mandato tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mandate/mandate_read.md)) |
 | `mandate_request_activation` | scrittura | atrion User | Chiede agli amministratori responsabili dei suoi team, altrimenti a tutti, di verificare e attivare un mandato in bozza: un'attività per ciascuno. ([REST](../../api/referenz/mandate/mandate_request_activation.md)) |
 | `mandate_search` | lettura | atrion User | Cerca i mandati per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mandate/mandate_search.md)) |
-| `mandate_terminate` | scrittura | atrion Administrator | Disdice un mandato attivo: resta attivo fino a date_end. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
+| `mandate_terminate` | scrittura | atrion Administrator | Disdice un mandato attivo per date_end, l'ultimo giorno della sua amministrazione. ([REST](../../api/referenz/mandate/mandate_terminate.md)) |
 | `mandate_update` | scrittura | atrion User | Modifica campi del mandato. ([REST](../../api/referenz/mandate/mandate_update.md)) |

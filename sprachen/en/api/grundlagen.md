@@ -86,7 +86,7 @@ You search with `GET` on the list, for example `/mandates`:
 
 ## Errors
 
-Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`.
+Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`. `text` is a whole sentence you can show, in the language of the request: send `Accept-Language` for it, for example `en-GB`. `type`, `status` and the field names are the same in every language. What only a program can get wrong, such as an unknown field, stays English.
 
 | Status | Meaning |
 |---|---|

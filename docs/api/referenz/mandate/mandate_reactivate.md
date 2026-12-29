@@ -8,7 +8,7 @@ description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Ni
 
 `POST /api/atrion/v1/mandates/{id}/reactivate`
 
-Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. Nur atrion Administrator.
+Nimmt eine Kündigung zurück oder macht ein archiviertes Mandat wieder aktiv. Die Liegenschaften, die mit ihm endeten (end_properties), kommen auch zurück, mit den abgegebenen Mietverträgen. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

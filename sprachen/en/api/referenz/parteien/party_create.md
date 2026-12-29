@@ -48,6 +48,7 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `members` | List of object |  | Members of a new community. |
 | `name` | string |  | Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given. |
+| `note` | string |  | Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact). |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |
 | `po_box` | string |  | Number of the PO box. |

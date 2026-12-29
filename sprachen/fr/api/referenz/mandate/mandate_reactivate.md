@@ -8,7 +8,7 @@ description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): An
 
 `POST /api/atrion/v1/mandates/{id}/reactivate`
 
-Annule une résiliation, ou rend de nouveau actif un mandat archivé. Uniquement atrion Administrator.
+Annule une résiliation, ou rend de nouveau actif un mandat archivé. Les immeubles terminés avec lui (end_properties) reviennent aussi, avec les baux remis. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

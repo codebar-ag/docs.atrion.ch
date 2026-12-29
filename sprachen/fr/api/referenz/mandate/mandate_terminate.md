@@ -1,5 +1,5 @@
 ---
-description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Résilie un mandat actif : il reste actif jusqu'à date_end."
+description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Résilie un mandat actif pour date_end, le dernier jour de sa gérance."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Rés
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Résilie un mandat actif : il reste actif jusqu'à date_end. Uniquement atrion Administrator.
+Résilie un mandat actif pour date_end, le dernier jour de sa gérance. Aucun immeuble n'y reste géré : terminez-les d'abord ou avec end_properties. Uniquement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
@@ -29,5 +29,7 @@ Résilie un mandat actif : il reste actif jusqu'à date_end. Uniquement atrion A
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `date_end` | date | oui | Dernier jour de la gérance. |
+| `end_properties` | boolean |  | True : les immeubles encore en brouillon ou actifs se terminent avec le mandat, à date_end. Sans cette indication, un mandat avec de tels immeubles est refusé, et la réponse les nomme. |
+| `hand_over_leases` | boolean |  | Avec end_properties, comme pour property.end : true remet les baux qui continuent à la prochaine gérance ; sans cela, ils empêchent la résiliation. |
 | `termination_date` | date | oui | Jour où la résiliation a été donnée. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) | oui | Pourquoi le mandat prend fin : id ou code ; unknown pour les anciennes données importées. |

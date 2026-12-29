@@ -1,5 +1,5 @@
 ---
-description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse."
+description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse und bei einer übernommenen …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API zefix_lookup (POST /op/zefix.lookup): Die Angaben eines
 
 `POST /api/atrion/v1/op/zefix.lookup`
 
-Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse. Verwendet den in atrion gesetzten Zugang; ändert nichts.
+Die Angaben eines ZEFIX-Eintrags nach seiner UID, mit der Rechtsdomiziladresse und bei einer übernommenen Firma ihren Nachfolgerinnen. Verwendet den in atrion gesetzten Zugang; ändert nichts.
 
 | Eigenschaft | Wert |
 |---|---|

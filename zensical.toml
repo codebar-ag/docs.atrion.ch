@@ -346,6 +346,7 @@ nav = [
         { "property_archive" = "api/referenz/portfolio/property_archive.md" },
         { "property_delete_mistake" = "api/referenz/portfolio/property_delete_mistake.md" },
         { "property_end" = "api/referenz/portfolio/property_end.md" },
+        { "property_reactivate" = "api/referenz/portfolio/property_reactivate.md" },
         { "property_request_activation" = "api/referenz/portfolio/property_request_activation.md" },
         { "property_vat_share" = "api/referenz/portfolio/property_vat_share.md" },
         { "building_search" = "api/referenz/portfolio/building_search.md" },

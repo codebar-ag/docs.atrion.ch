@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Beendet eine 
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: Ihre Belegung und ihr Eigentum enden am selben Tag. Danach archivieren. Nur atrion Administrator.
+Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: Ihre Belegung und ihr Eigentum enden am selben Tag. property.reactivate nimmt das Ende zurück; archiviert wird sie danach. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -29,4 +29,5 @@ Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: I
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `date_end` | date | ja | Letzter Tag der Verwaltung der Liegenschaft. |
+| `hand_over_leases` | boolean |  | True: Die Mietverträge, die nach date_end weiterlaufen, gehen an die nächste Verwaltung. Sie enden hier an date_end ohne Kündigung (Mietvertrag: handed_over); Verträge im Entwurf oder mit späterem Beginn werden archiviert. Ohne diese Angabe verhindern solche Verträge das Ende, und die Antwort nennt sie. |
 | `reason` | string | ja | Warum es endet, z. B. Verkauf oder Abbruch. |
