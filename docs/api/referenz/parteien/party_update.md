@@ -44,6 +44,7 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `name` | string |  | Name. Eine Gemeinschaft jeder Art kann einen eigenen erhalten: Er bleibt, wenn Mitglieder oder Adressen ändern. Fehlt er oder ist er null, wird der Name aus ihrer Art und ihren aktuellen Mitgliedern gebildet, bei Stockwerkeigentümern aus der Adresse ihrer Liegenschaft. Eine Person oder Firma trägt den Namen ihres Kontakts: Gib ihn nur an, um eine ohne contact anzulegen, und ändere ihn beim Kontakt. |
 | `note` | string |  | Bemerkung zur Partei. Sie steht beim Adresskontakt: Eine Gemeinschaft hat eine eigene, eine Person oder Firma teilt sie mit ihrem Kontakt (note des Kontakts). |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |

@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 9c678c17
+quelle: 4373e9af
 description: "The Leases app of atrion: one lease per unit with its tenant, terms, linked leases and guarantees."
 ---
 

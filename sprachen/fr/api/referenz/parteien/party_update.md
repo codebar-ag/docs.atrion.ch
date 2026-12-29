@@ -44,6 +44,7 @@ Modifie des champs de la partie. Les champs omis restent inchangés.
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
+| `name` | string |  | Nom. Une communauté de tout type peut en recevoir un : il reste lorsque les membres ou les adresses changent. S'il manque ou vaut null, le nom est formé du type et des membres actuels, pour les propriétaires par étages de l'adresse de leur immeuble. Une personne ou entreprise porte le nom de son contact : ne l'indiquez que pour en créer une sans contact, et modifiez-le auprès du contact. |
 | `note` | string |  | Remarque sur la partie. Elle est enregistrée sur le contact d'adresse : une communauté a la sienne, une personne ou une entreprise la partage avec son contact (note du contact). |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `phone` | string |  | Numéro de téléphone principal du contact d'adresse, enregistré en E.164 ; les autres dans communications. |

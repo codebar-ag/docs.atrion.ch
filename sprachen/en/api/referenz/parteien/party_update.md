@@ -44,6 +44,7 @@ Changes fields of a party. Fields left out stay as they are.
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `name` | string |  | Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact. |
 | `note` | string |  | Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact). |
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |

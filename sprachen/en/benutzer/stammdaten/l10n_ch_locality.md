@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
 version: 20.0.1.30.0
-quelle: c82955d
+quelle: 115b191
 description: "Localities and municipalities: official Swiss postcodes, municipalities, districts, cantons and streets in atrion, kept current."
 ---
 
