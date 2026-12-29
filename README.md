@@ -108,7 +108,7 @@ python scripts/capture_screenshots.py filtern      # eine Seite gezielt neu
 python scripts/demo_db.py stoppen         # oder entfernen, mit allen Daten
 ```
 
-Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Demoperson heisst `admin`, ihr Passwort und die Schlüssel des Stacks würfelt jeder Rechner selbst (`scripts/geheimnisse.py`, Ablage `.cache/demo-geheimnisse.json`). Fehlt die Datei, hilft `demo_db.py aufbauen`.
+Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Demoperson heisst `admin`, ihr Passwort und die Schlüssel des Stacks würfelt jeder Rechner selbst (`scripts/geheimnisse.py`, Ablage `.demo/geheimnisse.json`). Fehlt die Datei, hilft `demo_db.py aufbauen`.
 
 Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleich mit: Mit `BEFUNDE=/tmp/befunde.md` schreibt er Fehlermeldungen, JavaScript- und Serverfehler, nicht übersetzte Texte, die Anrede «Sie» und «ß» in eine Liste. Wie man die Liste und die Bilder auswertet, steht im Skill `.claude/skills/atrion-screenshots/SKILL.md`.
 
