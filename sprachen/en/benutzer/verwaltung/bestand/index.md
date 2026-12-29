@@ -52,7 +52,7 @@ If the share of a unit must differ from the default, add a line under **Override
 
 ## Ownership
 
-In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share as a fraction as in the land register, for example 1/3 or 50/1000, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most the whole (three thirds are exactly 100 %; atrion calculates the percentage), there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
+In the tab **Ownership** of the property, **Add party as owner** records who owns it: a party (person, company or community), its share as a fraction as in the land register, for example 1/3 or 50/1000, from when and whether it is the **lessor** in the leases. On every day the shares add up to at most the whole (three thirds are exactly 100 %; atrion calculates the percentage, which you show with the icon at the right of the list header), there is at most one lessor and the same party appears only once. Less than 100 % is allowed; the property then shows «Ownership incomplete (90 %)» and the filter **Ownership incomplete** finds it. When the property ends, open ownership ends on the same day. Through the interface, `ownership_create` also creates a new party, as for the mandate.
 
 For a sale or an inheritance choose **End** in the row: last day, reason and optionally the successor, who owns from the next day with the same share and lessor role unless you change them. With two heirs, add the second one afterwards with **Add party as owner**. You correct a wrong entry with **Correct** (share, dates, lessor, reason) and a note; the rules of every day still hold. If the party does not exist yet, choose a contact in the dialog under **Or choose a contact**, or create a new one there; atrion forms the party from it. Every party shows its properties in the tab **Ownership**. Through the interface: `ownership_end` and `ownership_correct`.
 
@@ -63,8 +63,8 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 **In the unit**, **Ownership** tab:
 
 - **Add owner**: party (person, company or community, for example a married couple), **Share** as a fraction, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to 1/12. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
-- **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
-- **Correct**: share, dates and **Lives there** of an entry captured by mistake. Under **Why is it corrected?** you give the reason for the history.
+- **Change owner** (icon with two arrows in the row): last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
+- **Correct** (pencil in the row): share, dates and **Lives there** of an entry captured by mistake. Under **Why is it corrected?** you give the reason for the history.
 
 ![Owners of a unit with shares as fractions](../../../assets/screenshots/eigentum/02-objekt.png)
 

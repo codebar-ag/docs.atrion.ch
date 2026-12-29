@@ -1,7 +1,7 @@
 ---
 modul: atrion_precheck
 version: 20.0.1.2.0
-quelle: c1411919
+quelle: 9c678c17
 description: "App Verifica preliminare atrion: verifica se un database Odoo ha tutto ciò di cui atrion ha bisogno e mostra cosa manca ancora."
 ---
 

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.30.0
-quelle: e96a4eb
+quelle: c82955d
 description: "Bank master: all Swiss banks from the SIX bank master in atrion, updated monthly; the bank follows from the IBAN."
 ---
 
@@ -13,7 +13,7 @@ All banks and financial institutions of Switzerland and Liechtenstein from the S
 
 Every Swiss and Liechtenstein IBAN holds the number of its bank in positions 5 to 9, the IID (formerly the bank clearing number). The SIX bank master gives the name, address, BIC and participation in payment traffic for every IID. When a bank merges, its successor is listed.
 
-When you enter a bank account with a Swiss or Liechtenstein IBAN on a contact, atrion sets the bank, its name, the BIC, the address and the clearing number by itself. A notice on the bank account shows when something needs attention:
+When you enter a bank account with a Swiss or Liechtenstein IBAN on a contact, atrion sets the bank, its name, the BIC, the address and the clearing number by itself. The country of the account is that of the bank, even if the contact lives abroad; if you enter another country, it stays. A notice on the bank account shows when something needs attention:
 
 | Notice | Meaning |
 |---|---|

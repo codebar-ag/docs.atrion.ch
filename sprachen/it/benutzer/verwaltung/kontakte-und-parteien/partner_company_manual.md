@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: c1411919
+quelle: 9c678c17
 description: "Azienda o persona: gestire ogni contatto in atrion come azienda o come persona, anche un'associazione o un'azienda senza numero IVA."
 ---
 
@@ -23,7 +23,7 @@ Si installa automaticamente con [atrion](../atrion.md). I contatti esistenti man
 |---|---|
 | [Azienda o persona](firma-oder-person.md) | Contatto in **Contatti** (Persona/Azienda) o **Amministrazione › Contatti › Contatti** (interruttore **Ditta**) |
 
-Se un contatto riceve un numero IVA, diventa automaticamente un'azienda, come prima. Il tipo si può impostare anche durante un'importazione e tramite l'interfaccia per programmi.
+Un numero IVA non trasforma una persona in un'azienda in atrion: anche una persona privata può essere assoggettata all'IVA. Il tipo si può impostare durante un'importazione e tramite l'interfaccia per programmi. Se manca per un nuovo contatto con un numero IVA, il contatto diventa una persona se ha un nome o un cognome, altrimenti un'azienda.
 
 ## Impostazioni
 

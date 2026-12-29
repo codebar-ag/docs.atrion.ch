@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
 version: 20.0.1.30.0
-quelle: e96a4eb
+quelle: c82955d
 description: "Referenzzinssatz und Landesindex der Konsumentenpreise in atrion: die amtlichen Zahlen für Mietzinse, mit Erinnerung und Aktualisierung."
 ---
 

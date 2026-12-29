@@ -33,7 +33,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - La liste s'ouvre avec le filtre **Mandats choisis** et montre les mandats choisis dans le sélecteur de sociétés en haut à droite ; sans choix, tous.
 - Au début, chaque immeuble a besoin d’une police d’assurance et d’un extrait du registre foncier.
 - Une fois le délai passé, atrion rappelle le contact une fois.
-- Le contact peut envoyer plusieurs fichiers par le même lien, par exemple chaque page séparément. atrion les classe tous dans l'enregistrement pour lequel vous avez fait la demande ; seules les personnes qui voient le mandat les voient. Le contact ne peut pas choisir un autre enregistrement.
+- La page derrière le lien nomme la gérance qui fait la demande et le document souhaité. Le contact peut envoyer plusieurs fichiers par le même lien, par exemple chaque page séparément. atrion les classe tous dans l'enregistrement pour lequel vous avez fait la demande ; seules les personnes qui voient le mandat les voient. Le contact ne peut pas choisir un autre enregistrement.
 
     ![Page derrière le lien de l'e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
 

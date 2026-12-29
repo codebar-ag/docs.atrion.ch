@@ -27,6 +27,6 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 ## Note
 
 - Le modifiche già salvate non si possono annullare in questo modo.
-- Se qualcun altro ha modificato lo stesso campo da quando hai aperto il record, atrion non salva nulla. Il messaggio indica i campi: «Qualcun altro ha modificato questo da quando l'hai aperto: …». Fai clic su **Scarta** per vedere i valori attuali, poi inserisci di nuovo la tua modifica. Vale anche se hai lo stesso record aperto tu in due finestre. La regola si applica ai contatti e a tutti i record di atrion.
+- Se qualcun altro ha modificato lo stesso campo da quando hai aperto il record, atrion non salva nulla. Il messaggio indica i campi come nel modulo: «Qualcun altro ha modificato questo da quando l'hai aperto: …». Fai clic su **Scarta** per vedere i valori attuali, poi inserisci di nuovo la tua modifica. Vale anche se hai lo stesso record aperto tu in due finestre. La regola si applica ai contatti e a tutti i record di atrion.
 
     ![Qualcun altro ha modificato lo stesso campo](../../../assets/screenshots/aenderungen-verwerfen/03-jemand-anders.png)

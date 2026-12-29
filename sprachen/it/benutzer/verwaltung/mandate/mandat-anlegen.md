@@ -36,5 +36,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - Se la fine del mandato è già stabilita, inserisci già alla creazione la **Fine della gestione** e il **Motivo della disdetta**. Il mandato inizia allora come disdetto (solo **atrion Administrator**).
 - **Opzione IVA** è il valore predefinito per i nuovi immobili del mandato; l'opzione stessa è tenuta per immobile. **Assoggettato all'IVA** significa che la contabilità del mandato è iscritta nel registro IVA.
 - Nella contabilità, la ditta del mandato segue questi dati: se il mandato non è assoggettato all'IVA, le sue fatture non contengono l'IVA e non ci sono rendiconti IVA. Altrimenti vale il **Periodo di rendiconto IVA** del mandato, trimestrale salvo altra scelta. Per un mandato attivo lo modifichi con **Modificare i dati di base**.
+- Se il titolare abita all'estero, il suo indirizzo mantiene il suo Paese. La contabilità del mandato è comunque svizzera, in CHF e con il piano contabile svizzero.
 - Un **atrion Administrator** elimina un mandato inserito per errore con **Eliminare l'inserimento errato**, finché è in bozza e non ha né immobili né documenti. La sua ditta resta, archiviata.
 - Come attivare poi il mandato: [Attivare un mandato](mandat-aktivieren.md).

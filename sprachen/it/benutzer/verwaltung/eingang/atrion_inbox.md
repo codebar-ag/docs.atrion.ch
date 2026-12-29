@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: c1411919
+quelle: 9c678c17
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 

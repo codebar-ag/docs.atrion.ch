@@ -52,7 +52,7 @@ Se la quota di un oggetto deve scostarsi dal valore predefinito, aggiungi sotto 
 
 ## Proprietà
 
-Nella scheda **Proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota come frazione come nel registro fondiario, per esempio 1/3 o 50/1000, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo all'intero (tre terzi sono esattamente il 100 %; atrion calcola la percentuale), c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
+Nella scheda **Proprietà** dell'immobile, **Aggiungi parte come proprietaria** registra a chi appartiene: una parte (persona, ditta o comunione), la sua quota come frazione come nel registro fondiario, per esempio 1/3 o 50/1000, da quando e se è il **locatore** nei contratti di locazione. Ogni giorno le quote sommano al massimo all'intero (tre terzi sono esattamente il 100 %; atrion calcola la percentuale, che mostri con l'icona a destra nell'intestazione dell'elenco), c'è al massimo un locatore e la stessa parte compare una sola volta. Meno del 100 % è ammesso; l'immobile mostra allora «Proprietà incompleta (90 %)» e il filtro **Proprietà incompleta** lo trova. Quando l'immobile termina, la proprietà aperta termina lo stesso giorno. Tramite l'interfaccia, `ownership_create` crea anche una nuova parte, come per il mandato.
 
 Per una vendita o una successione scegli **Termina** nella riga: ultimo giorno, motivo ed eventualmente il successore, proprietario dal giorno dopo con la stessa quota e lo stesso ruolo di locatore, se non li modifichi. Con due eredi, aggiungi il secondo in seguito con **Aggiungi parte come proprietaria**. Correggi un inserimento errato con **Correggi** (quota, date, locatore, motivo) e una nota; le regole di ogni giorno restano valide. Se la parte non esiste ancora, nella finestra scegli un contatto in **Oppure scegli un contatto** o ne crei uno nuovo; atrion ne forma la parte. Ogni parte mostra i suoi immobili nella scheda **Proprietà**. Tramite l'interfaccia: `ownership_end` e `ownership_correct`.
 
@@ -63,8 +63,8 @@ Se l'immobile appartiene a un mandato di tipo **Proprietà per piani (PPP)**, la
 **Nell'oggetto**, scheda **Proprietà**:
 
 - **Aggiungi proprietario**: parte (persona, azienda o comunione, per esempio una coppia sposata), **Quota** come frazione, da quando, se **Ci abita**, e un'**Osservazione**. Un oggetto può avere più proprietari, per esempio un posteggio per 1/12. In ogni giorno le quote di un oggetto sommano al massimo a 100 %. Invece di una parte puoi scegliere un contatto in **Oppure scegli un contatto**, anche nuovo. Se all'oggetto manca la **Quota di valore**, la inserisci subito qui.
-- **Cambia proprietario** nella riga: ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
-- **Correggi**: quota, date e **Ci abita** di una registrazione errata. In **Perché si corregge?** indichi il motivo per lo storico.
+- **Cambia proprietario** (icona con due frecce nella riga): ultimo giorno, **Motivo della fine** (per esempio vendita o successione) e il **Successore**, che subentra dal giorno seguente, con quota e **Ci abita**. Con più eredi aggiungi gli altri in seguito con **Aggiungi proprietario**. Il proprietario precedente resta in grigio nell'elenco.
+- **Correggi** (matita nella riga): quota, date e **Ci abita** di una registrazione errata. In **Perché si corregge?** indichi il motivo per lo storico.
 
 ![Proprietari di un oggetto con quote in frazioni](../../../assets/screenshots/eigentum/02-objekt.png)
 
@@ -129,7 +129,7 @@ Se il REA non risponde, atrion non cambia nulla e te lo dice; le risposte restan
 | Immobile, **Proprietà** | **Forma di proprietà** | Come nel registro fondiario. atrion la propone in base alle parti che oggi possiedono l'immobile: una parte, proprietà individuale; più parti, comproprietà; una comunione ereditaria o una società semplice, proprietà comune. Se il registro fondiario indica altro, la modifichi |
 | Immobile, **Finanze** | **Opzione effettiva (art. 22 LIVA)** | Le pigioni sono imposte con un'opzione effettiva |
 | Immobile, **Finanze** | **Opzione per tutto l'immobile (100 %)** | L'opzione vale per tutti gli oggetti, la quota d'imposta precedente è del 100 % |
-| **Cronologia**, **Importazione** | **Fonte d'importazione**, **Numero precedente**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La sezione è chiusa sotto le modifiche, solo per i record importati |
+| **Cronologia**, **Importazione** | **Fonte d'importazione**, **Riferimento d'importazione**, **Chiave d'importazione interna** | Da dove viene un record importato: il vecchio sistema, il numero che vi era visibile e la sua chiave in quel sistema. La sezione è chiusa sotto le modifiche, solo per i record importati |
 | **Cronologia**, **Sistema** | ID, creazione e modifica | Chi ha creato il record e chi l'ha modificato per ultimo, e quando |
 | **Cronologia** | | Ogni modifica con la persona, il canale, il valore prima e dopo, la più recente per prima. Una modifica appare circa un minuto dopo il salvataggio |
 

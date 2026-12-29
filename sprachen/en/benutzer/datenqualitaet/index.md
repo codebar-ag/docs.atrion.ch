@@ -20,7 +20,7 @@ atrion checks your data in the background, for example addresses against the str
 | Bank accounts | **Bank accounts of the mandates** | Account of the mandate not confirmed yet or held in another name, mandate without a bank account of its own, bank journal without a bank account. | |
 | Municipalities and localities | **Postal addresses** | Unknown postcode, street or house number, different spelling. | Swiss Post |
 | Municipalities and localities | **Dissolved municipalities** | The municipality no longer exists, with the municipality it went into. | FSO |
-| Municipalities and localities | **Postcode, place and canton** | Place or canton do not match the postcode, the postcode is no longer valid. | swisstopo |
+| Municipalities and localities | **Postcode, city and canton** | City or canton do not match the postcode, the postcode is no longer valid. | swisstopo |
 | Commercial register | **Commercial register** | Company deleted or in liquidation, name, address, legal form, commercial register number or seat different. | ZEFIX |
 | Commercial register | **UID proposal** | Companies without UID for which ZEFIX knows exactly one entry with that name. | ZEFIX |
 | Commercial register | **Same UID** | Companies with the same UID. | |

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri Amministrazione › Contatti › Parti e fai clic su Nuovo](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci i membri, con ruolo, quota e **Membro dal**. atrion forma da sé il nome dai membri. Salva poi con **Salva**.
+2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci i membri, con ruolo, quota e **Membro dal**. atrion forma da sé il nome; per dare un nome proprio, scrivilo in alto nel titolo. Salva poi con **Salva**.
 
     ![Scegli il tipo e inserisci l'indirizzo](../../../assets/screenshots/partei-anlegen/02-formular.png)
 
@@ -42,7 +42,9 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
     | Società semplice | da 1 | sì | facoltative | Socio |
     | Altro | da 1 | sì | facoltative | Membro |
 
-- atrion forma il nome di una comunione dai suoi membri attuali, non lo scrivi tu: «Anna e Beat Muster» per una coppia, «Muster, Keller e Weber» per più persone, da quattro nomi «Muster e consorti», «Comunione ereditaria» con la persona defunta, «PPP» con la via. Se cambia un membro o il suo nome, atrion adatta il nome e registra la modifica nella cronologia.
+- Senza nome proprio, atrion forma il nome di una comunione dai suoi membri attuali: «Anna e Beat Muster» per una coppia, «Muster, Keller e Weber» per più persone, da quattro nomi «Muster e consorti», «Comunione ereditaria» con la persona defunta, «PPP» con la via del suo immobile. Se cambia un membro o il suo nome, atrion adatta il nome e registra la modifica nella cronologia.
+- Una PPP senza immobile prende il nome dalla propria via, ma mai da un indirizzo con **c/o**. Se manca anche questa, porta il nome del suo tipo finché non registri l'immobile.
+- A ogni comunione puoi dare un nome proprio nel titolo, ad esempio «Famiglia Muster». Resta anche se cambiano i membri o l'indirizzo; **Nome inserito a mano** è allora spuntato. Se svuoti il titolo e salvi, atrion forma di nuovo il nome da sé.
 - In **Osservazione** annoti ciò che serve sapere solo internamente. Una comunione ha un'osservazione propria; per una persona o un'azienda è la stessa del contatto.
 - Una persona o un'azienda è automaticamente il proprio membro.
 - Se un programma crea tramite l'interfaccia una comunione e ne esiste già una con gli stessi membri, atrion rifiuta. Si confrontano solo le comunioni: la parte propria di una persona non conta come doppione.

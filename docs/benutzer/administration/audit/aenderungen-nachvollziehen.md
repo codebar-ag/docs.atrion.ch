@@ -26,4 +26,4 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 - Ein Probelauf über die Schnittstellen trägt den Zusatz «(Probelauf)», zum Beispiel `batch (Probelauf)`, denn er hat nichts gespeichert. Die Filter **Probelauf** und **Ohne Probeläufe** zeigen nur Probeläufe oder blenden sie aus.
 - Ändert jemand einen Datensatz in einem Schritt mehrmals, steht eine Änderung mit dem ersten alten und dem letzten neuen Wert da. Wurde die Änderung durch einen anderen Vorgang ausgelöst, zum Beispiel durch das Anlegen einer Firma, steht dieser unter **Ausgelöst von**.
 - Die Änderungen eines einzelnen Datensatzes siehst du auch direkt in seinem Reiter [Verlauf](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md).
-- Lesezugriffe werden ohne Feldwerte protokolliert. Geheimnisse wie Passwörter speichert das Audit nie.
+- Lesezugriffe werden ohne Feldwerte protokolliert. Hat eine Anfrage Datensätze gelesen, nennt ihr Reiter **Angesehen** sie; sonst fehlt der Reiter. Geheimnisse wie Passwörter speichert das Audit nie.

@@ -28,7 +28,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 - L'elenco **Parti** si apre con il filtro **Mandati scelti**: mostra solo le parti dei mandati scelti nel selettore delle società in alto a destra: le parti titolari di uno di questi mandati o proprietarie di uno dei suoi immobili o di uno dei loro oggetti in proprietà per piani (proprietà non terminata), oltre ai conduttori e ai fideiussori dei suoi contratti di locazione. Se in alto a destra è scelta solo la società di amministrazione, o se tutte le voci sono spuntate, l'elenco si apre senza filtro e mostra tutte le parti. Se una nuova parte manca nell'elenco, togli il filtro nella ricerca con **×**.
 - Gli ex membri restano nell'elenco in grigio, con la data e il motivo dell'uscita.
-- atrion compone nome e formula di saluto di una comunione a partire dai suoi membri.
+- atrion forma da sé il nome di una comunione finché non le dai un [nome proprio](partei-anlegen.md#note). Compone la formula di saluto a partire dai suoi membri.
 - Il ruolo compare secondo il sesso del membro, ad esempio **Proprietaria** o **Proprietario**; senza indicazione, nella forma neutra.
 - Aggiungi i membri con **Aggiungi membro**. Correggi un'appartenenza registrata in modo errato con la matita **Correggi** nella sua riga e una nota. Se **Membro dal** è vuoto, nessuno sa da quando qualcuno ne fa parte; allo stesso modo inserisci o svuoti la data.
 - Ogni parte mantiene almeno un membro, anche una comunione. Quando cambia un membro, alla fine dell'appartenenza scegli il nuovo membro in **Successore**: subentra con ruolo e quota dal giorno dopo. Una parte che non esiste più si archivia con i suoi membri.

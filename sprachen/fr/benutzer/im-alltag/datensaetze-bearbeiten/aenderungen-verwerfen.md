@@ -27,6 +27,6 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 ## Remarques
 
 - Les modifications déjà enregistrées ne peuvent pas être annulées de cette façon.
-- Si quelqu'un d'autre a modifié le même champ depuis que vous avez ouvert l'enregistrement, atrion n'enregistre rien. Le message nomme les champs : « Quelqu'un d'autre a modifié ceci depuis que vous l'avez ouvert : … ». Cliquez sur **Annuler** pour voir les valeurs actuelles, puis saisissez à nouveau votre modification. Cela vaut aussi quand vous avez vous-même le même enregistrement ouvert dans deux fenêtres. La règle s'applique aux contacts et à tous les enregistrements d'atrion.
+- Si quelqu'un d'autre a modifié le même champ depuis que vous avez ouvert l'enregistrement, atrion n'enregistre rien. Le message nomme les champs comme le formulaire : « Quelqu'un d'autre a modifié ceci depuis que vous l'avez ouvert : … ». Cliquez sur **Annuler** pour voir les valeurs actuelles, puis saisissez à nouveau votre modification. Cela vaut aussi quand vous avez vous-même le même enregistrement ouvert dans deux fenêtres. La règle s'applique aux contacts et à tous les enregistrements d'atrion.
 
     ![Quelqu'un d'autre a modifié le même champ](../../../assets/screenshots/aenderungen-verwerfen/03-jemand-anders.png)
