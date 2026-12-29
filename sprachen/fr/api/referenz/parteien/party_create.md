@@ -48,6 +48,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `members` | Liste de object |  | Membres d'une nouvelle communauté. |
 | `name` | string |  | Nom. Uniquement pour une nouvelle personne ou entreprise sans contact (le nom du nouveau contact). Une personne ou entreprise porte le nom de son contact ; le nom d'une communauté est formé de ses membres actuels et de son type et ne peut pas être indiqué. |
+| `note` | string |  | Remarque sur la partie. Elle est enregistrée sur le contact d'adresse : une communauté a la sienne, une personne ou une entreprise la partage avec son contact (note du contact). |
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `phone` | string |  | Numéro de téléphone principal du contact d'adresse, enregistré en E.164 ; les autres dans communications. |
 | `po_box` | string |  | Numéro de la case postale. |

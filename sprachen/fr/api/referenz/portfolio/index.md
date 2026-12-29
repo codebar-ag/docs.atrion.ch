@@ -16,6 +16,7 @@ Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la com
 [**property_archive** `POST /properties/{id}/archive` Archive un immeuble.](property_archive.md)
 [**property_delete_mistake** `POST /properties/{id}/delete_mistake` Supprime définitivement un immeuble saisi par erreur : seulement un brouillon sans écritures, avec ses bâtiments, objets, propriétaires et son compte analytique.](property_delete_mistake.md)
 [**property_end** `POST /properties/{id}/end` Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son occupation et sa propriété se terminent le même jour.](property_end.md)
+[**property_reactivate** `POST /properties/{id}/reactivate` Annule la fin d'un immeuble non archivé : il est en brouillon ou actif comme avant, avec sa propriété, son occupation et ses loyers théoriques, et les baux remis continuent comme avant.](property_reactivate.md)
 [**property_request_activation** `POST /properties/{id}/request_activation` Demande aux administrateurs responsables de ses équipes, sinon à tous, de vérifier et d'activer un immeuble en brouillon : une tâche pour chacun.](property_request_activation.md)
 [**property_vat_share** `POST /properties/{id}/vat_share` Part soumise à l'option d'un immeuble à une date de référence pour l'impôt préalable, selon la surface et selon le loyer net.](property_vat_share.md)
 [**building_search** `GET /buildings` Recherche les bâtiments par filtre, texte libre et tri.](building_search.md)

@@ -17,7 +17,7 @@ Statut HTTP **422**, `type` se termine par `rule-violation`.
 
 ## Ce que vous pouvez faire
 
-- Éliminez les motifs indiqués et renvoyez la requête. Les textes sont dans la langue de l'utilisateur et peuvent être affichés.
+- Éliminez les motifs indiqués et renvoyez la requête. Les textes sont dans la langue de la requête (`Accept-Language`) et peuvent être affichés.
 - La même règle vaut dans l'interface et via MCP. Il n'y a pas moyen de la contourner.
 
 ## Exemple

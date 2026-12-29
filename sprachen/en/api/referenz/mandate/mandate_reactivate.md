@@ -8,7 +8,7 @@ description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Ta
 
 `POST /api/atrion/v1/mandates/{id}/reactivate`
 
-Takes back a termination, or brings an archived mandate back to active. Only atrion Administrator.
+Takes back a termination, or brings an archived mandate back to active. The properties that ended with it (end_properties) come back too, with the leases handed over. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "99cf0d9f1cbfce62c302318adf7f22fb7702e0ed+local"
+  "x-atrion-commit": "48cbcde463f3563daad0b64bf04ac9151ee7cadd+local"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -73853,6 +73853,15 @@
       }
      },
      {
+      "description": "Filter on handed_over; other operators as filter[handed_over][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[handed_over]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "description": "Filter on family_home; other operators as filter[family_home][<operator>]: =. Several values for 'in' separated by commas.",
       "in": "query",
       "name": "filter[family_home]",
@@ -74126,7 +74135,7 @@
                 "type": "null"
                }
               ],
-              "description": "Last day once it is known, from the termination.",
+              "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
               "title": "End of the lease"
              },
              "date_fixed_end": {
@@ -74227,6 +74236,11 @@
               },
               "title": "Guarantees",
               "type": "array"
+             },
+             "handed_over": {
+              "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+              "title": "Management handed over",
+              "type": "boolean"
              },
              "id": {
               "description": "Id of the lease.",
@@ -75363,6 +75377,7 @@
              "date_start",
              "date_fixed_end",
              "date_end",
+             "handed_over",
              "min_end_tenant",
              "min_end_landlord",
              "notice_months",
@@ -76305,7 +76320,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -76406,6 +76421,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -77542,6 +77562,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -77767,7 +77788,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -77868,6 +77889,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -79004,6 +79030,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -79924,7 +79951,7 @@
                "type": "null"
               }
              ],
-             "description": "Last day once it is known, from the termination.",
+             "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
              "title": "End of the lease"
             },
             "date_fixed_end": {
@@ -80025,6 +80052,11 @@
              },
              "title": "Guarantees",
              "type": "array"
+            },
+            "handed_over": {
+             "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+             "title": "Management handed over",
+             "type": "boolean"
             },
             "id": {
              "description": "Id of the lease.",
@@ -81161,6 +81193,7 @@
             "date_start",
             "date_fixed_end",
             "date_end",
+            "handed_over",
             "min_end_tenant",
             "min_end_landlord",
             "notice_months",
@@ -81401,7 +81434,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -81502,6 +81535,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -82638,6 +82676,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -82873,7 +82912,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -82974,6 +83013,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -84110,6 +84154,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -84730,7 +84775,7 @@
                "type": "null"
               }
              ],
-             "description": "Last day once it is known, from the termination.",
+             "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
              "title": "End of the lease"
             },
             "date_fixed_end": {
@@ -84831,6 +84876,11 @@
              },
              "title": "Guarantees",
              "type": "array"
+            },
+            "handed_over": {
+             "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+             "title": "Management handed over",
+             "type": "boolean"
             },
             "id": {
              "description": "Id of the lease.",
@@ -85967,6 +86017,7 @@
             "date_start",
             "date_fixed_end",
             "date_end",
+            "handed_over",
             "min_end_tenant",
             "min_end_landlord",
             "notice_months",
@@ -86830,7 +86881,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -86931,6 +86982,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -88067,6 +88123,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -88444,7 +88501,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -88545,6 +88602,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -89681,6 +89743,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -90070,7 +90133,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -90171,6 +90234,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -91307,6 +91375,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -91741,7 +91810,7 @@
                "type": "null"
               }
              ],
-             "description": "Last day once it is known, from the termination.",
+             "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
              "title": "End of the lease"
             },
             "date_fixed_end": {
@@ -91842,6 +91911,11 @@
              },
              "title": "Guarantees",
              "type": "array"
+            },
+            "handed_over": {
+             "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+             "title": "Management handed over",
+             "type": "boolean"
             },
             "id": {
              "description": "Id of the lease.",
@@ -92978,6 +93052,7 @@
             "date_start",
             "date_fixed_end",
             "date_end",
+            "handed_over",
             "min_end_tenant",
             "min_end_landlord",
             "notice_months",
@@ -93442,7 +93517,7 @@
              "type": "null"
             }
            ],
-           "description": "Last day once it is known, from the termination.",
+           "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
            "title": "End of the lease"
           },
           "date_fixed_end": {
@@ -93543,6 +93618,11 @@
            },
            "title": "Guarantees",
            "type": "array"
+          },
+          "handed_over": {
+           "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+           "title": "Management handed over",
+           "type": "boolean"
           },
           "id": {
            "description": "Id of the lease.",
@@ -94679,6 +94759,7 @@
           "date_start",
           "date_fixed_end",
           "date_end",
+          "handed_over",
           "min_end_tenant",
           "min_end_landlord",
           "notice_months",
@@ -102867,7 +102948,7 @@
   },
   "/mandates/{id}/reactivate": {
    "post": {
-    "description": "Takes back a termination, or brings an archived mandate back to active. Only atrion Administrator.",
+    "description": "Takes back a termination, or brings an archived mandate back to active. The properties that ended with it (end_properties) come back too, with the leases handed over. Only atrion Administrator.",
     "operationId": "mandate_reactivate",
     "parameters": [
      {
@@ -103661,7 +103742,7 @@
   },
   "/mandates/{id}/terminate": {
    "post": {
-    "description": "Terminates an active mandate: it stays active until date_end. Only atrion Administrator.",
+    "description": "Terminates an active mandate to date_end, the last day of its management. No property stays managed in it: end them first or with end_properties. Only atrion Administrator.",
     "operationId": "mandate_terminate",
     "parameters": [
      {
@@ -103705,6 +103786,16 @@
           "description": "Last day of the management.",
           "format": "date",
           "type": "string"
+         },
+         "end_properties": {
+          "default": false,
+          "description": "True: the properties still in draft or active end with the mandate, on date_end. Without it a mandate with such properties is refused, and the answer names them.",
+          "type": "boolean"
+         },
+         "hand_over_leases": {
+          "default": false,
+          "description": "With end_properties, as in property.end: true hands the leases that run on over to the next management; without it they refuse the termination.",
+          "type": "boolean"
          },
          "termination_date": {
           "description": "Day the termination was given.",
@@ -104412,7 +104503,7 @@
       ]
      }
     ],
-    "summary": "Terminates an active mandate: it stays active until date_end.",
+    "summary": "Terminates an active mandate to date_end, the last day of its management.",
     "tags": [
      "mandate"
     ],
@@ -127044,7 +127135,7 @@
             "description": "The result, in the order of the input.",
             "properties": {
              "candidates": {
-              "description": "Other streets that come close.",
+              "description": "Other streets that come close, best first, at most six. other_zip: first the streets of that name under another postcode, those of the same place if it has any, then the closest ones of this postcode. unknown: the closest streets of this postcode; empty when none is similar.",
               "items": {
                "additionalProperties": false,
                "description": "A street as Swiss Post knows it.",
@@ -135808,7 +135899,7 @@
                   "type": "null"
                  }
                 ],
-                "description": "Last day once it is known, from the termination.",
+                "description": "Last day once it is known: from the termination, or the last day of the management when handed_over.",
                 "title": "End of the lease"
                },
                "date_fixed_end": {
@@ -135909,6 +136000,11 @@
                 },
                 "title": "Guarantees",
                 "type": "array"
+               },
+               "handed_over": {
+                "description": "True: the lease went to the next management with the property (property_end, mandate_terminate) and was not terminated. It ends here on date_end; one that had not begun by then is archived without date_end.",
+                "title": "Management handed over",
+                "type": "boolean"
                },
                "id": {
                 "description": "Id of the lease.",
@@ -137045,6 +137141,7 @@
                "date_start",
                "date_fixed_end",
                "date_end",
+               "handed_over",
                "min_end_tenant",
                "min_end_landlord",
                "notice_months",
@@ -142593,7 +142690,7 @@
   },
   "/op/zefix.lookup": {
    "post": {
-    "description": "The details of one ZEFIX entry by its UID, with the legal address. Uses the access set in atrion; changes nothing.",
+    "description": "The details of one ZEFIX entry by its UID, with the legal address and, for a company taken over, its successors. Uses the access set in atrion; changes nothing.",
     "operationId": "zefix_lookup",
     "parameters": [
      {
@@ -142752,6 +142849,78 @@
                ],
                "description": "Commercial register number, CH-020.3.012.345-6."
               },
+              "has_taken_over": {
+               "anyOf": [
+                {
+                 "items": {
+                  "additionalProperties": false,
+                  "description": "A company of a takeover.",
+                  "properties": {
+                   "legal_seat": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "Seat (municipality)."
+                   },
+                   "name": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "Name of the company as entered."
+                   },
+                   "status": {
+                    "anyOf": [
+                     {
+                      "enum": [
+                       "ACTIVE",
+                       "BEING_CANCELLED",
+                       "CANCELLED"
+                      ],
+                      "type": "string",
+                      "x-atrion-labels": {
+                       "ACTIVE": "ACTIVE",
+                       "BEING_CANCELLED": "BEING_CANCELLED",
+                       "CANCELLED": "CANCELLED"
+                      }
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+                   },
+                   "uid": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "UID, CHE-123.456.789; zefix.lookup with it gives the details."
+                   }
+                  },
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "description": "The companies this one took over; empty when there is none. Null in a search by name."
+              },
               "legal_form": {
                "anyOf": [
                 {
@@ -142809,6 +142978,78 @@
                 }
                ],
                "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+              },
+              "taken_over_by": {
+               "anyOf": [
+                {
+                 "items": {
+                  "additionalProperties": false,
+                  "description": "A company of a takeover.",
+                  "properties": {
+                   "legal_seat": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "Seat (municipality)."
+                   },
+                   "name": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "Name of the company as entered."
+                   },
+                   "status": {
+                    "anyOf": [
+                     {
+                      "enum": [
+                       "ACTIVE",
+                       "BEING_CANCELLED",
+                       "CANCELLED"
+                      ],
+                      "type": "string",
+                      "x-atrion-labels": {
+                       "ACTIVE": "ACTIVE",
+                       "BEING_CANCELLED": "BEING_CANCELLED",
+                       "CANCELLED": "CANCELLED"
+                      }
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+                   },
+                   "uid": {
+                    "anyOf": [
+                     {
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "UID, CHE-123.456.789; zefix.lookup with it gives the details."
+                   }
+                  },
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "description": "The companies that took this one over, its successors, e.g. after a merger; empty when there is none. A successor may itself be deleted by now (see status). Only in the details (zefix.lookup, or zefix.search by UID); null in a search by name."
               },
               "uid": {
                "anyOf": [
@@ -142872,7 +143113,7 @@
       ]
      }
     ],
-    "summary": "The details of one ZEFIX entry by its UID, with the legal address.",
+    "summary": "The details of one ZEFIX entry by its UID, with the legal address and, for a company taken over, its successors.",
     "tags": [
      "master_data"
     ],
@@ -142943,7 +143184,7 @@
          "additionalProperties": false,
          "properties": {
           "items": {
-           "description": "Entries found, at most 50; without address.",
+           "description": "Entries found, at most 50; without address and takeovers.",
            "items": {
             "additionalProperties": false,
             "description": "An entry of ZEFIX.",
@@ -143050,6 +143291,78 @@
               ],
               "description": "Commercial register number, CH-020.3.012.345-6."
              },
+             "has_taken_over": {
+              "anyOf": [
+               {
+                "items": {
+                 "additionalProperties": false,
+                 "description": "A company of a takeover.",
+                 "properties": {
+                  "legal_seat": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Seat (municipality)."
+                  },
+                  "name": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Name of the company as entered."
+                  },
+                  "status": {
+                   "anyOf": [
+                    {
+                     "enum": [
+                      "ACTIVE",
+                      "BEING_CANCELLED",
+                      "CANCELLED"
+                     ],
+                     "type": "string",
+                     "x-atrion-labels": {
+                      "ACTIVE": "ACTIVE",
+                      "BEING_CANCELLED": "BEING_CANCELLED",
+                      "CANCELLED": "CANCELLED"
+                     }
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+                  },
+                  "uid": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "UID, CHE-123.456.789; zefix.lookup with it gives the details."
+                  }
+                 },
+                 "type": "object"
+                },
+                "type": "array"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "The companies this one took over; empty when there is none. Null in a search by name."
+             },
              "legal_form": {
               "anyOf": [
                {
@@ -143107,6 +143420,78 @@
                }
               ],
               "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+             },
+             "taken_over_by": {
+              "anyOf": [
+               {
+                "items": {
+                 "additionalProperties": false,
+                 "description": "A company of a takeover.",
+                 "properties": {
+                  "legal_seat": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Seat (municipality)."
+                  },
+                  "name": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Name of the company as entered."
+                  },
+                  "status": {
+                   "anyOf": [
+                    {
+                     "enum": [
+                      "ACTIVE",
+                      "BEING_CANCELLED",
+                      "CANCELLED"
+                     ],
+                     "type": "string",
+                     "x-atrion-labels": {
+                      "ACTIVE": "ACTIVE",
+                      "BEING_CANCELLED": "BEING_CANCELLED",
+                      "CANCELLED": "CANCELLED"
+                     }
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "ACTIVE, BEING_CANCELLED (in liquidation) or CANCELLED."
+                  },
+                  "uid": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "UID, CHE-123.456.789; zefix.lookup with it gives the details."
+                  }
+                 },
+                 "type": "object"
+                },
+                "type": "array"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "The companies that took this one over, its successors, e.g. after a merger; empty when there is none. A successor may itself be deleted by now (see status). Only in the details (zefix.lookup, or zefix.search by UID); null in a search by name."
              },
              "uid": {
               "anyOf": [
@@ -147507,6 +147892,18 @@
               "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
               "title": "Name"
              },
+             "note": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+              "title": "Notes"
+             },
              "notification_channel": {
               "anyOf": [
                {
@@ -147683,6 +148080,7 @@
              "email",
              "phone",
              "website",
+             "note",
              "active",
              "street",
              "house_number",
@@ -148521,6 +148919,11 @@
          "name": {
           "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
           "title": "Name",
+          "type": "string"
+         },
+         "note": {
+          "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+          "title": "Notes",
           "type": "string"
          },
          "notification_channel": {
@@ -149627,6 +150030,18 @@
            "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+           "title": "Notes"
+          },
           "notification_channel": {
            "anyOf": [
             {
@@ -149803,6 +150218,7 @@
           "email",
           "phone",
           "website",
+          "note",
           "active",
           "street",
           "house_number",
@@ -150874,6 +151290,18 @@
            "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+           "title": "Notes"
+          },
           "notification_channel": {
            "anyOf": [
             {
@@ -151050,6 +151478,7 @@
           "email",
           "phone",
           "website",
+          "note",
           "active",
           "street",
           "house_number",
@@ -151748,6 +152177,11 @@
            "fr_CH": "French (CH) / Français (CH)",
            "it_IT": "Italian / Italiano"
           }
+         },
+         "note": {
+          "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+          "title": "Notes",
+          "type": "string"
          },
          "notification_channel": {
           "anyOf": [
@@ -152802,6 +153236,18 @@
              "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
              "title": "Name"
             },
+            "note": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+             "title": "Notes"
+            },
             "notification_channel": {
              "anyOf": [
               {
@@ -152978,6 +153424,7 @@
             "email",
             "phone",
             "website",
+            "note",
             "active",
             "street",
             "house_number",
@@ -154064,6 +154511,18 @@
            "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+           "title": "Notes"
+          },
           "notification_channel": {
            "anyOf": [
             {
@@ -154240,6 +154699,7 @@
           "email",
           "phone",
           "website",
+          "note",
           "active",
           "street",
           "house_number",
@@ -155581,6 +156041,18 @@
            "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
+           "title": "Notes"
+          },
           "notification_channel": {
            "anyOf": [
             {
@@ -155757,6 +156229,7 @@
           "email",
           "phone",
           "website",
+          "note",
           "active",
           "street",
           "house_number",
@@ -168942,7 +169415,7 @@
   },
   "/properties/{id}/end": {
    "post": {
-    "description": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. Archive it afterwards. Only atrion Administrator.",
+    "description": "Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. property.reactivate takes it back, archive it afterwards. Only atrion Administrator.",
     "operationId": "property_end",
     "parameters": [
      {
@@ -168986,6 +169459,11 @@
           "description": "Last day of the management of the property.",
           "format": "date",
           "type": "string"
+         },
+         "hand_over_leases": {
+          "default": false,
+          "description": "True: the leases that run on after date_end go to the next management. They end here on date_end without a termination (lease: handed_over); leases in draft or starting later are archived. Without it such leases refuse the end, and the answer names them.",
+          "type": "boolean"
          },
          "reason": {
           "description": "Why it ends, e.g. sale or demolition.",
@@ -169804,6 +170282,848 @@
     "x-atrion-area": "properties",
     "x-atrion-group": "atrion_base.group_admin",
     "x-atrion-operation": "property.end",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/properties/{id}/reactivate": {
+   "post": {
+    "description": "Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were. Its mandate has to be active. Only atrion Administrator.",
+    "operationId": "property_reactivate",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "Active",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "analytic_account": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "account.analytic.account"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Analytic account of the property in the plan «Real estate» of the mandate company: code = number, name = number and name; created and kept by atrion.",
+           "title": "Analytic account"
+          },
+          "buildings": {
+           "description": "Active buildings of the property, in the order they were created: after property.create in the order of its input, so that a batch can refer to the n-th with {\"$ref\": \"<ref>\", \"pointer\": \"/buildings/<n>/id\"}.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "description": "Id of the building.",
+              "format": "uuid",
+              "type": "string"
+             },
+             "import_internal_key": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Key of the building in the legacy system it was imported from."
+             },
+             "name": {
+              "description": "Name of the building.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "canton": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "code": {
+               "description": "Fixed code of the value.",
+               "type": "string"
+              },
+              "id": {
+               "description": "Id of the value.",
+               "type": "integer"
+              },
+              "name": {
+               "description": "Label of the value.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "res.country.state"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Canton, from the postcode.",
+           "title": "Canton"
+          },
+          "city": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Place; for Switzerland the official locality of the postcode.",
+           "title": "Place"
+          },
+          "country": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "code": {
+               "description": "Fixed code of the value.",
+               "type": "string"
+              },
+              "id": {
+               "description": "Id of the value.",
+               "type": "integer"
+              },
+              "name": {
+               "description": "Label of the value.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "res.country"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Country: id or ISO code; default Switzerland.",
+           "title": "Country"
+          },
+          "date_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "End of management, set by property.end.",
+           "title": "End of management"
+          },
+          "date_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Start of management; default today.",
+           "title": "Start of management"
+          },
+          "egrid": {
+           "anyOf": [
+            {
+             "maxLength": 14,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Federal land register id of the plot (EGRID): CH and 12 digits; unique.",
+           "title": "EGRID"
+          },
+          "end_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the management ends, set by property.end.",
+           "title": "End reason"
+          },
+          "house_number": {
+           "anyOf": [
+            {
+             "maxLength": 16,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "House number.",
+           "title": "House number"
+          },
+          "house_number_suffix": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Suffix of the house number, e.g. a in 12a.",
+           "title": "House number suffix"
+          },
+          "id": {
+           "description": "Id of the property.",
+           "format": "uuid",
+           "title": "ID",
+           "type": "string"
+          },
+          "import_internal_key": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+           "title": "Internal import key"
+          },
+          "import_reference": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Number users saw in the legacy system.",
+           "title": "Import reference"
+          },
+          "import_source": {
+           "anyOf": [
+            {
+             "enum": [
+              "rimo_r5",
+              "immotop2",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "immotop2": "ImmoTop2",
+              "other": "Other",
+              "rimo_r5": "Rimo R5"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Legacy system this record was imported from.",
+           "title": "Import source"
+          },
+          "lease_notice_dates": {
+           "anyOf": [
+            {
+             "items": {
+              "description": "Day of the year, MM-DD.",
+              "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+              "type": "string"
+             },
+             "type": "array"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Customary termination dates of the place as MM-DD, e.g. 03-31 and 09-30; proposed for new leases instead of the dates of the lease type; null without any.",
+           "title": "Customary termination dates"
+          },
+          "mandate": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.mandate"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Mandate the property belongs to: its id. Changes only in draft.",
+           "title": "Mandate"
+          },
+          "market_value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Market value in the currency of the mandate.",
+           "title": "Market value"
+          },
+          "mortgages": {
+           "description": "Mortgages of the property, running and ended.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A mortgage on the property, information only: nothing is booked.",
+            "properties": {
+             "amount": {
+              "description": "Amount in the currency of the mandate, more than 0; required for a new mortgage.",
+              "minimum": 0,
+              "type": "number"
+             },
+             "collateral": {
+              "anyOf": [
+               {
+                "maxLength": 200,
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Mortgage note or other security in the land register."
+             },
+             "date_end": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "End of the term; null without fixed term."
+             },
+             "date_start": {
+              "description": "Start of the mortgage; required for a new mortgage.",
+              "format": "date",
+              "type": "string"
+             },
+             "id": {
+              "description": "Id of an existing mortgage to change; leave out for a new one.",
+              "format": "uuid",
+              "type": "string"
+             },
+             "interest_rate": {
+              "description": "Interest rate per year in percent, e.g. 1.85; for a SARON mortgage the margin.",
+              "maximum": 25,
+              "minimum": -5,
+              "type": "number"
+             },
+             "lender": {
+              "additionalProperties": false,
+              "description": "Party that lends the money, usually a bank; required for a new mortgage.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.party"
+             },
+             "note": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Note."
+             },
+             "notice_months": {
+              "anyOf": [
+               {
+                "minimum": 0,
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Notice period in months, without fixed term."
+             },
+             "type": {
+              "additionalProperties": false,
+              "description": "Kind of mortgage.",
+              "properties": {
+               "code": {
+                "description": "Fixed code of the value.",
+                "type": "string"
+               },
+               "id": {
+                "description": "Id of the value.",
+                "type": "integer"
+               },
+               "name": {
+                "description": "Label of the value.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "code",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.master.mortgage.type"
+             }
+            },
+            "required": [
+             "id",
+             "lender",
+             "type",
+             "amount",
+             "date_start"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "municipality": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "l10n_ch.municipality"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Municipality, from the postcode (Swiss register).",
+           "title": "Municipality"
+          },
+          "name": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Name of the property; «street number» when left out.",
+           "title": "Name"
+          },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Description (HTML).",
+           "title": "Description"
+          },
+          "number": {
+           "anyOf": [
+            {
+             "maxLength": 16,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Property number, unique in the whole instance, e.g. 12; proposed from the sequence when left out. No «/», which separates property and unit (12/101).",
+           "title": "Number"
+          },
+          "ownership_form": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "code": {
+               "description": "Fixed code of the value.",
+               "type": "string"
+              },
+              "id": {
+               "description": "Id of the value.",
+               "type": "integer"
+              },
+              "name": {
+               "description": "Label of the value.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.master.ownership.form"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Form of ownership of the ZGB: id or code of atrion.master.ownership.form (sole, co, joint, condominium, building_right). Proposed from today's owners and the mandate type when left out; set to null to have it proposed again.",
+           "title": "Form of ownership"
+          },
+          "state": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "code": {
+               "description": "Fixed code of the value.",
+               "enum": [
+                "draft",
+                "active",
+                "terminated",
+                "archived"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "active": "Active",
+                "archived": "Archived",
+                "draft": "Draft",
+                "terminated": "Ended"
+               }
+              },
+              "name": {
+               "description": "Label of the value.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "code",
+              "name"
+             ],
+             "type": "object"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Status: code draft, active, terminated or archived and its name; filtered by code. Changes only through the operations.",
+           "title": "Status"
+          },
+          "street": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Street.",
+           "title": "Street"
+          },
+          "tax_value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Tax value in the currency of the mandate.",
+           "title": "Tax value"
+          },
+          "type": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "code": {
+               "description": "Fixed code of the value.",
+               "type": "string"
+              },
+              "id": {
+               "description": "Id of the value.",
+               "type": "integer"
+              },
+              "name": {
+               "description": "Label of the value.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "code",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.master.property.type"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Kind of property: id or code of atrion.master.property.type.",
+           "title": "Property type"
+          },
+          "vat_option": {
+           "description": "Opted for VAT today, from vat_option_start and vat_option_end.",
+           "title": "Opted for VAT",
+           "type": "boolean"
+          },
+          "vat_option_art22": {
+           "description": "Genuine option under art. 22 VAT Act («echt optiert» in Rimo R5); needs vat_option_start.",
+           "title": "Genuine option (art. 22 VAT Act)",
+           "type": "boolean"
+          },
+          "vat_option_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Opted for VAT until this day; empty while it lasts.",
+           "title": "Opted for VAT until"
+          },
+          "vat_option_full": {
+           "description": "The option covers the whole property: input tax share 100 %; needs vat_option_start.",
+           "title": "Opted for the whole property (100 %)",
+           "type": "boolean"
+          },
+          "vat_option_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Opted for VAT from this day (art. 22 VAT Act).",
+           "title": "Opted for VAT from"
+          },
+          "zip": {
+           "anyOf": [
+            {
+             "maxLength": 16,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Postcode.",
+           "title": "Postcode"
+          }
+         },
+         "required": [
+          "id",
+          "mandate",
+          "number",
+          "name",
+          "street",
+          "house_number",
+          "house_number_suffix",
+          "zip",
+          "city",
+          "country",
+          "municipality",
+          "canton",
+          "type",
+          "ownership_form",
+          "egrid",
+          "state",
+          "active",
+          "analytic_account",
+          "date_start",
+          "date_end",
+          "end_reason",
+          "vat_option",
+          "vat_option_start",
+          "vat_option_end",
+          "vat_option_art22",
+          "vat_option_full",
+          "market_value",
+          "tax_value",
+          "note",
+          "import_source",
+          "import_internal_key",
+          "import_reference",
+          "lease_notice_dates",
+          "mortgages"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Takes back the end of a property that is not archived: it is in draft or active as before, with its ownership, occupancy and target rents, and the leases handed over run on as they were.",
+    "tags": [
+     "property"
+    ],
+    "x-atrion-area": "properties",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "property.reactivate",
     "x-atrion-read-only": false,
     "x-atrion-version": 1
    }

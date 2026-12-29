@@ -5,14 +5,14 @@ description: "Tous les outils MCP d'atrion par domaine, générés à partir de 
 
 # Outils MCP
 
-atrion propose 304 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
+atrion propose 305 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
 
 <div class="atrion-karten" markdown>
 [**Mandats** 10 outils. Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate.md)
 [**Parties et affiliations** 13 outils. Parties (personne, entreprise, communauté) et leurs membres avec rôle et part.](parteien.md)
 [**Contacts, adresses et relations** 26 outils. Personnes et entreprises avec leurs autres adresses et les relations entre elles, par exemple une curatelle.](kontakte.md)
 [**Gérances, équipes et utilisateurs** 20 outils. Gérances, équipes et quelles personnes travaillent pour quelle gérance (app Autorisations).](berechtigungen.md)
-[**Parc immobilier** 40 outils. Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la comparaison avec le RegBL.](portfolio.md)
+[**Parc immobilier** 41 outils. Immeubles, bâtiments et objets avec occupation et propriété, ainsi que la comparaison avec le RegBL.](portfolio.md)
 [**Baux** 50 outils. Saisir, activer et résilier des baux, avec locataire, loyer, garantie de loyer, cautionnement, état locatif, échéances et formule officielle.](mietvertraege.md)
 [**Loyers** 11 outils. Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation.](mietzinse.md)
 [**Comptabilité** 8 outils. Lire les factures, écritures et paiements d'un mandat, avec les soldes et les postes ouverts.](buchhaltung.md)

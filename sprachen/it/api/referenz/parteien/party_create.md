@@ -48,6 +48,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `members` | Elenco di object |  | Membri di una nuova comunione. |
 | `name` | string |  | Nome. Solo per una nuova persona o azienda senza contact (il nome del nuovo contatto). Una persona o azienda porta il nome del suo contatto; il nome di una comunione è formato dai suoi membri attuali e dal suo tipo e non può essere indicato. |
+| `note` | string |  | Osservazione sulla parte. È salvata sul contatto indirizzo: una comunione ha la propria, una persona o un'azienda la condivide con il suo contatto (note del contatto). |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `phone` | string |  | Numero di telefono principale del contatto dell'indirizzo, salvato in E.164; gli altri in communications. |
 | `po_box` | string |  | Numero della casella postale. |

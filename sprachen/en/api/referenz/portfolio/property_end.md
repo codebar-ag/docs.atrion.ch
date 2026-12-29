@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Ends a proper
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. Archive it afterwards. Only atrion Administrator.
+Ends a property in draft or active on a day, with a reason: its occupancy and ownership end the same day. property.reactivate takes it back, archive it afterwards. Only atrion Administrator.
 
 | Property | Value |
 |---|---|
@@ -29,4 +29,5 @@ Ends a property in draft or active on a day, with a reason: its occupancy and ow
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `date_end` | date | yes | Last day of the management of the property. |
+| `hand_over_leases` | boolean |  | True: the leases that run on after date_end go to the next management. They end here on date_end without a termination (lease: handed_over); leases in draft or starting later are archived. Without it such leases refuse the end, and the answer names them. |
 | `reason` | string | yes | Why it ends, e.g. sale or demolition. |
