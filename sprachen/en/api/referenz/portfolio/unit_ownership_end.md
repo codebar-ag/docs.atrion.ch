@@ -49,6 +49,7 @@ Changes the owner of a condominium unit: ends the ownership on a day with a reas
 | `successor.owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `successor.owner.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `successor.owner.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
+| `successor.owner.party.date_start` | date or null |  | For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day. |
 | `successor.owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `successor.owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `successor.owner.party.members` | List of object |  | Members of a new community. |

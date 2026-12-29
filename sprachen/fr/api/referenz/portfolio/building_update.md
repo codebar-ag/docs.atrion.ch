@@ -43,6 +43,7 @@ Modifie des champs du bâtiment. Les champs omis restent inchangés.
 | `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
 | `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
 | `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
+| `note` | string |  | Remarque interne ; jamais dans le bail ni dans une lettre. |
 | `property` | Valeur : id ou code |  | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
 | `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : city, country, egid, house_number, house_number_suffix, property, street, zip. Conservé uniquement si l'un d'eux change. |
 | `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |

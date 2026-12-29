@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "48cbcde463f3563daad0b64bf04ac9151ee7cadd+local"
+  "x-atrion-commit": "4131971af0bc1d3f062079e0245f6b5f19847182"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -15903,6 +15903,18 @@
               "description": "Name of the building; «street number» when left out.",
               "title": "Name"
              },
+             "note": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Internal note; never in the lease or in a letter.",
+              "title": "Note"
+             },
              "property": {
               "anyOf": [
                {
@@ -16020,6 +16032,7 @@
              "insurance_value",
              "insurance_value_date",
              "volume_m3",
+             "note",
              "gwr_checked_at",
              "active",
              "import_source",
@@ -16257,6 +16270,11 @@
          "name": {
           "description": "Name of the building; «street number» when left out.",
           "title": "Name",
+          "type": "string"
+         },
+         "note": {
+          "description": "Internal note; never in the lease or in a letter.",
+          "title": "Note",
           "type": "string"
          },
          "property": {
@@ -16645,6 +16663,18 @@
            "description": "Name of the building; «street number» when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "property": {
            "anyOf": [
             {
@@ -16762,6 +16792,7 @@
           "insurance_value",
           "insurance_value_date",
           "volume_m3",
+          "note",
           "gwr_checked_at",
           "active",
           "import_source",
@@ -17172,6 +17203,18 @@
            "description": "Name of the building; «street number» when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "property": {
            "anyOf": [
             {
@@ -17289,6 +17332,7 @@
           "insurance_value",
           "insurance_value_date",
           "volume_m3",
+          "note",
           "gwr_checked_at",
           "active",
           "import_source",
@@ -17510,6 +17554,11 @@
          "name": {
           "description": "Name of the building; «street number» when left out.",
           "title": "Name",
+          "type": "string"
+         },
+         "note": {
+          "description": "Internal note; never in the lease or in a letter.",
+          "title": "Note",
           "type": "string"
          },
          "property": {
@@ -17893,6 +17942,18 @@
              "description": "Name of the building; «street number» when left out.",
              "title": "Name"
             },
+            "note": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Internal note; never in the lease or in a letter.",
+             "title": "Note"
+            },
             "property": {
              "anyOf": [
               {
@@ -18010,6 +18071,7 @@
             "insurance_value",
             "insurance_value_date",
             "volume_m3",
+            "note",
             "gwr_checked_at",
             "active",
             "import_source",
@@ -18435,6 +18497,18 @@
            "description": "Name of the building; «street number» when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "property": {
            "anyOf": [
             {
@@ -18552,6 +18626,7 @@
           "insurance_value",
           "insurance_value_date",
           "volume_m3",
+          "note",
           "gwr_checked_at",
           "active",
           "import_source",
@@ -19004,6 +19079,18 @@
              "description": "Name of the building; «street number» when left out.",
              "title": "Name"
             },
+            "note": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Internal note; never in the lease or in a letter.",
+             "title": "Note"
+            },
             "property": {
              "anyOf": [
               {
@@ -19121,6 +19208,7 @@
             "insurance_value",
             "insurance_value_date",
             "volume_m3",
+            "note",
             "gwr_checked_at",
             "active",
             "import_source",
@@ -20959,9 +21047,16 @@
                  "description": "Member until; null while current."
                 },
                 "date_start": {
-                 "description": "Member from.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; null: nobody knows since when."
                 },
                 "end_reason": {
                  "anyOf": [
@@ -23822,9 +23917,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -25569,9 +25671,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -28398,9 +28507,16 @@
                 "description": "Member until; null while current."
                },
                "date_start": {
-                "description": "Member from.",
-                "format": "date",
-                "type": "string"
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Member from; null: nobody knows since when."
                },
                "end_reason": {
                 "anyOf": [
@@ -30204,9 +30320,16 @@
                 "description": "Member until; null while current."
                },
                "date_start": {
-                "description": "Member from.",
-                "format": "date",
-                "type": "string"
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Member from; null: nobody knows since when."
                },
                "end_reason": {
                 "anyOf": [
@@ -32142,9 +32265,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -34242,9 +34372,16 @@
                 "description": "Member until; null while current."
                },
                "date_start": {
-                "description": "Member from.",
-                "format": "date",
-                "type": "string"
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Member from; null: nobody knows since when."
                },
                "end_reason": {
                 "anyOf": [
@@ -36125,9 +36262,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -37910,9 +38054,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -39667,9 +39818,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -63155,7 +63313,7 @@
                 "type": "null"
                }
               ],
-              "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+              "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
               "title": "Agreed amount"
              },
              "amount_landlord": {
@@ -63401,6 +63559,18 @@
               "title": "Deposit outstanding",
               "type": "boolean"
              },
+             "over_limit_reason": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+              "title": "Reason above the maximum"
+             },
              "policy_number": {
               "anyOf": [
                {
@@ -63537,6 +63707,7 @@
              "tenant",
              "type",
              "amount_agreed",
+             "over_limit_reason",
              "date_paid",
              "amount_paid",
              "institution",
@@ -63674,7 +63845,7 @@
           "type": "string"
          },
          "amount_agreed": {
-          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
           "title": "Agreed amount",
           "type": "number"
          },
@@ -63747,6 +63918,11 @@
          "note": {
           "description": "Internal note.",
           "title": "Note",
+          "type": "string"
+         },
+         "over_limit_reason": {
+          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+          "title": "Reason above the maximum",
           "type": "string"
          },
          "policy_number": {
@@ -63825,7 +64001,7 @@
              "type": "null"
             }
            ],
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
            "title": "Agreed amount"
           },
           "amount_landlord": {
@@ -64071,6 +64247,18 @@
            "title": "Deposit outstanding",
            "type": "boolean"
           },
+          "over_limit_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "title": "Reason above the maximum"
+          },
           "policy_number": {
            "anyOf": [
             {
@@ -64207,6 +64395,7 @@
           "tenant",
           "type",
           "amount_agreed",
+          "over_limit_reason",
           "date_paid",
           "amount_paid",
           "institution",
@@ -64327,7 +64516,7 @@
              "type": "null"
             }
            ],
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
            "title": "Agreed amount"
           },
           "amount_landlord": {
@@ -64573,6 +64762,18 @@
            "title": "Deposit outstanding",
            "type": "boolean"
           },
+          "over_limit_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "title": "Reason above the maximum"
+          },
           "policy_number": {
            "anyOf": [
             {
@@ -64709,6 +64910,7 @@
           "tenant",
           "type",
           "amount_agreed",
+          "over_limit_reason",
           "date_paid",
           "amount_paid",
           "institution",
@@ -64830,7 +65032,7 @@
           "type": "string"
          },
          "amount_agreed": {
-          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+          "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
           "title": "Agreed amount",
           "type": "number"
          },
@@ -64896,6 +65098,11 @@
          "note": {
           "description": "Internal note.",
           "title": "Note",
+          "type": "string"
+         },
+         "over_limit_reason": {
+          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+          "title": "Reason above the maximum",
           "type": "string"
          },
          "policy_number": {
@@ -64967,7 +65174,7 @@
                "type": "null"
               }
              ],
-             "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+             "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
              "title": "Agreed amount"
             },
             "amount_landlord": {
@@ -65213,6 +65420,18 @@
              "title": "Deposit outstanding",
              "type": "boolean"
             },
+            "over_limit_reason": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+             "title": "Reason above the maximum"
+            },
             "policy_number": {
              "anyOf": [
               {
@@ -65349,6 +65568,7 @@
             "tenant",
             "type",
             "amount_agreed",
+            "over_limit_reason",
             "date_paid",
             "amount_paid",
             "institution",
@@ -65649,7 +65869,7 @@
              "type": "null"
             }
            ],
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
            "title": "Agreed amount"
           },
           "amount_landlord": {
@@ -65895,6 +66115,18 @@
            "title": "Deposit outstanding",
            "type": "boolean"
           },
+          "over_limit_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "title": "Reason above the maximum"
+          },
           "policy_number": {
            "anyOf": [
             {
@@ -66031,6 +66263,7 @@
           "tenant",
           "type",
           "amount_agreed",
+          "over_limit_reason",
           "date_paid",
           "amount_paid",
           "institution",
@@ -66193,7 +66426,7 @@
              "type": "null"
             }
            ],
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
            "title": "Agreed amount"
           },
           "amount_landlord": {
@@ -66439,6 +66672,18 @@
            "title": "Deposit outstanding",
            "type": "boolean"
           },
+          "over_limit_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "title": "Reason above the maximum"
+          },
           "policy_number": {
            "anyOf": [
             {
@@ -66575,6 +66820,7 @@
           "tenant",
           "type",
           "amount_agreed",
+          "over_limit_reason",
           "date_paid",
           "amount_paid",
           "institution",
@@ -66726,7 +66972,7 @@
              "type": "null"
             }
            ],
-           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+           "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
            "title": "Agreed amount"
           },
           "amount_landlord": {
@@ -66972,6 +67218,18 @@
            "title": "Deposit outstanding",
            "type": "boolean"
           },
+          "over_limit_reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "title": "Reason above the maximum"
+          },
           "policy_number": {
            "anyOf": [
             {
@@ -67108,6 +67366,7 @@
           "tenant",
           "type",
           "amount_agreed",
+          "over_limit_reason",
           "date_paid",
           "amount_paid",
           "institution",
@@ -69489,6 +69748,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -69512,9 +69783,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -72119,6 +72397,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -72142,9 +72432,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -75974,6 +76271,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -75997,9 +76306,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -79617,6 +79933,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -79640,9 +79968,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -84499,6 +84834,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -84522,9 +84869,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -97195,6 +97549,688 @@
     "x-atrion-version": 1
    }
   },
+  "/mandate_bank_accounts": {
+   "get": {
+    "description": "Searches mandate bank accounts by filter, free text and sort. Returns one page and a cursor for the next.",
+    "operationId": "mandate_bank_account_search",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Filter on confirmed; other operators as filter[confirmed][<operator>]: =. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[confirmed]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter on date_end; other operators as filter[date_end][<operator>]: is_null, <, >=. Several values for 'in' separated by commas.",
+      "in": "query",
+      "name": "filter[date_end]",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Free text, searched in the name of the bank account of a mandate.",
+      "in": "query",
+      "name": "text",
+      "required": false,
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Field to sort by; a leading minus sorts descending.",
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "id",
+       "enum": [
+        "iban",
+        "-iban",
+        "id",
+        "-id"
+       ],
+       "type": "string",
+       "x-atrion-labels": {
+        "-iban": "-iban",
+        "-id": "-id",
+        "iban": "iban",
+        "id": "id"
+       }
+      }
+     },
+     {
+      "description": "Entries per page, at most 200.",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "next_cursor of the previous page, to get the next one.",
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "maxLength": 500,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "items": {
+           "description": "The bank account of a mandate entries found.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "confirmed": {
+              "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
+              "title": "Trust Bank Account",
+              "type": "boolean"
+             },
+             "contact": {
+              "anyOf": [
+               {
+                "additionalProperties": false,
+                "properties": {
+                 "id": {
+                  "description": "Id of the linked record.",
+                  "format": "uuid",
+                  "type": "string"
+                 },
+                 "name": {
+                  "description": "Display name of the linked record.",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id",
+                 "name"
+                ],
+                "type": "object",
+                "x-atrion-resource": "res.partner"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Contact of the company of the mandate.",
+              "title": "Partner"
+             },
+             "date_end": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Valid until.",
+              "title": "Valid until"
+             },
+             "holder_name": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Who holds the account.",
+              "title": "Holder Name"
+             },
+             "iban": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "IBAN of the account.",
+              "title": "Account Number"
+             },
+             "id": {
+              "description": "Id of the bank account of a mandate.",
+              "format": "uuid",
+              "title": "ID",
+              "type": "string"
+             },
+             "mandates": {
+              "description": "The mandates whose company holds the account.",
+              "items": {
+               "additionalProperties": false,
+               "description": "A mandate.",
+               "properties": {
+                "id": {
+                 "description": "Id of the mandate.",
+                 "format": "uuid",
+                 "type": "string"
+                },
+                "name": {
+                 "description": "Number and name of the mandate.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             }
+            },
+            "required": [
+             "id",
+             "iban",
+             "holder_name",
+             "contact",
+             "confirmed",
+             "date_end",
+             "mandates"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "next_cursor": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Cursor of the next page, null on the last.",
+           "title": "Next cursor"
+          },
+          "total": {
+           "description": "Number of entries matching, over all pages.",
+           "title": "Total",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "items",
+          "total"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Searches mandate bank accounts by filter, free text and sort.",
+    "tags": [
+     "mandate_bank_account"
+    ],
+    "x-atrion-area": "quality",
+    "x-atrion-group": "atrion_base.group_user",
+    "x-atrion-operation": "mandate_bank_account.search",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/mandate_bank_accounts/{id}": {
+   "get": {
+    "description": "Reads one bank account of a mandate by its id with all fields the API shows.",
+    "operationId": "mandate_bank_account_read",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "confirmed": {
+           "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
+           "title": "Trust Bank Account",
+           "type": "boolean"
+          },
+          "contact": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "res.partner"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Contact of the company of the mandate.",
+           "title": "Partner"
+          },
+          "date_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Valid until.",
+           "title": "Valid until"
+          },
+          "holder_name": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Who holds the account.",
+           "title": "Holder Name"
+          },
+          "iban": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "IBAN of the account.",
+           "title": "Account Number"
+          },
+          "id": {
+           "description": "Id of the bank account of a mandate.",
+           "format": "uuid",
+           "title": "ID",
+           "type": "string"
+          },
+          "mandates": {
+           "description": "The mandates whose company holds the account.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A mandate.",
+            "properties": {
+             "id": {
+              "description": "Id of the mandate.",
+              "format": "uuid",
+              "type": "string"
+             },
+             "name": {
+              "description": "Number and name of the mandate.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "id",
+          "iban",
+          "holder_name",
+          "contact",
+          "confirmed",
+          "date_end",
+          "mandates"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Reads one bank account of a mandate by its id with all fields the API shows.",
+    "tags": [
+     "mandate_bank_account"
+    ],
+    "x-atrion-area": "quality",
+    "x-atrion-group": "atrion_base.group_user",
+    "x-atrion-operation": "mandate_bank_account.read",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/mandate_bank_accounts/{id}/confirm": {
+   "post": {
+    "description": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first. Refused for an account in another name and for one that is no longer in use. Needs the right «Validate bank account».",
+    "operationId": "mandate_bank_account_confirm",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "confirmed": {
+           "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
+           "title": "Trust Bank Account",
+           "type": "boolean"
+          },
+          "contact": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "res.partner"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Contact of the company of the mandate.",
+           "title": "Partner"
+          },
+          "date_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Valid until.",
+           "title": "Valid until"
+          },
+          "holder_name": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Who holds the account.",
+           "title": "Holder Name"
+          },
+          "iban": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "IBAN of the account.",
+           "title": "Account Number"
+          },
+          "id": {
+           "description": "Id of the bank account of a mandate.",
+           "format": "uuid",
+           "title": "ID",
+           "type": "string"
+          },
+          "mandates": {
+           "description": "The mandates whose company holds the account.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A mandate.",
+            "properties": {
+             "id": {
+              "description": "Id of the mandate.",
+              "format": "uuid",
+              "type": "string"
+             },
+             "name": {
+              "description": "Number and name of the mandate.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "id",
+          "iban",
+          "holder_name",
+          "contact",
+          "confirmed",
+          "date_end",
+          "mandates"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first.",
+    "tags": [
+     "mandate_bank_account"
+    ],
+    "x-atrion-area": "quality",
+    "x-atrion-group": "account.group_validate_bank_account",
+    "x-atrion-operation": "mandate_bank_account.confirm",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
   "/mandates": {
    "get": {
     "description": "Searches mandates by filter, free text and sort. Returns one page and a cursor for the next.",
@@ -98419,6 +99455,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -98442,9 +99490,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -100421,6 +101476,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -100444,9 +101511,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -121976,7 +123050,7 @@
       }
      },
      {
-      "description": "Filter on date_start; other operators as filter[date_start][<operator>]: <=, >=. Several values for 'in' separated by commas.",
+      "description": "Filter on date_start; other operators as filter[date_start][<operator>]: is_null, <=, >=. Several values for 'in' separated by commas.",
       "in": "query",
       "name": "filter[date_start]",
       "required": false,
@@ -122174,7 +123248,7 @@
                 "type": "null"
                }
               ],
-              "description": "Member from",
+              "description": "Member from; default today, null: nobody knows since when.",
               "title": "Member from"
              },
              "end_reason": {
@@ -122501,7 +123575,7 @@
           "x-atrion-resource": "res.partner"
          },
          "date_start": {
-          "description": "Member from",
+          "description": "Member from; default today, null: nobody knows since when.",
           "format": "date",
           "title": "Member from",
           "type": "string"
@@ -122716,7 +123790,7 @@
              "type": "null"
             }
            ],
-           "description": "Member from",
+           "description": "Member from; default today, null: nobody knows since when.",
            "title": "Member from"
           },
           "end_reason": {
@@ -123067,7 +124141,7 @@
              "type": "null"
             }
            ],
-           "description": "Member from",
+           "description": "Member from; default today, null: nobody knows since when.",
            "title": "Member from"
           },
           "end_reason": {
@@ -123381,9 +124455,16 @@
           "description": "Corrected end; null makes it current again."
          },
          "date_start": {
-          "description": "Corrected start.",
-          "format": "date",
-          "type": "string"
+          "anyOf": [
+           {
+            "format": "date",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Corrected start; null: nobody knows since when."
          },
          "end_reason": {
           "anyOf": [
@@ -123595,7 +124676,7 @@
              "type": "null"
             }
            ],
-           "description": "Member from",
+           "description": "Member from; default today, null: nobody knows since when.",
            "title": "Member from"
           },
           "end_reason": {
@@ -124115,7 +125196,7 @@
              "type": "null"
             }
            ],
-           "description": "Member from",
+           "description": "Member from; default today, null: nobody knows since when.",
            "title": "Member from"
           },
           "end_reason": {
@@ -132766,7 +133847,7 @@
             "type": "string"
            },
            "amount_agreed": {
-            "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+            "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
             "title": "Agreed amount",
             "type": "number"
            },
@@ -132821,6 +133902,11 @@
            "note": {
             "description": "Internal note.",
             "title": "Note",
+            "type": "string"
+           },
+           "over_limit_reason": {
+            "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+            "title": "Reason above the maximum",
             "type": "string"
            },
            "policy_number": {
@@ -133159,6 +134245,18 @@
                     "type": "string",
                     "x-atrion-resource": "res.partner"
                    },
+                   "date_start": {
+                    "anyOf": [
+                     {
+                      "format": "date",
+                      "type": "string"
+                     },
+                     {
+                      "type": "null"
+                     }
+                    ],
+                    "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+                   },
                    "id": {
                     "description": "Id of an existing party; leave out to create one.",
                     "format": "uuid",
@@ -133182,9 +134280,16 @@
                        "x-atrion-resource": "res.partner"
                       },
                       "date_start": {
-                       "description": "Member from; default today.",
-                       "format": "date",
-                       "type": "string"
+                       "anyOf": [
+                        {
+                         "format": "date",
+                         "type": "string"
+                        },
+                        {
+                         "type": "null"
+                        }
+                       ],
+                       "description": "Member from; default today, null: nobody knows since when."
                       },
                       "role": {
                        "anyOf": [
@@ -135191,6 +136296,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -135214,9 +136331,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -135402,7 +136526,7 @@
                   "type": "null"
                  }
                 ],
-                "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count.",
+                "description": "Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count.",
                 "title": "Agreed amount"
                },
                "amount_landlord": {
@@ -135648,6 +136772,18 @@
                 "title": "Deposit outstanding",
                 "type": "boolean"
                },
+               "over_limit_reason": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+                "title": "Reason above the maximum"
+               },
                "policy_number": {
                 "anyOf": [
                  {
@@ -135784,6 +136920,7 @@
                "tenant",
                "type",
                "amount_agreed",
+               "over_limit_reason",
                "date_paid",
                "amount_paid",
                "institution",
@@ -141315,6 +142452,11 @@
              "title": "Name",
              "type": "string"
             },
+            "note": {
+             "description": "Internal note; never in the lease or in a letter.",
+             "title": "Note",
+             "type": "string"
+            },
             "number": {
              "description": "Unit number, unique in the property, e.g. 101; the next free number when left out.",
              "maxLength": 16,
@@ -142254,6 +143396,18 @@
               "description": "Name; proposed from type, rooms, floor and position when left out.",
               "title": "Name"
              },
+             "note": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Internal note; never in the lease or in a letter.",
+              "title": "Note"
+             },
              "number": {
               "anyOf": [
                {
@@ -142614,6 +143768,7 @@
              "oto_id",
              "value_quota",
              "lease_note",
+             "note",
              "vacancy_reason",
              "occupancy_state",
              "vacant_since",
@@ -144389,6 +145544,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -144412,9 +145579,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -146118,6 +147292,18 @@
                 "type": "string",
                 "x-atrion-resource": "res.partner"
                },
+               "date_start": {
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+               },
                "id": {
                 "description": "Id of an existing party; leave out to create one.",
                 "format": "uuid",
@@ -146141,9 +147327,16 @@
                    "x-atrion-resource": "res.partner"
                   },
                   "date_start": {
-                   "description": "Member from; default today.",
-                   "format": "date",
-                   "type": "string"
+                   "anyOf": [
+                    {
+                     "format": "date",
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Member from; default today, null: nobody knows since when."
                   },
                   "role": {
                    "anyOf": [
@@ -147714,9 +148907,16 @@
                  "description": "Member until; null while current."
                 },
                 "date_start": {
-                 "description": "Member from.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; null: nobody knows since when."
                 },
                 "end_reason": {
                  "anyOf": [
@@ -148735,9 +149935,16 @@
           "x-atrion-resource": "res.country"
          },
          "date_start": {
-          "description": "For individual or company: member from; default today.",
-          "format": "date",
-          "type": "string"
+          "anyOf": [
+           {
+            "format": "date",
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "For individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
          },
          "decedent": {
           "description": "For a community of heirs: the deceased person (contact); the community is named after them.",
@@ -148824,9 +150031,16 @@
              "x-atrion-resource": "res.partner"
             },
             "date_start": {
-             "description": "Member from; default today.",
-             "format": "date",
-             "type": "string"
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Member from; default today, null: nobody knows since when."
             },
             "role": {
              "anyOf": [
@@ -149852,9 +151066,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -151112,9 +152333,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -153058,9 +154286,16 @@
                 "description": "Member until; null while current."
                },
                "date_start": {
-                "description": "Member from.",
-                "format": "date",
-                "type": "string"
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Member from; null: nobody knows since when."
                },
                "end_reason": {
                 "anyOf": [
@@ -154333,9 +155568,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -155863,9 +157105,16 @@
               "description": "Member until; null while current."
              },
              "date_start": {
-              "description": "Member from.",
-              "format": "date",
-              "type": "string"
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Member from; null: nobody knows since when."
              },
              "end_reason": {
               "anyOf": [
@@ -164257,6 +165506,11 @@
             "name": {
              "description": "Name of the building; «street number» when left out.",
              "title": "Name",
+             "type": "string"
+            },
+            "note": {
+             "description": "Internal note; never in the lease or in a letter.",
+             "title": "Note",
              "type": "string"
             },
             "street": {
@@ -173401,6 +174655,10 @@
                    "bank_unknown",
                    "iban_qr",
                    "iban_check_digit",
+                   "mandate_bank_unconfirmed",
+                   "mandate_bank_holder",
+                   "mandate_bank_missing",
+                   "mandate_bank_journal",
                    "address_zip",
                    "address_street",
                    "address_other_zip",
@@ -173444,6 +174702,7 @@
                    "lease_rent_provisional",
                    "lease_rent_basis",
                    "lease_fixed_term",
+                   "lease_deposit_limit",
                    "phone_invalid",
                    "phone_format",
                    "email_invalid",
@@ -173477,6 +174736,7 @@
                    "gwr_ewid": "Unit without EWID",
                    "iban_check_digit": "Check digit of the IBAN wrong",
                    "iban_qr": "QR-IBAN entered as an ordinary account",
+                   "lease_deposit_limit": "Deposit above the maximum",
                    "lease_fixed_term": "Fixed term over, no lease follows",
                    "lease_rent_basis": "Rent basis incomplete",
                    "lease_rent_missing": "Active lease without rent",
@@ -173484,6 +174744,10 @@
                    "locality_canton": "Canton does not match the postcode",
                    "locality_city": "Place does not match the postcode",
                    "locality_zip": "Postcode no longer valid",
+                   "mandate_bank_holder": "Bank account of the mandate held in another name",
+                   "mandate_bank_journal": "Bank journal of the mandate without a bank account",
+                   "mandate_bank_missing": "Mandate without a bank account of its own",
+                   "mandate_bank_unconfirmed": "Bank account of the mandate not confirmed yet",
                    "municipality_dissolved": "Municipality dissolved",
                    "ownership_form": "Form of ownership does not fit the owners",
                    "person_member": "Deceased, still a member",
@@ -173921,6 +175185,10 @@
                 "bank_unknown",
                 "iban_qr",
                 "iban_check_digit",
+                "mandate_bank_unconfirmed",
+                "mandate_bank_holder",
+                "mandate_bank_missing",
+                "mandate_bank_journal",
                 "address_zip",
                 "address_street",
                 "address_other_zip",
@@ -173964,6 +175232,7 @@
                 "lease_rent_provisional",
                 "lease_rent_basis",
                 "lease_fixed_term",
+                "lease_deposit_limit",
                 "phone_invalid",
                 "phone_format",
                 "email_invalid",
@@ -173997,6 +175266,7 @@
                 "gwr_ewid": "Unit without EWID",
                 "iban_check_digit": "Check digit of the IBAN wrong",
                 "iban_qr": "QR-IBAN entered as an ordinary account",
+                "lease_deposit_limit": "Deposit above the maximum",
                 "lease_fixed_term": "Fixed term over, no lease follows",
                 "lease_rent_basis": "Rent basis incomplete",
                 "lease_rent_missing": "Active lease without rent",
@@ -174004,6 +175274,10 @@
                 "locality_canton": "Canton does not match the postcode",
                 "locality_city": "Place does not match the postcode",
                 "locality_zip": "Postcode no longer valid",
+                "mandate_bank_holder": "Bank account of the mandate held in another name",
+                "mandate_bank_journal": "Bank journal of the mandate without a bank account",
+                "mandate_bank_missing": "Mandate without a bank account of its own",
+                "mandate_bank_unconfirmed": "Bank account of the mandate not confirmed yet",
                 "municipality_dissolved": "Municipality dissolved",
                 "ownership_form": "Form of ownership does not fit the owners",
                 "person_member": "Deceased, still a member",
@@ -174425,6 +175699,10 @@
                 "bank_unknown",
                 "iban_qr",
                 "iban_check_digit",
+                "mandate_bank_unconfirmed",
+                "mandate_bank_holder",
+                "mandate_bank_missing",
+                "mandate_bank_journal",
                 "address_zip",
                 "address_street",
                 "address_other_zip",
@@ -174468,6 +175746,7 @@
                 "lease_rent_provisional",
                 "lease_rent_basis",
                 "lease_fixed_term",
+                "lease_deposit_limit",
                 "phone_invalid",
                 "phone_format",
                 "email_invalid",
@@ -174501,6 +175780,7 @@
                 "gwr_ewid": "Unit without EWID",
                 "iban_check_digit": "Check digit of the IBAN wrong",
                 "iban_qr": "QR-IBAN entered as an ordinary account",
+                "lease_deposit_limit": "Deposit above the maximum",
                 "lease_fixed_term": "Fixed term over, no lease follows",
                 "lease_rent_basis": "Rent basis incomplete",
                 "lease_rent_missing": "Active lease without rent",
@@ -174508,6 +175788,10 @@
                 "locality_canton": "Canton does not match the postcode",
                 "locality_city": "Place does not match the postcode",
                 "locality_zip": "Postcode no longer valid",
+                "mandate_bank_holder": "Bank account of the mandate held in another name",
+                "mandate_bank_journal": "Bank journal of the mandate without a bank account",
+                "mandate_bank_missing": "Mandate without a bank account of its own",
+                "mandate_bank_unconfirmed": "Bank account of the mandate not confirmed yet",
                 "municipality_dissolved": "Municipality dissolved",
                 "ownership_form": "Form of ownership does not fit the owners",
                 "person_member": "Deceased, still a member",
@@ -174929,6 +176213,10 @@
                 "bank_unknown",
                 "iban_qr",
                 "iban_check_digit",
+                "mandate_bank_unconfirmed",
+                "mandate_bank_holder",
+                "mandate_bank_missing",
+                "mandate_bank_journal",
                 "address_zip",
                 "address_street",
                 "address_other_zip",
@@ -174972,6 +176260,7 @@
                 "lease_rent_provisional",
                 "lease_rent_basis",
                 "lease_fixed_term",
+                "lease_deposit_limit",
                 "phone_invalid",
                 "phone_format",
                 "email_invalid",
@@ -175005,6 +176294,7 @@
                 "gwr_ewid": "Unit without EWID",
                 "iban_check_digit": "Check digit of the IBAN wrong",
                 "iban_qr": "QR-IBAN entered as an ordinary account",
+                "lease_deposit_limit": "Deposit above the maximum",
                 "lease_fixed_term": "Fixed term over, no lease follows",
                 "lease_rent_basis": "Rent basis incomplete",
                 "lease_rent_missing": "Active lease without rent",
@@ -175012,6 +176302,10 @@
                 "locality_canton": "Canton does not match the postcode",
                 "locality_city": "Place does not match the postcode",
                 "locality_zip": "Postcode no longer valid",
+                "mandate_bank_holder": "Bank account of the mandate held in another name",
+                "mandate_bank_journal": "Bank journal of the mandate without a bank account",
+                "mandate_bank_missing": "Mandate without a bank account of its own",
+                "mandate_bank_unconfirmed": "Bank account of the mandate not confirmed yet",
                 "municipality_dissolved": "Municipality dissolved",
                 "ownership_form": "Form of ownership does not fit the owners",
                 "person_member": "Deceased, still a member",
@@ -175433,6 +176727,10 @@
                 "bank_unknown",
                 "iban_qr",
                 "iban_check_digit",
+                "mandate_bank_unconfirmed",
+                "mandate_bank_holder",
+                "mandate_bank_missing",
+                "mandate_bank_journal",
                 "address_zip",
                 "address_street",
                 "address_other_zip",
@@ -175476,6 +176774,7 @@
                 "lease_rent_provisional",
                 "lease_rent_basis",
                 "lease_fixed_term",
+                "lease_deposit_limit",
                 "phone_invalid",
                 "phone_format",
                 "email_invalid",
@@ -175509,6 +176808,7 @@
                 "gwr_ewid": "Unit without EWID",
                 "iban_check_digit": "Check digit of the IBAN wrong",
                 "iban_qr": "QR-IBAN entered as an ordinary account",
+                "lease_deposit_limit": "Deposit above the maximum",
                 "lease_fixed_term": "Fixed term over, no lease follows",
                 "lease_rent_basis": "Rent basis incomplete",
                 "lease_rent_missing": "Active lease without rent",
@@ -175516,6 +176816,10 @@
                 "locality_canton": "Canton does not match the postcode",
                 "locality_city": "Place does not match the postcode",
                 "locality_zip": "Postcode no longer valid",
+                "mandate_bank_holder": "Bank account of the mandate held in another name",
+                "mandate_bank_journal": "Bank journal of the mandate without a bank account",
+                "mandate_bank_missing": "Mandate without a bank account of its own",
+                "mandate_bank_unconfirmed": "Bank account of the mandate not confirmed yet",
                 "municipality_dissolved": "Municipality dissolved",
                 "ownership_form": "Form of ownership does not fit the owners",
                 "person_member": "Deceased, still a member",
@@ -194178,6 +195482,18 @@
               "type": "string",
               "x-atrion-resource": "res.partner"
              },
+             "date_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+             },
              "id": {
               "description": "Id of an existing party; leave out to create one.",
               "format": "uuid",
@@ -194201,9 +195517,16 @@
                  "x-atrion-resource": "res.partner"
                 },
                 "date_start": {
-                 "description": "Member from; default today.",
-                 "format": "date",
-                 "type": "string"
+                 "anyOf": [
+                  {
+                   "format": "date",
+                   "type": "string"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Member from; default today, null: nobody knows since when."
                 },
                 "role": {
                  "anyOf": [
@@ -195903,6 +197226,18 @@
                 "type": "string",
                 "x-atrion-resource": "res.partner"
                },
+               "date_start": {
+                "anyOf": [
+                 {
+                  "format": "date",
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day."
+               },
                "id": {
                 "description": "Id of an existing party; leave out to create one.",
                 "format": "uuid",
@@ -195926,9 +197261,16 @@
                    "x-atrion-resource": "res.partner"
                   },
                   "date_start": {
-                   "description": "Member from; default today.",
-                   "format": "date",
-                   "type": "string"
+                   "anyOf": [
+                    {
+                     "format": "date",
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "description": "Member from; default today, null: nobody knows since when."
                   },
                   "role": {
                    "anyOf": [
@@ -197431,6 +198773,18 @@
               "description": "Name; proposed from type, rooms, floor and position when left out.",
               "title": "Name"
              },
+             "note": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Internal note; never in the lease or in a letter.",
+              "title": "Note"
+             },
              "number": {
               "anyOf": [
                {
@@ -197791,6 +199145,7 @@
              "oto_id",
              "value_quota",
              "lease_note",
+             "note",
              "vacancy_reason",
              "occupancy_state",
              "vacant_since",
@@ -198480,6 +199835,11 @@
          "name": {
           "description": "Name; proposed from type, rooms, floor and position when left out.",
           "title": "Name",
+          "type": "string"
+         },
+         "note": {
+          "description": "Internal note; never in the lease or in a letter.",
+          "title": "Note",
           "type": "string"
          },
          "number": {
@@ -199417,6 +200777,18 @@
            "description": "Name; proposed from type, rooms, floor and position when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "number": {
            "anyOf": [
             {
@@ -199777,6 +201149,7 @@
           "oto_id",
           "value_quota",
           "lease_note",
+          "note",
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",
@@ -200542,6 +201915,18 @@
            "description": "Name; proposed from type, rooms, floor and position when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "number": {
            "anyOf": [
             {
@@ -200902,6 +202287,7 @@
           "oto_id",
           "value_quota",
           "lease_note",
+          "note",
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",
@@ -201575,6 +202961,11 @@
          "name": {
           "description": "Name; proposed from type, rooms, floor and position when left out.",
           "title": "Name",
+          "type": "string"
+         },
+         "note": {
+          "description": "Internal note; never in the lease or in a letter.",
+          "title": "Note",
           "type": "string"
          },
          "number": {
@@ -202455,6 +203846,18 @@
              "description": "Name; proposed from type, rooms, floor and position when left out.",
              "title": "Name"
             },
+            "note": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Internal note; never in the lease or in a letter.",
+             "title": "Note"
+            },
             "number": {
              "anyOf": [
               {
@@ -202815,6 +204218,7 @@
             "oto_id",
             "value_quota",
             "lease_note",
+            "note",
             "vacancy_reason",
             "occupancy_state",
             "vacant_since",
@@ -203632,6 +205036,18 @@
            "description": "Name; proposed from type, rooms, floor and position when left out.",
            "title": "Name"
           },
+          "note": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Internal note; never in the lease or in a letter.",
+           "title": "Note"
+          },
           "number": {
            "anyOf": [
             {
@@ -203992,6 +205408,7 @@
           "oto_id",
           "value_quota",
           "lease_note",
+          "note",
           "vacancy_reason",
           "occupancy_state",
           "vacant_since",

@@ -29,7 +29,7 @@ Creates a lease deposit. With dry_run it only checks and returns all errors.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `account_number` | string |  | IBAN or account number; an IBAN is checked. |
-| `amount_agreed` | number | yes | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused. Share certificates do not count. |
+| `amount_agreed` | number | yes | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count. |
 | `amount_paid` | number |  | Amount provided so far in CHF, at most the agreed one. Give a new payment with lease_deposit.pay. |
 | `covered_leases` | List of Value: id or code |  | Leases linked to this one that the deposit covers too, e.g. that of the parking space: their ids. |
 | `date_paid` | date |  | Day of the last payment, or of the guarantee. Give a new payment with lease_deposit.pay. |
@@ -39,5 +39,6 @@ Creates a lease deposit. With dry_run it only checks and returns all errors.
 | `institution` | Value: id or code |  | Bank or insurance, a party: its id. |
 | `lease` | Value: id or code | yes | Lease: its id. The deposit stands at the main lease, never at a lease linked to it. |
 | `note` | string |  | Internal note. |
+| `over_limit_reason` | string |  | Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement. |
 | `policy_number` | string |  | Number of the policy or the guarantee. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | yes | Kind: cash, account (deposit account), guarantee (bank guarantee), insurance (deposit insurance) or share (share certificate of a housing cooperative: capital of the cooperative, no security). Money or securities belong at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |

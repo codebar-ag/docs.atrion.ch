@@ -50,6 +50,7 @@ Legt eine Bürgschaft eines Mietvertrags an. Mit dry_run wird nur geprüft, und 
 | `guarantor.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `guarantor.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `guarantor.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `guarantor.party.date_start` | date oder null |  | Bei der Art Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `guarantor.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `guarantor.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `guarantor.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |

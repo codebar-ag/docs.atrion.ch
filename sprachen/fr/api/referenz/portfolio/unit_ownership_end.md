@@ -49,6 +49,7 @@ Change le propriétaire d'un objet en propriété par étages : termine la propr
 | `successor.owner.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `successor.owner.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `successor.owner.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `successor.owner.party.date_start` | date ou null |  | Pour le type personne ou entreprise : le jour dès lequel elle est son propre membre ; null, aussi la valeur par défaut : personne ne le sait, cela vaut pour tous les jours. |
 | `successor.owner.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `successor.owner.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `successor.owner.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |

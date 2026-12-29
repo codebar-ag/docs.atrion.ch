@@ -31,7 +31,7 @@ Erfasst einen Mietvertrag in einem Durchgang: ein Vertrag je Objekt, verknüpft 
 | `activate` | boolean |  | Die Mietverträge sofort aktivieren; false: sie bleiben im Entwurf. |
 | `deposit` | object |  | Die Kaution, mit den Feldern von lease_deposit.create; eine neue braucht type und amount_agreed. Sie steht beim ersten Vertrag; hat dieser schon eine nicht freigegebene, wird sie geändert, und was weggelassen ist, bleibt, wie es ist. |
 | `deposit.account_number` | string |  | IBAN oder Kontonummer; eine IBAN wird geprüft. |
-| `deposit.amount_agreed` | number |  | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. Anteilscheine zählen nicht mit. |
+| `deposit.amount_agreed` | number |  | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnraum betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird ohne over_limit_reason abgelehnt. Anteilscheine zählen nicht mit. |
 | `deposit.amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `deposit.covers_linked` | boolean |  | Ob sie auch die anderen hier angegebenen Verträge abdeckt; Standard true bei einer neuen Kaution. |
 | `deposit.date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
@@ -40,6 +40,7 @@ Erfasst einen Mietvertrag in einem Durchgang: ein Vertrag je Objekt, verknüpft 
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `deposit.institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |
 | `deposit.note` | string |  | Interne Notiz. |
+| `deposit.over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert, und die Datenprüfungen nennen sie; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
 | `deposit.policy_number` | string |  | Nummer der Police oder der Garantie. |
 | `deposit.reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: amount_agreed, amount_paid, date_paid, type. Gespeichert nur, wenn sich eines davon ändert. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
@@ -64,6 +65,7 @@ Erfasst einen Mietvertrag in einem Durchgang: ein Vertrag je Objekt, verknüpft 
 | `tenant.party.allow_duplicate` | boolean |  | Auch anlegen, wenn eine Gemeinschaft mit denselben Mitgliedern besteht. |
 | `tenant.party.community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art einer neuen Gemeinschaft: Id oder Code. |
 | `tenant.party.contact` | Wert: Id oder Code |  | Für die Art Person oder Firma: der bestehende Kontakt. |
+| `tenant.party.date_start` | date oder null |  | Bei der Art Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `tenant.party.id` | uuid |  | Id einer bestehenden Partei; weglassen, um eine anzulegen. |
 | `tenant.party.lang` | string |  | Korrespondenzsprache, z. B. de_CH. |
 | `tenant.party.members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |

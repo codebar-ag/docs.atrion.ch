@@ -37,7 +37,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di comunione: id o codice di atrion.master.community.type; solo per il tipo comunione. |
 | `contact` | uuid |  | Per il tipo persona o azienda: il contatto esistente. Senza di esso viene creato un nuovo contatto da name. |
 | `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `date_start` | date |  | Per persona o azienda: membro dal; predefinito oggi. |
+| `date_start` | date o null |  | Per una persona o un'azienda: il giorno dal quale è il proprio membro; null, anche il valore predefinito: nessuno lo sa, vale per ogni giorno. |
 | `decedent` | Valore: id o codice |  | Per una comunione ereditaria: la persona defunta (contatto); la comunione prende il suo nome. |
 | `email` | string |  | Indirizzo e-mail principale del contatto dell'indirizzo, salvato in minuscolo; gli altri in communications. |
 | `house_number` | string |  | Civico |

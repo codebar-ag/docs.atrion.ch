@@ -37,7 +37,7 @@ Creates a party. With dry_run it only checks and returns all errors.
 | `community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
 | `contact` | uuid |  | For type individual or company: the existing contact. Without it a new contact is created from name. |
 | `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
-| `date_start` | date |  | For individual or company: member from; default today. |
+| `date_start` | date or null |  | For individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day. |
 | `decedent` | Value: id or code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
 | `email` | string |  | Main email address of the address contact, stored in lower case; further ones in communications. |
 | `house_number` | string |  | House |

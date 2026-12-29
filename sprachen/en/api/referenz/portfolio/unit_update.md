@@ -45,6 +45,7 @@ Changes fields of a unit. Fields left out stay as they are.
 | `lease_name` | string |  | Name in the lease; default the name. |
 | `lease_note` | string |  | What else the lease names. |
 | `name` | string |  | Name; proposed from type, rooms, floor and position when left out. |
+| `note` | string |  | Internal note; never in the lease or in a letter. |
 | `number` | string |  | Unit number, unique in the property, e.g. 101; the next free number when left out. |
 | `oto_id` | string |  | Id of the fibre outlet (OTO): the open external number of kind fibre_oto; setting it adds or changes that number. |
 | `physical_number` | string |  | Physical dwelling number (GWR). |

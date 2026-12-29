@@ -51,6 +51,7 @@ Creates an owner of a unit. With dry_run it only checks and returns all errors.
 | `owner.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `owner.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `owner.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
+| `owner.party.date_start` | date or null |  | For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day. |
 | `owner.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `owner.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `owner.party.members` | List of object |  | Members of a new community. |

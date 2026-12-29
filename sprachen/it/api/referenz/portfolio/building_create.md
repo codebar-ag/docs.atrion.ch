@@ -42,6 +42,7 @@ Crea un edificio. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `insurance_value` | number |  | Valore d'assicurazione dell'edificio nella valuta del mandato. |
 | `insurance_value_date` | date |  | Giorno dal quale vale il valore d'assicurazione. |
 | `name` | string |  | Nome dell'edificio; se omesso, «via numero». |
+| `note` | string |  | Osservazione interna; mai nel contratto né in una lettera. |
 | `property` | Valore: id o codice | sì | Immobile a cui appartiene l'edificio: il suo id. Cambia solo finché l'immobile è in bozza. |
 | `street` | string |  | Via; se omessa, quella dell'immobile. |
 | `volume_m3` | number |  | Volume in m³ (SIA 416). |

@@ -29,7 +29,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. Une fois le mandat actif, elle ne change qu'avec un motif. |
+| `date_start` | date |  | Début de la gestion ; par défaut aujourd'hui. Une fois le mandat actif, elle ne change qu'avec un motif. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
@@ -52,6 +52,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `legal_owner.party.allow_duplicate` | boolean |  | Créer même si une communauté ayant les mêmes membres existe. |
 | `legal_owner.party.community_type` | Valeur : id ou code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Type d'une nouvelle communauté : id ou code. |
 | `legal_owner.party.contact` | Valeur : id ou code |  | Pour le type personne ou entreprise : le contact existant. |
+| `legal_owner.party.date_start` | date ou null |  | Pour le type personne ou entreprise : le jour dès lequel elle est son propre membre ; null, aussi la valeur par défaut : personne ne le sait, cela vaut pour tous les jours. |
 | `legal_owner.party.id` | uuid |  | Id d'une partie existante ; à omettre pour en créer une. |
 | `legal_owner.party.lang` | string |  | Langue de correspondance, p. ex. de_CH. |
 | `legal_owner.party.members` | Liste de object |  | Membres d'une nouvelle communauté. |

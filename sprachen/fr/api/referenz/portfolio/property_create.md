@@ -31,7 +31,7 @@ Crée un immeuble. Avec dry_run, la requête vérifie seulement et renvoie toute
 | `buildings` | Liste de object |  | Bâtiments du nouvel immeuble, chacun comme building.create sans property ; les champs d'adresse omis viennent de l'immeuble. Sans bâtiments, un bâtiment avec l'adresse de l'immeuble est créé. |
 | `city` | string | oui | Localité ; pour la Suisse, la localité officielle du NPA. |
 | `country` | Valeur : id ou code |  | Pays : id ou code ISO ; par défaut la Suisse. |
-| `date_start` | date |  | Début de la gérance ; par défaut aujourd'hui. |
+| `date_start` | date |  | Début de la gestion ; par défaut aujourd'hui. |
 | `egrid` | string |  | Identificateur fédéral de l'immeuble au registre foncier (EGRID) : CH et 12 chiffres ; unique. |
 | `house_number` | string |  | Numéro de maison. |
 | `house_number_suffix` | string |  | Complément du numéro, p. ex. a dans 12a. |

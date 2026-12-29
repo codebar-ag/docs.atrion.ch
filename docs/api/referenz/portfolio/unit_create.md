@@ -44,6 +44,7 @@ Legt ein Objekt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `lease_name` | string |  | Name im Mietvertrag; Standard der Name. |
 | `lease_note` | string |  | Was der Mietvertrag sonst noch nennt. |
 | `name` | string |  | Name; fehlt er, wird er aus Art, Zimmern, Stockwerk und Lage vorgeschlagen. |
+| `note` | string |  | Interne Bemerkung; nie im Mietvertrag oder in einem Brief. |
 | `number` | string |  | Objektnummer, eindeutig in der Liegenschaft, z. B. 101; fehlt sie, die nächste freie Nummer. |
 | `oto_id` | string |  | Id der Glasfaserdose (OTO): die offene externe Nummer der Art fibre_oto; setzen legt diese Nummer an oder ändert sie. |
 | `physical_number` | string |  | Physische Wohnungsnummer (GWR). |

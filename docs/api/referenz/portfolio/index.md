@@ -16,7 +16,7 @@ Liegenschaften, Gebäude und Objekte mit Belegung und Eigentum, dazu der Abgleic
 [**property_archive** `POST /properties/{id}/archive` Archiviert eine Liegenschaft.](property_archive.md)
 [**property_delete_mistake** `POST /properties/{id}/delete_mistake` Löscht eine irrtümlich erfasste Liegenschaft endgültig: nur einen Entwurf ohne Buchungen, samt Gebäuden, Objekten, Eigentümern und Kostenstelle.](property_delete_mistake.md)
 [**property_end** `POST /properties/{id}/end` Beendet eine Liegenschaft im Entwurf oder aktiv an einem Tag, mit einem Grund: Ihre Belegung und ihr Eigentum enden am selben Tag.](property_end.md)
-[**property_reactivate** `POST /properties/{id}/reactivate` Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist: Sie ist im Entwurf oder aktiv wie vorher, mit Eigentum, Belegung und Soll-Mietzinsen, und die abgegebenen Mietverträge laufen weiter wie vorher.](property_reactivate.md)
+[**property_reactivate** `POST /properties/{id}/reactivate` Nimmt das Ende einer Liegenschaft zurück, die nicht archiviert ist: Sie ist im Entwurf oder aktiv wie vorher, mit Eigentum, Belegung und Soll-Mietzinsen, und die übergebenen Mietverträge laufen weiter wie vorher.](property_reactivate.md)
 [**property_request_activation** `POST /properties/{id}/request_activation` Bittet die für ihre Teams verantwortlichen Administratoren, sonst alle, eine Liegenschaft im Entwurf zu prüfen und zu aktivieren: je eine Aufgabe.](property_request_activation.md)
 [**property_vat_share** `POST /properties/{id}/vat_share` Optierter Anteil einer Liegenschaft an einem Stichtag für die Vorsteuer, nach Fläche und nach Nettomiete.](property_vat_share.md)
 [**building_search** `GET /buildings` Sucht Gebäude nach Filter, Freitext und Sortierung.](building_search.md)

@@ -42,6 +42,7 @@ Crée un bâtiment. Avec dry_run, la requête vérifie seulement et renvoie tout
 | `insurance_value` | number |  | Valeur d'assurance du bâtiment dans la monnaie du mandat. |
 | `insurance_value_date` | date |  | Jour à partir duquel la valeur d'assurance s'applique. |
 | `name` | string |  | Nom du bâtiment ; s'il est omis, « rue numéro ». |
+| `note` | string |  | Remarque interne ; jamais dans le bail ni dans une lettre. |
 | `property` | Valeur : id ou code | oui | Immeuble auquel appartient le bâtiment : son id. Ne change que tant que l'immeuble est en brouillon. |
 | `street` | string |  | Rue ; si elle est omise, celle de l'immeuble. |
 | `volume_m3` | number |  | Volume en m³ (SIA 416). |

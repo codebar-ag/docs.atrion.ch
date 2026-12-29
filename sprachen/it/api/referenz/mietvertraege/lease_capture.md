@@ -31,7 +31,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `activate` | boolean |  | Attivare subito i contratti; false: restano in bozza. |
 | `deposit` | object |  | La garanzia locativa, con i campi di lease_deposit.create; una nuova richiede type e amount_agreed. Si trova sul primo contratto; se questo ne ha già una non liberata, viene modificata e ciò che è omesso resta invariato. |
 | `deposit.account_number` | string |  | IBAN o numero di conto; un IBAN viene verificato. |
-| `deposit.amount_agreed` | number |  | Importo concordato in CHF, maggiore di 0. Per i locali d'abitazione tutte le garanzie non ancora liberate ammontano insieme al massimo a tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); un importo maggiore viene rifiutato. Le quote sociali non contano. |
+| `deposit.amount_agreed` | number |  | Importo concordato in CHF, maggiore di 0. Per un'abitazione tutte le garanzie non ancora liberate sono insieme al massimo tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); di più viene rifiutato senza over_limit_reason. Le quote sociali non contano. |
 | `deposit.amount_paid` | number |  | Importo versato finora in CHF, al massimo quello concordato. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Se copre anche gli altri contratti indicati qui; predefinito true per una nuova garanzia. |
 | `deposit.date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia. Registrare un nuovo pagamento con lease_deposit.pay. |
@@ -40,6 +40,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `deposit.institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
 | `deposit.note` | string |  | Nota interna. |
+| `deposit.over_limit_reason` | string |  | Perché la garanzia di un'abitazione supera il massimo, ad es. per un accordo precedente o ripresa con l'immobile. Con il motivo una tale garanzia si salva e i controlli dei dati la indicano; ogni garanzia aggiunta o modificata oltre il massimo richiede il proprio. Mai per un nuovo accordo. |
 | `deposit.policy_number` | string |  | Numero della polizza o della garanzia. |
 | `deposit.reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: amount_agreed, amount_paid, date_paid, type. Conservato solo se uno di essi cambia. |
 | `deposit.type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |
@@ -64,6 +65,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `tenant.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `tenant.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `tenant.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `tenant.party.date_start` | date o null |  | Per il tipo persona o azienda: il giorno dal quale è il proprio membro; null, anche il valore predefinito: nessuno lo sa, vale per ogni giorno. |
 | `tenant.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `tenant.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `tenant.party.members` | Elenco di object |  | Membri di una nuova comunione. |

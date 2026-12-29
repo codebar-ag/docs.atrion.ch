@@ -37,7 +37,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
 | `contact` | uuid |  | Für die Art Person oder Firma: der bestehende Kontakt. Ohne ihn wird aus name ein neuer Kontakt angelegt. |
 | `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
-| `date_start` | date |  | Für Person oder Firma: Mitglied ab; Standard heute. |
+| `date_start` | date oder null |  | Bei Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
 | `email` | string |  | Haupt-E-Mail-Adresse des Adresskontakts, in Kleinbuchstaben gespeichert; weitere unter communications. |
 | `house_number` | string |  | Haus |

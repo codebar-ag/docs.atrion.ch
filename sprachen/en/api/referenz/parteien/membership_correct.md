@@ -30,7 +30,7 @@ Corrects dates, share or role of a membership afterwards, with a required note.
 |---|---|---|---|
 | `correction_note` | string | yes | Why the data is corrected. |
 | `date_end` | date or null |  | Corrected end; null makes it current again. |
-| `date_start` | date |  | Corrected start. |
+| `date_start` | date or null |  | Corrected start; null: nobody knows since when. |
 | `end_reason` | Value: id or code (`sale`, `death`, `divorce`, `left`, `other`) or null |  | Corrected end reason. |
 | `role` | Value: id or code (`owner`, `co_owner`, `spouse`, `partner`, `heir`, `flatmate`, `business_partner`, `member`) |  | Corrected role: id or code of atrion.master.membership.role. |
 | `share` | object or null |  | Corrected share as a fraction; null removes it. |

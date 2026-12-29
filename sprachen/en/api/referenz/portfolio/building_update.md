@@ -43,6 +43,7 @@ Changes fields of a building. Fields left out stay as they are.
 | `insurance_value` | number |  | Building insurance value in the currency of the mandate. |
 | `insurance_value_date` | date |  | Day the insurance value applies from. |
 | `name` | string |  | Name of the building; «street number» when left out. |
+| `note` | string |  | Internal note; never in the lease or in a letter. |
 | `property` | Value: id or code |  | Property the building belongs to: its id. Moves only while the property is in draft. |
 | `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: city, country, egid, house_number, house_number_suffix, property, street, zip. Kept only with a change of one of them. |
 | `street` | string |  | Street; from the property when left out. |

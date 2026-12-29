@@ -28,8 +28,8 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `date_end` | date |  | Fine dell'amministrazione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator. In seguito solo tramite mandate.terminate. |
-| `date_start` | date |  | Inizio dell'amministrazione; predefinito oggi. Quando il mandato è attivo, cambia solo con un motivo. |
+| `date_end` | date |  | Fine della gestione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator. In seguito solo tramite mandate.terminate. |
+| `date_start` | date |  | Inizio della gestione; predefinito oggi. Quando il mandato è attivo, cambia solo con un motivo. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
@@ -52,6 +52,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `legal_owner.party.allow_duplicate` | boolean |  | Creare anche se esiste una comunione con gli stessi membri. |
 | `legal_owner.party.community_type` | Valore: id o codice (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Tipo di una nuova comunione: id o codice. |
 | `legal_owner.party.contact` | Valore: id o codice |  | Per il tipo persona o azienda: il contatto esistente. |
+| `legal_owner.party.date_start` | date o null |  | Per il tipo persona o azienda: il giorno dal quale è il proprio membro; null, anche il valore predefinito: nessuno lo sa, vale per ogni giorno. |
 | `legal_owner.party.id` | uuid |  | Id di una parte esistente; da omettere per crearne una. |
 | `legal_owner.party.lang` | string |  | Lingua di corrispondenza, p. es. de_CH. |
 | `legal_owner.party.members` | Elenco di object |  | Membri di una nuova comunione. |

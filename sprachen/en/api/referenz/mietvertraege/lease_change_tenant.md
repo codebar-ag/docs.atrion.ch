@@ -50,6 +50,7 @@ The active lease passes to another tenant party from a day on, e.g. from a coupl
 | `tenant.party.allow_duplicate` | boolean |  | Create even if a community with the same members exists. |
 | `tenant.party.community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of a new community: id or code. |
 | `tenant.party.contact` | Value: id or code |  | For type individual or company: the existing contact. |
+| `tenant.party.date_start` | date or null |  | For type individual or company: the day from which it is its own member; null, also the default: nobody knows, it holds for every day. |
 | `tenant.party.id` | uuid |  | Id of an existing party; leave out to create one. |
 | `tenant.party.lang` | string |  | Correspondence language, e.g. de_CH. |
 | `tenant.party.members` | List of object |  | Members of a new community. |

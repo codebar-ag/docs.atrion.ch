@@ -42,6 +42,7 @@ Legt ein Gebäude an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `insurance_value` | number |  | Gebäudeversicherungswert in der Währung des Mandats. |
 | `insurance_value_date` | date |  | Tag, ab dem der Versicherungswert gilt. |
 | `name` | string |  | Name des Gebäudes; fehlt er, «Strasse Nummer». |
+| `note` | string |  | Interne Bemerkung; nie im Mietvertrag oder in einem Brief. |
 | `property` | Wert: Id oder Code | ja | Liegenschaft, zu der das Gebäude gehört: ihre Id. Wechselt nur, solange die Liegenschaft im Entwurf ist. |
 | `street` | string |  | Strasse; fehlt sie, von der Liegenschaft. |
 | `volume_m3` | number |  | Volumen in m³ (SIA 416). |

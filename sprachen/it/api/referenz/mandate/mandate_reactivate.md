@@ -8,7 +8,7 @@ description: "atrion API mandate_reactivate (POST /mandates/{id}/reactivate): Ri
 
 `POST /api/atrion/v1/mandates/{id}/reactivate`
 
-Ritira una disdetta, o riporta attivo un mandato archiviato. Tornano anche gli immobili terminati con esso (end_properties), con i contratti ceduti. Solo atrion Administrator.
+Ritira una disdetta, o riporta attivo un mandato archiviato. Tornano anche gli immobili terminati con esso (end_properties), con i contratti consegnati. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|

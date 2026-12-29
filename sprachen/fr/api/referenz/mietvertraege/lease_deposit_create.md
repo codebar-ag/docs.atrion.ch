@@ -29,7 +29,7 @@ Crée une garantie de loyer. Avec dry_run, la requête vérifie seulement et ren
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `account_number` | string |  | IBAN ou numéro de compte ; un IBAN est vérifié. |
-| `amount_agreed` | number | oui | Montant convenu en CHF, supérieur à 0. Pour les habitations, toutes les garanties non encore libérées s'élèvent ensemble à trois loyers bruts au plus des baux couverts (art. 257e al. 2 CO) ; un montant supérieur est refusé. Les parts sociales ne comptent pas. |
+| `amount_agreed` | number | oui | Montant convenu en CHF, supérieur à 0. Pour un logement, toutes les garanties non encore libérées font ensemble au plus trois loyers bruts des baux couverts (art. 257e al. 2 CO) ; davantage est refusé sans over_limit_reason. Les parts sociales ne comptent pas. |
 | `amount_paid` | number |  | Montant fourni jusqu'ici en CHF, au plus le montant convenu. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `covered_leases` | Liste de Valeur : id ou code |  | Baux liés à celui-ci que la garantie couvre aussi, p. ex. celui de la place de parc : leurs ids. |
 | `date_paid` | date |  | Jour du dernier paiement ou de la garantie. Saisir un nouveau paiement avec lease_deposit.pay. |
@@ -39,5 +39,6 @@ Crée une garantie de loyer. Avec dry_run, la requête vérifie seulement et ren
 | `institution` | Valeur : id ou code |  | Banque ou assurance, une partie : son id. |
 | `lease` | Valeur : id ou code | oui | Bail : son id. La garantie se trouve sur le bail principal, jamais sur un bail qui lui est lié. |
 | `note` | string |  | Note interne. |
+| `over_limit_reason` | string |  | Pourquoi la garantie d'un logement dépasse le maximum, p. ex. en vertu d'un accord antérieur ou reprise avec l'immeuble. Avec ce motif, une telle garantie est enregistrée et les contrôles de données la nomment ; chaque garantie ajoutée ou modifiée au-dessus du maximum a besoin du sien. Jamais pour un nouvel accord. |
 | `policy_number` | string |  | Numéro de la police ou de la garantie. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | oui | Type : cash (espèces), account (compte de garantie), guarantee (garantie bancaire), insurance (assurance de garantie) ou share (part sociale d'une coopérative d'habitation : capital de la coopérative, pas une sûreté). L'argent ou les papiers-valeurs doivent être déposés auprès d'une banque au nom du locataire (art. 257e al. 1 CO), aussi une garantie en espèces. |

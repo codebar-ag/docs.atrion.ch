@@ -44,6 +44,7 @@ Crée un objet. Avec dry_run, la requête vérifie seulement et renvoie toutes l
 | `lease_name` | string |  | Nom dans le bail ; par défaut le nom. |
 | `lease_note` | string |  | Ce que le bail mentionne encore. |
 | `name` | string |  | Nom ; s'il est omis, proposé à partir du type, des pièces, de l'étage et de la position. |
+| `note` | string |  | Remarque interne ; jamais dans le bail ni dans une lettre. |
 | `number` | string |  | Numéro d'objet, unique dans l'immeuble, p. ex. 101 ; s'il est omis, le prochain numéro libre. |
 | `oto_id` | string |  | Id de la prise fibre optique (OTO) : le numéro externe ouvert du type fibre_oto ; le définir ajoute ou modifie ce numéro. |
 | `physical_number` | string |  | Numéro physique du logement (RegBL). |

@@ -29,7 +29,7 @@ Legt eine Mitgliedschaft an. Mit dry_run wird nur geprüft, und alle Fehler komm
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `contact` | Wert: Id oder Code | ja | Mitglied |
-| `date_start` | date |  | Mitglied ab |
+| `date_start` | date |  | Mitglied ab; Standard heute, null: Niemand weiss, seit wann. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |

@@ -44,6 +44,7 @@ Crea un oggetto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `lease_name` | string |  | Nome nel contratto di locazione; per default il nome. |
 | `lease_note` | string |  | Cos'altro indica il contratto di locazione. |
 | `name` | string |  | Nome; se omesso, proposto da tipo, locali, piano e posizione. |
+| `note` | string |  | Osservazione interna; mai nel contratto né in una lettera. |
 | `number` | string |  | Numero dell'oggetto, univoco nell'immobile, p. es. 101; se omesso, il prossimo numero libero. |
 | `oto_id` | string |  | Id della presa in fibra ottica (OTO): il numero esterno aperto del tipo fibre_oto; impostarlo aggiunge o modifica quel numero. |
 | `physical_number` | string |  | Numero fisico dell'abitazione (REA). |
