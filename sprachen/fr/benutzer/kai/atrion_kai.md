@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 4373e9af
+quelle: 65ef1558
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 

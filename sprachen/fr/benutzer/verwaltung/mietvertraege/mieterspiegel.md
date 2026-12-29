@@ -26,7 +26,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Remarques
 
-- Un objet où habite son propriétaire porte le statut **Habité par le propriétaire** et ne compte pas comme vacant.
+- Un objet où habite son propriétaire porte le statut **Habité par le propriétaire** et ne compte pas comme vacant. Il en va de même pour **Usage propre** : le propriétaire utilise l'objet lui-même sans y habiter. Un filtre du même nom affiche chacun des deux.
 - Si vous remettez la gestion d'un immeuble, l'objet reste loué jusqu'au dernier jour, sans résiliation. Ensuite, il ne compte pas comme vacant, car vous ne le gérez plus.
 - L'icône à droite dans l'en-tête de la liste affiche la surface, l'écart avec le [loyer théorique](../bestand/soll-mietzins.md), le prix par m² et par an et le taux de référence. Le filtre **Sous le loyer théorique** montre où vous demandez moins.
 - Pour Excel, sélectionnez les lignes, puis **Actions › Exporter**.

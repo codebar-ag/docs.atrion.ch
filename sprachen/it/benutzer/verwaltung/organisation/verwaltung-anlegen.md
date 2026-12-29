@@ -28,4 +28,4 @@ Le persone con il ruolo **atrion Administrator**.
 
 - Le importazioni e l'interfaccia per programmi hanno bisogno del **Codice**, ad esempio per creare un mandato. Tienilo breve e non modificarlo in seguito. Il numero iniziale si imposta in **Amministrazione › Impostazioni**.
 - Inserisci il nome in tedesco, francese e italiano nella scheda **Traduzioni**.
-- Archivia un'amministrazione che non esiste più. I suoi mandati la mantengono.
+- Archivia un'amministrazione che non esiste più. È possibile solo quando non gestisce più alcun mandato; altrimenti atrion indica i mandati. Un mandato disdetto conta fino al suo ultimo giorno. I mandati terminati mantengono la loro amministrazione.

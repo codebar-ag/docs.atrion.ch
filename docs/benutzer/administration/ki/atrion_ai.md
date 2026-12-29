@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und Kosten und Token-Verbrauch jedes Aufrufs sehen."
 ---
 
@@ -37,7 +37,7 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 
 **OCR-Modell.** Ein Modell, das Scans und Fotos liest, zum Beispiel Mistral Document AI, trägst du beim Provider unter **OCR-Modell** ein. Benutzt wird es, sobald du den Provider unter **KI › Verwendungen** für **Scans und Fotos lesen** wählst.
 
-**Einen Provider prüfen.** Klicke beim Provider **Prüfen**. Der Reiter **Prüfen** sagt in einem Satz, was los ist und was du tust; darunter steht unter **Antwort des Providers**, was er selbst geschrieben hat, meist auf Englisch.
+**Einen Provider prüfen.** Klicke beim Provider **Prüfen**. Der Reiter **Prüfen** sagt in einem Satz, was los ist und was du tust; darunter steht unter **Antwort des Providers**, was er selbst geschrieben hat, meist auf Englisch. Ersetzt oder entfernst du den Schlüssel, löscht atrion das Ergebnis der letzten Prüfung: Prüfe den Provider danach neu.
 
 ![Reiter Prüfen mit der Antwort des Providers](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
@@ -63,12 +63,13 @@ Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Provid
 
 Bei jeder Verwendung legst du fest, wie viel sie pro Tag höchstens braucht, für Programme und für atrion selbst: **Aufrufe pro Tag** (Standard 1000; 0 heisst keine Aufrufe) und **Token pro Tag** (Standard 20 Millionen), bei **Scans und Fotos lesen** stattdessen **Seiten pro Tag** (Standard 2000). Bei Token und Seiten heisst 0 keine Grenze. Es gilt der Tag in der Schweiz; ist eine Grenze erreicht, fragt atrion erst am nächsten Tag wieder. Fragt atrion selbst, steht der Aufruf im **Token-Verbrauch** mit Token und Dauer, ohne Frage und Antwort.
 
-Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion drei Fälle:
+Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion vier Fälle:
 
 | Grund | Was los ist | Was du tust |
 |---|---|---|
 | **Provider lehnt seinen Schlüssel ab** | Der Provider antwortet, nimmt den Schlüssel aber nicht an, zum Beispiel weil er abgelaufen ist. Der Provider steht auf **Schlüssel abgelehnt**. | Unter **KI › Provider** einen neuen Schlüssel setzen und den Provider prüfen. |
-| **Provider noch nicht geprüft** | Der Provider wurde nie geprüft. | Unter **KI › Provider** den Provider prüfen. |
+| **Kein Schlüssel** | Beim Provider ist kein Schlüssel hinterlegt. | Unter **KI › Provider** einen Schlüssel setzen und den Provider prüfen. |
+| **Provider noch nicht geprüft** | Der Provider wurde noch nie geprüft, oder seine Adresse oder sein Schlüssel hat seither geändert. | Unter **KI › Provider** den Provider prüfen. |
 | **Provider nicht erreichbar** | atrion erreicht den Provider nicht. | Unter **KI › Provider** die Adresse des Providers prüfen. |
 
 Hat eine Verwendung keinen eigenen Provider und funktioniert keiner, zeigt sie den Grund des ersten aktiven Providers, der ihre Daten bekommen darf. **Kein Provider** heisst, dass kein Provider aktiv ist. Ein Programm wie der atrion Importer bekommt für eine Verwendung, die nicht bereit ist, statt einer Antwort den Grund und einen Satz, was in atrion zu tun ist, in seiner Sprache. Wo atrion selbst fragt, gilt nur der Provider, den du für diese Verwendung gewählt hast: Ohne ihn zeigt sie **Kein Provider**, auch wenn andere Provider aktiv sind.

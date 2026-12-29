@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "atrion Documents: file the documents of your mandates, find them everywhere and generate PDFs from your own templates."
 ---
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "Die App atrion API: Programme über REST und KI-Assistenten wie Claude oder ChatGPT über MCP sicher an atrion anbinden."
 ---
 
@@ -43,7 +43,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 
 Technische Details stehen in der [API-Dokumentation](grundlagen.md) und der [MCP-Dokumentation](../mcp/mcp-server.md).
 
-**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, hält bei jedem Datensatz fest, woher er stammt, und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen. Der Importer legt nur an und ändert keinen bestehenden Datensatz. Je Instanz gibt es einen Import: Einen zweiten lehnt atrion ab. Bricht ein Lauf ab, wird er nicht fortgesetzt; die Instanz wird neu aufgesetzt und der Import beginnt von vorn. Zurücknehmen lässt sich ein Lauf über die Schnittstelle nicht. Bankkonten bestätigt der Importer nie: Das tut danach eine Person, siehe [Bankkonten der Mandate bestätigen](../benutzer/datenqualitaet/index.md#bankkonten-der-mandate-bestatigen).
+**Import aus einem Altsystem.** Der atrion Importer übernimmt Daten aus einem Altsystem über einen gewöhnlichen API-Client. Er darf, was der Benutzer des Clients darf: Mit der Rolle **atrion Administrator** legt er Verwaltungen und Teams an, hält bei jedem Datensatz fest, woher er stammt, und übernimmt Mandate in ihrem bisherigen Zustand (bereits beendete Mandate anlegen, aktivieren, kündigen und archivieren). Frühere Eigentümer von Objekten im Stockwerkeigentum kommen als Verlauf mit, wenn ihr erster und letzter Tag bekannt sind. Ein Probelauf des Importers steht als ein einziges Ereignis im Audit, nicht als Tausende von Änderungen. Der Importer legt nur an und ändert keinen bestehenden Datensatz. Je Instanz gibt es einen Import: Einen zweiten lehnt atrion ab. Bricht ein Lauf ab, wird er nicht fortgesetzt; die Instanz wird neu aufgesetzt und der Import beginnt von vorn. Zurücknehmen lässt sich ein Lauf über die Schnittstelle nicht. Bankkonten bestätigt der Importer nie: Das tut danach eine Person, siehe [Bankkonten der Mandate bestätigen](../benutzer/datenqualitaet/index.md#bankkonten-der-mandate-bestatigen).
 
 ## Einstellungen
 

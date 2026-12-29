@@ -32,7 +32,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo un **at
 
 - In un dato giorno vale al massimo una pigione teorica. Quelle precedenti restano.
 - Quando l'immobile o l'oggetto termina, atrion archivia le pigioni teoriche che varrebbero solo dopo.
-- Correggi un importo o un giorno sbagliato con **Correggi** nella pigione teorica e indichi il motivo. Uno sconto è un importo positivo e viene dedotto.
+- Correggi un importo o un giorno sbagliato nella scheda **Pigione** con l'icona **Correggi** (matita) nella riga e indichi il motivo. L'icona accanto, **Termina**, imposta l'ultimo giorno. Il nome appare quando punti l'icona con il mouse. Uno sconto è un importo positivo e viene dedotto.
 - Senza superficie il prezzo per m² resta vuoto.
 - Registri fino a 500 oggetti alla volta. Per Excel seleziona le righe e poi **Azioni › Esporta**; in Odoo serve il diritto di esportare.
 - Tramite l'interfaccia: `target_rent_create`, `target_rent_create_many`, `target_rent_end` e `target_rent_correct`.

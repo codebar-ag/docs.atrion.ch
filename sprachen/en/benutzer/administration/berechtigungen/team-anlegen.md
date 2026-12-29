@@ -30,7 +30,7 @@ People with the **atrion Administrator** role.
 
 - Members of the team see its mandates from their next page load. **Remove** in the row takes a person out of the team; the access ends at once, unless another team gives it. atrion records both in the audit.
 - The same person can be in several teams, with a role of their own in each.
-- You maintain the roles under **Master data › Mandates › Roles in a team**. Two marks of a role have an effect: whoever is **responsible** is asked to activate and reminded first; the **clerk** gets the to-dos of the mandates first. The role has no influence on the access.
+- You maintain the roles under **Master data › Mandates › Roles in a team**. Two marks of a role have an effect: whoever is **responsible** is asked to activate and reminded first; the **clerk** gets the to-dos of the mandates first. The role has no influence on the access. A role somebody still has in an active team cannot be archived; atrion names the people.
 - **Permissions › Team members** shows all members of all teams with their role. Whoever was removed is there with the filter **Archived**: open the entry and click **Add again**.
 - You enter members here, on the person or over REST and MCP (`team_member_create`). atrion does not take them from a file or over Odoo's `/json/2`.
 - The **Code** is a fixed short name, for example the number of the team in the previous system. Imports and the interface for programs find the team by it.

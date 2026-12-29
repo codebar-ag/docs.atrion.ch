@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "727f3dce14d2de604b63779a79bf72a7c38f93ea"
+  "x-atrion-commit": "2ffc1dec9747ecd08b285c6acf6e2dd509e55632"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -139755,12 +139755,14 @@
            "let",
            "notice",
            "vacant",
-           "owner_occupied"
+           "owner_occupied",
+           "own_use"
           ],
           "type": "string",
           "x-atrion-labels": {
            "let": "let",
            "notice": "notice",
+           "own_use": "own_use",
            "owner_occupied": "owner_occupied",
            "vacant": "vacant"
           }
@@ -139987,17 +139989,19 @@
               "description": "Number of rooms."
              },
              "state": {
-              "description": "let; notice: let, and the last day of the lease is known; owner_occupied: an owner lives there; vacant.",
+              "description": "let; notice: let, and the last day of the lease is known; owner_occupied: an owner lives there; own_use: used by the owner, not counted as vacant; vacant.",
               "enum": [
                "let",
                "notice",
                "vacant",
-               "owner_occupied"
+               "owner_occupied",
+               "own_use"
               ],
               "type": "string",
               "x-atrion-labels": {
                "let": "let",
                "notice": "notice",
+               "own_use": "own_use",
                "owner_occupied": "owner_occupied",
                "vacant": "vacant"
               }
@@ -143726,6 +143730,7 @@
                  "let",
                  "notice",
                  "owner_occupied",
+                 "own_use",
                  "ended"
                 ],
                 "type": "string",
@@ -143733,6 +143738,7 @@
                  "ended": "Ended",
                  "let": "Let",
                  "notice": "Notice given",
+                 "own_use": "Own use",
                  "owner_occupied": "Lived in by the owner",
                  "pending": "Lease in preparation",
                  "vacant": "Vacant"
@@ -143742,7 +143748,7 @@
                 "type": "null"
                }
               ],
-              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
               "title": "Status"
              },
              "oto_id": {
@@ -144024,7 +144030,7 @@
                 "type": "null"
                }
               ],
-              "description": "First day of the vacancy of today; null when not vacant.",
+              "description": "First day of the vacancy of today, own use too; null without one.",
               "title": "Vacant since"
              },
              "value_quota": {
@@ -199176,6 +199182,7 @@
                  "let",
                  "notice",
                  "owner_occupied",
+                 "own_use",
                  "ended"
                 ],
                 "type": "string",
@@ -199183,6 +199190,7 @@
                  "ended": "Ended",
                  "let": "Let",
                  "notice": "Notice given",
+                 "own_use": "Own use",
                  "owner_occupied": "Lived in by the owner",
                  "pending": "Lease in preparation",
                  "vacant": "Vacant"
@@ -199192,7 +199200,7 @@
                 "type": "null"
                }
               ],
-              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+              "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
               "title": "Status"
              },
              "oto_id": {
@@ -199474,7 +199482,7 @@
                 "type": "null"
                }
               ],
-              "description": "First day of the vacancy of today; null when not vacant.",
+              "description": "First day of the vacancy of today, own use too; null without one.",
               "title": "Vacant since"
              },
              "value_quota": {
@@ -201180,6 +201188,7 @@
               "let",
               "notice",
               "owner_occupied",
+              "own_use",
               "ended"
              ],
              "type": "string",
@@ -201187,6 +201196,7 @@
               "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
+              "own_use": "Own use",
               "owner_occupied": "Lived in by the owner",
               "pending": "Lease in preparation",
               "vacant": "Vacant"
@@ -201196,7 +201206,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -201478,7 +201488,7 @@
              "type": "null"
             }
            ],
-           "description": "First day of the vacancy of today; null when not vacant.",
+           "description": "First day of the vacancy of today, own use too; null without one.",
            "title": "Vacant since"
           },
           "value_quota": {
@@ -202318,6 +202328,7 @@
               "let",
               "notice",
               "owner_occupied",
+              "own_use",
               "ended"
              ],
              "type": "string",
@@ -202325,6 +202336,7 @@
               "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
+              "own_use": "Own use",
               "owner_occupied": "Lived in by the owner",
               "pending": "Lease in preparation",
               "vacant": "Vacant"
@@ -202334,7 +202346,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -202616,7 +202628,7 @@
              "type": "null"
             }
            ],
-           "description": "First day of the vacancy of today; null when not vacant.",
+           "description": "First day of the vacancy of today, own use too; null without one.",
            "title": "Vacant since"
           },
           "value_quota": {
@@ -204249,6 +204261,7 @@
                 "let",
                 "notice",
                 "owner_occupied",
+                "own_use",
                 "ended"
                ],
                "type": "string",
@@ -204256,6 +204269,7 @@
                 "ended": "Ended",
                 "let": "Let",
                 "notice": "Notice given",
+                "own_use": "Own use",
                 "owner_occupied": "Lived in by the owner",
                 "pending": "Lease in preparation",
                 "vacant": "Vacant"
@@ -204265,7 +204279,7 @@
                "type": "null"
               }
              ],
-             "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+             "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
              "title": "Status"
             },
             "oto_id": {
@@ -204547,7 +204561,7 @@
                "type": "null"
               }
              ],
-             "description": "First day of the vacancy of today; null when not vacant.",
+             "description": "First day of the vacancy of today, own use too; null without one.",
              "title": "Vacant since"
             },
             "value_quota": {
@@ -205439,6 +205453,7 @@
               "let",
               "notice",
               "owner_occupied",
+              "own_use",
               "ended"
              ],
              "type": "string",
@@ -205446,6 +205461,7 @@
               "ended": "Ended",
               "let": "Let",
               "notice": "Notice given",
+              "own_use": "Own use",
               "owner_occupied": "Lived in by the owner",
               "pending": "Lease in preparation",
               "vacant": "Vacant"
@@ -205455,7 +205471,7 @@
              "type": "null"
             }
            ],
-           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation) or ended.",
+           "description": "Status today, derived from the occupancy only and never set: vacant, let, notice, pending (lease in preparation), owner_occupied (an owner lives there), own_use (vacancy reason own_use, not counted as vacant) or ended.",
            "title": "Status"
           },
           "oto_id": {
@@ -205737,7 +205753,7 @@
              "type": "null"
             }
            ],
-           "description": "First day of the vacancy of today; null when not vacant.",
+           "description": "First day of the vacancy of today, own use too; null without one.",
            "title": "Vacant since"
           },
           "value_quota": {

@@ -32,6 +32,6 @@ The rent roll on a key date: every unit with its tenant, rents, difference to th
 | `limit` | integer |  | Entries per page, at most 200. |
 | `mandate` | uuid |  | Only the units of this mandate. |
 | `property` | uuid |  | Only the units of this property. |
-| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Only units with this status on the key date. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied`, `own_use` |  | Only units with this status on the key date. |
 | `text` | string |  | Only units whose number or tenant contains this, e.g. 12/101. |
 | `unit` | uuid |  | Only this unit. |

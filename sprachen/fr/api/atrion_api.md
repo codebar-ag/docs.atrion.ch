@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "L'app atrion API : connecter en toute sécurité des programmes via REST et des assistants d'IA comme Claude ou ChatGPT via MCP à atrion."
 ---
 
@@ -43,7 +43,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 
 Les détails techniques figurent dans la [documentation de l'API](grundlagen.md) et la [documentation MCP](../mcp/mcp-server.md).
 
-**Import depuis un ancien système.** L'importateur atrion reprend les données d'un ancien système via un client API ordinaire. Il peut faire ce que l'utilisateur du client peut faire : avec le rôle **atrion Administrator**, il crée des gérances et des équipes, note pour chaque enregistrement sa provenance et reprend des mandats dans leur état antérieur (créer des mandats déjà terminés, les activer, les résilier et les archiver). Un essai à blanc de l'importateur figure dans l'audit comme un seul événement, et non comme des milliers de modifications. L'importateur ne fait que créer et ne modifie aucun enregistrement existant. Il y a un seul import par instance : atrion en refuse un deuxième. Une exécution interrompue n'est pas poursuivie ; l'instance est réinstallée et l'import recommence. Une exécution ne peut pas être annulée via l'interface. L'importateur ne confirme jamais de comptes bancaires : une personne le fait ensuite, voir [Confirmer les comptes bancaires des mandats](../benutzer/datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats).
+**Import depuis un ancien système.** L'importateur atrion reprend les données d'un ancien système via un client API ordinaire. Il peut faire ce que l'utilisateur du client peut faire : avec le rôle **atrion Administrator**, il crée des gérances et des équipes, note pour chaque enregistrement sa provenance et reprend des mandats dans leur état antérieur (créer des mandats déjà terminés, les activer, les résilier et les archiver). Les anciens propriétaires d'objets en propriété par étages sont repris comme historique si leur premier et leur dernier jour sont connus. Un essai à blanc de l'importateur figure dans l'audit comme un seul événement, et non comme des milliers de modifications. L'importateur ne fait que créer et ne modifie aucun enregistrement existant. Il y a un seul import par instance : atrion en refuse un deuxième. Une exécution interrompue n'est pas poursuivie ; l'instance est réinstallée et l'import recommence. Une exécution ne peut pas être annulée via l'interface. L'importateur ne confirme jamais de comptes bancaires : une personne le fait ensuite, voir [Confirmer les comptes bancaires des mandats](../benutzer/datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats).
 
 ## Paramètres
 

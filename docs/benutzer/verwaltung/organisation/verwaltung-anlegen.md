@@ -28,4 +28,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Den **Code** brauchen Importe und die Schnittstelle, zum Beispiel beim Anlegen eines Mandats. Wähle ihn kurz und ändere ihn später nicht. Mit welcher Nummer atrion beginnt, legst du unter **Verwaltung › Einstellungen** fest.
 - Den Namen in Französisch, Italienisch und Englisch trägst du im Reiter **Übersetzungen** ein.
-- Eine Verwaltung, die es nicht mehr gibt, archivierst du. Ihre Mandate behalten sie.
+- Eine Verwaltung, die es nicht mehr gibt, archivierst du. Das geht erst, wenn sie kein Mandat mehr verwaltet; sonst nennt atrion die Mandate. Ein gekündigtes Mandat zählt bis zu seinem letzten Tag. Beendete Mandate behalten ihre Verwaltung.

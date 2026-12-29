@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre les coûts et les jetons de chaque appel."
 ---
 
@@ -37,7 +37,7 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 
 **Modèle OCR.** Un modèle qui lit les scans et les photos, par exemple Mistral Document AI, se saisit sur le fournisseur sous **Modèle OCR**. Il est utilisé dès que vous choisissez le fournisseur pour **Lire les scans et les photos** sous **IA › Utilisations**.
 
-**Vérifier un fournisseur.** Cliquez sur **Vérifier** sur le fournisseur. L'onglet **Vérifier** dit en une phrase ce qui se passe et ce que vous faites ; en dessous, **Réponse du fournisseur** montre ce qu'il a écrit lui-même, le plus souvent en anglais.
+**Vérifier un fournisseur.** Cliquez sur **Vérifier** sur le fournisseur. L'onglet **Vérifier** dit en une phrase ce qui se passe et ce que vous faites ; en dessous, **Réponse du fournisseur** montre ce qu'il a écrit lui-même, le plus souvent en anglais. Si vous remplacez ou retirez la clé, atrion efface le résultat de la dernière vérification : vérifiez ensuite le fournisseur à nouveau.
 
 ![Onglet Vérifier avec la réponse du fournisseur](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
@@ -63,12 +63,13 @@ Sous **IA › Utilisations**, vous choisissez le **Modèle** dans la liste du fo
 
 Pour chaque utilisation, vous fixez combien elle peut consommer au maximum par jour, pour les programmes et pour atrion lui-même : **Appels par jour** (1000 par défaut ; 0 signifie aucun appel) et **Jetons par jour** (20 millions par défaut), pour **Lire les scans et les photos** à la place **Pages par jour** (2000 par défaut). Pour les jetons et les pages, 0 signifie aucune limite. C'est le jour en Suisse qui compte ; une fois la limite atteinte, atrion n'interroge de nouveau que le lendemain. Quand atrion interroge lui-même, la **Consommation de jetons** montre l'appel avec les jetons et la durée, sans question ni réponse.
 
-Si une utilisation n'est pas prête, la colonne **Pourquoi pas prête** sous **IA › Utilisations** en donne le motif. Pour le fournisseur, atrion distingue trois cas :
+Si une utilisation n'est pas prête, la colonne **Pourquoi pas prête** sous **IA › Utilisations** en donne le motif. Pour le fournisseur, atrion distingue quatre cas :
 
 | Motif | Ce qui se passe | Ce que vous faites |
 |---|---|---|
 | **Le fournisseur refuse sa clé** | Le fournisseur répond mais n'accepte pas la clé, par exemple parce qu'elle a expiré. Le fournisseur affiche **Clé refusée**. | Définir une nouvelle clé sous **IA › Fournisseurs** et vérifier le fournisseur. |
-| **Fournisseur pas encore vérifié** | Le fournisseur n'a jamais été vérifié. | Vérifier le fournisseur sous **IA › Fournisseurs**. |
+| **Pas de clé** | Aucune clé n'est définie pour le fournisseur. | Définir une clé sous **IA › Fournisseurs** et vérifier le fournisseur. |
+| **Fournisseur pas encore vérifié** | Le fournisseur n'a jamais été vérifié, ou son adresse ou sa clé a changé depuis. | Vérifier le fournisseur sous **IA › Fournisseurs**. |
 | **Fournisseur injoignable** | atrion n'atteint pas le fournisseur. | Vérifier l'adresse du fournisseur sous **IA › Fournisseurs**. |
 
 Si une utilisation n'a pas de fournisseur propre et qu'aucun ne fonctionne, elle affiche le motif du premier fournisseur actif qui peut recevoir ses données. **Pas de fournisseur** signifie qu'aucun fournisseur n'est actif. Un programme comme l'importateur atrion ne reçoit pas de réponse pour une utilisation qui n'est pas prête, mais le motif et une phrase indiquant quoi faire dans atrion, dans sa langue. Là où atrion interroge lui-même, seul compte le fournisseur que vous avez choisi pour cette utilisation : sans lui, elle affiche **Pas de fournisseur**, même si d'autres fournisseurs sont actifs.

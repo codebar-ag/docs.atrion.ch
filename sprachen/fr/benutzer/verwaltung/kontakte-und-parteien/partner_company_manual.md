@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 4373e9af
+quelle: 65ef1558
 description: "Entreprise ou personne : tenir chaque contact dans atrion comme entreprise ou comme personne, y compris une association ou une entreprise sans numéro de TVA."
 ---
 
@@ -23,7 +23,7 @@ Installée automatiquement avec [atrion](../atrion.md). Les contacts existants c
 |---|---|
 | [Entreprise ou personne](firma-oder-person.md) | Contact dans **Contacts** (Personne/Entreprise) ou **Gérance › Contacts › Contacts** (interrupteur **Entreprise**) |
 
-Un numéro de TVA ne transforme pas une personne en entreprise dans atrion : une personne privée peut aussi être assujettie à la TVA. Le type peut être défini lors d'un import et via l'interface pour programmes. S'il manque pour un nouveau contact avec un numéro de TVA, celui-ci devient une personne s'il a un prénom ou un nom de famille, sinon une entreprise.
+Un numéro de TVA ne transforme pas une personne en entreprise dans atrion : une personne privée peut aussi être assujettie à la TVA. Le formulaire sous **Gérance › Contacts › Contacts** affiche le numéro pour les personnes et les entreprises. Le type peut être défini lors d'un import et via l'interface pour programmes. S'il manque pour un nouveau contact avec un numéro de TVA, celui-ci devient une personne s'il a un prénom ou un nom de famille, sinon une entreprise.
 
 ## Paramètres
 

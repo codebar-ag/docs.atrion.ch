@@ -1,7 +1,7 @@
 ---
 modul: atrion_settings
 version: 20.0.1.0.0
-quelle: 4373e9af
+quelle: 65ef1558
 description: "Le impostazioni di atrion: un elenco con valore predefinito, valore per tutta l'istanza e, dove previsto, un valore proprio per mandato."
 ---
 

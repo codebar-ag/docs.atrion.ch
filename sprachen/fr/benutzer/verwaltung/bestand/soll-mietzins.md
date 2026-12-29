@@ -32,7 +32,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul u
 
 - Un jour donné, un seul loyer théorique au plus est valable. Les précédents sont conservés.
 - Quand l'immeuble ou l'objet se termine, atrion archive les loyers théoriques qui ne vaudraient qu'après.
-- Vous modifiez un montant ou une date erronés avec **Corriger** dans le loyer théorique et indiquez le motif. Un rabais est un montant positif, il est déduit.
+- Vous modifiez un montant ou une date erronés dans l'onglet **Loyer** avec l'icône **Corriger** (crayon) de la ligne et indiquez le motif. L'icône à côté, **Terminer**, fixe le dernier jour. Le nom apparaît quand vous pointez l'icône avec la souris. Un rabais est un montant positif, il est déduit.
 - Sans surface, le prix par m² reste vide.
 - Vous saisissez jusqu’à 500 objets à la fois. Pour Excel, sélectionnez les lignes puis **Actions › Exporter** ; il faut pour cela le droit d’exporter dans Odoo.
 - Par l’interface : `target_rent_create`, `target_rent_create_many`, `target_rent_end` et `target_rent_correct`.

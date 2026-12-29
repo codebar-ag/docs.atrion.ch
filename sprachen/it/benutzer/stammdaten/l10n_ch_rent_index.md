@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.31.0
+quelle: 79777cc
 description: "Tasso di riferimento e indice dei prezzi al consumo in atrion: le cifre ufficiali per le pigioni svizzere, con promemoria e aggiornamento."
 ---
 
