@@ -34,5 +34,10 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - At the start every property needs an insurance policy and a land register extract.
 - When the deadline has passed, atrion reminds the contact once.
 - The contact can upload several files through the same link, for example each page on its own. atrion files all of them at the record you asked for; only people who see the mandate see them. The contact cannot choose another record.
+
+    ![Page behind the link in the e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
+
+    ![Confirmation after the upload](../../../assets/screenshots/fehlende-dokumente/06-hochgeladen.png)
+
 - When a document ends, one person from the teams of the mandate or its management unit gets a task: first the clerk, then the responsible person, then the other members.
 - Through the interface: `document_missing` and `document_request`.

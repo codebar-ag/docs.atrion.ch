@@ -39,6 +39,8 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 **Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del fornitore** mostra ciò che il provider stesso ha scritto, di solito in inglese.
 
+![Scheda Verificare con la risposta del provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
+
 | Messaggio | Cosa fai |
 |---|---|
 | «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Impostare la chiave**. |
@@ -49,7 +51,11 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 **Autorizzazione per i dati personali.** **Può ricevere dati personali** vale per l'indirizzo per cui l'hai concessa. Se inserisci l'indirizzo di un altro server o un'altra interfaccia, atrion avvisa: salvando l'autorizzazione finisce e gli utilizzi che la richiedono vengono disattivati. Anche la chiave appartiene solo al suo server. Concedi di nuovo l'autorizzazione quando per il nuovo indirizzo esiste un contratto di trattamento dei dati, poi riattiva gli utilizzi.
 
+![Avviso per un nuovo indirizzo](../../../assets/screenshots/atrion_ai/02-neue-adresse.png)
+
 **Per tutti gli utilizzi adatti.** **Usare per tutti gli utilizzi adatti** sceglie il provider per ogni utilizzo che non ne ha ancora uno e a cui è adatto. Il messaggio indica gli utilizzi che ora lo hanno e quelli esclusi, ognuno con il motivo. Un utilizzo con dati personali resta escluso finché il provider non può riceverne.
+
+![Messaggio dopo Usare per tutti gli utilizzi adatti](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
 In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra i totali dei token di input e di output, il prezzo del provider, il ricarico e i costi in CHF. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
 

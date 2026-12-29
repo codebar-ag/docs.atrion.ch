@@ -34,5 +34,10 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Au début, chaque immeuble a besoin d’une police d’assurance et d’un extrait du registre foncier.
 - Une fois le délai passé, atrion rappelle le contact une fois.
 - Le contact peut envoyer plusieurs fichiers par le même lien, par exemple chaque page séparément. atrion les classe tous dans l'enregistrement pour lequel vous avez fait la demande ; seules les personnes qui voient le mandat les voient. Le contact ne peut pas choisir un autre enregistrement.
+
+    ![Page derrière le lien de l'e-mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
+
+    ![Confirmation après l'envoi](../../../assets/screenshots/fehlende-dokumente/06-hochgeladen.png)
+
 - Quand un document arrive à échéance, une personne des équipes du mandat ou de sa gérance reçoit une tâche : d'abord le gestionnaire, puis la personne responsable, puis les autres membres.
 - Par l’interface : `document_missing` et `document_request`.

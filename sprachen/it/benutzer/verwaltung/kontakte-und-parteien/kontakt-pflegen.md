@@ -39,7 +39,11 @@ Se qualcuno è stato registrato due volte, un **atrion Administrator** riunisce 
 1. Apri **Amministrazione › Contatti › Contatti**, seleziona i contatti con le caselle a sinistra e fai clic in alto su **Unisci**.
 2. In **Contatto che resta** scegli quello giusto e fai clic su **Unisci**. Gli altri vengono eliminati.
 
+    ![Unire due contatti](../../../assets/screenshots/kontakt-pflegen/04-zusammenfuehren.png)
+
 - Appartenenze, indirizzi, conti bancari, mandati, cronologia e chiave d'importazione passano al contatto che resta. Telefono, e-mail e sito web degli altri restano come voci sotto **Altri recapiti**.
 - Un conto bancario che viene da un contatto eliminato poi non è più confermato. Confronta l'IBAN e [confermalo di nuovo](../../datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati). Tutte le menzioni di contestazione restano.
-- La scheda **Uniti** indica numero, nome e chiave d'importazione dei contatti precedenti. Un atrion Administrator vi vede anche l'**ID precedente del database**, con cui l'audit e le chiamate di un provider di IA li indicano ancora; tramite l'interfaccia si chiama `former_id`. Così un'informazione e una cancellazione trovano anche ciò che è registrato con il contatto precedente.
+- Nella scheda **Cronologia**, la sezione chiusa **Uniti** indica numero, nome e chiave d'importazione dei contatti precedenti. Un atrion Administrator vi vede anche l'**ID precedente del database**, con cui l'audit e le chiamate di un provider di IA li indicano ancora; tramite l'interfaccia si chiama `former_id`. Così un'informazione e una cancellazione trovano anche ciò che è registrato con il contatto precedente.
 - atrion rifiuta se non può trattarsi dello stesso contatto, per esempio una persona e un'azienda. Non unisce nemmeno un contatto anonimizzato, né due contatti legati tra loro: una relazione l'uno con l'altro, membri della stessa parte nello stesso periodo, oppure uno è il fideiussore dell'altro. atrion indica il motivo.
+
+![Il contatto precedente nella scheda Cronologia](../../../assets/screenshots/kontakt-pflegen/05-zusammengefuehrt.png)

@@ -64,11 +64,13 @@ If the property belongs to a mandate of the type **Condominium**, the community 
 
 - **Add owner**: party (person, company or community, for example a married couple), **Share** as a fraction, from when, whether they **Lives there** in the unit, and a **Note**. A unit can have several owners, for example a parking space to 1/12. On each day the shares of a unit add up to at most 100 %. Instead of a party you can also choose a contact under **Or choose a contact**, even a new one. If the unit has no **Value quota** yet, you enter it here as well.
 - **Change owner** in the line: last day, **End reason** (for example sale or inheritance) and the **Successor**, who takes over from the next day, with share and **Lives there**. With several heirs you add the others afterwards with **Add owner**. The previous owner stays in the list in grey.
-- **Correct**: share, dates and **Lives there** of an entry captured by mistake, with a **Correction note** for the history.
+- **Correct**: share, dates and **Lives there** of an entry captured by mistake. Under **Why is it corrected?** you give the reason for the history.
 
 ![Owners of a unit with shares as fractions](../../../assets/screenshots/eigentum/02-objekt.png)
 
 ![Change the owner](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
+![Correcting the ownership of a unit](../../../assets/screenshots/eigentum/04-korrigieren.png)
 
 Owners of units are never deleted, except with a property that is deleted as captured by mistake. You find all owners under **Condominiums › Owners**, with the filters **Chosen mandates**, **Valid today** and **Lives there**. **Condominiums › Real estate** lists all properties in condominium ownership with the sum of the value quotas and the number of units without an owner; what is still missing is yellow.
 
@@ -153,11 +155,18 @@ When you no longer manage a property, for example after a sale, you end it. The 
 1. Open the property under **Management › Portfolio › Properties** and click **End**.
 2. Enter the last day under **End of management** and the **Reason**.
 3. If leases run longer, the dialog names them under **Leases that run on**, and you see how many deposits have to be handed over too. Tick **Hand over to the next management**.
+
+    ![Ending a property on a day to come](../../../assets/screenshots/liegenschaft-beenden/01-dialog.png)
+
 4. Click **End**.
 
 Until and including the last day you manage the property as usual: it stays **Active** or **Draft**, and you can terminate leases, add new ones and adjust rents. atrion only refuses what begins after that day. In the night after it, atrion ends the property by itself. A day that has already passed ends it at once. If the day moves, click **End** again and enter the new one.
 
+![Property with a recorded end and the button Take back end](../../../assets/screenshots/liegenschaft-beenden/02-ende-erfasst.png)
+
 **Management › Portfolio › Properties** shows which properties end soon, with the filter **End recorded**.
+
+![Properties with the filter End recorded](../../../assets/screenshots/liegenschaft-beenden/03-filter.png)
 
 This is what happens with the end:
 
@@ -170,6 +179,8 @@ This is what happens with the end:
 | Target rents that apply only later | atrion archives them. |
 
 **Management › Leases › Leases** shows all leases handed over with the filter **Management handed over**, the archived ones too.
+
+![Lease with the status Management handed over](../../../assets/screenshots/liegenschaft-beenden/04-uebergeben.png)
 
 **Was the end a mistake?** Click **Take back end** in the property and confirm. This works before the last day and after it. Ownership, occupancy, planned vacancies, target rents and the leases handed over run on as before; what you have corrected since stays corrected, and a unit archived since stays archived.
 

@@ -143,6 +143,15 @@ INHALT = {
     "Bewirtschaftung Basel": {"en": "Property management Basel", "fr": "Gérance Bâle", "it": "Amministrazione Basilea"},
     "Prämie prüfen": {"en": "Check the premium", "fr": "Contrôler la prime", "it": "Controllare il premio"},
     "dokumente": {"en": "documents", "fr": "documents", "it": "documenti"},
+    "Verkauf der Liegenschaft": {"en": "Sale of the property", "fr": "Vente de l’immeuble", "it": "Vendita dello stabile"},
+    "Vereinbarung von 1998, mit der Liegenschaft übernommen": {
+        "en": "Agreement of 1998, taken over with the property", "fr": "Convention de 1998, reprise avec l’immeuble",
+        "it": "Accordo del 1998, ripreso con lo stabile"},
+    "Anteile laut Grundbuchauszug": {"en": "Shares according to the land register extract",
+                                     "fr": "Parts selon l’extrait du registre foncier",
+                                     "it": "Quote secondo l’estratto del registro fondiario"},
+    "Police": {"en": "Policy", "fr": "Police", "it": "Polizza"},
+    "Anhang": {"en": "Annex", "fr": "Annexe", "it": "Allegato"},
     "KI-Assistent": {"en": "AI assistant", "fr": "Assistant IA", "it": "Assistente IA"},
     "Eigener KI-Assistent für Auswertungen.": {
         "en": "Own AI assistant for reports.", "fr": "Assistant IA propre pour les analyses.",
@@ -868,6 +877,19 @@ def aenderungen_verwerfen(a):
     a.bild("aenderungen-verwerfen", 1, "geaendert")
     p.click(".o_form_button_cancel"); a.ruhe(1000)
     a.bild("aenderungen-verwerfen", 2, "verworfen")
+    if a.video_dir:
+        return
+    # dasselbe Feld, seit dem Öffnen von jemand anderem geändert: atrion speichert nicht und nennt es
+    lea = a.rpc("res.partner", "search", [[["name", "=", "Lea Muster"], ["atrion_managed", "=", True]]], {"limit": 1})
+    vorher = a.rpc("res.partner", "read", [lea, ["street_name"]])[0]["street_name"]
+    a.gehe(f"/odoo/atrion-contacts/{lea[0]}", ".o_form_view .o_form_sheet")
+    a.rpc("res.partner", "write", [lea, {"street_name": "Postgasse"}])
+    p.locator("div[name=street_name] input").fill("Lindenweg"); a.ruhe(500)
+    p.locator(".o_form_button_save").click(); p.locator(".modal").wait_for(); a.ruhe(900)
+    a.bild("aenderungen-verwerfen", 3, "jemand-anders")
+    p.locator(".modal .btn-primary").first.click(); a.ruhe(500)
+    a.verwerfen()
+    a.rpc("res.partner", "write", [lea, {"street_name": vorher}])
 
 
 @seite
@@ -1194,7 +1216,16 @@ def kontakt_anlegen(a):
     a.bild("kontakt-anlegen", 2, "formular")
     if a.video_dir:
         a.aufraeumen("res.partner", [["name", "=", "Nina Beispiel"]])
-    a.abschliessen()
+    if a.abschliessen():
+        return
+    # derselbe Name am selben Ort: das Formular nennt den Kontakt, den es schon gibt
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    p.locator(".o_list_button_add").click(); p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
+    for feld, wert in (("zip", "3011"), ("city", "Bern"), ("l10n_ch_first_name", "Lea"), ("l10n_ch_last_name", "Muster")):
+        p.locator(f"div[name={feld}] input").first.fill(wert); p.locator(f"div[name={feld}] input").first.press("Tab"); a.ruhe(500)
+    p.locator("div[name=atrion_duplicate_hint]:visible").first.wait_for(); a.ruhe(600)
+    a.bild("kontakt-anlegen", 3, "doppelt")
+    a.verwerfen()
 
 
 @seite
@@ -1247,6 +1278,25 @@ def kontakt_pflegen(a):
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
     p.locator("div[name=child_ids]").last.scroll_into_view_if_needed(); a.ruhe(800)
     a.bild("kontakt-pflegen", 3, "adressen")
+    if a.video_dir:
+        return
+    # zwei Kontakte derselben Person: der ältere bleibt
+    a.aufraeumen("res.partner", [["l10n_ch_last_name", "in", ["Doppelt", "Doppelt-Frei"]]])
+    for nachname in ("Doppelt", "Doppelt-Frei"):
+        ein_kontakt(a, f"Karin {nachname}", l10n_ch_first_name="Karin", l10n_ch_last_name=nachname, street_name="Rosenweg",
+                    street_number="7", zip="8004", city="Zürich")
+    a.gehe("/odoo/atrion-contacts", ".o_list_view")
+    p.locator(".o_searchview_input").fill("Doppelt"); p.keyboard.press("Enter"); a.ruhe(1200)
+    for zeile in p.locator(".o_data_row", has_text="Karin").all():
+        zeile.locator(".o_list_record_selector input").check(); a.ruhe(300)
+    p.locator("button[name=action_atrion_merge]").click(); p.locator(".modal div[name=contact_ids] .o_data_row").first.wait_for(); a.ruhe(900)
+    a.bild("kontakt-pflegen", 4, "zusammenfuehren")
+    p.locator(".modal button[name=action_confirm]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
+    reiter(a, "audit_history"); a.ruhe(1000)
+    frueher = p.locator(".o_form_view details[name=merged]")
+    frueher.locator("summary").click(); a.ruhe(600)
+    frueher.evaluate("e => e.scrollIntoView({block: 'center'})"); a.ruhe(600)
+    a.bild("kontakt-pflegen", 5, "zusammengefuehrt")
 
 
 @seite
@@ -1384,7 +1434,11 @@ def ausstattung(a):
     p.locator("div[name=fit_out_standard_id] input").click()
     p.locator(".o-autocomplete--dropdown-menu li", has_text=a.datenname("atrion_master_data.master_fit_out_standard_upscale")).first.click(); a.ruhe(500)
     for m in ("balcony", "dishwasher", "parquet"):
-        p.locator("div[name=equipment_ids]").get_by_role("checkbox", name=a.datenname(f"atrion_master_data.master_equipment_{m}"), exact=True).check(timeout=8000); a.ruhe(300)
+        chip = p.locator("div[name=equipment_ids]").get_by_role("checkbox", name=a.datenname(f"atrion_master_data.master_equipment_{m}"), exact=True)
+        for _ in range(3):  # das Formular zeichnet nach dem ersten Klick neu und schluckt dabei selten den nächsten
+            if not chip.is_checked():
+                chip.click(timeout=8000); a.ruhe(800)
+        assert chip.is_checked(), f"Ausstattung {m} nicht gewählt"
     p.mouse.move(720, 890); a.ruhe(300)
     a.bild("ausstattung", 1, "objekt")
     p.locator(".o_form_button_save").click(); a.ruhe(1500)
@@ -1563,6 +1617,16 @@ def kaution(a):
     p.locator("div[name=deposit_ids] button[name=action_release]:visible").first.click(); p.locator(".modal div[name=amount_landlord]").wait_for(); a.ruhe(600)
     p.locator(".modal div[name=amount_landlord] input").fill("350"); p.locator(".modal div[name=amount_landlord] input").press("Tab"); a.ruhe(700)
     a.bild("kaution", 3, "freigeben")
+    if a.video_dir:
+        return
+    # höher als drei Bruttomietzinse: nur mit einem Grund
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+    p.locator("button[name=action_add_deposit]").click(); p.locator(".modal div[name=amount_agreed]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=amount_agreed] input").fill("7000"); p.locator(".modal div[name=amount_agreed] input").press("Tab")
+    p.locator(".modal div[name=over_limit_reason]").wait_for(); a.ruhe(400)
+    p.locator(".modal div[name=over_limit_reason] :is(textarea, input)").first.fill(L("Vereinbarung von 1998, mit der Liegenschaft übernommen")); a.ruhe(500)
+    a.bild("kaution", 4, "ueber-dem-hoechstbetrag")
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
 
 
 @seite
@@ -1977,6 +2041,36 @@ def ki_kosten(a):
     a.bild("ki-kosten", 3, "monatsbeleg")
 
 
+@seite(slugs=("atrion_ai",))
+def atrion_ai(a):
+    """Ein KI-Provider: was die Prüfung sagt, die Warnung bei einer neuen Adresse und die Verwendungen, zu denen er passt.
+    Den Provider gibt es nicht: Was er antworten würde, steht hier."""
+    p = a.neu()
+    alt = a.rpc("atrion.ai.provider", "search", [[["name", "=", "Zweiter KI-Provider"]]])
+    provider = alt or a.rpc("atrion.ai.provider", "create", [[{"name": "Zweiter KI-Provider", "kind": "compatible", "url": "https://ki-zwei.example.ch/v1",
+                                                               "chat_model": "modell-klein"}]])
+    a.rpc("atrion.ai.provider", "write", [provider, {
+        "status": "key_refused", "check_problem": "key", "check_detail": "HTTP 401: Incorrect API key provided.",
+        "checked_at": time.strftime("%Y-%m-%d 08:15:00"), "personal_data_allowed": True, "key_set": True, "key_hint": "wxyz"}])
+    a.gehe(f"/odoo/ai-providers/{provider[0]}", ".o_form_view .o_form_sheet")
+    reiter(a, "check")
+    a.bild("atrion_ai", 1, "pruefen")
+    adresse = p.locator("div[name=url] input").first
+    adresse.fill("https://ki-drei.example.ch/v1"); adresse.press("Tab")
+    p.locator(".modal").wait_for(); a.ruhe(900)
+    a.bild("atrion_ai", 2, "neue-adresse")
+    p.locator(".modal .modal-footer .btn-primary").first.click(); a.ruhe(600)
+    a.verwerfen()
+    a.rpc("atrion.ai.provider", "write", [provider, {"status": "reachable", "check_problem": False, "check_detail": False, "personal_data_allowed": False}])
+    a.gehe(f"/odoo/ai-providers/{provider[0]}", ".o_form_view .o_form_sheet")
+    p.locator("button[name=action_use_for_fitting]").click(); p.locator(".o_notification").first.wait_for()
+    p.locator(".o_notification").first.hover(); a.ruhe(700)
+    a.bild("atrion_ai", 3, "passende-verwendungen")
+    # wieder wie vorher, für die nächste Aufnahme
+    a.rpc("atrion.ai.use", "write", [a.rpc("atrion.ai.use", "search", [[["provider_id", "in", provider]]], {"context": {"active_test": False}}), {"provider_id": False}])
+    a.rpc("atrion.ai.provider", "write", [provider, {"active": False}])
+
+
 @seite
 def fehlende_dokumente(a):
     p = a.neu()
@@ -1992,6 +2086,21 @@ def fehlende_dokumente(a):
     p.locator(".modal .btn-close").click(); a.ruhe(800)
     a.gehe(f"/odoo/action-{xmlid_id(a, 'atrion_documents.action_document_target')}", ".o_list_view"); a.ruhe(800)
     a.bild("fehlende-dokumente", 4, "benoetigte-dokumente")
+    # was der angefragte Kontakt sieht: die Seite hinter dem Link der E-Mail, ohne Anmeldung
+    firma = a.rpc("res.partner", "search_read", [[["name", "=", "Muster Immobilien AG"], ["atrion_managed", "=", True]], ["atrion_uuid"]], {"limit": 1})[0]
+    art = xmlid_id(a, "atrion_documents.document_type_insurance")
+    op(a, "document.request", record={"type": "property", "id": uuid(a, "atrion.property", ["number", "=", "201"])}, type=art, contact=firma["atrion_uuid"])
+    link = None
+    for modell, domain, feld in (("mail.mail", ["recipient_ids", "in", [firma["id"]]], "body_html"), ("mail.message", ["partner_ids", "in", [firma["id"]]], "body")):
+        for m in a.rpc(modell, "search_read", [[domain], [feld]], {"order": "id desc"}):
+            link = link or re.search(r"/documents/[\w-]{20,}", m[feld] or "")
+    p = a.neu(anmelden=False)
+    p.goto(URL + link.group(0)); p.locator("input.o_request_upload").first.wait_for(state="attached"); a.ruhe(1000)
+    a.bild("fehlende-dokumente", 5, "hochladen")
+    p.locator("input.o_request_upload").first.set_input_files([
+        {"name": f"{L(name)}.pdf", "mimeType": "application/pdf", "buffer": beispiel_pdf()} for name in ("Police", "Anhang")])
+    p.wait_for_url(re.compile("/documents/upload/success")); a.ruhe(1000)
+    a.bild("fehlende-dokumente", 6, "hochgeladen")
 
 
 @seite(slugs=("l10n_ch_rent_index",))
@@ -2144,6 +2253,39 @@ def eigentum(a):
     a.auswahl("successor_contact_id", "Lea Muster")
     a.bild("eigentum", 3, "eigentuemer-wechseln")
     p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+    p.locator("div[name=owner_ids] button[name=action_correct]:visible").first.click(); p.locator(".modal div[name=correction_note]").wait_for(); a.ruhe(600)
+    p.locator(".modal div[name=owner_occupied] input").check(); a.ruhe(300)
+    p.locator(".modal div[name=correction_note] :is(textarea, input)").first.fill(L("Anteile laut Grundbuchauszug")); a.ruhe(600)
+    a.bild("eigentum", 4, "korrigieren")
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+
+
+@seite
+def liegenschaft_beenden(a):
+    """Das Ende einer Bewirtschaftung: ein Tag, der noch kommt, die Liste dazu und ein übergebener Mietvertrag."""
+    p = a.neu()
+    vertrag = vermietet(a, "401/1", "Lea Muster", 2950, 310)
+    lid = a.rpc("atrion.property", "search_read", [[["number", "=", "401"]], ["atrion_uuid"]])[0]
+    ende = time.strftime("%Y-%m-%d", time.localtime(time.mktime((int(time.strftime("%Y")), int(time.strftime("%m")) + 4, 0, 12, 0, 0, 0, 0, -1))))
+    a.gehe(f"/odoo/atrion-properties/{lid['id']}", ".o_form_view .o_form_sheet")
+    p.locator("button[name=action_end]:visible").first.click(); p.locator(".modal div[name=date_end]").wait_for(); a.ruhe(600)
+    datum_setzen(a, "date_end", ende)
+    p.locator(".modal div[name=reason] :is(textarea, input)").first.fill(L("Verkauf der Liegenschaft"))
+    p.locator(".modal div[name=hand_over_leases] input").check(); p.locator(".modal .modal-title").click(); a.ruhe(600)
+    a.bild("liegenschaft-beenden", 1, "dialog")
+    p.locator(".modal button[name=action_end]:visible").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
+    a.bild("liegenschaft-beenden", 2, "ende-erfasst")
+    a.gehe("/odoo/atrion-properties", ".o_list_view")
+    a.suchpanel()
+    p.locator(".o_filter_menu .o_menu_item", has_text=T("End recorded", "atrion")).first.click(); a.ruhe(1200)
+    p.keyboard.press("Escape"); a.ruhe(600)
+    a.bild("liegenschaft-beenden", 3, "filter")
+    # ein Tag, der vorbei ist, beendet die Liegenschaft sofort: so steht der übergebene Mietvertrag da
+    gestern = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
+    op(a, "property.end", id=lid["atrion_uuid"], date_end=gestern, reason=L("Verkauf der Liegenschaft"), hand_over_leases=True)
+    mietvertrag_oeffnen(a, vertrag)
+    a.bild("liegenschaft-beenden", 4, "uebergeben")
+    op(a, "property.reactivate", id=lid["atrion_uuid"])
 
 
 # Datenqualität
@@ -2190,6 +2332,39 @@ def pruefungen_einstellen(a):
     pruefung = a.rpc("atrion.quality.check", "search", [[["code", "=", "duplicates"]]])[0]
     a.gehe(f"/odoo/atrion-data-checks/{pruefung}", ".o_form_view .o_form_sheet"); a.ruhe(1200)
     a.bild("pruefungen-einstellen", 3, "pruefung")
+
+
+def beispiel_iban(nummer):
+    """Eine erfundene IBAN mit richtiger Prüfziffer, bei der Bank der bekannten Beispiel-IBAN."""
+    bban = f"00762{nummer:012d}"
+    return f"CH{98 - int(bban + '121700') % 97:02d}{bban}"
+
+
+@seite
+def mandatskonten(a):
+    """Die Bankkonten der Firmen der Mandate, von einer Person mit und einer ohne Recht «Bankkonto validieren»."""
+    a.neu()
+    recht = xmlid_id(a, "account.group_validate_bank_account")
+    a.rpc("res.users", "write", [a.rpc("res.users", "search", [[["login", "=", LOGIN]]]), {"group_ids": [[4, recht]]}])
+    for i, m in enumerate(a.rpc("atrion.mandate", "search_read", [[["number", "in", ["1001", "1002", "2001"]]], ["company_id"]], {"order": "number"}), 1):
+        firma = a.rpc("res.company", "read", [[m["company_id"][0]], ["partner_id"]])[0]["partner_id"][0]
+        if not a.rpc("res.partner.bank", "search_count", [[["partner_id", "=", firma]]]):
+            a.rpc("res.partner.bank", "create", [{"partner_id": firma, "account_number": beispiel_iban(100200300 + i)}])
+    p = a.neu()
+    a.oeffne("atrion_quality.menu_quality_root", "atrion_quality.menu_quality_mandate_banks")
+    p.locator(".o_data_row").first.wait_for(); a.ruhe(600)
+    a.bild("mandatskonten", 1, "liste")
+    for zeile in p.locator(".o_data_row").all()[:2]:
+        zeile.locator(".o_list_record_selector input").check(); a.ruhe(300)
+    p.locator("button[name=action_atrion_confirm]").click(); p.locator(".modal div[name=account_ids]").wait_for(); a.ruhe(900)
+    a.bild("mandatskonten", 2, "bestaetigen")
+    p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
+    p = a.neu(anmelden=False)
+    a.anmelden(JUTTA)
+    a.gehe("/odoo/atrion-mandate-bank-accounts", ".o_list_view")
+    p.locator("button[name=action_atrion_who_confirms]").click(); p.locator(".o_notification").first.wait_for()
+    p.locator(".o_notification").first.hover(); a.ruhe(700)  # so steht die ganze Meldung da
+    a.bild("mandatskonten", 3, "wer-kann-bestaetigen")
 
 
 @seite
@@ -2577,7 +2752,8 @@ def ffmpeg():
 
 
 # Bilder, die auf der Übersicht eines Bereichs stehen statt auf einer Seite mit dem Namen des Slugs
-AUF_SEITE = {"eigentum": "benutzer/verwaltung/bestand/index.md"}
+AUF_SEITE = {"eigentum": "benutzer/verwaltung/bestand/index.md", "liegenschaft-beenden": "benutzer/verwaltung/bestand/index.md",
+             "mandatskonten": "benutzer/datenqualitaet/index.md"}
 
 
 def benutzerseite(slug):

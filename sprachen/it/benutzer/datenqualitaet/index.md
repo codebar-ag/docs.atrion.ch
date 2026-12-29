@@ -45,9 +45,14 @@ I due controlli con ZEFIX sono disattivati all'inizio, perché richiedono l'acce
 Una fattura di un mandato si può registrare solo quando il suo conto bancario è confermato. atrion non ne conferma nessuno da sé: una persona confronta l'IBAN con un documento della banca, per esempio un estratto conto, e conferma il conto.
 
 1. Apri **Qualità dei dati › Conti bancari dei mandati**. Con il filtro **Non confermato** l'elenco mostra i conti aperti dei mandati con **Intestatario**, **IBAN** e **Banca**. I conti di conduttori e fornitori non vi compaiono mai.
+
+    ![Conti bancari dei mandati non confermati](../../assets/screenshots/mandatskonten/01-liste.png)
+
 2. Confronta ogni IBAN con il documento della banca. Un clic sulla riga apre il contatto a cui appartiene il conto.
 3. Seleziona i conti controllati e fai clic su **Conferma**.
 4. La finestra conta i conti che confermi e li elenca. Quelli che esclude sono indicati uno per uno, con il motivo, sotto **Questi conti non possono essere confermati**. Fai clic su **Conferma i conti**.
+
+    ![Confermare due conti bancari](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
 
 Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto. Anche il contatto mostra se un conto è confermato: scheda **Banca**, colonna **Confermato**.
 
@@ -59,5 +64,7 @@ Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pa
 | «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |
 | Risultato **Mandato senza conto bancario proprio** | Inserisci il conto sul contatto del mandato, scheda **Banca**. |
 | Risultato **Giornale di banca del mandato senza conto bancario** | Scegli il conto nel giornale di banca. **Vai al giornale** nel risultato ti ci porta, se puoi amministrare la contabilità. |
+
+![Chi può confermare? indica le persone con il diritto](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
 atrion non controlla ancora i mandati in bozza. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`. Per confermare invii l'`iban` che hai confrontato con il documento della banca.

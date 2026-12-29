@@ -30,10 +30,11 @@
     }
   },
   "aenderungen-verwerfen": {
-    "eingabe": "f393a3812023a43cd51deb21398be8281d3586605b7f0be759867883b3cd8255",
+    "eingabe": "efcfa2a1a145d28f5106005d3ccf8962a56e7ca6327d933ada92e983bd4b896c",
     "screenshots": {
-      "01-geaendert.png": "865defea28de07c3da55a1fc7b449b621d97aa3f6ec3c62ca2bdd3fc57e5e7a8",
-      "02-verworfen.png": "bbd8e0b50cdd4c158bfd528c8ff3b7e136b65e6aec73c03df0451256302a4c61"
+      "01-geaendert.png": "925e3ea57ba6c72a3a3adc812f5f683e3a50540299ad3dfbb06d4c72a88fca50",
+      "02-verworfen.png": "afc0f395b79105b66d4d4c7811552eb873d310c30218ec318878c1dd38b008b0",
+      "03-jemand-anders.png": "53cc032ecb3f9060dd54b98f525850ac10e71064b48926365921705ce0255e56"
     },
     "video": {
       "datei": "aenderungen-verwerfen.mp4",
@@ -127,17 +128,17 @@
   "ansprechpersonen": {
     "eingabe": "4fb5b62f275161b6f5c5c2c13a701db525cc80fa0d4f1fca76345fa69d10660d",
     "screenshots": {
-      "01-reiter.png": "f9045a27ad39364b52a6631d7b9da25730402a1fbd34b04cda3969e46dc968fa",
-      "02-neue-person.png": "08b1489db9b1edbdd71e4988fb46d8a4694bd055a01032709269398c8dc29681",
-      "03-liste.png": "606c9f4e2f0211e3a2e54e999c0cf117e2b46f4b9bc658b5e0385248dc5c773c"
+      "01-reiter.png": "486a7f350bdb8812d962f8fc69ed213f88995b36c7a4ae91c50c0cc4bfc3fa3c",
+      "02-neue-person.png": "a012b3ebfecc8ad3aedda65e1810356fc82fe63bebe6b8b321fc938508ee6a63",
+      "03-liste.png": "3b4eb65a1c15742cbebc7df029a13317ab8afa8894ec4766f66fbb7377267e6d"
     }
   },
   "api-client-anlegen": {
-    "eingabe": "c4fbd58ed4b1c8db0ec8c20878a7f16f3c670d32848f106620feaef7fbdc7d94",
+    "eingabe": "cc910c3bbb6e958af5d48d7447dd5e88a063a713dae7e3e712d682247938db7d",
     "screenshots": {
-      "01-liste.png": "a4d0d2cbd011b99b723032a2b91bf310626d68d78ce778f29eedbbb82e2d41a2",
-      "02-formular.png": "3b2e4dbab64c5c90f2ea02f63fa863068f0b16b51ff548f740b2de8c9d5ca279",
-      "03-schluessel.png": "c138b96ff24b11b8fb89c31a46abd6f7383bbc8b8cd11701ed5ccd6ac658c05c"
+      "01-liste.png": "37f7c42c5886f80fd1148d9f16450a665881c85d4e6633d6cab900edbc96fe81",
+      "02-formular.png": "0f0e500fa6c7780cb7f80d5ec403cb125568fc11218b9b20ae8a739f9a261a8f",
+      "03-schluessel.png": "f83580fbbd1a26583518475a258565d9ce72992fb7f5ab9b62519ec83753025c"
     },
     "video": {
       "datei": "api-client-anlegen.mp4",
@@ -205,6 +206,14 @@
       "sha256": "e1c612abd9ccab8d741ad4fd18ea2ba69de3cc58b146cf6013149f444c374478"
     }
   },
+  "atrion_ai": {
+    "eingabe": "3e601eb8bb46bd2694b471548e50ef22292b51a44617d92ae415b4dd8a74b836",
+    "screenshots": {
+      "01-pruefen.png": "de8ef3c4ededd1a3102e6982ca0c69aa2316e85ae0f8278958b4520b83d28ee8",
+      "02-neue-adresse.png": "d8f348a79f0333268a48cbc96551bb4f9434605433aea7f58e402031071d545d",
+      "03-passende-verwendungen.png": "6dd02e9d66d4782f1c17d2d2076bf3444803946600a83d1a1da8bdb29e133cb4"
+    }
+  },
   "atrion_settings": {
     "eingabe": "c5d58d4db4e974645e3ba6a47d8e2a535a202efc739c0ba7f1d4ae79205ac660",
     "screenshots": {
@@ -268,10 +277,10 @@
     }
   },
   "ausstattung": {
-    "eingabe": "9a06cad11f51e0d8384eeb37ebe8dde67cbf34bf89bf6869aefe00bd0ad7fb85",
+    "eingabe": "54134bfe88fd9013d46016313cb08a5f34223adcb317f31e0fceb1a591ed8ae0",
     "screenshots": {
-      "01-objekt.png": "ca2af2de5bc201e6df992bf174ae7a395a3afd5633f0387dc0bcaa0c31a85e46",
-      "02-filter.png": "a962ed4d235400a8b13e19a951c316244d4718dc0e9077ed4ba4c334d91a8ece"
+      "01-objekt.png": "c0f50839f0dfd4024134010704588033e4142a4b5581d97ebd5f4b8968448735",
+      "02-filter.png": "7b2465907b34c6c9fa19ff814e7a51937ce31b87767886598cd143726086875b"
     }
   },
   "auswaehlen-und-massenbearbeitung": {
@@ -307,10 +316,10 @@
     }
   },
   "befunde-bearbeiten": {
-    "eingabe": "d806c9bf0dc227e6fe3fb38583baa86d64319b72cc22e95c4283c44db13fd1a6",
+    "eingabe": "868b98c4ab39eb6e29f731917d0eb19f8c2efc892f989cefcd8bab77903d351f",
     "screenshots": {
-      "01-liste.png": "addb076462a1f7bc6e9f4246fcd9043fee43dead5ab01e377020f48cc2a2cf73",
-      "02-befund.png": "d471b091690ac5b74935c9bd1fc738fb6c30410aae7dc9e9cda40900d1e43c6f"
+      "01-liste.png": "50804ddf8c35dddce25fd16dee78092f5f5b712cd9e5e7d305d70f9b610bdd8f",
+      "02-befund.png": "1b49d5238bdd2b254ecb50fac30d78c052249ebd0bc15d502344fe5b6fe9cd3e"
     }
   },
   "benachrichtigungen": {
@@ -344,11 +353,11 @@
     }
   },
   "beziehungen": {
-    "eingabe": "cb86654cf37419702d4dfa1ff3a8ce5e8462c23d94d77315de12da0595927d3c",
+    "eingabe": "4618336ae71999c38f2486b3fec417c5b6dc86a7834ea03d9c904303523ca2e6",
     "screenshots": {
-      "01-reiter.png": "95358ab7ced892a0b6ef66804ad47ae869b445b94b5b03f57593ac51e5b70577",
-      "02-dialog.png": "1476043d6cec6e57f09f2452123126dff38af77d2aefef6e9daf930ef4bcf02f",
-      "03-liste.png": "23ae3223fa8fe62c63a13fa78d0372d3726ae362bca1c6ebe81460dc2bba2cec"
+      "01-reiter.png": "8ab203f1b7faf6e70401c9cd56d304703958fda2297ed78f09d3fdd729998346",
+      "02-dialog.png": "6a14a43b874941990d81de6b2ee11c35eb314b4c8d39a6fc4bd2ec9e6bbb75d9",
+      "03-liste.png": "e9b44fdaa9df9102bad1adfd54bcfa41439f8496f81f0c4e4341c94f4335fe7f"
     }
   },
   "briefkopf": {
@@ -505,18 +514,19 @@
     }
   },
   "eigentum": {
-    "eingabe": "a8517a86119fbb921928cb7828dfd1d5f91f631e08b4481ee8d69cfa75192a21",
+    "eingabe": "bc39836ece1b1fcd7046571d3ba563544588f6b36bc0629a1c1e361325b08ea1",
     "screenshots": {
-      "01-liegenschaft.png": "82c2c3d875674e61536a1362b2a783a9df42add51983af992886d36a6f319e34",
-      "02-objekt.png": "04bb9d7f85cc40ecd154239b4ff6c51431daceb92a86ef2a46676c8f039288db",
-      "03-eigentuemer-wechseln.png": "10cec80c190e795c3823400392b37015a1c21911f7a6b7f1a9af1039349b98a1"
+      "01-liegenschaft.png": "d8c77cf15330a4fa1c0cd71aaec8495107ee2ec22494dd9072604a7670ff5818",
+      "02-objekt.png": "e5e1b1946b61dba63cc19a078e35356d2f6cc2a0078689c6289ef94030f1a824",
+      "03-eigentuemer-wechseln.png": "c6d13f41fccf1ead882dc4ba8c30cd73613c0281219be077f957af2ebef74092",
+      "04-korrigieren.png": "4793d73f96f16746860c763d1447b87e3cd9d4895f3de3901ea6613083b02f92"
     }
   },
   "eingang-einrichten": {
-    "eingabe": "bd33b4e7660cff27a004c2367974af6b70a6479ea96987f6f67cbc39cc24ff3d",
+    "eingabe": "10e4d54107c9ba04d3d8bb843055ed94be27b5fa5483f554932b1f9e882e5072",
     "screenshots": {
-      "01-verwendung.png": "be6b8b660b5dd30795934f0a5bf50b91b6216132ac749b5bd5e30a6904a3816e",
-      "02-adresse.png": "a51595786fa88b9c7bad5fd5f5bb168e4c886719125fa101988d13ae90a3f31a"
+      "01-verwendung.png": "0e5e79f9e7d7709b602ad56b00d730c9336f2d3d487b4f737f709f1c9a8f2084",
+      "02-adresse.png": "9ccdc83333e4a8df0ad351b58529c00f6fced8b5822cc3c4913cda35c486ac15"
     }
   },
   "eingang-regeln": {
@@ -545,8 +555,8 @@
   "externe-nummern": {
     "eingabe": "5b23e04696230452171bbba3c0ec90ee7fe171e5ed9d00d96b49a8dc76b46c22",
     "screenshots": {
-      "01-reiter.png": "0630dcc5cac780ff1e9c35b4302ad07d5db55cc81b105d0a8cdb492c4f09293d",
-      "02-zeile.png": "e08606e14cc8a7941fac1324b0ef7d3dc556a582c2368e8d11a1f1c85839297c"
+      "01-reiter.png": "979f7d51d155a18e62649bf06cc04029ae509e0e743516f15857d9dbd2ff828c",
+      "02-zeile.png": "ec4d95cd5a3128197bf1fa94d873e4332a4624bf61d022912274f518519c5f59"
     }
   },
   "favoriten": {
@@ -565,12 +575,14 @@
     }
   },
   "fehlende-dokumente": {
-    "eingabe": "c7a5457cfa19a82223f542e332e4bd2b49bf273c1d59db45cf640fe5fe727116",
+    "eingabe": "c06098bbd506a0516e23e6801b4e2c648ed20b554efd0fa72191fda46deb5958",
     "screenshots": {
-      "01-liste.png": "853b850af6c54119a70161fa0c18046ba1526411e90ecf5daad02028fc4140a8",
-      "02-reiter.png": "401e1f032279774ad11aa6164da7e936b6d3e37da4ee1f9473f4bac553f2a53e",
-      "03-anfordern.png": "c42ef271d066bf9c7bd40ab3eac4ce71e30748d21efb8cc7bdddb4e26243c3f3",
-      "04-benoetigte-dokumente.png": "60aff9fac702929bf3edf511b9e68b1d17e0e991a23778ad5c23e1e602526849"
+      "01-liste.png": "ad98488293026b76d3c30218baf0bce91f0b13b24ed8fff1bdd7c4210267bda3",
+      "02-reiter.png": "bf13ae37665bd5f4f6edf4c4c7b57c21a529ebeed2eb8bc48ee96c2ecac398fe",
+      "03-anfordern.png": "12639655f317e85f5155b347e414ce5e90d919234b015db3fa7b2af5b7fb21fe",
+      "04-benoetigte-dokumente.png": "51d143b9343e54e4b3b3fdfd442e57fb44f0afda73672f505f629d2e1380ca7c",
+      "05-hochladen.png": "27fef001ef379eb8ecebeab492c60c8ff45c637996c0570a1875c2681267313e",
+      "06-hochgeladen.png": "ed5925c6caa98f65e9133aa24b7f0a05380aabcf7f4457f8845ee22ed1c687d2"
     }
   },
   "filtern": {
@@ -660,11 +672,12 @@
     }
   },
   "kaution": {
-    "eingabe": "ca629f1c08523d7fd54d4fbf3f0af8f520f4dee9be21b3dbd84e755dace28f48",
+    "eingabe": "8e3690f1e24c8aab3167c9f72d1e22f9061fd15bd2f19c853e73be50d5429b05",
     "screenshots": {
-      "01-vereinbart.png": "aa5fdf0a757e97a496c1dd82f89f46b426339a1c2706f36fdb1c7b868ece20b9",
-      "02-zahlung.png": "65b17b0688ac89b7160160a506338e4b7ca2593894db54cb965fb5a211b3ae9b",
-      "03-freigeben.png": "cc59aa8f22e48912faf4456eff1bc0074ba74e00854e19e78e11f44d6d393e25"
+      "01-vereinbart.png": "c46be796518c54369b64992c6017c1955e88988594ff573f257642ef8e1121ee",
+      "02-zahlung.png": "2277b718c8e44fad5902ece4f27fad0139bd0ee6eaeb78464ecf62c1e01818d1",
+      "03-freigeben.png": "3d2a348b8bfb8a15eab715a6bf447d7310843d4d25b6ffee362f456b8fd94327",
+      "04-ueber-dem-hoechstbetrag.png": "56581ef3f4a6a25354108de2068f0249f739a920f6b13a380ed5e11056e7f532"
     }
   },
   "ki-kosten": {
@@ -676,10 +689,11 @@
     }
   },
   "kontakt-anlegen": {
-    "eingabe": "dc2b32cc5a2b4e519a0fa6949bd4bb8be343be48d3e5c6ac28f8e9c0e26b4ed2",
+    "eingabe": "dbf41c562777161fdec50255072c3814f6accbb4b69351632268965c372b1ab6",
     "screenshots": {
-      "01-liste.png": "d30ece415dfc9bc24f93f5b989ff4db656f3f57640b15ac295dad9f3b6583212",
-      "02-formular.png": "3222efe1c170361c40ed7365caa59d7339fe59132f15971642cc145708311652"
+      "01-liste.png": "e4d3df9a58d059d262231640fa9eaa1d61f8f64c87ec7ef49aa72e568a4a3b13",
+      "02-formular.png": "8b0b3a320e862c6d3dafda07de15a58ccd6b9f2c19409bd6be6e0aeabad3ea58",
+      "03-doppelt.png": "16f1bd5005877cce5d80c2753650df14816ba0acd68f38d856fcfd5011d751e0"
     }
   },
   "kontakt-anonymisieren": {
@@ -693,16 +707,18 @@
   "kontakt-ansehen": {
     "eingabe": "e2905150b2e8494943dab5d977ea8e8a2367befb3b5d83fea4c3cce0361eb044",
     "screenshots": {
-      "01-formular.png": "68da16bdf87f492d75c9aa97d4328233b277a4bdbfea67beceafa9d6fcfdccf1",
-      "02-parteien.png": "e164a49d7d6a3730e5b241290eb65c6f8e0443e720be32b04b48b17e0d6f76ec"
+      "01-formular.png": "ac0cfad1006390b386e29625eac72e7236061df65255744aa896e8a1cce4da4c",
+      "02-parteien.png": "75a7f8f40d59d93549174621629788498da03844715a89f3cfa4e9e424b9b365"
     }
   },
   "kontakt-pflegen": {
-    "eingabe": "24263ee2d87bfd6b39bc7f93b37d0eff829ce7f582aa1085f07bb334eeae3bfc",
+    "eingabe": "6b9d758f12488c12430822a76ec3f3fab8ec80e69a9e130c32d45e662da53da6",
     "screenshots": {
-      "01-formular.png": "88d30e393ad1eb05354d8eb97de4afbdf079381d8278f29d96f8147de6754269",
-      "02-kommunikation.png": "186f92df8aed438bc35525a0e4ec4d0817d242b3d30998281625f27e64410273",
-      "03-adressen.png": "775954ad1645f2ccf023733f10e208fb5cb683440f9c5472b16da0ab51687366"
+      "01-formular.png": "0ee46b53011ce458119a1a82c5adb78fa7093f40a47f1c3abe5e659d2f178036",
+      "02-kommunikation.png": "62a19fc900ae138f85fec1394a9ec1f5e057d924aa9d4711527001976768919f",
+      "03-adressen.png": "f409d97577cc0937a47e7e559c690415eff69bd04c9ca5514279c85242265846",
+      "04-zusammenfuehren.png": "86e43bc20c8cd3169e99c51a0de0fae2209bca7d9769d1f3bd2fd14b37961f55",
+      "05-zusammengefuehrt.png": "6907474e75f24f7f0c8da34198aa12335ff8e36770a0d3c4005b1bce2b947a96"
     }
   },
   "l10n_ch_rent_index": {
@@ -712,11 +728,20 @@
       "02-landesindex.png": "0a52bfd31490cb7ebf1c8c6d6390d0e17c2f31f1b7d72a4df4cef5e9a731be73"
     }
   },
-  "mandat-aktivieren": {
-    "eingabe": "95ade820e7d9d56847422b0f448caec94a895636200371c78a70c3e105b49d39",
+  "liegenschaft-beenden": {
+    "eingabe": "feb000708ca1215c6c6eb5941a34034255aed58fc3fe007e2691e6972b38ce09",
     "screenshots": {
-      "01-entwurf.png": "b7d2eefb66cbb9c6fb80d1472b0a3dacdc2cdf4bd9be7ad511207a44c908181f",
-      "02-aktiv.png": "8383330d94c183f9b92192f704230aa0b557a1d93f5114a96a10dadf5a1a9d8f"
+      "01-dialog.png": "c2c2af8b573c7d1948b64589746e3659e4b539c7f251f71d216ac57102ef3d34",
+      "02-ende-erfasst.png": "9197b83546d99548d4aa6d092b5f937311e81ab05a038df9ea268185f25c35e5",
+      "03-filter.png": "05bb091c6be0ed40f7ef1a4df9d0c0accd1477bce6f904ec5753203a24250084",
+      "04-uebergeben.png": "5e05a66a7c52fb0ca7685bb5322a2e172bbc736b849a09df6d01569f6a8cdd04"
+    }
+  },
+  "mandat-aktivieren": {
+    "eingabe": "1b117247055c17a80fa471a1898a5668dd858a740ec20c732c28eac9ee4d1b28",
+    "screenshots": {
+      "01-entwurf.png": "dd7d085343a7ef4d5e0654eab3fc408158a12f7a8d861c6ef8378993cd91799d",
+      "02-aktiv.png": "2888f0b13ebfb9edc383e338fe6fc902a6167e7463b32ae91c7883ce97e58f46"
     },
     "video": {
       "datei": "mandat-aktivieren.mp4",
@@ -729,11 +754,11 @@
     }
   },
   "mandat-anlegen": {
-    "eingabe": "18090897eefc1f878000672913ce8683ab6db4b8f197ed6f5e7070d06f4788c0",
+    "eingabe": "053dcbfcb44f89b8949b80c3c10b232a73f0d31105b5dae99c2d6353b021473f",
     "screenshots": {
-      "01-neu.png": "2736595214f20fc99f02149a08ebef7f11ba26297fe4c511bdef17f4171f82b1",
-      "02-grunddaten.png": "e67ca036a97aca884f8a6d7a24c7761fff46188066514935682b14dbfc46c7ef",
-      "03-rechtstraeger.png": "fa73d8f69b8ae4a1457f2720ee8dfe7b697d53445db1c76f031df05c47b4f492"
+      "01-neu.png": "67ff3e405e737ba995a61ebb3c9b02fbff8e39f9248dfe6422e2e03a8759f4ea",
+      "02-grunddaten.png": "769887ef098ba4fd37b5fe27da9dae179a4f6a34ad827ef9114fbf3159cc0adb",
+      "03-rechtstraeger.png": "c0667f0bdd96521b60a83fa16c64dce0179695bc7ce91ab13ec5982b76e4b6ef"
     },
     "video": {
       "datei": "mandat-anlegen.mp4",
@@ -746,10 +771,10 @@
     }
   },
   "mandat-archivieren": {
-    "eingabe": "9b17da72ad83d6b23f8264b684b9411e868d21c5a3bde3d953df8651b1e783af",
+    "eingabe": "8d97012522f351b63e4023a2530ea27d444ec1a0de1d21991bbb8d15e7b95589",
     "screenshots": {
-      "01-gekuendigt.png": "d9a4c10ca63e9c65afed1f562460a15e094f08c88a0b1017dd437ca4eef0073e",
-      "02-archiviert.png": "d9d8b8f9480352bfcfa63c1353d5f53db5a42da74c875fc8b0063b6f8e8f0887"
+      "01-gekuendigt.png": "20fb927b72deaa67e31c6677cb00795671c36f6045de1e2d017c2c60be583398",
+      "02-archiviert.png": "8a83ffa284fba0e8c0ced4f12fe0df268bbec7d7a06ea66b03534c6b4072a1e3"
     },
     "video": {
       "datei": "mandat-archivieren.mp4",
@@ -762,10 +787,10 @@
     }
   },
   "mandat-kuendigen": {
-    "eingabe": "b765cdc033b181012a58a6152083cd3af930f303afe033c8745ff693f7c1a02c",
+    "eingabe": "fb999c7ffcd65bb96552fb221c39bc7649939f09f7c8a1e3d0f3ca7ab4391ede",
     "screenshots": {
-      "01-dialog.png": "db68e75c69a64816894ded9b6602793b83508bb8faadde88d99b3fca60f8ede1",
-      "02-gekuendigt.png": "9619ce0235d4860b4ea52abfe9ad354572934ed83ad46864fcd4f7cc28e0940f"
+      "01-dialog.png": "2b4851578e1984feb2ea90da57a940a17bf36e98dd4fd228c92de74b55ee4769",
+      "02-gekuendigt.png": "71be0a0e9e9fb8cfd10caed2c07aebdf92657f64d9781b71da43b23250ff28e3"
     },
     "video": {
       "datei": "mandat-kuendigen.mp4",
@@ -780,9 +805,9 @@
   "mandate-finden": {
     "eingabe": "251e61a43d5cb0e6c93a83d3bcb63438fa208095034a5a0b5bb5da0afc45cf04",
     "screenshots": {
-      "01-liste.png": "553cd8302be6dcf534d6d7d63c358878c50c13b3626725928ec29cde47bf0c40",
-      "02-filter.png": "4121948f8b8603103a8cfcfefaa535869b18955e5a9a063db7c0967651cde2ea",
-      "03-gekuendigt.png": "2f043dcf520748c9795cb860f57b87510763ec90ca4e8f11809b9980d2ddb31c"
+      "01-liste.png": "833e0a5e0a618f49d1ef34413faae3c83710deaf77ef813bd91c46abc4b323b1",
+      "02-filter.png": "29a5addd1d30487f307569c615616da5b1eb453c12d632d56291ce6176d6c332",
+      "03-gekuendigt.png": "c4eeea702918766353d743d7a99d8576a8bf368683054096d59be80897e2bdf0"
     },
     "video": {
       "datei": "mandate-finden.mp4",
@@ -792,6 +817,14 @@
     "vimeo": {
       "id": "1255245165",
       "sha256": "e69c0028f8afbf4a5039ec915c06061d39dd4c81b9bdd9cdd53a30f9c2b94a54"
+    }
+  },
+  "mandatskonten": {
+    "eingabe": "102c0b20e7a30ed94571937a4c05368a4e4d2ab185604d344d4cfe33dba43587",
+    "screenshots": {
+      "01-liste.png": "3005a1a57518f6da3cf5ff3e7dd97980562d972b46b72816780434d35ce8ef72",
+      "02-bestaetigen.png": "1bfac9fa287ef9aa595f27a8467ceea20d3bdc6454b9ee956f51c6f8f5235de8",
+      "03-wer-kann-bestaetigen.png": "b56b15356c530b2908352d3deca3bbc594735cbfdf2ab5a2823ca47059243ad2"
     }
   },
   "mcp-einstellungen": {
@@ -848,75 +881,75 @@
     }
   },
   "mieterspiegel": {
-    "eingabe": "d39130125b15c737a085173d407c54cab0a1407cf3f5aecc7e8698b3176d39f6",
+    "eingabe": "72850531eb87bc62bf4f1d52a1272f61fd9ea54125ba055e84ef7f807980c016",
     "screenshots": {
-      "01-liste.png": "458d0e5966c2ced863aa68b9b17bbc46a5a2a244830dfdaaf9e238f532294e86",
-      "02-stichtag.png": "4d95a98c24d94bbdb8d453296ed4f6d2bf1054ccf121f03ae2c0695c165a77cc",
-      "03-vertragsmietzins.png": "fda029c2e902d639495c5bfc13c1260a7ccce3250146d953886a0b6c05f90675"
+      "01-liste.png": "937c232c62646beef384f7bd12aed1797a7d3783c70da2186b313c110971315a",
+      "02-stichtag.png": "8ad69934496ff5d539b7d8346ebc5c78d8f9bca5c3c77936a27f0b5a4f0a206d",
+      "03-vertragsmietzins.png": "007051e97ffdc7f572b4c0ed245ed12c7e1cf2dc507c117580fc7139c9662cec"
     }
   },
   "mietpartei": {
     "eingabe": "3c38250ec46b6d97e3062c016c4a7f753bf8029a60462933bc939824b7b488e5",
     "screenshots": {
-      "01-reiter.png": "ca55d491f16e513758c6a02376c0148cd62b877900980ac98d64e7da298f6ed9",
-      "02-wechsel.png": "c5a6acd5c9e50f493ef0a8b813f54a4a2865b906c952e4995293d9c7c3cc0fd6",
-      "03-buergschaft.png": "58e684e737d533f14277e75c8ace8cbc0dcca595687fb8588a8162576b3016a6",
-      "04-buergschaft-beenden.png": "fbb2f8e39d51efb4c44490bed98bcbccc1b0a5962015910967c55ec490673519"
+      "01-reiter.png": "1d3a0d26d437f2216fe94a97e667e7655853b27e2bf40cb3cde25f5b958bdd1d",
+      "02-wechsel.png": "ce286db86029861fc3fcea259985dcadaa94b814ace20286a4aeafbd97a65c0d",
+      "03-buergschaft.png": "0135e2e1a52c120bf41f8c76a24ca19b4ff2745c68f6c17eeb28ff372099dfc7",
+      "04-buergschaft-beenden.png": "3a55b6f6b5c67019f59f264de0d214444c53275413f94ffe7dda36343c200c65"
     }
   },
   "mietvertrag-drucken": {
-    "eingabe": "eb86d36b3d57ad33c66a654ba70b6f9b4d5668b4c02f466fc05812b860fb572e",
+    "eingabe": "9bc2a96fb7ffd8fea6d81262b8fc6dc9fac1b161faa40ef0af403f1fde459123",
     "screenshots": {
-      "01-vorlage.png": "1e5225164212e33baf1b495343a241129a0b6037797f45520d129f6aafd4b10c",
-      "02-erzeugen.png": "99f1141e440dcc72c9704eebe77913f835c9632affcda0f97f7d9cb3062bfe4c"
+      "01-vorlage.png": "0f26767fb8ae2feb6977517519de6ae38e554e8b57ab42e1044272ee666d388b",
+      "02-erzeugen.png": "50eaa48e661b47d9180c0ac0817dac70ec570ca656fd904bc9378c0cbaa078d6"
     }
   },
   "mietvertrag-erfassen": {
     "eingabe": "7a6ffc83c2d9e5289d30ef6fdeed6214d228af861f20406f882f1df7f8091ea2",
     "screenshots": {
-      "01-objekte.png": "59f15b4e2ca6aeda3d4e1b13c46b0baeec251d3bfb1503779155c1c7194c5b00",
-      "02-mietpartei.png": "7721051d3c47e5451e7d0b0ab57e701c7aa337fd46103eeeb11913e7e4010676",
-      "03-konditionen.png": "a5577df781bbe7390c38d65e2574f4c3180e2ee12cece2c3e79db32575fd07ca",
-      "04-mietzins.png": "8b2b652186ea452bdebf91ba0ce154d1a4592e5cbb5048ddd8832bb7a7ea8dfb",
-      "05-kaution.png": "d8ff3e48c8ac6c3b8026c9d347ec1c405c21f34c0a7a020ddd653dbab584161d",
-      "06-zusammenfassung.png": "a22131984e3ca1e251faa12e901c011d9f536e3f3041a71803c2795124a71f44"
+      "01-objekte.png": "6c26804d526b7f5d5fffbc7382e9ae19ac5709c4b8bfac8dc7197fcd947652a8",
+      "02-mietpartei.png": "0d3b87f4d932964e348abe04f036766897e75e78e4aaf1ad016b196d9dcadf6e",
+      "03-konditionen.png": "a2dce2b3467fe2d38577ca65e2c24c7d2a51ab568d7f171241702036861fdfa5",
+      "04-mietzins.png": "88ef81e0c5a8c9d84a80f29a919f70476d0a37a150cfd4826df5111df692fc86",
+      "05-kaution.png": "fee03c89460f327b7f08cfca25383d80bec4678077383ab8a73431ea69a1f6c7",
+      "06-zusammenfassung.png": "080f0b049a70527d41d83f50a01c81a7c30d6b62a63b35595f83d162048e74fb"
     }
   },
   "mietvertrag-kuendigen": {
-    "eingabe": "54b3696ed6967272a3d334e96277bd9df734b6e11035b9d7310bfb095b497d8d",
+    "eingabe": "5198f3a895201c30cc467b7f647b993ad49c434a58f47b3d052883cd9025a33f",
     "screenshots": {
-      "01-kuendigen.png": "72fa6226fa3836645e2c8d07acd61b8ce92238d535542f291df7ea082997e90b",
-      "02-gekuendigt.png": "8cb0a850bd8758c9a61e7cc1f962de7018d0c4f49920b9e52f1fb967ca07394e",
-      "03-auszug.png": "41261ff436afcf1d168e7eb4320dd35f836c2845535808792eb22b3b10efa2e0"
+      "01-kuendigen.png": "3d7b5b3deb89325297695038995faf8af05571d278b6f039d8156bb5eecd3fef",
+      "02-gekuendigt.png": "1a8634bbedd1c783581b140960d4f2a20ac681435633d5aa8ae5d3c7380878b9",
+      "03-auszug.png": "64111893d182310913154bc258cef3e0c9a963b25199b41e94ff53d782238c2c"
     }
   },
   "mietzins": {
     "eingabe": "b0abde9c9256e20c98108bd5fcdca5319e5e3c30c67f5f3991a7885a5f4e7a17",
     "screenshots": {
-      "01-reiter.png": "6b5c7744ed24dd760bd2bf7872b8df96e380202ae3abd3a9ff2aeef5fa42b054",
-      "02-neuer-mietzins.png": "ea755c05b10ca1801899b8b9e8ed87fd0c4502e4bdea62f2d55e6ba5c21e6ed6",
-      "03-definitiv.png": "bd3fd675ab8642cb72ef94eda90cef0e14233d8aaa387eb45661c60493efd030"
+      "01-reiter.png": "d601032e3561dae96342ea89998ea591c81a1764415f57dfb88f2eaafeb4e4be",
+      "02-neuer-mietzins.png": "3b79d44f2d046f5dc7a741d21182b723a9b3c9982a516456baab03dd3f45b8dd",
+      "03-definitiv.png": "148ad3be57f0597a2dcc124bb5c017fa4ae14f1f7f117a4bb34bdf5433510ea3"
     }
   },
   "mietzinsbasis": {
     "eingabe": "42c79da41b2eced61d75baac17e75aad1720071e58d93df4798c134771d34199",
     "screenshots": {
-      "01-basis.png": "aef2815e6758dcbf8f51b17f4149214d096cce023ea3ba705cdf16cda7252c99",
-      "02-liste.png": "1f665ddad4540061a15d888251b43c82fac6c7c0f57154e70638eadf8473b676"
+      "01-basis.png": "0f118df3bccf90f31b1859e8165d3d26ef047e3fdf6e56f9dbed838d247cb90e",
+      "02-liste.png": "49a5970cf2b212c29f02b9cbc9e6199e082e9877b20903a73b01c4b9c5ce4ccf"
     }
   },
   "mwst-option": {
     "eingabe": "a054bd00aafd7f8ee4dc2dab9832582cc90e0fafe02c64510b77a92983672e3f",
     "screenshots": {
-      "01-mietvertrag.png": "2885ef931946c0dcacaa3f13aa20ffe2d4719420bc6f00800f6df550dee5e950",
-      "02-anteil.png": "803ba92fb3396eb5e2699c5a336ab4375e8566ce1fdd1f7b99a302c6ce922fd4"
+      "01-mietvertrag.png": "092f899c9106c0f29b59efa2ebeeec622d01d7360c9aa7f601a01e5323a1cec5",
+      "02-anteil.png": "94341a5dbb29b5a87608b8f160f4560a7f79eb9908c1f91fb5319fe271f74c77"
     }
   },
   "oauth-client-anlegen": {
-    "eingabe": "a6f07ce0b004203cae63e7f61b1911390b8a353de3ef3fef327dbf1a2f9b36ac",
+    "eingabe": "cd86fc23bf6ac0acdd8284c6d5fd402cbd83534368ab62b0abb5d254a59aff73",
     "screenshots": {
-      "01-liste.png": "ddbcf1e18d5c3bfa22cc53fadbb6be7187481176e3723f128d63e866cb833685",
-      "02-formular.png": "f8785bc98c5b53d0164a6d2a8dd99820b1bbedcd6b076841fd8c9d5a8726d9e3"
+      "01-liste.png": "cd59da7986ecc583bd668c87b4feac2d1ed18f3508a9b75c2fa9b623ed37c4c3",
+      "02-formular.png": "f6727d7f4940d57da4b4c39e877ba8d528cfe30801b53725922de9161294120a"
     },
     "video": {
       "datei": "oauth-client-anlegen.mp4",
@@ -931,16 +964,16 @@
   "objekt-mietvertrag": {
     "eingabe": "f381c3a6370fa4561d56c629a9bffcaa4abb16cc5fb3fe8dfa5d756487bd6286",
     "screenshots": {
-      "01-reiter.png": "66bf9394c9fb324a6db5a81f1a90a844f6942d39568ed8aa96a41506070dce00",
-      "02-nebenraum.png": "49d5677d676ede51532004370c02a0912497a8b10b958a38dd5050a48fa07eb2",
-      "03-mitbenuetzung.png": "76c955d508f0a1c678abeb2066d67a96e38207258620fc7c4562735a4aca284f"
+      "01-reiter.png": "4a8fd2cc8c554483907938044975e7ed69e47e5970206a877fec45952a126ecb",
+      "02-nebenraum.png": "ab2c3d0c0c39db1a334eebfb606ba27552e6fcf5bf179903bb55d2100bc7b362",
+      "03-mitbenuetzung.png": "3ce08a3e8db29b27d2907f09bd8691db80e4ec4bda09a046d0e04d549c6e0525"
     }
   },
   "partei-anlegen": {
-    "eingabe": "7b8485b11d62a8b6a5a48cb8e809615faae7c118988eb27ee6407d3301ec1cf7",
+    "eingabe": "8dad60255d54d54c17a00f3f9f8b9c38e275a7cc27085764cfe47e68f439a34a",
     "screenshots": {
-      "01-neu.png": "35b9f0ed26ce5d7e8ad7decc1a4768eb9af4096c42517062102fcf51e9c4aa9d",
-      "02-formular.png": "0a7df6b2f7bb7868e92fd20006898dfcf5ac4dbdaf63544ac2db2ba9fc7b7cc0"
+      "01-neu.png": "f411ce12e85045b98c698a7d1c470baa7aefcc4df4314c05ee50c6497b693840",
+      "02-formular.png": "e85800521c7e19b4eb836f43a9ce4158e9194358144ac22344df4fe265f22f64"
     },
     "video": {
       "datei": "partei-anlegen.mp4",
@@ -953,10 +986,10 @@
     }
   },
   "parteien": {
-    "eingabe": "21e0456d9ee16e8900fe1131f2b35c066b942364899ee876b80deaa3b5e6d5ad",
+    "eingabe": "acd21371ec51d4bdcb192e0f3b1936bdce6910473c1303f07f501ba8f8ffa781",
     "screenshots": {
-      "01-liste.png": "7e0a26e97ebbb42aab6c095fc979a99eabc7237b11646a2f8a9808840ae0e222",
-      "02-mitglieder.png": "ac8b775579830e4e334dd794ba643279ee44eced98d2b98dbbc176c8c58c807e"
+      "01-liste.png": "675a0ee2c4d2c18b6662b8254c95ccd84a93ccd36ff5887f30b611e6030e247d",
+      "02-mitglieder.png": "662ae6db022f2d9866971492ad2145c65fd80cebf4dc644c519b8cae080538c4"
     },
     "video": {
       "datei": "parteien.mp4",
@@ -1090,9 +1123,9 @@
   "pruefungen-einstellen": {
     "eingabe": "74645b46c3cf45972532bb1e887d5d5bc7b814d459600e3d0bab1df0d8a0265b",
     "screenshots": {
-      "01-liste.png": "0a47ba3f5c24b837adb76267d04023e126502f49265b4bc6c5e9e6998d0e3403",
-      "02-auswahl.png": "da210b15c3922f9ed401aa95c2fb9fa1f02e9bb04a7d3b0e311a357f3b0d32d4",
-      "03-pruefung.png": "c571b2390630e4bd1344be518ad281d1f9f14d7247a0ed12ae0321e81940f289"
+      "01-liste.png": "aa0ae4811b10337983900b924e2c7807b6044a06f221f0b61cd1f1f6928272d4",
+      "02-auswahl.png": "5f4ec4e5f9a67e4f9ec08fbe9b4e2b71b6c7aff0f4cef7f55047bf26b7c203bf",
+      "03-pruefung.png": "1c3d42ddaf4765952896403e6b9a00faa1ac7ceb7aa863604d28f96b2a2077be"
     }
   },
   "rate-limits": {
@@ -1111,12 +1144,12 @@
     }
   },
   "soll-mietzins": {
-    "eingabe": "2b64a5792be9304e69901c7a5f2cd4b164e7d9a554e0dc19e4eb9bb1e695c1cd",
+    "eingabe": "970426b1fb4fbb118e87e6b34a0cb524c91160e0a4c228b718af52459bbc26d0",
     "screenshots": {
-      "01-reiter.png": "fb39c7cf6281e3c8f4757e676f0ac683b0518dec74458c77c41af2766d6fbbc1",
-      "02-neuer-soll-mietzins.png": "d68102dc18f3471900ff95a5dcb0739544587ec5f6d276abc257806b95cbdae7",
-      "03-mietzinse.png": "05a354e50c7e4d14a67dae5d8341b7b61106c7e897f77085f7f2ebabe546cb59",
-      "04-mehrere-erfassen.png": "1a4532f646d96eb63640195c33c01e0da4ce8adde25cb72f8b0a142da96c570e"
+      "01-reiter.png": "331a11c152492fef86e6a158d3760eede9e75d326052bb33e0c31e672b52050a",
+      "02-neuer-soll-mietzins.png": "52f85617467d3565fdaf5cc5dc1eac49f7e673e3c6240d9f4a205f5f5989c117",
+      "03-mietzinse.png": "e630d646f118f799bd8df95d940100d3d36836a379ccfcaece152aca3d2cbde9",
+      "04-mehrere-erfassen.png": "db4879e01fedfbce00a9d76f7f8c94c018fb735c280f00ff02b194dd367e5c18"
     }
   },
   "sortieren-und-blaettern": {
@@ -1280,9 +1313,9 @@
     }
   },
   "verlauf-ansehen": {
-    "eingabe": "af8aa8b9b892e208f921d884f87dc635e4db4163321e37dde29faf1ff2f02ebd",
+    "eingabe": "48769c1003c0788fec58f5dac704a3be9fd6b102abd2eb8ee7f3ebe9a581328f",
     "screenshots": {
-      "01-verlauf.png": "7605074f2049412e9c614de334585434f577f2d349c4672b1ee868e34e2fe41b"
+      "01-verlauf.png": "78adb92efb16df6a69306b56c534ceff21f740db585af0e1770f54a1d253d7ec"
     }
   },
   "verwaltung-anlegen": {

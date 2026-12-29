@@ -34,5 +34,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Am Anfang braucht jede Liegenschaft eine Versicherungspolice und einen Grundbuchauszug.
 - Ist die Frist vorbei, erinnert atrion den Kontakt einmal.
 - Der Kontakt kann über denselben Link mehrere Dateien hochladen, zum Beispiel jede Seite einzeln. atrion legt alle am Datensatz ab, für den du angefordert hast; sehen kann sie nur, wer das Mandat sieht. Einen anderen Datensatz kann der Kontakt nicht wählen.
+
+    ![Seite hinter dem Link der E-Mail](../../../assets/screenshots/fehlende-dokumente/05-hochladen.png)
+
+    ![Bestätigung nach dem Hochladen](../../../assets/screenshots/fehlende-dokumente/06-hochgeladen.png)
+
 - Läuft ein Dokument ab, erhält eine Person aus den Teams des Mandats oder seiner Verwaltung eine Aufgabe: zuerst die Sachbearbeitung, dann die Verantwortung, dann die übrigen Mitglieder.
 - Über die Schnittstelle: `document_missing` und `document_request`.

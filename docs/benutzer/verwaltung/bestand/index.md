@@ -64,11 +64,13 @@ Gehört die Liegenschaft zu einem Mandat der Art **Stockwerkeigentum**, besitzt 
 
 - **Eigentümer hinzufügen**: Partei (Person, Firma oder Gemeinschaft, zum Beispiel ein Ehepaar), **Anteil** als Bruch, ab wann, ob sie **Wohnt selbst** im Objekt, und eine **Bemerkung**. Ein Objekt kann mehrere Eigentümer haben, zum Beispiel ein Parkplatz zu 1/12. An jedem Tag ergeben die Anteile eines Objekts höchstens 100 %. Statt einer Partei wählst du unter **Oder Kontakt wählen** auch einen Kontakt, auch einen neuen. Fehlt dem Objekt die **Wertquote**, gibst du sie gleich mit ein.
 - **Eigentümer wechseln** in der Zeile: letzter Tag, **Grund des Endes** (zum Beispiel Verkauf oder Erbgang) und die **Nachfolge**, die ab dem Folgetag übernimmt, mit Anteil und **Wohnt selbst**. Bei mehreren Erben erfasst du die weiteren danach mit **Eigentümer hinzufügen**. Der bisherige Eigentümer bleibt grau in der Liste.
-- **Korrigieren**: Anteil, Daten und **Wohnt selbst** einer Fehlerfassung, mit einem **Korrekturvermerk** für den Verlauf.
+- **Korrigieren**: Anteil, Daten und **Wohnt selbst** einer Fehlerfassung. Unter **Warum wird korrigiert?** nennst du den Grund für den Verlauf.
 
 ![Eigentümer eines Objekts mit Anteilen als Bruch](../../../assets/screenshots/eigentum/02-objekt.png)
 
 ![Eigentümer wechseln](../../../assets/screenshots/eigentum/03-eigentuemer-wechseln.png)
+
+![Eigentum eines Objekts korrigieren](../../../assets/screenshots/eigentum/04-korrigieren.png)
 
 Eigentümer von Objekten werden nie gelöscht, ausser mit einer Liegenschaft, die als Fehlerfassung gelöscht wird. Alle Eigentümer findest du unter **StWE › Eigentümer**, mit den Filtern **Gewählte Mandate**, **Heute gültig** und **Wohnt selbst**. **StWE › Liegenschaften** zeigt alle Liegenschaften im Stockwerkeigentum mit der Summe der Wertquoten und der Zahl der Objekte ohne Eigentümer; was noch fehlt, ist gelb.
 
@@ -153,11 +155,18 @@ Bewirtschaftet ihr eine Liegenschaft nicht mehr, zum Beispiel nach einem Verkauf
 1. Öffne die Liegenschaft unter **Verwaltung › Portfolio › Liegenschaften** und klicke **Beenden**.
 2. Trage unter **Ende der Bewirtschaftung** den letzten Tag ein, dazu den **Grund**.
 3. Laufen Mietverträge länger, nennt sie der Dialog unter **Mietverträge, die weiterlaufen**, und du siehst, wie viele Kautionen auch zu übergeben sind. Setze das Häkchen **An die nächste Bewirtschaftung übergeben**.
+
+    ![Eine Liegenschaft auf einen kommenden Tag beenden](../../../assets/screenshots/liegenschaft-beenden/01-dialog.png)
+
 4. Klicke **Beenden**.
 
 Bis und mit dem letzten Tag bewirtschaftest du die Liegenschaft wie gewohnt: Sie bleibt im Status **Aktiv** oder **Entwurf**, und du kannst Mietverträge kündigen, neue erfassen und Mietzinse anpassen. Nur was erst nach diesem Tag beginnt, lehnt atrion ab. In der Nacht darauf beendet atrion die Liegenschaft von selbst. Ein Tag, der schon vorbei ist, beendet sie sofort. Verschiebt sich der Tag, klickst du noch einmal **Beenden** und trägst den neuen ein.
 
+![Liegenschaft mit erfasstem Ende und dem Knopf Ende zurücknehmen](../../../assets/screenshots/liegenschaft-beenden/02-ende-erfasst.png)
+
 Welche Liegenschaften bald enden, zeigt **Verwaltung › Portfolio › Liegenschaften** mit dem Filter **Ende erfasst**.
+
+![Liegenschaften mit dem Filter Ende erfasst](../../../assets/screenshots/liegenschaft-beenden/03-filter.png)
 
 Mit dem Ende geschieht Folgendes:
 
@@ -170,6 +179,8 @@ Mit dem Ende geschieht Folgendes:
 | Soll-Mietzinse, die erst später gelten | atrion archiviert sie. |
 
 Alle übergebenen Mietverträge zeigt **Verwaltung › Mietverträge › Mietverträge** mit dem Filter **Bewirtschaftung übergeben**, auch die archivierten.
+
+![Mietvertrag mit dem Status Bewirtschaftung übergeben](../../../assets/screenshots/liegenschaft-beenden/04-uebergeben.png)
 
 **War das Ende ein Irrtum?** Klicke in der Liegenschaft **Ende zurücknehmen** und bestätige. Das geht vor dem letzten Tag und danach. Eigentum, Belegung, geplante Leerstände, Soll-Mietzinse und die übergebenen Mietverträge laufen weiter wie vorher; was du seither korrigiert hast, bleibt korrigiert, und ein seither archiviertes Objekt bleibt archiviert.
 

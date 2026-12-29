@@ -39,6 +39,8 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 
 **Einen Provider prüfen.** Klicke beim Provider **Prüfen**. Der Reiter **Prüfen** sagt in einem Satz, was los ist und was du tust; darunter steht unter **Antwort des Providers**, was er selbst geschrieben hat, meist auf Englisch.
 
+![Reiter Prüfen mit der Antwort des Providers](../../../assets/screenshots/atrion_ai/01-pruefen.png)
+
 | Meldung | Was du tust |
 |---|---|
 | «Der Provider lehnt den Schlüssel ab.» | Setze mit **Schlüssel ersetzen** einen gültigen. Ist noch keiner hinterlegt, heisst der Knopf **Schlüssel setzen**. |
@@ -49,7 +51,11 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 
 **Freigabe für Personendaten.** **Darf Personendaten bekommen** gilt für die Adresse, für die du sie erteilt hast. Trägst du die Adresse eines anderen Servers oder eine andere Schnittstelle ein, warnt atrion: Beim Speichern endet die Freigabe, und die Verwendungen, die sie brauchen, werden ausgeschaltet. Auch der Schlüssel gilt nur für seinen Server. Erteile die Freigabe wieder, wenn für die neue Adresse ein Vertrag zur Auftragsbearbeitung besteht, und schalte die Verwendungen wieder ein.
 
+![Warnung bei einer neuen Adresse](../../../assets/screenshots/atrion_ai/02-neue-adresse.png)
+
 **Für alle passenden Verwendungen.** Mit **Für alle passenden Verwendungen verwenden** wählst du den Provider bei allen Verwendungen, die noch keinen haben und zu ihm passen. Die Meldung nennt, welche ihn jetzt nutzen und welche ausgelassen wurden, je mit dem Grund. Eine Verwendung mit Personendaten wird ausgelassen, solange der Provider keine erhalten darf.
+
+![Meldung nach Für alle passenden Verwendungen verwenden](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
 Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summen der Eingabe- und Ausgabe-Tokens, den Preis des Providers, den Zuschlag und die Kosten in CHF. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
 

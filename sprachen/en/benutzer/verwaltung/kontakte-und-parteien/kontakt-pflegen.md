@@ -39,7 +39,11 @@ If somebody was captured twice, an **atrion Administrator** turns two or three c
 1. Open **Management › Contacts › Contacts**, select the contacts with the boxes on the left and click **Merge** at the top.
 2. Under **Contact that stays**, choose the right one and click **Merge**. The others are deleted.
 
+    ![Merging two contacts](../../../assets/screenshots/kontakt-pflegen/04-zusammenfuehren.png)
+
 - Memberships, addresses, bank accounts, mandates, history and import key move to the contact that stays. Phone, email and website of the others are kept as entries under **Further communication**.
 - A bank account that comes from a deleted contact is no longer confirmed afterwards. Compare the IBAN and [confirm it again](../../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates). All dispute notes are kept.
-- The **Merged** tab names number, name and import key of the former contacts. An atrion Administrator also sees the **Former database id** there, by which the audit and the calls of an AI provider still name them; through the interface it is called `former_id`. That way an information request and an erasure also find what is recorded under the former contact.
+- In the **History** tab, the collapsed section **Merged** names number, name and import key of the former contacts. An atrion Administrator also sees the **Former database id** there, by which the audit and the calls of an AI provider still name them; through the interface it is called `former_id`. That way an information request and an erasure also find what is recorded under the former contact.
 - atrion refuses when they cannot be the same, for example a person and a company. It also does not merge an anonymised contact, or two contacts that have to do with each other: a relation to one another, members of the same party at the same time, or one guarantees for the other. atrion names the reason.
+
+![The former contact in the History tab](../../../assets/screenshots/kontakt-pflegen/05-zusammengefuehrt.png)
