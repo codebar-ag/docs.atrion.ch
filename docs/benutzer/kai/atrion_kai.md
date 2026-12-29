@@ -72,6 +72,12 @@ Kennt Kai die Liegenschaft, um die es geht, zählt ihr Kanton vor dem gewählten
 
 Beruht eine Antwort auf einer kantonalen Regel, sagt ein Satz, in welchem Kanton sie gilt, und unter der Antwort steht der Kanton als Badge. Ohne kantonale Regel gibt es keinen Badge. Welche Kantone Kai kennt, hängt von der Wissensdatei ab. Hat er die Regeln eines Kantons nicht, sagt er das und nimmt nicht die eines anderen.
 
+### Früheres Recht
+
+Fragst du nach heute, antwortet Kai mit dem, was heute gilt. Fragst du nach früher, zum Beispiel «Was galt 2019 bei einer Mietzinserhöhung?», nimmt er auch alte Fassungen dazu. Er sagt zuerst, was heute gilt, und dann, was damals galt.
+
+Eine alte Quelle ist als **Historisch, gilt nicht mehr** gekennzeichnet, mit dem Verweis auf die Quelle, die sie abgelöst hat. Ist eine Regel schon beschlossen, gilt aber erst später, steht **Noch nicht in Kraft** dabei. Am Tag, an dem sie in Kraft tritt, wechselt das von selbst. Welche alten Fassungen Kai kennt, hängt von der Wissensdatei ab.
+
 ### Weiterfragen und archivieren
 
 In einem Gespräch weiss Kai noch, um welche Datensätze es ging: Frag nach einem Mietvertrag und dann einfach weiter, zum Beispiel «Und wer wohnt dort?». Er schaut sie dafür nochmals an, mit deinen Rechten.
@@ -128,6 +134,7 @@ Hat ein Gespräch Dokumente, E-Mails oder andere fremde Texte gelesen, sucht Kai
 | **Eingang und E-Mails** | Ob Kai den Eingang liest, für Personen mit der Rolle **atrion Eingang** |
 | **Buchhaltung** | Ob Kai die Buchhaltung liest, für Personen mit einer Rolle in der Buchhaltung von Odoo |
 | **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche, eine Frage kann zwei brauchen. |
+| **Stellen vom Modell sortieren lassen** | Ob das Modell die 30 besten Stellen der ersten Suche sortiert, bevor Kai die besten 10 liest. Das ist ein zusätzlicher Aufruf beim Provider für jede Frage, er kostet und dauert bis zu 8 Sekunden. Am Anfang ausgeschaltet. |
 | **Kai über MCP** | Ob KI-Assistenten Kai fragen dürfen |
 | **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Kai antwortet sofort damit, die bisherige bleibt, bis du die neue bestätigst. atrion prüft sie vorher ganz und sucht probeweise darin. Klappt das nicht, ändert sich nichts. |
 | **Neue Datei bestätigen**, **Zurück zur bisherigen Datei** | Erscheinen nach dem Laden. Bestätigen löscht die bisherige Datei, zurück löscht die neue. Beides gilt nur für die Datei, die du siehst: Hat inzwischen jemand eine andere geladen, lädst du die Seite neu und schaust nochmals. |

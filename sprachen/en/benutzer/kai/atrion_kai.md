@@ -72,6 +72,12 @@ If Kai knows the property in question, its canton counts before the chosen one. 
 
 If an answer rests on a cantonal rule, a sentence says in which canton it holds, and a badge below the answer names the canton. Without a cantonal rule there is no badge. Which cantons Kai knows depends on the knowledge file. If it does not have the rules of a canton, it says so and does not use those of another one.
 
+### Earlier law
+
+If you ask about today, Kai answers with what applies today. If you ask about the past, for example "What applied to a rent increase in 2019?", it also uses old versions. It first says what applies today, and then what applied at the time.
+
+An old source is marked **Historical, no longer valid**, with a reference to the source that replaced it. If a rule has been decided but only applies later, it is marked **Not yet in force**. This changes by itself on the day the rule comes into force. Which old versions Kai knows depends on the knowledge file.
+
 ### Asking further and archiving
 
 Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
@@ -128,6 +134,7 @@ Once a conversation has read documents, e-mails or other texts from outside, Kai
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
 | **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
 | **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search, and a question may need two. |
+| **Sort passages with the model** | Whether the model sorts the 30 best passages of the first search before Kai reads the best 10. This is one more call to the provider for every question, it costs money and takes up to 8 seconds. Off at the start. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
 | **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. atrion first checks the whole file and tries a search in it. If that does not work, nothing changes. |
 | **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. Both apply only to the file you see: if somebody loaded another one meanwhile, reload the page and look again. |

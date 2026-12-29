@@ -72,6 +72,12 @@ Si Kai connaît l'immeuble concerné, son canton compte avant celui qui est choi
 
 Si une réponse repose sur une règle cantonale, une phrase dit dans quel canton elle vaut, et un badge sous la réponse nomme ce canton. Sans règle cantonale, il n'y a pas de badge. Les cantons que Kai connaît dépendent du fichier de connaissances. S'il n'a pas les règles d'un canton, il le dit et n'utilise pas celles d'un autre.
 
+### Droit antérieur
+
+Si votre question porte sur aujourd'hui, Kai répond avec ce qui vaut aujourd'hui. Si elle porte sur le passé, par exemple « Qu'est-ce qui valait en 2019 pour une hausse de loyer ? », il utilise aussi d'anciennes versions. Il dit d'abord ce qui vaut aujourd'hui, puis ce qui valait à l'époque.
+
+Une ancienne source porte la mention **Historique, n'est plus en vigueur**, avec un renvoi à la source qui l'a remplacée. Si une règle est déjà décidée mais ne s'applique que plus tard, elle porte la mention **Pas encore en vigueur**. Cela change tout seul le jour de l'entrée en vigueur. Les anciennes versions que Kai connaît dépendent du fichier de connaissances.
+
 ### Continuer et archiver
 
 Dans une conversation, Kai sait encore de quels enregistrements il s'agissait : posez une question sur un bail, puis continuez simplement, par exemple « Et qui y habite ? ». Il les consulte alors de nouveau, avec vos droits.
@@ -128,6 +134,7 @@ Dès qu'une conversation a lu des documents, des e-mails ou d'autres textes exte
 | **Entrée et e-mails** | Si Kai lit l'entrée, pour les personnes avec le rôle **atrion Entrée** |
 | **Comptabilité** | Si Kai lit la comptabilité, pour les personnes avec un rôle dans la comptabilité d'Odoo |
 | **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche, une question peut en demander deux. |
+| **Trier les passages avec le modèle** | Si le modèle trie les 30 meilleurs passages de la première recherche avant que Kai lise les 10 meilleurs. C'est un appel de plus au fournisseur pour chaque question, il coûte et dure jusqu'à 8 secondes. Désactivé au départ. |
 | **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
 | **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Kai l'utilise aussitôt, et le précédent est conservé jusqu'à ce que vous confirmiez le nouveau. atrion contrôle d'abord tout le fichier et y fait une recherche d'essai. Si cela échoue, rien ne change. |
 | **Confirmer le nouveau fichier**, **Revenir au fichier précédent** | Apparaissent après le chargement. Confirmer supprime le fichier précédent, revenir supprime le nouveau. Les deux ne valent que pour le fichier affiché : si quelqu'un en a chargé un autre entre-temps, rechargez la page et vérifiez à nouveau. |
