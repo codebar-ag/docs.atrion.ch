@@ -20,7 +20,8 @@ How high may a deposit be? Which deadline applies to a notice of defects? Kai an
 | **Documents** | the text of documents, for example of a PDF in the file of a property |
 | **Inbox and e-mails** | what came in, with its e-mail |
 | **Accounting** | invoices, payments, open items and account balances |
-| **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms |
+| **Documentation of atrion** | how something works in atrion, with the link to the page |
+| **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms: first on the sites of the Confederation, cantons, courts and cities, then everywhere |
 
 Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so.
 
@@ -37,12 +38,17 @@ The app is part of every atrion installation, you do not install it separately. 
 | Ask a question and ask further | **Kai › Questions** |
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
-| Copy an answer or mark it as **Helpful** or **Not right** | below the answer |
+| Copy an answer | below the answer |
+| Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
 Every question has a short title and a number, for example **#2 Höhe der Kaution**.
+
+Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
+
+When you archive a conversation that Kai answered, it asks you how it was. **Archive without feedback** always works. If you archive it again later, your feedback stays. Click the chosen rating once more and archive, and it is gone.
 
 Kai answers in the background, up to two questions at the same time. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If atrion cannot be reached for a moment, for example during a restart, the page keeps waiting and shows the answer as soon as it is there. If no answer comes, the reason stands below the question, with the button **Ask again**.
 
@@ -60,7 +66,7 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 | **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
 | **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
-| **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search. |
+| **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search, and a question may need two. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
 | **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. atrion first checks the whole file and tries a search in it. If that does not work, nothing changes. |
 | **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. Both apply only to the file you see: if somebody loaded another one meanwhile, reload the page and look again. |
@@ -80,10 +86,10 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and the rating of an answer can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
-The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries. Only people who may read the audit see this menu item, and with it the questions of everyone else.
+The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries, also your feedback with its text. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
 With a question, the question, the passages found and the data looked up go to the chosen provider. As long as no model is chosen, nothing goes out. A search on the internet goes on to the search engine of the provider. Kai does not send search terms with the name of a contact or an address.
 
-Letters, e-mails and invoices are written by others. So that a text in them cannot make Kai put your data into a search engine, Kai no longer searches the internet once it has read documents, the inbox or the accounting in a conversation. Ask a new question for that.
+Letters, e-mails, invoices and pages on the internet are written by others. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When an AI assistant asks over MCP, Kai no longer searches the internet at all from then on.

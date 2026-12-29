@@ -20,7 +20,8 @@ Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai b
 | **Dokumente** | der Text von Dokumenten, zum Beispiel aus einem PDF im Dossier |
 | **Eingang und E-Mails** | was hereingekommen ist, und die E-Mail dazu |
 | **Buchhaltung** | Rechnungen, Zahlungen, offene Posten und Kontosaldi |
-| **Internet** | wenn das andere nicht reicht, zum Beispiel für aktuelle Zinssätze oder kantonale Formulare |
+| **Dokumentation von atrion** | wie etwas in atrion geht, mit dem Link auf die Seite |
+| **Internet** | wenn das andere nicht reicht, zum Beispiel für aktuelle Zinssätze oder kantonale Formulare: zuerst auf Seiten von Bund, Kantonen, Gerichten und Städten, danach überall |
 
 Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das.
 
@@ -37,12 +38,17 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Frage stellen und weiterfragen | **Kai › Fragen** |
 | Frühere Fragen über Nummer oder Wort finden, archivieren und wiederherstellen | **Kai › Fragen**, links |
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
-| Antwort kopieren oder als **Hilfreich** oder **Stimmt nicht** markieren | unter der Antwort |
+| Antwort kopieren | unter der Antwort |
+| Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
 | Quellen nach Art und Thema ansehen oder durchsuchen | **Kai › Quellen** |
 | Sehen, was gefragt wurde und was offen blieb | **Kai › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
 
 Jede Frage hat einen kurzen Titel und eine Nummer, zum Beispiel **#2 Höhe der Kaution**.
+
+In einem Gespräch weiss Kai noch, um welche Datensätze es ging: Frag nach einem Mietvertrag und dann einfach weiter, zum Beispiel «Und wer wohnt dort?». Er schaut sie dafür nochmals an, mit deinen Rechten.
+
+Archivierst du ein Gespräch, das Kai beantwortet hat, fragt er dich, wie es war. **Ohne Feedback archivieren** geht immer. Archivierst du es später nochmals, bleibt dein Feedback stehen. Klickst du die gewählte Bewertung nochmals an und archivierst, ist es weg.
 
 Kai antwortet im Hintergrund, auf bis zu zwei Fragen gleichzeitig. Sind vor deiner noch andere Fragen an der Reihe, wartet sie kurz. Du kannst die Seite verlassen: Die Frage bleibt stehen, und die Antwort steht dort, wenn du zurückkommst. Ist atrion kurz nicht erreichbar, zum Beispiel bei einem Neustart, wartet die Seite weiter und zeigt die Antwort, sobald sie da ist. Kommt keine Antwort, steht der Grund unter der Frage, mit dem Knopf **Nochmals fragen**.
 
@@ -60,7 +66,7 @@ KI-Assistenten wie Claude können Kai über [MCP](../../mcp/index.md) fragen, mi
 | **Dokumente** | Ob Kai Dokumente findet und ihren Text liest. Einen Scan liest er nur, wenn atrion den Text darin erkannt hat. |
 | **Eingang und E-Mails** | Ob Kai den Eingang liest, für Personen mit der Rolle **atrion Eingang** |
 | **Buchhaltung** | Ob Kai die Buchhaltung liest, für Personen mit einer Rolle in der Buchhaltung von Odoo |
-| **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche. |
+| **Internet** | Ob Kai im Internet sucht. Das geht mit OpenAI und Azure Foundry. Der Provider verrechnet jede Suche, eine Frage kann zwei brauchen. |
 | **Kai über MCP** | Ob KI-Assistenten Kai fragen dürfen |
 | **knowledge.sqlite ersetzen** | Lädt eine neue Wissensdatei. Kai antwortet sofort damit, die bisherige bleibt, bis du die neue bestätigst. atrion prüft sie vorher ganz und sucht probeweise darin. Klappt das nicht, ändert sich nichts. |
 | **Neue Datei bestätigen**, **Zurück zur bisherigen Datei** | Erscheinen nach dem Laden. Bestätigen löscht die bisherige Datei, zurück löscht die neue. Beides gilt nur für die Datei, die du siehst: Hat inzwischen jemand eine andere geladen, lädst du die Seite neu und schaust nochmals. |
@@ -80,10 +86,10 @@ odoo atrion_kai -c odoo.conf -d <datenbank> back
 
 ## Rechte
 
-Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv und die Bewertung einer Antwort, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
+Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv und dein Feedback, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
 
-Das Audit protokolliert alles, was mit Kai geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, nachgeschlagene Daten, Suchen und geöffnete Quellen. **Kai › Protokoll** zeigt diese Einträge. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
+Das Audit protokolliert alles, was mit Kai geschieht, damit er laufend besser wird: jede Frage und Antwort mit den gefundenen Stellen, Fragen ohne Antwort, Fehler, Bewertungen, nachgeschlagene Daten, Suchen und geöffnete Quellen. **Kai › Protokoll** zeigt diese Einträge, auch dein Feedback mit dem Text. Den Menüpunkt sieht nur, wer das Audit lesen darf, und damit auch die Fragen aller anderen.
 
 Mit einer Frage gehen die Frage, die gefundenen Stellen und die nachgeschlagenen Daten an den gewählten Provider. Solange kein Modell gewählt ist, geht nichts hinaus. Eine Suche im Internet geht weiter an die Suchmaschine des Providers. Suchbegriffe mit dem Namen eines Kontakts oder einer Adresse sendet Kai nicht.
 
-Briefe, E-Mails und Rechnungen schreiben andere. Damit ein Text darin Kai nicht dazu bringt, deine Daten in eine Suchmaschine zu schreiben, sucht Kai nicht mehr im Internet, sobald er in einem Gespräch Dokumente, den Eingang oder die Buchhaltung gelesen hat. Stell dafür eine neue Frage.
+Briefe, E-Mails, Rechnungen und Seiten im Internet schreiben andere. Damit ein Text darin Kai nicht dazu bringt, deine Daten in eine Suchmaschine zu schreiben, zählen für eine Suche danach nur noch die Fragen, die du in diesem Gespräch selbst getippt hast. Was Kai gelesen oder geantwortet hat, kommt nicht hinein. Kopierst du einen fremden Text in deine Frage, zählt er als deine Frage. Fragt ein KI-Assistent über MCP, sucht Kai danach gar nicht mehr im Internet.

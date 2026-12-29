@@ -20,7 +20,8 @@ Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un a
 | **Documents** | le texte des documents, par exemple d'un PDF du dossier |
 | **Entrée et e-mails** | ce qui est arrivé, avec l'e-mail correspondant |
 | **Comptabilité** | factures, paiements, postes ouverts et soldes des comptes |
-| **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales |
+| **Documentation d'atrion** | comment faire quelque chose dans atrion, avec le lien vers la page |
+| **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales : d'abord sur les sites de la Confédération, des cantons, des tribunaux et des villes, puis partout |
 
 Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit.
 
@@ -37,12 +38,17 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Poser une question et la suivante | **Kai › Questions** |
 | Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
-| Copier la réponse ou la marquer **Utile** ou **Pas correct** | sous la réponse |
+| Copier la réponse | sous la réponse |
+| Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
 | Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
 | Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
 
 Chaque question a un titre court et un numéro, par exemple **#2 Höhe der Kaution**.
+
+Dans une conversation, Kai sait encore de quels enregistrements il s'agissait : posez une question sur un bail, puis continuez simplement, par exemple « Et qui y habite ? ». Il les consulte alors de nouveau, avec vos droits.
+
+Quand vous archivez une conversation à laquelle Kai a répondu, il vous demande comment elle s'est passée. **Archiver sans avis** est toujours possible. Si vous l'archivez de nouveau plus tard, votre avis reste. Cliquez encore une fois sur l'évaluation choisie et archivez : il est supprimé.
 
 Kai répond en arrière-plan, à deux questions au plus en même temps. Si d'autres questions précèdent la vôtre, elle attend un moment. Vous pouvez quitter la page : la question reste, et la réponse est là quand vous revenez. Si atrion est brièvement inaccessible, par exemple lors d'un redémarrage, la page continue d'attendre et affiche la réponse dès qu'elle est là. Si aucune réponse n'arrive, la raison figure sous la question, avec le bouton **Demander à nouveau**.
 
@@ -60,7 +66,7 @@ Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.
 | **Documents** | Si Kai trouve des documents et lit leur texte. Il ne lit un scan que si atrion en a reconnu le texte. |
 | **Entrée et e-mails** | Si Kai lit l'entrée, pour les personnes avec le rôle **atrion Entrée** |
 | **Comptabilité** | Si Kai lit la comptabilité, pour les personnes avec un rôle dans la comptabilité d'Odoo |
-| **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche. |
+| **Internet** | Si Kai cherche sur internet. Cela fonctionne avec OpenAI et Azure Foundry. Le fournisseur facture chaque recherche, une question peut en demander deux. |
 | **Kai par MCP** | Si des assistants IA peuvent interroger Kai |
 | **Remplacer knowledge.sqlite** | Charge un nouveau fichier de connaissances. Kai l'utilise aussitôt, et le précédent est conservé jusqu'à ce que vous confirmiez le nouveau. atrion contrôle d'abord tout le fichier et y fait une recherche d'essai. Si cela échoue, rien ne change. |
 | **Confirmer le nouveau fichier**, **Revenir au fichier précédent** | Apparaissent après le chargement. Confirmer supprime le fichier précédent, revenir supprime le nouveau. Les deux ne valent que pour le fichier affiché : si quelqu'un en a chargé un autre entre-temps, rechargez la page et vérifiez à nouveau. |
@@ -80,10 +86,10 @@ odoo atrion_kai -c odoo.conf -d <base> back
 
 ## Droits
 
-Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur archivage et l'évaluation d'une réponse peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
+Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur archivage et votre avis peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
 
-L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
+L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu : chaque question et chaque réponse avec les passages trouvés, les questions sans réponse, les erreurs, les évaluations, les données consultées, les recherches et les sources ouvertes. **Kai › Journal** montre ces entrées, y compris votre avis avec son texte. Seules les personnes autorisées à lire l'audit voient ce menu, et donc aussi les questions de toutes les autres.
 
 Avec une question, la question, les passages trouvés et les données consultées partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. Une recherche sur internet est transmise au moteur de recherche du fournisseur. Kai n'envoie pas de termes de recherche contenant le nom d'un contact ou une adresse.
 
-Les lettres, e-mails et factures sont écrits par d'autres. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, Kai ne cherche plus sur internet dès qu'il a lu des documents, l'entrée ou la comptabilité dans une conversation. Posez pour cela une nouvelle question.
+Les lettres, e-mails, factures et pages d'internet sont écrits par d'autres. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, seules les questions que vous avez saisies vous-même dans cette conversation comptent ensuite pour une recherche. Ce que Kai a lu ou répondu n'y entre pas. Si vous copiez le texte d'une autre personne dans votre question, il compte comme votre question. Si un assistant IA pose la question par MCP, Kai ne cherche ensuite plus du tout sur internet.
