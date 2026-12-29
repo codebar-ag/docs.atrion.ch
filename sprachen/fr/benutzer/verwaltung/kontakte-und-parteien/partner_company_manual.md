@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 9c678c17
+quelle: 4373e9af
 description: "Entreprise ou personne : tenir chaque contact dans atrion comme entreprise ou comme personne, y compris une association ou une entreprise sans numéro de TVA."
 ---
 

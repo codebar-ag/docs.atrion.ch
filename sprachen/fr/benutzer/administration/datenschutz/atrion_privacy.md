@@ -1,7 +1,7 @@
 ---
 modul: atrion_privacy
 version: 20.0.1.0.1
-quelle: 9c678c17
+quelle: 4373e9af
 description: "L'app Protection des données d'atrion : renseignements sur une personne, registre des demandes avec délai, listes d'adresses et d'anniversaires."
 ---
 

@@ -47,7 +47,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `members` | Elenco di object |  | Membri di una nuova comunione. |
-| `name` | string |  | Nome. Solo per una nuova persona o azienda senza contact (il nome del nuovo contatto). Una persona o azienda porta il nome del suo contatto; il nome di una comunione è formato dai suoi membri attuali e dal suo tipo e non può essere indicato. |
+| `name` | string |  | Nome. Una comunione di qualsiasi tipo può riceverne uno: resta quando cambiano i membri o gli indirizzi. Se manca o è null, il nome è formato dal tipo e dai membri attuali, per i comproprietari per piani dall'indirizzo del loro immobile. Una persona o azienda porta il nome del suo contatto: indicalo solo per crearne una senza contact e modificalo presso il contatto. |
 | `note` | string |  | Osservazione sulla parte. È salvata sul contatto indirizzo: una comunione ha la propria, una persona o un'azienda la condivide con il suo contatto (note del contatto). |
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `phone` | string |  | Numero di telefono principale del contatto dell'indirizzo, salvato in E.164; gli altri in communications. |

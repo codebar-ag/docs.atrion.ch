@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "db4864cb592047754496c47b5c26d264e64b11ca"
+  "x-atrion-commit": "727f3dce14d2de604b63779a79bf72a7c38f93ea"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -149385,8 +149385,13 @@
                 "type": "null"
                }
               ],
-              "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+              "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
               "title": "Name"
+             },
+             "name_manual": {
+              "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+              "title": "Name given by hand",
+              "type": "boolean"
              },
              "note": {
               "anyOf": [
@@ -149567,6 +149572,7 @@
              "id",
              "number",
              "name",
+             "name_manual",
              "type",
              "community_type",
              "decedent",
@@ -150431,7 +150437,7 @@
           "type": "array"
          },
          "name": {
-          "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+          "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
           "title": "Name",
           "type": "string"
          },
@@ -151552,8 +151558,13 @@
              "type": "null"
             }
            ],
-           "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+           "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
            "title": "Name"
+          },
+          "name_manual": {
+           "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+           "title": "Name given by hand",
+           "type": "boolean"
           },
           "note": {
            "anyOf": [
@@ -151734,6 +151745,7 @@
           "id",
           "number",
           "name",
+          "name_manual",
           "type",
           "community_type",
           "decedent",
@@ -152819,8 +152831,13 @@
              "type": "null"
             }
            ],
-           "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+           "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
            "title": "Name"
+          },
+          "name_manual": {
+           "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+           "title": "Name given by hand",
+           "type": "boolean"
           },
           "note": {
            "anyOf": [
@@ -153001,6 +153018,7 @@
           "id",
           "number",
           "name",
+          "name_manual",
           "type",
           "community_type",
           "decedent",
@@ -153713,6 +153731,11 @@
            "fr_CH": "French (CH) / Français (CH)",
            "it_IT": "Italian / Italiano"
           }
+         },
+         "name": {
+          "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
+          "title": "Name",
+          "type": "string"
          },
          "note": {
           "description": "Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact).",
@@ -154780,8 +154803,13 @@
                "type": "null"
               }
              ],
-             "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+             "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
              "title": "Name"
+            },
+            "name_manual": {
+             "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+             "title": "Name given by hand",
+             "type": "boolean"
             },
             "note": {
              "anyOf": [
@@ -154962,6 +154990,7 @@
             "id",
             "number",
             "name",
+            "name_manual",
             "type",
             "community_type",
             "decedent",
@@ -156062,8 +156091,13 @@
              "type": "null"
             }
            ],
-           "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+           "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
            "title": "Name"
+          },
+          "name_manual": {
+           "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+           "title": "Name given by hand",
+           "type": "boolean"
           },
           "note": {
            "anyOf": [
@@ -156244,6 +156278,7 @@
           "id",
           "number",
           "name",
+          "name_manual",
           "type",
           "community_type",
           "decedent",
@@ -157599,8 +157634,13 @@
              "type": "null"
             }
            ],
-           "description": "Name. Only for a new person or company without contact (the name of the new contact). A person or company carries the name of its contact; a community's name is formed from its current members and kind and cannot be given.",
+           "description": "Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact.",
            "title": "Name"
+          },
+          "name_manual": {
+           "description": "True when the community was given its name, false when the name is formed (read only: give name, or null).",
+           "title": "Name given by hand",
+           "type": "boolean"
           },
           "note": {
            "anyOf": [
@@ -157781,6 +157821,7 @@
           "id",
           "number",
           "name",
+          "name_manual",
           "type",
           "community_type",
           "decedent",

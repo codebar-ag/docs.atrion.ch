@@ -47,7 +47,7 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
-| `name` | string |  | Name. Nur für eine neue Person oder Firma ohne contact (der Name des neuen Kontakts). Eine Person oder Firma trägt den Namen ihres Kontakts; der Name einer Gemeinschaft wird aus ihren aktuellen Mitgliedern und ihrer Art gebildet und kann nicht angegeben werden. |
+| `name` | string |  | Name. Eine Gemeinschaft jeder Art kann einen eigenen erhalten: Er bleibt, wenn Mitglieder oder Adressen ändern. Fehlt er oder ist er null, wird der Name aus ihrer Art und ihren aktuellen Mitgliedern gebildet, bei Stockwerkeigentümern aus der Adresse ihrer Liegenschaft. Eine Person oder Firma trägt den Namen ihres Kontakts: Gib ihn nur an, um eine ohne contact anzulegen, und ändere ihn beim Kontakt. |
 | `note` | string |  | Bemerkung zur Partei. Sie steht beim Adresskontakt: Eine Gemeinschaft hat eine eigene, eine Person oder Firma teilt sie mit ihrem Kontakt (note des Kontakts). |
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
