@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "24d1e00a98cc2930a4b372e278a6f47e729e7c7d"
+  "x-atrion-commit": "db4864cb592047754496c47b5c26d264e64b11ca"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -21338,6 +21338,17 @@
                "additionalProperties": false,
                "description": "A duplicate merged into this contact.",
                "properties": {
+                "former_id": {
+                 "anyOf": [
+                  {
+                   "type": "integer"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+                },
                 "id": {
                  "description": "Id the merged contact had; it no longer exists.",
                  "format": "uuid",
@@ -24216,6 +24227,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -25970,6 +25992,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -28814,6 +28847,17 @@
               "additionalProperties": false,
               "description": "A duplicate merged into this contact.",
               "properties": {
+               "former_id": {
+                "anyOf": [
+                 {
+                  "type": "integer"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+               },
                "id": {
                 "description": "Id the merged contact had; it no longer exists.",
                 "format": "uuid",
@@ -30627,6 +30671,17 @@
               "additionalProperties": false,
               "description": "A duplicate merged into this contact.",
               "properties": {
+               "former_id": {
+                "anyOf": [
+                 {
+                  "type": "integer"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+               },
                "id": {
                 "description": "Id the merged contact had; it no longer exists.",
                 "format": "uuid",
@@ -32572,6 +32627,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -34679,6 +34745,17 @@
               "additionalProperties": false,
               "description": "A duplicate merged into this contact.",
               "properties": {
+               "former_id": {
+                "anyOf": [
+                 {
+                  "type": "integer"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+               },
                "id": {
                 "description": "Id the merged contact had; it no longer exists.",
                 "format": "uuid",
@@ -36569,6 +36646,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -38361,6 +38449,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -40125,6 +40224,17 @@
             "additionalProperties": false,
             "description": "A duplicate merged into this contact.",
             "properties": {
+             "former_id": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Database id the merged contact had: by it the audit log and the calls of an AI provider still name it. Null when unknown."
+             },
              "id": {
               "description": "Id the merged contact had; it no longer exists.",
               "format": "uuid",
@@ -63725,7 +63835,7 @@
                 "type": "null"
                }
               ],
-              "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+              "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
               "title": "Reason above the maximum"
              },
              "policy_number": {
@@ -64078,7 +64188,7 @@
           "type": "string"
          },
          "over_limit_reason": {
-          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
           "title": "Reason above the maximum",
           "type": "string"
          },
@@ -64413,7 +64523,7 @@
              "type": "null"
             }
            ],
-           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
            "title": "Reason above the maximum"
           },
           "policy_number": {
@@ -64928,7 +65038,7 @@
              "type": "null"
             }
            ],
-           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
            "title": "Reason above the maximum"
           },
           "policy_number": {
@@ -65258,7 +65368,7 @@
           "type": "string"
          },
          "over_limit_reason": {
-          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+          "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
           "title": "Reason above the maximum",
           "type": "string"
          },
@@ -65586,7 +65696,7 @@
                "type": "null"
               }
              ],
-             "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+             "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
              "title": "Reason above the maximum"
             },
             "policy_number": {
@@ -66281,7 +66391,7 @@
              "type": "null"
             }
            ],
-           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
            "title": "Reason above the maximum"
           },
           "policy_number": {
@@ -66838,7 +66948,7 @@
              "type": "null"
             }
            ],
-           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
            "title": "Reason above the maximum"
           },
           "policy_number": {
@@ -67384,7 +67494,7 @@
              "type": "null"
             }
            ],
-           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+           "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
            "title": "Reason above the maximum"
           },
           "policy_number": {
@@ -97808,7 +97918,7 @@
             "properties": {
              "confirmed": {
               "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
-              "title": "Trust Bank Account",
+              "title": "Confirmed",
               "type": "boolean"
              },
              "contact": {
@@ -98027,7 +98137,7 @@
          "properties": {
           "confirmed": {
            "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
-           "title": "Trust Bank Account",
+           "title": "Confirmed",
            "type": "boolean"
           },
           "contact": {
@@ -98251,7 +98361,7 @@
          "properties": {
           "confirmed": {
            "description": "True once a person has confirmed the account; before that no invoice of the mandate can be posted.",
-           "title": "Trust Bank Account",
+           "title": "Confirmed",
            "type": "boolean"
           },
           "contact": {
@@ -134083,7 +134193,7 @@
             "type": "string"
            },
            "over_limit_reason": {
-            "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+            "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
             "title": "Reason above the maximum",
             "type": "string"
            },
@@ -136967,7 +137077,7 @@
                   "type": "null"
                  }
                 ],
-                "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved, and the data checks name it; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
+                "description": "Why the deposit is above the maximum for living space, e.g. held since an earlier agreement or taken over with the property. With it such a deposit is saved; each deposit added or changed above the maximum needs its own. Never for a new agreement.",
                 "title": "Reason above the maximum"
                },
                "policy_number": {
@@ -196678,7 +196788,7 @@
   },
   "/unit_ownerships/{id}/correct": {
    "post": {
-    "description": "Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note. The rules of every day still hold.",
+    "description": "Corrects share, dates, end reason or whether the owner lives there, of the ownership of a unit captured wrongly, with a required note. The rules of every day still hold.",
     "operationId": "unit_ownership_correct",
     "parameters": [
      {
@@ -196789,6 +196899,10 @@
            }
           ],
           "description": "Corrected end reason."
+         },
+         "owner_occupied": {
+          "description": "Corrected: whether the owner lives in the unit.",
+          "type": "boolean"
          },
          "share": {
           "additionalProperties": false,
@@ -197169,7 +197283,7 @@
       ]
      }
     ],
-    "summary": "Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note.",
+    "summary": "Corrects share, dates, end reason or whether the owner lives there, of the ownership of a unit captured wrongly, with a required note.",
     "tags": [
      "unit_ownership"
     ],

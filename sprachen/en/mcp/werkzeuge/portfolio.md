@@ -42,7 +42,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 | `ownership_end` | writing | atrion User | Ends an ownership on a day with a reason, for a sale or an inheritance, optionally with the successor from the next day. ([REST](../../api/referenz/portfolio/ownership_end.md)) |
 | `ownership_read` | reading | atrion User | Reads one ownership by its id with all fields the API shows. ([REST](../../api/referenz/portfolio/ownership_read.md)) |
 | `ownership_search` | reading | atrion User | Searches ownerships by filter, free text and sort. ([REST](../../api/referenz/portfolio/ownership_search.md)) |
-| `unit_ownership_correct` | writing | atrion User | Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note. ([REST](../../api/referenz/portfolio/unit_ownership_correct.md)) |
+| `unit_ownership_correct` | writing | atrion User | Corrects share, dates, end reason or whether the owner lives there, of the ownership of a unit captured wrongly, with a required note. ([REST](../../api/referenz/portfolio/unit_ownership_correct.md)) |
 | `unit_ownership_create` | writing | atrion User | Creates an owner of a unit. ([REST](../../api/referenz/portfolio/unit_ownership_create.md)) |
 | `unit_ownership_end` | writing | atrion User | Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day. ([REST](../../api/referenz/portfolio/unit_ownership_end.md)) |
 | `unit_ownership_read` | reading | atrion User | Reads one owner of a unit by its id with all fields the API shows. ([REST](../../api/referenz/portfolio/unit_ownership_read.md)) |

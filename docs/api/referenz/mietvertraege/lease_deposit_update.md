@@ -39,7 +39,7 @@ description: "atrion API lease_deposit_update (PATCH /lease_deposits/{id}): Änd
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |
 | `note` | string |  | Interne Notiz. |
-| `over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert, und die Datenprüfungen nennen sie; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
+| `over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
 | `policy_number` | string |  | Nummer der Police oder der Garantie. |
 | `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: amount_agreed, amount_paid, date_paid, type. Gespeichert nur, wenn sich eines davon ändert. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` |  | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |

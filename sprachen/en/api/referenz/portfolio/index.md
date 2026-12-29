@@ -44,7 +44,7 @@ Properties, buildings and units with occupancy and ownership, and the comparison
 [**unit_ownership_search** `GET /unit_ownerships` Searches unit ownerships by filter, free text and sort.](unit_ownership_search.md)
 [**unit_ownership_create** `POST /unit_ownerships` Creates an owner of a unit.](unit_ownership_create.md)
 [**unit_ownership_read** `GET /unit_ownerships/{id}` Reads one owner of a unit by its id with all fields the API shows.](unit_ownership_read.md)
-[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrects share, dates or end reason of the ownership of a unit captured wrongly, with a required note.](unit_ownership_correct.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corrects share, dates, end reason or whether the owner lives there, of the ownership of a unit captured wrongly, with a required note.](unit_ownership_correct.md)
 [**unit_ownership_end** `POST /unit_ownerships/{id}/end` Changes the owner of a condominium unit: ends the ownership on a day with a reason, optionally with the successor from the next day.](unit_ownership_end.md)
 [**gwr_missing** `POST /op/gwr.missing` The check list of missing GWR ids: buildings without EGID and units without EWID (where their type has one) of properties in draft or active, each with its open proposal from building.gwr_lookup or unit.gwr_suggest.](gwr_missing.md)
 [**gwr_search** `POST /op/gwr.search` Searches the federal register of buildings and dwellings (GWR) by EGID, or by street, number and postcode, also for a building atrion does not have; changes nothing.](gwr_search.md)

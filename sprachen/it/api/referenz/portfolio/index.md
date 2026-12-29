@@ -44,7 +44,7 @@ Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il 
 [**unit_ownership_search** `GET /unit_ownerships` Cerca i proprietari degli oggetti per filtro, testo libero e ordinamento.](unit_ownership_search.md)
 [**unit_ownership_create** `POST /unit_ownerships` Crea un proprietario di un oggetto.](unit_ownership_create.md)
 [**unit_ownership_read** `GET /unit_ownerships/{id}` Legge un proprietario di un oggetto tramite il suo id, con tutti i campi che l'API mostra.](unit_ownership_read.md)
-[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corregge quota, date o motivo della fine di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria.](unit_ownership_correct.md)
+[**unit_ownership_correct** `POST /unit_ownerships/{id}/correct` Corregge quota, date, motivo della fine o se il proprietario vi abita, di una proprietà di un oggetto registrata in modo errato, con una nota obbligatoria.](unit_ownership_correct.md)
 [**unit_ownership_end** `POST /unit_ownerships/{id}/end` Cambia il proprietario di un oggetto in proprietà per piani: termina la proprietà in un giorno con un motivo, eventualmente con il successore dal giorno seguente.](unit_ownership_end.md)
 [**gwr_missing** `POST /op/gwr.missing` La lista di controllo degli identificativi REA mancanti: edifici senza EGID e oggetti senza EWID (quando il loro tipo ne ha uno) di immobili in bozza o attivi, ciascuno con la sua proposta aperta da building.gwr_lookup o unit.gwr_suggest.](gwr_missing.md)
 [**gwr_search** `POST /op/gwr.search` Cerca nel Registro federale degli edifici e delle abitazioni (REA) per EGID o per via, numero civico e NPA, anche per un edificio che atrion non ha ancora; non modifica nulla.](gwr_search.md)

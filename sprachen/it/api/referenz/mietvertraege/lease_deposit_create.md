@@ -39,6 +39,6 @@ Crea una garanzia locativa. Con dry_run verifica soltanto e restituisce tutti gl
 | `institution` | Valore: id o codice |  | Banca o assicurazione, una parte: il suo id. |
 | `lease` | Valore: id o codice | sì | Contratto: il suo id. La garanzia si trova sul contratto principale, mai su un contratto a esso collegato. |
 | `note` | string |  | Nota interna. |
-| `over_limit_reason` | string |  | Perché la garanzia di un'abitazione supera il massimo, ad es. per un accordo precedente o ripresa con l'immobile. Con il motivo una tale garanzia si salva e i controlli dei dati la indicano; ogni garanzia aggiunta o modificata oltre il massimo richiede il proprio. Mai per un nuovo accordo. |
+| `over_limit_reason` | string |  | Perché la garanzia di un'abitazione supera il massimo, ad es. per un accordo precedente o ripresa con l'immobile. Con il motivo una tale garanzia si salva; ogni garanzia aggiunta o modificata oltre il massimo richiede il proprio. Mai per un nuovo accordo. |
 | `policy_number` | string |  | Numero della polizza o della garanzia. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | sì | Tipo: cash (contanti), account (conto di garanzia), guarantee (garanzia bancaria), insurance (assicurazione di garanzia) o share (quota sociale di una cooperativa d'abitazione: capitale della cooperativa, non una garanzia). Il denaro o le cartevalori vanno depositati presso una banca a nome del conduttore (art. 257e cpv. 1 CO), anche una garanzia in contanti. |

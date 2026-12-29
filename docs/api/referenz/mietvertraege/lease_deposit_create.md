@@ -39,6 +39,6 @@ Legt eine Kaution an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |
 | `lease` | Wert: Id oder Code | ja | Mietvertrag: seine Id. Die Kaution steht beim Hauptvertrag, nie bei einem mit ihm verknüpften Vertrag. |
 | `note` | string |  | Interne Notiz. |
-| `over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert, und die Datenprüfungen nennen sie; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
+| `over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
 | `policy_number` | string |  | Nummer der Police oder der Garantie. |
 | `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | ja | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
