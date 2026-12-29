@@ -5,10 +5,7 @@
 /* ---------- Hell ---------- */
 :root,
 [data-md-color-scheme="default"] {
-  --atrion-navy: #0b1f3a;
   --atrion-orange: #ff7a1a;
-  --atrion-sky: #bfe3ff;
-  --atrion-subtle: #eaf5ff;
 
   --md-primary-fg-color: #0b1f3a;
   --md-primary-fg-color--light: #1c3559;
