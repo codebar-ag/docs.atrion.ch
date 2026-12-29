@@ -8,7 +8,7 @@ La vue d'ensemble montre d'un coup d'œil comment votre gérance est organisée 
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous voyez ici les mêmes mandats que dans la liste **Mandats** : comme atrion User les mandats de vos gérances et ceux que vous avez ouverts vous-même tant qu'ils sont en brouillon, comme atrion Administrator tous.
+Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous voyez ici les mêmes mandats que dans la liste **Mandats** : comme atrion User les mandats de vos équipes et ceux que vous avez ouverts vous-même tant qu'ils sont en brouillon, comme atrion Administrator tous.
 
 ## Étapes
 
@@ -24,7 +24,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
     ![Filtré par gérance et par nom](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Cliquez sur un mandat. Une boîte de dialogue montre ses immeubles, chacun avec numéro, nom, NPA et lieu, type d'immeuble et le nombre de ses objets.
+4. Cliquez sur un mandat. Une boîte de dialogue montre ses immeubles, chacun avec numéro, nom, NPA et localité, type d'immeuble et le nombre de ses objets.
 
     ![Les immeubles d'un mandat dans la boîte de dialogue](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 

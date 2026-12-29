@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
-version: 20.0.1.0.0
-quelle: 065bd62
+version: 20.0.1.0.1
+quelle: 4373e9af
 description: "atrion Documenti: archiviare i documenti dei mandati, ritrovarli ovunque e generare PDF dai propri modelli."
 ---
 
@@ -15,7 +15,7 @@ Contratti, piani, verbali e lettere appartengono a un mandato, un immobile, un e
 
 ## Installazione
 
-L'app ha bisogno di Odoo Enterprise con l'app **Documenti**. Installala sotto **App** con *atrion Documents*. Poi ogni mandato e ogni immobile ha la propria cartella; non devi crearne nessuna. Per il PDF il server ha bisogno del programma WeasyPrint; lo installa il tuo partner di hosting, e la verifica preliminare indica se c'è.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Ogni mandato e ogni immobile ha la propria cartella; non devi crearne nessuna. Per il PDF il server ha bisogno del programma WeasyPrint; lo installa il tuo partner di hosting, e la verifica preliminare indica se c'è.
 
 ## Funzioni
 
@@ -36,6 +36,8 @@ I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e di
 I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare › Tipi di documento**, con il loro periodo di conservazione. Accanto, sotto **Documenti richiesti**, decidi quali documenti servono a un mandato, un immobile o un oggetto.
 
 I documenti in arrivo li riceve l'app [Posta in arrivo](../eingang/atrion_inbox.md).
+
+atrion legge il testo di ogni documento in background, così la [ricerca](dokumente-finden.md) lo trova, con un limite di dimensione e di tempo; dei file molto grandi può mancare una parte. Riconosce il testo di scansioni e foto archiviate solo se un atrion Administrator attiva **Riconoscere scansioni e foto** sotto [Impostazioni](../atrion_settings.md). Lì si imposta anche la dimensione massima di un file.
 
 ## Diritti
 

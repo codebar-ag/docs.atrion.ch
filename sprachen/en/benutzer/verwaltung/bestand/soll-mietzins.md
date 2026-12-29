@@ -31,6 +31,7 @@ People with the **atrion User** or **atrion Administrator** role. Only an **atri
 ## Notes
 
 - At most one target rent applies on any day. Earlier ones are kept.
+- When the property or the unit ends, atrion archives the target rents that would apply only afterwards.
 - To change a wrong amount or day, use **Correct** in the target rent and give the reason. A discount is a positive amount and is subtracted.
 - Without an area the price per m² stays empty.
 - You enter up to 500 units at a time. For Excel select the rows and then **Actions › Export**; you need the export right in Odoo for that.

@@ -14,7 +14,7 @@ Le **amministrazioni** rispecchiano la struttura della tua azienda, ad esempio p
 
 La tua **società di amministrazione** esiste una sola volta. Sotto ci sono le amministrazioni, e ogni mandato appartiene a esattamente un'amministrazione. Un mandato ha la sua società con la propria contabilità; contiene gli immobili con i loro edifici e oggetti.
 
-**Chi vede quale mandato?** Chi è elencato nella scheda **Utenti** di un'amministrazione vede i suoi mandati. Un **team** segue i mandati solo a titolo informativo: mostra chi è responsabile, ma non dà il diritto di vedere un mandato.
+**Chi vede quale mandato?** Lo determinano i **team**: se un team è assegnato a un'amministrazione, i suoi membri ne vedono tutti i mandati; se è assegnato a un singolo mandato, solo quello. Il selettore delle società in alto a destra non dà diritti: un mandato scelto lì imposta negli elenchi solo il filtro **Mandati scelti**, che puoi togliere nella ricerca.
 
 <div class="atrion-karten" markdown>
 [**Amministrazioni** Filiali o team a cui appartiene ogni mandato.](verwaltungen.md)

@@ -27,4 +27,5 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 ## Note
 
 - La **×** nell'etichetta rimuove la ricerca.
+- Trovi un record anche con il nome che atrion mostra, digitato o copiato: «1001 · Muster AG», «8000 Zürich» o, per un giustificativo mensile, «dicembre 2026».
 - Più termini nello stesso campo si combinano con **oppure**, termini in campi diversi con **e**.

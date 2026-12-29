@@ -27,4 +27,3 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 ## Hinweise
 
 - Eine Feldauswahl speicherst du als Vorlage über **Select a template**.
-- **Updatable fields only** zeigt nur Felder, die du später wieder importieren kannst.

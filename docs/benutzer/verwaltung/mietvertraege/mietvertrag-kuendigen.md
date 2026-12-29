@@ -35,9 +35,11 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Ein früherer Termin ist möglich, braucht aber eine Begründung.
 - Bis zum letzten Tag steht der Vertrag auf **Gekündigt**, danach auf **Beendet**. Der Filter **Gekündigt, ohne Nachfolge** zeigt, wofür du noch eine Mietpartei suchst. Gibt es schon einen nächsten Vertrag, führt **Nachfolge öffnen** dorthin.
+- Übergebt ihr die Bewirtschaftung der Liegenschaft und die Mietpartei bleibt, kündigst du nicht: Du übergibst den Vertrag beim Beenden der Liegenschaft, siehe [Liegenschaft beenden](../bestand/index.md#liegenschaft-beenden). Bis und mit dem letzten Tag kannst du ihn noch kündigen. Danach steht er auf **Bewirtschaftung übergeben**; kündigt die Mietpartei erst dann, stehen die drei Schritte dafür am selben Ort.
 - Solange der Vertrag läuft, nimmst du die Kündigung mit **Kündigung zurückziehen** zurück und nennst den Grund.
 - Hat ein Mietvertrag bereits geendet, zum Beispiel aus dem Altsystem, erfasst du ihn als Entwurf und klickst auf **Als beendet erfassen**. Das geht auch, wenn das Objekt schon wieder vermietet ist: Der Vertrag belegt es nur bis zu seinem letzten Tag. Überschneidet er sich mit einem anderen Mietvertrag, lehnt atrion ab und nennt diesen.
 - Läuft ein verknüpfter Vertrag allein weiter, steht an beiden Verträgen ein Hinweis.
 - Weichen die ortsüblichen Kündigungstermine ab, trägst du sie an der Liegenschaft ein.
 - Unter **Verwaltung › Mietverträge › Fristen** siehst du alle kommenden Termine: gekündigte Verträge, befristete Verträge und das Ende von Mindestdauern.
+- Endet die Mindestdauer für beide Seiten am selben Tag, steht unter **Fristen** eine Zeile: **Mindestdauer endet**. Sonst sind es zwei, und jede nennt zuerst, für wen sie gilt, zum Beispiel **Mietpartei: Mindestdauer endet**.
 - Das Kündigungsschreiben und das amtliche Formular erstellt atrion noch nicht.

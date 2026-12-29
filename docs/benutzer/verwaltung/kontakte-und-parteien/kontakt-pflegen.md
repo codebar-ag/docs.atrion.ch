@@ -27,8 +27,23 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 ## Hinweise
 
 - **E-Mail**, **Telefon** und **Website** oben im Formular sind die Hauptangaben des Kontakts. Die anderen Apps sehen dieselben Werte, zum Beispiel **Kontakte** oder der Dialog für eine E-Mail. atrion bringt die Telefonnummer ins internationale Format und schreibt die E-Mail-Adresse klein, wie bei den weiteren Einträgen.
-- Führst du zwei Kontakte zusammen, bleiben Telefon, E-Mail und Website des anderen Kontakts als Einträge unter **Weitere Kommunikation** erhalten. Der andere Kontakt wird gelöscht; seine Mitgliedschaften, Adressen, Bankkonten, Mandate, sein Verlauf und seine Importkennung gehen auf den Kontakt über, der bleibt.
 - Eine Nummer, die nicht mehr gilt, schaltest du auf inaktiv, statt sie zu löschen. Sie bleibt grau in der Liste.
 - Jede Änderung steht im Chatter rechts und im Audit.
 - Einen Kontakt, den du nicht mehr brauchst, archivierst du. Das geht erst, wenn er nicht mehr Rechtsträger eines Mandats ist, das nicht archiviert ist, und nicht mehr Mitglied einer aktiven Partei. Sonst zeigt atrion beim Klick auf **Archivieren** alle Gründe auf einmal.
 - Was die Prüfungen der App [Datenqualität](../../datenqualitaet/index.md) an einem Kontakt finden, zum Beispiel eine Telefonnummer im falschen Format oder eine mögliche Dublette, siehst du dort unter **Befunde**.
+
+## Kontakte zusammenführen
+
+Ist jemand doppelt erfasst, macht ein **atrion Administrator** aus zwei oder drei Kontakten einen.
+
+1. Öffne **Verwaltung › Kontakte › Kontakte**, wähle die Kontakte mit den Kästchen links aus und klicke oben **Zusammenführen**.
+2. Wähle unter **Kontakt, der bleibt** den richtigen und klicke **Zusammenführen**. Die anderen werden gelöscht.
+
+    ![Zwei Kontakte zusammenführen](../../../assets/screenshots/kontakt-pflegen/04-zusammenfuehren.png)
+
+- Mitgliedschaften, Adressen, Bankkonten, Mandate, Verlauf und Importkennung gehen auf den Kontakt über, der bleibt. Telefon, E-Mail und Website der anderen bleiben als Einträge unter **Weitere Kommunikation** erhalten.
+- Ein Bankkonto, das von einem gelöschten Kontakt kommt, ist danach nicht mehr bestätigt. Vergleiche die IBAN und [bestätige es neu](../../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen). Bestreitungsvermerke bleiben alle erhalten.
+- Im Reiter **Verlauf** nennt der zugeklappte Abschnitt **Zusammengeführt** Nummer und Name der früheren Kontakte und den Tag. Importquelle, alte Nummer und Importkennung blendest du mit dem Symbol rechts im Kopf der Liste ein. Auch der Chatter nennt die früheren Kontakte mit Nummer und Name. Ein atrion Administrator sieht dort auch die **Frühere Datenbank-ID**, mit der das Audit und die Aufrufe eines KI-Providers sie weiterhin nennen; über die Schnittstelle heisst sie `former_id`. So finden eine Auskunft und eine Löschung auch, was unter dem früheren Kontakt steht.
+- atrion lehnt ab, wenn es nicht derselbe sein kann, zum Beispiel bei einer Person und einer Firma. Auch nicht zusammenführen lassen sich ein anonymisierter Kontakt und zwei Kontakte, die miteinander zu tun haben: eine Beziehung zueinander, gleichzeitig Mitglied derselben Partei, oder der eine bürgt für den anderen. atrion nennt den Grund.
+
+![Der frühere Kontakt im Reiter Verlauf](../../../assets/screenshots/kontakt-pflegen/05-zusammengefuehrt.png)

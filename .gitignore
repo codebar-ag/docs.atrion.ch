@@ -1,4 +1,5 @@
 site/
+site-lokal/
 .cache/
 __pycache__/
 .venv/

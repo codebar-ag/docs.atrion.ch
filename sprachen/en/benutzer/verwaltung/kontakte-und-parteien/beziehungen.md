@@ -8,7 +8,7 @@ Between two contacts you record who represents whom or who belongs together, for
 
 ## Who can do this
 
-People with the **atrion User** or **atrion Administrator** role see and add relations and end them. Only an **atrion Administrator** may correct them.
+People with the **atrion User** or **atrion Administrator** role see and add relations, end and correct them.
 
 ## Steps
 
@@ -41,6 +41,7 @@ The kinds are fixed: deputy (KESB), guardian, legal representative (parents), au
 ## Notes
 
 - A relation is never deleted. When it ends, click **End** in its row, choose the last day and an **End reason**, for example "Lifted by the authority" or "Death". It stays in the list in grey.
-- An atrion Administrator corrects a wrong entry with **Correct**: kind, since, until and end reason, with a note under **Why is it corrected?** for the history.
+- You correct a wrong entry with **Correct**: kind, since, until and end reason, with a note under **Why is it corrected?** for the history.
+- When you open the representative, the same tab names whom they represent and in which role.
 - Two relations of the same kind between the same contacts may not run at the same time, and a contact cannot be in a relation with itself.
 - Through the interface: `relation_create`, `relation_end` and `relation_correct`.

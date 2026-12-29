@@ -14,6 +14,7 @@ Parteien (Person, Firma, Gemeinschaft) und ihre Mitglieder mit Rolle und Anteil.
 [**party_read** `GET /parties/{id}` Liest eine Partei über die Id, mit allen Feldern, die die API zeigt.](party_read.md)
 [**party_update** `PATCH /parties/{id}` Ändert Felder der Partei.](party_update.md)
 [**party_archive** `POST /parties/{id}/archive` Archiviert eine Partei.](party_archive.md)
+[**party_delete_mistake** `POST /parties/{id}/delete_mistake` Löscht eine irrtümlich erfasste Partei endgültig: nur solange kein Mandat, Mietvertrag, keine Kaution und keine Liegenschaft auf sie verweist, samt Mitgliedschaften und der Adresse einer Gemeinschaft.](party_delete_mistake.md)
 [**party_move** `POST /parties/{id}/move` Zügelt eine Partei ab einem Datum an eine neue Adresse.](party_move.md)
 [**membership_search** `GET /memberships` Sucht Mitgliedschaften nach Filter, Freitext und Sortierung.](membership_search.md)
 [**membership_create** `POST /memberships` Legt eine Mitgliedschaft an.](membership_create.md)

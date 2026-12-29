@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
-version: 20.0.1.0.0
-quelle: 065bd62
+version: 20.0.1.0.1
+quelle: 4373e9af
 description: "atrion Dokumente: Dokumente der Mandate ablegen, überall wiederfinden und aus eigenen Vorlagen als PDF erzeugen."
 ---
 
@@ -15,7 +15,7 @@ Verträge, Pläne, Protokolle und Briefe gehören zu einem Mandat, einer Liegens
 
 ## Installation
 
-Die App braucht Odoo Enterprise mit der App **Dokumente**. Installiere sie unter **Apps** mit *atrion Documents*. Danach hat jedes Mandat und jede Liegenschaft einen eigenen Ordner; du musst keinen anlegen. Für das PDF braucht der Server das Programm WeasyPrint; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob es da ist.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Darum hat jedes Mandat und jede Liegenschaft einen eigenen Ordner; du musst keinen anlegen. Für das PDF braucht der Server das Programm WeasyPrint; das richtet dein Hosting-Partner ein, und die Vorprüfung zeigt, ob es da ist.
 
 ## Funktionen
 
@@ -36,6 +36,8 @@ Angebundene Programme und KI-Assistenten arbeiten über die [atrion API](../../.
 Die Dokumentarten stehen unter **Stammdaten › Portfolio › Dokumentarten**, mit der Dauer ihrer Aufbewahrung. Welche Dokumente ein Mandat, eine Liegenschaft oder ein Objekt braucht, legst du daneben unter **Benötigte Dokumente** fest.
 
 Eingehende Dokumente nimmt die App [Eingang](../eingang/atrion_inbox.md) entgegen.
+
+atrion liest den Text jedes Dokuments im Hintergrund, damit die [Suche](dokumente-finden.md) es findet, mit einer Grenze für Grösse und Zeit; bei sehr grossen Dateien kann ein Teil fehlen. Den Text abgelegter Scans und Fotos erkennt es nur, wenn atrion Administrator **Scans und Fotos erkennen** unter [Einstellungen](../atrion_settings.md) einschaltet. Dort steht auch, wie gross eine Datei höchstens sein darf.
 
 ## Rechte
 

@@ -26,3 +26,8 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 - **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern und Adressen (Rechnung, Korrespondenz) im Reiter **Adressen und Kommunikation**, Bankverbindungen im Reiter **Bank**.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.
+- Passt Name und Ort, Geburtsdatum oder UID zu einem bestehenden Kontakt, warnt das Formular und nennt ihn, oben und gleich dort, wo du den Namen eintippst. Ist es derselbe, öffne ihn, statt einen zweiten anzulegen. Speicherst du trotzdem, steht das im Audit.
+
+    ![Warnung vor einem Kontakt, den es schon gibt](../../../assets/screenshots/kontakt-anlegen/03-doppelt.png)
+
+- Eine Postleitzahl in der Schweiz oder in Liechtenstein hat 4 Ziffern, in anderen Ländern höchstens 10 Buchstaben und Ziffern. Strasse, Adresszusatz, Ort und c/o haben je höchstens 128 Zeichen. Ist etwas länger, speichert atrion nicht und nennt das Feld. Dasselbe gilt bei Liegenschaften und Gebäuden und über die Schnittstelle.

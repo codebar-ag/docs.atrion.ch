@@ -12,7 +12,7 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 
 ## Étapes
 
-1. Ouvrez **Paramètres › Utilisateurs & Sociétés › Utilisateurs** et la personne. Dans l'onglet **Droits d'accès**, choisissez sous **Rôle** le niveau souhaité, **Utilisateur** ou **Administrateur**, et adaptez en dessous les droits par domaine.
+1. Ouvrez **Paramètres › Utilisateurs & Sociétés › Utilisateurs** et la personne. Dans l'onglet **Droits d'accès**, choisissez sous **Rôle** **Restreint**, **Utilisateur** ou **Administrateur** et adaptez en dessous les droits par domaine.
 
     ![Ouvrez Paramètres › Utilisateurs & Sociétés › Utilisateurs et la personne](../../assets/screenshots/zugriffsrechte-setzen/01-rolle.png)
 
@@ -23,6 +23,6 @@ Uniquement l'administration, c'est-à-dire les personnes ayant le rôle **Admini
 ## Remarques
 
 - Les modifications s'appliquent dès le prochain chargement de page de la personne.
-- Pour atrion, choisissez dans le domaine **atrion** **atrion User** (travaille avec les mandats, les parties et les contacts) ou **atrion Administrator** (peut en plus activer, résilier et archiver des mandats, corriger des affiliations, tenir à jour les gérances et les données de base et utiliser les apps **Autorisations**, **API** et **MCP**). Un atrion User ne voit que les mandats des gérances pour lesquelles il travaille ; vous le définissez sous [Autorisations](berechtigungen/index.md).
+- Pour atrion, choisissez dans le domaine **atrion** **atrion User** (travaille avec les mandats, les parties, les contacts et les baux, archive des contacts et des parties et corrige des saisies erronées) ou **atrion Administrator** (peut en plus activer, résilier et archiver des mandats, supprimer des saisies erronées, tenir à jour les gérances et les données de base et utiliser les apps **Autorisations**, **API** et **MCP**). Un atrion User ne voit que les mandats des gérances pour lesquelles il travaille ; vous le définissez sous [Autorisations](berechtigungen/index.md).
 - L'audit a ses propres droits : **Audit : Lecture** (vue d'ensemble, journaux, rapports) et **Audit : Administration** (en plus paramètres, règles, contrôle d'intégrité et export). Ils ne font pas partie d'**atrion Administrator** ; le compte de l'administration a **Audit : Administration** dès le départ.
 - D'autres domaines de droits apparaissent dès que d'autres apps sont installées.

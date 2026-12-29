@@ -23,8 +23,8 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 ## Remarques
 
 - atrion ne fournit aucun texte de contrat. Faites vérifier votre modèle par un juriste.
-- Si aucun modèle validé ne convient au bail, atrion l'indique. **Ouvrir les modèles** vous mène aux modèles.
-- Chaque bail a son propre document, avec une ligne de signature pour chaque membre de la partie locataire.
+- Si aucun modèle validé ne convient au bail, atrion l'indique. **Ouvrir les modèles** vous mène aux modèles, même si aucun n'est encore validé : vous y créez un modèle et le faites valider.
+- Chaque bail a son propre document, avec une ligne de signature pour chaque membre du locataire.
 - S'il manque une donnée dont votre modèle a besoin, atrion l'indique et ne crée rien.
 - Une annexe d'un modèle validé ne change plus. Vous saisissez une nouvelle édition comme nouvelle annexe.
 - Si vous choisissez des annexes, le texte doit les nommer : placez-y le champ **Document : annexes avec leur édition**. Sinon, atrion ne valide pas le modèle.

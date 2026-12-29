@@ -21,7 +21,7 @@ Legt eine Branche oder einen Beruf an. Mit dry_run wird nur geprüft, und alle F
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -29,8 +29,8 @@ Legt eine Branche oder einen Beruf an. Mit dry_run wird nur geprüft, und alle F
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `code` | string | ja | Fester technischer Schlüssel; REST, MCP und der Importer verweisen damit auf den Wert. |
-| `name` | string | ja | Name |
-| `sequence` | integer |  | Reihenfolge |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `name` | string | ja | Name |
+| `sequence` | integer |  | Reihenfolge |

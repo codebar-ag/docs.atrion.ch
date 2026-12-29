@@ -27,7 +27,7 @@ BEGRIFFE = {
      "fr": ("un cautionnement d'un bail", "du cautionnement d'un bail", "cautionnement", "les cautionnements"),
      "it": ("una fideiussione di un contratto", "della fideiussione di un contratto", "fideiussione", "le fideiussioni")},
     "tenant of a lease": {"de": ("eine Mietpartei eines Mietvertrags", "der Mietpartei eines Mietvertrags", "Mietpartei", "Mietparteien der Verträge"),
-     "fr": ("une partie locataire d'un bail", "de la partie locataire d'un bail", "partie locataire", "les parties locataires des baux"),
+     "fr": ("un locataire d'un bail", "du locataire d'un bail", "locataire", "les locataires des baux"),
      "it": ("un conduttore di un contratto", "del conduttore di un contratto", "conduttore", "i conduttori dei contratti")},
     "termination of a lease": {"de": ("eine Kündigung eines Mietvertrags", "der Kündigung eines Mietvertrags", "Kündigung", "Kündigungen von Mietverträgen"),
      "fr": ("une résiliation d'un bail", "de la résiliation d'un bail", "résiliation", "les résiliations de baux"),
@@ -230,6 +230,18 @@ BEGRIFFE = {
     "AI provider": {"de": ('einen KI-Provider', 'des KI-Providers', 'KI-Provider', 'KI-Provider'),
         "fr": ("un fournisseur d'IA", "du fournisseur d'IA", "fournisseur d'IA", "les fournisseurs d'IA"),
         "it": ('un provider di IA', 'del provider di IA', 'provider di IA', 'i provider di IA')},
+    "AI model": {"de": ("ein KI-Modell", "des KI-Modells", "KI-Modell", "KI-Modelle"),
+     "fr": ("un modèle d'IA", "du modèle d'IA", "modèle d'IA", "les modèles d'IA"),
+     "it": ("un modello di IA", "del modello di IA", "modello di IA", "i modelli di IA")},
+    "AI price": {"de": ("einen KI-Preis", "des KI-Preises", "KI-Preis", "KI-Preise"),
+     "fr": ("un prix d'IA", "du prix d'IA", "prix d'IA", "les prix d'IA"),
+     "it": ("un prezzo dell'IA", "del prezzo dell'IA", "prezzo dell'IA", "i prezzi dell'IA")},
+    "monthly receipt of the AI usage": {"de": ("einen Monatsbeleg der KI-Nutzung", "des Monatsbelegs der KI-Nutzung", "Monatsbeleg", "Monatsbelege der KI-Nutzung"),
+     "fr": ("un justificatif mensuel de l'utilisation de l'IA", "du justificatif mensuel de l'utilisation de l'IA", "justificatif mensuel", "les justificatifs mensuels de l'utilisation de l'IA"),
+     "it": ("un giustificativo mensile dell'utilizzo dell'IA", "del giustificativo mensile dell'utilizzo dell'IA", "giustificativo mensile", "i giustificativi mensili dell'utilizzo dell'IA")},
+    "data check": {"de": ("eine Datenprüfung", "der Datenprüfung", "Datenprüfung", "Datenprüfungen"),
+     "fr": ("un contrôle des données", "du contrôle des données", "contrôle des données", "les contrôles des données"),
+     "it": ("un controllo dei dati", "del controllo dei dati", "controllo dei dati", "i controlli dei dati")},
     "AI use": {"de": ('eine KI-Verwendung', 'der KI-Verwendung', 'KI-Verwendung', 'KI-Verwendungen'),
         "fr": ("une utilisation de l'IA", "de l'utilisation de l'IA", "utilisation de l'IA", "les utilisations de l'IA"),
         "it": ("un utilizzo dell'IA", "dell'utilizzo dell'IA", "utilizzo dell'IA", "gli utilizzi dell'IA")},
@@ -278,7 +290,7 @@ MEHRZAHL = {
     "unit ownerships": "owner of a unit",
     "documents": "document", "document templates": "document template", "document types": "document type",
     "target rents": "target rent", "master rent components": "rent component",
-    "ai providers": "AI provider", "ai uses": "AI use", "ai usages": "AI token usage",
+    "AI providers": "AI provider", "AI uses": "AI use", "AI models": "AI model", "AI prices": "AI price", "AI closings": "monthly receipt of the AI usage", "AI usages": "AI token usage",
     "document targets": "required document", "inbox entries": "inbox entry", "inbox rules": "inbox rule",
     "reference rates": "mortgage reference interest rate", "price indexes": "consumer price index (LIK)",
 }
@@ -287,6 +299,10 @@ _M = "|".join(sorted((re.escape(b) for b in MEHRZAHL), key=len, reverse=True))
 
 # (Muster, {Sprache: Vorlage}); in der Vorlage: {ein} {des} {name} {mehr} aus BEGRIFFE, {f} {ops} aus dem Filter
 MUSTER = [
+    (r"Required once the record is no longer a draft and one of these changes: (?P<f>[a-z0-9_, ]+)\.", {
+        "de": "Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: {f}.",
+        "fr": "Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : {f}.",
+        "it": "Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: {f}."}),
     (rf"Searches (?P<m>{_M}) by filter, free text and sort\.", {
         "de": "Sucht {mehr} nach Filter, Freitext und Sortierung.",
         "fr": "Recherche {mehr} par filtre, texte libre et tri.",
@@ -314,6 +330,18 @@ MUSTER = [
         "de": "Der Datensatz bleibt gespeichert und lässt sich wiederherstellen; nichts wird gelöscht.",
         "fr": "L'enregistrement reste stocké et peut être restauré ; rien n'est supprimé.",
         "it": "Il record resta salvato e può essere ripristinato; nulla viene eliminato."}),
+    (r"It stays stored and can be restored in atrion; nothing is deleted\.", {
+        "de": "Der Datensatz bleibt gespeichert und lässt sich in atrion wiederherstellen; nichts wird gelöscht.",
+        "fr": "L'enregistrement reste stocké et peut être restauré dans atrion ; rien n'est supprimé.",
+        "it": "Il record resta salvato e può essere ripristinato in atrion; nulla viene eliminato."}),
+    (r"It stays stored and can be restored with (?P<f>[a-z_]+\.[a-z_]+); nothing is deleted\.", {
+        "de": "Der Datensatz bleibt gespeichert und lässt sich mit {f} wiederherstellen; nichts wird gelöscht.",
+        "fr": "L'enregistrement reste stocké et peut être restauré avec {f} ; rien n'est supprimé.",
+        "it": "Il record resta salvato e può essere ripristinato con {f}; nulla viene eliminato."}),
+    (r"It stays stored, nothing is deleted, but it cannot be restored\.", {
+        "de": "Der Datensatz bleibt gespeichert, nichts wird gelöscht, er lässt sich aber nicht wiederherstellen.",
+        "fr": "L'enregistrement reste stocké, rien n'est supprimé, mais il ne peut pas être restauré.",
+        "it": "Il record resta salvato, nulla viene eliminato, ma non può essere ripristinato."}),
     (rf"Id of the (?P<b>{_B})\.", {"de": "Id {des}.", "fr": "Id {des}.", "it": "Id {des}."}),
     (rf"Free text, searched in the name of the (?P<b>{_B})\.", {
         "de": "Freitext, gesucht im Namen {des}.", "fr": "Texte libre, recherché dans le nom {des}.",
@@ -355,11 +383,10 @@ def uebersetzen(text, code, fehlend=None):
     ganz = _satz(text, code)
     if ganz is not None:
         return ganz
-    # Mehrere Sätze: Satz für Satz
-    saetze = re.split(r"(?<=\.) (?=[A-Z])", text)
-    if len(saetze) > 1:
-        teile = [_satz(s, code) for s in saetze]
-        if all(t is not None for t in teile):
+    # Mehrere Sätze: Satz für Satz; ein Satz kann auch mit «atrion» beginnen, immer klein
+    for grenze in (r"(?<=\.) (?=[A-Z])", r"(?<=\.) (?=[A-Z]|atrion )"):
+        teile = [_satz(s, code) for s in re.split(grenze, text)]
+        if len(teile) > 1 and all(t is not None for t in teile):
             return " ".join(teile)
     if fehlend is not None:
         fehlend.add(text)

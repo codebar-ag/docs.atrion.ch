@@ -22,7 +22,7 @@ description: "atrion API document_update (PATCH /documents/{id}): Ändert Felder
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
@@ -30,9 +30,9 @@ description: "atrion API document_update (PATCH /documents/{id}): Ändert Felder
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `content` | string |  | Die Datei in Base64. Beim Ändern wird sie zur neuen Fassung; die früheren bleiben erhalten. |
-| `media_type` | string |  | Medientyp der Datei, z. B. application/pdf; ohne Angabe aus der Datei erkannt. |
-| `name` | string |  | Dateiname mit Endung, z. B. Hausordnung.pdf. |
-| `type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. house_rules. |
 | `date` | date |  | Datum des Dokuments; Standard heute. |
-| `valid_until` | date |  | Letzter Tag, an dem das Dokument gilt. |
+| `media_type` | string |  | Medientyp der Datei, z. B. application/pdf; zählt nur, wenn die Datei selbst nicht zeigt, was sie ist. |
+| `name` | string |  | Dateiname mit Endung, z. B. Hausordnung.pdf. |
 | `sender` | Wert: Id oder Code |  | Partei, die das Dokument geschickt hat: ihre Id. |
+| `type` | Wert: Id oder Code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Dokumentart: Id oder Code von atrion.document.type, z. B. house_rules. |
+| `valid_until` | date |  | Letzter Tag, an dem das Dokument gilt. |

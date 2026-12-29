@@ -1,13 +1,13 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.27.0
-quelle: 55c2d71
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Tasso di riferimento e indice dei prezzi al consumo in atrion: le cifre ufficiali per le pigioni svizzere, con promemoria e aggiornamento."
 ---
 
 # App Tasso di riferimento e indice dei prezzi
 
-Le due cifre ufficiali su cui si basano le pigioni svizzere: il tasso ipotecario di riferimento e l'indice dei prezzi al consumo.
+Le due cifre ufficiali su cui si basano le pigioni svizzere: il tasso di riferimento e l'indice dei prezzi al consumo.
 
 ## Scopo
 
@@ -23,7 +23,7 @@ Viene installata automaticamente con [atrion](../verwaltung/atrion.md). I tassi 
 
 ![Elenco dei tassi di riferimento](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**. Se cambia, registra il tasso e il suo primo giorno con **Nuovo**.
+Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**. Se cambia, registra con **Nuovo** il tasso e **Valido dal**.
 
 **Dati di base › Registri › Indice dei prezzi al consumo** mostra l'indice per mese e base. Confronta solo valori della stessa base; atrion non converte.
 
@@ -35,7 +35,7 @@ I programmi collegati e gli assistenti IA leggono le due serie tramite l'[API di
 
 ## Impostazioni
 
-Nelle impostazioni dei registri svizzeri, blocco degli indici delle pigioni, scegli chi riceve il promemoria del tasso di riferimento e ogni quanto si aggiorna l'indice (di norma ogni settimana). Il registro degli aggiornamenti mostra ogni esecuzione; **Aggiorna ora** ne avvia una nuova.
+In **Impostazioni › Registri svizzeri**, blocco degli indici delle pigioni, scegli chi riceve il promemoria del tasso di riferimento e ogni quanto si aggiorna l'indice (di norma ogni settimana). **Fonti › Aggiornamenti dell'indice dei prezzi** mostra ogni esecuzione; **Aggiorna ora** ne avvia una nuova.
 
 ## Diritti
 

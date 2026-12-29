@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: cd84485
+quelle: 4373e9af
 description: "atrion Posta in arrivo: leggere i documenti ricevuti, riconoscerli e archiviarli nel mandato giusto, con regole chiare sulla protezione dei dati."
 ---
 
@@ -11,11 +11,11 @@ I documenti in arrivo in un solo posto: atrion li legge, riconosce di cosa si tr
 
 ## Scopo
 
-Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, riconosce i dati con un provider di IA, li confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio l'inquilina di una disdetta, la conferma sempre una persona.
+Disdette, polizze, fatture e rapporti di lavoro arrivano per molte vie. Nella posta in arrivo aspettano finché è chiaro a quale mandato, immobile e oggetto appartengono. atrion legge il testo, riconosce i dati con un provider di IA, li confronta con i tuoi dati di base e compila solo ciò che corrisponde esattamente una volta. Il resto lo decidi tu. Una parte, per esempio il conduttore di una disdetta, la conferma sempre una persona.
 
 ## Installazione
 
-L'app ha bisogno delle app [Documenti](../dokumente/atrion_documents.md) e [IA](../../administration/ki/atrion_ai.md). Installala sotto **App** con *atrion Inbox*. Per scansioni e foto il server ha bisogno dei programmi Tesseract e Poppler; li installa il tuo partner di hosting, e la verifica preliminare indica se ci sono.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Si basa sulle app [Documenti](../dokumente/atrion_documents.md) e [IA](../../administration/ki/atrion_ai.md). Per scansioni e foto il server ha bisogno dei programmi Tesseract e Poppler; li installa il tuo partner di hosting, e la verifica preliminare indica se ci sono.
 
 ## Funzioni
 
@@ -32,12 +32,12 @@ Sotto **Posta in arrivo › Elabora** vedi ciò che è ancora aperto. Togli il f
 | Nel documento | atrion trova |
 |---|---|
 | Indirizzo, numero dell'immobile o EGID | l'immobile e il suo mandato |
-| Numero del mandato | il mandato |
+| Numero del mandato, da solo, dopo la parola mandato o accanto al nome di quel mandato | il mandato |
 | IBAN, numero di conto, IDI o indirizzo e-mail del proprietario | il mandato, se il dato è registrato nel contatto |
 | Nome del proprietario, anche in un altro ordine | il mandato; lo verifica una persona |
 | Conto o numero cliente di un documento precedente | il mandato in cui hai archiviato il documento precedente |
 
-Se un numero porta a più mandati, non dice più nulla e scegli tu.
+Se un numero porta a più mandati, non dice più nulla e scegli tu. atrion non scambia un altro numero nel testo, per esempio un NPA, per il numero di un mandato. Se numero e nome portano a mandati diversi, decide una persona.
 
 ## Impostazioni
 

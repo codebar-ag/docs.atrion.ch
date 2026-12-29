@@ -16,7 +16,7 @@ Pour l’IA, les personnes ayant le rôle **atrion Administrator**. Pour l’adr
 
     ![L’utilisation Reconnaître les documents](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 
-2. Ouvrez **Entrée › Configuration**. Saisissez un nom sous **Adresse**, par exemple `documents`. Sous **Accepter les e-mails de**, vous décidez qui peut y écrire. Enregistrez.
+2. Ouvrez **Entrée › Configuration**. Saisissez un nom sous **Adresse**, par exemple `documents`. Sous **Accepter les e-mails de**, vous décidez qui peut y écrire : **Tout le monde** ou seulement les **Contacts connus**. **Personnel interne** n'est proposé que si l'app Odoo **Employés** est installée. Enregistrez.
 
     ![L’adresse e-mail de l’entrée](../../../assets/screenshots/eingang-einrichten/02-adresse.png)
 

@@ -21,23 +21,24 @@ Legt eine Kaution an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `lease` | Wert: Id oder Code | ja | Mietvertrag: seine Id. Die Kaution steht beim Hauptvertrag, nie bei einem mit ihm verknüpften Vertrag. |
-| `covered_leases` | Liste von Wert: Id oder Code |  | Mit diesem verknüpfte Verträge, welche die Kaution auch abdeckt, z. B. jener des Parkplatzes: ihre Ids. |
-| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | ja | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
-| `amount_agreed` | number | ja | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnräumen betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird abgelehnt. Anteilscheine zählen nicht mit. |
-| `date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
-| `amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
-| `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |
 | `account_number` | string |  | IBAN oder Kontonummer; eine IBAN wird geprüft. |
-| `policy_number` | string |  | Nummer der Police oder der Garantie. |
-| `note` | string |  | Interne Notiz. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `amount_agreed` | number | ja | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnraum betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird ohne over_limit_reason abgelehnt. Anteilscheine zählen nicht mit. |
+| `amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
+| `covered_leases` | Liste von Wert: Id oder Code |  | Mit diesem verknüpfte Verträge, welche die Kaution auch abdeckt, z. B. jener des Parkplatzes: ihre Ids. |
+| `date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `institution` | Wert: Id oder Code |  | Bank oder Versicherung, eine Partei: ihre Id. |
+| `lease` | Wert: Id oder Code | ja | Mietvertrag: seine Id. Die Kaution steht beim Hauptvertrag, nie bei einem mit ihm verknüpften Vertrag. |
+| `note` | string |  | Interne Notiz. |
+| `over_limit_reason` | string |  | Warum die Kaution bei Wohnraum über dem Höchstbetrag liegt, z. B. aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen. Damit wird eine solche Kaution gespeichert; jede Kaution, die über dem Höchstbetrag erfasst oder geändert wird, braucht ihren eigenen Grund. Nie für eine neue Vereinbarung. |
+| `policy_number` | string |  | Nummer der Police oder der Garantie. |
+| `type` | string: `cash`, `account`, `guarantee`, `insurance`, `share` | ja | Art: cash (Barkaution), account (Kautionskonto), guarantee (Bankgarantie), insurance (Kautionsversicherung) oder share (Anteilschein einer Wohnbaugenossenschaft: Kapital der Genossenschaft, keine Sicherheit). Geld oder Wertpapiere gehören auf eine Bank, auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |

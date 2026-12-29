@@ -22,20 +22,20 @@ Trasferisce un contatto a un nuovo indirizzo principale a partire da una data. I
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `canton` | Valore: id o codice |  | Cantone: il suo id o la sua sigla, per es. ZH. |
+| `care_of` | string |  | c/o. |
+| `city` | string | sì | Località. |
+| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
 | `date` | date |  | Giorno del trasloco; predefinito oggi. Il vecchio indirizzo principale termina il giorno prima. |
-| `street` | string | sì | Via. |
 | `house_number` | string |  | Numero civico. |
 | `house_number_suffix` | string |  | Complemento, per esempio a. |
-| `street2` | string |  | Seconda riga dell'indirizzo. |
-| `zip` | string | sì | NPA. |
-| `city` | string | sì | Località. |
-| `canton` | integer |  | Id del cantone (res.country.state). |
-| `country` | Valore: id o codice |  | Paese: il suo id o il codice ISO 3166, p. es. CH; predefinito CH. |
-| `care_of` | string |  | c/o. |
 | `po_box` | string |  | Casella postale. |
+| `street` | string | sì | Via. |
+| `street2` | string |  | Seconda riga dell'indirizzo. |
+| `zip` | string | sì | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

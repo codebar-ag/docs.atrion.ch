@@ -8,7 +8,7 @@ Zwischen zwei Kontakten hältst du fest, wer wen vertritt oder wer zusammengehö
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion User** oder **atrion Administrator** sehen und erfassen Beziehungen und beenden sie. Korrigieren darf nur ein **atrion Administrator**.
+Personen mit der Rolle **atrion User** oder **atrion Administrator** sehen und erfassen Beziehungen, beenden und korrigieren sie.
 
 ## Schritte
 
@@ -41,6 +41,7 @@ Die Arten sind fest vorgegeben: Beistandsperson (KESB), Vormundschaft, gesetzlic
 ## Hinweise
 
 - Eine Beziehung wird nie gelöscht. Endet sie, klickst du in ihrer Zeile **Beenden**, wählst den letzten Tag und einen **Grund des Endes**, zum Beispiel «Von der Behörde aufgehoben» oder «Tod». Sie bleibt grau in der Liste.
-- Eine Fehlerfassung korrigiert ein atrion Administrator mit **Korrigieren**: Art, Seit, Bis und Grund des Endes, mit einer Notiz unter **Warum wird korrigiert?** für den Verlauf.
+- Eine Fehlerfassung korrigierst du mit **Korrigieren**: Art, Seit, Bis und Grund des Endes, mit einer Notiz unter **Warum wird korrigiert?** für den Verlauf.
+- Öffnest du die Vertretung, nennt derselbe Reiter, wen sie vertritt und in welcher Rolle.
 - Zwei Beziehungen derselben Art zwischen denselben Kontakten dürfen nicht gleichzeitig laufen, und ein Kontakt kann nicht mit sich selbst in Beziehung stehen.
 - Über die Schnittstelle: `relation_create`, `relation_end` und `relation_correct`.

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_address
-version: 20.0.1.18.0
-quelle: 7b7a11a
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Indirizzi svizzeri: c/o, casella postale, complemento del numero, blocco indirizzo secondo la Posta, tipi di indirizzo con validità e traslochi."
 ---
 
@@ -11,7 +11,7 @@ Indirizzi come li richiede la Posta Svizzera, con più indirizzi per contatto e 
 
 ## Scopo
 
-Le lettere di un'amministrazione vanno agli indirizzi di corrispondenza, le fatture agli indirizzi di fatturazione, i versamenti ad altri indirizzi, e gli inquilini traslocano. Questa app dà a ogni contatto il blocco indirizzo secondo le regole della Posta e altri indirizzi con tipo e validità. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
+Le lettere di un'amministrazione vanno agli indirizzi di corrispondenza, le fatture agli indirizzi di fatturazione, i versamenti ad altri indirizzi, e i conduttori traslocano. Questa app dà a ogni contatto il blocco indirizzo secondo le regole della Posta e altri indirizzi con tipo e validità. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
 
 ## Installazione
 

@@ -1,0 +1,31 @@
+---
+description: "atrion API kai_ask (POST /op/kai.ask): Asks Kai, the expert for Swiss real estate management."
+---
+
+<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
+
+# kai_ask
+
+`POST /api/atrion/v1/op/kai.ask`
+
+Asks Kai, the expert for Swiss real estate management. It answers from its knowledge, the data of atrion the person sees and the internet, and names the source of every statement. The question goes to the AI provider of Kai; the person who asked and the audit log keep it. To answer yourself from the passages, use kai.search.
+
+| Property | Value |
+|---|---|
+| MCP tool | `kai_ask` |
+| Right | atrion_kai.group_kai |
+| Type | writing |
+| Operation | `kai.ask` version 1 |
+
+## Parameters
+
+| Name | In | Required | Description |
+|---|---|---|---|
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
+
+## Input
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `conversation` | uuid |  | Conversation this question follows on. |
+| `text` | string | yes | The question. |

@@ -27,4 +27,4 @@ Recherche les cautionnements par filtre, texte libre et tri. Renvoie une page et
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : seulement les cautionnements valables ce jour-là. |
 
-**Filtres :** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

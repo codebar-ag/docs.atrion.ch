@@ -26,4 +26,4 @@ Sucht Datenschutzbegehren nach Filter, Freitext und Sortierung. Gibt eine Seite 
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[number]`, `filter[kind]`, `filter[contact]`, `filter[date_received]`, `filter[date_due]`, `filter[responsible]`, `filter[state]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[number]`, `filter[kind]`, `filter[contact]`, `filter[date_received]`, `filter[date_due]`, `filter[responsible]`, `filter[state]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

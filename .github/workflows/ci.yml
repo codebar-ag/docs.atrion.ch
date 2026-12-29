@@ -24,18 +24,26 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Abdeckung und Links prüfen
+      - name: Tests der Skripte
+        run: python -m unittest discover -s tests
+      - name: Abdeckung, Links und Stand der Übersetzungen prüfen
         run: python scripts/check_docs.py
+      - name: Begriffe wie im Produkt
+        run: python scripts/begriffe.py
       - name: Navigation aktuell
         run: python scripts/gen_nav.py --check
       - name: API-Referenz aktuell
         run: python scripts/gen_api_referenz.py --check
+      - name: Fehlerseiten aktuell
+        run: python scripts/gen_fehler.py --check
       - name: Datenmodell aktuell
         run: python scripts/gen_datenmodell.py --check
       - name: Seiten für Agenten prüfen
         run: python scripts/gen_agenten.py --check
       - name: Website in allen Sprachen bauen (strict), mit Markdown, llms.txt und llms-full.txt für Agenten
         run: python scripts/bauen.py --strict
+      - name: Reiter Installation und Entwickler ebenso streng bauen (nach site-lokal/, nie veröffentlicht)
+        run: python scripts/bauen.py --lokal --strict
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/production' && github.event_name != 'pull_request'
         with:

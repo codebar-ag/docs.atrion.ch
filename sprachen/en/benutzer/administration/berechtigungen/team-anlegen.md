@@ -1,10 +1,10 @@
 ---
-description: "Create a team in atrion: responsible person, clerk, members, phone, email and the management units it works for."
+description: "Create a team in atrion: members with their role, phone, e-mail and the management units and mandates it looks after."
 ---
 
 # Creating a team
 
-Create a team that looks after mandates, for example a property management team for a region.
+Create a team that looks after mandates, for example a management team for a region.
 
 ## Who can do this
 
@@ -12,20 +12,26 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Permissions › Teams**. The list shows every team with responsible person, clerk, members, management units and the number of its mandates. Click **New**.
+1. Open **Permissions › Teams**. The list shows every team with responsible person, clerk, people, management units and the number of its mandates. Click **New**.
 
     ![Open Permissions › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 
-2. Enter **Name** and **Code**, as well as the team's **Phone** and **E-mail**. Under **People**, choose the **Responsible**, the **Clerk** and further **Members**. In the **Management units** tab you add the management units the team works for. Save with the cloud icon.
+2. Enter **Name** and **Code**, and the **Phone** and **E-mail** of the team.
 
-    ![Enter name, code and the people of the team](../../../assets/screenshots/team-anlegen/02-formular.png)
+3. In the **Members** tab, add each person with **Add a line** and choose their **Role** in this team, for example lead, clerk, accounting or letting.
 
-<!-- video -->
-<div class="atrion-video"><iframe src="https://player.vimeo.com/video/1255251461?dnt=1&title=0&byline=0&portrait=0" title="Video: Creating a team" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<!-- /video -->
+    ![Members with their role](../../../assets/screenshots/team-anlegen/02-mitglieder.png)
+
+4. In the **Management units** tab, add the management units the team works for: its members then see all their mandates. In the **Mandates** tab, attach it to single mandates. Save with **Save**.
+
+    ![Management units the team works for](../../../assets/screenshots/team-anlegen/03-verwaltungen.png)
 
 ## Notes
 
-- The **Code** is a fixed short name, for example the team's number in the previous system. Imports and the interface for programs find the team by it.
-- The **Mandates** tab shows which mandates a team looks after. You choose the team of a mandate in the mandate, in the **Team** field.
-- Archive a team that no longer exists. A mandate that still points to the team prevents deletion.
+- Members of the team see its mandates from their next page load. **Remove** in the row takes a person out of the team; the access ends at once, unless another team gives it. atrion records both in the audit.
+- The same person can be in several teams, with a role of their own in each.
+- You maintain the roles under **Master data › Mandates › Roles in a team**. Two marks of a role have an effect: whoever is **responsible** is asked to activate and reminded first; the **clerk** gets the to-dos of the mandates first. The role has no influence on the access.
+- **Permissions › Team members** shows all members of all teams with their role. Whoever was removed is there with the filter **Archived**: open the entry and click **Add again**.
+- You enter members here, on the person or over REST and MCP (`team_member_create`). atrion does not take them from a file or over Odoo's `/json/2`.
+- The **Code** is a fixed short name, for example the number of the team in the previous system. Imports and the interface for programs find the team by it.
+- Archive a team that no longer exists. An archived team no longer gives access, takes no members and cannot be attached. You find it with the filter **Archived** and can restore it, also over REST and MCP (`team_restore`); its members then see the mandates again.

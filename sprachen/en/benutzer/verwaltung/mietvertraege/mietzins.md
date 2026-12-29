@@ -28,8 +28,8 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 - All rents of your mandates are under **Management › Leases › Rents of the leases**, on request only the provisional ones.
 - A rent can only become definitive once every item of the ancillary costs is named one by one. What the lease does not name individually may not be charged separately.
-- You change a definitive rent only with the pencil **Correct** in the row and state the reason.
-- Use the icon at the right of the list header to show the ancillary costs, the due dates and the difference from the target rent.
+- You correct a rent with the pencil **Correct** in the row and a note that says why. The note is always required, for a provisional rent and through the interface (`note`) too.
+- Use the icon at the right of the list header to show the end, the ancillary costs, the due dates and the difference from the target rent.
 - You record future rents in advance, for example for a stepped rent. It is only valid if the lease runs for at least three years and the rent rises at most once a year (art. 269c CO). atrion warns you if one of these is missing.
 - Recording an increase in atrion does not replace the official form.
 - If the rent differs from the [target rent](../bestand/soll-mietzins.md) of the unit, atrion shows the difference.

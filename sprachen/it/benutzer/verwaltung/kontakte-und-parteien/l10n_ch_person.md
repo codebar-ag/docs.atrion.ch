@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.18.0
-quelle: 7b7a11a
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Dati personali svizzeri: nome, sesso, nascita, luogo di attinenza, stato civile e permesso per stranieri con codici ufficiali, e appellativo."
 ---
 
@@ -11,7 +11,7 @@ I dati personali di un contatto come li conoscono le autorità e i registri sviz
 
 ## Scopo
 
-Un'amministrazione immobiliare ha bisogno di più di un nome da inquilini, proprietari ed eredi: data di nascita, nazionalità, luogo di attinenza, stato civile o il permesso per stranieri con la sua scadenza. Questa app aggiunge questi dati a ogni contatto, con gli elenchi ufficiali degli standard svizzeri eCH-0011 ed eCH-0006. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
+Un'amministrazione immobiliare ha bisogno di più di un nome da conduttori, proprietari ed eredi: data di nascita, nazionalità, luogo di attinenza, stato civile o il permesso per stranieri con la sua scadenza. Questa app aggiunge questi dati a ogni contatto, con gli elenchi ufficiali degli standard svizzeri eCH-0011 ed eCH-0006. Non contiene nulla di cui solo atrion abbia bisogno e si può usare in ogni istanza Odoo svizzera.
 
 ## Installazione
 

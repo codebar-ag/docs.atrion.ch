@@ -8,7 +8,7 @@ description: "atrion API lease_deadlines (POST /op/lease.deadlines): Listet die 
 
 `POST /api/atrion/v1/op/lease.deadlines`
 
-Listet die Fristen der aktiven Mietverträge auf: den Tag, auf den gekündigt wurde, das Ende einer Befristung und einer Mindestdauer. Höchstens 500, die nächste zuerst; total zählt alle.
+Listet die Fristen der aktiven Mietverträge auf: den Tag, auf den gekündigt wurde, das Ende einer Befristung und einer Mindestdauer, die nächste zuerst.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -21,14 +21,16 @@ Listet die Fristen der aktiven Mietverträge auf: den Tag, auf den gekündigt wu
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `cursor` | string |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `date_from` | date |  | Fristen ab diesem Tag; Standard heute. |
-| `date_until` | date |  | Fristen bis zu diesem Tag. |
+| `date_to` | date |  | Fristen bis zu diesem Tag. |
 | `kinds` | Liste von string: `terminated`, `fixed_end`, `min_end_tenant`, `min_end_landlord` |  | Nur diese Arten. |
+| `limit` | integer |  | Einträge je Seite, höchstens 200. |
 | `mandate` | uuid |  | Nur Mietverträge dieses Mandats. |
 | `property` | uuid |  | Nur Mietverträge dieser Liegenschaft. |

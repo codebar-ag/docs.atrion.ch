@@ -29,3 +29,4 @@ Personen mit der Rolle **atrion Administrator**.
 - Viele KI-Assistenten registrieren sich beim ersten Verbinden selbst. Sie erscheinen dann hier mit der Herkunft **Automatisch**.
 - Wer sich verbindet, bestätigt die Verbindung mit dem eigenen Login und arbeitet danach mit den eigenen Rechten.
 - Welche Personen verbunden sind, siehst du unter [Verbundene Apps](verbundene-apps.md).
+- Das Geheimnis erzeugst du mit **Geheimnis erzeugen**. Das erste kommt ohne Rückfrage; ein neues ersetzt das alte sofort, darum fragt atrion vorher nach. Ein archivierter Client erhält keines: Stelle ihn zuerst wieder her.

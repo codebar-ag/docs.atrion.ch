@@ -1,10 +1,10 @@
 ---
-description: "In atrion prüfen, welche Mandate eine Person sieht: eingetragene Verwaltungen, sichtbare, nur betreute und nicht sichtbare Mandate."
+description: "In atrion prüfen, welche Mandate eine Person sieht und warum: über ihre Teams, als Eröffnerin eines Entwurfs oder als Administrator."
 ---
 
 # Wer sieht was
 
-Prüfen, welche Mandate eine Person sieht und warum, bevor du ihre Verwaltungen oder Teams änderst.
+Prüfen, welche Mandate eine Person sieht und warum, bevor du ihre Teams änderst.
 
 ## So hängt es zusammen
 
@@ -12,7 +12,7 @@ Prüfen, welche Mandate eine Person sieht und warum, bevor du ihre Verwaltungen 
 --8<-- "wer-sieht-was.svg"
 </figure>
 
-Eine Person sieht die Mandate jeder Verwaltung, in der sie eingetragen ist, und die Mandate, die sie selbst eröffnet hat, solange diese im Entwurf sind. Sobald ein Mandat aktiviert ist, zählt nur noch seine Verwaltung. Ein **Team** betreut Mandate nur zur Information: Wer im Team ist, aber nicht in der Verwaltung des Mandats eingetragen, sieht das Mandat nicht. atrion Administrator sieht immer alle Mandate.
+Eine Person sieht die Mandate ihrer **Teams**. Ein Team ist einer Verwaltung zugeordnet, dann sehen seine Mitglieder alle ihre Mandate, oder einem einzelnen Mandat, dann sehen sie nur dieses. Dazu sieht eine Person die Mandate, die sie selbst eröffnet hat, solange diese im Entwurf sind; sobald ein Mandat aktiviert ist, zählen nur noch die Teams. Welche Rolle sie im Team hat, spielt für den Zugriff keine Rolle. atrion Administrator sieht immer alle Mandate.
 
 ## Wer darf das
 
@@ -28,29 +28,17 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Eine Person in der Suche](../../../assets/screenshots/wer-sieht-was/02-person-suchen.png)
 
-3. Die Person steht nun als **Benutzer** in der Suche, und du siehst alle Mandate. In jeder Verwaltung zeigt ein Feld, ob die Person dort **eingetragen** ist oder **nicht eingetragen**. Die Karten der Mandate zeigen, was sie sieht:
+3. Die Person steht nun als **Benutzer** in der Suche, und du siehst alle Mandate. In jeder Verwaltung zeigt ein Feld, ob die Person dort **in einem Team** oder **in keinem Team** ist. Eine normale Karte heisst, dass sie das Mandat sieht, eine blasse, dass sie es nicht sieht. Fährst du mit der Maus über eine Karte, nennt atrion den Grund.
 
-    | Karte | Bedeutung |
-    |---|---|
-    | normal | Die Person sieht das Mandat. |
-    | orange | Ihr Team betreut das Mandat, sie sieht es aber nicht, weil sie in seiner Verwaltung nicht eingetragen ist. |
-    | blass | Die Person sieht das Mandat nicht. |
+    ![Mandate, die eine Person sieht und nicht sieht](../../../assets/screenshots/wer-sieht-was/03-karte.png)
 
-    Hier ist Jutta Musterfrau in **ZH · Bewirtschaftung Zürich** eingetragen und sieht deren Mandate. Ihr Team betreut **2001 · STWEG Sonnenhalde**, das sie nicht sieht. Die Mandate in Bern sieht sie nicht. Fährst du mit der Maus über eine Karte, nennt atrion den Grund.
+4. Mit dem Pfeil rechts in der Suche öffnest du die Filter. Neben **Aktiv**, den Mandatsarten und den Zuständen gibt es für die gesetzte Person **Sieht** und **Sieht nicht**. Soll sie ein Mandat sehen, das sie nicht sieht, nimmst du sie in ein Team auf, das es betreut ([Teams einer Person](verwaltungen-einer-person.md)), oder ordnest ihr Team der Verwaltung oder dem Mandat zu ([Wer für eine Verwaltung arbeitet](personen-einer-verwaltung.md)).
 
-    ![Die Mandate aus Sicht von Jutta Musterfrau](../../../assets/screenshots/wer-sieht-was/03-karte.png)
-
-4. Mit dem Pfeil rechts in der Suche öffnest du die Filter. Neben **Aktiv**, den Mandatsarten und den Zuständen gibt es für die gesetzte Person **Sieht**, **Betreut, sieht nicht** und **Sieht nicht**. Wähle zum Beispiel **Betreut, sieht nicht**.
-
-    ![Die Filter für die gesetzte Person](../../../assets/screenshots/wer-sieht-was/04-filter-recht.png)
-
-5. Jetzt bleiben nur die Mandate, die das Team der Person betreut, ohne dass sie sie sieht. Soll sie diese Mandate sehen, trägst du sie in die Verwaltung ein, unter [Personen einer Verwaltung](personen-einer-verwaltung.md) oder [Verwaltungen und Teams einer Person](verwaltungen-einer-person.md).
-
-    ![Nur die betreuten Mandate, die sie nicht sieht](../../../assets/screenshots/wer-sieht-was/05-gefiltert.png)
+    ![Filter für die gesetzte Person](../../../assets/screenshots/wer-sieht-was/04-filter.png)
 
 ## Hinweise
 
-- Die Seite zeigt nur. Rechte änderst du über die Verwaltungen und Teams der Person.
+- Die Seite zeigt nur. Rechte änderst du über die Teams.
 - Der Firmenwechsler oben rechts ändert nichts daran, was eine Person sehen darf. Ein dort gewähltes Mandat setzt in Listen wie **Mandate**, **Liegenschaften**, **Objekte** oder **Befunde** nur den Filter **Gewählte Mandate**; ohne ihn sieht die Person alles aus allen Mandaten, die sie sehen darf.
 - Wie in der [Übersicht](../../verwaltung/uebersicht.md) ist der Filter **Aktiv** schon gesetzt; nimm ihn weg, um auch beendete und archivierte Mandate zu prüfen.
 - Bei einer Person mit der Rolle **atrion Administrator** steht in jeder Verwaltung **Administrator**: Sie sieht alle Mandate.

@@ -1,13 +1,13 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.27.0
-quelle: 55c2d71
+version: 20.0.1.30.0
+quelle: 115b191
 description: "Taux d’intérêt de référence et indice des prix à la consommation dans atrion : les chiffres officiels pour les loyers suisses."
 ---
 
 # Application Taux de référence et indice des prix
 
-Les deux chiffres officiels sur lesquels reposent les loyers suisses : le taux hypothécaire de référence et l’indice des prix à la consommation.
+Les deux chiffres officiels sur lesquels reposent les loyers suisses : le taux d'intérêt de référence et l’indice des prix à la consommation.
 
 ## Objectif
 
@@ -23,7 +23,7 @@ Installée automatiquement avec [atrion](../verwaltung/atrion.md). Les taux de r
 
 ![Liste des taux d’intérêt de référence](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Après chaque annonce, une activité le rappelle à l’administrateur des paramètres responsable. Si le taux ne change pas, il ouvre l’entrée la plus récente et clique sur **Confirmer sans changement**. S’il change, il saisit le taux et son premier jour avec **Nouveau**.
+Après chaque annonce, une activité le rappelle à l’administrateur des paramètres responsable. Si le taux ne change pas, il ouvre l’entrée la plus récente et clique sur **Confirmer sans changement**. S’il change, il saisit avec **Nouveau** le taux et **Valable dès**.
 
 **Données de base › Registres › Indice des prix à la consommation** montre l’indice par mois et par base. Ne comparez que des valeurs de la même base ; atrion ne convertit pas.
 
@@ -35,7 +35,7 @@ Les programmes connectés et les assistants d’IA lisent les deux séries par l
 
 ## Paramètres
 
-Dans les paramètres des registres suisses, bloc **Indices des loyers**, vous choisissez qui reçoit le rappel du taux de référence et la fréquence de mise à jour de l’indice (par défaut chaque semaine). Le journal des mises à jour montre chaque exécution ; **Mettre à jour maintenant** en lance une nouvelle.
+Sous **Paramètres › Registres suisses**, bloc **Indices des loyers**, vous choisissez qui reçoit le rappel du taux de référence et la fréquence de mise à jour de l’indice (par défaut chaque semaine). **Sources › Mises à jour de l'indice des prix** montre chaque exécution ; **Mettre à jour maintenant** en lance une nouvelle.
 
 ## Droits
 

@@ -16,7 +16,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Open Management › Contacts › Contacts](../../../assets/screenshots/kontakt-anlegen/01-liste.png)
 
-2. For a person, leave the **Company** switch off and enter **First name** and **Last name** in the **Person** tab; for a company, switch it on and enter the name at the top. Below, you record **Address**, **Language**, **Notification channel** and further details, and save with the cloud icon.
+2. For a person, leave the **Company** switch off and enter **First name** and **Last name** in the **Person** tab; for a company, switch it on and enter the name at the top. Below, you record **Address**, **Language**, **Notification channel** and further details, and save with **Save**.
 
     ![For a person, leave the Company switch off and enter first and last name in the Person tab](../../../assets/screenshots/kontakt-anlegen/02-formular.png)
 
@@ -26,3 +26,8 @@ People with the **atrion User** or **atrion Administrator** role.
 - You enter **Email**, **Phone** and **Website** directly in the form, further numbers and addresses (invoice, correspondence) in the **Addresses and communication** tab, bank details in the **Bank** tab.
 - Date of birth, nationality and other personal details are only visible to people with the corresponding right.
 - atrion assigns the contact number (for example K-10028) when saving.
+- If name and town, date of birth or UID match an existing contact, the form warns you and names it, at the top and right where you type the name. If it is the same one, open it instead of creating a second one. If you save anyway, the audit records it.
+
+    ![Warning about a contact that exists already](../../../assets/screenshots/kontakt-anlegen/03-doppelt.png)
+
+- A postcode in Switzerland or Liechtenstein has 4 digits, in other countries at most 10 letters and digits. Street, second address line, town and c/o have at most 128 characters each. If something is longer, atrion does not save and names the field. The same applies to properties and buildings and through the interface.

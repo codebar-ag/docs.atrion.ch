@@ -1,7 +1,7 @@
 ---
 modul: atrion_privacy
-version: 20.0.1.0.0
-quelle: ad3be95
+version: 20.0.1.0.1
+quelle: 4373e9af
 description: "L'app Protection des données d'atrion : renseignements sur une personne, registre des demandes avec délai, listes d'adresses et d'anniversaires."
 ---
 
@@ -15,7 +15,7 @@ Toute personne peut savoir quelles données vous traitez à son sujet. L'app les
 
 ## Installation
 
-L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et de l'[API](../../../api/index.md). Installez-la sous **Apps** avec *atrion Data protection*.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Elle s'appuie sur l'app [Documents](../../verwaltung/dokumente/atrion_documents.md) et sur l'[API](../../../api/index.md).
 
 ## Fonctions
 
@@ -27,7 +27,7 @@ L'app a besoin de l'app [Documents](../../verwaltung/dokumente/atrion_documents.
 
 ## Paramètres
 
-Sous **Paramètres › atrion Protection des données**, vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements.
+Sous [**Gérance › Paramètres**](../../verwaltung/atrion_settings.md), vous saisissez le lien vers votre **Déclaration de protection des données**. Il figure dans tous les renseignements. Un mandat peut avoir son propre lien : il figure alors à côté du titulaire de ce mandat.
 
 ## Droits
 

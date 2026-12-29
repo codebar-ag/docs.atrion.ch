@@ -1,0 +1,22 @@
+# Der Stack der Screenshots, zusätzlich zu docker/docker-compose.yml von core.atrion.ch (siehe demo_db.py): eigenes
+# Projekt, eigene Volumes, nur auf diesem Rechner erreichbar. Eingespielt wird mit der Rolle odoo, der Server läuft wie in
+# der Produktion als odoo_app. Ohne geplante Aktionen: Die Bilder bleiben gleich, und nichts fragt Register im Internet ab.
+name: atrion-docs
+
+services:
+  db:
+    restart: "no"
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+
+  odoo:
+    restart: "no"
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf", "-d", "${ATRION_DB:-odoo_atrion_docs}", "--max-cron-threads=0"]
+    ports:
+      - "127.0.0.1:${ATRION_PORT:-8075}:8069"
+    environment: &schluessel
+      # eigene je Rechner, von demo_db.py gesetzt (geheimnisse.py): Der gesicherte Stand ist damit verschlüsselt
+      ATRION_AI_SECRET_KEY: ${ATRION_AI_SECRET_KEY:?über scripts/demo_db.py starten}
+      ATRION_KAI_KEY: ${ATRION_KAI_KEY:?über scripts/demo_db.py starten}
+
+  odoo-update:
+    environment: *schluessel

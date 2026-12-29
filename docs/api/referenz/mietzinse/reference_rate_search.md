@@ -26,4 +26,4 @@ Sucht Referenzzinssätze nach Filter, Freitext und Sortierung. Gibt eine Seite u
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[rate]`, `filter[valid_from]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[rate]`, `filter[date_start]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

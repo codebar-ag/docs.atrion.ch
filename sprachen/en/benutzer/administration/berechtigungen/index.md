@@ -1,14 +1,14 @@
 ---
-description: "The Permissions app in atrion: create teams and decide which people work for which management unit and see its mandates."
+description: "The Permissions app in atrion: create teams, add people with their role and decide which mandates a team looks after and therefore sees."
 ---
 
 # Permissions
 
-The **Permissions** app is part of atrion and open to atrion Administrator only. Here you create teams and decide who works for which management unit and therefore sees which mandates.
+The **Permissions** app is part of atrion and open to atrion Administrator only. The teams decide who sees which mandates: a person is in a team with a role, and the team is attached to a management unit or a mandate.
 
 <div class="atrion-karten" markdown>
-[**Who sees what** Check which mandates a person sees, only looks after or does not see.](wer-sieht-was.md)
-[**Creating a team** Create a team with a responsible person, clerk, members and management units.](team-anlegen.md)
-[**People of a management unit** Decide who works for a management unit and sees its mandates.](personen-einer-verwaltung.md)
-[**Management units and teams of a person** Assign management units and teams to a person.](verwaltungen-einer-person.md)
+[**Who sees what** Check which mandates a person sees and why.](wer-sieht-was.md)
+[**Creating a team** Create a team with members, their roles, management units and mandates.](team-anlegen.md)
+[**Who works for a management unit** Attach teams to a management unit or a single mandate.](personen-einer-verwaltung.md)
+[**Teams of a person** Add a person to teams and choose their role.](verwaltungen-einer-person.md)
 </div>

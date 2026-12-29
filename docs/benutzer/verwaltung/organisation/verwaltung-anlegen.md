@@ -26,6 +26,6 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Den **Code** brauchen Importe und die Schnittstelle, zum Beispiel beim Anlegen eines Mandats. Wähle ihn kurz und ändere ihn später nicht. Mit welcher Nummer atrion beginnt, legst du unter **Einstellungen › atrion › Nummernvergabe** fest.
+- Den **Code** brauchen Importe und die Schnittstelle, zum Beispiel beim Anlegen eines Mandats. Wähle ihn kurz und ändere ihn später nicht. Mit welcher Nummer atrion beginnt, legst du unter **Verwaltung › Einstellungen** fest.
 - Den Namen in Französisch, Italienisch und Englisch trägst du im Reiter **Übersetzungen** ein.
 - Eine Verwaltung, die es nicht mehr gibt, archivierst du. Ihre Mandate behalten sie.

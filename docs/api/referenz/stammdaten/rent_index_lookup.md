@@ -21,11 +21,11 @@ Die zwei Zahlen, auf denen ein Mietzins in der Schweiz beruht, für einen Tag: d
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `date` | date | ja | Der Tag, der nachgeschlagen wird. |
 | `base_month` | date |  | Indexbasis des Landesindex, um ihn mit einem früheren Wert auf dieser Basis zu vergleichen; ohne Angabe die Basis, auf der das BFS damals publizierte. |
+| `date` | date | ja | Der Tag, der nachgeschlagen wird. |

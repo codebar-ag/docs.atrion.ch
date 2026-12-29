@@ -14,6 +14,7 @@ Parties (person, company, community) and their members with role and share.
 [**party_read** `GET /parties/{id}` Reads one party by its id with all fields the API shows.](party_read.md)
 [**party_update** `PATCH /parties/{id}` Changes fields of a party.](party_update.md)
 [**party_archive** `POST /parties/{id}/archive` Archives a party.](party_archive.md)
+[**party_delete_mistake** `POST /parties/{id}/delete_mistake` Deletes a party captured by mistake, for good: only while no mandate, lease, deposit or property refers to it, with its memberships and the address of a community.](party_delete_mistake.md)
 [**party_move** `POST /parties/{id}/move` Moves a party to a new address from a date on.](party_move.md)
 [**membership_search** `GET /memberships` Searches memberships by filter, free text and sort.](membership_search.md)
 [**membership_create** `POST /memberships` Creates a membership.](membership_create.md)

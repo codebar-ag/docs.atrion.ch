@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez Gérance › Mandats › Gérances et cliquez sur Nouveau](../../../assets/screenshots/verwaltung-anlegen/01-neu.png)
 
-2. Saisissez le **Nom**, par exemple « Gérance Bâle ». Vous pouvez fixer vous-même le **Code**, par exemple « BS » ; si vous le laissez vide, la gérance reçoit le prochain numéro libre à l'enregistrement. Si nécessaire, choisissez l'**Adresse** et la **Société de gérance**, et enregistrez avec l'icône de nuage.
+2. Saisissez le **Nom**, par exemple « Gérance Bâle ». Vous pouvez fixer vous-même le **Code**, par exemple « BS » ; si vous le laissez vide, la gérance reçoit le prochain numéro libre à l'enregistrement. Si nécessaire, choisissez l'**Adresse** et la **Société de gérance**, et enregistrez avec **Enregistrer**.
 
     ![Saisissez nom et code](../../../assets/screenshots/verwaltung-anlegen/02-formular.png)
 
@@ -26,6 +26,6 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Les imports et l'interface pour programmes ont besoin du **Code**, par exemple pour créer un mandat. Gardez-le court et ne le modifiez plus ensuite. Le numéro de départ se fixe sous **Paramètres › atrion › Numérotation**.
+- Les imports et l'interface pour programmes ont besoin du **Code**, par exemple pour créer un mandat. Gardez-le court et ne le modifiez plus ensuite. Le numéro de départ se fixe sous **Gérance › Paramètres**.
 - Vous saisissez le nom en allemand, français et italien dans l'onglet **Traductions**.
 - Archivez une gérance qui n'existe plus. Ses mandats la conservent.

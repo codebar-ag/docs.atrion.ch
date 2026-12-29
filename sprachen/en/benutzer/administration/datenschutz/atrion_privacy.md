@@ -1,7 +1,7 @@
 ---
 modul: atrion_privacy
-version: 20.0.1.0.0
-quelle: ad3be95
+version: 20.0.1.0.1
+quelle: 4373e9af
 description: "The Data protection app of atrion: information about all data of a person, register of requests with deadline, address and birthday list."
 ---
 
@@ -15,7 +15,7 @@ Every person may find out which data you process about them. The app compiles it
 
 ## Installation
 
-The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md). Install it under **Apps** as *atrion Data protection*.
+The app is part of every atrion installation, you do not install it separately. It builds on the [Documents](../../verwaltung/dokumente/atrion_documents.md) app and the [API](../../../api/index.md).
 
 ## Features
 
@@ -27,7 +27,7 @@ The app needs the [Documents](../../verwaltung/dokumente/atrion_documents.md) ap
 
 ## Settings
 
-Under **Settings › atrion Data protection** you enter the link to your **Privacy policy**. It is named in every information.
+Under [**Management › Settings**](../../verwaltung/atrion_settings.md) you enter the link to your **Privacy policy**. It is named in every information. A mandate can have a link of its own: the information then names it beside the legal owner of that mandate.
 
 ## Access rights
 

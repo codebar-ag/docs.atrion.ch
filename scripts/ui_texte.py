@@ -1,7 +1,7 @@
 """Texte der Oberfläche je Sprache aus den .po-Dateien von Odoo: englischer Quelltext -> Übersetzung.
 
 Läuft mit dem Python des Odoo-Containers (ohne Odoo selbst) und schreibt JSON auf stdout:
-    docker exec -i core-docs-odoo-1 python3 - < scripts/ui_texte.py
+    docker exec -i atrion-docs-odoo-1 python3 - < scripts/ui_texte.py
 
 Ergebnis: {"de": {"*": {quelle: text}, "web": {...}, …}, "fr": …, "it": …, "en": …}: alle Module
 zusammen und einige einzeln. capture_screenshots.py findet
@@ -16,7 +16,7 @@ import os
 import re
 import sys
 
-WURZELN = ["/usr/lib/python3/dist-packages/odoo/addons", "/mnt/enterprise", "/mnt/extra-addons"]
+WURZELN = ["/usr/lib/python3/dist-packages/odoo/addons", "/mnt/enterprise", *sorted(glob.glob("/mnt/vendor/*")), "/mnt/extra-addons"]
 # Sprache der Oberfläche -> .po-Dateien, die Odoo dafür liest (allgemein vor speziell)
 DATEIEN = {"de": ["de.po", "de_CH.po"], "en": ["en_GB.po"], "fr": ["fr.po", "fr_CH.po"], "it": ["it.po", "it_IT.po"]}
 TEXT = re.compile(r'"((?:[^"\\]|\\.)*)"')
@@ -68,7 +68,7 @@ BEREICHE = {"atrion_base", "atrion_master_data", "atrion_parties", "atrion_manda
 woerter = {code: collections.defaultdict(collections.Counter) for code in DATEIEN}
 einzeln = {code: collections.defaultdict(dict) for code in DATEIEN}
 for rang, wurzel in enumerate(WURZELN):
-    gewicht = 1000 ** rang  # atrion-Module (zuletzt) zählen am meisten
+    gewicht = 1000 ** rang  # später zählt mehr: die Addons von atrion zuletzt
     for ordner in glob.glob(os.path.join(wurzel, "*", "i18n")):
         modul = os.path.basename(os.path.dirname(ordner))
         for code in DATEIEN:

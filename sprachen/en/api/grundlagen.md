@@ -47,7 +47,7 @@ Every operation has a version. Without one, the newest applies. With the header 
 
 ## IDs
 
-REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, relations, mandates, properties, buildings, units, teams, users, companies and the AI providers, uses and usages: in paths, fields, references, filters, batch results and the `candidates` of a possible duplicate. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
+REST and MCP name every record by a UUID, for example `/mandates/3f2c6a1e-8b4d-4c5e-9a7f-1d2e3b4c5a6f`. This applies to contacts, addresses, communications, bank accounts, parties, memberships, relations, mandates, properties, buildings, units, teams, team members, users, companies and the AI providers, uses and usages: in paths, fields, references, filters, batch results and the `candidates` of a possible duplicate. A number there is refused (`422`). The values of the master data lists, management units, countries and Swiss registers keep their number.
 
 A record you may not see and one that does not exist give the same answer. An ID thus tells neither how many records there are nor which ones exist. The web interface keeps showing Odoo's numbers in its addresses.
 
@@ -55,23 +55,39 @@ A record you may not see and one that does not exist give the same answer. An ID
 
 You search with `GET` on the list, for example `/mandates`:
 
-- `filter[field]=value` filters, with operators such as `filter[field][ilike]=zürich`, `filter[date_start][>=]=2025-01-01` or `filter[state][in]=active,terminated`.
+- `filter[field]=value` filters, with operators such as `filter[field][ilike]=zürich`, `filter[date_start][>=]=2025-01-01` or `filter[state][in]=active,terminated`. Several filters apply together, also on the same field. Any other parameter may appear only once.
 - `text` searches freely in the name, `sort=-date_start` sorts in descending order.
-- `limit` (at most 200) and `cursor` page: the response contains `next_cursor` as long as there are further entries.
+- `limit` (at most 200) and `cursor` page: the response contains `next_cursor` as long as there are further entries. The rent roll, deadlines, missing documents and missing GWR details page the same way and also give the number as `total`.
 
 ## Writing
 
-- **Dry run:** With `?dry_run=true` atrion checks everything and saves nothing. The response `{valid, errors}` names all errors at once.
-- **Idempotency:** With the header `Idempotency-Key`, the same call within 24 hours returns the stored response (`Idempotent-Replayed: true`). The same key with different input gives `409`.
-- **Batch:** `POST /batch` runs up to 500 operations in one call. Each entry comes back as `{ref, status, id, output, problem}`: `output` is what the operation's own endpoint returns, for example with the ids of the buildings a `property.create` created with it.
+- **Dry run:** With `?dry_run=true` atrion checks everything and saves nothing. The response `{valid, errors}` names all errors at once. atrion never keeps a dry run for the `Idempotency-Key`: every repetition checks today's data.
+- **Reason and note:** once a record is no longer a draft, its key fields (for example number, address or start of a property) change only with a reason in the field `reason` of the operation `update`. Every correction of history (`correct`) needs a note in the field `correction_note`. Both then show in the history and in the audit.
+- **Delete mistake:** `POST /<list>/{id}/delete_mistake` removes what was captured by mistake, as long as nothing refers to it. It needs the **atrion Administrator** role. Otherwise nothing is deleted but archived.
+- **Idempotency:** Send the header `Idempotency-Key` with `POST` and `PATCH`, 1 to 128 characters, for example a UUID. For 24 hours the same call then returns the stored response (`Idempotent-Replayed: true`), and nothing is created twice.
+    - Different input under the same key gives `409` ([idempotency-conflict](errors/idempotency-conflict.md)).
+    - atrion stores successful responses and input that does not match the schema ([invalid-input](errors/invalid-input.md)). It does not store violated rules, conflicts, missing rights and responses with a secret: the next repetition runs again. What only reads, for example a search, is read again every time too: you always see what you may see now.
+    - If two calls with the same key arrive at the same time, the second waits and gets the response of the first.
+    - If you may no longer see the record of the stored response, you get `404`; the call does not run again.
+- **Batch:** `POST /batch` runs up to 500 operations in one call. Each entry comes back as `{ref, status, id, output, problem}`: `output` is what the operation's own endpoint returns, for example with the ids of the buildings a `property.create` created with it. Each entry stands on its own: if one fails, the others continue.
+- **Repeating a batch:** One `Idempotency-Key` covers the whole batch. If you send it again with the same key, only the entries run again that failed, that only read or whose response contains a secret. `Idempotent-Replayed: true` appears when no entry that changes data ran again.
+- **Dry run for one entry:** If an entry has `dry_run: true` in its input, atrion only checks it and answers `200` with `{valid, errors}`. It creates nothing, no `$ref` can point to it, and with `valid: false` it counts as failed.
 - **References in a batch:** an entry can refer to an earlier, successful entry. `{"$ref": "<ref>"}` becomes its ID. `{"$ref": "<ref>", "pointer": "/buildings/0/id"}` becomes the value the JSON Pointer (RFC 6901, with `~0` and `~1`, indexes without leading zeros) points at in its `output`, for example a building that a `property.create` created along with it: `{"ref": "u1", "operation": "unit.create", "input": {"property": {"$ref": "p1"}, "building": {"$ref": "p1", "pointer": "/buildings/0/id"}}}`. This also works in a dry run. If the pointer points at nothing or is not a pointer, the entry fails with `unresolved-reference`, as with an unknown reference, and the error names the field. The buildings of a property are listed in the output in the order they were created; after `property.create` that is the order of the input.
 - **Dry run over several batches:** If you split a dry run over several batches with `dry_run`, give each the same `dry_run_session` (a key of 1 to 64 characters, only together with `dry_run`). A later batch then refuses a contact an earlier one would have created as `possible-duplicate`, as the real run would. atrion forgets the session a day after its last batch.
 - **Data from a previous system:** Every business record has the three fields `import_source`, `import_internal_key` and `import_reference`. Only atrion Administrator sets them on create and update; they are in the output and can be filtered with `=` and `in`. Source and internal key together exist only once: creating a second record with the same key gives `409`. atrion never searches by these fields itself; to change an existing record, find it with the filter and change it by its ID. A list entry (communication, bank account) is only changed when it carries its `id`; without `id` it is new.
-- **The atrion importer** is an ordinary API client. Its user needs the **atrion Administrator** role so that it can set import keys, also create finished mandates and activate, terminate and archive mandates. There are no import runs that can be undone as a whole, and no way to delete all business data through the API. No API client becomes a follower of the records it creates.
+- **The atrion importer** is an ordinary API client. Its user needs the **atrion Administrator** role so that it can set import keys, also create finished mandates and activate, terminate and archive mandates. It only creates and never changes an existing record. There is one import per instance; the importer announces it with `import_runs/start` and closes it with `finish`. atrion refuses a second one, and one that stopped is not continued. No API client becomes a follower of the records it creates.
+
+## Limits of the input
+
+- The body of a request is at most 64 MB, through MCP 1 MB. More gives `413` ([too-large](errors/too-large.md)).
+- Whole numbers lie between -2147483647 and 2147483647. atrion does not accept `NaN` and `Infinity`.
+- Limits of single fields are in the OpenAPI description as `maxLength` and `pattern`, for example for addresses: a postcode in Switzerland and Liechtenstein has 4 digits, elsewhere at most 10 letters and digits; street, second line, town and c/o have at most 128 characters.
+- JSON is nested at most 64 levels deep. Texts contain no NUL character and only complete Unicode characters.
+- `HEAD` answers like `GET`, without a body. Any method a path does not know gives `405`; the header `Allow` names the permitted ones.
 
 ## Errors
 
-Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`.
+Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `detail` and `instance` (the reference to the entry in the audit). With `422`, `errors[]` lists every invalid field with `field` and `text`. `text` is a whole sentence you can show. `title`, `detail` and `text` are in the language of the request: send `Accept-Language` for it, for example `en-GB`. `type`, `status` and the field names are the same in every language. Only the errors whose wording OAuth 2.0 and JSON-RPC (MCP) set stay English.
 
 | Status | Meaning |
 |---|---|
@@ -79,9 +95,27 @@ Errors come as `application/problem+json` (RFC 9457) with `status`, `title`, `de
 | 401 | No token, an invalid token or an expired token. A program with client credentials then gets a new one. |
 | 403 | The user or client may not run the operation. |
 | 404 | The operation or record does not exist or is not visible. |
-| 409 | Conflict, for example a reused `Idempotency-Key` or a record with the same import key. For `ai_use.credentials`, `ai-not-configured` means that the AI use is not ready: `reason` gives the reason (`not_ready_reason`, for example `provider_key_refused` for a refused or expired key, `provider_unreachable` only when the provider cannot be reached), and `detail` says in the caller's language what to do in atrion. No key is delivered then. |
+| 405 | The path exists, but not with this method, see `Allow`. |
+| 409 | Conflict, for example a reused `Idempotency-Key`, a possible duplicate or a record with the same import key. |
+| 413 | The body of the request is too large. |
 | 422 | Input or business rule violated. A business rule comes as `rule-violation` with all reasons in `errors`, for example everything that keeps a contact from being archived. |
 | 429 | Too many requests, see `Retry-After`. |
+
+Every error type has a page of its own with the cause and what you can do: [Errors](errors/index.md). Its address is in the field `type`.
+
+## Questions to the AI
+
+A program asks the AI provider through atrion, with `POST /ai/ask` ([ai_ask](referenz/ki/ai_ask.md)); it never gets a key of the provider. It needs the **atrion Administrator** role and a client that may write. When no answer comes, the field `reason` of the error says why:
+
+| `reason` | Meaning | What you can do |
+|---|---|---|
+| `too_large` | The question or its answer is too long for the model. | Ask for less at once. |
+| `quota` | The use has spent its calls, tokens or pages of the day, or the credit at the provider is used up. | With the daily limit, wait until the next day; `retry_after` gives the seconds until midnight in Switzerland. For a use with 0 calls per day there is no `retry_after`: only a higher limit helps. Otherwise top up the credit at the provider. |
+| `busy` | The provider has too much to do. | Ask again later; `retry_after` gives the seconds if the provider names them. |
+| `declined` | The model or its content filter refuses the question. | Change the question. |
+| `unavailable` | The provider cannot be reached, reports an error or refuses the key. | Ask again later; if it stays that way, check the provider in atrion. |
+
+If the use is not ready, you get [ai-not-configured](errors/ai-not-configured.md), and `reason` says what is missing. The daily limits are set at the [use](../benutzer/administration/ki/atrion_ai.md).
 
 ## Rate limits
 

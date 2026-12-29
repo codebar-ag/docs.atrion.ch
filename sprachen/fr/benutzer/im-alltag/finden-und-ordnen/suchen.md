@@ -27,4 +27,5 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 ## Remarques
 
 - Le **×** dans l'étiquette supprime la recherche.
+- Vous trouvez aussi un enregistrement par le nom qu'atrion affiche, tapé ou copié : « 1001 · Muster AG », « 8000 Zürich » ou, pour un justificatif mensuel, « décembre 2026 ».
 - Plusieurs termes dans le même champ sont combinés avec **ou**, des termes dans des champs différents avec **et**.

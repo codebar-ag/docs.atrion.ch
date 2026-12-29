@@ -29,3 +29,4 @@ People with the **atrion Administrator** role.
 - Many AI assistants register themselves the first time they connect. They then appear here with the origin **Automatic**.
 - Whoever connects confirms the connection with their own login and then works with their own rights.
 - You see which people are connected under [Connected apps](verbundene-apps.md).
+- You create the secret with **Generate secret**. The first one comes without a question; a new one replaces the old one immediately, so atrion asks first. An archived client gets none: restore it first.

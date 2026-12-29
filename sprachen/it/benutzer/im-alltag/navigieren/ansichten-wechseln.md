@@ -27,3 +27,4 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 ## Note
 
 - Le viste disponibili dipendono dall'elenco.
+- La vista mappa dei contatti è disattivata, perché per essa il browser invia indirizzi a un servizio di mappe. Chi la attiva e cosa viene inviato è descritto in [atrion](../../verwaltung/atrion.md#impostazioni).

@@ -29,3 +29,4 @@ Les personnes ayant le rôle **atrion Administrator**.
 - Beaucoup d'assistants d'IA s'enregistrent eux-mêmes lors de la première connexion. Ils apparaissent alors ici avec l'origine **Automatique**.
 - Qui se connecte confirme la connexion avec son propre identifiant et travaille ensuite avec ses propres droits.
 - Vous voyez quelles personnes sont connectées sous [Applications connectées](verbundene-apps.md).
+- Vous créez le secret avec **Générer un secret**. Le premier vient sans confirmation ; un nouveau remplace l'ancien immédiatement, c'est pourquoi atrion demande d'abord confirmation. Un client archivé n'en reçoit pas : restaurez-le d'abord.

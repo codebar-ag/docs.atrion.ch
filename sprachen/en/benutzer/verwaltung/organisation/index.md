@@ -14,7 +14,7 @@ The **management units** reflect how your company is structured, for example by 
 
 There is exactly one **management company**. Below it are the management units, and every mandate belongs to exactly one management unit. A mandate has its own company with its own accounting; it holds the properties with their buildings and units.
 
-**Who sees which mandate?** Whoever is listed in the tab **Users** of a management unit sees its mandates. A **team** looks after mandates for information only: it shows who is in charge but grants no right to see a mandate.
+**Who sees which mandate?** The **teams** decide: if a team is attached to a management unit, its members see all its mandates; if it is attached to a single mandate, only this one. The company switcher at the top right gives no rights: a mandate chosen there only sets the filter **Chosen mandates** in the lists, which you can remove in the search.
 
 <div class="atrion-karten" markdown>
 [**Management units** Branches or teams that every mandate belongs to.](verwaltungen.md)

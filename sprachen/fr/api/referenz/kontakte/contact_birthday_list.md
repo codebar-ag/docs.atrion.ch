@@ -21,15 +21,15 @@ Liste les anniversaires des locataires, propriétaires et membres sur une pério
 
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, pour un essai à blanc et pour ce qui ne fait que lire, la requête est exécutée à nouveau. 404 si vous n'avez plus le droit de voir l'enregistrement de la réponse enregistrée. |
 
 ## Entrée
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `date_from` | date | oui | Premier jour de la période. |
+| `date_to` | date | oui | Dernier jour de la période, au plus un an plus tard. |
+| `format` | string: `pdf`, `csv` |  | pdf, ou csv avec des points-virgules en UTF-8. |
 | `mandate` | uuid |  | Seulement ce mandat ; par défaut tous ceux que l'utilisateur voit. |
 | `property` | uuid |  | Seulement cet immeuble. |
 | `role` | string: `tenant`, `owner`, `member` |  | tenant, owner ou member : chaque membre d'une communauté qui loue ou possède ; par défaut tous. |
-| `format` | string: `pdf`, `csv` |  | pdf, ou csv avec des points-virgules en UTF-8. |
-| `date_from` | date | oui | Premier jour de la période. |
-| `date_to` | date | oui | Dernier jour de la période, au plus un an plus tard. |

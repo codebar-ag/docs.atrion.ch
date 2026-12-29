@@ -27,4 +27,3 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 ## Remarques
 
 - Vous enregistrez une sélection de champs comme modèle avec **Sélectionner un modèle...**.
-- **Champs modifiables uniquement** ne montre que les champs que vous pourrez réimporter plus tard.

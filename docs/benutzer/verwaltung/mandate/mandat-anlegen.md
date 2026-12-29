@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Öffne Verwaltung › Mandate › Mandate und klicke Neu](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und, mit der App [Berechtigungen](../../administration/berechtigungen/index.md), das **Team**, das das Mandat betreut. **Beginn der Verwaltung** ist heute, du kannst ihn ändern.
+2. Wähle unter **Grunddaten** die **Mandatsart** (zum Beispiel Mietliegenschaft oder Stockwerkeigentum), die **Verwaltung** und, mit der App [Berechtigungen](../../administration/berechtigungen/index.md), die **Teams**, die das Mandat zusätzlich zu denen seiner Verwaltung betreuen; ihre Mitglieder sehen es. **Beginn der Bewirtschaftung** ist heute, du kannst ihn ändern.
 
     ![Wähle unter Grunddaten Mandatsart, Verwaltung und Team](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
@@ -32,8 +32,10 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Leer gelassen, vergibt atrion die **Nummer** beim Speichern selbst. Nach der Aktivierung lässt sie sich nicht mehr ändern, ebenso die Mandatsart.
 - Der Rechtsträger ist immer eine Partei: eine Person, eine Firma oder eine Gemeinschaft. Eine Partei kann Rechtsträger von nur einem Mandat sein.
-- Sobald das Mandat aktiv ist, sind Rechtsträger, Verwaltungsart, MWST-Option und Verwaltung schreibgeschützt. Du änderst sie mit dem Knopf **Stammdaten ändern** und gibst dabei einen Grund an; er steht danach im Verlauf des Mandats.
-- Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Verwaltung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
+- Sobald das Mandat aktiv ist, sind Rechtsträger, Verwaltungsart, MWST-Option und Verwaltung schreibgeschützt. Du änderst sie mit dem Knopf **Stammdaten ändern** und gibst dabei einen Grund an; er steht danach im Verlauf des Mandats. Hast du im Dialog nichts geändert, sagt atrion das und schreibt nichts in den Verlauf.
+- Endet das Mandat schon fest, trägst du beim Anlegen **Ende der Bewirtschaftung** und den **Kündigungsgrund** ein. Das Mandat startet dann als gekündigt (nur **atrion Administrator**).
 - **MWST-Option** ist die Vorgabe für neue Liegenschaften des Mandats; geführt wird die Option je Liegenschaft. **MWST-pflichtig** heisst, dass die Buchhaltung des Mandats im MWST-Register eingetragen ist.
-- Mit der Buchhaltung von Odoo Enterprise folgt die Firma des Mandats diesen Angaben: Ist das Mandat nicht **MWST-pflichtig**, stehen auf seinen Rechnungen keine MWST und es gibt keine MWST-Abrechnungen. Sonst gilt die **MWST-Abrechnungsperiode**, ohne andere Angabe vierteljährlich. Bei einem aktiven Mandat änderst du sie mit **Stammdaten ändern**.
+- In der Buchhaltung folgt die Firma des Mandats diesen Angaben: Ist das Mandat nicht **MWST-pflichtig**, stehen auf seinen Rechnungen keine MWST und es gibt keine MWST-Abrechnungen. Sonst gilt die **MWST-Abrechnungsperiode**, ohne andere Angabe vierteljährlich. Bei einem aktiven Mandat änderst du sie mit **Stammdaten ändern**.
+- Wohnt der Rechtsträger im Ausland, behält seine Adresse ihr Land. Die Buchhaltung des Mandats ist trotzdem schweizerisch, in CHF und mit dem Schweizer Kontenplan.
+- Ein irrtümlich erfasstes Mandat löscht ein **atrion Administrator** mit **Fehlerfassung löschen**, solange es im Entwurf ist und weder Liegenschaften noch Dokumente hat. Seine Firma bleibt archiviert erhalten.
 - Wie du das Mandat danach aktivierst: [Mandat aktivieren](mandat-aktivieren.md).

@@ -22,7 +22,7 @@ Modifie des champs de l'annexe. Les champs omis restent inchangés.
 | Nom | Emplacement | Obligatoire | Description |
 |---|---|---|---|
 | `id` | chemin | oui | Id de l'enregistrement. |
-| `Idempotency-Key` | en-tête |  | La même clé avec la même saisie dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre saisie donne 409. |
+| `Idempotency-Key` | en-tête |  | La même clé avec la même entrée dans les 24 heures renvoie la réponse enregistrée avec Idempotent-Replayed: true ; une autre entrée donne 409. Sont enregistrées les réponses réussies et les entrées qui enfreignent le schéma ; après toute autre erreur, pour un essai à blanc et pour ce qui ne fait que lire, la requête est exécutée à nouveau. 404 si vous n'avez plus le droit de voir l'enregistrement de la réponse enregistrée. |
 | `dry_run` | requête |  | Vérifier seulement : tout exécuter, ne rien enregistrer, renvoyer {valid, errors} avec toutes les erreurs. |
 
 ## Entrée
@@ -30,6 +30,6 @@ Modifie des champs de l'annexe. Les champs omis restent inchangés.
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `content` | string |  | Le PDF en base64, sans protection par mot de passe. La gérance a le droit de l'utiliser ; atrion ne fournit pas de textes de tiers. |
-| `name` | string |  | Titre tel que le document l'indique, p. ex. Allgemeine Bedingungen. |
 | `edition` | string |  | Édition telle que le document l'indique, p. ex. 2026. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Seulement pour les textes dans cette langue ; null : pour tous. |
+| `name` | string |  | Titre tel que le document l'indique, p. ex. Allgemeine Bedingungen. |

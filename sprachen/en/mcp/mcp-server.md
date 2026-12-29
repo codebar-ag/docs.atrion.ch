@@ -13,7 +13,7 @@ Through the Model Context Protocol (MCP), an AI assistant such as Claude works d
 
 ## Address
 
-The MCP server runs at `/atrion/mcp` on the address of your instance, for example `https://kunde.atrion.ch/atrion/mcp`. It speaks Streamable HTTP without sessions: every message is a JSON-RPC `POST`.
+The MCP server runs at `/atrion/mcp` on the address of your instance, for example `https://kunde.atrion.ch/atrion/mcp`. It speaks Streamable HTTP without sessions: every message is a JSON-RPC `POST`. It speaks exactly one revision of the protocol, `2026-07-28`: every request names it in `params._meta` and in the header `MCP-Protocol-Version`. An older client that starts with `initialize` gets `400` and the name of this revision.
 
 ## Authentication
 
@@ -26,7 +26,7 @@ Without a token or with a wrong one, the server responds with `401` and a `WWW-A
 
 ## Tools
 
-Every [operation of the API](../api/referenz/index.md) is a tool with the same name and the same input fields, for example `mandate_search` or `membership_create`. `tools/list` only shows what the person may do; a "read only" client only sees reading tools. Writing tools know `dry_run` to only check first. Searches return 50 entries per page with a cursor for the next one.
+Every [operation of the API](../api/referenz/index.md) is a tool with the same name and the same input fields, for example `mandate_search` or `membership_create`. A few exist over REST only: questions to the AI (`ai.ask`), managing AI providers and the fixed lists of the master data. `tools/list` only shows what the person may do; a "read only" client only sees reading tools. Writing tools know `dry_run` to only check first. Where a reason (`reason`) or a note (`note`) is required, the tool asks for it like the web interface, see [Writing](../api/grundlagen.md#writing). Searches return 50 entries per page with a cursor for the next one.
 
 ## Knowledge of atrion
 

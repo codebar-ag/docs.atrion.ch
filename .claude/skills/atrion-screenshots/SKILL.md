@@ -12,26 +12,27 @@ description: Run the screenshot capture of docs.atrion.ch against the demo datab
 Every run changes the database (it creates contacts, API clients and mandates, changes phone numbers, writes to the audit). Without a reset, lists, counters and the **Verlauf** tab drift from run to run and differ between languages. So every run, and every language of a run, starts from the same saved state:
 
 ```bash
-export ATRION_URL=http://localhost:8070 ATRION_LOGIN=admin ATRION_PASSWORD=…   # password only from the environment
-python scripts/demo_db.py aufbauen        # once, or after a module was added: install, seed_docs_db.py, save the state
+python scripts/demo_db.py aufbauen        # after every change of the code or the seed: install, seed_docs_db.py, save the state
 python scripts/demo_db.py zuruecksetzen   # before every run and before every language
 ```
 
-`aufbauen` recreates `odoo_atrion_docs` from scratch with the modules of the instance and `scripts/seed_docs_db.py`, then saves it as `odoo_atrion_docs_stand`. If you change `seed_docs_db.py`, run `aufbauen` again. Never point any of this at an instance with real people: the images are public.
+`demo_db.py` runs a Docker stack of its own (project `atrion-docs`, port 8075) from the code in `core.atrion.ch` next to this repository (`ATRION_CORE`, `ATRION_PORT`). `aufbauen` recreates `odoo_atrion_docs` from scratch with every atrion addon and `scripts/seed_docs_db.py`, then saves it as `odoo_atrion_docs_stand`. Never point any of this at an instance with real people, not at atrion.local either: the images are public.
 
 ## 2. Run
+
+`scripts/aufnehmen.sh` does it all: build the stack, then per language reset and capture, stop the stack. It prints where the logs, the findings (`befunde-<language>.md`) and the pictures of broken flows (`fehler-<language>/`) are. Options: `--sprachen "de fr"`, `--videos <folder>` (the videos that already stand on a page, in every language; `--neue-videos` also records flows without one), `--ohne-aufbau`, slugs for single pages. By hand:
 
 Languages one after the other, never in parallel (they share the database and the lock file is written at the end of a run):
 
 ```bash
 for l in de en fr it; do
   python scripts/demo_db.py zuruecksetzen
-  BEFUNDE=/tmp/befunde_$l.md FEHLERBILDER=/tmp/fehler_$l \
+  mkdir -p /tmp/fehler_$l; BEFUNDE=/tmp/befunde_$l.md FEHLERBILDER=/tmp/fehler_$l \
     python scripts/capture_screenshots.py --sprache $l --all > /tmp/cap_$l.log 2>&1
 done
 ```
 
-`--all` forces a full run; without it only pages whose inputs changed are recaptured. A full run takes about 25 minutes per language. `FEHLERBILDER` keeps a picture of the page when a flow breaks; `BEFUNDE` writes the automatic findings (see 4).
+`--all` forces a full run and takes over every changed pixel; without it only pages whose inputs changed are recaptured, and a difference below 0.3 % (one new word) is ignored. A full run takes about 20 minutes per language, the 65 videos about 45 more; building the stack about 4 minutes. `FEHLERBILDER` keeps a picture of the page when a flow breaks; `BEFUNDE` writes the automatic findings (see 4).
 
 After the run: `grep -A20 '^Fehler' /tmp/cap_*.log`. A flow that breaks usually means the UI changed (menu moved, button renamed, own widget replaced by a standard one). Then the **page text is probably outdated too**: fix the `@seite` function *and* the page in all four languages, and drop a Vimeo video that now shows the old flow (embed, `register.yaml`, `vimeo`/`video` in each `media.lock.json`).
 

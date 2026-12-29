@@ -21,38 +21,39 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `communications` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
-| `bank_accounts` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
 | `allow_duplicate` | boolean |  | Auch anlegen, wenn ein mögliches Duplikat besteht (sonst 409 possible-duplicate mit den Kandidaten). |
-| `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
-| `contact_id` | uuid |  | Für die Art Person oder Firma: der bestehende Kontakt. Ohne ihn wird aus name ein neuer Kontakt angelegt. |
-| `date_start` | date |  | Für Person oder Firma: Mitglied ab; Standard heute. |
-| `name` | string |  | Name. Nur für eine neue Person oder Firma ohne contact_id (der Name des neuen Kontakts). Eine Person oder Firma trägt den Namen ihres Kontakts; der Name einer Gemeinschaft wird aus ihren aktuellen Mitgliedern und ihrer Art gebildet und kann nicht angegeben werden. |
-| `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Parteiart: Id oder Code von atrion.master.party.type. |
-| `subtype` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
+| `bank_accounts` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
+| `canton` | Wert: Id oder Code |  | Status |
+| `care_of` | string |  | c/o |
+| `city` | string |  | Ort |
+| `communications` | Liste von object |  | Die vollständige Liste: Einträge mit Id werden geändert, ohne Id hinzugefügt, fehlende archiviert. |
+| `community_type` | Wert: Id oder Code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Art der Gemeinschaft: Id oder Code von atrion.master.community.type; nur für die Art Gemeinschaft. |
+| `contact` | uuid |  | Für die Art Person oder Firma: der bestehende Kontakt. Ohne ihn wird aus name ein neuer Kontakt angelegt. |
+| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
+| `date_start` | date oder null |  | Bei Einzelperson oder Firma: der Tag, ab dem sie ihr eigenes Mitglied ist; null, auch der Standard: Niemand weiss es, es gilt für jeden Tag. |
 | `decedent` | Wert: Id oder Code |  | Bei einer Erbengemeinschaft: die verstorbene Person (Kontakt); die Gemeinschaft wird nach ihr benannt. |
-| `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `email` | string |  | Haupt-E-Mail-Adresse des Adresskontakts, in Kleinbuchstaben gespeichert; weitere unter communications. |
-| `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
-| `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
-| `street` | string |  | Strassenname |
 | `house_number` | string |  | Haus |
 | `house_number_suffix` | string |  | Zum Beispiel a in 12a. |
-| `street2` | string |  | Strasse2 |
-| `zip` | string |  | PLZ |
-| `city` | string |  | Ort |
-| `canton` | Wert: Id oder Code |  | Status |
-| `country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
-| `care_of` | string |  | c/o |
-| `po_box` | string |  | Nummer des Postfachs. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
+| `members` | Liste von object |  | Mitglieder einer neuen Gemeinschaft. |
+| `name` | string |  | Name. Eine Gemeinschaft jeder Art kann einen eigenen erhalten: Er bleibt, wenn Mitglieder oder Adressen ändern. Fehlt er oder ist er null, wird der Name aus ihrer Art und ihren aktuellen Mitgliedern gebildet, bei Stockwerkeigentümern aus der Adresse ihrer Liegenschaft. Eine Person oder Firma trägt den Namen ihres Kontakts: Gib ihn nur an, um eine ohne contact anzulegen, und ändere ihn beim Kontakt. |
+| `note` | string |  | Bemerkung zur Partei. Sie steht beim Adresskontakt: Eine Gemeinschaft hat eine eigene, eine Person oder Firma teilt sie mit ihrem Kontakt (note des Kontakts). |
+| `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
+| `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
+| `po_box` | string |  | Nummer des Postfachs. |
+| `street` | string |  | Strassenname |
+| `street2` | string |  | Strasse2 |
+| `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Parteiart: Id oder Code von atrion.master.party.type. |
+| `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
+| `zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

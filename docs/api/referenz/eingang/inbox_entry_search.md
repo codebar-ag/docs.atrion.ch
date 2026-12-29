@@ -21,7 +21,7 @@ Sucht Einträge des Eingangs nach Filter, Freitext und Sortierung. Gibt eine Sei
 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
-| `text` | Abfrage |  | Freitext, gesucht im Namen des Eintrags des Eingangs. |
+| `text` | Abfrage |  | Freitext, gesucht im Namen, im ursprünglichen Dateinamen, im Betreff, im Absender und im Text der Datei. |
 | `sort` | Abfrage |  | Feld, nach dem sortiert wird; ein vorangestelltes Minus sortiert absteigend. |
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |

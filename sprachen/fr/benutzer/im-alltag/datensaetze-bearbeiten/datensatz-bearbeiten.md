@@ -16,7 +16,7 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 
     ![Dans la liste, cliquez en haut à gauche sur Nouveau](../../../assets/screenshots/datensatz-bearbeiten/01-neu.png)
 
-2. Remplissez les champs. atrion enregistre automatiquement lorsque vous quittez le formulaire ; l'icône de nuage à côté du titre enregistre immédiatement.
+2. Remplissez les champs. atrion enregistre automatiquement lorsque vous quittez le formulaire ; **Enregistrer** à côté du titre enregistre immédiatement.
 
     ![Remplissez les champs](../../../assets/screenshots/datensatz-bearbeiten/02-ausfuellen.png)
 
@@ -27,4 +27,5 @@ Toute personne qui peut modifier l'enregistrement. Cela fonctionne de la même f
 ## Remarques
 
 - S'il manque un champ obligatoire, atrion le marque en rouge et n'enregistre pas.
+- Si vous saisissez un jour qui n'existe pas, par exemple le 31.02.2027, atrion vide le champ et l'indique : « 31.02.2027 » n'est pas une date, le champ est maintenant vide. Saisissez le bon jour avant de continuer. Cela vaut dans chaque formulaire, dialogue, liste et filtre.
 - Vous ouvrez les enregistrements existants d'un clic dans la liste et les modifiez directement.

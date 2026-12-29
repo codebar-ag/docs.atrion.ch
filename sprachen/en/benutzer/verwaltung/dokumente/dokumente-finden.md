@@ -26,4 +26,5 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - A mandate also shows the documents of its properties, a property those of its buildings and units.
 - In the tab you narrow the list with **All**, **Added** and **Generated**.
 - The arrow keys take you to the next document, Escape closes the view.
+- atrion reads the text of a new document in the background; the search finds it after a few minutes. If all or part of the text is missing, the view gives the reason, and **Read text again** makes atrion read it once more. The search finds filed scans and photos only if their recognition is switched on under [Settings](../atrion_settings.md).
 - Through the interface: `document_search`, `document_read` and `document_download`.

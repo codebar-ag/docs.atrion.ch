@@ -21,7 +21,7 @@ Creates an industry or occupation. With dry_run it only checks and returns all e
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -29,8 +29,8 @@ Creates an industry or occupation. With dry_run it only checks and returns all e
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `code` | string | yes | Fixed technical key; REST, MCP and the importer refer to the value by it. |
-| `name` | string | yes | Name |
-| `sequence` | integer |  | Sequence |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `name` | string | yes | Name |
+| `sequence` | integer |  | Sequence |

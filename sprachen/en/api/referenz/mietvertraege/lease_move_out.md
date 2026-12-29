@@ -22,23 +22,23 @@ Records the move-out of a terminated lease: the day the unit was returned and th
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `date_returned` | date |  | Day the unit was returned, today or before. |
-| `new_address` | object |  | Where the tenant lives after the move-out. |
-| `new_address.street` | string | yes | Street. |
-| `new_address.house_number` | string |  | House number. |
-| `new_address.house_number_suffix` | string |  | Suffix, for example a. |
-| `new_address.street2` | string |  | Second address line. |
-| `new_address.zip` | string | yes | Postcode. |
-| `new_address.city` | string | yes | Place. |
-| `new_address.canton` | integer |  | Id of the canton (res.country.state). |
-| `new_address.country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
-| `new_address.care_of` | string |  | c/o. |
-| `new_address.po_box` | string |  | PO box. |
 | `address_from` | date |  | First day of the new address; default the day of the return, else the end of the lease. |
 | `contacts` | List of uuid |  | Contacts of the tenant the new address belongs to; default all. |
+| `date_returned` | date |  | Day the unit was returned, today or before. |
+| `new_address` | object |  | Where the tenant lives after the move-out. |
+| `new_address.canton` | Value: id or code |  | Canton: its id or its code, e.g. ZH. |
+| `new_address.care_of` | string |  | c/o. |
+| `new_address.city` | string | yes | Place. |
+| `new_address.country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
+| `new_address.house_number` | string |  | House number. |
+| `new_address.house_number_suffix` | string |  | Suffix, for example a. |
+| `new_address.po_box` | string |  | PO box. |
+| `new_address.street` | string | yes | Street. |
+| `new_address.street2` | string |  | Second address line. |
+| `new_address.zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

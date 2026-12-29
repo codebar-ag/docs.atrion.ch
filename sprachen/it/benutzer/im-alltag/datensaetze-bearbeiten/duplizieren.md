@@ -23,3 +23,5 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 ## Note
 
 - I campi che devono essere univoci (ad esempio un login) non vengono copiati così come sono.
+- **Duplica** non c'è ovunque: per amministrazioni, membri dei team, mandati, parti, contatti, client API e provider di IA inserisci sempre un nuovo record, perché ognuno esiste una sola volta.
+- Un immobile, un edificio o un oggetto copiato non riprende gli identificatori ufficiali (EGRID, EGID, EWID) né una fine registrata.

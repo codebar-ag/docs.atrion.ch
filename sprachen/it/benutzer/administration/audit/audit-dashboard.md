@@ -22,6 +22,6 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Note
 
-- Un avviso di integrità indica che non è ancora stata eseguita alcuna verifica dell'integrità. Vedi [Verificare l'integrità](integritaet-pruefen.md).
+- **Integrità: Avviso** con «Nessuna verifica finora» indica che non è ancora stata eseguita alcuna verifica dell'integrità. Vedi [Verificare l'integrità](integritaet-pruefen.md).
 - Il registro non può essere modificato né eliminato, nemmeno dall'amministrazione.
 - Un clic su un riquadro apre le voci corrispondenti, ad esempio le modifiche di oggi.

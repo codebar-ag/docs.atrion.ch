@@ -7,7 +7,7 @@ description: "Messages, activités, pièces jointes et messages directs : travai
 Messages, activités, pièces jointes et messages directs.
 
 <div class="atrion-karten" markdown>
-[**App atrion Feedback** Signaler un problème ou un souhait avec une image, directement depuis atrion.](atrion_feedback.md)
+[**App Feedback** Signaler un problème ou un souhait avec une image, directement depuis atrion.](feedback_widget.md)
 [**Messages et notes** Écrire des messages sur un enregistrement ou tenir des notes internes.](chatter.md)
 [**Planifier des activités** Planifier une tâche avec échéance sur un enregistrement.](aktivitaeten.md)
 [**Suivre des enregistrements** Être averti des modifications et des messages sur un enregistrement.](folgen.md)

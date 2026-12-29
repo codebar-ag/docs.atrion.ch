@@ -22,14 +22,14 @@ Corregge le date o gli importi di una pigione teorica registrata male, con una n
 | Nome | Posizione | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `id` | percorso | sì | Id del record. |
-| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. |
+| `Idempotency-Key` | intestazione |  | La stessa chiave con lo stesso input entro 24 ore restituisce la risposta salvata con Idempotent-Replayed: true; un altro input dà 409. Vengono salvate le risposte riuscite e gli input che violano lo schema; dopo ogni altro errore, per un'esecuzione di prova e per ciò che legge soltanto, la richiesta viene eseguita di nuovo. 404 se non puoi più vedere il record della risposta salvata. |
 
 ## Input
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `date_start` | date |  | Primo giorno corretto. |
-| `date_end` | date o null |  | Ultimo giorno corretto; null lo riapre. |
 | `components` | Elenco di object |  | L'elenco completo delle componenti, ognuna una volta. |
-| `note` | string o null |  | Nota corretta; null la rimuove. |
 | `correction_note` | string | sì | Perché viene corretto. |
+| `date_end` | date o null |  | Ultimo giorno corretto; null lo riapre. |
+| `date_start` | date |  | Primo giorno corretto. |
+| `note` | string o null |  | Nota corretta; null la rimuove. |

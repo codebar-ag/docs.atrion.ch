@@ -26,6 +26,6 @@ Searches relations by filter, free text and sort. Returns one page and a cursor 
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `at` | query |  | Key date: only relations that run on that day. |
-| `contact_id` | query |  | Only relations of this contact, in both directions (represented or representative). |
+| `contact` | query |  | Only relations of this contact, in both directions (represented or representative). |
 
 **Filters:** `filter[contact]`, `filter[related_contact]`, `filter[relation_type]`, `filter[category]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[correspondence_to]`, `filter[scope]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

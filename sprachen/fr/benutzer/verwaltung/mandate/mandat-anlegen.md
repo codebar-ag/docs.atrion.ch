@@ -16,11 +16,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Ouvrez Gérance › Mandats › Mandats et cliquez sur Nouveau](../../../assets/screenshots/mandat-anlegen/01-neu.png)
 
-2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), l'**Équipe** qui s'occupe du mandat. Le **Début de la gérance** est aujourd'hui ; vous pouvez le modifier.
+2. Sous **Données de base**, choisissez le **Type de mandat** (par exemple Immeuble locatif ou PPE), la **Gérance** et, avec l'app [Autorisations](../../administration/berechtigungen/index.md), les **Équipes** qui s'occupent du mandat en plus de celles de sa gérance ; leurs membres le voient. Le **Début de la gestion** est aujourd'hui ; vous pouvez le modifier.
 
     ![Sous Données de base, choisissez type de mandat, gérance et équipe](../../../assets/screenshots/mandat-anlegen/02-grunddaten.png)
 
-3. Sous **Titulaire**, choisissez si le mandat appartient à un **Contact** (une personne ou une entreprise) ou à une **Partie** (par exemple une hoirie), et sélectionnez-le. L'adresse apparaît en dessous. L'icône de nuage en haut enregistre le mandat.
+3. Sous **Titulaire**, choisissez la **Partie** à laquelle appartient le mandat, par exemple une hoirie. Vous la trouvez par son numéro, son nom ou le nom d'un membre. Si le mandat appartient à une personne ou à une entreprise qui n'est pas encore une partie, choisissez-la sous **Ou choisir un contact** : atrion crée sa partie à l'enregistrement. L'adresse apparaît en dessous. **Enregistrer** en haut enregistre le mandat.
 
     ![Sous Titulaire, choisissez un contact ou une partie](../../../assets/screenshots/mandat-anlegen/03-rechtstraeger.png)
 
@@ -31,8 +31,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - Si vous laissez le **Numéro** vide, atrion l'attribue à l'enregistrement. Après l'activation, il ne peut plus être modifié, pas plus que le type de mandat.
-- Un contact ou une partie ne peut être titulaire que d'un seul mandat.
-- Si la fin du mandat est déjà fixée, saisissez la **Fin de la gérance** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
+- Le titulaire est toujours une partie : une personne, une entreprise ou une communauté. Une partie ne peut être titulaire que d'un seul mandat.
+- Dès que le mandat est actif, le titulaire, le type de gérance, l'option TVA et la gérance sont en lecture seule. Vous les modifiez avec le bouton **Modifier les données de base** en indiquant un motif ; il figure ensuite dans l'historique du mandat. Si vous n'avez rien modifié dans la fenêtre, atrion le dit et n'écrit rien dans l'historique.
+- Si la fin du mandat est déjà fixée, saisissez la **Fin de la gestion** et le **Motif de résiliation** dès la création. Le mandat commence alors comme résilié (uniquement **atrion Administrator**).
 - **Option TVA** est la valeur par défaut pour les nouveaux immeubles du mandat ; l'option elle-même est tenue par immeuble. **Assujetti à la TVA** signifie que la comptabilité du mandat est inscrite au registre de la TVA.
-- Avec la comptabilité d'Odoo Enterprise, l'entreprise du mandat suit ces indications : si le mandat n'est pas assujetti à la TVA, ses factures ne comportent pas de TVA et il n'y a pas de décomptes TVA. Sinon, la **Période de décompte TVA** du mandat s'applique, trimestrielle sauf autre choix. Pour un mandat actif, tu la modifies avec **Modifier les données de base**.
+- Dans la comptabilité, l'entreprise du mandat suit ces indications : si le mandat n'est pas assujetti à la TVA, ses factures ne comportent pas de TVA et il n'y a pas de décomptes TVA. Sinon, la **Période de décompte TVA** du mandat s'applique, trimestrielle sauf autre choix. Pour un mandat actif, vous la modifiez avec **Modifier les données de base**.
+- Si le titulaire habite à l'étranger, son adresse garde son pays. La comptabilité du mandat est tout de même suisse, en CHF et avec le plan comptable suisse.
+- Un **atrion Administrator** supprime un mandat saisi par erreur avec **Supprimer la saisie erronée**, tant qu'il est à l'état de brouillon et n'a ni immeubles ni documents. Son entreprise est conservée, archivée.
 - Comment activer ensuite le mandat : [Activer un mandat](mandat-aktivieren.md).

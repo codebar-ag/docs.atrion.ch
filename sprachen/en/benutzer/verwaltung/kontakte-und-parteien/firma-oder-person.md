@@ -22,6 +22,6 @@ Everyone who may edit contacts.
 
 ## Notes
 
-- If you enter a VAT number, the contact automatically becomes a company.
+- A VAT number does not change this: a private person can be liable for VAT too and stays a person.
 - In **Management › Contacts › Contacts** the same switch is called **Company**.
 - During an import you can also state whether a contact is a company.

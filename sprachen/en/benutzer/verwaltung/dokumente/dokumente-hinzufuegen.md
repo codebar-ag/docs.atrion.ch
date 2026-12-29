@@ -25,4 +25,5 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - atrion also files the attachments in the messages of a record.
 - A new version keeps the reference; the earlier versions stay.
 - Documents are archived. They can be deleted only after the retention period, which depends on the document type and the mandate.
+- A file may be as large as set under [Settings](../atrion_settings.md), 50 MB after the installation.
 - Through the interface: `document_create`, `document_update` and `document_archive`.

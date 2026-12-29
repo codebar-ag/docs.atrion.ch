@@ -26,4 +26,4 @@ Searches lease form duties by filter, free text and sort. Returns one page and a
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[district_bfs]`, `filter[municipality_bfs]`, `filter[valid_from]`, `filter[valid_to]`, `filter[yearly]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[district_bfs]`, `filter[municipality_bfs]`, `filter[date_start]`, `filter[date_end]`, `filter[yearly]`. Operators as `filter[field][operator]`, several values separated by commas.

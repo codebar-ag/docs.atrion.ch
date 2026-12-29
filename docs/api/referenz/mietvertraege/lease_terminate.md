@@ -22,21 +22,21 @@ Kündigt einen aktiven Mietvertrag mit den angegebenen verknüpften Verträgen, 
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | ja | Wer kündigt. unknown nur, wenn der Vertrag schon beendet ist. |
-| `date_sent` | date |  | Tag des Versands; die Kündigungsfrist zählt ab ihm, solange date_received offen ist. |
+| `date_end` | date | ja | Letzter Tag des Mietvertrags. |
 | `date_received` | date |  | Tag des Eingangs; bei einer einvernehmlichen Auflösung der Tag der Vereinbarung. |
 | `date_received_partner` | date |  | Familienwohnung, durch die Vermieterschaft gekündigt: Tag des Eingangs bei Ehegattin, Ehegatte, Partnerin oder Partner (Art. 266n OR). |
-| `kind` | string: `ordinary`, `extraordinary`, `early_return` |  | Art der Kündigung. |
-| `date_end` | date | ja | Letzter Tag des Mietvertrags. |
-| `reason` | Wert: Id oder Code (`relocation`, `dwelling_too_small`, `dwelling_too_large`, `rent_too_high`, `home_purchase`, `separation`, `care_home`, `death`, `defects`, `business_closed`, `own_use`, `renovation`, `sale`, `payment_default`, `breach_of_duty`, `important_reason`, `bankruptcy`, `other`, `unknown`) | ja | Grund: Id oder Code von atrion.master.lease.termination.reason. |
+| `date_sent` | date |  | Tag des Versands; die Kündigungsfrist zählt ab ihm, solange date_received offen ist. |
 | `justification` | string |  | Warum der Vertrag an einem anderen Tag als einem ordentlichen endet oder warum Angaben einer vergangenen Kündigung nicht bekannt sind; dann Pflicht. |
+| `kind` | string: `ordinary`, `extraordinary`, `early_return` |  | Art der Kündigung. |
+| `linked_leases` | Liste von uuid |  | Verknüpfte Verträge, die am gleichen Tag enden; ohne Angabe keine. lease.termination_proposal nennt sie. |
 | `official_form` | string: `yes`, `no`, `unknown` |  | Ob die Vermieterschaft das amtliche Formular des Kantons verwendet hat (Wohnungen, Geschäftsräume und was damit verknüpft ist). no wird abgelehnt, die Kündigung wäre nichtig. |
 | `partner_consent` | string: `yes`, `no`, `unknown` |  | Familienwohnung, durch die Mietpartei gekündigt: ob Ehegattin, Ehegatte, Partnerin oder Partner zustimmt. no wird abgelehnt. |
-| `linked_leases` | Liste von uuid |  | Verknüpfte Verträge, die am gleichen Tag enden; ohne Angabe keine. lease.termination_proposal nennt sie. |
+| `reason` | Wert: Id oder Code (`relocation`, `dwelling_too_small`, `dwelling_too_large`, `rent_too_high`, `home_purchase`, `separation`, `care_home`, `death`, `defects`, `business_closed`, `own_use`, `renovation`, `sale`, `payment_default`, `breach_of_duty`, `important_reason`, `bankruptcy`, `other`, `unknown`) | ja | Grund: Id oder Code von atrion.master.lease.termination.reason. |
+| `terminated_by` | string: `tenant`, `landlord`, `mutual`, `unknown` | ja | Wer kündigt. unknown nur, wenn der Vertrag schon beendet ist. |

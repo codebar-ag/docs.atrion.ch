@@ -22,14 +22,16 @@ description: "atrion API ai_use_update (PATCH /ai_uses/{id}): Ändert Felder der
 | Name | Ort | Pflicht | Beschreibung |
 |---|---|---|---|
 | `id` | Pfad | ja | Id des Datensatzes. |
-| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden gibt die gespeicherte Antwort mit Idempotent-Replayed: true zurück; eine andere Eingabe ergibt 409. |
+| `Idempotency-Key` | Kopfzeile |  | Derselbe Schlüssel mit derselben Eingabe innert 24 Stunden liefert die gespeicherte Antwort mit Idempotent-Replayed: true; eine andere Eingabe ergibt 409. Gespeichert werden erfolgreiche Antworten und Eingaben, die das Schema verletzen; nach jedem anderen Fehler, bei einem Probelauf und bei allem, was nur liest, läuft die Anfrage neu. 404, wenn du den Datensatz der gespeicherten Antwort nicht mehr sehen darfst. |
 | `dry_run` | Abfrage |  | Nur prüfen: alles ausführen, nichts speichern, {valid, errors} mit allen Fehlern zurückgeben. |
 
 ## Eingabe
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `provider` | Wert: Id oder Code |  | Provider |
-| `model` | string |  | Eigenes Modell der Verwendung; leer: das Modell des Providers. |
-| `daily_limit` | integer |  | Wie oft atrion den Provider höchstens pro Tag fragt, für eine Verwendung mit by_atrion. |
 | `active` | boolean |  | Ein |
+| `daily_limit` | integer |  | Wie oft pro Tag atrion den Provider höchstens fragt, für Clients (ai.ask) und für sich selbst. Ein Tag ist ein Tag in der Schweiz. |
+| `daily_pages` | integer |  | Nach so vielen Seiten, die ein Provider gelesen hat, schickt atrion an diesem Tag keine mehr; 0: keine Grenze. |
+| `daily_tokens` | integer |  | Nach so vielen Token aus Fragen und Antworten fragt atrion an diesem Tag nicht mehr; 0: keine Grenze. |
+| `model` | string |  | Eigenes Modell der Verwendung; leer: das Modell des Providers. |
+| `provider` | Wert: Id oder Code |  | Provider |

@@ -22,6 +22,6 @@ Alle Personen, die Kontakte bearbeiten dürfen.
 
 ## Hinweise
 
-- Trägst du eine Mehrwertsteuernummer ein, wird der Kontakt automatisch zur Firma.
+- Eine Mehrwertsteuernummer ändert daran nichts: Auch eine Privatperson kann mehrwertsteuerpflichtig sein und bleibt eine Person.
 - In **Verwaltung › Kontakte › Kontakte** heisst derselbe Schalter **Firma**.
 - Auch beim Import kannst du angeben, ob ein Kontakt eine Firma ist.

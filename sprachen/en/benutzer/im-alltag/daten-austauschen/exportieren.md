@@ -27,4 +27,3 @@ Everyone who may see the list. It works the same in every list; the pictures use
 ## Notes
 
 - You save a selection of fields as a template with **Select a template**.
-- **Updatable fields only** only shows fields you can import again later.

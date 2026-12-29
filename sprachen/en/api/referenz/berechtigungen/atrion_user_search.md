@@ -26,4 +26,4 @@ Searches atrion users by filter, free text and sort. Returns one page and a curs
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[name]`, `filter[login]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[name]`, `filter[login]`, `filter[active]`, `filter[teams]`. Operators as `filter[field][operator]`, several values separated by commas.

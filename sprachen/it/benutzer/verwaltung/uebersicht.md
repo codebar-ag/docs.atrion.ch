@@ -8,7 +8,7 @@ La panoramica mostra a colpo d'occhio com'è organizzata la tua amministrazione:
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli stessi mandati dell'elenco **Mandati**: come atrion User i mandati delle tue amministrazioni e quelli che hai aperto tu finché sono in bozza, come atrion Administrator tutti.
+Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli stessi mandati dell'elenco **Mandati**: come atrion User i mandati dei tuoi team e quelli che hai aperto tu finché sono in bozza, come atrion Administrator tutti.
 
 ## Passaggi
 
@@ -24,7 +24,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
     ![Filtrato per amministrazione e nome](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Clicca su un mandato. Una finestra di dialogo mostra i suoi immobili, ognuno con numero, nome, NPA e luogo, tipo di immobile e il numero dei suoi oggetti.
+4. Clicca su un mandato. Una finestra di dialogo mostra i suoi immobili, ognuno con numero, nome, NPA e località, tipo di immobile e il numero dei suoi oggetti.
 
     ![Gli immobili di un mandato nella finestra di dialogo](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 

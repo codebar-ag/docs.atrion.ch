@@ -8,16 +8,17 @@ Voir qui a modifié quoi sur un enregistrement et quand, et ce qui lui est arriv
 
 ## Qui peut le faire
 
-Toutes les personnes qui voient l'enregistrement. Tu ne vois que les champs que tu peux aussi lire dans le formulaire. Tous les enregistrements d'atrion ont l'onglet **Historique**, par exemple les mandats, les contacts, les parties, les immeubles et les données de base.
+Toutes les personnes qui voient l'enregistrement. Vous ne voyez que les champs que vous pouvez aussi lire dans le formulaire. Tous les enregistrements d'atrion ont l'onglet **Historique**, par exemple les mandats, les contacts, les parties, les immeubles et les données de base.
 
 ## Étapes
 
-1. Ouvre l'enregistrement et choisis l'onglet **Historique**. La modification la plus récente est en haut. Chaque ligne indique quand et par qui quelque chose a été modifié, par quel **Canal** (par exemple l'interface, l'API ou MCP), quel **Champ** avec **Avant** et **Après**, et sous **Déclenché par** quelle autre opération a provoqué la modification. Les événements comme l'activation d'un mandat figurent aussi dans l'historique.
+1. Ouvrez l'enregistrement et choisissez l'onglet **Historique**. La modification la plus récente est en haut. Chaque ligne indique quand et par qui quelque chose a été modifié, par quel **Canal** (par exemple l'interface, l'API ou MCP), quel **Champ** avec **Avant** et **Après**, et sous **Déclenché par** quelle autre opération a provoqué la modification. Les événements comme l'activation d'un mandat figurent aussi dans l'historique.
 
-    ![Ouvre l'enregistrement et choisis l'onglet Historique](../../../assets/screenshots/verlauf-ansehen/01-verlauf.png)
+    ![Ouvrez l'enregistrement et choisissez l'onglet Historique](../../../assets/screenshots/verlauf-ansehen/01-verlauf.png)
 
 ## Remarques
 
+- Un bail, un objet et un immeuble montrent aussi ce qui est arrivé à ce qui en fait partie : garantie, loyer, cautionnement, vacance, loyer théorique, propriété et documents. **Déclenché par** nomme alors l'enregistrement. Vous ne voyez que ce que vous pouvez voir ailleurs aussi.
 - Sous les modifications se trouvent, repliés, **Système** (qui a créé l'enregistrement et quand) et, pour les enregistrements importés, **Import** (ancien système et ancien numéro). Un clic les ouvre.
 - Une modification apparaît dans l'historique environ une minute après l'enregistrement.
 - Si quelqu'un modifie le même enregistrement plusieurs fois en une étape, il y a une seule ligne avec la première ancienne et la dernière nouvelle valeur.

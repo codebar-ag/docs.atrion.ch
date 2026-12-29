@@ -22,6 +22,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Note
 
-- L'elenco si apre con il filtro **Mandati scelti**: se nel selettore delle società in alto a destra è scelto un mandato, mostra solo i contatti di quel mandato. Un nuovo contatto non appartiene ancora a nessun mandato: togli il filtro nella ricerca con **×** per vedere tutto.
+- L'elenco **Contatti** si apre con il filtro **Mandati scelti**: mostra solo i contatti dei mandati scelti nel selettore delle società in alto a destra. Un contatto appartiene a un mandato se ne è il titolare, se possiede uno dei suoi immobili o uno dei loro oggetti in proprietà per piani (proprietà non terminata), se è conduttore o fideiussore di uno dei suoi contratti di locazione o se oggi è membro di una tale parte. Se in alto a destra è scelta solo la società di amministrazione, o se tutte le voci sono spuntate, l'elenco si apre senza filtro e mostra tutti i contatti.
+- I contatti sono una rubrica comune a tutti i mandati. Il filtro restringe solo l'elenco, non ti toglie nessun contatto. Un nuovo contatto non appartiene ancora a nessun mandato: se manca nell'elenco, togli il filtro nella ricerca con **×**. Con il filtro **Senza mandato** trovi i contatti che non appartengono a nessun mandato.
 - La cronologia a destra mostra ogni modifica del contatto, ad esempio quando è entrato in una parte.
 - I contatti di atrion sono gli stessi dell'app **Contatti**. In atrion vedi solo quelli gestiti da atrion. Se apri un tale contatto nell'app **Contatti**, in alto compare «Questo contatto è gestito in atrion.» con il pulsante **Apri in atrion**: mostra lo stesso contatto nel modulo di atrion, con parti, ruoli e cronologia.

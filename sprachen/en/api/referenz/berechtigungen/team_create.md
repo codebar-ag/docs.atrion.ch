@@ -21,7 +21,7 @@ Creates a team. With dry_run it only checks and returns all errors.
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
@@ -29,14 +29,11 @@ Creates a team. With dry_run it only checks and returns all errors.
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `code` | string |  | Fixed short key of the team, e.g. its number in Rimo (``verwgebiet``). |
-| `name` | string | yes | Name |
-| `sequence` | integer |  | Sequence |
-| `responsible_user` | Value: id or code |  | Responsible |
-| `clerk_user` | Value: id or code |  | Clerk |
-| `members` | List of Value: id or code |  | Members |
-| `management_units` | List of Value: id or code |  | The management units the team works for. |
-| `phone` | string |  | Phone |
 | `email` | string |  | E-mail |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `management_units` | List of Value: id or code |  | The team works for every mandate of these management units. |
+| `name` | string | yes | Name |
+| `phone` | string |  | Phone |
+| `sequence` | integer |  | Sequence |

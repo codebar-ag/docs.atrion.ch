@@ -22,11 +22,11 @@ Records how the identity of the person was checked. Only then the information is
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `identity_check` | string: `id_document`, `known`, `callback`, `login`, `other` | yes | How the identity was checked. |
 | `date` | date |  | Day of the check; default today. |
+| `identity_check` | string: `id_document`, `known`, `callback`, `login`, `other` | yes | How the identity was checked. |

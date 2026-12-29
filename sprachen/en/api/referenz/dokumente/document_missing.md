@@ -21,16 +21,16 @@ Lists the documents that records should have (document_target) and lack, that en
 
 | Name | In | Required | Description |
 |---|---|---|---|
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `record` | object |  | Only this record: a mandate, property or unit. |
-| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
-| `record.id` | string | yes | Id (UUID) of the record. |
+| `cursor` | string |  | next_cursor of the previous page, to get the next one. |
+| `limit` | integer |  | Entries per page, at most 200. |
 | `mandate` | uuid |  | Only this mandate, with all its records. |
+| `record` | object |  | Only this record: a mandate, property or unit. |
+| `record.id` | uuid | yes | Id of the record. |
+| `record.type` | string: `mandate`, `property`, `building`, `unit`, `lease`, `party` | yes | Kind of record. |
 | `state` | string: `missing`, `expired`, `expiring`, `requested` |  | Only this status. |
-| `limit` | integer |  | Entries to return; default 50. |
-| `offset` | integer |  | Entries to leave out, for the next page. |

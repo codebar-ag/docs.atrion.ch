@@ -22,32 +22,34 @@ Changes fields of a party. Fields left out stay as they are.
 | Name | In | Required | Description |
 |---|---|---|---|
 | `id` | path | yes | Id of the record. |
-| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. |
+| `Idempotency-Key` | header |  | The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more. |
 | `dry_run` | query |  | Only check: run everything, save nothing, return {valid, errors} with all errors. |
 
 ## Input
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `communications` | List of object |  | The complete list: entries with id change, without id are added, missing ones archived. |
 | `bank_accounts` | List of object |  | The complete list: entries with id change, without id are added, missing ones archived. |
-| `subtype` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
+| `canton` | Value: id or code |  | State |
+| `care_of` | string |  | c/o |
+| `city` | string |  | City |
+| `communications` | List of object |  | The complete list: entries with id change, without id are added, missing ones archived. |
+| `community_type` | Value: id or code (`couple`, `cohabitation`, `flatshare`, `heirs`, `co_ownership`, `condominium_owners`, `simple_partnership`, `other`) |  | Kind of community: id or code of atrion.master.community.type; only for type community. |
+| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `decedent` | Value: id or code |  | For a community of heirs: the deceased person (contact); the community is named after them. |
-| `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
-| `lang` | string: `en_GB`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
 | `email` | string |  | Main email address of the address contact, stored in lower case; further ones in communications. |
-| `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |
-| `website` | string |  | Main website of the address contact; further ones in communications. |
-| `street` | string |  | Street Name |
 | `house_number` | string |  | House |
 | `house_number_suffix` | string |  | For example a in 12a. |
-| `street2` | string |  | Street2 |
-| `zip` | string |  | Zip |
-| `city` | string |  | City |
-| `canton` | Value: id or code |  | State |
-| `country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
-| `care_of` | string |  | c/o |
-| `po_box` | string |  | Number of the PO box. |
-| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
+| `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Correspondence language. |
+| `name` | string |  | Name. A community of any kind may be given one: it stays when members or addresses change. Left out or null, the name is formed from its kind and current members, for condominium owners from the address of their property. A person or company carries the name of its contact: give it only to create one without contact, and change it at the contact. |
+| `note` | string |  | Note on the party. It is kept with the address contact: a community has its own, a person or company shares it with its contact (note of the contact). |
+| `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
+| `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |
+| `po_box` | string |  | Number of the PO box. |
+| `street` | string |  | Street Name |
+| `street2` | string |  | Street2 |
+| `website` | string |  | Main website of the address contact; further ones in communications. |
+| `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

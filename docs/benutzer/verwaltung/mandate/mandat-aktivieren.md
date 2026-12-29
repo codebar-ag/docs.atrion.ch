@@ -4,7 +4,7 @@ description: "Ein Mandat in atrion aktivieren: vom Entwurf in den Status Aktiv. 
 
 # Mandat aktivieren
 
-Ein Mandat im Entwurf in den Status Aktiv setzen, sobald die Verwaltung beginnt.
+Ein Mandat im Entwurf in den Status Aktiv setzen, sobald die Bewirtschaftung beginnt.
 
 ## Wer darf das
 
@@ -28,4 +28,4 @@ Personen mit der Rolle **atrion Administrator**.
 
 - Fehlt etwas, zum Beispiel eine vollständige Adresse (Strasse, PLZ, Ort) des Rechtsträgers, zeigt atrion eine nummerierte Liste mit allem, was noch fehlt. Ergänze es und klicke erneut **Aktivieren**.
 - Nach der Aktivierung sind **Nummer** und **Mandatsart** fest.
-- Als **atrion User** siehst du im Entwurf statt **Aktivieren** die Schaltfläche **Aktivierung anfragen**. atrion legt dann eine Aufgabe für die verantwortliche Person des Teams an, wenn sie atrion Administrator ist, sonst für alle atrion Administratoren, und meldet, wen es gefragt hat. Eine zweite Anfrage, solange die erste offen ist, legt nichts Neues an.
+- Als **atrion User** siehst du im Entwurf statt **Aktivieren** die Schaltfläche **Aktivierung anfragen**. atrion legt dann je eine Aufgabe für die verantwortlichen Personen seiner Teams und der Teams seiner Verwaltung an, die atrion Administrator sind, sonst für alle atrion Administratoren, und meldet, wen es gefragt hat. Die Aufgabe heisst **Aktivieren** und steht in der Sprache der Person, die sie erhält. Eine zweite Anfrage, solange die erste offen ist, legt nichts Neues an.

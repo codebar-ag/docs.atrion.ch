@@ -20,7 +20,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
     ![Klicke im Suchfeld auf den Pfeil](../../../assets/screenshots/mandate-finden/02-filter.png)
 
-3. Wähle zum Beispiel **Gekündigt**. Die Liste zeigt nur noch die gekündigten Mandate, mit dem Ende der Verwaltung.
+3. Wähle zum Beispiel **Gekündigt**. Die Liste zeigt nur noch die gekündigten Mandate, mit dem Ende der Bewirtschaftung.
 
     ![Wähle zum Beispiel Gekündigt](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
