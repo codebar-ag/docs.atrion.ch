@@ -24,7 +24,7 @@ Quanto può essere alta una garanzia locativa? Quale termine vale per la notific
 | **Documentazione di atrion** | come si fa qualcosa in atrion, con il link alla pagina |
 | **Internet** | se il resto non basta, per esempio per i tassi attuali o i moduli cantonali: prima sui siti di Confederazione, cantoni, tribunali e città, poi ovunque |
 
-Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice. Se dopo un'affermazione c'è **Senza fonte** o **Non nella fonte** con una cifra o un articolo, atrion non ha potuto confermarla: verificala tu stesso. atrion non confronta i numeri interi inferiori a 100, per esempio «30 giorni», perché nelle leggi sono spesso scritti in lettere.
+Ogni affermazione porta i numeri delle sue fonti. Una fonte da internet è contrassegnata con **Internet**. Se Kai non trova nulla, lo dice. Se dopo un'affermazione c'è **Senza fonte** o **Calcolato o non nella fonte** con una data, una cifra o un articolo, atrion non ha potuto confermarla: verificala tu stesso. Riguarda soprattutto i termini che Kai calcola a partire da una data. atrion ricalcola un importo che risulta in un solo passo da cifre confermate e non lo contrassegna. atrion non confronta i numeri interi inferiori a 100, per esempio «30 giorni», perché nelle leggi sono spesso scritti in lettere.
 
 Le fonti recenti e vincolanti contano più di quelle vecchie. Se la legge è cambiata dopo una fonte, Kai lo segnala. Kai non sostituisce una consulenza legale: verifica i punti importanti nella fonte.
 

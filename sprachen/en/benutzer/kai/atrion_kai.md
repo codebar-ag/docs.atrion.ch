@@ -24,7 +24,7 @@ How high may a deposit be? Which deadline applies to a notice of defects? Kai an
 | **Documentation of atrion** | how something works in atrion, with the link to the page |
 | **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms: first on the sites of the Confederation, cantons, courts and cities, then everywhere |
 
-Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so. If a statement is followed by **Without a source** or **Not in the source** with a number or an article, atrion could not confirm it: check it yourself. atrion does not compare whole numbers below 100, such as “30 days”, because laws often write them as words.
+Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so. If a statement is followed by **Without a source** or **Calculated or not in the source** with a date, a number or an article, atrion could not confirm it: check it yourself. This mostly concerns time limits that Kai calculates from a date. atrion recalculates an amount that follows in one step from confirmed numbers, and does not mark it. atrion does not compare whole numbers below 100, such as “30 days”, because laws often write them as words.
 
 Newer and binding sources count more than older ones. If the law has changed since a source was written, Kai says so. Kai does not replace legal advice: check important points in the source.
 
