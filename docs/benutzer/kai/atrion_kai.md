@@ -23,7 +23,7 @@ Wie hoch darf eine Kaution sein? Welche Frist gilt für eine Mängelrüge? Kai b
 | **Dokumentation von atrion** | wie etwas in atrion geht, mit dem Link auf die Seite |
 | **Internet** | wenn das andere nicht reicht, zum Beispiel für aktuelle Zinssätze oder kantonale Formulare: zuerst auf Seiten von Bund, Kantonen, Gerichten und Städten, danach überall |
 
-Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das. Steht hinter einer Aussage **Ohne Quelle** oder **Nicht in der Quelle** mit einer Zahl oder einem Artikel, konnte atrion sie nicht belegen: Prüfe sie selbst.
+Hinter jeder Aussage stehen die Nummern der Quellen. Eine Quelle aus dem Internet ist als **Internet** gekennzeichnet. Findet Kai nichts, sagt er das. Steht hinter einer Aussage **Ohne Quelle** oder **Nicht in der Quelle** mit einer Zahl oder einem Artikel, konnte atrion sie nicht belegen: Prüfe sie selbst. Ganze Zahlen unter 100, zum Beispiel «30 Tage», vergleicht atrion nicht, weil sie in Gesetzen oft als Wort stehen.
 
 Neuere und verbindliche Quellen zählen mehr als ältere. Hat sich das Gesetz seit einer Quelle geändert, steht das dabei. Kai ersetzt keine Rechtsberatung: Prüfe wichtige Punkte in der Quelle.
 

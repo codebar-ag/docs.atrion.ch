@@ -23,7 +23,7 @@ Quel est le montant maximal d'une garantie de loyer ? Quel délai vaut pour un a
 | **Documentation d'atrion** | comment faire quelque chose dans atrion, avec le lien vers la page |
 | **Internet** | si le reste ne suffit pas, par exemple pour les taux actuels ou les formules cantonales : d'abord sur les sites de la Confédération, des cantons, des tribunaux et des villes, puis partout |
 
-Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit. Si une affirmation est suivie de **Sans source** ou de **Pas dans la source** avec un chiffre ou un article, atrion n'a pas pu la confirmer : vérifiez-la vous-même.
+Chaque affirmation porte les numéros de ses sources. Une source tirée d'internet porte la mention **Internet**. Si Kai ne trouve rien, il le dit. Si une affirmation est suivie de **Sans source** ou de **Pas dans la source** avec un chiffre ou un article, atrion n'a pas pu la confirmer : vérifiez-la vous-même. atrion ne compare pas les nombres entiers inférieurs à 100, par exemple « 30 jours », car les lois les écrivent souvent en toutes lettres.
 
 Les sources récentes et contraignantes comptent plus que les anciennes. Si la loi a changé depuis une source, Kai le signale. Kai ne remplace pas un conseil juridique : vérifiez les points importants dans la source.
 
