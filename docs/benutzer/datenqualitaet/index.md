@@ -46,7 +46,7 @@ Eine Rechnung eines Mandats lässt sich erst buchen, wenn sein Bankkonto bestät
 1. Öffne **Datenqualität › Bankkonten der Mandate**. Die Liste zeigt mit dem Filter **Nicht bestätigt** die offenen Konten der Mandate mit **Inhaber**, **IBAN** und **Bank**. Konten von Mietparteien und Lieferanten stehen nie darin.
 2. Vergleiche jede IBAN mit dem Dokument der Bank. Ein Klick auf die Zeile öffnet den Kontakt, dem das Konto gehört.
 3. Wähle die geprüften Konten mit den Kästchen links aus und klicke **Bestätigen**.
-4. Der Dialog nennt, wie viele Konten du bestätigst und welche er weglässt, weil sie auf einen anderen Namen lauten. Klicke **Konten bestätigen**.
+4. Der Dialog nennt, wie viele Konten du bestätigst und wie viele er weglässt, weil sie auf einen anderen Namen lauten. Darunter stehen die Konten, die du bestätigst. Klicke **Konten bestätigen**.
 
 Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt.
 

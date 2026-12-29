@@ -46,7 +46,7 @@ Una fattura di un mandato si può registrare solo quando il suo conto bancario �
 1. Apri **Qualità dei dati › Conti bancari dei mandati**. Con il filtro **Non confermato** l'elenco mostra i conti aperti dei mandati con **Intestatario**, **IBAN** e **Banca**. I conti di conduttori e fornitori non vi compaiono mai.
 2. Confronta ogni IBAN con il documento della banca. Un clic sulla riga apre il contatto a cui appartiene il conto.
 3. Seleziona i conti controllati e fai clic su **Conferma**.
-4. La finestra indica quanti conti confermi e quali esclude perché intestati a un altro nome. Fai clic su **Conferma i conti**.
+4. La finestra indica quanti conti confermi e quanti ne esclude perché intestati a un altro nome. Sotto sono elencati i conti che confermi. Fai clic su **Conferma i conti**.
 
 Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto.
 

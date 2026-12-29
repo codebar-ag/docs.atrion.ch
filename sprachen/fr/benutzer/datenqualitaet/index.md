@@ -46,7 +46,7 @@ Une facture d'un mandat ne peut être comptabilisée que lorsque son compte banc
 1. Ouvrez **Qualité des données › Comptes bancaires des mandats**. Avec le filtre **Pas confirmé**, la liste montre les comptes en suspens des mandats avec **Titulaire**, **IBAN** et **Banque**. Les comptes des locataires et des fournisseurs n'y figurent jamais.
 2. Comparez chaque IBAN avec le document de la banque. Un clic sur la ligne ouvre le contact à qui appartient le compte.
 3. Cochez les comptes contrôlés et cliquez sur **Confirmer**.
-4. La fenêtre indique combien de comptes vous confirmez et lesquels elle laisse de côté parce qu'ils sont à un autre nom. Cliquez sur **Confirmer les comptes**.
+4. La fenêtre indique combien de comptes vous confirmez et combien elle en laisse de côté parce qu'ils sont à un autre nom. En dessous figurent les comptes que vous confirmez. Cliquez sur **Confirmer les comptes**.
 
 Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des paiements. L'audit consigne qui a confirmé, et le constat est réglé.
 
