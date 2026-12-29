@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 2d5c7859
+quelle: c1411919
 description: "L'app Contratti di locazione di atrion: un contratto per oggetto con conduttore, condizioni, contratti collegati e fideiussioni."
 ---
 

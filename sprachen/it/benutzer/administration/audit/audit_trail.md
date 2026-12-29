@@ -1,7 +1,7 @@
 ---
 modul: audit_trail
 version: 20.0.1.16.0
-quelle: 7600987
+quelle: 50a7a1a
 description: "L'app Audit: un registro immutabile di tutte le modifiche, gli accessi e le consultazioni in atrion, con estratti e verifiche dell'integrità."
 ---
 
@@ -36,12 +36,12 @@ Cosa c'è nel registro e cosa no:
 - **Una modifica e la sua voce vanno insieme.** Entrambe vengono salvate in un unico passaggio. Ciò che non è stato salvato non lascia né una modifica né un evento aziendale, per esempio un'esecuzione di prova o una voce non riuscita di una chiamata cumulativa. La chiamata stessa è comunque nel registro, un'esecuzione di prova con l'aggiunta «(esecuzione di prova)».
 - **Senza voce, nessuna modifica agli accessi.** Se l'audit non può scrivere, atrion rifiuta le modifiche a utenti, diritti, chiavi, aziende, client API, client OAuth, app collegate e provider di IA: «Non salvato: questa modifica deve essere registrata e non è stato possibile scrivere il registro di audit.» Per tutte le altre modifiche, nel registro c'è allora l'evento critico **Voci di registro perse**.
 - **Gli eventi indicano i record con il loro numero** o il loro nome, per esempio il numero del mandato, mai con un numero interno del database.
-- **I file** sono nel registro con nome, dimensione e somma di controllo, non con il loro contenuto.
+- **I file** sono nel registro con nome, dimensione e somma di controllo, non con il loro contenuto. Per un'esportazione e un estratto, l'evento indica la somma di controllo (SHA-256) del file. Così dimostri quale file è uscito.
 - **Gli accessi non riusciti** con un login sconosciuto mostrano un'impronta al posto del login, perché qualcuno potrebbe avervi digitato la propria password.
 
 ## Impostazioni
 
-Sotto **Audit › Configurazione › Impostazioni** decidi cosa viene registrato: modifiche, accessi, l'ambito nell'interfaccia, chiamate tramite API e MCP, esecuzioni delle azioni pianificate e accessi in lettura sensibili, e cosa ne viene escluso. A ciò si aggiungono il mascheramento dei dati sensibili, la dimensione del registro e il servizio di marca temporale per gli ancoraggi giornalieri. Sotto **Audit › Configurazione › Regole** trovi le regole su cosa viene escluso o mascherato; le regole con l'origine **Nel codice** sono fornite da atrion e non si possono modificare. Ogni modifica di queste impostazioni è a sua volta un evento critico nel registro.
+Sotto **Audit › Configurazione › Impostazioni** decidi cosa viene registrato: modifiche, accessi, l'ambito nell'interfaccia, chiamate tramite API e MCP, esecuzioni delle azioni pianificate e accessi in lettura sensibili, e cosa ne viene escluso. A ciò si aggiungono il mascheramento dei dati sensibili, la dimensione del registro e il servizio di marca temporale per gli ancoraggi giornalieri. Sotto **Audit › Configurazione › Regole** trovi le regole su cosa viene escluso o mascherato; le regole con l'origine **Nel codice** sono fornite da atrion e non si possono modificare. Dicono a parole a che cosa si applicano, per esempio «Ogni campo che mostra il suo valore come punti». Ogni modifica di queste impostazioni è a sua volta un evento critico nel registro.
 
 Il tuo partner di hosting imposta tre opzioni sul server, nella sezione `[audit_trail]` di `odoo.conf`. In atrion nessuno può modificarle:
 

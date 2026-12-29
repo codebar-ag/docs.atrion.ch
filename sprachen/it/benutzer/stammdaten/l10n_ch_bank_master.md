@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_bank_master
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Anagrafica bancaria: tutte le banche svizzere dall'anagrafica bancaria di SIX in atrion, aggiornata ogni mese; la banca deriva dall'IBAN."
 ---
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 2d5c7859
+quelle: c1411919
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the costs and token usage of every AI call."
 ---
 
@@ -41,7 +41,7 @@ You set a new OpenAI key, for example when the old one has expired, under **AI â
 
 | Message | What you do |
 |---|---|
-| "The provider refuses the key." | Set a valid one with **Replace key**. |
+| "The provider refuses the key." | Set a valid one with **Replace key**. If none is stored yet, the button is called **Set key**. |
 | "The provider cannot be reached." or "The provider gives no list of its models." | Check the address. |
 | "The address leads into the local network." | Enter the public address of the provider. |
 | "The provider sends atrion on to another address." | Enter that address. |

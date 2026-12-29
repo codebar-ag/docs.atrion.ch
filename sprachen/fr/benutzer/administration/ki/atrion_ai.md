@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 2d5c7859
+quelle: c1411919
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre les coûts et les jetons de chaque appel."
 ---
 
@@ -41,7 +41,7 @@ Vous définissez une nouvelle clé OpenAI, par exemple lorsque l'ancienne a expi
 
 | Message | Ce que vous faites |
 |---|---|
-| « Le fournisseur refuse la clé. » | Définissez une clé valable avec **Remplacer la clé**. |
+| « Le fournisseur refuse la clé. » | Définissez une clé valable avec **Remplacer la clé**. S'il n'y en a pas encore, le bouton s'appelle **Définir la clé**. |
 | « Le fournisseur n'est pas joignable. » ou « Le fournisseur ne donne pas de liste de ses modèles. » | Vérifiez l'adresse. |
 | « L'adresse mène dans le réseau local. » | Saisissez l'adresse publique du fournisseur. |
 | « Le fournisseur renvoie atrion vers une autre adresse. » | Saisissez cette adresse. |

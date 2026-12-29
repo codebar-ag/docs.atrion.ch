@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_address
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Schweizer Adressen: c/o, Postfach, Hausnummerzusatz, Adressblock nach den Regeln der Post, Adressarten mit Gültigkeit und Umzüge."
 ---
 

@@ -1,7 +1,7 @@
 ---
 modul: audit_trail
 version: 20.0.1.16.0
-quelle: 7600987
+quelle: 50a7a1a
 description: "Die App Audit: unveränderliches Protokoll aller Änderungen, Anmeldungen und Zugriffe in atrion, mit Auszügen und Integritätsprüfung."
 ---
 
@@ -36,12 +36,12 @@ Was im Protokoll steht und was nicht:
 - **Änderung und Eintrag gehören zusammen.** Beide werden in einem Schritt gespeichert. Was nicht gespeichert wurde, hinterlässt weder eine Änderung noch ein Geschäftsereignis, zum Beispiel ein Probelauf oder ein fehlgeschlagener Eintrag eines Sammelaufrufs. Der Aufruf selbst steht trotzdem im Protokoll, ein Probelauf mit dem Zusatz «(Probelauf)».
 - **Ohne Eintrag keine Änderung am Zugang.** Kann das Audit nicht schreiben, lehnt atrion Änderungen an Benutzern, Rechten, Schlüsseln, Firmen, API-Clients, OAuth-Clients, verbundenen Apps und KI-Providern ab: «Nicht gespeichert: Diese Änderung muss protokolliert werden, und das Audit-Protokoll konnte nicht geschrieben werden.» Bei allen anderen Änderungen steht dann das kritische Ereignis **Protokolleinträge verloren** im Protokoll.
 - **Ereignisse nennen Datensätze mit ihrer Nummer** oder ihrem Namen, zum Beispiel der Nummer des Mandats, nie mit einer internen Datenbanknummer.
-- **Dateien** stehen mit Name, Grösse und Prüfsumme im Protokoll, nicht mit ihrem Inhalt.
+- **Dateien** stehen mit Name, Grösse und Prüfsumme im Protokoll, nicht mit ihrem Inhalt. Beim Export und bei einem Auszug nennt das Ereignis die Prüfsumme (SHA-256) der Datei. So weist du nach, welche Datei herausging.
 - **Fehlgeschlagene Anmeldungen** mit einem unbekannten Login zeigen statt des Logins einen Fingerabdruck, denn jemand könnte dort sein Passwort eingetippt haben.
 
 ## Einstellungen
 
-Unter **Audit › Konfiguration › Einstellungen** legst du fest, was protokolliert wird: Änderungen, Anmeldungen, der Umfang in der Oberfläche, Aufrufe über API und MCP, Läufe geplanter Aktionen und sensible Lesezugriffe, und was davon ausgenommen ist. Dazu kommen die Maskierung sensibler Daten, die Grösse des Protokolls und der Zeitstempeldienst für die Tagesanker. Unter **Audit › Konfiguration › Regeln** stehen die Regeln, was ausgenommen oder maskiert wird; die Regeln mit der Quelle **Im Code** bringt atrion mit und sie lassen sich nicht ändern. Jede Änderung dieser Einstellungen ist selbst ein kritisches Ereignis im Protokoll.
+Unter **Audit › Konfiguration › Einstellungen** legst du fest, was protokolliert wird: Änderungen, Anmeldungen, der Umfang in der Oberfläche, Aufrufe über API und MCP, Läufe geplanter Aktionen und sensible Lesezugriffe, und was davon ausgenommen ist. Dazu kommen die Maskierung sensibler Daten, die Grösse des Protokolls und der Zeitstempeldienst für die Tagesanker. Unter **Audit › Konfiguration › Regeln** stehen die Regeln, was ausgenommen oder maskiert wird; die Regeln mit der Quelle **Im Code** bringt atrion mit und sie lassen sich nicht ändern. Sie sagen in Worten, worauf sie wirken, zum Beispiel «Jedes Feld, das seinen Wert als Punkte zeigt». Jede Änderung dieser Einstellungen ist selbst ein kritisches Ereignis im Protokoll.
 
 Drei Angaben setzt dein Hosting-Partner auf dem Server, im Abschnitt `[audit_trail]` der `odoo.conf`. In atrion kann sie niemand ändern:
 

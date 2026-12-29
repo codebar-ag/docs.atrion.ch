@@ -42,5 +42,6 @@ Die Arten sind fest vorgegeben: Beistandsperson (KESB), Vormundschaft, gesetzlic
 
 - Eine Beziehung wird nie gelöscht. Endet sie, klickst du in ihrer Zeile **Beenden**, wählst den letzten Tag und einen **Grund des Endes**, zum Beispiel «Von der Behörde aufgehoben» oder «Tod». Sie bleibt grau in der Liste.
 - Eine Fehlerfassung korrigierst du mit **Korrigieren**: Art, Seit, Bis und Grund des Endes, mit einer Notiz unter **Warum wird korrigiert?** für den Verlauf.
+- Öffnest du die Vertretung, nennt derselbe Reiter, wen sie vertritt und in welcher Rolle.
 - Zwei Beziehungen derselben Art zwischen denselben Kontakten dürfen nicht gleichzeitig laufen, und ein Kontakt kann nicht mit sich selbst in Beziehung stehen.
 - Über die Schnittstelle: `relation_create`, `relation_end` und `relation_correct`.

@@ -42,5 +42,6 @@ I tipi sono fissi: curatela (ARP), tutela, rappresentanza legale (genitori), per
 
 - Una relazione non viene mai cancellata. Quando finisce, fai clic su **Termina** nella sua riga, scegli l'ultimo giorno e un **Motivo della fine**, ad esempio «Revocata dall'autorità» o «Decesso». Resta in grigio nell'elenco.
 - Correggi una registrazione errata con **Correggi**: tipo, dal, fino al e motivo della fine, con una nota sotto **Perché si corregge?** per la cronologia.
+- Se apri il contatto del rappresentante, la stessa scheda indica chi rappresenta e in quale ruolo.
 - Due relazioni dello stesso tipo tra gli stessi contatti non possono decorrere contemporaneamente, e un contatto non può essere in relazione con se stesso.
 - Tramite l'interfaccia: `relation_create`, `relation_end` e `relation_correct`.

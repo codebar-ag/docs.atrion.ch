@@ -27,4 +27,5 @@ Alle, die den Eintrag bearbeiten dürfen. Es funktioniert in jedem Formular glei
 ## Hinweise
 
 - Fehlt ein Pflichtfeld, markiert atrion es rot und speichert nicht.
+- Gibst du einen Tag ein, den es nicht gibt, zum Beispiel den 31.02.2027, leert atrion das Feld und sagt es: «31.02.2027» ist kein Datum, das Feld ist jetzt leer. Gib den richtigen Tag ein, bevor du weitermachst. Das gilt in jedem Formular, jedem Dialog, jeder Liste und jedem Filter.
 - Bestehende Einträge öffnest du mit einem Klick in der Liste und bearbeitest sie direkt.

@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 2d5c7859
+quelle: c1411919
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 

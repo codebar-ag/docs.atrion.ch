@@ -41,4 +41,5 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - If a linked lease goes on alone, both leases show a hint.
 - If the customary termination dates differ, enter them on the property.
 - Under **Management › Leases › Deadlines** you see all upcoming dates: terminated leases, fixed-term leases and the end of minimum terms.
+- If the minimum term ends for both sides on the same day, **Deadlines** shows one row: **Minimum term ends**. Otherwise there are two, and each names first whom it applies to, for example **Tenant: minimum term ends**.
 - atrion does not create the termination letter and the official form yet.

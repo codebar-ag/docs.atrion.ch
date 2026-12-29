@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
 version: 20.0.1.30.0
-quelle: d4fce7d
+quelle: e96a4eb
 description: "Località e comuni: numeri postali, comuni, distretti, cantoni e vie ufficiali della Svizzera in atrion, sempre aggiornati."
 ---
 
