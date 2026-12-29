@@ -40,6 +40,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
 | Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
+| Choose the canton whose rules count | below the question field |
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
@@ -63,6 +64,16 @@ It has no fixed rule for several steps of the reference interest rate at once, f
 
 **House knowledge** says what holds in one management unit only. Every text belongs to a management unit. In the answer Kai names it as **House knowledge**, apart from the law. If a law says something else, the law holds. Do not write personal data into it.
 
+### Canton
+
+Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. All 26 cantons can be chosen, and the choice is stored with the conversation.
+
+If Kai knows the property in question, its canton counts before the chosen one. If the two differ, Kai says so. A canton named in the question also counts before the chosen one.
+
+If an answer rests on a cantonal rule, a sentence says in which canton it holds, and a badge below the answer names the canton. Without a cantonal rule there is no badge. Which cantons Kai knows depends on the knowledge file. If it does not have the rules of a canton, it says so and does not use those of another one.
+
+### Asking further and archiving
+
 Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
 
 When you archive a conversation that Kai answered, it asks you how it was. **Archive without feedback** always works. If you archive it again later, your feedback stays. Click the chosen rating once more and archive, and it is gone.
@@ -71,7 +82,39 @@ Kai answers in the background, up to two questions at the same time. If other qu
 
 Kai shows short quotes of a source, never the whole document. If it is published on the web, a link leads to the original.
 
-AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with the same sources.
+### Kai over REST and MCP
+
+Programs and AI assistants such as Claude can ask Kai too, over the [REST API](../../api/grundlagen.md) or over [MCP](../../mcp/index.md), with the same sources:
+
+| REST: `POST /api/atrion/v1/op/…` | MCP | What it does |
+|---|---|---|
+| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `canton` chooses the canton. |
+| `kai.conversation` | `kai_conversation` | Read one of your own conversations with all its answers |
+| `kai.conversations` | `kai_conversations` | List and search your own conversations |
+| `kai.archive` | `kai_archive` | Archive, with or without the person's feedback |
+| `kai.restore` | `kai_restore` | Bring back from the archive |
+| `kai.retry` | `kai_retry` | Ask the questions again that Kai could not answer |
+
+A question over REST:
+
+```bash
+curl https://kunde.atrion.ch/api/atrion/v1/op/kai.ask \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "How high may the deposit be?", "about": {"resource": "lease", "id": "<uuid>"}, "canton": "ZH"}'
+```
+
+The call waits up to two minutes for the answer. With `"wait": false` it returns at once, and `kai.conversation` reads the answer later. Asking further over MCP, without waiting:
+
+```json
+{"name": "kai_ask", "arguments": {"text": "And for business premises?", "conversation": "<uuid>", "wait": false}}
+```
+
+The answer names its sources (`sources`) and the cantons of its rules (`cantons`). `blocks` holds the text, with the same marks as on the page: `no_source` for a statement without a source, `unconfirmed` for details that are not in the source.
+
+The token acts with the rights and scopes of its person and sees only that person's own conversations. Read-only access can read conversations but cannot ask questions. Here too, only **atrion Administrator** writes house knowledge.
+
+Once a conversation has read documents, e-mails or other texts from outside, Kai no longer searches the internet for questions asked by programs.
 
 ## Settings
 
@@ -79,6 +122,7 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 |---|---|
 | **Model** | The chat model that writes the answers. You choose from the models of your providers under **AI › Providers** that may receive personal data. |
 | **Ask questions** | **Every atrion User** or **Only atrion Administrators** |
+| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can change it. |
 | **Data of atrion** | Whether Kai looks up data, with the rights of the person who asks. It only reads and changes nothing. |
 | **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
@@ -103,7 +147,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, their canton, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
 **House knowledge** is written, changed and deleted only by **atrion Administrator**. Everybody else gets answers from it, but only if one of their teams works for that management unit. Once you archive a text, Kai no longer uses it, and you can bring it back. **Delete mistake** removes it for good. Earlier answers keep the short quote.
 
@@ -111,4 +155,4 @@ The audit logs everything that happens with Kai, so that it keeps getting better
 
 With a question, the question, the passages found and the data looked up go to the chosen provider. As long as no model is chosen, nothing goes out. A search on the internet goes on to the search engine of the provider. Kai does not send search terms with the name of a contact or an address.
 
-Letters, e-mails, invoices and pages on the internet are written by others. Kai treats house knowledge the same way. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When an AI assistant asks over MCP, Kai no longer searches the internet at all from then on.
+Letters, e-mails, invoices and pages on the internet are written by others. Kai treats house knowledge the same way. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When a program or an AI assistant asks over REST or MCP, Kai no longer searches the internet at all from then on.

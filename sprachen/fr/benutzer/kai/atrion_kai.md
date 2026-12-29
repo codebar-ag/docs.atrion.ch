@@ -40,6 +40,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
 | Interroger Kai sur un bail, une unité, un immeuble ou un contact | **Demander à Kai** en haut du formulaire |
+| Choisir le canton dont les règles comptent | sous le champ de la question |
 | Copier la réponse | sous la réponse |
 | Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
 | Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
@@ -63,6 +64,16 @@ Il n'a pas de règle fixe pour plusieurs paliers du taux de référence à la fo
 
 Les **règles internes** disent ce qui ne vaut que dans une gérance. Chaque texte appartient à une gérance. Dans la réponse, Kai le cite comme **Règles internes**, séparé de la loi. Si une loi dit autre chose, c'est la loi qui vaut. N'y écrivez pas de données personnelles.
 
+### Canton
+
+Certaines règles changent d'un canton à l'autre, par exemple la distance d'une haie à la limite. C'est pourquoi le canton figure sous le champ de la question. Le canton de l'immeuble est présélectionné si Kai a été ouvert depuis cet immeuble, l'une de ses unités ou un bail. Sinon, c'est le canton sous **Kai › Configuration** qui vaut. Les 26 cantons sont au choix, et le choix est enregistré avec la conversation.
+
+Si Kai connaît l'immeuble concerné, son canton compte avant celui qui est choisi. Si les deux diffèrent, Kai le dit. Un canton nommé dans la question compte aussi avant celui qui est choisi.
+
+Si une réponse repose sur une règle cantonale, une phrase dit dans quel canton elle vaut, et un badge sous la réponse nomme ce canton. Sans règle cantonale, il n'y a pas de badge. Les cantons que Kai connaît dépendent du fichier de connaissances. S'il n'a pas les règles d'un canton, il le dit et n'utilise pas celles d'un autre.
+
+### Continuer et archiver
+
 Dans une conversation, Kai sait encore de quels enregistrements il s'agissait : posez une question sur un bail, puis continuez simplement, par exemple « Et qui y habite ? ». Il les consulte alors de nouveau, avec vos droits.
 
 Quand vous archivez une conversation à laquelle Kai a répondu, il vous demande comment elle s'est passée. **Archiver sans avis** est toujours possible. Si vous l'archivez de nouveau plus tard, votre avis reste. Cliquez encore une fois sur l'évaluation choisie et archivez : il est supprimé.
@@ -71,7 +82,39 @@ Kai répond en arrière-plan, à deux questions au plus en même temps. Si d'aut
 
 D'une source, Kai montre de courtes citations, jamais le document entier. Si elle est publiée sur le web, un lien mène à l'original.
 
-Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.md), avec les mêmes sources.
+### Kai par REST et MCP
+
+Des programmes et des assistants IA comme Claude peuvent aussi interroger Kai, par l'[API REST](../../api/grundlagen.md) ou par [MCP](../../mcp/index.md), avec les mêmes sources :
+
+| REST : `POST /api/atrion/v1/op/…` | MCP | Ce que cela fait |
+|---|---|---|
+| `kai.ask` | `kai_ask` | Poser une question, et continuer avec `conversation`. Une nouvelle conversation peut porter sur un enregistrement, indiqué dans `about` par son type (`lease`, `unit`, `property`, `contact`) et son ID. `canton` choisit le canton. |
+| `kai.conversation` | `kai_conversation` | Lire une de ses propres conversations avec toutes les réponses |
+| `kai.conversations` | `kai_conversations` | Lister ses propres conversations et y chercher |
+| `kai.archive` | `kai_archive` | Archiver, avec ou sans avis de la personne |
+| `kai.restore` | `kai_restore` | Restaurer depuis les archives |
+| `kai.retry` | `kai_retry` | Poser à nouveau les questions auxquelles Kai n'a pas pu répondre |
+
+Une question par REST :
+
+```bash
+curl https://kunde.atrion.ch/api/atrion/v1/op/kai.ask \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Quel est le montant maximal de la garantie ?", "about": {"resource": "lease", "id": "<uuid>"}, "canton": "ZH"}'
+```
+
+L'appel attend la réponse jusqu'à deux minutes. Avec `"wait": false`, il revient aussitôt, et `kai.conversation` lit la réponse plus tard. Continuer par MCP, sans attendre :
+
+```json
+{"name": "kai_ask", "arguments": {"text": "Et pour un local commercial ?", "conversation": "<uuid>", "wait": false}}
+```
+
+La réponse nomme ses sources (`sources`) et les cantons de ses règles (`cantons`). `blocks` contient le texte, avec les mêmes marques que sur la page : `no_source` pour une affirmation sans source, `unconfirmed` pour des indications qui ne figurent pas dans la source.
+
+Le jeton agit avec les droits et les scopes de sa personne et ne voit que les conversations de celle-ci. Un accès en lecture seule permet de lire des conversations, mais pas de poser des questions. Ici aussi, seul **atrion Administrator** écrit les règles internes.
+
+Dès qu'une conversation a lu des documents, des e-mails ou d'autres textes externes, Kai ne cherche plus sur internet pour les questions posées par des programmes.
 
 ## Paramètres
 
@@ -79,6 +122,7 @@ Des assistants IA comme Claude peuvent interroger Kai par [MCP](../../mcp/index.
 |---|---|
 | **Modèle** | Le modèle de chat qui rédige les réponses. Vous choisissez parmi les modèles de vos fournisseurs d'IA qui peuvent recevoir des données personnelles. |
 | **Poser des questions** | **Toutes les personnes ayant accès à atrion** ou **Seulement l'administration atrion** |
+| **Canton** | Le canton dont les règles comptent quand aucun immeuble n'est connu et que rien d'autre n'est choisi. Par défaut, c'est celui de l'adresse de la société ; **atrion Administrator** peut le changer. |
 | **Données d'atrion** | Si Kai consulte des données, avec les droits de la personne qui demande. Il lit seulement et ne change rien. |
 | **Documents** | Si Kai trouve des documents et lit leur texte. Il ne lit un scan que si atrion en a reconnu le texte. |
 | **Entrée et e-mails** | Si Kai lit l'entrée, pour les personnes avec le rôle **atrion Entrée** |
@@ -103,7 +147,7 @@ odoo atrion_kai -c odoo.conf -d <base> back
 
 ## Droits
 
-Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur archivage et votre avis peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
+Toute personne qui travaille dans atrion peut poser des questions, sauf si vous limitez l'accès à l'administration. Dans Kai, vous ne voyez que vos propres questions. Seuls leur titre, leur canton, leur archivage et votre avis peuvent être modifiés, aussi par les interfaces d'Odoo. Tout le reste est écrit par Kai seul. Seul **atrion Administrator** voit la configuration.
 
 Seul **atrion Administrator** écrit, modifie et supprime les **règles internes**. Tous les autres en reçoivent des réponses, mais seulement si l'une de leurs équipes travaille pour cette gérance. Si vous archivez un texte, Kai ne l'utilise plus et vous pouvez le restaurer. **Supprimer la saisie erronée** l'enlève définitivement. La courte citation reste dans les réponses précédentes.
 
@@ -111,4 +155,4 @@ L'audit consigne tout ce qui se passe avec Kai, afin de l'améliorer en continu 
 
 Avec une question, la question, les passages trouvés et les données consultées partent chez le fournisseur choisi. Tant qu'aucun modèle n'est choisi, rien ne part. Une recherche sur internet est transmise au moteur de recherche du fournisseur. Kai n'envoie pas de termes de recherche contenant le nom d'un contact ou une adresse.
 
-Les lettres, e-mails, factures et pages d'internet sont écrits par d'autres. Kai traite les règles internes de la même manière. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, seules les questions que vous avez saisies vous-même dans cette conversation comptent ensuite pour une recherche. Ce que Kai a lu ou répondu n'y entre pas. Si vous copiez le texte d'une autre personne dans votre question, il compte comme votre question. Si un assistant IA pose la question par MCP, Kai ne cherche ensuite plus du tout sur internet.
+Les lettres, e-mails, factures et pages d'internet sont écrits par d'autres. Kai traite les règles internes de la même manière. Pour qu'un texte ne puisse pas amener Kai à écrire vos données dans un moteur de recherche, seules les questions que vous avez saisies vous-même dans cette conversation comptent ensuite pour une recherche. Ce que Kai a lu ou répondu n'y entre pas. Si vous copiez le texte d'une autre personne dans votre question, il compte comme votre question. Si un programme ou un assistant IA pose la question par REST ou MCP, Kai ne cherche ensuite plus du tout sur internet.
