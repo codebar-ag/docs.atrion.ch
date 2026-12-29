@@ -42,9 +42,10 @@ SEEDER = SCRIPTS / "seed_docs_db.py"
 ODOO_MODULE = "accountant,web_studio,contacts,l10n_ch,spreadsheet_dashboard,account_peppol,account_iso20022"
 
 
-def lauf(*befehl, eingabe=None):
+def lauf(*befehl, eingabe=None, umgebung=None):
+    """Startet docker compose. Werte aus umgebung stehen nie im Befehl, also auch nicht in der Ausgabe."""
     print("+", " ".join(befehl[:6]), "…" if len(befehl) > 6 else "", flush=True)
-    subprocess.run([*COMPOSE, *befehl], input=eingabe, check=True)
+    subprocess.run([*COMPOSE, *befehl], input=eingabe, check=True, env={**E, **(umgebung or {})})
 
 
 def sql(*befehle):
@@ -119,8 +120,9 @@ def aufbauen():
     update("bash", "-c", f"rm -rf {ABLAGE}/{DB}")
     update("odoo", "-c", "/etc/odoo/odoo.conf", "-d", DB, "--without-demo", "--load-language=de_CH,en_GB,fr_CH,it_IT",
            "-i", f"{addons},{ODOO_MODULE}", "--stop-after-init", "--no-http", "--log-level=warn")
-    lauf("run", "--rm", "-T", "-e", f"ATRION_PASSWORD={PASSWORT}", "-e", f"ATRION_LOGIN={LOGIN}", "odoo-update",
-         "odoo", "shell", "-c", "/etc/odoo/odoo.conf", "-d", DB, "--no-http", "--log-level=warn", eingabe=SEEDER.read_bytes())
+    lauf("run", "--rm", "-T", "-e", "ATRION_PASSWORD", "-e", "ATRION_LOGIN", "odoo-update",
+         "odoo", "shell", "-c", "/etc/odoo/odoo.conf", "-d", DB, "--no-http", "--log-level=warn", eingabe=SEEDER.read_bytes(),
+         umgebung={"ATRION_PASSWORD": PASSWORT, "ATRION_LOGIN": LOGIN})
     sichern()
 
 
