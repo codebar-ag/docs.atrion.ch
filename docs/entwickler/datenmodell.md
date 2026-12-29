@@ -1066,10 +1066,12 @@ atrion: Frist eines Vertrags. Modul `atrion_contracts`, erbt `atrion.chosen.mand
 | `atrion_chosen_mandate` | boolean |  | In den gewählten Mandaten: Gehört zu einem oben rechts gewählten Mandat; ist keines gewählt, jeder Datensatz. *(berechnet)* |
 | `company_id` | → `res.company` |  | Firma |
 | `date` | date |  | Datum |
-| `kind` | selection |  | Art |
+| `is_repeated` | boolean |  | Steht schon in einer anderen Zeile |
+| `kind` | selection |  | Art (je Partei) |
 | `lease_id` | → `atrion.lease` |  | Mietvertrag |
 | `mandate_id` | → `atrion.mandate` |  | Mandat |
 | `property_id` | → `atrion.property` |  | Liegenschaft |
+| `shown_kind` | selection |  | Art |
 | `tenant_id` | → `atrion.party` |  | Mietpartei: Die Mietpartei heute; vor Mietbeginn die erste, nach Mietende die letzte. *(berechnet)* |
 | `unit_id` | → `atrion.unit` |  | Objekt |
 
@@ -1125,6 +1127,7 @@ atrion: Mieterspiegel. Modul `atrion_contracts`, erbt `atrion.chosen.mandates.mi
 | `number` | char |  | Objektnummer |
 | `number_sort` | integer |  | Nummer (zum Sortieren) |
 | `property_id` | → `atrion.property` |  | Liegenschaft |
+| `reason_is_state` | boolean |  | Grund sagt dasselbe wie der Status *(berechnet)* |
 | `reference_rate` | float |  | Referenzzinssatz (%) |
 | `rent_id` | → `atrion.lease.rent` |  | Mietzins |
 | `rooms` | float |  | Zimmer |
@@ -1955,7 +1958,9 @@ atrion: KI-Provider. Modul `atrion_ai, atrion_privacy`, erbt `atrion.privacy.rec
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
 | `chat_model` | char |  | Chat-Modell |
 | `chat_model_id` | → `atrion.ai.provider.model` |  | Chat-Modell aus der Liste *(berechnet)* |
-| `check_error` | char |  | Ergebnis der Prüfung |
+| `check_detail` | char |  | Antwort des Providers |
+| `check_error` | char |  | Ergebnis der Prüfung *(berechnet)* |
+| `check_problem` | char |  | Problem |
 | `checked_at` | datetime |  | Geprüft am |
 | `embedding_dimensions` | integer |  | Embedding-Dimensionen: Länge der Vektoren des Embedding-Modells, z. B. 1536. |
 | `embedding_model` | char |  | Embedding-Modell |
@@ -2397,6 +2402,7 @@ atrion: zusammengeführter Kontakt. Modul `atrion_parties`, erbt `atrion.history
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `former_id` | integer |  | Frühere Datenbank-ID: Unter ihr nennen das Audit und die Aufrufe eines KI-Providers den zusammengeführten Kontakt weiterhin. |
 | `merged_contact_uuid` | char |  | Frühere ID |
 | `merged_on` | datetime |  | Zusammengeführt am |
 | `name` | char |  | Früherer Name |
