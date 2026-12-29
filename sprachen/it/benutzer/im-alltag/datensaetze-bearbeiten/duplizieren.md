@@ -23,3 +23,4 @@ Tutte le persone che possono modificare il record. Funziona allo stesso modo in 
 ## Note
 
 - I campi che devono essere univoci (ad esempio un login) non vengono copiati così come sono.
+- **Duplica** non c'è ovunque: per amministrazioni, membri dei team, mandati e parti inserisci sempre un nuovo record, perché ognuno esiste una sola volta.

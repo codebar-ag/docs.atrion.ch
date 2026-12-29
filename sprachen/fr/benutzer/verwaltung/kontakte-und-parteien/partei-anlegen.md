@@ -43,5 +43,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
     | Autre | dès 1 | oui | facultatives | Membre |
 
 - atrion forme le nom d'une communauté à partir de ses membres actuels, vous ne le saisissez pas : « Anna et Beat Muster » pour un couple, « Muster, Keller et Weber » pour plusieurs, dès quatre noms « Muster et consorts », « Hoirie » avec la personne décédée, « PPE » avec la rue. Si un membre ou son nom change, atrion adapte le nom et consigne la modification dans l'historique.
+- Sous **Remarque**, vous notez ce que seule votre équipe doit savoir. Une communauté a sa propre remarque ; pour une personne ou une entreprise, c'est la même que celle du contact.
 - Une personne ou une entreprise est automatiquement son propre membre.
 - Vous ajoutez d'autres membres plus tard dans la partie avec **Ajouter un membre**. Qui en fait déjà partie est indiqué sous [Consulter les parties](parteien.md).

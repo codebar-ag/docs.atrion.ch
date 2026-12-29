@@ -17,6 +17,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 |---|---|---|---|
 | Bankverbindungen | **Bank der IBAN** | Die Bank ist fusioniert, nicht mehr gültig oder die IID unbekannt. | SIX |
 | Bankverbindungen | **IBAN und QR-IBAN** | QR-IBAN als gewöhnliches Konto erfasst, falsche Prüfziffer. | |
+| Bankverbindungen | **Bankkonten der Mandate** | Konto des Mandats noch nicht bestätigt oder auf einen anderen Namen, Mandat ohne eigenes Bankkonto, Bankjournal ohne Bankkonto. | |
 | Gemeinden und Ortschaften | **Postadressen** | Unbekannte PLZ, Strasse oder Hausnummer, andere Schreibweise. | Post |
 | Gemeinden und Ortschaften | **Aufgehobene Gemeinden** | Die Gemeinde gibt es nicht mehr, mit der Gemeinde, in der sie aufging. | BFS |
 | Gemeinden und Ortschaften | **PLZ, Ort und Kanton** | Ort oder Kanton passen nicht zur PLZ, die PLZ gilt nicht mehr. | swisstopo |
@@ -37,3 +38,24 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Kontakte | **Mögliche Dubletten** | Kontakte mit gleichem Namen und gleicher Adresse. | |
 
 Die beiden Prüfungen mit ZEFIX sind am Anfang ausgeschaltet, weil sie den Zugang zu ZEFIX brauchen. Alle anderen laufen von Anfang an.
+
+## Bankkonten der Mandate bestätigen
+
+Eine Rechnung eines Mandats lässt sich erst buchen, wenn sein Bankkonto bestätigt ist. atrion bestätigt keines von selbst: Eine Person vergleicht die IBAN mit einem Dokument der Bank, zum Beispiel einem Kontoauszug, und bestätigt das Konto.
+
+1. Öffne **Datenqualität › Bankkonten der Mandate**. Die Liste zeigt mit dem Filter **Nicht bestätigt** die offenen Konten der Mandate mit **Inhaber**, **IBAN** und **Bank**. Konten von Mietparteien und Lieferanten stehen nie darin.
+2. Vergleiche jede IBAN mit dem Dokument der Bank. Ein Klick auf die Zeile öffnet den Kontakt, dem das Konto gehört.
+3. Wähle die geprüften Konten mit den Kästchen links aus und klicke **Bestätigen**.
+4. Der Dialog nennt, wie viele Konten du bestätigst und welche er weglässt, weil sie auf einen anderen Namen lauten. Klicke **Konten bestätigen**.
+
+Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt.
+
+| Was du siehst | Was du tust |
+|---|---|
+| Der Knopf **Bestätigen** fehlt | Dir fehlt in Odoo das Recht **Bankkonto validieren**. Wer Administratorrechte in Odoo hat, hat es bereits und kann es dir geben. |
+| «… lautet auf …, nicht auf …» | Korrigiere den Inhaber im Kontakt, oder beende das Konto dort. |
+| «… wird nicht mehr verwendet» | Das Konto ist beendet. Bestätige das Konto, das heute gilt. |
+| Befund **Mandat ohne eigenes Bankkonto** | Erfasse das Konto im Kontakt des Mandats, Reiter **Bank**. |
+| Befund **Bankjournal des Mandats ohne Bankkonto** | Wähle das Konto im Bankjournal. **Zum Journal** im Befund führt dorthin, wenn du die Buchhaltung verwalten darfst. |
+
+Mandate im Entwurf prüft atrion noch nicht. Über die Schnittstelle: `mandate_bank_account_search`, `mandate_bank_account_read` und `mandate_bank_account_confirm`.

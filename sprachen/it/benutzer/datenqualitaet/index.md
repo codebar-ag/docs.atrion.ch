@@ -17,6 +17,7 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 |---|---|---|---|
 | Conti bancari | **Banca dell'IBAN** | La banca si è fusa, non è più valida o l'IID è sconosciuto. | SIX |
 | Conti bancari | **IBAN e QR-IBAN** | QR-IBAN inserito come conto normale, cifra di controllo errata. | |
+| Conti bancari | **Conti bancari dei mandati** | Conto del mandato non ancora confermato o intestato a un altro nome, mandato senza conto bancario proprio, giornale di banca senza conto bancario. | |
 | Comuni e località | **Indirizzi postali** | NPA, via o numero civico sconosciuti, altra grafia. | Posta |
 | Comuni e località | **Comuni soppressi** | Il comune non esiste più, con il comune in cui è confluito. | UST |
 | Comuni e località | **NPA, località e cantone** | Località o cantone non corrispondono al NPA, il NPA non è più valido. | swisstopo |
@@ -37,3 +38,24 @@ atrion controlla i tuoi dati in background, per esempio gli indirizzi secondo l'
 | Contatti | **Possibili doppioni** | Contatti con lo stesso nome e lo stesso indirizzo. | |
 
 I due controlli con ZEFIX sono disattivati all'inizio, perché richiedono l'accesso a ZEFIX. Tutti gli altri funzionano fin dall'inizio.
+
+## Confermare i conti bancari dei mandati
+
+Una fattura di un mandato si può registrare solo quando il suo conto bancario è confermato. atrion non ne conferma nessuno da sé: una persona confronta l'IBAN con un documento della banca, per esempio un estratto conto, e conferma il conto.
+
+1. Apri **Qualità dei dati › Conti bancari dei mandati**. Con il filtro **Non confermato** l'elenco mostra i conti aperti dei mandati con **Intestatario**, **IBAN** e **Banca**. I conti di conduttori e fornitori non vi compaiono mai.
+2. Confronta ogni IBAN con il documento della banca. Un clic sulla riga apre il contatto a cui appartiene il conto.
+3. Seleziona i conti controllati e fai clic su **Conferma**.
+4. La finestra indica quanti conti confermi e quali esclude perché intestati a un altro nome. Fai clic su **Conferma i conti**.
+
+Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto.
+
+| Cosa vedi | Cosa fai |
+|---|---|
+| Manca il pulsante **Conferma** | In Odoo ti manca il diritto **Convalida conto bancario**. Chi ha i diritti di amministrazione in Odoo lo ha già e può dartelo. |
+| «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto. |
+| «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |
+| Risultato **Mandato senza conto bancario proprio** | Inserisci il conto sul contatto del mandato, scheda **Banca**. |
+| Risultato **Giornale di banca del mandato senza conto bancario** | Scegli il conto nel giornale di banca. **Vai al giornale** nel risultato ti ci porta, se puoi amministrare la contabilità. |
+
+atrion non controlla ancora i mandati in bozza. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`.

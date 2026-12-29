@@ -43,5 +43,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
     | Anderes | ab 1 | ja | freiwillig | Mitglied |
 
 - Den Namen einer Gemeinschaft bildet atrion aus ihren aktuellen Mitgliedern, du tippst ihn nicht: «Anna und Beat Muster» für ein Paar, «Muster, Keller und Weber» für mehrere, ab vier Namen «Muster und Mitbeteiligte», «Erbengemeinschaft» mit der verstorbenen Person, «STWEG» mit der Strasse. Wechselt ein Mitglied oder sein Name, passt atrion den Namen an und hält die Änderung im Verlauf fest.
+- Unter **Bemerkung** notierst du, was nur ihr intern wissen müsst. Eine Gemeinschaft hat eine eigene Bemerkung; bei einer Person oder Firma ist es dieselbe wie beim Kontakt.
 - Eine Person oder Firma ist automatisch ihr eigenes Mitglied.
 - Weitere Mitglieder fügst du später in der Partei mit **Mitglied hinzufügen** hinzu. Wer schon dazugehört, siehst du unter [Parteien ansehen](parteien.md).

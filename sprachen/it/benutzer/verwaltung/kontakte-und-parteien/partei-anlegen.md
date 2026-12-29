@@ -43,5 +43,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
     | Altro | da 1 | sì | facoltative | Membro |
 
 - atrion forma il nome di una comunione dai suoi membri attuali, non lo scrivi tu: «Anna e Beat Muster» per una coppia, «Muster, Keller e Weber» per più persone, da quattro nomi «Muster e consorti», «Comunione ereditaria» con la persona defunta, «PPP» con la via. Se cambia un membro o il suo nome, atrion adatta il nome e registra la modifica nella cronologia.
+- In **Osservazione** annoti ciò che serve sapere solo internamente. Una comunione ha un'osservazione propria; per una persona o un'azienda è la stessa del contatto.
 - Una persona o un'azienda è automaticamente il proprio membro.
 - Altri membri li aggiungi più tardi nella parte con **Aggiungi membro**. Chi ne fa già parte è indicato in [Consultare le parti](parteien.md).

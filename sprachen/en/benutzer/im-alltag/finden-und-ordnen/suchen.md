@@ -27,4 +27,5 @@ Everyone who may see the list. It works the same in every list; the pictures use
 ## Notes
 
 - The **×** in the box removes the search again.
+- You also find a record by the name atrion shows for it, typed or copied: "1001 · Muster AG", "8000 Zürich" or, for a monthly receipt, "December 2026".
 - Several terms in the same field are combined with **or**, terms in different fields with **and**.

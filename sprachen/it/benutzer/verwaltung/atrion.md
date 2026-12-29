@@ -35,6 +35,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
 | [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati**, **Applica** e **Scartare** anche per più risultati selezionati |
 | [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
+| [Confermare i conti bancari dei mandati](../datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati) | **Qualità dei dati › Conti bancari dei mandati**, pulsante **Conferma** |
 | [Modificare i dati di base di un mandato attivo](mandate/mandat-anlegen.md#note) | Pulsante **Modificare i dati di base** nel mandato |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |
@@ -46,6 +47,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Amministrazioni](organisation/verwaltungen.md) | **Amministrazione › Mandati › Amministrazioni** |
 | [Creare un'amministrazione](organisation/verwaltung-anlegen.md) | **Amministrazione › Mandati › Amministrazioni › Nuovo** |
 | [Patrimonio immobiliare: immobili, edifici, oggetti, proprietà, sfitto](bestand/index.md) | **Amministrazione › Patrimonio immobiliare** |
+| [Terminare un immobile, consegnare i contratti](bestand/index.md#terminare-un-immobile) | Pulsanti **Termina** e **Annullare la fine** nell'immobile (atrion Administrator) |
 | [Contratti di locazione: conduttore, pigione, garanzia, disdetta, specchietto locativo](mietvertraege/index.md) | **Amministrazione › Contratti di locazione** |
 | [Pigione teorica](bestand/soll-mietzins.md) | Scheda **Pigione** dell'oggetto, **Amministrazione › Patrimonio immobiliare › Pigioni teoriche** |
 | [Oggetto per il contratto di locazione](bestand/objekt-mietvertrag.md) | Scheda **Contratto di locazione** dell'oggetto: designazione, locali accessori, uso comune, nota |
@@ -68,7 +70,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Anagrafica bancaria](../stammdaten/l10n_ch_bank_master.md) | **Dati di base › Registri › Anagrafica bancaria**, sola lettura |
 | [Consultare la cronologia](../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md) | Scheda **Cronologia** in ogni record di atrion |
 
-In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio nel mandato all'amministrazione, alla proprietà, agli immobili, edifici, oggetti e oggetti sfitti, in una parte ai suoi contatti, immobili e mandati e in un contatto alle sue parti e ai suoi immobili. Ogni pulsante mostra il numero; se c'è un solo record, lo apre direttamente.
+In alto in ogni modulo, dei pulsanti portano a ciò che ne fa parte, ad esempio nel mandato all'amministrazione, alla proprietà, agli immobili, edifici, oggetti e oggetti sfitti, in una parte ai suoi contatti, immobili e mandati e in un contatto alle sue parti e ai suoi immobili. Ogni pulsante mostra il numero; se c'è un solo record, lo apre direttamente. Se non c'è posto per tutti, gli altri si trovano in **Altro**.
 
 Ogni record di atrion ha la scheda **Cronologia** con le sue modifiche ed eventi dall'[audit](../administration/audit/audit_trail.md): quando, chi, tramite quale canale, prima e dopo. Le modifiche vi compaiono circa un minuto dopo il salvataggio.
 
@@ -80,12 +82,14 @@ Tutto ciò che fai nell'interfaccia, i programmi collegati e gli assistenti di I
 
 Le impostazioni di lavoro, per esempio la numerazione, si trovano in **Amministrazione › Impostazioni**, vedi [Impostazioni](atrion_settings.md). L'azienda che amministra è l'azienda principale del database. Per quanto tempo si conserva un mandato è indicato nel mandato (10 anni per impostazione predefinita).
 
+La **Vista mappa** dei contatti è disattivata. Una persona con diritti di amministrazione in Odoo la attiva in **Impostazioni**, nella sezione dei contatti, per tutti insieme. Il browser invia allora gli indirizzi dei contatti mostrati, quindi anche quelli dei conduttori, a OpenStreetMap (nominatim.openstreetmap.org), con un token Mapbox a Mapbox (api.mapbox.com). Chiarisci prima se è consentito.
+
 ## Diritti
 
 | Ruolo | Può |
 |---|---|
 | **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, assegnare team a un mandato, consultare i **Registri** in **Dati di base**; vede i mandati dei propri team (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio mandati in bozza, parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, terminare immobili, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio mandati in bozza, parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Quali mandati una persona vede dipende solo da questi diritti, non dal selettore delle società in alto a destra. Un mandato scelto lì imposta solo il filtro **Mandati scelti** negli elenchi **Contatti**, **Parti**, **Mandati**, **Immobili**, **Edifici**, **Oggetti**, **Proprietari degli oggetti** e **Risultati**. Lo togli nella ricerca per vedere tutto dei tuoi mandati; se in alto a destra è scelta solo la società di amministrazione, o se tutte le voci sono spuntate, gli elenchi si aprono senza filtro e mostrano tutto. Contatti e parti restano una rubrica comune: un nuovo contatto senza mandato compare appena togli il filtro. Il filtro **Senza mandato** mostra i contatti che non appartengono a nessun mandato.
 

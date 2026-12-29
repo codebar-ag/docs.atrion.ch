@@ -26,6 +26,8 @@ Les personnes avec le rôle **atrion User**. Elles voient les constats des manda
 - Si une exécution ultérieure ne trouve plus le problème, le constat est **Réglé**. S'il revient, le constat redevient actif.
 - Un constat écarté reste écarté, même si le contrôle trouve encore le problème. **Réactiver** le rétablit.
 - **Reprendre** n'existe que si le contrôle a une proposition, par exemple l'orthographe de la Poste, un IDE de ZEFIX ou un EGID du RegBL. atrion la reprend avec la même fonction que vous exécuteriez à la main et note la modification dans l'historique.
+- Pour une rue inconnue, le constat nomme les plus proches du NPA ; si une rue du même nom se trouve sous un autre NPA de la même localité, elle vient en premier. Pour une entreprise radiée, il nomme celle qui l'a reprise, si ZEFIX en connaît une.
+- Vous confirmez les comptes des mandats dans le constat avec **Confirmer les comptes**, voir [Confirmer les comptes bancaires des mandats](index.md#confirmer-les-comptes-bancaires-des-mandats).
 - Pour traiter plusieurs constats à la fois, cochez-les dans la liste et cliquez en haut sur **Reprendre** ou **Écarter**. atrion indique combien il en a repris ou écartés ; les constats sans proposition restent ouverts.
 - Dans un constat, **Reprendre** est mis en évidence s'il y a une proposition, sinon **Ouvrir l'enregistrement**.
 - La liste s'ouvre avec le filtre **Mes mandats** : les constats des mandats dont s'occupe une de vos équipes, directement ou par la gérance, les constats des mandats sans équipe (leur gérance n'en a pas non plus) et les constats sans mandat. Retirez-le avec **×** pour tout voir.
