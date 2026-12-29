@@ -46,7 +46,7 @@ An invoice of a mandate can be posted only once its bank account is confirmed. a
 1. Open **Data Checks › Bank accounts of the mandates**. With the filter **Not confirmed**, the list shows the open accounts of the mandates with **Holder**, **IBAN** and **Bank**. Accounts of tenants and suppliers are never in it.
 2. Compare every IBAN with the document of the bank. A click on the row opens the contact that holds the account.
 3. Tick the accounts you have checked and click **Confirm**.
-4. The dialog says how many accounts you confirm and which ones it leaves out because they are held in another name. Click **Confirm accounts**.
+4. The dialog says how many accounts you confirm and how many it leaves out because they are held in another name. Below it lists the accounts you confirm. Click **Confirm accounts**.
 
 From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done.
 

@@ -260,6 +260,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 | `atrion_date_start` | date |  | Gültig ab |
 | `atrion_holder_address` | char |  | Adresse Kontoinhaberschaft: Adresse einer abweichenden Kontoinhaberin. |
 | `atrion_note` | char |  | Bemerkung |
+| `atrion_own_mandate_ids` | ⇄ `atrion.mandate` |  | Mandate: Die Mandate, deren Firma dieses Konto hat. *(berechnet)* |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Verwendung |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
@@ -373,6 +374,7 @@ atrion: Liegenschaft. Modul `atrion_contracts, atrion_documents, atrion_properti
 | `atrion_documents_folder_id` | → `documents.document` |  | Ordner der Dokumente |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `before_end` | json |  | Vor dem Ende: Was mit der Liegenschaft geendet hat, um es zurückzuholen, wenn das Ende zurückgenommen wird. |
 | `building_count` | integer |  | Anzahl Gebäude *(berechnet)* |
 | `building_ids` | ⇇ `atrion.building` |  | Gebäude |
 | `canton_id` | → `res.country.state` |  | Kanton |
@@ -762,7 +764,7 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `correspondence_to` | selection | ja | Briefe an: Die Adresse der Liegenschaft gilt vom Mietbeginn bis zum Vertragsende. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Durch Kautionen abgedeckt |
 | `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
-| `date_end` | date |  | Mietende: Der letzte Tag, sobald er aus einer Kündigung bekannt ist. |
+| `date_end` | date |  | Mietende: Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Verwaltung. |
 | `date_fixed_end` | date |  | Befristet bis: Leer: unbefristet. |
 | `date_signed` | date |  | Vertragsdatum: Wann der Vertrag unterzeichnet wurde. |
 | `date_start` | date | ja | Mietbeginn |
@@ -771,6 +773,7 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `family_home` | boolean |  | Familienwohnung: Wohnung einer Familie: Eine Kündigung braucht die Zustimmung beider Ehe- oder eingetragenen Partner und wird beiden einzeln zugestellt (Art. 266m und 266n OR). |
 | `furnished_room` | boolean |  | Möbliertes Zimmer: Ein einzeln vermietetes möbliertes Zimmer: Zwei Wochen Kündigungsfrist genügen (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Bürgschaften |
+| `handed_over` | boolean |  | Verwaltung abgegeben: Der Mietvertrag ging mit der Liegenschaft an die nächste Verwaltung: Er wurde nicht gekündigt. |
 | `initial_form_checksum` | char |  | Prüfsumme des ausgefüllten Formulars: Zeigt, ob der Mietvertrag noch dem Formular entspricht. |
 | `initial_form_document_id` | → `documents.document` |  | Abgelegtes Formular *(berechnet)* |
 | `initial_form_first_letting` | boolean |  | Erstvermietung: Das Objekt war noch nie vermietet: Es gibt keinen bisherigen Mietzins. |
@@ -1455,7 +1458,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 
 ### l10n_ch.municipality
 
-Gemeinde (Schweiz). Modul `l10n_ch_locality`.
+Gemeinde (Schweiz). Modul `l10n_ch_locality`, erbt `l10n_ch.label.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -1540,7 +1543,7 @@ Aktualisierung der Schweizer Ortschaften oder Gemeinden. Modul `l10n_ch_locality
 
 ### l10n_ch.bank
 
-Eintrag im Bankenstamm (IID). Modul `l10n_ch_bank_master`.
+Eintrag im Bankenstamm (IID). Modul `l10n_ch_bank_master`, erbt `l10n_ch.label.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -2496,7 +2499,7 @@ Hausnummer der Post. Modul `l10n_ch_locality`.
 
 ### l10n_ch.post.postcode
 
-Postleitzahl der Post. Modul `l10n_ch_locality`.
+Postleitzahl der Post. Modul `l10n_ch_locality`, erbt `l10n_ch.label.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -2539,7 +2542,7 @@ Strasse oder Gebäudename der Post. Modul `l10n_ch_locality`.
 
 ### l10n_ch.postcode
 
-Schweizer Postleitzahl. Modul `l10n_ch_locality`.
+Schweizer Postleitzahl. Modul `l10n_ch_locality`, erbt `l10n_ch.label.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|

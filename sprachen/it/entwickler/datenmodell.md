@@ -260,6 +260,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `atrion_date_start` | date |  | Valido dal |
 | `atrion_holder_address` | char |  | Indirizzo del titolare del conto: Indirizzo di un titolare del conto diverso. |
 | `atrion_note` | char |  | Osservazione |
+| `atrion_own_mandate_ids` | ⇄ `atrion.mandate` |  | Mandati: I mandati la cui società detiene questo conto. *(calcolato)* |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Utilizzo |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
 | `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
@@ -373,6 +374,7 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `atrion_documents_folder_id` | → `documents.document` |  | Cartella dei documenti |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
 | `audit_history_html` | html |  | Cronologia: Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo. *(calcolato)* |
+| `before_end` | json |  | Prima della fine: Ciò che è terminato con l'immobile, per ripristinarlo quando la fine viene annullata. |
 | `building_count` | integer |  | Numero di edifici *(calcolato)* |
 | `building_ids` | ⇇ `atrion.building` |  | Edifici |
 | `canton_id` | → `res.country.state` |  | Cantone |
@@ -762,7 +764,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `correspondence_to` | selection | sì | Lettere a: L'indirizzo dell'immobile vale dall'inizio alla fine del contratto. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Coperto dalle garanzie |
 | `currency_id` | → `res.currency` |  | Valuta *(calcolato)* |
-| `date_end` | date |  | Fine della locazione: L’ultimo giorno, non appena noto da una disdetta. |
+| `date_end` | date |  | Fine della locazione: L'ultimo giorno appena è noto: da una disdetta, oppure la fine dell'amministrazione. |
 | `date_fixed_end` | date |  | A tempo determinato fino al: Vuoto: a tempo indeterminato. |
 | `date_signed` | date |  | Data del contratto: Quando il contratto è stato firmato. |
 | `date_start` | date | sì | Inizio della locazione |
@@ -771,6 +773,7 @@ atrion: contratto di locazione. Modulo `atrion_contracts, atrion_documents, atri
 | `family_home` | boolean |  | Abitazione familiare: Abitazione di una famiglia: una disdetta richiede il consenso di entrambi i coniugi o partner ed è notificata a ciascuno (art. 266m e 266n CO). |
 | `furnished_room` | boolean |  | Camera ammobiliata: Una camera ammobiliata locata separatamente: bastano due settimane di preavviso (art. 266e CO). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Fideiussioni |
+| `handed_over` | boolean |  | Amministrazione ceduta: Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto. |
 | `initial_form_checksum` | char |  | Somma di controllo del modulo compilato: Indica se il contratto corrisponde ancora al modulo. |
 | `initial_form_document_id` | → `documents.document` |  | Modulo archiviato *(calcolato)* |
 | `initial_form_first_letting` | boolean |  | Prima locazione: L'oggetto non è mai stato locato: non c'è una pigione precedente. |
@@ -1455,7 +1458,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 
 ### l10n_ch.municipality
 
-Comune (Svizzera). Modulo `l10n_ch_locality`.
+Comune (Svizzera). Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -1540,7 +1543,7 @@ Aggiornamento delle località o dei comuni svizzeri. Modulo `l10n_ch_locality`, 
 
 ### l10n_ch.bank
 
-Voce dell'anagrafica bancaria (IID). Modulo `l10n_ch_bank_master`.
+Voce dell'anagrafica bancaria (IID). Modulo `l10n_ch_bank_master`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -2496,7 +2499,7 @@ Numero civico della Posta. Modulo `l10n_ch_locality`.
 
 ### l10n_ch.post.postcode
 
-NPA della Posta. Modulo `l10n_ch_locality`.
+NPA della Posta. Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|
@@ -2539,7 +2542,7 @@ Via o nome di edificio della Posta. Modulo `l10n_ch_locality`.
 
 ### l10n_ch.postcode
 
-NPA svizzero. Modulo `l10n_ch_locality`.
+NPA svizzero. Modulo `l10n_ch_locality`, eredita `l10n_ch.label.mixin`.
 
 | Campo | Tipo | Obbligatorio | Significato |
 |---|---|---|---|

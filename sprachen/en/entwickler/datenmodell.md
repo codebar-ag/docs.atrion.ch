@@ -260,6 +260,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `atrion_date_start` | date |  | Valid from |
 | `atrion_holder_address` | char |  | Holder address: Address of a different account holder. |
 | `atrion_note` | char |  | Note |
+| `atrion_own_mandate_ids` | ⇄ `atrion.mandate` |  | Mandates: The mandates whose company holds this account. *(computed)* |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Usage |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
@@ -373,6 +374,7 @@ atrion: property. Module `atrion_contracts, atrion_documents, atrion_properties,
 | `atrion_documents_folder_id` | → `documents.document` |  | Folder of the documents |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `before_end` | json |  | Before the end: What ended with the property, to bring it back when the end is taken back. |
 | `building_count` | integer |  | Number of buildings *(computed)* |
 | `building_ids` | ⇇ `atrion.building` |  | Buildings |
 | `canton_id` | → `res.country.state` |  | Canton |
@@ -762,7 +764,7 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `correspondence_to` | selection | yes | Letters to: The address of the property holds from the start to the end of the lease. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Covered by deposits |
 | `currency_id` | → `res.currency` |  | Currency *(computed)* |
-| `date_end` | date |  | End of the lease: The last day once it is known, from a termination. |
+| `date_end` | date |  | End of the lease: The last day once it is known: from a termination, or the end of the management. |
 | `date_fixed_end` | date |  | Fixed term until: Empty: for an indefinite time. |
 | `date_signed` | date |  | Date of the lease: When the lease was signed. |
 | `date_start` | date | yes | Start of the lease |
@@ -771,6 +773,7 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `family_home` | boolean |  | Family home: Home of a family: a termination needs the consent of both spouses or partners and is served to each of them (Art. 266m and 266n OR). |
 | `furnished_room` | boolean |  | Furnished room: A furnished room let by itself: two weeks' notice are enough (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Guarantees |
+| `handed_over` | boolean |  | Management handed over: The lease went to the next management with the property: it was not terminated. |
 | `initial_form_checksum` | char |  | Checksum of the filled form: Tells whether the lease still is what the form says. |
 | `initial_form_document_id` | → `documents.document` |  | Filed form *(computed)* |
 | `initial_form_first_letting` | boolean |  | First letting: The unit was never let before: there is no previous rent. |
@@ -1455,7 +1458,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 
 ### l10n_ch.municipality
 
-Municipality (Switzerland). Module `l10n_ch_locality`.
+Municipality (Switzerland). Module `l10n_ch_locality`, inherits `l10n_ch.label.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -1540,7 +1543,7 @@ Update of the Swiss localities or municipalities. Module `l10n_ch_locality`, inh
 
 ### l10n_ch.bank
 
-Swiss bank master entry (IID). Module `l10n_ch_bank_master`.
+Swiss bank master entry (IID). Module `l10n_ch_bank_master`, inherits `l10n_ch.label.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -2496,7 +2499,7 @@ House number of Swiss Post. Module `l10n_ch_locality`.
 
 ### l10n_ch.post.postcode
 
-Postcode of Swiss Post. Module `l10n_ch_locality`.
+Postcode of Swiss Post. Module `l10n_ch_locality`, inherits `l10n_ch.label.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -2539,7 +2542,7 @@ Street or building name of Swiss Post. Module `l10n_ch_locality`.
 
 ### l10n_ch.postcode
 
-Swiss postcode. Module `l10n_ch_locality`.
+Swiss postcode. Module `l10n_ch_locality`, inherits `l10n_ch.label.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|

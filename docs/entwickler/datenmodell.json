@@ -4314,7 +4314,9 @@
     "fr": "atrion : filtre selon les mandats choisis dans le sélecteur de société",
     "it": "atrion: filtro secondo i mandati scelti nel selettore di azienda"
    },
-   "erbt": [],
+   "erbt": [
+    "atrion.label.mixin"
+   ],
    "felder": [
     {
      "gespeichert": false,
@@ -7373,6 +7375,7 @@
     "it": "atrion: cronologia delle modifiche dall'audit"
    },
    "erbt": [
+    "atrion.label.mixin",
     "audit.history.mixin"
    ],
    "felder": [
@@ -10006,6 +10009,18 @@
    "felder": [],
    "modul": "atrion_base"
   },
+  "atrion.label.mixin": {
+   "abstrakt": true,
+   "beschreibung": {
+    "de": "atrion: ein Datensatz wird über den angezeigten Namen gefunden",
+    "en": "atrion: a record is found by the name it shows",
+    "fr": "atrion: un enregistrement se trouve par le nom affiché",
+    "it": "atrion: un record si trova con il nome mostrato"
+   },
+   "erbt": [],
+   "felder": [],
+   "modul": "atrion_base"
+  },
   "atrion.lease": {
    "abstrakt": false,
    "beschreibung": {
@@ -10294,10 +10309,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Der letzte Tag, sobald er aus einer Kündigung bekannt ist.",
-      "en": "The last day once it is known, from a termination.",
-      "fr": "Le dernier jour, dès qu’il est connu par une résiliation.",
-      "it": "L’ultimo giorno, non appena noto da una disdetta."
+      "de": "Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Verwaltung.",
+      "en": "The last day once it is known: from a termination, or the end of the management.",
+      "fr": "Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gérance.",
+      "it": "L'ultimo giorno appena è noto: da una disdetta, oppure la fine dell'amministrazione."
      },
      "label": {
       "de": "Mietende",
@@ -10461,6 +10476,25 @@
      "pflicht": false,
      "typ": "one2many",
      "ziel": "atrion.lease.guarantee"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Der Mietvertrag ging mit der Liegenschaft an die nächste Verwaltung: Er wurde nicht gekündigt.",
+      "en": "The lease went to the next management with the property: it was not terminated.",
+      "fr": "Le bail est passé à la prochaine gérance avec l'immeuble : il n'a pas été résilié.",
+      "it": "Il contratto è passato alla prossima amministrazione con l'immobile: non è stato disdetto."
+     },
+     "label": {
+      "de": "Verwaltung abgegeben",
+      "en": "Management handed over",
+      "fr": "Gérance remise",
+      "it": "Amministrazione ceduta"
+     },
+     "name": "handed_over",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -28525,6 +28559,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Was mit der Liegenschaft geendet hat, um es zurückzuholen, wenn das Ende zurückgenommen wird.",
+      "en": "What ended with the property, to bring it back when the end is taken back.",
+      "fr": "Ce qui s'est terminé avec l'immeuble, pour le rétablir quand la fin est annulée.",
+      "it": "Ciò che è terminato con l'immobile, per ripristinarlo quando la fine viene annullata."
+     },
+     "label": {
+      "de": "Vor dem Ende",
+      "en": "Before the end",
+      "fr": "Avant la fin",
+      "it": "Prima della fine"
+     },
+     "name": "before_end",
+     "pflicht": false,
+     "typ": "json",
+     "ziel": ""
+    },
+    {
      "gespeichert": false,
      "hilfe": {
       "de": "",
@@ -38266,7 +38319,9 @@
     "fr": "Entrée du répertoire des banques (IID)",
     "it": "Voce dell'anagrafica bancaria (IID)"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.label.mixin"
+   ],
    "felder": [
     {
      "gespeichert": false,
@@ -39911,6 +39966,18 @@
    ],
    "modul": "l10n_ch_gwr"
   },
+  "l10n_ch.label.mixin": {
+   "abstrakt": true,
+   "beschreibung": {
+    "de": "Entry of a register found by the name it shows",
+    "en": "Entry of a register found by the name it shows",
+    "fr": "Entry of a register found by the name it shows",
+    "it": "Entry of a register found by the name it shows"
+   },
+   "erbt": [],
+   "felder": [],
+   "modul": "l10n_ch_register"
+  },
   "l10n_ch.legal.form": {
    "abstrakt": false,
    "beschreibung": {
@@ -40840,7 +40907,9 @@
     "fr": "Commune (Suisse)",
     "it": "Comune (Svizzera)"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.label.mixin"
+   ],
    "felder": [
     {
      "gespeichert": true,
@@ -41354,7 +41423,9 @@
     "fr": "NPA de La Poste",
     "it": "NPA della Posta"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.label.mixin"
+   ],
    "felder": [
     {
      "gespeichert": true,
@@ -41893,7 +41964,9 @@
     "fr": "NPA suisse",
     "it": "NPA svizzero"
    },
-   "erbt": [],
+   "erbt": [
+    "l10n_ch.label.mixin"
+   ],
    "felder": [
     {
      "gespeichert": true,
@@ -45590,6 +45663,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Die Mandate, deren Firma dieses Konto hat.",
+      "en": "The mandates whose company holds this account.",
+      "fr": "Les mandats dont la société détient ce compte.",
+      "it": "I mandati la cui società detiene questo conto."
+     },
+     "label": {
+      "de": "Mandate",
+      "en": "Mandates",
+      "fr": "Mandats",
+      "it": "Mandati"
+     },
+     "name": "atrion_own_mandate_ids",
+     "pflicht": false,
+     "typ": "many2many",
+     "ziel": "atrion.mandate"
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "",
@@ -45723,7 +45815,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_parties, atrion_privacy, l10n_ch_bank_master"
+   "modul": "atrion_parties, atrion_privacy, atrion_quality, l10n_ch_bank_master"
   },
   "res.partner.industry": {
    "abstrakt": false,
@@ -46040,7 +46132,7 @@
   }
  },
  "quelle": {
-  "commit": "99cf0d9f1cbfce62c302318adf7f22fb7702e0ed+local",
+  "commit": "f082aa1b5222a146ba0423526cc3cdbbd621e912+local",
   "module": {
    "atrion": [
     "atrion_accounting",

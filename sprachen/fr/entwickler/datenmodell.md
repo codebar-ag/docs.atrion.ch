@@ -260,6 +260,7 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 | `atrion_date_start` | date |  | Valable dès |
 | `atrion_holder_address` | char |  | Adresse du titulaire du compte: Adresse d'un titulaire de compte différent. |
 | `atrion_note` | char |  | Remarque |
+| `atrion_own_mandate_ids` | ⇄ `atrion.mandate` |  | Mandats: Les mandats dont la société détient ce compte. *(calculé)* |
 | `atrion_usage_id` | → `atrion.master.bank.usage` |  | Utilisation |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
@@ -373,6 +374,7 @@ atrion : immeuble. Module `atrion_contracts, atrion_documents, atrion_properties
 | `atrion_documents_folder_id` | → `documents.document` |  | Dossier des documents |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
+| `before_end` | json |  | Avant la fin: Ce qui s'est terminé avec l'immeuble, pour le rétablir quand la fin est annulée. |
 | `building_count` | integer |  | Nombre de bâtiments *(calculé)* |
 | `building_ids` | ⇇ `atrion.building` |  | Bâtiments |
 | `canton_id` | → `res.country.state` |  | Canton |
@@ -762,7 +764,7 @@ atrion: bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, h
 | `correspondence_to` | selection | oui | Lettres à: L'adresse de l'immeuble vaut du début à la fin du bail. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Couvert par les garanties |
 | `currency_id` | → `res.currency` |  | Devise *(calculé)* |
-| `date_end` | date |  | Fin du bail: Le dernier jour, dès qu’il est connu par une résiliation. |
+| `date_end` | date |  | Fin du bail: Le dernier jour dès qu'il est connu : d'une résiliation, ou la fin de la gérance. |
 | `date_fixed_end` | date |  | Durée déterminée jusqu’au: Vide : durée indéterminée. |
 | `date_signed` | date |  | Date du bail: Quand le bail a été signé. |
 | `date_start` | date | oui | Début du bail |
@@ -771,6 +773,7 @@ atrion: bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, h
 | `family_home` | boolean |  | Logement de la famille: Logement d’une famille : une résiliation exige l’accord des deux conjoints ou partenaires et est notifiée à chacun (art. 266m et 266n CO). |
 | `furnished_room` | boolean |  | Chambre meublée: Une chambre meublée louée séparément : un délai de deux semaines suffit (art. 266e CO). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Cautionnements |
+| `handed_over` | boolean |  | Gérance remise: Le bail est passé à la prochaine gérance avec l'immeuble : il n'a pas été résilié. |
 | `initial_form_checksum` | char |  | Somme de contrôle de la formule remplie: Indique si le bail correspond encore à la formule. |
 | `initial_form_document_id` | → `documents.document` |  | Formule classée *(calculé)* |
 | `initial_form_first_letting` | boolean |  | Première location: L'objet n'a jamais été loué : il n'y a pas de loyer précédent. |
@@ -1455,7 +1458,7 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 
 ### l10n_ch.municipality
 
-Commune (Suisse). Module `l10n_ch_locality`.
+Commune (Suisse). Module `l10n_ch_locality`, hérite de `l10n_ch.label.mixin`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -1540,7 +1543,7 @@ Mise à jour des localités ou communes suisses. Module `l10n_ch_locality`, hér
 
 ### l10n_ch.bank
 
-Entrée du répertoire des banques (IID). Module `l10n_ch_bank_master`.
+Entrée du répertoire des banques (IID). Module `l10n_ch_bank_master`, hérite de `l10n_ch.label.mixin`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -2496,7 +2499,7 @@ Numéro de maison de La Poste. Module `l10n_ch_locality`.
 
 ### l10n_ch.post.postcode
 
-NPA de La Poste. Module `l10n_ch_locality`.
+NPA de La Poste. Module `l10n_ch_locality`, hérite de `l10n_ch.label.mixin`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -2539,7 +2542,7 @@ Rue ou nom de bâtiment de La Poste. Module `l10n_ch_locality`.
 
 ### l10n_ch.postcode
 
-NPA suisse. Module `l10n_ch_locality`.
+NPA suisse. Module `l10n_ch_locality`, hérite de `l10n_ch.label.mixin`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
