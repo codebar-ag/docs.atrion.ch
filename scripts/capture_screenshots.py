@@ -2180,7 +2180,13 @@ def verlauf_ansehen(a):
     p.locator(".o_data_row:has-text('Muster Immobilien AG') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     reiter(a, "audit_history"); a.ruhe(1500)
-    p.locator(".o_notebook .tab-pane.active table").last.scroll_into_view_if_needed(); a.ruhe(800)
+    # die Reiter zuoberst, gleich unter den Knöpfen, damit der Reiter und die Spaltentitel auf dem Bild stehen
+    p.locator(".o_notebook .nav-tabs").first.evaluate("""(e) => {
+        let k = e.parentElement;
+        while (k && !(k.scrollHeight > k.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(k).overflowY))) k = k.parentElement;
+        if (k) k.scrollTop += e.getBoundingClientRect().top - 185;
+    }""")
+    p.mouse.move(5, 890); a.ruhe(800)
     a.bild("verlauf-ansehen", 1, "verlauf")
 
 
@@ -2678,7 +2684,7 @@ def audit(a, *seite):
 
 @seite
 def audit_dashboard(a):
-    a.neu(); audit(a)
+    a.neu(); audit_schreiben(a); audit(a)
     a.bild("audit-dashboard", 1, "dashboard")
 
 
