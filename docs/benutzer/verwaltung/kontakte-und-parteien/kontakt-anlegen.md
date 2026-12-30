@@ -24,6 +24,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.
 - **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern und Adressen (Rechnung, Korrespondenz) im Reiter **Adressen und Kommunikation**, Bankverbindungen im Reiter **Bank**.
+- Hat ein Postfach keine Nummer, setzt du den Haken **Postfach ohne Nummer** und lässt **Postfach** leer: Im Adressblock steht dann nur «Postfach», in der Sprache des Kontakts. Steht eine Nummer im Feld, gilt sie. Eine Adresse mit Postfach braucht keine Strasse.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.
 - Passt Name und Ort, Geburtsdatum oder UID zu einem bestehenden Kontakt, warnt das Formular und nennt ihn, oben und gleich dort, wo du den Namen eintippst. Ist es derselbe, öffne ihn, statt einen zweiten anzulegen. Speicherst du trotzdem, steht das im Audit.

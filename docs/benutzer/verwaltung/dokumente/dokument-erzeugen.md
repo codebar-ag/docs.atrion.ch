@@ -29,5 +29,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Ein erzeugtes Dokument ändert sich nie, auch wenn du die Vorlage oder die Stammdaten später änderst.
 - Zur Wahl stehen nur Vorlagen, die freigegeben sind (siehe [Dokumentvorlagen](dokumentvorlagen.md)).
 - Ein Brief geht an die Korrespondenzadresse der Partei, sonst an die Hauptadresse. Geht die Post an eine Vertretung, steht «c/o» im Adressfenster.
+- Als Vermieterschaft steht im Dokument, wem die Liegenschaft am **Datum** des Dokuments gehört, nicht wem sie beim Mietbeginn gehörte. Nach einem Verkauf nennt ein Brief zum selben Mietvertrag also die neue Eigentümerschaft, ab ihrem ersten Tag. Die Vorschau zeigt dasselbe.
 - Die PDFs sind im Archivformat PDF/A.
 - Über die Schnittstelle: `document_generate` und `document_add_signed`.

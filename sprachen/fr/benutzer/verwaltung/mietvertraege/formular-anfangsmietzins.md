@@ -37,6 +37,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator** remplis
 
 - Le jour de la signature détermine si la formule est obligatoire et quelle version compte.
 - Si une indication de la formule change après le remplissage, celle-ci est **Dépassée** : le début, l'objet, les locataires, le loyer précédent ou nouveau, ou vos indications comme le motif. Remplissez-la alors à nouveau avant de la remettre. La nouvelle adresse d'une personne ne compte pas.
+- Comme bailleur, la formule nomme la partie à qui l'immeuble appartient le jour où elle est remplie. Si la propriété change avant la remise, remplissez-la à nouveau ; elle n'est pas **Dépassée** pour cette raison.
 - Si vous classez plus tard une autre formule, vous devez la remettre aussi et saisir le jour.
 - L'obligation par canton, district et commune figure sous **Données de base › Parc immobilier › Formule de loyer initial obligatoire**. Vous ne la gérez pas vous-même.
 - Vérifiez la formule remplie avant de la signer.

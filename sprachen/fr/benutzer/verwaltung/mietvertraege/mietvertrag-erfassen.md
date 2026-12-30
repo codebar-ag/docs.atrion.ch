@@ -45,6 +45,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Le numéro se compose du numéro de l'objet et d'un numéro courant : **12/101-3** est le troisième bail de l'objet 12/101. Il n'est jamais réattribué.
 - Dès **Actif**, l'objet, le type de bail et le début du bail sont verrouillés. Vous les modifiez avec **Modifier les données de base** en indiquant le motif.
 - Lors de l'activation, le bail reprend la désignation, les locaux annexes et l'usage commun [de l'objet](../bestand/objekt-mietvertrag.md). Les modifications ultérieures de l'objet ne changent pas le bail, sauf si vous cliquez sur **Reprendre à nouveau de l'objet**.
+- Après la vente de l'immeuble, le bail se poursuit avec le nouveau propriétaire (art. 261 CO). Le bail garde le bailleur de son début ; en dessous figure **Bailleur actuel** dès que ce n'est plus le même. Les [documents](../dokumente/dokument-erzeugen.md) nomment celui du jour où vous les créez.
 - Le numéro de locataire de l'ancien système figure sous **Ancien numéro de locataire** ; la recherche trouve le bail grâce à lui.
 - Vous supprimez dans l'assistant un brouillon que vous avez saisi vous-même. Tout autre brouillon est retiré par un atrion Administrator avec **Supprimer la saisie erronée**.
 - Par l'interface : `lease_capture`, `lease_create`, `lease_update` et `lease_activate`.

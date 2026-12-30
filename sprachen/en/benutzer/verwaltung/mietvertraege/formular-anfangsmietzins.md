@@ -37,6 +37,7 @@ People with the **atrion User** or **atrion Administrator** role fill the forms,
 
 - The day of signing decides whether the form is required and which version counts.
 - If something the form states changes after it was filled, it counts as **Outdated**: the start, the unit, the tenants, the previous or new rent, or your statements such as the reason. Fill it again before you hand it over. A new address of a person does not count.
+- As landlord, the form names whoever owns the property on the day it is filled. If the property changes hands before you hand the form over, fill it again; it does not count as **Outdated** for that reason.
 - If you file another form later, you have to hand that one over too and enter the day.
 - Where the form is required, by canton, district and municipality, is listed under **Master data › Portfolio › Form required for the initial rent**. You do not maintain it yourself.
 - Check the filled form before you sign it.

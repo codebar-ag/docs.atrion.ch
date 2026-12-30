@@ -45,6 +45,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Die Nummer besteht aus der Nummer des Objekts und einer Laufnummer: **12/101-3** ist der dritte Vertrag des Objekts 12/101. Sie wird nie neu vergeben.
 - Ab **Aktiv** sind Objekt, Vertragsart und Mietbeginn gesperrt. Du änderst sie mit **Stammdaten ändern** und nennst den Grund.
 - Beim Aktivieren übernimmt der Vertrag Bezeichnung, Nebenräume und Mitbenützung [vom Objekt](../bestand/objekt-mietvertrag.md). Spätere Änderungen am Objekt ändern den Vertrag nicht, ausser du klickst auf **Erneut vom Objekt übernehmen**.
+- Nach einem Verkauf der Liegenschaft läuft der Mietvertrag mit der neuen Eigentümerschaft weiter (Art. 261 OR). Der Vertrag behält die Vermieterschaft vom Mietbeginn; darunter steht **Vermieterschaft heute**, sobald es eine andere ist. [Dokumente](../dokumente/dokument-erzeugen.md) nennen die vom Tag, an dem du sie erstellst.
 - Die Mieternummer aus dem bisherigen System steht unter **Bisherige Mieternummer**; du findest den Vertrag damit über die Suche.
 - Einen Entwurf, den du selbst erfasst hast, verwirfst du im Assistenten. Jeden anderen entfernt ein atrion Administrator mit **Fehlerfassung löschen**.
 - Über die Schnittstelle: `lease_capture`, `lease_create`, `lease_update` und `lease_activate`.
