@@ -8,7 +8,7 @@ Alles, was eine Person getan hat oder was über sie gespeichert wurde, als PDF o
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an.
+Personen mit dem Recht **Audit: Lesend**. Das Konto der Administration hat es von Anfang an.
 
 ## Schritte
 

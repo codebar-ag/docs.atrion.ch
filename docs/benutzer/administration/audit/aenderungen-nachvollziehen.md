@@ -8,7 +8,7 @@ Für jede Änderung sehen, wer wann über welchen Weg welchen Wert wie geändert
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an.
+Personen mit dem Recht **Audit: Lesend**. Das Konto der Administration hat es von Anfang an.
 
 ## Schritte
 

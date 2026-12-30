@@ -16,10 +16,10 @@
     }
   },
   "adress-und-geburtstagsliste": {
-    "eingabe": "e31c1f9f657f6866c1d5505bbc0d5b29b4551302bd6652df2fc2eb724487e2c1",
+    "eingabe": "25fe056acb073ef0b36056bd2b87598b50ea886471134ef265f8019f93bde99c",
     "screenshots": {
-      "01-adressliste.png": "65602296ed8660f4306a366e17eaa82ef7d652c72c720c8b25df6acb2336ad1f",
-      "02-geburtstagsliste.png": "4a7ed99872df2ef07cd4530f2ae970623a132703dfc1b35a8050119ab94a115e"
+      "01-adressliste.png": "39947ebb48e2cbc17c3cbb54679a60d71c6aeafb29f71f5ac1a85acba3bbb23a",
+      "02-geburtstagsliste.png": "b53d42880fd8d31554e4a3f7884b6bba1e5cc23af0a852e683ca585f8fb07049"
     }
   },
   "aenderungen-nachvollziehen": {
@@ -166,11 +166,11 @@
     }
   },
   "api-protokolle": {
-    "eingabe": "eaafce8bd6b516de20a908ebefd502ba973a30b44bfdc5cf309a1136ab4fa595",
+    "eingabe": "981c99c5621011b97421c7b1ec4694c73329d7c5f6a652f2465da34682cb8760",
     "screenshots": {
-      "01-uebersicht.png": "f50d0c5701b22e16593628564cffebecb96ad1e7f87cb6dd1b633b68fb0f376a",
-      "02-aufrufe.png": "4b469510da6483db76f08976576cb873bd750cd7b7888cdae67068c96c039b7d",
-      "03-verbindungen.png": "f3aa7d91f09630d728a4e3932e5afd2616c5dd993d5ce82b71b1433c7a3c8b43"
+      "01-uebersicht.png": "926e648fad8a79d5b6d9b4e29124ebe26980af65899a5f1e05309d2ea02a235a",
+      "02-aufrufe.png": "3d0781b38b5f4ce43462bcc0801f8b318ba60008ab70760ca1879805c1bfc187",
+      "03-verbindungen.png": "ae7296e0fb7fc7abd645396b29e7b866d5ca2d5912ba14e9d31ac2d5f8700bce"
     }
   },
   "apps-und-menues": {
@@ -248,9 +248,9 @@
     }
   },
   "audit-dashboard": {
-    "eingabe": "d07eb8d3513a4220c256af5e7dd47c3d198b9d86d3885f8ef3afd5fd706b76f1",
+    "eingabe": "a116887ac4e9659aaa6b64ca431eee10baefb16f68bb858fa8320845b5b82837",
     "screenshots": {
-      "01-dashboard.png": "d97347a3edac77f78d62b6f99338e6b6820658248b906d2b78d671e5b8490648"
+      "01-dashboard.png": "4a8567163f9fe162a10fec69cc9d3c498d669d8bdf6d9ea018c226803fce10d4"
     },
     "video": {
       "datei": "audit-dashboard.mp4",
@@ -348,9 +348,9 @@
     }
   },
   "benutzer-einladen": {
-    "eingabe": "62767a2cb387f06a39d448baea86db6876fc8c23acfcc9d99d4ae71bc97f689a",
+    "eingabe": "089c6788607dc103ad34262223b474c952bf44256636c19fbbd042d4106443c8",
     "screenshots": {
-      "01-einladen.png": "15479bca83206c8545d2bbdebe32e35a231ec95d07d9301483e768dbe84f3895"
+      "01-einladen.png": "931f8fcc05d468dfc865cbffe8b5ca060db51df2c6b126495950992246d17aa6"
     },
     "video": {
       "datei": "benutzer-einladen.mp4",
@@ -393,9 +393,9 @@
     }
   },
   "claude-verbinden": {
-    "eingabe": "7c0b4e49640714aaa31e57306653528cd3de290f8f6d2c2b626e27aebe52d43d",
+    "eingabe": "731f5a4909bd7560f69cd0a03d8693df0bf86ce283ef0b7154373aacd32eac11",
     "screenshots": {
-      "01-zustimmung.png": "03aa90f6236b49e2283a1d5171aba70b9cbfb450bbc207d4081855690b54bc43"
+      "01-zustimmung.png": "7b37fbce2a321271921a59149846d9ae8cfcdbd2d92946f3140e42942d23b378"
     },
     "video": {
       "datei": "claude-verbinden.mp4",
@@ -741,10 +741,10 @@
     }
   },
   "l10n_ch_rent_index": {
-    "eingabe": "f2924eb76001497c92e4626c8f12831c987c52d69c3e537320ed77685395210c",
+    "eingabe": "533beeff68b9c64a7103028aa0fc5a495cd6fc3fae8ba407cc377a1077625e7c",
     "screenshots": {
-      "01-referenzzinssatz.png": "ae04ef5452ecff5e3f5fc665ee1df3b14f6ba8957f21fb90cb0eae7b05b85f7d",
-      "02-landesindex.png": "b1d23637b40e5c4fa677362e000e9dd86b37dffbdfdb4fd344c83eac6583d27a"
+      "01-referenzzinssatz.png": "7dccd8d3399ac0343c684a7a21b285f4e3756f2cbbc3fd56f7b105933fc99846",
+      "02-landesindex.png": "cd74ad884f66e5dc47c9219a62bdf2489849258f0f836ae624b790ccb6615299"
     }
   },
   "liegenschaft-beenden": {
@@ -839,11 +839,11 @@
     }
   },
   "mandatskonten": {
-    "eingabe": "5aeafd1f34e5c266da7185db1c892bfca133b3cef1bff6f229d458b59756def1",
+    "eingabe": "cfd91be28d116e59bb57384ed3b846b365726df510825bcc25e856da7a6a4721",
     "screenshots": {
-      "01-liste.png": "c00a303aa69af187f299eaafb4beebad87240b48d718c82953777a6bc2486405",
-      "02-bestaetigen.png": "2e3a29819e28e463deaba7c62092deb6c9fc60c5d31009929998c7ca5a1ea72b",
-      "03-wer-kann-bestaetigen.png": "756531b37abd300623742aa8a82af642d9edd9e266902abcc469dec77656fc20"
+      "01-liste.png": "9e8926ad8e91cdf3930796aa8333fa9e401d0d99f75e9ea63afbf79a226d3a73",
+      "02-bestaetigen.png": "3081aa62639a8633d3c68cb3d4e079304cfc97e9cf483d64ceab3b5cc4efa5c9",
+      "03-wer-kann-bestaetigen.png": "750fd0f26bed201a42349c0f428402527ed674321778679ccc02cefe8043210a"
     }
   },
   "mcp-einstellungen": {
@@ -862,17 +862,17 @@
     }
   },
   "mcp-protokolle": {
-    "eingabe": "fa37f5dea142efba539ea95baf52da1fee56bee60f3edd9fc93cacc715a2e83c",
+    "eingabe": "f39efc4f25fa8028d3bcc8d1e45ea3673eba01eef27036829e6abda0c967a810",
     "screenshots": {
-      "01-uebersicht.png": "f041dedc668546a9cfb38f5f47d680caf651ba49a8dcbfdae5e3369604679ecc",
-      "02-aufrufe.png": "7f5dd041b8601c47ece77b6da0253abd36acbe91b1f0c457fe1ea8bb3d446e6b"
+      "01-uebersicht.png": "cb6b2672f540376f16fc1c9af01ca19554f6581622504e3ad29940065a79d33a",
+      "02-aufrufe.png": "d1f09dd8e3a15ee4c7fbb11c1c90eaa190e6286c67de3737e83b77423772f656"
     }
   },
   "mcp-schluessel": {
-    "eingabe": "b5179dca694edda149be2591f46ad065db8a4bcdad264cda8d02c794b46995bb",
+    "eingabe": "62314a4d66f1f3216522b9958ae64de987b0835d8770b2add9b6ee12a1a8e540",
     "screenshots": {
-      "01-liste.png": "cb474d101aa38b8d27c1514e742e9a445b97a2212584ac414aa297dd4e01a867",
-      "02-schluessel.png": "a6f01fa29be83168a3b69f9967057d73726cb271f89a8dedd22a4c29558f312a"
+      "01-liste.png": "edf6488ea508d953674deec52c639887ec01fcae2d5151ee2b777debb1a9c1dc",
+      "02-schluessel.png": "fdc518a3fb9f0f54e4394fe892863c68c0bec151abfbca215463ca56a1fe183d"
     },
     "video": {
       "datei": "mcp-schluessel.mp4",
@@ -1148,9 +1148,9 @@
     }
   },
   "rate-limits": {
-    "eingabe": "30199996c6827af3a7a246c8ef4872299b30166b7530e7ac249de392fbd9b143",
+    "eingabe": "ce39f05d13c8a7ed339acb382f13300ee6f2ade4993e7a17af5efcdaf7d37d77",
     "screenshots": {
-      "01-liste.png": "cda4e1889a8769e1a0bddab99d1de84f0cbc09826999c9ba6f97bfe47ca25130"
+      "01-liste.png": "d67c5cb129b2e960e23deb9398e4605179242d83aed379088daca035b1fa3bb8"
     },
     "video": {
       "datei": "rate-limits.mp4",
@@ -1332,9 +1332,9 @@
     }
   },
   "verlauf-ansehen": {
-    "eingabe": "94b692c0595329389a3f0d699a5dbb2075bd3cbdb994e26437ce4ee96f8fbcc0",
+    "eingabe": "111712c6f950b3bdd632cc6890648384799a8e089737b9a963d8d60b0085ea51",
     "screenshots": {
-      "01-verlauf.png": "b79978e06a21b07dc27919858da42338c6dcb4be7918a54ad5e2f8a1441b8a30"
+      "01-verlauf.png": "2ad81b4021be9203031e91eef4bce339abbfdf5be4937f3c8ea7afcd0e17aca2"
     }
   },
   "verwaltung-anlegen": {
@@ -1418,9 +1418,9 @@
     }
   },
   "zugriffsrechte-setzen": {
-    "eingabe": "3e4df5100fa1be644b59c6a0e2eb66b1a7182ceb2aed55c6483de2cc2a3c3919",
+    "eingabe": "eac5ea31e3dc7eb792f8e2c42aec3a6a0411be173e01036b40d64018af2e18a0",
     "screenshots": {
-      "01-rolle.png": "eea097d9bf82abadf980db1c50591d3a74d6ff02c642237d92e109c86beca8dc"
+      "01-rolle.png": "01ed8eb482c4f9ed03d84524971872d0a7de8e10060617f2841329c027759452"
     },
     "video": {
       "datei": "zugriffsrechte-setzen.mp4",

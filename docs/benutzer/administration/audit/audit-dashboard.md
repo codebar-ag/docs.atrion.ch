@@ -8,7 +8,7 @@ Auf einen Blick sehen, wie viel in atrion geändert wurde, wer aktiv war und ob 
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an.
+Personen mit dem Recht **Audit: Lesend**. Das Konto der Administration hat es von Anfang an.
 
 ## Schritte
 

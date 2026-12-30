@@ -67,4 +67,4 @@ Unter **MCP › Konfiguration › Einstellungen**:
 
 Die Apps **API** und **MCP** sieht nur **atrion Administrator**. Ein API-Client sieht nur die Mandate, die du ihm freigibst, und mit **Nur lesen** kann er nichts ändern. Eine verbundene App arbeitet mit den Rechten der Person, die sie verbunden hat. Ein Client-Geheimnis zeigt atrion nur einmal an und speichert es nur verschlüsselt. Ein neues Geheimnis ersetzt das alte sofort. Wer einen Client deaktiviert, löscht damit alle seine Tokens.
 
-**atrion Administrator** sieht im Audit-Protokoll die Aufrufe über REST und MCP und die Verbindungen, auch ohne die Rechte des [Audits](../benutzer/administration/audit/audit_trail.md); den Rest des Audits sieht nur, wer **Audit: Lesen** hat.
+**atrion Administrator** sieht im Audit-Protokoll die Aufrufe über REST und MCP und die Verbindungen, auch ohne die Rechte des [Audits](../benutzer/administration/audit/audit_trail.md); den Rest des Audits sieht nur, wer **Audit: Lesend** hat.

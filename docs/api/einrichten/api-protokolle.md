@@ -33,6 +33,6 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 - Ereignisse nennen einen Client und andere Datensätze mit ihrem Code oder ihrer Nummer, nie mit einer internen Datenbanknummer.
 - Lässt sich eine Änderung an einem API-Client, einem OAuth-Client oder einer verbundenen App nicht protokollieren, lehnt atrion sie ab.
 - Einträge werden nie gelöscht.
-- Ein Klick auf eine Zeile öffnet den Aufruf. Was er geändert und gelesen hat und was sonst in derselben Sitzung geschah, zeigt atrion nur Personen mit dem Recht **Audit: Lesen**.
+- Ein Klick auf eine Zeile öffnet den Aufruf. Was er geändert und gelesen hat und was sonst in derselben Sitzung geschah, zeigt atrion nur Personen mit dem Recht **Audit: Lesend**.
 - Aufrufe von KI-Assistenten stehen unter [MCP-Aufrufe nachvollziehen](../../mcp/einrichten/mcp-protokolle.md).
-- Die Liste ist Teil des [Audits](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Wer das Recht **Audit: Lesen** hat, findet dort unter **Audit › Protokolle** auch, was Personen in der Oberfläche getan haben.
+- Die Liste ist Teil des [Audits](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Wer das Recht **Audit: Lesend** hat, findet dort unter **Audit › Protokolle** auch, was Personen in der Oberfläche getan haben.

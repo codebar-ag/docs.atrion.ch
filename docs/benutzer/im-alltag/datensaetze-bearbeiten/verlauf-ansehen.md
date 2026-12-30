@@ -23,4 +23,4 @@ Alle, die den Datensatz sehen dürfen. Du siehst nur die Felder, die du auch im 
 - Tage und Zeiten stehen im Verlauf so wie im Formular, die Zeiten in deiner Zeitzone. Über REST und MCP (`record.history`) kommen sie im ISO-Format.
 - Eine Änderung erscheint im Verlauf etwa eine Minute nach dem Speichern.
 - Ändert jemand denselben Datensatz in einem Schritt mehrmals, steht eine Zeile mit dem ersten alten und dem letzten neuen Wert da.
-- Der Verlauf kommt aus dem [Audit](../../administration/audit/audit_trail.md) und lässt sich nicht ändern. Wer das Recht **Audit: Lesen** hat, findet alle Einträge unter [Änderungen nachvollziehen](../../administration/audit/aenderungen-nachvollziehen.md).
+- Der Verlauf kommt aus dem [Audit](../../administration/audit/audit_trail.md) und lässt sich nicht ändern. Wer das Recht **Audit: Lesend** hat, findet alle Einträge unter [Änderungen nachvollziehen](../../administration/audit/aenderungen-nachvollziehen.md).
