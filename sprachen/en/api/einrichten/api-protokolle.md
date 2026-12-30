@@ -33,5 +33,6 @@ People with the **atrion Administrator** role. In the audit log they only see th
 - Events name a client and other records by their code or number, never by an internal database number.
 - If a change to an API client, an OAuth client or a connected app cannot be logged, atrion refuses it.
 - Entries are never deleted.
+- A click on a row opens the call. What it changed and read, and what else happened in the same session, atrion shows only to people with the **Audit: Read** right.
 - Calls from AI assistants are under [Tracing MCP calls](../../mcp/einrichten/mcp-protokolle.md).
 - The list is part of the [audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Anyone with the **Audit: Read** right also finds there, under **Audit › Logs**, what people did in the interface.

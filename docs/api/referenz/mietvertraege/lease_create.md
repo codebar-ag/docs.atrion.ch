@@ -39,6 +39,16 @@ Legt einen Mietvertrag an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
+| `index_clause` | boolean |  | Indexmiete: Der Mietzins folgt dem Landesindex der Konsumentenpreise (Art. 269b OR). Der Indexstand, auf dem er beruht, steht im Mietzins (index_month, index_base_month, index_value). False entfernt die Klausel mit ihren Bedingungen. |
+| `index_clause_below` | boolean |  | Ob der Mietzins unter den ersten sinken darf. |
+| `index_clause_flat_rates` | boolean |  | Ob auch die Pauschalen der Nebenkosten dem Index folgen. |
+| `index_clause_interval` | integer |  | Mindestzahl Monate zwischen zwei Anpassungen; 0: nichts vereinbart. |
+| `index_clause_max_rent` | number |  | Höchster Nettomietzins pro Monat in CHF; 0: nichts vereinbart. |
+| `index_clause_month` | integer |  | Monat des Jahres, in dem der Mietzins angepasst wird, 1 bis 12; 0: jeder Monat. |
+| `index_clause_notice` | integer |  | Wie lange im Voraus eine Anpassung mitgeteilt wird, in index_clause_notice_unit; 0: nichts vereinbart. |
+| `index_clause_notice_unit` | string: `days`, `months` |  | Einheit von index_clause_notice: Tage oder Monate; ohne Angabe Monate. |
+| `index_clause_share` | number |  | Überwälzter Anteil der Teuerung in Prozent, höchstens 100; ohne Angabe 100 bei einer neuen Klausel. |
+| `index_clause_threshold` | number |  | Punkte, um die sich der Index ändern muss, bevor der Mietzins angepasst wird; 0: nichts vereinbart. |
 | `initial_form_first_letting` | boolean |  | Das Objekt war noch nie vermietet: Es gibt keinen bisherigen Mietzins. |
 | `initial_form_improvements` | boolean |  | Der Mietzins steigt wegen wertvermehrender Verbesserungen. |
 | `initial_form_increase_reason` | string |  | Pflicht, wenn der Anfangsmietzins höher ist als der bisherige, und bei einer Erstvermietung. In der Sprache des Formulars. |
@@ -62,6 +72,11 @@ Legt einen Mietvertrag an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 | `notice_dates` | Liste von string |  | Tage des Jahres, auf die der Vertrag kündbar ist, MM-TT, z. B. 03-31; null: jedes Monatsende. |
 | `notice_months` | integer |  | Kündigungsfrist in Monaten; von der Vertragsart vorgeschlagen. |
 | `notice_weeks` | integer |  | Kündigungsfrist in Wochen statt in Monaten. |
+| `option_count` | integer |  | Wie oft sie ausgeübt werden kann; 0: nicht angegeben. |
+| `option_date` | date |  | Der Tag, ab dem die Option den Mietvertrag verlängert. |
+| `option_kind` | string: `real`, `not_real` |  | Option der Mietpartei, den Mietvertrag zu verlängern: real (echte Option, zu den bekannten Bedingungen) oder not_real (unechte Option, die Bedingungen werden dann vereinbart); null: keine, was ihre Bedingungen entfernt. |
+| `option_months` | integer |  | Monate, um die die Option den Mietvertrag jeweils verlängert; 0: nicht angegeben. |
+| `option_until` | date |  | Letzter Tag, an dem die Mietpartei die Option ausüben kann. |
 | `persons` | integer |  | Anzahl Personen. |
 | `previous_tenant_number` | string |  | Nummer der Mietpartei im bisherigen System, nur für die Suche. |
 | `purpose` | string |  | Gebrauchszweck. |

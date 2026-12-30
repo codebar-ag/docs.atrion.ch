@@ -8,12 +8,12 @@ description: "atrion API ai_usage_calculate_costs (POST /op/ai_usage.calculate_c
 
 `POST /api/atrion/v1/op/ai_usage.calculate_costs`
 
-Calcola i costi delle chiamate che non ne hanno (cost_state missing) e per le quali il listino ha ora un prezzo. I costi già presenti non cambiano mai. Solo un amministratore di sistema.
+Calcola i costi delle chiamate che non ne hanno (cost_state missing) e per le quali il listino ha ora un prezzo. I costi già presenti non cambiano mai. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
 | Strumento MCP | `ai_usage_calculate_costs` |
-| Diritto | base.group_system |
+| Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_usage.calculate_costs` versione 1 |
 

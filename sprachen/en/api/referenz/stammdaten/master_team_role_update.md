@@ -12,7 +12,7 @@ Changes fields of a role in a team. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|
-| MCP tool | REST only |
+| MCP tool | `master_team_role_update` |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `master_team_role.update` version 1 |

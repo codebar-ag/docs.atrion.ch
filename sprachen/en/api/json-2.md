@@ -21,6 +21,10 @@ Data of atrion changes in three ways only: in the web interface, through the [RE
 
 The answer has the status `403` and names the way through `/api/atrion/v1`. The same applies to the older ways of Odoo, `/jsonrpc` and `/xmlrpc`.
 
+## Reading only: /json/1
+
+Beside it, Odoo has `/json/1`. This interface reads a list or a form as the web interface shows it and changes nothing. It is off until a system administrator sets the system parameter `web.json.enabled`. Then everyone who may [export](../benutzer/im-alltag/daten-austauschen/exportieren.md) lists, so every **atrion User**, also reads data of atrion with it, with their own rights. Odoo calls it experimental. For programs, use the REST API.
+
 ## Why
 
 - **Rules:** with every change atrion checks rights, periods, reasons and notes. Writing to a table directly bypasses the texts and processes behind them.
@@ -36,4 +40,4 @@ Lists in atrion have no import from a CSV or Excel file. A file knows neither a 
 
 - **To take over many records:** use the batch call of the REST API, as a dry run first, see [Writing](grundlagen.md#writing).
 - **To enter single records:** use the web interface.
-- **Exports stay:** you can still download every list as an Excel or CSV file, see [Exporting](../benutzer/im-alltag/daten-austauschen/exportieren.md).
+- **Exports stay:** with the role **atrion User** you can download every list you see as an Excel or CSV file, see [Exporting](../benutzer/im-alltag/daten-austauschen/exportieren.md).

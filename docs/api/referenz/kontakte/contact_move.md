@@ -35,7 +35,8 @@ Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse. Die alte Hauptad
 | `date` | date |  | Tag des Umzugs; Standard heute. Die alte Hauptadresse endet am Vortag. |
 | `house_number` | string |  | Hausnummer. |
 | `house_number_suffix` | string |  | Zusatz, zum Beispiel a. |
-| `po_box` | string |  | Postfach. |
-| `street` | string | ja | Strasse. |
+| `po_box` | string |  | Nummer des Postfachs. |
+| `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
+| `street` | string |  | Strasse; sie darf nur bei einem Postfach fehlen. |
 | `street2` | string |  | Zweite Adresszeile. |
 | `zip` | string | ja | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

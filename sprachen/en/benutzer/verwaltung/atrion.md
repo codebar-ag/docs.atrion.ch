@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 4373e9af
+quelle: f191fce9
 description: "The atrion app: mandates, parties, contacts, management units and master data for property management on Odoo."
 ---
 
@@ -88,8 +88,8 @@ The **Map view** of contacts is off. A person with administrator rights in Odoo 
 
 | Role | May |
 |---|---|
-| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, attach teams to a mandate, view the **Registers** under **Master data**; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
-| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, end properties, remove what was captured by mistake with **Delete mistake**, for example mandates in draft, parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
+| **atrion User** | View, create and edit mandates, parties, contacts and the portfolio, archive contacts and parties, correct mistakes with a note, ask for the activation of a mandate or property, attach teams to a mandate, view the **Registers** under **Master data**, [export](../im-alltag/daten-austauschen/exportieren.md) lists; sees the mandates of their own teams (see [Permissions](../administration/berechtigungen/index.md)) and those they opened while they are in draft |
+| **atrion Administrator** | In addition activate, terminate, archive and reactivate mandates, end properties, remove what was captured by mistake with **Delete mistake**, for example mandates in draft, parties, leases, mortgages and key overrides, maintain management units, teams, [settings](atrion_settings.md) and master data, enter the [consumer price index and the reference interest rate](../stammdaten/l10n_ch_rent_index.md) by hand, [confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates), [enter AI prices and close AI months](../administration/ki/ki-kosten.md), set up and start data checks and use the **Permissions**, **API** and **MCP** apps, with their calls in the audit log; sees all mandates |
 
 Which mandates someone sees depends only on these rights, not on the company switcher at the top right. A mandate chosen there only sets the filter **Chosen mandates** in the lists **Contacts**, **Parties**, **Mandates**, **Real estate**, **Buildings**, **Units**, **Owners of the units** and **Findings**. Remove it in the search to see everything from your mandates; if only the management company is chosen at the top right, or all entries are ticked, the lists open without it and show everything. Contacts and parties remain one shared address book: a new contact without a mandate appears as soon as you remove the filter. The filter **Without mandate** shows the contacts that belong to no mandate.
 

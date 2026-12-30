@@ -12,7 +12,7 @@ Rimuove la chiave di un provider di IA; gli utilizzi che ne hanno bisogno non so
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_provider_clear_key` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_provider.clear_key` versione 1 |

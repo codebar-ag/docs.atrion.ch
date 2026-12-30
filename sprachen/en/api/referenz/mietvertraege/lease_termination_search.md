@@ -26,4 +26,4 @@ Searches lease terminations by filter, free text and sort. Returns one page and 
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[lease]`, `filter[terminated_by]`, `filter[kind]`, `filter[reason]`, `filter[date_received]`, `filter[date_end]`, `filter[date_returned]`, `filter[date_withdrawn]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[lease]`, `filter[terminated_by]`, `filter[kind]`, `filter[reason]`, `filter[date_received][is_null]`, `filter[date_received][<=]`, `filter[date_received][>=]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[date_returned][is_null]`, `filter[date_returned][<=]`, `filter[date_returned][>=]`, `filter[date_withdrawn][is_null]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

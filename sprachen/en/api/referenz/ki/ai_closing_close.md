@@ -8,12 +8,12 @@ description: "atrion API ai_closing_close (POST /op/ai_closing.close): Closes a 
 
 `POST /api/atrion/v1/op/ai_closing.close`
 
-Closes a month: holds its AI usage and costs for the invoice, for good. Refused while a call of the month has no price; one logged afterwards counts in the next open month. Only a system administrator.
+Closes a month: holds its AI usage and costs for the invoice, for good. Refused while a call of the month has no price; one logged afterwards counts in the next open month. Only atrion Administrator.
 
 | Property | Value |
 |---|---|
 | MCP tool | `ai_closing_close` |
-| Right | base.group_system |
+| Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_closing.close` version 1 |
 

@@ -39,6 +39,16 @@ Creates a lease. With dry_run it only checks and returns all errors.
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |
+| `index_clause` | boolean |  | Index lease: the rent follows the consumer price index (Art. 269b OR). The index it stands at is in the rent (index_month, index_base_month, index_value). False takes the clause away with its terms. |
+| `index_clause_below` | boolean |  | Whether the rent may fall below the first one. |
+| `index_clause_flat_rates` | boolean |  | Whether the flat rates of the ancillary costs follow the index too. |
+| `index_clause_interval` | integer |  | Least number of months between two adjustments; 0: none agreed. |
+| `index_clause_max_rent` | number |  | Highest net rent per month in CHF; 0: none agreed. |
+| `index_clause_month` | integer |  | Month of the year the rent is adjusted in, 1 to 12; 0: any month. |
+| `index_clause_notice` | integer |  | How long an adjustment is announced ahead, in index_clause_notice_unit; 0: none agreed. |
+| `index_clause_notice_unit` | string: `days`, `months` |  | Unit of index_clause_notice: days or months; months when left out. |
+| `index_clause_share` | number |  | Share of inflation charged in percent, at most 100; 100 for a new clause when left out. |
+| `index_clause_threshold` | number |  | Points the index has to change by before the rent is adjusted; 0: none agreed. |
 | `initial_form_first_letting` | boolean |  | The unit was never let before: there is no previous rent. |
 | `initial_form_improvements` | boolean |  | The rent rises because of improvements that add value. |
 | `initial_form_increase_reason` | string |  | Required when the initial rent is higher than the previous one, and for a first letting. In the language of the form. |
@@ -62,6 +72,11 @@ Creates a lease. With dry_run it only checks and returns all errors.
 | `notice_dates` | List of string |  | Days of the year the lease may be terminated to, MM-DD, e.g. 03-31; null: every end of a month. |
 | `notice_months` | integer |  | Notice period in months; proposed by the lease type. |
 | `notice_weeks` | integer |  | Notice period in weeks, instead of months. |
+| `option_count` | integer |  | How many times it can be exercised; 0: not given. |
+| `option_date` | date |  | The day from which the option extends the lease. |
+| `option_kind` | string: `real`, `not_real` |  | Option of the tenant to extend the lease: real (on the known terms) or not_real (the terms are agreed then); null: none, which takes its terms away. |
+| `option_months` | integer |  | Months the option extends the lease by, each time; 0: not given. |
+| `option_until` | date |  | Last day the tenant can exercise the option. |
 | `persons` | integer |  | Number of persons. |
 | `previous_tenant_number` | string |  | Number of the tenant in the legacy system, only to search for it. |
 | `purpose` | string |  | Purpose of use. |

@@ -22,5 +22,5 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Remarques
 
-- Ouvrez une connexion et révoquez-la. Cela met fin immédiatement à la connexion et à tous ses jetons.
+- Avec **Révoquer**, dans la ligne ou dans la connexion ouverte, vous retirez l'accès à une application. Cela met fin immédiatement à la connexion et à tous ses jetons.
 - Une connexion dure aussi longtemps que fixé sous [Paramètres MCP](mcp-einstellungen.md). Ensuite, la personne doit donner à nouveau son consentement.

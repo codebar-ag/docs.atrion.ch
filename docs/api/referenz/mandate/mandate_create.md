@@ -30,6 +30,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 |---|---|---|---|
 | `date_end` | date |  | Ende der Bewirtschaftung. Beim Anlegen angegeben, beginnt das Mandat als gekündigt: Es bleibt bis dahin aktiv, und ein vergangenes Datum macht es sofort archivierbar. Braucht termination_reason; nur atrion Administrator. Später nur über mandate.terminate. |
 | `date_start` | date |  | Beginn der Bewirtschaftung; Standard heute. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Monat, dessen letzter Tag das Geschäftsjahr abschliesst: 1 bis 12, als Text; Standard 12. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |

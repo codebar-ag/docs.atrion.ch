@@ -27,4 +27,4 @@ Recherche les paiements par filtre, texte libre et tri. Renvoie une page et un c
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `mandate` | requête |  | Uniquement la comptabilité du mandat ayant cet id. |
 
-**Filtres :** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo][ilike]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Steps
 
-1. Open **Management › Leases › Rent roll**. Every unit is listed once, with tenant, net rent, ancillary costs and gross rent. Vacant units show the reason when it says more than "Vacant", for example "Renovation".
+1. Open **Management › Leases › Rent roll**. Every unit is listed once, with tenant, net rent, ancillary costs and gross rent. With the icon at the right of the list header you show the **Vacancy reason**: vacant units have it when it says more than "Vacant", for example "Renovation".
 
     ![Rent roll of a property](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
@@ -26,7 +26,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 ## Notes
 
-- A unit its owner lives in shows **Lived in by the owner** and does not count as vacant.
+- A unit its owner lives in shows **Lived in by the owner** and does not count as vacant. The same goes for **Own use**: the owner uses the unit without living there. A filter of the same name finds each of them.
 - If you give up the management of a property, the unit stays let until the last day, without notice given. After that it does not count as vacant, because you no longer manage it.
 - Use the icon at the right of the list header to show the area, the difference to the [target rent](../bestand/soll-mietzins.md), the price per m² and year and the reference interest rate. The filter **Below the target rent** shows where you charge less.
 - For Excel, select the rows and then **Actions › Export**.

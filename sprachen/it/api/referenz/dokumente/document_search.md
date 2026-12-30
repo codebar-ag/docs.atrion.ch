@@ -27,4 +27,4 @@ Cerca i documenti per filtro, testo libero e ordinamento. Restituisce una pagina
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `record` | query |  | Solo i documenti di questo record e di ciò che ne dipende, per es. di un immobile con i suoi oggetti. |
 
-**Filtri:** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until]`, `filter[sender]`, `filter[retain_until]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until][is_null]`, `filter[valid_until][<]`, `filter[valid_until][<=]`, `filter[valid_until][>]`, `filter[valid_until][>=]`, `filter[sender]`, `filter[retain_until][is_null]`, `filter[retain_until][<]`, `filter[retain_until][>=]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

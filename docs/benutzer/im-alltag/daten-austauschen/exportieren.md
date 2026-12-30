@@ -8,7 +8,7 @@ Daten aus einer Liste als Excel- oder CSV-Datei herunterladen.
 
 ## Wer darf das
 
-Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bilder zeigen als Beispiel die Benutzerliste unter **Einstellungen › Benutzer & Unternehmen › Benutzer**.
+Alle mit der Rolle **atrion User** oder **atrion Administrator**, bei jeder Liste, die sie sehen dürfen. Die Datei enthält nur, was du auch in atrion sehen darfst. Es funktioniert in jeder Liste gleich; die Bilder zeigen als Beispiel die Benutzerliste unter **Einstellungen › Benutzer & Unternehmen › Benutzer**.
 
 ## Schritte
 
@@ -27,3 +27,5 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 ## Hinweise
 
 - Eine Feldauswahl speicherst du als Vorlage über **Select a template**.
+- Das [Audit](../../administration/audit/audit_trail.md) hält jeden Export fest: wer, welche Liste, wie viele Zeilen und welche Felder.
+- Die [Auskunft über eine Person](../../administration/datenschutz/auskunft-erteilen.md) ist kein Export einer Liste. Sie braucht ein eigenes Recht.

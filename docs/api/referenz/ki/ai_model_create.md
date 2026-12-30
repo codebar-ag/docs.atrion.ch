@@ -12,7 +12,7 @@ Legt ein KI-Modell an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_model_create` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_model.create` Version 1 |

@@ -30,7 +30,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 - I membri del team vedono i suoi mandati dal loro prossimo caricamento della pagina. **Rimuovi** nella riga toglie una persona dal team; l'accesso termina subito, a meno che un altro team lo dia. atrion registra entrambi nell'audit.
 - La stessa persona può essere in più team, in ciascuno con un ruolo proprio.
-- Gestisci i ruoli in **Dati di base › Mandati › Ruoli nel team**. Due caratteristiche di un ruolo hanno effetto: chi è **responsabile** viene chiamato ad attivare e riceve per primo i promemoria; l'**addetto** riceve per primo le attività dei mandati. Il ruolo non influisce sull'accesso.
+- Gestisci i ruoli in **Dati di base › Mandati › Ruoli nel team**. Due caratteristiche di un ruolo hanno effetto: chi è **responsabile** viene chiamato ad attivare e riceve per primo i promemoria; l'**addetto** riceve per primo le attività dei mandati. Il ruolo non influisce sull'accesso. Un ruolo che qualcuno ha ancora in un team attivo non si può archiviare; atrion indica le persone.
 - **Autorizzazioni › Membri dei team** mostra tutti i membri di tutti i team con il loro ruolo. Chi è stato rimosso vi compare con il filtro **Archiviato**: apri la voce e fai clic su **Riammettere**.
 - Inserisci i membri qui, sulla persona o tramite REST e MCP (`team_member_create`). atrion non li accetta da un file né tramite `/json/2` di Odoo.
 - Il **Codice** è un nome breve fisso, ad esempio il numero del team nel sistema precedente. Le importazioni e l'interfaccia per programmi trovano il team tramite questo codice.

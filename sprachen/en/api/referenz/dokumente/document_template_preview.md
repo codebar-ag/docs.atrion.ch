@@ -28,6 +28,7 @@ Fills the working text of a template, also a draft, or its released version with
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `date` | date |  | Date of the document, default today: it names the landlord of that day. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Default: the language of the party, the tenant or the mandate. |
 | `mandate` | uuid |  | Mandate whose letterhead it gets; needed only for a template for a party. |
 | `record` | uuid | yes | Id of the record to fill it with: a mandate, property, unit, lease or party, by the template. |

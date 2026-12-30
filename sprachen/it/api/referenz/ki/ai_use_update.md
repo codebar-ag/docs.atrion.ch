@@ -12,7 +12,7 @@ Modifica campi dell'utilizzo dell'IA. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_use_update` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_use.update` versione 1 |

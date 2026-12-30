@@ -8,7 +8,7 @@ description: "atrion API quality_check_run (POST /quality_checks/{id}/run): Exé
 
 `POST /api/atrion/v1/quality_checks/{id}/run`
 
-Exécute un contrôle des données, même désactivé. Ses constats se trouvent ensuite dans quality_finding.search ; une erreur reste dans last_error du contrôle. Uniquement atrion Administrator.
+Exécute un contrôle des données, même désactivé. Ses constats se trouvent ensuite dans quality_finding.search ; une erreur reste dans last_error du contrôle. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

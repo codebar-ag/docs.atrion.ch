@@ -8,11 +8,11 @@ description: "atrion API ai_provider_check (POST /ai_providers/{id}/check): Dema
 
 `POST /api/atrion/v1/ai_providers/{id}/check`
 
-Demande au fournisseur d'IA ses modèles (GET <url>/models) et enregistre statut, heure et modèles. Uniquement atrion Administrator.
+Demande au fournisseur d'IA ses modèles (GET <url>/models) et enregistre statut, heure et modèles. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_check` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.check` version 1 |

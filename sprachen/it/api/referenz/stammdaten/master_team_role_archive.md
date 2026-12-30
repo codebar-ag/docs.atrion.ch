@@ -12,7 +12,7 @@ Archivia un ruolo nel team. Il record resta salvato e può essere ripristinato i
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | solo REST |
+| Strumento MCP | `master_team_role_archive` |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `master_team_role.archive` versione 1 |

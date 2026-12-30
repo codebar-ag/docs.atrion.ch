@@ -40,6 +40,16 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
+| `index_clause` | boolean |  | Contratto indicizzato: la pigione segue l'indice dei prezzi al consumo (art. 269b CO). L'indice su cui si basa è nella pigione (index_month, index_base_month, index_value). False toglie la clausola con le sue condizioni. |
+| `index_clause_below` | boolean |  | Se la pigione può scendere sotto la prima. |
+| `index_clause_flat_rates` | boolean |  | Se anche i forfait delle spese accessorie seguono l'indice. |
+| `index_clause_interval` | integer |  | Numero minimo di mesi tra due adeguamenti; 0: nulla di concordato. |
+| `index_clause_max_rent` | number |  | Pigione netta massima al mese in CHF; 0: nulla di concordato. |
+| `index_clause_month` | integer |  | Mese dell'anno in cui la pigione viene adeguata, da 1 a 12; 0: qualsiasi mese. |
+| `index_clause_notice` | integer |  | Con quanto anticipo si comunica un adeguamento, in index_clause_notice_unit; 0: niente di concordato. |
+| `index_clause_notice_unit` | string: `days`, `months` |  | Unità di index_clause_notice: giorni o mesi; se omessa, mesi. |
+| `index_clause_share` | number |  | Quota del rincaro trasferita in per cento, al massimo 100; 100 per una nuova clausola se omessa. |
+| `index_clause_threshold` | number |  | Punti di cui l'indice deve cambiare prima che la pigione venga adeguata; 0: nulla di concordato. |
 | `initial_form_first_letting` | boolean |  | L'oggetto non è mai stato locato: non c'è una pigione precedente. |
 | `initial_form_improvements` | boolean |  | La pigione aumenta per migliorie che accrescono il valore. |
 | `initial_form_increase_reason` | string |  | Obbligatorio se la pigione iniziale è superiore alla precedente, e per una prima locazione. Nella lingua del modulo. |
@@ -63,6 +73,11 @@ Modifica campi del contratto di locazione. I campi omessi restano invariati.
 | `notice_dates` | Elenco di string |  | Giorni dell'anno per i quali il contratto può essere disdetto, MM-GG, per es. 03-31; null: ogni fine mese. |
 | `notice_months` | integer |  | Termine di disdetta in mesi; proposto dal tipo di contratto. |
 | `notice_weeks` | integer |  | Termine di disdetta in settimane anziché in mesi. |
+| `option_count` | integer |  | Quante volte può essere esercitata; 0: non indicato. |
+| `option_date` | date |  | Il giorno dal quale l'opzione prolunga il contratto. |
+| `option_kind` | string: `real`, `not_real` |  | Opzione del conduttore di prolungare il contratto: real (alle condizioni note) o not_real (le condizioni si concordano allora); null: nessuna, il che toglie le sue condizioni. |
+| `option_months` | integer |  | Mesi di cui l'opzione prolunga il contratto, ogni volta; 0: non indicato. |
+| `option_until` | date |  | Ultimo giorno in cui il conduttore può esercitare l'opzione. |
 | `persons` | integer |  | Numero di persone. |
 | `previous_tenant_number` | string |  | Numero del conduttore nel sistema precedente, solo per la ricerca. |
 | `purpose` | string |  | Scopo d'uso. |

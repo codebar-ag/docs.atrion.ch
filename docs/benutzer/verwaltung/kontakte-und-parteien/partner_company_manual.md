@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 4373e9af
+quelle: f191fce9
 description: "Firma oder Person: in atrion jeden Kontakt als Firma oder Person führen, auch einen Verein oder eine Firma ohne Mehrwertsteuernummer."
 ---
 
@@ -23,7 +23,7 @@ Wird mit [atrion](../atrion.md) automatisch installiert. Bestehende Kontakte beh
 |---|---|
 | [Firma oder Person wählen](firma-oder-person.md) | Kontakt in **Kontakte** (Person/Firma) oder **Verwaltung › Kontakte › Kontakte** (Schalter **Firma**) |
 
-Eine Mehrwertsteuernummer macht aus einer Person in atrion keine Firma: Auch eine Privatperson kann mehrwertsteuerpflichtig sein. Beim Import und über die Schnittstelle lässt sich die Art setzen. Fehlt sie bei einem neuen Kontakt mit Mehrwertsteuernummer, wird er mit Vor- oder Nachname zur Person, sonst zur Firma.
+Eine Mehrwertsteuernummer macht aus einer Person in atrion keine Firma: Auch eine Privatperson kann mehrwertsteuerpflichtig sein. Das Formular unter **Verwaltung › Kontakte › Kontakte** zeigt die Nummer bei Personen und Firmen. Beim Import und über die Schnittstelle lässt sich die Art setzen. Fehlt sie bei einem neuen Kontakt mit Mehrwertsteuernummer, wird er mit Vor- oder Nachname zur Person, sonst zur Firma.
 
 ## Einstellungen
 

@@ -34,7 +34,7 @@ Erfasst einen Mietvertrag in einem Durchgang: ein Vertrag je Objekt, verknüpft 
 | `deposit.amount_agreed` | number |  | Vereinbarter Betrag in CHF, grösser als 0. Bei Wohnraum betragen alle noch nicht freigegebenen Kautionen zusammen höchstens drei Bruttomietzinse der abgedeckten Verträge (Art. 257e Abs. 2 OR); mehr wird ohne over_limit_reason abgelehnt. Anteilscheine zählen nicht mit. |
 | `deposit.amount_paid` | number |  | Bisher geleisteter Betrag in CHF, höchstens der vereinbarte. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `deposit.covers_linked` | boolean |  | Ob sie auch die anderen hier angegebenen Verträge abdeckt; Standard true bei einer neuen Kaution. |
-| `deposit.date_paid` | date |  | Tag der letzten Zahlung oder der Garantie. Eine neue Zahlung mit lease_deposit.pay eintragen. |
+| `deposit.date_paid` | date |  | Tag der letzten Zahlung oder der Garantie; null, wenn amount_paid an einem Tag geleistet wurde, den niemand kennt, z. B. bei einer übernommenen Kaution. Eine neue Zahlung mit lease_deposit.pay eintragen. |
 | `deposit.import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `deposit.import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |

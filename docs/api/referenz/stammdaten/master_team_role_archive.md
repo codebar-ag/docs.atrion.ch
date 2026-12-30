@@ -12,7 +12,7 @@ Archiviert eine Rolle im Team. Der Datensatz bleibt gespeichert und lässt sich 
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | nur REST |
+| MCP-Werkzeug | `master_team_role_archive` |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `master_team_role.archive` Version 1 |

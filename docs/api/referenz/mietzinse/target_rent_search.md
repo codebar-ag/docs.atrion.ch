@@ -27,4 +27,4 @@ Sucht Soll-Mietzinse nach Filter, Freitext und Sortierung. Gibt eine Seite und e
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `at` | Abfrage |  | Stichtag: nur die Soll-Mietzinse, die an diesem Tag gelten, z. B. am 1. April. |
 
-**Filter:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start]`, `filter[date_end]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

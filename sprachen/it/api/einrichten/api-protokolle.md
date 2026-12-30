@@ -33,5 +33,6 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 - Gli eventi indicano un client e gli altri record con il loro codice o numero, mai con un numero interno del database.
 - Se una modifica a un client API, a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
 - Le voci non vengono mai eliminate.
+- Un clic su una riga apre la chiamata. Ciò che ha modificato e letto, e cos'altro è successo nella stessa sessione, atrion lo mostra solo a chi ha il diritto **Audit: Lettura**.
 - Le chiamate degli assistenti IA si trovano in [Ricostruire le chiamate MCP](../../mcp/einrichten/mcp-protokolle.md).
 - L'elenco fa parte dell'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Chi ha il diritto **Audit: Lettura** vi trova anche, in **Audit › Log**, cosa hanno fatto le persone nell'interfaccia.

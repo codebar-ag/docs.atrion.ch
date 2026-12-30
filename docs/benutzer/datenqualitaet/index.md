@@ -33,6 +33,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Mietverträge | **Definitiver Mietzins** | Aktive Mietverträge ohne Mietzins oder nur mit einem provisorischen. | |
 | Mietverträge | **Mietzinsbasis** | Referenzzinssatz, Indexstand oder Kostenstand fehlt. | |
 | Mietverträge | **Höchstbetrag der Kaution** | Aktive Mietverträge für Wohnraum, deren Kautionen über drei Bruttomietzinsen liegen, mit Betrag und Höchstbetrag. Ist der Grund erfasst, erscheint der Vertrag nicht. | |
+| Mietverträge | **Tag der Kaution** | Aktive Mietverträge mit einer geleisteten Kaution, deren Tag niemand kennt, mit dem Betrag. | |
 | Mietverträge | **Befristung abgelaufen** | Die Befristung ist vorbei, ohne Kündigung und ohne späteren Vertrag für das Objekt. Ein Entwurf zählt als späterer Vertrag. | |
 | Kontakte | **Telefon und E-Mail** | Ungültige Nummern und Adressen, oben im Kontakt wie unter **Weitere Kommunikation**, oder nicht im Format, das atrion verwendet. | |
 | Kontakte | **Personen** | Verstorbene, die noch Mitglied oder Eigentümer sind, abgelaufene Aufenthaltsbewilligungen. | |
@@ -58,7 +59,7 @@ Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen d
 
 | Was du siehst | Was du tust |
 |---|---|
-| Statt **Bestätigen** steht **Wer kann bestätigen?** | Dir fehlt das Recht **Bankkonto validieren**. Klicke darauf: atrion nennt, wer es hat. Die Systemadministration vergibt es beim Benutzer, unter **Einstellungen › Benutzer**. |
+| Statt **Bestätigen** steht **Wer kann bestätigen?** | Bestätigen darf **atrion Administrator** und wer das Recht **Bankkonto validieren** hat. Klicke darauf: atrion nennt, wer es darf. Das einzelne Recht vergibt die Systemadministration beim Benutzer, unter **Einstellungen › Benutzer**. |
 | «Das Konto hat eine andere IBAN als die, die du verglichen hast: …» | Jemand hat die IBAN geändert, während der Dialog offen war. Vergleiche sie noch einmal mit dem Dokument der Bank und bestätige dann. |
 | «… lautet auf …, nicht auf …» | Korrigiere den Inhaber im Kontakt, oder beende das Konto dort. |
 | «… wird nicht mehr verwendet» | Das Konto ist beendet. Bestätige das Konto, das heute gilt. |

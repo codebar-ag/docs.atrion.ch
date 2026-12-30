@@ -22,6 +22,6 @@ Tutte le persone che possono modificare i contatti.
 
 ## Note
 
-- Un numero IVA non cambia nulla: anche una persona privata può essere assoggettata all'IVA e resta una persona.
+- Un numero IVA non cambia nulla: anche una persona privata può essere assoggettata all'IVA e resta una persona. In **Amministrazione › Contatti › Contatti** il numero si trova nella scheda **Persona** o **Ditta**.
 - In **Amministrazione › Contatti › Contatti** lo stesso interruttore si chiama **Ditta**.
 - Durante un'importazione puoi anche indicare se un contatto è un'azienda.

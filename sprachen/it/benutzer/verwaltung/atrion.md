@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 4373e9af
+quelle: f191fce9
 description: "L'app atrion: mandati, parti, contatti, amministrazioni e dati di base per l'amministrazione immobiliare su Odoo."
 ---
 
@@ -88,8 +88,8 @@ La **Vista mappa** dei contatti è disattivata. Una persona con diritti di ammin
 
 | Ruolo | Può |
 |---|---|
-| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, assegnare team a un mandato, consultare i **Registri** in **Dati di base**; vede i mandati dei propri team (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
-| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, terminare immobili, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio mandati in bozza, parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
+| **atrion User** | Consultare, creare e modificare mandati, parti, contatti e il patrimonio immobiliare, archiviare contatti e parti, correggere registrazioni errate con una nota, richiedere l'attivazione di un mandato o di un immobile, assegnare team a un mandato, consultare i **Registri** in **Dati di base**, [esportare](../im-alltag/daten-austauschen/exportieren.md) elenchi; vede i mandati dei propri team (vedi [Autorizzazioni](../administration/berechtigungen/index.md)) e quelli che ha aperto finché sono in bozza |
+| **atrion Administrator** | Inoltre attivare, disdire, archiviare e riattivare mandati, terminare immobili, rimuovere ciò che è stato registrato per errore con **Eliminare l'inserimento errato**, per esempio mandati in bozza, parti, contratti di locazione, ipoteche e sovrascritture di chiavi, aggiornare amministrazioni, team, [impostazioni](atrion_settings.md) e dati di base, registrare a mano l'[indice dei prezzi al consumo e il tasso di riferimento](../stammdaten/l10n_ch_rent_index.md), [confermare i conti bancari dei mandati](../datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati), [inserire i prezzi dell'IA e chiuderne i mesi](../administration/ki/ki-kosten.md), impostare e avviare i controlli dei dati e usare le app **Autorizzazioni**, **API** e **MCP**, con le loro chiamate nel log dell'audit; vede tutti i mandati |
 
 Quali mandati una persona vede dipende solo da questi diritti, non dal selettore delle società in alto a destra. Un mandato scelto lì imposta solo il filtro **Mandati scelti** negli elenchi **Contatti**, **Parti**, **Mandati**, **Immobili**, **Edifici**, **Oggetti**, **Proprietari degli oggetti** e **Risultati**. Lo togli nella ricerca per vedere tutto dei tuoi mandati; se in alto a destra è scelta solo la società di amministrazione, o se tutte le voci sono spuntate, gli elenchi si aprono senza filtro e mostrano tutto. Contatti e parti restano una rubrica comune: un nuovo contatto senza mandato compare appena togli il filtro. Il filtro **Senza mandato** mostra i contatti che non appartengono a nessun mandato.
 

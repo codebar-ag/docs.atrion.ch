@@ -12,7 +12,7 @@ Changes fields of an AI use. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_use_update` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_use.update` version 1 |

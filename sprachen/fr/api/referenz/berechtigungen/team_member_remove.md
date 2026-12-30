@@ -8,7 +8,7 @@ description: "atrion API team_member_remove (POST /team_members/{id}/remove): Re
 
 `POST /api/atrion/v1/team_members/{id}/remove`
 
-Retire une personne d'une équipe : l'accès aux mandats de l'équipe prend fin aussitôt, sauf si une autre équipe le donne. L'affiliation reste dans l'historique. Uniquement atrion Administrator.
+Retire une personne d'une équipe : l'accès aux mandats de l'équipe prend fin aussitôt, sauf si une autre équipe le donne. L'affiliation reste dans l'historique. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

@@ -27,4 +27,4 @@ Recherche les factures et écritures par filtre, texte libre et tri. Renvoie une
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `mandate` | requête |  | Uniquement la comptabilité du mandat ayant cet id. |
 
-**Filtres :** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[date_due]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[number]`, `filter[kind]`, `filter[state]`, `filter[payment_state]`, `filter[partner]`, `filter[date]`, `filter[invoice_date]`, `filter[date_due]`, `filter[reference]`, `filter[amount_total]`, `filter[amount_open]`, `filter[opening_balances]`, `filter[reversal_of]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

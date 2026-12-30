@@ -27,4 +27,4 @@ Sucht Mitgliedschaften nach Filter, Freitext und Sortierung. Gibt eine Seite und
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `at` | Abfrage |  | Stichtag: nur Mitgliedschaften, die an diesem Tag aktiv sind, z. B. wer am 1. März 2027 Mitglied war. |
 
-**Filter:** `filter[party]`, `filter[contact]`, `filter[role]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[party]`, `filter[contact]`, `filter[role]`, `filter[date_start][is_null]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

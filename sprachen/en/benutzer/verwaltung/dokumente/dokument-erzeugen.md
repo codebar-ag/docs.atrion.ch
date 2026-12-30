@@ -29,5 +29,6 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - A generated document never changes, even if you change the template or the data later.
 - You can choose released templates only (see [Document templates](dokumentvorlagen.md)).
 - A letter goes to the correspondence address of the party, otherwise to its main address. If a representative receives the post, the address window shows «c/o».
+- As landlord, the document names whoever owns the property on the **Date** of the document, not the owner at the start of the lease. After a sale, a letter about the same lease therefore names the new owner, from their first day on. The preview shows the same.
 - The PDFs are in the archive format PDF/A.
 - Through the interface: `document_generate` and `document_add_signed`.

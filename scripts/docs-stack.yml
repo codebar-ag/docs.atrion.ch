@@ -17,6 +17,12 @@ services:
       # eigene je Rechner, von demo_db.py gesetzt (geheimnisse.py): Der gesicherte Stand ist damit verschlüsselt
       ATRION_AI_SECRET_KEY: ${ATRION_AI_SECRET_KEY:?über scripts/demo_db.py starten}
       ATRION_KAI_KEY: ${ATRION_KAI_KEY:?über scripts/demo_db.py starten}
+    extra_hosts: &gesperrt
+      - "mobile.events.data.microsoft.com:0.0.0.0"  # keine Telemetrie von Bibliotheken
+      - "partner-autocomplete.odoo.com:0.0.0.0"  # die Namen der Demodaten bleiben hier
+      - "iap.odoo.com:0.0.0.0"
+      - "iap-services.odoo.com:0.0.0.0"
 
   odoo-update:
     environment: *schluessel
+    extra_hosts: *gesperrt

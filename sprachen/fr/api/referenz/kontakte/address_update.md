@@ -43,6 +43,7 @@ Modifie des champs de l'adresse. Les champs omis restent inchangés.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
 | `name` | string |  | Nom du destinataire s'il est différent. |
 | `po_box` | string |  | Numéro de la case postale. |
+| `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `reported_date` | date |  | Date à laquelle le changement d'adresse a été annoncé. |
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |

@@ -27,4 +27,4 @@ Recherche les constats par filtre, texte libre et tri. Renvoie une page et un cu
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `record` | requête |  | Uniquement les constats de cet enregistrement : l'id d'un contact, mandat, immeuble, bâtiment, objet ou bail. |
 
-**Filtres :** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at]`, `filter[last_found_at]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at][<]`, `filter[first_found_at][>=]`, `filter[last_found_at][<]`, `filter[last_found_at][>=]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

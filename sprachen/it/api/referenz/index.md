@@ -5,7 +5,7 @@ description: "Riferimento completo dell'API REST di atrion: tutte le operazioni 
 
 # Riferimento API
 
-Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come strumento MCP con lo stesso nome, tranne gli elenchi di dati di base bloccati e la chiamata cumulativa.
+Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come strumento MCP con lo stesso nome, tranne gli elenchi di dati di base bloccati, la chiamata cumulativa e tutto ciò che modifica i provider di IA, i loro modelli e i loro utilizzi.
 
 <div class="atrion-karten" markdown>
 [**Mandati** Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate/index.md)

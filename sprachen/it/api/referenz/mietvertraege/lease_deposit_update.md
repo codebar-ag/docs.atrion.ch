@@ -33,7 +33,7 @@ Modifica campi della garanzia locativa. I campi omessi restano invariati.
 | `amount_agreed` | number |  | Importo concordato in CHF, maggiore di 0. Per un'abitazione tutte le garanzie non ancora liberate sono insieme al massimo tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); di più viene rifiutato senza over_limit_reason. Le quote sociali non contano. |
 | `amount_paid` | number |  | Importo versato finora in CHF, al massimo quello concordato. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `covered_leases` | Elenco di Valore: id o codice |  | Contratti collegati a questo che la garanzia copre anche, per es. quello del posteggio: i loro id. |
-| `date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia. Registrare un nuovo pagamento con lease_deposit.pay. |
+| `date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia; null se amount_paid è stato versato in un giorno che nessuno conosce, p. es. per una garanzia ripresa. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |

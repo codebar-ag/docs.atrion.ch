@@ -49,6 +49,7 @@ Changes fields of a party. Fields left out stay as they are.
 | `notification_channel` | Value: id or code (`post`, `email`, `portal`) |  | How letters and notices reach the contact. |
 | `phone` | string |  | Main phone number of the address contact, stored as E.164; further ones in communications. |
 | `po_box` | string |  | Number of the PO box. |
+| `po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
 | `website` | string |  | Main website of the address contact; further ones in communications. |

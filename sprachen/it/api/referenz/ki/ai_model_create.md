@@ -12,7 +12,7 @@ Crea un modello di IA. Con dry_run verifica soltanto e restituisce tutti gli err
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_model_create` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_model.create` versione 1 |

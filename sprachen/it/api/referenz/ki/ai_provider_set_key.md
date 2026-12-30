@@ -12,7 +12,7 @@ Imposta o sostituisce la chiave di un provider di IA e verifica subito il provid
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_provider_set_key` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_provider.set_key` versione 1 |

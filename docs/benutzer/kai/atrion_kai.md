@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.3.0
-quelle: 4373e9af
+version: 20.0.1.5.0
+quelle: f191fce9
 description: "Was Kai kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und Kai über MCP nutzen."
 ---
 
@@ -34,16 +34,19 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 
 ## Funktionen
 
+![Kai mit dem Fragefeld, dem Land und dem Kanton](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Funktion | Wo |
 |---|---|
 | Frage stellen und weiterfragen | **Kai › Fragen** |
 | Frühere Fragen über Nummer oder Wort finden, archivieren und wiederherstellen | **Kai › Fragen**, links |
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
+| Datensätze hinter einer Zahl ansehen und öffnen | Nummer in der Antwort anklicken |
 | Kai zu einem Mietvertrag, Objekt, einer Liegenschaft oder einem Kontakt fragen | **Kai fragen** oben im Formular |
-| Kanton wählen, dessen Regeln zählen | unter dem Fragefeld |
+| Land und Kanton wählen, deren Recht zählt | unter dem Fragefeld |
 | Antwort kopieren | unter der Antwort |
 | Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
-| Quellen nach Art und Thema ansehen oder durchsuchen | **Kai › Quellen** |
+| Quellen als Tabelle ansehen, sortieren, filtern und durchsuchen | **Kai › Quellen** |
 | Hauswissen schreiben, ändern, archivieren und löschen | **Kai › Hauswissen** |
 | Sehen, was gefragt wurde und was offen blieb | **Kai › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
@@ -60,17 +63,72 @@ Diese Mietzinse rechnet Kai nach festen Regeln und zeigt den Rechenweg mit der a
 - den Teil der Teuerung, der auf den Mietzins überwälzt werden darf
 - den Mietzins bei einem indexierten Vertrag
 
+Den Referenzzinssatz und den Landesindex nimmt Kai aus den [Registern von atrion](../stammdaten/l10n_ch_rent_index.md), nie aus einem Text der Wissensdatei.
+
 Mehrere Schritte des Referenzzinssatzes auf einmal, pauschale Kostensteigerungen, den Mietzins für einen Teil eines Monats und die Rendite rechnet er nicht nach festen Regeln.
+
+Wo es hilft, hat eine Antwort eine Tabelle und fett gedruckte Wörter. Steht jede Zahl der Tabelle in den Quellen, haben alle dieselbe Einheit und ist keine negativ, kann Kai sie auch als Linien- oder Balkendiagramm zeichnen. Kopierst du die Antwort, kommt die Tabelle in Excel als Tabelle an.
 
 Im **Hauswissen** steht, was nur in einer Verwaltung gilt. Jeder Text gehört zu einer Verwaltung. Kai nennt ihn in der Antwort als **Hauswissen**, getrennt vom Gesetz. Sagt ein Gesetz etwas anderes, gilt das Gesetz. Schreib keine Personendaten hinein.
 
+### Datensätze hinter einer Zahl
+
+Fragst du nach deinen eigenen Daten, zeigt Kai die Datensätze hinter der Antwort. Das gilt für eine Anzahl, eine Liste und eine Summe.
+
+Bei einer Anzahl oder Liste stehen die ersten 10 Datensätze meistens direkt unter der Antwort. Mit **Alle anzeigen** öffnest du die ganze Liste. Bei einer Summe steht dort ein Knopf, zum Beispiel **Die 24 Datensätze anzeigen**. Die Liste öffnet sich auch, wenn du die Nummer in der Antwort oder den Namen unter **Quellen** anklickst.
+
+- Zuoberst steht, wonach gesucht wurde, bei einer Summe auch das Total. Die Beträge in der Liste ergeben zusammen dieses Total.
+- Ein Klick auf einen Datensatz öffnet ihn in atrion.
+- Eine lange Liste zeigt zuerst 50 Einträge. **Mehr anzeigen** lädt die nächsten 50.
+- Einträge ohne Betrag stehen zuoberst und tragen den Hinweis **Kein Betrag**.
+- Mietzinse aus Mietverträgen im Entwurf zählen in einer Summe nicht mit. Die Liste sagt, wie viele es sind.
+- Bei Mietverträgen steht dabei, wie viele gekündigt sind und noch laufen, erst später beginnen, beendet oder im Entwurf sind.
+
+atrion liest die Liste jedes Mal neu, wenn du sie öffnest, und prüft dabei deine Rechte. Was seither gelöscht wurde oder was du nicht mehr sehen darfst, fehlt darin, und die Liste nennt die Anzahl. Hat sich ein Total seit der Antwort geändert, steht auch das frühere da.
+
+Zahlen in Antworten aus der Zeit vor dieser Funktion haben keine Liste. Stell die Frage dann nochmals.
+
 ### Kanton
 
-Manche Regeln sind in jedem Kanton anders, zum Beispiel der Grenzabstand einer Hecke. Darum steht unter dem Fragefeld der Kanton. Vorgewählt ist der Kanton der Liegenschaft, wenn Kai aus ihr, einem ihrer Objekte oder einem Mietvertrag geöffnet wurde. Sonst gilt der Kanton unter **Kai › Konfiguration**. Alle 26 Kantone stehen zur Wahl, und die Wahl bleibt beim Gespräch gespeichert.
+Manche Regeln sind in jedem Kanton anders, zum Beispiel der Grenzabstand einer Hecke. Darum steht unter dem Fragefeld der Kanton. Vorgewählt ist der Kanton der Liegenschaft, wenn Kai aus ihr, einem ihrer Objekte oder einem Mietvertrag geöffnet wurde. Sonst gilt der Kanton unter **Kai › Konfiguration**. Die Wahl bleibt beim Gespräch gespeichert.
+
+Unter dem Fragefeld stehen zwei Marken: das Land und der Kanton. Zur Wahl steht nur die Schweiz. Ein Klick auf den Kanton öffnet eine Karte mit allen 26 Kantonen, ein Klick auf das Land führt über das Land zur gleichen Karte. Mit **Kanton suchen** findest du einen Kanton über den Namen oder das Kürzel, auch ohne Umlaute und auf Französisch oder Italienisch: «zurich», «GE» und «Ginevra» gehen alle. Mit der Tastatur bewegst du dich mit den Pfeiltasten, die Eingabetaste wählt, Escape schliesst. Unter den Marken steht, welches Recht gilt.
+
+![Karte mit den 26 Kantonen](../../assets/screenshots/atrion_kai/02-kanton.png)
+
+Wähle zuoberst **Ganze Schweiz, kein bestimmter Kanton** für eine allgemeine Frage. Kai antwortet dann nach Bundesrecht und mit Quellen, die in der ganzen Schweiz gelten. Kommt es auf den Kanton an, sagt er das. Die Regel eines Kantons nimmt er nur dazu, wenn die Frage einen Kanton nennt, wenn sie Kantone vergleicht oder wenn die Liegenschaft in einem Kanton liegt.
 
 Kennt Kai die Liegenschaft, um die es geht, zählt ihr Kanton vor dem gewählten. Weichen die beiden voneinander ab, sagt Kai das. Auch ein Kanton, der in der Frage steht, zählt vor dem gewählten.
 
 Beruht eine Antwort auf einer kantonalen Regel, sagt ein Satz, in welchem Kanton sie gilt, und unter der Antwort steht der Kanton als Badge. Ohne kantonale Regel gibt es keinen Badge. Welche Kantone Kai kennt, hängt von der Wissensdatei ab. Hat er die Regeln eines Kantons nicht, sagt er das und nimmt nicht die eines anderen.
+
+Vergleicht deine Frage Kantone, zählen alle, die sie nennt, unabhängig von der Wahl unter dem Fragefeld.
+
+### Gemeinde
+
+Manches regelt die Gemeinde, zum Beispiel in ihrem Baureglement. Die Regel einer Gemeinde gilt nur dort. Kai nimmt sie deshalb nur, wenn er die Gemeinde kennt: aus der Liegenschaft, aus deiner Frage oder aus deinen früheren Fragen im selben Gespräch. Eine Gemeinde wählen kannst du auf der Seite nicht.
+
+Weiss Kai die Gemeinde nicht, fragt er: «Die Regel hängt von der Gemeinde ab. Um welche Gemeinde geht es?» Antworte einfach mit dem Namen. Fehlen ihre Reglemente, sagt er: «Kai hat die Reglemente der Gemeinde … noch nicht.» Im Moment kennt er nur Gemeinden im Kanton Basel-Landschaft, und auch diese nur, soweit ihre Reglemente in der Wissensdatei sind.
+
+### Quellen ansehen
+
+**Kai › Quellen** zeigt alle Quellen der Wissensdatei in einer Tabelle: **Art**, **Titel**, **Nummer**, **Herkunft**, **Datum** und **Status**. Zuoberst steht die neuste. Klicke auf einen Spaltentitel, um danach zu sortieren.
+
+![Liste der Quellen mit Art, Herkunft, Datum und Status, hier mit Beispielen](../../assets/screenshots/atrion_kai/03-quellen.png)
+
+Das Suchfeld findet Wörter aus Titel, Nummer, Herkunft, Datum, Thema und Autor, auch ohne Akzente. Mit den Filtern **Art**, **Herkunft**, **Status** und **Jahr** grenzt du weiter ein; neben jeder Auswahl steht die Anzahl Quellen. Was nicht mehr gilt, ist ausgeblendet, bis du **Historisches anzeigen** einschaltest.
+
+| Status | Bedeutung |
+|---|---|
+| **Gültig** | gilt heute |
+| **Teilweise überholt** | seit der Quelle hat sich ein Teil des Rechts geändert |
+| **Gilt später** | beschlossen, aber noch nicht in Kraft |
+| **Historisch** | gilt nicht mehr |
+| **Nicht geprüft** | die Wissensdatei sagt nicht, ob die Quelle noch gilt |
+
+Ein Klick auf eine Zeile öffnet die Quelle mit ihren Angaben und kurzen Zitaten. Weicht der Titel vom amtlichen ab, steht dieser als **Amtlicher Titel** dabei.
+
+![Eine Quelle mit ihren Angaben und Stellen, hier ein Beispiel](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Früheres Recht
 
@@ -94,12 +152,15 @@ Auch Programme und KI-Assistenten wie Claude können Kai fragen, über die [REST
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | Was es tut |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Fragen und mit `conversation` weiterfragen. Ein neues Gespräch kann mit `about` einen Datensatz mitgeben, als Art (`lease`, `unit`, `property`, `contact`) und ID. `canton` wählt den Kanton. |
+| `kai.ask` | `kai_ask` | Fragen und mit `conversation` weiterfragen. Ein neues Gespräch kann mit `about` einen Datensatz mitgeben, als Art (`lease`, `unit`, `property`, `contact`) und ID. `country` und `canton` wählen Land und Kanton. `country` allein meint die ganze Schweiz, `canton` allein gilt wie bisher. `municipality` nennt die Gemeinde mit ihrer BFS-Nummer. |
 | `kai.conversation` | `kai_conversation` | Ein eigenes Gespräch mit allen Antworten lesen |
 | `kai.conversations` | `kai_conversations` | Eigene Gespräche auflisten und durchsuchen |
 | `kai.archive` | `kai_archive` | Archivieren, mit oder ohne Feedback der Person |
 | `kai.restore` | `kai_restore` | Aus dem Archiv zurückholen |
 | `kai.retry` | `kai_retry` | Fragen, die Kai nicht beantworten konnte, nochmals stellen |
+| `kai.search` | `kai_search` | Passende Stellen mit kurzem Zitat und Quelle finden, ohne dass Kai antwortet. Auch hier wählen `country`, `canton` und `municipality`, wessen Regeln zählen. |
+| `kai.sources` | `kai_sources` | Quellen auflisten, suchen, filtern (`art`, `origin`, `status`, `year`) und sortieren (`sort`, `descending`). `filters` nennt, was zur Auswahl steht. Historisches kommt mit, ausser mit `"historical": false`. |
+| `kai.source` | `kai_source` | Eine Quelle mit ihren Angaben und kurzen Zitaten lesen |
 
 Eine Frage über REST:
 
@@ -116,7 +177,7 @@ Der Aufruf wartet bis zu zwei Minuten auf die Antwort. Mit `"wait": false` kommt
 {"name": "kai_ask", "arguments": {"text": "Und bei einem Geschäftsraum?", "conversation": "<uuid>", "wait": false}}
 ```
 
-Die Antwort nennt ihre Quellen (`sources`) und die Kantone ihrer Regeln (`cantons`). In `blocks` steht der Text, mit denselben Markierungen wie auf der Seite: `no_source` für eine Aussage ohne Quelle, `unconfirmed` für Angaben, die nicht in der Quelle stehen.
+Die Antwort nennt ihre Quellen (`sources`) und die Kantone ihrer Regeln (`cantons`). In `blocks` steht der Text, mit denselben Markierungen wie auf der Seite: `no_source` für eine Aussage ohne Quelle, `unconfirmed` für Angaben, die nicht in der Quelle stehen. Eine Tabelle (`kind`: `table`) hat `columns`, `rows` und, wenn Kai sie zeichnet, `chart`. `bold` nennt die fetten Wörter. Gilt die Regel einer Gemeinde, steht sie bei der Quelle als `municipality`.
 
 Das Token handelt mit den Rechten und Scopes seiner Person und sieht nur ihre eigenen Gespräche. Mit einem Zugang «nur lesen» lassen sich Gespräche lesen, aber keine Fragen stellen. Hauswissen schreibt auch hier nur **atrion Administrator**.
 
@@ -124,11 +185,14 @@ Hat ein Gespräch Dokumente, E-Mails oder andere fremde Texte gelesen, sucht Kai
 
 ## Einstellungen
 
+![Konfiguration von Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
+
 | Einstellung unter **Kai › Konfiguration** | Bedeutung |
 |---|---|
 | **Modell** | Das Chatmodell, das die Antworten schreibt. Zur Auswahl stehen die Modelle deiner Provider unter **KI › Provider**, die Personendaten erhalten dürfen. |
 | **Fragen stellen** | **Alle mit atrion Zugang** oder **Nur atrion Administration** |
-| **Kanton** | Wessen kantonale Regeln zählen, wenn keine Liegenschaft bekannt und nichts anderes gewählt ist. Vorgegeben ist der Kanton aus der Adresse der Firma, **atrion Administrator** kann ihn ändern. |
+| **Land** | Zur Wahl steht nur die Schweiz. |
+| **Kanton** | Wessen kantonale Regeln zählen, wenn keine Liegenschaft bekannt und nichts anderes gewählt ist. Vorgegeben ist der Kanton aus der Adresse der Firma, **atrion Administrator** kann einen anderen vorgeben oder das Feld leeren: Dann gilt die ganze Schweiz. |
 | **Daten von atrion** | Ob Kai Daten nachschlägt, mit den Rechten der Person, die fragt. Er liest nur und ändert nichts. |
 | **Dokumente** | Ob Kai Dokumente findet und ihren Text liest. Einen Scan liest er nur, wenn atrion den Text darin erkannt hat. |
 | **Eingang und E-Mails** | Ob Kai den Eingang liest, für Personen mit der Rolle **atrion Eingang** |
@@ -154,7 +218,7 @@ odoo atrion_kai -c odoo.conf -d <datenbank> back
 
 ## Rechte
 
-Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv, der Kanton und dein Feedback, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
+Fragen darf, wer in atrion arbeitet, ausser du beschränkst es auf die Administration. In Kai siehst du nur deine eigenen Fragen. Ändern lassen sich davon nur der Titel, das Archiv, das Land, der Kanton, die Gemeinde und dein Feedback, auch über die Schnittstellen von Odoo. Alles andere schreibt nur Kai. Die Konfiguration sieht nur **atrion Administrator**.
 
 **Hauswissen** schreibt, ändert und löscht nur **atrion Administrator**. Alle anderen erhalten daraus Antworten, aber nur, wenn eines ihrer Teams für diese Verwaltung arbeitet. Archivierst du einen Text, verwendet Kai ihn nicht mehr, und du kannst ihn zurückholen. **Fehlerfassung löschen** entfernt ihn endgültig. In früheren Antworten bleibt das kurze Zitat stehen.
 

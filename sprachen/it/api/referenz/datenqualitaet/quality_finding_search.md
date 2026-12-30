@@ -27,4 +27,4 @@ Cerca i risultati per filtro, testo libero e ordinamento. Restituisce una pagina
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `record` | query |  | Solo i risultati di questo record: l'id di un contatto, mandato, immobile, edificio, oggetto o contratto. |
 
-**Filtri:** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at]`, `filter[last_found_at]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at][<]`, `filter[first_found_at][>=]`, `filter[last_found_at][<]`, `filter[last_found_at][>=]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

@@ -12,7 +12,7 @@ Legge un ruolo nel team tramite il suo id, con tutti i campi mostrati dall'API.
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | solo REST |
+| Strumento MCP | `master_team_role_read` |
 | Diritto | atrion User |
 | Tipo | lettura |
 | Operazione | `master_team_role.read` versione 1 |

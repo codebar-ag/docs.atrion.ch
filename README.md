@@ -21,7 +21,7 @@ zensical serve -f zensical.lokal.toml     # Deutsch; Englisch: -f zensical.lokal
 python scripts/bauen.py --lokal           # oder alles nach site-lokal/ bauen
 ```
 
-Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, `python scripts/gen_nav.py` ausführen und die Karten auf `index.md` sowie die Links auf Einrichtung und Vorprüfung wieder setzen (stehen im Pull Request, der sie entfernt hat).
+Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, `python scripts/gen_nav.py` ausführen und die Karten auf `index.md` sowie die Links auf Einrichtung und Vorprüfung wieder setzen.
 
 ## Aufbau
 
@@ -32,12 +32,13 @@ Wieder freigeben: den Ordner in `NUR_LOKAL` in `scripts/sprachen.py` streichen, 
 | `docs/<bereich>/…/<modul>.md` | Je atrion-Modul eine App-Seite bei ihrem Bereich (Frontmatter `modul`), Dateiname = technischer Modulname; Übersicht in `docs/entwickler/apps.md` |
 | `docs/api/` | REST-API: `einrichten/` (Anleitungen mit Screenshots), `grundlagen.md`, `referenz/` (erzeugt) |
 | `docs/mcp/` | MCP für KI-Agenten: `einrichten/` (Anleitungen), `mcp-server.md`, `werkzeuge/` (erzeugt, je Bereich eine Seite) |
-| `docs/entwickler/` | `aufbau.md` (atrion und Odoo), `datenmodell.md` (erzeugt), `apps/` |
+| `docs/entwickler/` | `aufbau.md` (atrion und Odoo), `datenmodell.md` (erzeugt), `apps.md` (Übersicht der Module) |
 | `docs/assets/illustration/` | Illustrationen als SVG, eingebettet per `--8<--`, Farben nur über die `ai-*`-Klassen in `atrion.css`. Wie man sie zeichnet: Skill `.claude/skills/atrion-illustration/` |
 | `docs/assets/screenshots/<slug>/` | Screenshots je Seite, erzeugt von `scripts/capture_screenshots.py` |
 | `docs/register.yaml` | Register: Funktion → Seite, Modul, Kontexthilfe-Sichten, Screenshot-Ordner, Vimeo-ID |
 | `scripts/capture_screenshots.py` | Nimmt Screenshots und Videos aus einer laufenden atrion-Instanz auf |
 | `scripts/demo_db.py` | Baut die Demodatenbank auf, sichert ihren Stand und setzt sie vor jedem Lauf zurück |
+| `scripts/ui_texte.py` | Liest die Texte der Oberfläche je Sprache aus dem Odoo-Container; `capture_screenshots.py` findet damit Menüs und Knöpfe |
 | `scripts/upload_vimeo.py` | Lädt geänderte Videos auf Vimeo und bettet sie ein |
 | `scripts/seed_docs_db.py` | Fiktive Demodaten für die Screenshot-Datenbank |
 | `docs/media.lock.json` | Hashes von Eingaben, Screenshots und Videos, Vimeo-IDs |
@@ -107,7 +108,7 @@ python scripts/capture_screenshots.py filtern      # eine Seite gezielt neu
 python scripts/demo_db.py stoppen         # oder entfernen, mit allen Daten
 ```
 
-Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Demoperson heisst `admin`, ihr Passwort und die Schlüssel des Stacks würfelt jeder Rechner selbst (`scripts/geheimnisse.py`, Ablage `.cache/demo-geheimnisse.json`). Fehlt die Datei, hilft `demo_db.py aufbauen`.
+Viewport 1440 × 900, Fullpage, de_CH, helles Design. Passwortfelder, QR-Codes und Geheimnisse werden maskiert. Die Demoperson heisst `admin`, ihr Passwort und die Schlüssel des Stacks würfelt jeder Rechner selbst (`scripts/geheimnisse.py`, Ablage `.demo/geheimnisse.json`). Fehlt die Datei, hilft `demo_db.py aufbauen`.
 
 Der Lauf klickt jede dokumentierte Funktion durch und prüft dabei die App gleich mit: Mit `BEFUNDE=/tmp/befunde.md` schreibt er Fehlermeldungen, JavaScript- und Serverfehler, nicht übersetzte Texte, die Anrede «Sie» und «ß» in eine Liste. Wie man die Liste und die Bilder auswertet, steht im Skill `.claude/skills/atrion-screenshots/SKILL.md`.
 
@@ -145,7 +146,7 @@ Das Capture-Skript nimmt jeden geänderten Ablauf als eigenes Video auf, Anlege-
 <!-- /video -->
 ```
 
-`dnt=1` verhindert Tracking-Cookies von Vimeo. Den Token (Personal Access Token von developer.vimeo.com/apps, Scopes public, private, create, edit, upload, video_files) nur über `VIMEO_TOKEN` übergeben, zum Beispiel aus `odoo.atrion/setups/atrion.env`. Die CI verlangt für jede Vimeo-ID im Register die Einbettung auf der Seite.
+`dnt=1` verhindert Tracking-Cookies von Vimeo. Den Token (Personal Access Token von developer.vimeo.com/apps, Scopes public, private, create, edit, upload, video_files) nur über `VIMEO_TOKEN` übergeben und nie im Repository ablegen. Die CI verlangt für jede Vimeo-ID im Register die Einbettung auf der Seite.
 
 ## Schreibregeln
 

@@ -29,3 +29,4 @@ People with the **atrion Administrator** role. In the audit log they only see th
 - A dry run and a failed call leave no business events, because nothing was saved. The call itself is in the list, a dry run with the addition "(dry run)". With the **Dry run** and **Without dry runs** filters you show only them or hide them.
 - If a change to an OAuth client or a connected app cannot be logged, atrion refuses it.
 - Entries are never deleted.
+- A click on a row opens the call. What it changed and read, and what else happened in the same session, atrion shows only to people with the **Audit: Read** right.

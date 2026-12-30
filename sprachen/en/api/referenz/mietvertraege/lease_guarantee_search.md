@@ -27,4 +27,4 @@ Searches lease guarantees by filter, free text and sort. Returns one page and a 
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `at` | query |  | Key date: only the guarantees that hold on that day. |
 
-**Filters:** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[lease]`, `filter[party]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

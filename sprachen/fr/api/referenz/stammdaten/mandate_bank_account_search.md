@@ -26,4 +26,4 @@ Recherche les comptes bancaires des mandats par filtre, texte libre et tri. Renv
 | `limit` | requête |  | Entrées par page, 200 au maximum. |
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 
-**Filtres :** `filter[confirmed]`, `filter[date_end]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[confirmed]`, `filter[date_end][is_null]`, `filter[date_end][<]`, `filter[date_end][>=]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

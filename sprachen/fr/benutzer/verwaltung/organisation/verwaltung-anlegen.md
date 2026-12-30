@@ -28,4 +28,4 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 - Les imports et l'interface pour programmes ont besoin du **Code**, par exemple pour créer un mandat. Gardez-le court et ne le modifiez plus ensuite. Le numéro de départ se fixe sous **Gérance › Paramètres**.
 - Vous saisissez le nom en allemand, français et italien dans l'onglet **Traductions**.
-- Archivez une gérance qui n'existe plus. Ses mandats la conservent.
+- Archivez une gérance qui n'existe plus. Cela n'est possible que lorsqu'elle ne gère plus aucun mandat ; sinon, atrion nomme les mandats. Un mandat résilié compte jusqu'à son dernier jour. Les mandats terminés conservent leur gérance.

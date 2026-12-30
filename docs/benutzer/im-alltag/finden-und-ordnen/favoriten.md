@@ -12,7 +12,7 @@ Alle, die die Liste sehen dürfen. Es funktioniert in jeder Liste gleich; die Bi
 
 ## Schritte
 
-1. Stelle Suche, Filter und Gruppierung ein. Öffne mit dem Pfeil im Suchfeld das Suchmenü, klicke unter **Favoriten** auf **Save search**, gib einen Namen ein und klicke auf **Speichern**.
+1. Stelle Suche, Filter und Gruppierung ein. Öffne mit dem Pfeil im Suchfeld das Suchmenü, klicke unter **Favoriten** auf **Suche speichern**, gib einen Namen ein und klicke auf **Speichern**.
 
     ![Stelle Suche, Filter und Gruppierung ein](../../../assets/screenshots/favoriten/01-suche-speichern.png)
 

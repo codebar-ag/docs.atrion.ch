@@ -1,7 +1,7 @@
 ---
 modul: atrion_lease_forms
 version: 20.0.1.0.0
-quelle: 4373e9af
+quelle: f191fce9
 description: "L'app Formules de loyer initial d'atrion : sait où la formule officielle est obligatoire, la remplit et la classe avec le bail."
 ---
 

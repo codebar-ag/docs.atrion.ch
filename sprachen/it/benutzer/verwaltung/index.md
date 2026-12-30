@@ -12,6 +12,7 @@ Nell'app **Amministrazione** lavori con i mandati della tua amministrazione, con
 [**Mandati** Trovare, creare, attivare, disdire e archiviare mandati.](mandate/index.md)
 [**Patrimonio immobiliare** Registrare, trovare e gestire immobili, edifici, oggetti e proprietà.](bestand/index.md)
 [**Contratti di locazione** Inserire e attivare i contratti, gestire conduttore e fideiussione.](mietvertraege/index.md)
+[**Contabilità** Riprendere i saldi di apertura di conduttori e proprietari.](buchhaltung/index.md)
 [**Documenti** Aggiungere documenti, ritrovarli ovunque e generarli da modelli.](dokumente/index.md)
 [**Posta in arrivo** Far riconoscere i documenti in arrivo, verificarli e archiviarli.](eingang/index.md)
 [**Contatti e parti** Registrare persone e aziende e vedere chi fa parte di una parte.](kontakte-und-parteien/index.md)

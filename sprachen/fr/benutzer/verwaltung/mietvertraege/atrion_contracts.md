@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 4373e9af
+quelle: f191fce9
 description: "L'app Baux d'atrion : un bail par objet avec son locataire, ses conditions, ses baux liés et ses cautionnements."
 ---
 

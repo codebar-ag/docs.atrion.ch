@@ -8,7 +8,7 @@ description: "atrion API property_end (POST /properties/{id}/end): Termine un im
 
 `POST /api/atrion/v1/properties/{id}/end`
 
-Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son occupation et sa propriété se terminent le même jour ; une fin à venir est seulement enregistrée jusque-là. property.reactivate annule la fin ; l'archivage vient ensuite. Uniquement atrion Administrator.
+Termine un immeuble en brouillon ou actif à un jour donné, avec un motif : son occupation et sa propriété se terminent le même jour ; une fin à venir est seulement enregistrée jusque-là. property.reactivate annule la fin ; l'archivage vient ensuite. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

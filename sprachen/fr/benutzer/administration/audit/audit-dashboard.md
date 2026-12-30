@@ -22,6 +22,7 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 
 ## Remarques
 
-- **Intégrité : Avertissement** avec « Aucun contrôle pour l'instant » signale qu'aucun contrôle d'intégrité n'a encore été effectué. Voir [Contrôler l'intégrité](integritaet-pruefen.md).
+- **Intégrité : Avertissement** avec « Aucun contrôle pour l'instant » signale qu'aucun contrôle d'intégrité n'a encore été effectué. Après le premier contrôle, sa date y figure. Voir [Contrôler l'intégrité](integritaet-pruefen.md).
+- **Taille de l'audit : Pas encore mesurée** s'affiche jusqu'à ce qu'atrion ait mesuré le journal pour la première fois. Il le fait chaque nuit.
 - Le journal ne peut être ni modifié ni supprimé, pas même par l'administration.
 - Un clic sur une tuile ouvre les entrées correspondantes, par exemple les modifications du jour.

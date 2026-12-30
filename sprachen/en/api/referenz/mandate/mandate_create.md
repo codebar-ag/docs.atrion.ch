@@ -30,6 +30,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 |---|---|---|---|
 | `date_end` | date |  | End of management. Given at creation, the mandate starts as terminated: it stays active until then, and a past date makes it archivable right away. Needs termination_reason; only atrion Administrator. Later only through mandate.terminate. |
 | `date_start` | date |  | Start of management; default today. Once the mandate is active it changes only with a reason. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Month whose last day closes the financial year: 1 to 12, as text; default 12. Once the mandate is active it changes only with a reason. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |

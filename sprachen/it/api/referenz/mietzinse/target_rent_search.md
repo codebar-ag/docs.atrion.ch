@@ -27,4 +27,4 @@ Cerca le pigioni teoriche per filtro, testo libero e ordinamento. Restituisce un
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `at` | query |  | Data di riferimento: solo le pigioni teoriche valide in quel giorno, per es. il 1° aprile. |
 
-**Filtri:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start]`, `filter[date_end]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

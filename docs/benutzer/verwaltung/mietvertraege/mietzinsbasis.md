@@ -25,3 +25,4 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Aus der Differenz zwischen effektiv und möglich schreibt atrion den Text des Vorbehalts.
 - Einen Vorbehalt musst du der Mietpartei mitteilen, damit du ihn später geltend machen kannst.
 - atrion rechnet noch keine Mietzinsanpassung daraus.
+- Was der Vertrag zum Index vereinbart, zum Beispiel Schwelle und Monat der Anpassung, steht am Vertrag: [Indexmiete und Verlängerungsoption](mietvertrag-erfassen.md#indexmiete-und-verlangerungsoption).

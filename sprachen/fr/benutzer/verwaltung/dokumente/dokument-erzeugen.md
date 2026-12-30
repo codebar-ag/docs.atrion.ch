@@ -29,5 +29,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Un document généré ne change jamais, même si vous modifiez plus tard le modèle ou les données.
 - Vous ne pouvez choisir que des modèles validés (voir [Modèles de documents](dokumentvorlagen.md)).
 - Une lettre va à l’adresse de correspondance de la partie, sinon à son adresse principale. Si un représentant reçoit le courrier, la fenêtre d’adresse indique « c/o ».
+- Comme bailleur, le document nomme la partie à qui l’immeuble appartient à la **Date** du document, et non au début du bail. Après une vente, une lettre concernant le même bail nomme donc le nouveau propriétaire, dès son premier jour. L’aperçu montre la même chose.
 - Les PDF sont au format d’archivage PDF/A.
 - Par l’interface : `document_generate` et `document_add_signed`.

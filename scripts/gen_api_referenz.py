@@ -132,7 +132,9 @@ SEITEN = [
         "fr": ("Données de base", "Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST."),
         "it": ("Dati di base", "Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura tramite REST.")}),
 ]
-MCP_GESPERRT_AUSSER = {"master_industry", "master_data"}
+MCP_GESPERRT_AUSSER = {"master_industry", "master_data", "master_team_role"}
+# Was einen KI-Provider, sein Modell oder eine Verwendung ändert, gibt es im Produkt nur über REST (atrion_ai, «mcp»: False)
+MCP_NUR_LESEN = {"ai_provider", "ai_model", "ai_use"}
 KOPF = "<!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->\n"
 # Rahmentexte je Sprache
 TEXT = {
@@ -148,7 +150,8 @@ TEXT = {
            "ref_desc": "Vollständige Referenz der atrion REST-API: alle Operationen nach Bereich, erzeugt aus der OpenAPI-Beschreibung.",
            "ref_titel": "API-Referenz",
            "ref_text": "Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als "
-                       "MCP-Werkzeug, ausser den gesperrten Stammdatenlisten und dem Sammelaufruf.",
+                       "MCP-Werkzeug, ausser den gesperrten Stammdatenlisten, dem Sammelaufruf und allem, was KI-Provider, "
+                       "ihre Modelle und Verwendungen ändert.",
            "wz_karte": "{} Werkzeuge.",
            "wz_desc": "MCP-Werkzeuge von atrion für {}: jedes Werkzeug mit Art, Recht und Verweis auf die REST-Operation.",
            "wz_felder": "Die Eingabefelder stehen auf der verlinkten REST-Seite.",
@@ -170,7 +173,8 @@ TEXT = {
            "ref_desc": "Complete reference of the atrion REST API: all operations by area, generated from the OpenAPI description.",
            "ref_titel": "API reference",
            "ref_text": "All operations of the REST API, by area. Every operation is also available as an MCP tool with the "
-                       "same name, except the locked master data lists and the batch call.",
+                       "same name, except the locked master data lists, the batch call and everything that changes AI providers, "
+                       "their models and uses.",
            "wz_karte": "{} tools.",
            "wz_desc": "atrion MCP tools for {}: every tool with type, right and link to the REST operation.",
            "wz_felder": "The input fields are on the linked REST page.",
@@ -192,7 +196,8 @@ TEXT = {
            "ref_desc": "Référence complète de l'API REST d'atrion : toutes les opérations par domaine, générées à partir de la description OpenAPI.",
            "ref_titel": "Référence de l'API",
            "ref_text": "Toutes les opérations de l'API REST, par domaine. Chaque opération existe aussi comme outil MCP sous le "
-                       "même nom, sauf les listes de données de base verrouillées et l'appel groupé.",
+                       "même nom, sauf les listes de données de base verrouillées, l'appel groupé et tout ce qui modifie les "
+                       "fournisseurs d'IA, leurs modèles et leurs utilisations.",
            "wz_karte": "{} outils.",
            "wz_desc": "Outils MCP d'atrion pour {} : chaque outil avec type, droit et lien vers l'opération REST.",
            "wz_felder": "Les champs d'entrée figurent sur la page REST liée.",
@@ -214,7 +219,8 @@ TEXT = {
            "ref_desc": "Riferimento completo dell'API REST di atrion: tutte le operazioni per ambito, generate dalla descrizione OpenAPI.",
            "ref_titel": "Riferimento API",
            "ref_text": "Tutte le operazioni dell'API REST, per ambito. Ogni operazione esiste anche come strumento MCP con lo "
-                       "stesso nome, tranne gli elenchi di dati di base bloccati e la chiamata cumulativa.",
+                       "stesso nome, tranne gli elenchi di dati di base bloccati, la chiamata cumulativa e tutto ciò che modifica i "
+                       "provider di IA, i loro modelli e i loro utilizzi.",
            "wz_karte": "{} strumenti.",
            "wz_desc": "Strumenti MCP di atrion per {}: ogni strumento con tipo, diritto e link all'operazione REST.",
            "wz_felder": "I campi di input si trovano sulla pagina REST collegata.",
@@ -243,7 +249,8 @@ def operationen(spec):
 
 def nur_rest(op):
     tag = op["tags"][0]
-    return op["operationId"] == "batch" or (tag.startswith("master_") and tag not in MCP_GESPERRT_AUSSER)
+    return (op["operationId"] == "batch" or (tag.startswith("master_") and tag not in MCP_GESPERRT_AUSSER)
+            or (tag in MCP_NUR_LESEN and not op["x-atrion-read-only"]))
 
 
 def typ(schema):

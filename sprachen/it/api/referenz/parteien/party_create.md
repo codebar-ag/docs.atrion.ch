@@ -52,6 +52,7 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `notification_channel` | Valore: id o codice (`post`, `email`, `portal`) |  | Come lettere e comunicazioni raggiungono il contatto. |
 | `phone` | string |  | Numero di telefono principale del contatto dell'indirizzo, salvato in E.164; gli altri in communications. |
 | `po_box` | string |  | Numero della casella postale. |
+| `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |
 | `type` | Valore: id o codice (`individual`, `company`, `community`) | sì | Tipo di parte: id o codice di atrion.master.party.type. |

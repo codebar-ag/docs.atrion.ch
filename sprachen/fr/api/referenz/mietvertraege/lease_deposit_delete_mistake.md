@@ -8,7 +8,7 @@ description: "atrion API lease_deposit_delete_mistake (POST /lease_deposits/{id}
 
 `POST /api/atrion/v1/lease_deposits/{id}/delete_mistake`
 
-Supprime définitivement une garantie de loyer saisie par erreur : rien ne renvoie à une garantie de loyer. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement une garantie de loyer saisie par erreur : rien ne renvoie à une garantie de loyer. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

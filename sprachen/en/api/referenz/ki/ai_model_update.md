@@ -12,7 +12,7 @@ Changes fields of an AI model. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_model_update` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_model.update` version 1 |

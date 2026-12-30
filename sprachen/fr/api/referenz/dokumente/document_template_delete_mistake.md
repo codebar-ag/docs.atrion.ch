@@ -8,7 +8,7 @@ description: "atrion API document_template_delete_mistake (POST /document_templa
 
 `POST /api/atrion/v1/document_templates/{id}/delete_mistake`
 
-Supprime définitivement un modèle de document saisi par erreur : seulement s'il n'a jamais été validé. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un modèle de document saisi par erreur : seulement s'il n'a jamais été validé. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

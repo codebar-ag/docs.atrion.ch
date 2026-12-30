@@ -8,7 +8,7 @@ Für jede Änderung sehen, wer wann über welchen Weg welchen Wert wie geändert
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von Anfang an.
+Personen mit dem Recht **Audit: Lesend**. Das Konto der Administration hat es von Anfang an.
 
 ## Schritte
 
@@ -26,4 +26,4 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 - Ein Probelauf über die Schnittstellen trägt den Zusatz «(Probelauf)», zum Beispiel `batch (Probelauf)`, denn er hat nichts gespeichert. Die Filter **Probelauf** und **Ohne Probeläufe** zeigen nur Probeläufe oder blenden sie aus.
 - Ändert jemand einen Datensatz in einem Schritt mehrmals, steht eine Änderung mit dem ersten alten und dem letzten neuen Wert da. Wurde die Änderung durch einen anderen Vorgang ausgelöst, zum Beispiel durch das Anlegen einer Firma, steht dieser unter **Ausgelöst von**.
 - Die Änderungen eines einzelnen Datensatzes siehst du auch direkt in seinem Reiter [Verlauf](../../im-alltag/datensaetze-bearbeiten/verlauf-ansehen.md).
-- Lesezugriffe werden ohne Feldwerte protokolliert. Hat eine Anfrage Datensätze gelesen, nennt ihr Reiter **Angesehen** sie; sonst fehlt der Reiter. Das gilt auch für Programme, die über REST oder MCP lesen: Dort stehen zusätzlich der Client und die Operation. Geheimnisse wie Passwörter speichert das Audit nie.
+- Lesezugriffe werden ohne Feldwerte protokolliert. Hat eine Anfrage Datensätze gelesen, nennt ihr Reiter **Angesehen** sie; sonst fehlt der Reiter. Unter **Methode** steht der Name der Liste, die jemand gelesen hat, zum Beispiel `contact.address_list` für die Adressliste. Das gilt auch für Programme, die über REST oder MCP lesen: Dort stehen zusätzlich der Client und die Operation. Geheimnisse wie Passwörter speichert das Audit nie.

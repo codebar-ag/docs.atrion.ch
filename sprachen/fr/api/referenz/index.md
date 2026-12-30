@@ -5,7 +5,7 @@ description: "Référence complète de l'API REST d'atrion : toutes les opérati
 
 # Référence de l'API
 
-Toutes les opérations de l'API REST, par domaine. Chaque opération existe aussi comme outil MCP sous le même nom, sauf les listes de données de base verrouillées et l'appel groupé.
+Toutes les opérations de l'API REST, par domaine. Chaque opération existe aussi comme outil MCP sous le même nom, sauf les listes de données de base verrouillées, l'appel groupé et tout ce qui modifie les fournisseurs d'IA, leurs modèles et leurs utilisations.
 
 <div class="atrion-karten" markdown>
 [**Mandats** Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate/index.md)

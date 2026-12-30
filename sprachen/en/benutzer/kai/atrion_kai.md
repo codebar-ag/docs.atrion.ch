@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.3.0
-quelle: 4373e9af
+version: 20.0.1.5.0
+quelle: f191fce9
 description: "What Kai can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use Kai over MCP."
 ---
 
@@ -34,16 +34,19 @@ The app is part of every atrion installation, you do not install it separately. 
 
 ## Features
 
+![Kai with the question field, the country and the canton](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Function | Where |
 |---|---|
 | Ask a question and ask further | **Kai › Questions** |
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
+| Look at the records behind a number and open them | click the number in the answer |
 | Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
-| Choose the canton whose rules count | below the question field |
+| Choose the country and canton whose law counts | below the question field |
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
-| Look at sources by kind and topic, or search them | **Kai › Sources** |
+| View the sources as a table, sort, filter and search them | **Kai › Sources** |
 | Write, change, archive and delete house knowledge | **Kai › House knowledge** |
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
@@ -62,15 +65,70 @@ Kai calculates these rents by fixed rules and shows the steps with the official 
 
 It has no fixed rule for several steps of the reference interest rate at once, flat-rate cost increases, the rent for part of a month and the return.
 
+Kai takes the reference interest rate and the consumer price index from the [registers of atrion](../stammdaten/l10n_ch_rent_index.md), never from a text of the knowledge file.
+
+Where it helps, an answer has a table and words in bold. If every figure of the table is in the sources, all have the same unit and none is negative, Kai can also draw it as a line or bar chart. If you copy the answer, the table arrives in Excel as a table.
+
 **House knowledge** says what holds in one management unit only. Every text belongs to a management unit. In the answer Kai names it as **House knowledge**, apart from the law. If a law says something else, the law holds. Do not write personal data into it.
+
+### Records behind a number
+
+When you ask about your own data, Kai shows the records behind the answer. That holds for a count, a list and a sum.
+
+For a count or a list, the first 10 records usually stand right below the answer. **Show all** opens the whole list. For a sum there is a button instead, for example **Show the 24 records**. The list also opens when you click the number in the answer or the name under **Sources**.
+
+- At the top you see what was searched for and, for a sum, the total. The amounts in the list add up to this total.
+- Click a record to open it in atrion.
+- A long list shows 50 entries first. **Show more** loads the next 50.
+- Entries without an amount stand at the top and are marked **No amount**.
+- Rents of leases in draft do not count in a sum. The list says how many there are.
+- For leases it says how many have been given notice and are still running, begin later, have ended or are in draft.
+
+atrion reads the list again each time you open it and checks your access rights. What has been deleted since, or what you may no longer see, is missing, and the list says how many records that is. If a total has changed since the answer, the earlier one is shown too.
+
+Numbers in answers from before this feature have no list. Ask the question again.
 
 ### Canton
 
-Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. All 26 cantons can be chosen, and the choice is stored with the conversation.
+Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. The choice is stored with the conversation.
+
+Below the question field are two tags: the country and the canton. Only Switzerland can be chosen. A click on the canton opens a map with all 26 cantons, a click on the country leads to the same map by way of the country. **Search canton** finds a canton by its name or short form, also without umlauts and in German, French or Italian: "zurich", "GE" and "Ginevra" all work. On the keyboard, the arrow keys move, Enter chooses and Escape closes. The line below the tags says whose law applies.
+
+![Map with the 26 cantons](../../assets/screenshots/atrion_kai/02-kanton.png)
+
+Choose **All of Switzerland, no particular canton** at the top for a general question. Kai then answers by federal law and with sources that hold in all of Switzerland. Where the answer depends on the canton, it says so. It uses the rule of a canton only when the question names a canton, when it compares cantons, or when the property is in one.
 
 If Kai knows the property in question, its canton counts before the chosen one. If the two differ, Kai says so. A canton named in the question also counts before the chosen one.
 
 If an answer rests on a cantonal rule, a sentence says in which canton it holds, and a badge below the answer names the canton. Without a cantonal rule there is no badge. Which cantons Kai knows depends on the knowledge file. If it does not have the rules of a canton, it says so and does not use those of another one.
+
+If your question compares cantons, all the cantons it names count, whatever is chosen below the question field.
+
+### Municipality
+
+Some things are ruled by the municipality, for example in its building regulations. The rule of a municipality holds only there. So Kai uses it only if it knows the municipality: from the property, from your question or from your earlier questions in the same conversation. You cannot choose a municipality on the page.
+
+If Kai does not know the municipality, it asks: "The rule depends on the municipality. Which municipality is it?" Simply answer with the name. If its regulations are missing, Kai says: "Kai does not have the rules of the municipality of … yet." At the moment it only knows municipalities in the canton of Basel-Landschaft, and these only as far as their regulations are in the knowledge file.
+
+### Viewing the sources
+
+**Kai › Sources** shows all sources of the knowledge file in one table: **Kind**, **Title**, **Number**, **Origin**, **Date** and **Status**. The newest is at the top. Click a column title to sort by it.
+
+![List of the sources with type, origin, date and status, here with examples](../../assets/screenshots/atrion_kai/03-quellen.png)
+
+The search field finds words of the title, number, origin, date, topic and author, also without accents. The filters **Kind**, **Origin**, **Status** and **Year** narrow the list further; beside every choice stands the number of sources. What no longer holds is hidden until you switch on **Show historical**.
+
+| Status | Meaning |
+|---|---|
+| **Holds today** | applies today |
+| **Partly outdated** | part of the law has changed since the source was written |
+| **Holds later** | decided, but not yet in force |
+| **Historical** | no longer holds |
+| **Not checked** | the knowledge file does not say whether the source still holds |
+
+A click on a row opens the source with its details and short quotes. If the title differs from the official one, that one is shown as **Official title**.
+
+![A source with its details and passages, here an example](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Earlier law
 
@@ -94,12 +152,15 @@ Programs and AI assistants such as Claude can ask Kai too, over the [REST API](.
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | What it does |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `canton` chooses the canton. |
+| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `country` and `canton` choose the country and the canton. `country` alone means all of Switzerland, `canton` alone works as before. `municipality` names the municipality with its FSO number. |
 | `kai.conversation` | `kai_conversation` | Read one of your own conversations with all its answers |
 | `kai.conversations` | `kai_conversations` | List and search your own conversations |
 | `kai.archive` | `kai_archive` | Archive, with or without the person's feedback |
 | `kai.restore` | `kai_restore` | Bring back from the archive |
 | `kai.retry` | `kai_retry` | Ask the questions again that Kai could not answer |
+| `kai.search` | `kai_search` | Find matching passages with a short quote and the source, without an answer of Kai. Here too, `country`, `canton` and `municipality` choose whose rules count. |
+| `kai.sources` | `kai_sources` | List, search, filter (`art`, `origin`, `status`, `year`) and sort (`sort`, `descending`) the sources. `filters` says what can be chosen. Historical sources are included, except with `"historical": false`. |
+| `kai.source` | `kai_source` | Read one source with its details and short quotes |
 
 A question over REST:
 
@@ -116,7 +177,7 @@ The call waits up to two minutes for the answer. With `"wait": false` it returns
 {"name": "kai_ask", "arguments": {"text": "And for business premises?", "conversation": "<uuid>", "wait": false}}
 ```
 
-The answer names its sources (`sources`) and the cantons of its rules (`cantons`). `blocks` holds the text, with the same marks as on the page: `no_source` for a statement without a source, `unconfirmed` for details that are not in the source.
+The answer names its sources (`sources`) and the cantons of its rules (`cantons`). `blocks` holds the text, with the same marks as on the page: `no_source` for a statement without a source, `unconfirmed` for details that are not in the source. A table (`kind`: `table`) has `columns`, `rows` and, if Kai draws it, `chart`. `bold` names the words in bold. If the rule is that of a municipality, the source names it as `municipality`.
 
 The token acts with the rights and scopes of its person and sees only that person's own conversations. Read-only access can read conversations but cannot ask questions. Here too, only **atrion Administrator** writes house knowledge.
 
@@ -124,11 +185,14 @@ Once a conversation has read documents, e-mails or other texts from outside, Kai
 
 ## Settings
 
+![Configuration of Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
+
 | Setting under **Kai › Configuration** | Meaning |
 |---|---|
 | **Model** | The chat model that writes the answers. You choose from the models of your providers under **AI › Providers** that may receive personal data. |
 | **Ask questions** | **Every atrion User** or **Only atrion Administrators** |
-| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can change it. |
+| **Country** | Only Switzerland can be chosen. |
+| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can set another one or empty the field: then all of Switzerland counts. |
 | **Data of atrion** | Whether Kai looks up data, with the rights of the person who asks. It only reads and changes nothing. |
 | **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
@@ -154,7 +218,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, their canton, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, their country, canton and municipality, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
 **House knowledge** is written, changed and deleted only by **atrion Administrator**. Everybody else gets answers from it, but only if one of their teams works for that management unit. Once you archive a text, Kai no longer uses it, and you can bring it back. **Delete mistake** removes it for good. Earlier answers keep the short quote.
 

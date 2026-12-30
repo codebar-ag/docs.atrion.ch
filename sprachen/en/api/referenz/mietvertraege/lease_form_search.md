@@ -26,4 +26,4 @@ Searches lease forms by filter, free text and sort. Returns one page and a curso
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[language]`, `filter[date_start]`, `filter[date_end]`, `filter[delivery]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[language]`, `filter[date_start]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[delivery]`. Operators as `filter[field][operator]`, several values separated by commas.

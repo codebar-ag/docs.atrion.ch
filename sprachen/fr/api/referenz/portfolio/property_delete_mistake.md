@@ -8,7 +8,7 @@ description: "atrion API property_delete_mistake (POST /properties/{id}/delete_m
 
 `POST /api/atrion/v1/properties/{id}/delete_mistake`
 
-Supprime définitivement un immeuble saisi par erreur : seulement un brouillon sans écritures, avec ses bâtiments, objets, propriétaires et son compte analytique. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un immeuble saisi par erreur : seulement un brouillon sans écritures, avec ses bâtiments, objets, propriétaires et son compte analytique. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

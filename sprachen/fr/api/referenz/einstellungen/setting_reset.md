@@ -8,7 +8,7 @@ description: "atrion API setting_reset (POST /settings/{id}/reset): Rétablit la
 
 `POST /api/atrion/v1/settings/{id}/reset`
 
-Rétablit la valeur par défaut d'un paramètre ou, avec mandate, supprime la valeur propre de ce mandat. Uniquement atrion Administrator.
+Rétablit la valeur par défaut d'un paramètre ou, avec mandate, supprime la valeur propre de ce mandat. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

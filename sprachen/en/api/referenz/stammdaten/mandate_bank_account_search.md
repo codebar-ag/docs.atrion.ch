@@ -26,4 +26,4 @@ Searches mandate bank accounts by filter, free text and sort. Returns one page a
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[confirmed]`, `filter[date_end]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[confirmed]`, `filter[date_end][is_null]`, `filter[date_end][<]`, `filter[date_end][>=]`. Operators as `filter[field][operator]`, several values separated by commas.

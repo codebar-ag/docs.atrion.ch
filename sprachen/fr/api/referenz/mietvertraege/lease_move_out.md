@@ -38,7 +38,8 @@ Enregistre le départ d'un bail résilié : le jour de la restitution et la nouv
 | `new_address.country` | Valeur : id ou code |  | Pays : son id ou son code ISO 3166, p. ex. CH ; par défaut CH. |
 | `new_address.house_number` | string |  | Numéro de maison. |
 | `new_address.house_number_suffix` | string |  | Complément, par exemple a. |
-| `new_address.po_box` | string |  | Case postale. |
-| `new_address.street` | string | oui | Rue. |
+| `new_address.po_box` | string |  | Numéro de la case postale. |
+| `new_address.po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
+| `new_address.street` | string |  | Rue ; elle ne peut manquer qu'avec une case postale. |
 | `new_address.street2` | string |  | Deuxième ligne d'adresse. |
 | `new_address.zip` | string | oui | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

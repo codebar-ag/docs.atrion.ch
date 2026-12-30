@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 4373e9af
+quelle: f191fce9
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the costs and token usage of every AI call."
 ---
 
@@ -37,7 +37,7 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 
 **OCR model.** A model that reads scans and photos, for example Mistral Document AI, goes under **OCR model** on the provider. It is used once you choose the provider for **Read scans and photos** under **AI › Uses**.
 
-**Checking a provider.** Click **Check** on the provider. The **Check** tab says in one sentence what is wrong and what you do; below it, **Answer of the provider** shows what the provider itself wrote, usually in English.
+**Checking a provider.** Click **Check** on the provider. The **Check** tab says in one sentence what is wrong and what you do; below it, **Answer of the provider** shows what the provider itself wrote, usually in English. When you replace or remove the key, atrion clears the result of the last check: check the provider again afterwards.
 
 ![Check tab with the answer of the provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
@@ -63,12 +63,13 @@ Under **AI › Uses** you choose the **Model** from the provider's list once its
 
 For every use you set how much it may take per day at most, for programs and for atrion itself: **Calls per day** (default 1,000; 0 means no calls) and **Tokens per day** (default 20 million), for **Read scans and photos** **Pages per day** instead (default 2,000). For tokens and pages, 0 means no limit. The day in Switzerland counts; once a limit is reached, atrion asks again only the next day. When atrion itself asks, the **Token usage** shows the call with tokens and duration, without question and answer.
 
-If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells three cases apart:
+If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells four cases apart:
 
 | Reason | What is wrong | What you do |
 |---|---|---|
 | **Provider refuses its key** | The provider answers but does not accept the key, for example because it has expired. The provider shows **Key refused**. | Set a new key under **AI › Providers** and check the provider. |
-| **Provider not checked yet** | The provider has never been checked. | Check the provider under **AI › Providers**. |
+| **No key** | The provider has no key. | Set a key under **AI › Providers** and check the provider. |
+| **Provider not checked yet** | The provider has never been checked, or its address or key has changed since. | Check the provider under **AI › Providers**. |
 | **Provider not reachable** | atrion cannot reach the provider. | Check the provider's address under **AI › Providers**. |
 
 If a use has no provider of its own and none works, it shows the reason of the first active provider that may receive its data. **No provider** means that no provider is active. A program such as the atrion Importer gets no answer for a use that is not ready, but the reason and a sentence on what to do in atrion, in its language. Where atrion itself asks, only the provider you chose for this use counts: without one it shows **No provider**, even if other providers are active.
@@ -79,4 +80,4 @@ Under **Management › Settings**, category **AI**, **Days to keep question and 
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage, the costs and the prices with the markup. Only people with administrator rights in Odoo enter prices and close months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it asks its questions through atrion. atrion never hands out or shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage and the costs. They also enter the prices with the markup and close the months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it asks its questions through atrion. atrion never hands out or shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.

@@ -8,7 +8,7 @@ Download data from a list as an Excel or CSV file.
 
 ## Who can do this
 
-Everyone who may see the list. It works the same in every list; the pictures use the user list under **Settings › Users & Companies › Users** as an example.
+Everyone with the role **atrion User** or **atrion Administrator**, for every list they may see. The file only holds what you may also see in atrion. It works the same in every list; the pictures use the user list under **Settings › Users & Companies › Users** as an example.
 
 ## Steps
 
@@ -27,3 +27,5 @@ Everyone who may see the list. It works the same in every list; the pictures use
 ## Notes
 
 - You save a selection of fields as a template with **Select a template**.
+- The [audit](../../administration/audit/audit_trail.md) records every export: who, which list, how many rows and which fields.
+- The [information about a person](../../administration/datenschutz/auskunft-erteilen.md) is not an export of a list. It needs a right of its own.

@@ -27,4 +27,4 @@ Searches target rents by filter, free text and sort. Returns one page and a curs
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `at` | query |  | Key date: only the target rents that hold on that day, e.g. on 1 April. |
 
-**Filters:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start]`, `filter[date_end]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[net]`, `filter[gross]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

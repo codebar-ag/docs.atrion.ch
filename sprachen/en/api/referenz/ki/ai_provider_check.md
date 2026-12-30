@@ -12,7 +12,7 @@ Asks the AI provider for its models (GET <url>/models) and stores status, time a
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_check` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.check` version 1 |

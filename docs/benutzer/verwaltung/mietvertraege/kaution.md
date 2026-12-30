@@ -28,6 +28,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - Es gibt fünf Arten: Barkaution, Kautionskonto, Bankgarantie, Kautionsversicherung und Anteilschein.
 - Den Namen eines Symbols siehst du, wenn du mit der Maus darauf zeigst. Bank oder Versicherung und das Datum der Zahlung blendest du mit dem Symbol rechts im Kopf der Liste ein.
+- Ist eine Kaution übernommen und niemand weiss mehr, wann sie bezahlt wurde, bleibt **Geleistet am** leer. Sie gilt trotzdem als geleistet. Die App [Datenqualität](../../datenqualitaet/index.md) nennt den Vertrag unter **Tag der Kaution**. Findest du den Tag, trägst du ihn an der Kaution mit **Stammdaten ändern** nach. Eine neue Zahlung braucht immer ihren Tag.
 - Bei Wohnräumen sind höchstens drei Monatszinse erlaubt (Art. 257e OR). atrion rechnet mit dem Bruttomietzins und lehnt mehr ab, solange kein Grund erfasst ist.
 - Ist eine Kaution schon höher, zum Beispiel aus einer früheren Vereinbarung oder mit der Liegenschaft übernommen, erfasst du sie, wie sie ist. Liegt der Betrag über dem Höchstbetrag, erscheint im Dialog das Feld **Grund über dem Höchstbetrag**: Nenne dort, warum. Für eine neue Vereinbarung ist das Feld nicht gedacht. Der Grund steht danach an der Kaution und in ihrem Verlauf, und die App [Datenqualität](../../datenqualitaet/index.md) meldet den Vertrag nicht mehr. Ohne Grund steht er dort unter **Höchstbetrag der Kaution**.
 

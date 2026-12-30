@@ -30,6 +30,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `date_start` | date |  | Inizio della gestione; predefinito oggi. Quando il mandato è attivo, cambia solo con un motivo. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Mese il cui ultimo giorno chiude l'esercizio: da 1 a 12, come testo; predefinito 12. Quando il mandato è attivo, cambia solo con un motivo. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |
@@ -61,7 +62,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
 | `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Cambia solo in bozza. |
-| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: date_start, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Conservato solo se uno di essi cambia. |
+| `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Conservato solo se uno di essi cambia. |
 | `teams` | Elenco di Valore: id o codice |  | Team che seguono il mandato, oltre a quelli della sua amministrazione; i loro membri lo vedono. L'elenco completo degli id; uno alla volta: team.attach e team.detach. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `vat_liable` | boolean |  | La contabilità del mandato è iscritta nel registro IVA (con vat_number). |

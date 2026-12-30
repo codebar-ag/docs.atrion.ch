@@ -12,7 +12,7 @@ Archiviert einen KI-Provider. Der Datensatz bleibt gespeichert und lässt sich i
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_archive` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.archive` Version 1 |

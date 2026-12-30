@@ -28,6 +28,7 @@ Remplit le texte de travail d'un modèle, aussi d'un brouillon, ou sa version va
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `date` | date |  | Date du document, par défaut aujourd'hui : il nomme le bailleur de ce jour. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Par défaut : la langue de la partie, du locataire ou du mandat. |
 | `mandate` | uuid |  | Mandat dont il porte l'en-tête ; nécessaire seulement pour un modèle destiné à une partie. |
 | `record` | uuid | oui | Id de l'enregistrement qui le remplit : selon le modèle, un mandat, un immeuble, un objet, un bail ou une partie. |

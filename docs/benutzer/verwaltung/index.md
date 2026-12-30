@@ -12,6 +12,7 @@ In der App **Verwaltung** arbeitest du mit den Mandaten deiner Verwaltung, mit d
 [**Mandate** Mandate finden, anlegen, aktivieren, kündigen und archivieren.](mandate/index.md)
 [**Portfolio** Liegenschaften, Gebäude, Objekte und Eigentum erfassen, finden und pflegen.](bestand/index.md)
 [**Mietverträge** Verträge erfassen und aktivieren, Mietpartei und Bürgschaft führen.](mietvertraege/index.md)
+[**Buchhaltung** Eröffnungssaldi der Mietparteien und Eigentümer übernehmen.](buchhaltung/index.md)
 [**Dokumente** Dokumente hinzufügen, überall wiederfinden und aus Vorlagen erzeugen.](dokumente/index.md)
 [**Eingang** Eingehende Dokumente erkennen lassen, prüfen und ablegen.](eingang/index.md)
 [**Kontakte und Parteien** Personen und Firmen erfassen und sehen, wer zu einer Partei gehört.](kontakte-und-parteien/index.md)

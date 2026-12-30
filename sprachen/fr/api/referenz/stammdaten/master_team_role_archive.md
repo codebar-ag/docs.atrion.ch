@@ -12,7 +12,7 @@ Archive un rôle dans une équipe. L'enregistrement reste stocké et peut être 
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | REST uniquement |
+| Outil MCP | `master_team_role_archive` |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `master_team_role.archive` version 1 |

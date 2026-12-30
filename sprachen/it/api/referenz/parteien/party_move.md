@@ -35,7 +35,8 @@ Trasferisce una parte a un nuovo indirizzo a partire da una data. Il vecchio ind
 | `date` | date |  | Giorno del trasloco; predefinito oggi. Il vecchio indirizzo principale termina il giorno prima. |
 | `house_number` | string |  | Numero civico. |
 | `house_number_suffix` | string |  | Complemento, per esempio a. |
-| `po_box` | string |  | Casella postale. |
-| `street` | string | sì | Via. |
+| `po_box` | string |  | Numero della casella postale. |
+| `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
+| `street` | string |  | Via; può mancare solo con una casella postale. |
 | `street2` | string |  | Seconda riga dell'indirizzo. |
 | `zip` | string | sì | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

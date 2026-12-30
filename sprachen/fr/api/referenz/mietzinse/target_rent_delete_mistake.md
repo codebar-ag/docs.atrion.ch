@@ -8,7 +8,7 @@ description: "atrion API target_rent_delete_mistake (POST /target_rents/{id}/del
 
 `POST /api/atrion/v1/target_rents/{id}/delete_mistake`
 
-Supprime définitivement un loyer théorique saisi par erreur : rien ne renvoie à un loyer théorique. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un loyer théorique saisi par erreur : rien ne renvoie à un loyer théorique. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

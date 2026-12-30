@@ -12,7 +12,7 @@ Crea un provider di IA. Con dry_run verifica soltanto e restituisce tutti gli er
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_provider_create` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_provider.create` versione 1 |

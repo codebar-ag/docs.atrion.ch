@@ -12,7 +12,7 @@ Crea un ruolo nel team. Con dry_run verifica soltanto e restituisce tutti gli er
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | solo REST |
+| Strumento MCP | `master_team_role_create` |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `master_team_role.create` versione 1 |

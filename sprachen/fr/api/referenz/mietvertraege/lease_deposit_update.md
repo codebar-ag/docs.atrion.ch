@@ -33,7 +33,7 @@ Modifie des champs de la garantie de loyer. Les champs omis restent inchangés.
 | `amount_agreed` | number |  | Montant convenu en CHF, supérieur à 0. Pour un logement, toutes les garanties non encore libérées font ensemble au plus trois loyers bruts des baux couverts (art. 257e al. 2 CO) ; davantage est refusé sans over_limit_reason. Les parts sociales ne comptent pas. |
 | `amount_paid` | number |  | Montant fourni jusqu'ici en CHF, au plus le montant convenu. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `covered_leases` | Liste de Valeur : id ou code |  | Baux liés à celui-ci que la garantie couvre aussi, p. ex. celui de la place de parc : leurs ids. |
-| `date_paid` | date |  | Jour du dernier paiement ou de la garantie. Saisir un nouveau paiement avec lease_deposit.pay. |
+| `date_paid` | date |  | Jour du dernier paiement ou de la garantie ; null si amount_paid a été fourni un jour que personne ne connaît, p. ex. pour une garantie reprise. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |

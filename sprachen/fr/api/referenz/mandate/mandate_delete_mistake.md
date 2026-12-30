@@ -8,7 +8,7 @@ description: "atrion API mandate_delete_mistake (POST /mandates/{id}/delete_mist
 
 `POST /api/atrion/v1/mandates/{id}/delete_mistake`
 
-Supprime définitivement un mandat saisi par erreur : seulement un brouillon sans immeubles ni documents ; sa société reste, archivée. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un mandat saisi par erreur : seulement un brouillon sans immeubles ni documents ; sa société reste, archivée. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

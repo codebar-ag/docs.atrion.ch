@@ -12,7 +12,7 @@ Recherche les rôles dans une équipe par filtre, texte libre et tri. Renvoie un
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | REST uniquement |
+| Outil MCP | `master_team_role_search` |
 | Droit | atrion User |
 | Type | lecture |
 | Opération | `master_team_role.search` version 1 |

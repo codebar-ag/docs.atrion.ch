@@ -32,6 +32,6 @@ Lo specchietto locativo in un giorno di riferimento: ogni oggetto con conduttore
 | `limit` | integer |  | Voci per pagina, al massimo 200. |
 | `mandate` | uuid |  | Solo gli oggetti di questo mandato. |
 | `property` | uuid |  | Solo gli oggetti di questo immobile. |
-| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Solo gli oggetti con questo stato nel giorno di riferimento. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied`, `own_use` |  | Solo gli oggetti con questo stato nel giorno di riferimento. |
 | `text` | string |  | Solo gli oggetti il cui numero o conduttore contiene questo testo, per es. 12/101. |
 | `unit` | uuid |  | Solo questo oggetto. |

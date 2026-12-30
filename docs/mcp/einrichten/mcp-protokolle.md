@@ -29,3 +29,4 @@ Personen mit der Rolle **atrion Administrator**. Sie sehen im Audit-Protokoll nu
 - Ein Probelauf und ein fehlgeschlagener Aufruf hinterlassen keine Geschäftsereignisse, denn es wurde nichts gespeichert. Der Aufruf selbst steht in der Liste, ein Probelauf mit dem Zusatz «(Probelauf)». Mit den Filtern **Probelauf** und **Ohne Probeläufe** zeigst du nur sie oder blendest sie aus.
 - Lässt sich eine Änderung an einem OAuth-Client oder einer verbundenen App nicht protokollieren, lehnt atrion sie ab.
 - Einträge werden nie gelöscht.
+- Ein Klick auf eine Zeile öffnet den Aufruf. Was er geändert und gelesen hat und was sonst in derselben Sitzung geschah, zeigt atrion nur Personen mit dem Recht **Audit: Lesend**.

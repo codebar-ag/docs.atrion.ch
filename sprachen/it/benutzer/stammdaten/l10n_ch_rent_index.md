@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Tasso di riferimento e indice dei prezzi al consumo in atrion: le cifre ufficiali per le pigioni svizzere, con promemoria e aggiornamento."
 ---
 
@@ -23,13 +23,13 @@ Viene installata automaticamente con [atrion](../verwaltung/atrion.md). I tassi 
 
 ![Elenco dei tassi di riferimento](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**. Se cambia, registra con **Nuovo** il tasso e **Valido dal**.
+Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**; solo lui vede questo pulsante. Se il tasso cambia, lo registra **atrion Administrator** o l'amministratore delle impostazioni con **Nuovo**: il tasso e **Valido dal**, al più tardi domani, perché un tasso vale dal giorno dopo la sua pubblicazione. Così è evaso anche il promemoria.
 
 **Dati di base › Registri › Indice dei prezzi al consumo** mostra l'indice per mese e base. Confronta solo valori della stessa base; atrion non converte.
 
 ![Elenco dell'indice dei prezzi al consumo](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 
-Un amministratore delle impostazioni corregge un valore errato nella voce. Un aggiornamento non lo sovrascrive, e la correzione è nell'[audit](../administration/audit/audit_trail.md). Le voci vengono archiviate, mai eliminate.
+Se manca un mese, per esempio perché il server non raggiunge l'UST, lo registra **atrion Administrator** o un amministratore delle impostazioni con **Nuovo**. È possibile solo per un mese già iniziato. Un valore errato lo correggono nella voce. Un aggiornamento non lo sovrascrive, e la correzione è nell'[audit](../administration/audit/audit_trail.md). Le voci vengono archiviate, mai eliminate.
 
 I programmi collegati e gli assistenti IA leggono le due serie tramite l'[API di atrion](../../api/index.md) e [MCP](../../mcp/index.md); `rent_index_lookup` indica per un giorno il tasso in vigore e l'ultimo indice.
 
@@ -42,4 +42,5 @@ In **Impostazioni › Registri svizzeri**, blocco degli indici delle pigioni, sc
 | Ruolo | Può |
 |---|---|
 | **atrion User** | consultare i due elenchi |
-| **Amministratore delle impostazioni** | inoltre registrare, confermare e correggere valori, avviare l'aggiornamento e modificare le impostazioni |
+| **atrion Administrator** | inoltre registrare, correggere e archiviare valori a mano |
+| **Amministratore delle impostazioni** | consultare i due elenchi nell'app **Registri svizzeri**, registrare, correggere e archiviare valori, confermare il tasso di riferimento con **Confermare invariato**, avviare l'aggiornamento e modificare le impostazioni |

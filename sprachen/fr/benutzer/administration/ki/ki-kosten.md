@@ -8,7 +8,7 @@ atrion montre ce que coûte l'IA : le prix du fournisseur, la majoration et le t
 
 ## Qui peut le faire
 
-Les personnes ayant le rôle **atrion Administrator** voient les coûts, les prix et les justificatifs mensuels. Seules les personnes ayant les droits d'administration dans Odoo (**Paramètres**) saisissent les prix et clôturent les mois.
+Les personnes ayant le rôle **atrion Administrator** voient les coûts, les prix et les justificatifs mensuels, saisissent les prix, calculent les coûts manquants et clôturent les mois. Les droits d'administration dans Odoo ne suffisent pas à eux seuls.
 
 ## Étapes
 

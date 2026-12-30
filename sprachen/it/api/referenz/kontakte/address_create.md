@@ -43,6 +43,7 @@ Crea un indirizzo. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
 | `name` | string |  | Nome del destinatario se diverso. |
 | `po_box` | string |  | Numero della casella postale. |
+| `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `reported_date` | date |  | Quando è stato comunicato il cambiamento d'indirizzo. |
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |

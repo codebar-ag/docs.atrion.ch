@@ -67,6 +67,7 @@ Changes fields of a contact. Fields left out stay as they are.
 | `phone` | string |  | Main phone number, stored as E.164 (by the country of the contact); further ones in communications. |
 | `place_of_origin` | string |  | Of Swiss citizens; several separated by commas, the canton of origin belongs to the first. |
 | `po_box` | string |  | Number of the PO box. |
+| `po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
 | `residence_permit` | Value: id or code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Residence permit |
 | `residence_permit_until` | date |  | Residence permit until |
 | `search_key` | string |  | Short name to find the contact quickly. |
