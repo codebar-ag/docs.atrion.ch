@@ -34,6 +34,8 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 
 ## Funzioni
 
+![Kai con il campo della domanda, il paese e il cantone](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Funzione | Dove |
 |---|---|
 | Fare una domanda e continuare | **Kai › Domande** |
@@ -74,6 +76,8 @@ Alcune regole cambiano da un cantone all'altro, per esempio la distanza di una s
 
 Sotto il campo della domanda ci sono due etichette: il paese e il cantone. Si può scegliere solo la Svizzera. Un clic sul cantone apre una mappa con tutti i 26 cantoni, un clic sul paese porta alla stessa mappa passando dal paese. **Cerca cantone** trova un cantone per nome o sigla, anche senza accenti e in tedesco o francese: «zurich», «GE» e «Genève» funzionano tutti. Con la tastiera ti sposti con le frecce, Invio sceglie, Esc chiude. La riga sotto le etichette dice quale diritto vale.
 
+![Mappa dei 26 cantoni](../../assets/screenshots/atrion_kai/02-kanton.png)
+
 Scegli in cima **Tutta la Svizzera, nessun cantone in particolare** per una domanda generale. Kai risponde allora secondo il diritto federale e con fonti che valgono in tutta la Svizzera. Se la risposta dipende dal cantone, lo dice. Usa la regola di un cantone solo se la domanda nomina un cantone, se confronta dei cantoni o se l'immobile si trova in un cantone.
 
 Se Kai conosce l'immobile in questione, il suo cantone conta prima di quello scelto. Se i due sono diversi, Kai lo dice. Anche un cantone nominato nella domanda conta prima di quello scelto.
@@ -92,6 +96,8 @@ Se Kai non conosce il comune, chiede: «La regola dipende dal comune. Di quale c
 
 **Kai › Fonti** mostra tutte le fonti del file delle conoscenze in una tabella: **Tipo**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare.
 
+![Elenco delle fonti con tipo, origine, data e stato, qui con esempi](../../assets/screenshots/atrion_kai/03-quellen.png)
+
 Il campo di ricerca trova parole del titolo, del numero, dell'origine, della data, del tema e dell'autore, anche senza accenti. I filtri **Tipo**, **Origine**, **Stato** e **Anno** restringono l'elenco; accanto a ogni scelta c'è il numero di fonti. Ciò che non vale più è nascosto finché non attivi **Mostra le fonti storiche**.
 
 | Stato | Significato |
@@ -103,6 +109,8 @@ Il campo di ricerca trova parole del titolo, del numero, dell'origine, della dat
 | **Non verificato** | il file delle conoscenze non dice se la fonte vale ancora |
 
 Un clic su una riga apre la fonte con i suoi dati e brevi citazioni. Se il titolo è diverso da quello ufficiale, questo compare come **Titolo ufficiale**.
+
+![Una fonte con i suoi dati e i suoi passaggi, qui un esempio](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Diritto anteriore
 
@@ -158,6 +166,8 @@ Il token agisce con i diritti e gli scope della sua persona e vede solo le conve
 Quando una conversazione ha letto documenti, e-mail o altri testi esterni, Kai non cerca più in internet per le domande poste da programmi.
 
 ## Impostazioni
+
+![Configurazione di Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
 
 | Impostazione sotto **Kai › Configurazione** | Significato |
 |---|---|

@@ -34,6 +34,8 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 
 ## Fonctions
 
+![Kai avec le champ de la question, le pays et le canton](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Fonction | Où |
 |---|---|
 | Poser une question et la suivante | **Kai › Questions** |
@@ -74,6 +76,8 @@ Certaines règles changent d'un canton à l'autre, par exemple la distance d'une
 
 Sous le champ de la question se trouvent deux étiquettes : le pays et le canton. Seule la Suisse est au choix. Un clic sur le canton ouvre une carte des 26 cantons, un clic sur le pays mène à la même carte en passant par le pays. **Chercher un canton** trouve un canton par son nom ou son abréviation, aussi sans accents et en allemand ou en italien : « geneve », « GE » et « Ginevra » fonctionnent tous. Au clavier, les flèches déplacent la sélection, Entrée choisit et Échap ferme. La ligne sous les étiquettes indique quel droit s'applique.
 
+![Carte des 26 cantons](../../assets/screenshots/atrion_kai/02-kanton.png)
+
 Choisissez tout en haut **Toute la Suisse, aucun canton en particulier** pour une question générale. Kai répond alors selon le droit fédéral et avec des sources qui valent dans toute la Suisse. Si la réponse dépend du canton, il le dit. Il n'utilise la règle d'un canton que si la question nomme un canton, si elle compare des cantons ou si l'immeuble se trouve dans un canton.
 
 Si Kai connaît l'immeuble concerné, son canton compte avant celui qui est choisi. Si les deux diffèrent, Kai le dit. Un canton nommé dans la question compte aussi avant celui qui est choisi.
@@ -92,6 +96,8 @@ Si Kai ne connaît pas la commune, il demande : « La règle dépend de la commu
 
 **Kai › Sources** montre toutes les sources du fichier de connaissances dans un tableau : **Type**, **Titre**, **Numéro**, **Origine**, **Date** et **Statut**. La plus récente est en haut. Cliquez sur un titre de colonne pour trier.
 
+![Liste des sources avec le type, l'origine, la date et le statut, ici avec des exemples](../../assets/screenshots/atrion_kai/03-quellen.png)
+
 Le champ de recherche trouve des mots du titre, du numéro, de l'origine, de la date, du thème et de l'auteur, aussi sans accents. Les filtres **Type**, **Origine**, **Statut** et **Année** affinent la liste ; à côté de chaque choix figure le nombre de sources. Ce qui ne vaut plus est masqué jusqu'à ce que vous activiez **Afficher l'historique**.
 
 | Statut | Signification |
@@ -103,6 +109,8 @@ Le champ de recherche trouve des mots du titre, du numéro, de l'origine, de la 
 | **Non vérifié** | le fichier de connaissances ne dit pas si la source vaut encore |
 
 Un clic sur une ligne ouvre la source avec ses indications et de courtes citations. Si le titre diffère du titre officiel, celui-ci figure comme **Titre officiel**.
+
+![Une source avec ses indications et ses passages, ici un exemple](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Droit antérieur
 
@@ -158,6 +166,8 @@ Le jeton agit avec les droits et les scopes de sa personne et ne voit que les co
 Dès qu'une conversation a lu des documents, des e-mails ou d'autres textes externes, Kai ne cherche plus sur internet pour les questions posées par des programmes.
 
 ## Paramètres
+
+![Configuration de Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
 
 | Paramètre sous **Kai › Configuration** | Signification |
 |---|---|

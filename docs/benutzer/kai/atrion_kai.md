@@ -34,6 +34,8 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 
 ## Funktionen
 
+![Kai mit dem Fragefeld, dem Land und dem Kanton](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Funktion | Wo |
 |---|---|
 | Frage stellen und weiterfragen | **Kai › Fragen** |
@@ -74,6 +76,8 @@ Manche Regeln sind in jedem Kanton anders, zum Beispiel der Grenzabstand einer H
 
 Unter dem Fragefeld stehen zwei Marken: das Land und der Kanton. Zur Wahl steht nur die Schweiz. Ein Klick auf den Kanton öffnet eine Karte mit allen 26 Kantonen, ein Klick auf das Land führt über das Land zur gleichen Karte. Mit **Kanton suchen** findest du einen Kanton über den Namen oder das Kürzel, auch ohne Umlaute und auf Französisch oder Italienisch: «zurich», «GE» und «Ginevra» gehen alle. Mit der Tastatur bewegst du dich mit den Pfeiltasten, die Eingabetaste wählt, Escape schliesst. Unter den Marken steht, welches Recht gilt.
 
+![Karte mit den 26 Kantonen](../../assets/screenshots/atrion_kai/02-kanton.png)
+
 Wähle zuoberst **Ganze Schweiz, kein bestimmter Kanton** für eine allgemeine Frage. Kai antwortet dann nach Bundesrecht und mit Quellen, die in der ganzen Schweiz gelten. Kommt es auf den Kanton an, sagt er das. Die Regel eines Kantons nimmt er nur dazu, wenn die Frage einen Kanton nennt, wenn sie Kantone vergleicht oder wenn die Liegenschaft in einem Kanton liegt.
 
 Kennt Kai die Liegenschaft, um die es geht, zählt ihr Kanton vor dem gewählten. Weichen die beiden voneinander ab, sagt Kai das. Auch ein Kanton, der in der Frage steht, zählt vor dem gewählten.
@@ -92,6 +96,8 @@ Weiss Kai die Gemeinde nicht, fragt er: «Die Regel hängt von der Gemeinde ab. 
 
 **Kai › Quellen** zeigt alle Quellen der Wissensdatei in einer Tabelle: **Art**, **Titel**, **Nummer**, **Herkunft**, **Datum** und **Status**. Zuoberst steht die neuste. Klicke auf einen Spaltentitel, um danach zu sortieren.
 
+![Liste der Quellen mit Art, Herkunft, Datum und Status, hier mit Beispielen](../../assets/screenshots/atrion_kai/03-quellen.png)
+
 Das Suchfeld findet Wörter aus Titel, Nummer, Herkunft, Datum, Thema und Autor, auch ohne Akzente. Mit den Filtern **Art**, **Herkunft**, **Status** und **Jahr** grenzt du weiter ein; neben jeder Auswahl steht die Anzahl Quellen. Was nicht mehr gilt, ist ausgeblendet, bis du **Historisches anzeigen** einschaltest.
 
 | Status | Bedeutung |
@@ -103,6 +109,8 @@ Das Suchfeld findet Wörter aus Titel, Nummer, Herkunft, Datum, Thema und Autor,
 | **Nicht geprüft** | die Wissensdatei sagt nicht, ob die Quelle noch gilt |
 
 Ein Klick auf eine Zeile öffnet die Quelle mit ihren Angaben und kurzen Zitaten. Weicht der Titel vom amtlichen ab, steht dieser als **Amtlicher Titel** dabei.
+
+![Eine Quelle mit ihren Angaben und Stellen, hier ein Beispiel](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Früheres Recht
 
@@ -158,6 +166,8 @@ Das Token handelt mit den Rechten und Scopes seiner Person und sieht nur ihre ei
 Hat ein Gespräch Dokumente, E-Mails oder andere fremde Texte gelesen, sucht Kai für Fragen von Programmen nicht mehr im Internet.
 
 ## Einstellungen
+
+![Konfiguration von Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
 
 | Einstellung unter **Kai › Konfiguration** | Bedeutung |
 |---|---|

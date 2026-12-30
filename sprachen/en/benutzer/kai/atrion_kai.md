@@ -34,6 +34,8 @@ The app is part of every atrion installation, you do not install it separately. 
 
 ## Features
 
+![Kai with the question field, the country and the canton](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Function | Where |
 |---|---|
 | Ask a question and ask further | **Kai › Questions** |
@@ -74,6 +76,8 @@ Some rules differ from canton to canton, for example how far a hedge must be fro
 
 Below the question field are two tags: the country and the canton. Only Switzerland can be chosen. A click on the canton opens a map with all 26 cantons, a click on the country leads to the same map by way of the country. **Search canton** finds a canton by its name or short form, also without umlauts and in German, French or Italian: "zurich", "GE" and "Ginevra" all work. On the keyboard, the arrow keys move, Enter chooses and Escape closes. The line below the tags says whose law applies.
 
+![Map with the 26 cantons](../../assets/screenshots/atrion_kai/02-kanton.png)
+
 Choose **All of Switzerland, no particular canton** at the top for a general question. Kai then answers by federal law and with sources that hold in all of Switzerland. Where the answer depends on the canton, it says so. It uses the rule of a canton only when the question names a canton, when it compares cantons, or when the property is in one.
 
 If Kai knows the property in question, its canton counts before the chosen one. If the two differ, Kai says so. A canton named in the question also counts before the chosen one.
@@ -92,6 +96,8 @@ If Kai does not know the municipality, it asks: "The rule depends on the municip
 
 **Kai › Sources** shows all sources of the knowledge file in one table: **Kind**, **Title**, **Number**, **Origin**, **Date** and **Status**. The newest is at the top. Click a column title to sort by it.
 
+![List of the sources with type, origin, date and status, here with examples](../../assets/screenshots/atrion_kai/03-quellen.png)
+
 The search field finds words of the title, number, origin, date, topic and author, also without accents. The filters **Kind**, **Origin**, **Status** and **Year** narrow the list further; beside every choice stands the number of sources. What no longer holds is hidden until you switch on **Show historical**.
 
 | Status | Meaning |
@@ -103,6 +109,8 @@ The search field finds words of the title, number, origin, date, topic and autho
 | **Not checked** | the knowledge file does not say whether the source still holds |
 
 A click on a row opens the source with its details and short quotes. If the title differs from the official one, that one is shown as **Official title**.
+
+![A source with its details and passages, here an example](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Earlier law
 
@@ -158,6 +166,8 @@ The token acts with the rights and scopes of its person and sees only that perso
 Once a conversation has read documents, e-mails or other texts from outside, Kai no longer searches the internet for questions asked by programs.
 
 ## Settings
+
+![Configuration of Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
 
 | Setting under **Kai › Configuration** | Meaning |
 |---|---|

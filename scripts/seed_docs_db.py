@@ -395,11 +395,11 @@ if "atrion.kai" in env:
     ki_tests.AiData = object
     sys.modules.update({"odoo.addons.atrion_kai.tests": kai_tests, "odoo.addons.atrion_ai.tests": types.ModuleType("odoo.addons.atrion_ai.tests"),
                         "odoo.addons.atrion_ai.tests.common": ki_tests})
-    from odoo.addons.atrion_kai.tests.common import AUTHORITY, NAMES, knowledge_file
+    from odoo.addons.atrion_kai.tests.common import NAMES, knowledge_file
 
     kai = env["atrion.kai"]._atrion_kai()
     kai._atrion_drop_parts()
-    kai._atrion_add_part(knowledge_file(os.environ["ATRION_KAI_KEY"], NAMES + AUTHORITY))
+    kai._atrion_add_part(knowledge_file(os.environ["ATRION_KAI_KEY"], NAMES))
     kai._atrion_replace()
     kai._atrion_confirm_file()
     kai._atrion_use().provider_id = env["atrion.ai.provider"].search([("name", "=", "KI-Provider Beispiel")], limit=1)
