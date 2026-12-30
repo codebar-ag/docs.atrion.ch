@@ -16,13 +16,15 @@ How high may a deposit be? Which deadline applies to a notice of defects? Kai an
 | Where | What |
 |---|---|
 | **Knowledge file** | laws, rulings, publications of the authorities, textbooks and specialist articles |
+| **House knowledge** | what holds in one management unit, for example its house rules or its usual answers |
 | **Data of atrion** | mandates, properties, units, leases, tenants and deadlines that you may see yourself |
 | **Documents** | the text of documents, for example of a PDF in the file of a property |
 | **Inbox and e-mails** | what came in, with its e-mail |
 | **Accounting** | invoices, payments, open items and account balances |
-| **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms |
+| **Documentation of atrion** | how something works in atrion, with the link to the page |
+| **Internet** | when the rest is not enough, for example for current interest rates or cantonal forms: first on the sites of the Confederation, cantons, courts and cities, then everywhere |
 
-Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so.
+Every statement carries the numbers of its sources. A source from the internet is marked **Internet**. If Kai finds nothing, it says so. If a statement is followed by **Without a source** or **Calculated or not in the source** with a date, a number or an article, atrion could not confirm it: check it yourself. This mostly concerns time limits that Kai calculates from a date. atrion recalculates an amount that follows in one step from confirmed numbers, and does not mark it. atrion does not compare whole numbers below 100, such as “30 days”, because laws often write them as words.
 
 Newer and binding sources count more than older ones. If the law has changed since a source was written, Kai says so. Kai does not replace legal advice: check important points in the source.
 
@@ -37,18 +39,88 @@ The app is part of every atrion installation, you do not install it separately. 
 | Ask a question and ask further | **Kai › Questions** |
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
-| Copy an answer or mark it as **Helpful** or **Not right** | below the answer |
+| Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
+| Choose the canton whose rules count | below the question field |
+| Copy an answer | below the answer |
+| Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
+| Write, change, archive and delete house knowledge | **Kai › House knowledge** |
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
 
 Every question has a short title and a number, for example **#2 Höhe der Kaution**.
 
+If you open Kai with **Ask Kai** in a form, it knows what you mean: “How high is the deposit?” is then about this lease.
+
+Kai also counts and adds up, for example vacant units per property or rents per mandate. If you ask, it tells you what changed on a record, which comments and e-mails are there and which tasks are open. For comments and e-mails, **Inbox and e-mails** must be switched on as well.
+
+Kai calculates these rents by fixed rules and shows the steps with the official source:
+
+- a change of the reference interest rate by one step of 0.25 percentage points, as long as it is below 5 percent
+- the part of inflation that may be passed on to the rent
+- the rent of an index-linked lease
+
+It has no fixed rule for several steps of the reference interest rate at once, flat-rate cost increases, the rent for part of a month and the return.
+
+**House knowledge** says what holds in one management unit only. Every text belongs to a management unit. In the answer Kai names it as **House knowledge**, apart from the law. If a law says something else, the law holds. Do not write personal data into it.
+
+### Canton
+
+Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. All 26 cantons can be chosen, and the choice is stored with the conversation.
+
+If Kai knows the property in question, its canton counts before the chosen one. If the two differ, Kai says so. A canton named in the question also counts before the chosen one.
+
+If an answer rests on a cantonal rule, a sentence says in which canton it holds, and a badge below the answer names the canton. Without a cantonal rule there is no badge. Which cantons Kai knows depends on the knowledge file. If it does not have the rules of a canton, it says so and does not use those of another one.
+
+### Earlier law
+
+If you ask about today, Kai answers with what applies today. If you ask about the past, for example "What applied to a rent increase in 2019?", it also uses old versions. It first says what applies today, and then what applied at the time.
+
+An old source is marked **Historical, no longer valid**, with a reference to the source that replaced it. If a rule has been decided but only applies later, it is marked **Not yet in force**. This changes by itself on the day the rule comes into force. Which old versions Kai knows depends on the knowledge file.
+
+### Asking further and archiving
+
+Within a conversation Kai still knows which records it was about: ask about a lease and simply go on, for example “And who lives there?”. Kai looks at them again for this, with your rights.
+
+When you archive a conversation that Kai answered, it asks you how it was. **Archive without feedback** always works. If you archive it again later, your feedback stays. Click the chosen rating once more and archive, and it is gone.
+
 Kai answers in the background, up to two questions at the same time. If other questions come before yours, it waits a moment. You can leave the page: the question stays, and the answer is there when you come back. If atrion cannot be reached for a moment, for example during a restart, the page keeps waiting and shows the answer as soon as it is there. If no answer comes, the reason stands below the question, with the button **Ask again**.
 
 Kai shows short quotes of a source, never the whole document. If it is published on the web, a link leads to the original.
 
-AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with the same sources.
+### Kai over REST and MCP
+
+Programs and AI assistants such as Claude can ask Kai too, over the [REST API](../../api/grundlagen.md) or over [MCP](../../mcp/index.md), with the same sources:
+
+| REST: `POST /api/atrion/v1/op/…` | MCP | What it does |
+|---|---|---|
+| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `canton` chooses the canton. |
+| `kai.conversation` | `kai_conversation` | Read one of your own conversations with all its answers |
+| `kai.conversations` | `kai_conversations` | List and search your own conversations |
+| `kai.archive` | `kai_archive` | Archive, with or without the person's feedback |
+| `kai.restore` | `kai_restore` | Bring back from the archive |
+| `kai.retry` | `kai_retry` | Ask the questions again that Kai could not answer |
+
+A question over REST:
+
+```bash
+curl https://kunde.atrion.ch/api/atrion/v1/op/kai.ask \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "How high may the deposit be?", "about": {"resource": "lease", "id": "<uuid>"}, "canton": "ZH"}'
+```
+
+The call waits up to two minutes for the answer. With `"wait": false` it returns at once, and `kai.conversation` reads the answer later. Asking further over MCP, without waiting:
+
+```json
+{"name": "kai_ask", "arguments": {"text": "And for business premises?", "conversation": "<uuid>", "wait": false}}
+```
+
+The answer names its sources (`sources`) and the cantons of its rules (`cantons`). `blocks` holds the text, with the same marks as on the page: `no_source` for a statement without a source, `unconfirmed` for details that are not in the source.
+
+The token acts with the rights and scopes of its person and sees only that person's own conversations. Read-only access can read conversations but cannot ask questions. Here too, only **atrion Administrator** writes house knowledge.
+
+Once a conversation has read documents, e-mails or other texts from outside, Kai no longer searches the internet for questions asked by programs.
 
 ## Settings
 
@@ -56,11 +128,13 @@ AI assistants such as Claude can ask Kai over [MCP](../../mcp/index.md), with th
 |---|---|
 | **Model** | The chat model that writes the answers. You choose from the models of your providers under **AI › Providers** that may receive personal data. |
 | **Ask questions** | **Every atrion User** or **Only atrion Administrators** |
+| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can change it. |
 | **Data of atrion** | Whether Kai looks up data, with the rights of the person who asks. It only reads and changes nothing. |
 | **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |
 | **Accounting** | Whether Kai reads the accounting, for people with a role in the accounting of Odoo |
-| **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search. |
+| **Internet** | Whether Kai searches the internet. This works with OpenAI and Azure Foundry. The provider charges for every search, and a question may need two. |
+| **Sort passages with the model** | Whether the model sorts the 30 best passages of the first search before Kai reads the best 10. This is one more call to the provider for every question, it costs money and takes up to 8 seconds. Off at the start. |
 | **Kai over MCP** | Whether AI assistants may ask Kai |
 | **Replace knowledge.sqlite** | Loads a new knowledge file. Kai answers from it at once, and the previous one is kept until you confirm the new one. atrion first checks the whole file and tries a search in it. If that does not work, nothing changes. |
 | **Confirm the new file**, **Back to the previous file** | Appear after loading. Confirming deletes the previous file, going back deletes the new one. Both apply only to the file you see: if somebody loaded another one meanwhile, reload the page and look again. |
@@ -80,10 +154,12 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Access rights
 
-Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, whether they are archived and the rating of an answer can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
+Everyone who works in atrion may ask, unless you limit it to the administrators. In Kai you see only your own questions. Only their title, their canton, whether they are archived and your feedback can be changed, also over the interfaces of Odoo. Everything else is written by Kai alone. Only **atrion Administrator** sees the configuration.
 
-The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries. Only people who may read the audit see this menu item, and with it the questions of everyone else.
+**House knowledge** is written, changed and deleted only by **atrion Administrator**. Everybody else gets answers from it, but only if one of their teams works for that management unit. Once you archive a text, Kai no longer uses it, and you can bring it back. **Delete mistake** removes it for good. Earlier answers keep the short quote.
+
+The audit logs everything that happens with Kai, so that it keeps getting better: every question and answer with the passages found, questions without an answer, errors, ratings, data looked up, searches and opened sources. **Kai › Log** shows these entries, also your feedback with its text. Only people who may read the audit see this menu item, and with it the questions of everyone else.
 
 With a question, the question, the passages found and the data looked up go to the chosen provider. As long as no model is chosen, nothing goes out. A search on the internet goes on to the search engine of the provider. Kai does not send search terms with the name of a contact or an address.
 
-Letters, e-mails and invoices are written by others. So that a text in them cannot make Kai put your data into a search engine, Kai no longer searches the internet once it has read documents, the inbox or the accounting in a conversation. Ask a new question for that.
+Letters, e-mails, invoices and pages on the internet are written by others. Kai treats house knowledge the same way. So that a text in them cannot make Kai put your data into a search engine, only the questions you typed yourself in this conversation count for a search from then on. What Kai read or answered does not go into it. If you copy the text of someone else into your question, it counts as your question. When a program or an AI assistant asks over REST or MCP, Kai no longer searches the internet at all from then on.
