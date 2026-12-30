@@ -607,6 +607,7 @@ def passwort_zuruecksetzen(a):
 
 @seite
 def passwort_aendern(a):
+    a.sitzung = None  # neu anmelden, sonst entfällt die Zugriffskontrolle, wenn eine Seite davor sie bestätigt hat
     p = a.neu()
     a.praeferenzen("Security")
     a.bild("passwort-aendern", 1, "reiter-sicherheit")
@@ -787,7 +788,7 @@ def suchen(a):
     a.liste()
     p.click(".o_searchview_input"); p.keyboard.type("Musterfrau"); a.ruhe(800)
     a.bild("suchen", 1, "suchbegriff")
-    p.keyboard.press("Enter"); a.ruhe(1200)
+    p.keyboard.press("Enter"); p.mouse.move(720, 890); a.ruhe(1200)  # sonst liegt der Stift über dem Suchfeld
     a.bild("suchen", 2, "ergebnis")
 
 
@@ -1921,7 +1922,7 @@ def dokumente_hinzufuegen(a):
 def dokumente_finden(a):
     p = a.neu()
     dokumente_des_objekts(a)
-    if not p.locator(".o_atrion_document").count():
+    if not p.locator(".o_atrion_document", has_text=L("Hausordnung")).count():
         dokumente_hinzufuegen(a)
         a.bilder.pop("dokumente-hinzufuegen", None)
         p = a.page
