@@ -41,6 +41,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Poser une question et la suivante | **Kai › Questions** |
 | Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
+| Voir les enregistrements derrière un chiffre et les ouvrir | cliquer sur le numéro dans la réponse |
 | Interroger Kai sur un bail, une unité, un immeuble ou un contact | **Demander à Kai** en haut du formulaire |
 | Choisir le pays et le canton dont le droit compte | sous le champ de la question |
 | Copier la réponse | sous la réponse |
@@ -69,6 +70,23 @@ Kai prend le taux de référence et l'indice des prix à la consommation dans le
 Si cela aide, une réponse contient un tableau et des mots en gras. Si chaque chiffre du tableau figure dans les sources, que tous ont la même unité et qu'aucun n'est négatif, Kai peut aussi en faire un graphique en lignes ou en barres. Si vous copiez la réponse, le tableau arrive dans Excel comme tableau.
 
 Les **règles internes** disent ce qui ne vaut que dans une gérance. Chaque texte appartient à une gérance. Dans la réponse, Kai le cite comme **Règles internes**, séparé de la loi. Si une loi dit autre chose, c'est la loi qui vaut. N'y écrivez pas de données personnelles.
+
+### Enregistrements derrière un chiffre
+
+Si vous posez une question sur vos propres données, Kai montre les enregistrements derrière la réponse. Cela vaut pour un nombre, une liste et une somme.
+
+Pour un nombre ou une liste, les 10 premiers enregistrements figurent en général juste sous la réponse. **Tout afficher** ouvre la liste entière. Pour une somme, il y a un bouton à la place, par exemple **Afficher les 24 enregistrements**. La liste s'ouvre aussi quand vous cliquez sur le numéro dans la réponse ou sur le nom sous **Sources**.
+
+- En haut figure ce qui a été cherché et, pour une somme, le total. Les montants de la liste donnent ensemble ce total.
+- Un clic sur un enregistrement l'ouvre dans atrion.
+- Une longue liste montre d'abord 50 entrées. **Afficher plus** charge les 50 suivantes.
+- Les entrées sans montant sont en haut et portent la mention **Aucun montant**.
+- Les loyers de baux en brouillon ne comptent pas dans une somme. La liste dit combien il y en a.
+- Pour les baux, la liste indique combien sont résiliés et encore en cours, commencent plus tard, sont terminés ou en brouillon.
+
+atrion relit la liste chaque fois que vous l'ouvrez et vérifie vos droits. Ce qui a été supprimé depuis ou ce que vous n'avez plus le droit de voir n'y figure pas, et la liste en indique le nombre. Si un total a changé depuis la réponse, l'ancien est aussi affiché.
+
+Les chiffres des réponses antérieures à cette fonction n'ont pas de liste. Posez alors la question à nouveau.
 
 ### Canton
 

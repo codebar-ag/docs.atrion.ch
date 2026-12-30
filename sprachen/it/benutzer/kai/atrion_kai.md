@@ -41,6 +41,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Fare una domanda e continuare | **Kai › Domande** |
 | Ritrovare domande per numero o parola, archiviarle e ripristinarle | **Kai › Domande**, a sinistra |
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
+| Vedere i record dietro un numero e aprirli | clic sul numero nella risposta |
 | Chiedere a Kai di un contratto, un oggetto, un immobile o un contatto | **Chiedi a Kai** in alto nel modulo |
 | Scegliere il paese e il cantone il cui diritto conta | sotto il campo della domanda |
 | Copiare la risposta | sotto la risposta |
@@ -69,6 +70,23 @@ Kai prende il tasso di riferimento e l'indice dei prezzi al consumo dai [registr
 Se serve, una risposta contiene una tabella e parole in grassetto. Se ogni cifra della tabella è nelle fonti, tutte hanno la stessa unità e nessuna è negativa, Kai può anche disegnarla come grafico a linee o a barre. Se copi la risposta, la tabella arriva in Excel come tabella.
 
 Le **regole interne** dicono ciò che vale solo in un'amministrazione. Ogni testo appartiene a un'amministrazione. Nella risposta Kai lo cita come **Regole interne**, separato dalla legge. Se una legge dice altro, vale la legge. Non scriverci dati personali.
+
+### Record dietro un numero
+
+Se fai una domanda sui tuoi dati, Kai mostra i record dietro la risposta. Vale per un conteggio, un elenco e una somma.
+
+Per un conteggio o un elenco, i primi 10 record si trovano di solito subito sotto la risposta. **Mostra tutti** apre l'elenco intero. Per una somma c'è invece un pulsante, per esempio **Mostra i 24 record**. L'elenco si apre anche quando fai clic sul numero nella risposta o sul nome sotto **Fonti**.
+
+- In cima c'è ciò che è stato cercato e, per una somma, il totale. Gli importi dell'elenco danno insieme questo totale.
+- Un clic su un record lo apre in atrion.
+- Un elenco lungo mostra prima 50 voci. **Mostra altri** carica le 50 successive.
+- Le voci senza importo sono in cima e portano l'indicazione **Nessun importo**.
+- Le pigioni di contratti di locazione in bozza non contano in una somma. L'elenco dice quante sono.
+- Per i contratti di locazione l'elenco dice quanti sono disdetti e ancora in corso, iniziano più tardi, sono terminati o in bozza.
+
+atrion rilegge l'elenco ogni volta che lo apri e verifica i tuoi diritti. Ciò che nel frattempo è stato eliminato o che non puoi più vedere manca, e l'elenco ne indica il numero. Se un totale è cambiato dopo la risposta, è indicato anche quello precedente.
+
+I numeri nelle risposte precedenti a questa funzione non hanno un elenco. In questo caso fai di nuovo la domanda.
 
 ### Cantone
 

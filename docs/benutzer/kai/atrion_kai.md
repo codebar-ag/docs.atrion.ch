@@ -41,6 +41,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Frage stellen und weiterfragen | **Kai › Fragen** |
 | Frühere Fragen über Nummer oder Wort finden, archivieren und wiederherstellen | **Kai › Fragen**, links |
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
+| Datensätze hinter einer Zahl ansehen und öffnen | Nummer in der Antwort anklicken |
 | Kai zu einem Mietvertrag, Objekt, einer Liegenschaft oder einem Kontakt fragen | **Kai fragen** oben im Formular |
 | Land und Kanton wählen, deren Recht zählt | unter dem Fragefeld |
 | Antwort kopieren | unter der Antwort |
@@ -69,6 +70,23 @@ Mehrere Schritte des Referenzzinssatzes auf einmal, pauschale Kostensteigerungen
 Wo es hilft, hat eine Antwort eine Tabelle und fett gedruckte Wörter. Steht jede Zahl der Tabelle in den Quellen, haben alle dieselbe Einheit und ist keine negativ, kann Kai sie auch als Linien- oder Balkendiagramm zeichnen. Kopierst du die Antwort, kommt die Tabelle in Excel als Tabelle an.
 
 Im **Hauswissen** steht, was nur in einer Verwaltung gilt. Jeder Text gehört zu einer Verwaltung. Kai nennt ihn in der Antwort als **Hauswissen**, getrennt vom Gesetz. Sagt ein Gesetz etwas anderes, gilt das Gesetz. Schreib keine Personendaten hinein.
+
+### Datensätze hinter einer Zahl
+
+Fragst du nach deinen eigenen Daten, zeigt Kai die Datensätze hinter der Antwort. Das gilt für eine Anzahl, eine Liste und eine Summe.
+
+Bei einer Anzahl oder Liste stehen die ersten 10 Datensätze meistens direkt unter der Antwort. Mit **Alle anzeigen** öffnest du die ganze Liste. Bei einer Summe steht dort ein Knopf, zum Beispiel **Die 24 Datensätze anzeigen**. Die Liste öffnet sich auch, wenn du die Nummer in der Antwort oder den Namen unter **Quellen** anklickst.
+
+- Zuoberst steht, wonach gesucht wurde, bei einer Summe auch das Total. Die Beträge in der Liste ergeben zusammen dieses Total.
+- Ein Klick auf einen Datensatz öffnet ihn in atrion.
+- Eine lange Liste zeigt zuerst 50 Einträge. **Mehr anzeigen** lädt die nächsten 50.
+- Einträge ohne Betrag stehen zuoberst und tragen den Hinweis **Kein Betrag**.
+- Mietzinse aus Mietverträgen im Entwurf zählen in einer Summe nicht mit. Die Liste sagt, wie viele es sind.
+- Bei Mietverträgen steht dabei, wie viele gekündigt sind und noch laufen, erst später beginnen, beendet oder im Entwurf sind.
+
+atrion liest die Liste jedes Mal neu, wenn du sie öffnest, und prüft dabei deine Rechte. Was seither gelöscht wurde oder was du nicht mehr sehen darfst, fehlt darin, und die Liste nennt die Anzahl. Hat sich ein Total seit der Antwort geändert, steht auch das frühere da.
+
+Zahlen in Antworten aus der Zeit vor dieser Funktion haben keine Liste. Stell die Frage dann nochmals.
 
 ### Kanton
 

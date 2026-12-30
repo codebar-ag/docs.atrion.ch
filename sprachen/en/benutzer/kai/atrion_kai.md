@@ -41,6 +41,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Ask a question and ask further | **Kai › Questions** |
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
+| Look at the records behind a number and open them | click the number in the answer |
 | Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
 | Choose the country and canton whose law counts | below the question field |
 | Copy an answer | below the answer |
@@ -69,6 +70,23 @@ Kai takes the reference interest rate and the consumer price index from the [reg
 Where it helps, an answer has a table and words in bold. If every figure of the table is in the sources, all have the same unit and none is negative, Kai can also draw it as a line or bar chart. If you copy the answer, the table arrives in Excel as a table.
 
 **House knowledge** says what holds in one management unit only. Every text belongs to a management unit. In the answer Kai names it as **House knowledge**, apart from the law. If a law says something else, the law holds. Do not write personal data into it.
+
+### Records behind a number
+
+When you ask about your own data, Kai shows the records behind the answer. That holds for a count, a list and a sum.
+
+For a count or a list, the first 10 records usually stand right below the answer. **Show all** opens the whole list. For a sum there is a button instead, for example **Show the 24 records**. The list also opens when you click the number in the answer or the name under **Sources**.
+
+- At the top you see what was searched for and, for a sum, the total. The amounts in the list add up to this total.
+- Click a record to open it in atrion.
+- A long list shows 50 entries first. **Show more** loads the next 50.
+- Entries without an amount stand at the top and are marked **No amount**.
+- Rents of leases in draft do not count in a sum. The list says how many there are.
+- For leases it says how many have been given notice and are still running, begin later, have ended or are in draft.
+
+atrion reads the list again each time you open it and checks your access rights. What has been deleted since, or what you may no longer see, is missing, and the list says how many records that is. If a total has changed since the answer, the earlier one is shown too.
+
+Numbers in answers from before this feature have no list. Ask the question again.
 
 ### Canton
 
