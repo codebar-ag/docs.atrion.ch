@@ -35,5 +35,6 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Wer als Mietpartei haftet, kann nicht auch bürgen.
 - Betrag, Daten oder Grund einer Bürgschaft korrigierst du mit **Korrigieren** in ihrer Zeile und einer Notiz.
 - Wechselt die Mietpartei am Hauptvertrag, gehen die verknüpften Verträge mit. Nimmst du einen davon aus der Liste, behält er seine Mietpartei und ist nicht mehr verknüpft.
+- Ein [persönlicher Rabatt](mietzins.md#hinweise) gilt nur für die bisherige Mietpartei. Beim Wechsel erfasst atrion ab diesem Tag einen Mietzins ohne ihn.
 - Briefe und Rechnungen gehen an die Adresse der Mietpartei. Unter **Briefe an** und **Rechnungen an** wählst du stattdessen das Objekt oder einen Kontakt.
 - Über die Schnittstelle: `lease_change_tenant`, `lease_guarantee_create` und `lease_guarantee_end`.

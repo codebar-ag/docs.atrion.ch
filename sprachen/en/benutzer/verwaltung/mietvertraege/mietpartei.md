@@ -35,5 +35,6 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - Whoever is liable as a tenant cannot also guarantee.
 - You correct amount, dates or reason of a guarantee with **Correct** in its row and a note.
 - If the tenant of the main lease changes, the linked leases go along. If you remove one from the list, it keeps its tenant and is no longer linked.
+- A [personal discount](mietzins.md#notes) only holds for the previous tenant. On a change, atrion records a rent without it from that day on.
 - Letters and invoices go to the address of the tenant. Under **Letters to** and **Invoices to** you choose the unit or a contact instead.
 - Through the interface: `lease_change_tenant`, `lease_guarantee_create` and `lease_guarantee_end`.

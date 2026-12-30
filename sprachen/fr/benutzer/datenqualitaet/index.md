@@ -33,6 +33,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Baux | **Loyer définitif** | Baux actifs sans loyer, ou avec un loyer provisoire seulement. | |
 | Baux | **Base du loyer** | Taux d'intérêt de référence, état de l'indice ou niveau des coûts manquant. | |
 | Baux | **Montant maximal de la garantie** | Baux actifs de logements dont les garanties dépassent trois loyers bruts, avec le montant et le maximum. Un bail dont le motif est saisi n'y figure pas. | |
+| Baux | **Jour de la garantie** | Baux actifs avec une garantie fournie à une date inconnue, avec le montant. | |
 | Baux | **Durée déterminée échue** | La durée déterminée est échue, sans résiliation et sans bail ultérieur pour l'objet. Un brouillon compte comme bail ultérieur. | |
 | Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |

@@ -33,6 +33,7 @@ atrion prüft deine Daten im Hintergrund, zum Beispiel Adressen gegen das Strass
 | Mietverträge | **Definitiver Mietzins** | Aktive Mietverträge ohne Mietzins oder nur mit einem provisorischen. | |
 | Mietverträge | **Mietzinsbasis** | Referenzzinssatz, Indexstand oder Kostenstand fehlt. | |
 | Mietverträge | **Höchstbetrag der Kaution** | Aktive Mietverträge für Wohnraum, deren Kautionen über drei Bruttomietzinsen liegen, mit Betrag und Höchstbetrag. Ist der Grund erfasst, erscheint der Vertrag nicht. | |
+| Mietverträge | **Tag der Kaution** | Aktive Mietverträge mit einer geleisteten Kaution, deren Tag niemand kennt, mit dem Betrag. | |
 | Mietverträge | **Befristung abgelaufen** | Die Befristung ist vorbei, ohne Kündigung und ohne späteren Vertrag für das Objekt. Ein Entwurf zählt als späterer Vertrag. | |
 | Kontakte | **Telefon und E-Mail** | Ungültige Nummern und Adressen, oben im Kontakt wie unter **Weitere Kommunikation**, oder nicht im Format, das atrion verwendet. | |
 | Kontakte | **Personen** | Verstorbene, die noch Mitglied oder Eigentümer sind, abgelaufene Aufenthaltsbewilligungen. | |

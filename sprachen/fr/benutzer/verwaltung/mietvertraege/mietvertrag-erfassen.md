@@ -36,6 +36,28 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
     ![Résumé avant l'activation](../../../assets/screenshots/mietvertrag-erfassen/06-zusammenfassung.png)
 
+## Loyer indexé et option de prolongation
+
+Les deux figurent dans l'onglet **Conditions** du bail. Vous les saisissez comme le bail les prévoit.
+
+**Bail indexé :** cochez la case si le loyer suit l'indice suisse des prix à la consommation (art. 269b CO). Les champs de la clause apparaissent alors. Laissez vide ce qui n'est pas convenu.
+
+| Champ | Signification |
+|---|---|
+| **Adaptation au mois** | Mois de l'année où le loyer est adapté, 1 à 12 ; vide : n'importe quel mois |
+| **Mois entre deux adaptations** | Durée minimale jusqu'à la prochaine adaptation |
+| **Seuil en points** | De combien de points l'indice doit d'abord varier |
+| **Annonce à l'avance (mois)** | Combien de temps à l'avance vous annoncez une adaptation |
+| **Loyer net maximal** | Limite supérieure par mois |
+| **Peut descendre sous le premier loyer** | Si le loyer peut passer sous le loyer initial |
+| **Les forfaits suivent l'indice** | Si les forfaits des frais accessoires sont adaptés aussi |
+
+L'état de l'indice sur lequel repose le loyer actuel ne figure pas ici, mais dans la [base du loyer](mietzinsbasis.md).
+
+**Option de prolongation :** une option **proprement dite** prolonge le bail aux conditions connues dès que le locataire l'exerce. Avec une option **improprement dite**, vous devez encore convenir des conditions. Vous indiquez aussi jusqu'à quand l'option doit être exercée (**À exercer jusqu'au**), de combien de mois elle prolonge le bail et combien de fois.
+
+atrion consigne les deux. Il ne calcule pas encore d'adaptation à l'indice, ne prolonge aucun bail et ne rappelle pas le dernier jour de l'option.
+
 ## Remarques
 
 - Dès l'étape **Objets**, le bail est enregistré comme brouillon. Avec **Fermer, garder le brouillon**, vous continuez plus tard : depuis le bail avec **Continuer dans l’assistant**, ou depuis l'objet avec **Saisir un bail**. **Supprimer le brouillon** l'efface avec toutes les saisies.

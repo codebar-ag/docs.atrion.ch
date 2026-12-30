@@ -25,3 +25,4 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - À partir de l'écart entre effectif et possible, atrion rédige le texte de la réserve.
 - Vous devez communiquer une réserve au locataire pour pouvoir l'invoquer plus tard.
 - atrion n'en calcule pas encore d'adaptation du loyer.
+- Ce que le bail prévoit sur l'indice, par exemple le seuil et le mois d'adaptation, figure dans le bail : [loyer indexé et option de prolongation](mietvertrag-erfassen.md#loyer-indexe-et-option-de-prolongation).

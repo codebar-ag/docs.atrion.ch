@@ -36,6 +36,28 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
     ![Zusammenfassung vor dem Aktivieren](../../../assets/screenshots/mietvertrag-erfassen/06-zusammenfassung.png)
 
+## Indexmiete und Verlängerungsoption
+
+Beides steht am Vertrag im Reiter **Konditionen**. Du trägst es ein, wie es im Vertrag steht.
+
+**Indexmietvertrag:** Setze den Haken, wenn die Miete dem Landesindex der Konsumentenpreise folgt (Art. 269b OR). Danach erscheinen die Felder der Klausel. Was nicht vereinbart ist, lässt du leer.
+
+| Feld | Bedeutung |
+|---|---|
+| **Anpassung im Monat** | Monat im Jahr, in dem die Miete angepasst wird, 1 bis 12; leer: in jedem Monat |
+| **Monate zwischen zwei Anpassungen** | Wie lange es mindestens bis zur nächsten Anpassung dauert |
+| **Schwelle in Punkten** | Um wie viele Punkte sich der Index zuerst ändern muss |
+| **Ankündigung im Voraus (Monate)** | Wie früh du eine Anpassung ankündigst |
+| **Höchste Nettomiete** | Obergrenze pro Monat |
+| **Darf unter die erste Miete fallen** | Ob die Miete unter die anfängliche sinken kann |
+| **Pauschalen folgen dem Index** | Ob auch die Pauschalen der Nebenkosten angepasst werden |
+
+Auf welchem Indexstand die Miete heute beruht, steht nicht hier, sondern bei der [Mietzinsbasis](mietzinsbasis.md) des Mietzinses.
+
+**Verlängerungsoption:** Eine **echte** Option verlängert den Vertrag zu den bekannten Bedingungen, sobald die Mietpartei sie ausübt. Bei einer **unechten** müsst ihr die Bedingungen erst noch vereinbaren. Dazu trägst du ein, bis wann die Option auszuüben ist (**Auszuüben bis**), um wie viele Monate sie verlängert und wie oft.
+
+atrion hält beides fest. Es berechnet noch keine Anpassung an den Index, verlängert keinen Vertrag und erinnert nicht an den letzten Tag der Option.
+
 ## Hinweise
 
 - Ab dem Schritt **Objekte** ist der Vertrag als Entwurf gespeichert. Mit **Schliessen, Entwurf behalten** machst du später weiter: am Vertrag mit **Im Assistenten weiterfahren** oder am Objekt mit **Mietvertrag erfassen**. Mit **Entwurf verwerfen** löschst du ihn mit allem, was du eingegeben hast.
