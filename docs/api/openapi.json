@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "d62267cac23ab5c2f2e42baa5521cf18df4e46a8"
+  "x-atrion-commit": "319e9dbd9fa4ec5d61a4aef60dd5995f851185cc"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -139672,6 +139672,10 @@
            "description": "Groups beyond the limit; count and sums above have them all.",
            "type": "integer"
           },
+          "left_out": {
+           "description": "Rents of leases still in draft that match too: they are in none of the numbers. Say so when it is not 0.",
+           "type": "integer"
+          },
           "resource": {
            "description": "What was counted.",
            "type": "string"
@@ -139709,6 +139713,7 @@
           "resource",
           "count",
           "sums",
+          "left_out",
           "groups",
           "groups_left_out"
          ],
@@ -143072,6 +143077,73 @@
                  ],
                  "description": "Short quote; none of a record of atrion."
                 },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
+                },
                 "replaced_by": {
                  "description": "What took its place.",
                  "items": {
@@ -143197,6 +143269,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -144219,6 +144292,73 @@
               ],
               "description": "Short quote; none of a record of atrion."
              },
+             "records": {
+              "anyOf": [
+               {
+                "additionalProperties": false,
+                "properties": {
+                 "columns": {
+                  "description": "What values has of each record.",
+                  "items": {
+                   "type": "string"
+                  },
+                  "type": "array"
+                 },
+                 "rows": {
+                  "description": "The first 50, those without an amount before the others.",
+                  "items": {
+                   "additionalProperties": false,
+                   "properties": {
+                    "link": {
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ],
+                     "description": "Its page in atrion; null: the person does not see it."
+                    },
+                    "name": {
+                     "description": "Name of the record.",
+                     "type": "string"
+                    },
+                    "values": {
+                     "description": "A text per column; empty: no value.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    }
+                   },
+                   "required": [
+                    "name",
+                    "link",
+                    "values"
+                   ],
+                   "type": "object"
+                  },
+                  "type": "array"
+                 },
+                 "total": {
+                  "description": "Number of records the person sees now.",
+                  "type": "integer"
+                 }
+                },
+                "required": [
+                 "total",
+                 "columns",
+                 "rows"
+                ],
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
+             },
              "replaced_by": {
               "description": "What took its place.",
               "items": {
@@ -144344,6 +144484,7 @@
              "link",
              "place",
              "quote",
+             "records",
              "outdated",
              "changes",
              "also",
@@ -145826,6 +145967,73 @@
                  ],
                  "description": "Short quote; none of a record of atrion."
                 },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
+                },
                 "replaced_by": {
                  "description": "What took its place.",
                  "items": {
@@ -145951,6 +146159,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -147151,6 +147360,73 @@
                  ],
                  "description": "Short quote; none of a record of atrion."
                 },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
+                },
                 "replaced_by": {
                  "description": "What took its place.",
                  "items": {
@@ -147276,6 +147552,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -148176,6 +148453,73 @@
                  ],
                  "description": "Short quote; none of a record of atrion."
                 },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
+                },
                 "replaced_by": {
                  "description": "What took its place.",
                  "items": {
@@ -148301,6 +148645,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
