@@ -53,6 +53,7 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `import_reference` | string |  | Ancien numéro |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Source d'import |
 | `industry` | Valeur : id ou code |  | Branche ou profession : id ou code de res.partner.industry (données de base). |
+| `is_company` | boolean |  | True pour une entreprise, false pour une personne. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Langue de correspondance. |
 | `last_name` | string |  | Nom |
 | `legal_form` | Valeur : id ou code (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Forme juridique |
@@ -69,6 +70,7 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `po_box` | string |  | Numéro de la case postale. |
 | `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `residence_permit` | Valeur : id ou code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Autorisation de séjour |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Sous-catégorie selon eCH-0006 ; vide si elle n'est pas connue. |
 | `residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
 | `search_key` | string |  | Nom court pour trouver rapidement le contact. |
 | `street` | string |  | Nom de rue |

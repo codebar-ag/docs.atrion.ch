@@ -18,6 +18,8 @@ The selection lists. Locked lists are only available for reading through REST.
 [**house_knowledge_update** `PATCH /house_knowledge/{id}` Changes fields of a text of the house knowledge.](house_knowledge_update.md)
 [**house_knowledge_archive** `POST /house_knowledge/{id}/archive` Archives a text of the house knowledge.](house_knowledge_archive.md)
 [**house_knowledge_delete_mistake** `POST /house_knowledge/{id}/delete_mistake` Deletes a text of the house knowledge captured by mistake, for good: nothing refers to it; answers given before keep their short quote.](house_knowledge_delete_mistake.md)
+[**inbox_configure** `POST /op/inbox.configure` Changes the e-mail address of the inbox and whose e-mails it takes.](inbox_configure.md)
+[**inbox_settings** `POST /op/inbox.settings` Shows the e-mail address of the inbox and whose e-mails it takes.](inbox_settings.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Searches mandate bank accounts by filter, free text and sort.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Reads one bank account of a mandate by its id with all fields the API shows.](mandate_bank_account_read.md)
 [**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared.](mandate_bank_account_confirm.md)

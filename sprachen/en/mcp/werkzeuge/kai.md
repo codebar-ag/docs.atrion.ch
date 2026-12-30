@@ -16,6 +16,8 @@ Ask Kai and search the knowledge of Swiss real estate management, with sources. 
 | `data_summary` | reading | atrion User | Counts records and adds up amounts, in all and by group: vacant units by property, rents by mandate, leases that end by month. ([REST](../../api/referenz/kai/data_summary.md)) |
 | `kai_archive` | writing | atrion_kai.group_kai | Archives a conversation with Kai, with or without feedback of the person. ([REST](../../api/referenz/kai/kai_archive.md)) |
 | `kai_ask` | writing | atrion_kai.group_kai | Asks Kai, the expert for Swiss real estate management. ([REST](../../api/referenz/kai/kai_ask.md)) |
+| `kai_configuration` | reading | atrion Administrator | Shows the configuration of Kai: its model, who may ask, whose law counts, what Kai may read, and the state of its knowledge file. ([REST](../../api/referenz/kai/kai_configuration.md)) |
+| `kai_configure` | writing | atrion Administrator | Changes the configuration of Kai. ([REST](../../api/referenz/kai/kai_configure.md)) |
 | `kai_conversation` | reading | atrion_kai.group_kai | Reads one of the person's own conversations with Kai: every question with its answer, its sources, the statements without a source and the canton of the rules. ([REST](../../api/referenz/kai/kai_conversation.md)) |
 | `kai_conversations` | reading | atrion_kai.group_kai | Lists the conversations with Kai of the person who asks, nobody else's. ([REST](../../api/referenz/kai/kai_conversations.md)) |
 | `kai_restore` | writing | atrion_kai.group_kai | Takes a conversation with Kai out of the archive. ([REST](../../api/referenz/kai/kai_restore.md)) |

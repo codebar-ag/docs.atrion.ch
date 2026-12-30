@@ -32,3 +32,5 @@ Modifie des champs du contrôle des données. Les champs omis restent inchangés
 | `batch_size` | integer |  | Enregistrements contrôlés avant que les constats soient enregistrés, de 1 à 1000 ; pour les contrôles qui interrogent un registre en ligne. |
 | `enabled` | boolean |  | True : il s'exécute en arrière-plan à son intervalle. |
 | `interval` | string: `daily`, `weekly`, `monthly` |  | Intervalle |
+| `name` | string |  | Nom |
+| `purpose` | string |  | Ce que le contrôle recherche. |

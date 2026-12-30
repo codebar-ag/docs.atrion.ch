@@ -42,6 +42,7 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 | `document_enclosure_update` | scrittura | atrion User | Modifica campi dell'allegato. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | scrittura | atrion Administrator | Archivia un documento richiesto. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | scrittura | atrion Administrator | Crea un documento richiesto. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_delete` | scrittura | atrion Administrator | Elimina definitivamente un documento richiesto dall'elenco; i documenti presenti restano. ([REST](../../api/referenz/dokumente/document_target_delete.md)) |
 | `document_target_read` | lettura | atrion User | Legge un documento richiesto tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
 | `document_target_search` | lettura | atrion User | Cerca i documenti richiesti per filtro, testo libero e ordinamento. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
 | `document_target_update` | scrittura | atrion Administrator | Modifica campi del documento richiesto. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

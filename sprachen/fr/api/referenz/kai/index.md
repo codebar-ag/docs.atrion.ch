@@ -15,6 +15,8 @@ Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, a
 [**data_summary** `POST /op/data.summary` Compte des enregistrements et additionne des montants, au total et par groupe : objets vacants par immeuble, loyers par mandat, baux qui se terminent par mois.](data_summary.md)
 [**kai_archive** `POST /op/kai.archive` Archive une conversation avec Kai, avec ou sans avis de la personne.](kai_archive.md)
 [**kai_ask** `POST /op/kai.ask` Interroge Kai, l'expert de la gérance immobilière suisse.](kai_ask.md)
+[**kai_configuration** `POST /op/kai.configuration` Affiche la configuration de Kai : son modèle, qui peut poser des questions, quel droit s'applique, ce que Kai peut lire et l'état de son fichier de connaissances.](kai_configuration.md)
+[**kai_configure** `POST /op/kai.configure` Modifie la configuration de Kai.](kai_configure.md)
 [**kai_conversation** `POST /op/kai.conversation` Lit une des propres conversations de la personne avec Kai : chaque question avec sa réponse, ses sources, les affirmations sans source et le canton des règles.](kai_conversation.md)
 [**kai_conversations** `POST /op/kai.conversations` Liste les conversations avec Kai de la personne qui demande, jamais celles d'autrui.](kai_conversations.md)
 [**kai_restore** `POST /op/kai.restore` Ressort une conversation avec Kai des archives.](kai_restore.md)

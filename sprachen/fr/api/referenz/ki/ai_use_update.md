@@ -35,3 +35,4 @@ Modifie des champs de l'utilisation de l'IA. Les champs omis restent inchangés.
 | `daily_tokens` | integer |  | Après ce nombre de tokens de questions et de réponses, atrion n'interroge plus ce jour-là ; 0 : pas de limite. |
 | `model` | string |  | Modèle propre à l'utilisation ; vide : le modèle du fournisseur. |
 | `provider` | Valeur : id ou code |  | Fournisseur |
+| `sequence` | integer |  | Place dans la liste des utilisations. |

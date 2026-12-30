@@ -32,3 +32,5 @@ Modifica campi del controllo dei dati. I campi omessi restano invariati.
 | `batch_size` | integer |  | Record controllati prima che i risultati vengano salvati, da 1 a 1000; per i controlli che interrogano un registro online. |
 | `enabled` | boolean |  | True: funziona in background secondo il suo intervallo. |
 | `interval` | string: `daily`, `weekly`, `monthly` |  | Intervallo |
+| `name` | string |  | Nome |
+| `purpose` | string |  | Che cosa cerca il controllo. |

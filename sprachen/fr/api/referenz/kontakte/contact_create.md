@@ -70,6 +70,7 @@ Crée un contact. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `po_box` | string |  | Numéro de la case postale. |
 | `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `residence_permit` | Valeur : id ou code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Autorisation de séjour |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Sous-catégorie selon eCH-0006 ; vide si elle n'est pas connue. |
 | `residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
 | `search_key` | string |  | Nom court pour trouver rapidement le contact. |
 | `street` | string |  | Nom de rue |

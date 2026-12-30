@@ -32,3 +32,5 @@ description: "atrion API quality_check_update (PATCH /quality_checks/{id}): Änd
 | `batch_size` | integer |  | Datensätze, die geprüft werden, bevor die Befunde gespeichert werden, 1 bis 1000; für Prüfungen, die ein Register online abfragen. |
 | `enabled` | boolean |  | True: Sie läuft im Hintergrund in ihrem Intervall. |
 | `interval` | string: `daily`, `weekly`, `monthly` |  | Intervall |
+| `name` | string |  | Name |
+| `purpose` | string |  | Wonach die Prüfung sucht. |

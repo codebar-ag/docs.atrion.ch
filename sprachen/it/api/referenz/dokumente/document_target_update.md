@@ -29,4 +29,6 @@ Modifica campi del documento richiesto. I campi omessi restano invariati.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `kind` | string: `mandate`, `property`, `unit` |  | Tipo di record che deve avere il documento: mandato, immobile o oggetto. |
 | `notice_days` | integer |  | Giorni prima della fine della validità a partire dai quali il documento è considerato in scadenza; predefinito 60. |
+| `type` | Valore: id o codice (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Tipo di documento: id o codice di atrion.document.type, p. es. insurance. |

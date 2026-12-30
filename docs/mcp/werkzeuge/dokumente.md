@@ -42,6 +42,7 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 | `document_enclosure_update` | schreibend | atrion User | Ändert Felder der Beilage. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | schreibend | atrion Administrator | Archiviert ein benötigtes Dokument. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | schreibend | atrion Administrator | Legt ein benötigtes Dokument an. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_delete` | schreibend | atrion Administrator | Löscht ein verlangtes Dokument endgültig von der Liste; vorhandene Dokumente bleiben. ([REST](../../api/referenz/dokumente/document_target_delete.md)) |
 | `document_target_read` | lesend | atrion User | Liest ein benötigtes Dokument über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
 | `document_target_search` | lesend | atrion User | Sucht benötigte Dokumente nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
 | `document_target_update` | schreibend | atrion Administrator | Ändert Felder des benötigten Dokuments. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

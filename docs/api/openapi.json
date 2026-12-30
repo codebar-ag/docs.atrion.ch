@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "1319d58d5ac3d454d99195ef431a5dbf0a5f6fbc"
+  "x-atrion-commit": "ef165e8ba310183b1375fc854585c315f532df0c"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -5793,7 +5793,7 @@
                 "type": "null"
                }
               ],
-              "description": "A million tokens read from the cache, in the currency.",
+              "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
               "title": "Read from the cache"
              },
              "cache_write_price": {
@@ -5805,7 +5805,7 @@
                 "type": "null"
                }
               ],
-              "description": "A million tokens written to the cache, in the currency.",
+              "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
               "title": "Written to the cache"
              },
              "chf_rate": {
@@ -5817,7 +5817,7 @@
                 "type": "null"
                }
               ],
-              "description": "What one unit of the currency costs in CHF.",
+              "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
               "title": "Rate to CHF"
              },
              "currency": {
@@ -5839,7 +5839,7 @@
                 "type": "null"
                }
               ],
-              "description": "Currency",
+              "description": "Currency of the prices. USD when left out of a new one.",
               "title": "Currency"
              },
              "date_end": {
@@ -5865,7 +5865,7 @@
                 "type": "null"
                }
               ],
-              "description": "First day of the price.",
+              "description": "First day of the price. Today when left out of a new one.",
               "title": "Valid from"
              },
              "id": {
@@ -5895,7 +5895,7 @@
                 "type": "null"
                }
               ],
-              "description": "Added to the price of the provider, in percent.",
+              "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
               "title": "Markup (%)"
              },
              "model": {
@@ -5908,7 +5908,7 @@
                 "type": "null"
                }
               ],
-              "description": "Model",
+              "description": "Name of the model, as the calls have it (ai_usage.search).",
               "title": "Model"
              },
              "output_price": {
@@ -5965,7 +5965,7 @@
               "title": "Provider"
              },
              "used": {
-              "description": "True once a call was calculated with it: it never changes then.",
+              "description": "True once a call was calculated with it: it never changes then, but it can be archived.",
               "title": "Used",
               "type": "boolean"
              }
@@ -6060,12 +6060,10 @@
     "x-atrion-operation": "ai_price.search",
     "x-atrion-read-only": true,
     "x-atrion-version": 1
-   }
-  },
-  "/ai_prices/{id}": {
-   "get": {
-    "description": "Reads one AI price by its id with all fields the API shows.",
-    "operationId": "ai_price_read",
+   },
+   "post": {
+    "description": "Creates an AI price. With dry_run it only checks and returns all errors.",
+    "operationId": "ai_price_create",
     "parameters": [
      {
       "description": "Version of the operation; default the latest. The answer names the version used.",
@@ -6078,18 +6076,129 @@
       }
      },
      {
-      "description": "Id of the record.",
-      "in": "path",
-      "name": "id",
-      "required": true,
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
       "schema": {
-       "format": "uuid",
+       "maxLength": 128,
        "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "cache_read_price": {
+          "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
+          "title": "Read from the cache",
+          "type": "number"
+         },
+         "cache_write_price": {
+          "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
+          "title": "Written to the cache",
+          "type": "number"
+         },
+         "chf_rate": {
+          "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
+          "title": "Rate to CHF",
+          "type": "number"
+         },
+         "currency": {
+          "description": "Currency of the prices. USD when left out of a new one.",
+          "enum": [
+           "CHF",
+           "USD",
+           "EUR"
+          ],
+          "title": "Currency",
+          "type": "string",
+          "x-atrion-labels": {
+           "CHF": "CHF",
+           "EUR": "EUR",
+           "USD": "USD"
+          }
+         },
+         "date_start": {
+          "description": "First day of the price. Today when left out of a new one.",
+          "format": "date",
+          "title": "Valid from",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "input_price": {
+          "description": "A million tokens of the question, in the currency.",
+          "title": "Input",
+          "type": "number"
+         },
+         "markup_percent": {
+          "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
+          "title": "Markup (%)",
+          "type": "number"
+         },
+         "model": {
+          "description": "Name of the model, as the calls have it (ai_usage.search).",
+          "maxLength": 100,
+          "title": "Model",
+          "type": "string"
+         },
+         "output_price": {
+          "description": "A million tokens of the answer, in the currency.",
+          "title": "Output",
+          "type": "number"
+         },
+         "page_price": {
+          "description": "1,000 pages, in the currency, for a model that charges per page.",
+          "title": "1,000 pages",
+          "type": "number"
+         },
+         "provider": {
+          "description": "Provider",
+          "format": "uuid",
+          "title": "Provider",
+          "type": "string",
+          "x-atrion-resource": "atrion.ai.provider"
+         }
+        },
+        "required": [
+         "provider",
+         "model"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
     "responses": {
      "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DryRun"
+        }
+       }
+      },
+      "description": "Result of a dry run."
+     },
+     "201": {
       "content": {
        "application/json": {
         "schema": {
@@ -6109,7 +6218,7 @@
              "type": "null"
             }
            ],
-           "description": "A million tokens read from the cache, in the currency.",
+           "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
            "title": "Read from the cache"
           },
           "cache_write_price": {
@@ -6121,7 +6230,7 @@
              "type": "null"
             }
            ],
-           "description": "A million tokens written to the cache, in the currency.",
+           "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
            "title": "Written to the cache"
           },
           "chf_rate": {
@@ -6133,7 +6242,7 @@
              "type": "null"
             }
            ],
-           "description": "What one unit of the currency costs in CHF.",
+           "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
            "title": "Rate to CHF"
           },
           "currency": {
@@ -6155,7 +6264,7 @@
              "type": "null"
             }
            ],
-           "description": "Currency",
+           "description": "Currency of the prices. USD when left out of a new one.",
            "title": "Currency"
           },
           "date_end": {
@@ -6181,7 +6290,7 @@
              "type": "null"
             }
            ],
-           "description": "First day of the price.",
+           "description": "First day of the price. Today when left out of a new one.",
            "title": "Valid from"
           },
           "id": {
@@ -6211,7 +6320,7 @@
              "type": "null"
             }
            ],
-           "description": "Added to the price of the provider, in percent.",
+           "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
            "title": "Markup (%)"
           },
           "model": {
@@ -6224,7 +6333,7 @@
              "type": "null"
             }
            ],
-           "description": "Model",
+           "description": "Name of the model, as the calls have it (ai_usage.search).",
            "title": "Model"
           },
           "output_price": {
@@ -6281,7 +6390,297 @@
            "title": "Provider"
           },
           "used": {
-           "description": "True once a call was calculated with it: it never changes then.",
+           "description": "True once a call was calculated with it: it never changes then, but it can be archived.",
+           "title": "Used",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "provider",
+          "model",
+          "date_start",
+          "date_end",
+          "currency",
+          "chf_rate",
+          "input_price",
+          "cache_read_price",
+          "cache_write_price",
+          "output_price",
+          "page_price",
+          "markup_percent",
+          "used",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Creates an AI price.",
+    "tags": [
+     "ai_price"
+    ],
+    "x-atrion-area": "ai",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "ai_price.create",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/ai_prices/{id}": {
+   "get": {
+    "description": "Reads one AI price by its id with all fields the API shows.",
+    "operationId": "ai_price_read",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "Active",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "cache_read_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
+           "title": "Read from the cache"
+          },
+          "cache_write_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
+           "title": "Written to the cache"
+          },
+          "chf_rate": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
+           "title": "Rate to CHF"
+          },
+          "currency": {
+           "anyOf": [
+            {
+             "enum": [
+              "CHF",
+              "USD",
+              "EUR"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "CHF": "CHF",
+              "EUR": "EUR",
+              "USD": "USD"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Currency of the prices. USD when left out of a new one.",
+           "title": "Currency"
+          },
+          "date_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Last day: the one before the next price of the model; null: open.",
+           "title": "Valid until"
+          },
+          "date_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the price. Today when left out of a new one.",
+           "title": "Valid from"
+          },
+          "id": {
+           "description": "Id of the AI price.",
+           "format": "uuid",
+           "title": "ID",
+           "type": "string"
+          },
+          "input_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens of the question, in the currency.",
+           "title": "Input"
+          },
+          "markup_percent": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
+           "title": "Markup (%)"
+          },
+          "model": {
+           "anyOf": [
+            {
+             "maxLength": 100,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Name of the model, as the calls have it (ai_usage.search).",
+           "title": "Model"
+          },
+          "output_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens of the answer, in the currency.",
+           "title": "Output"
+          },
+          "page_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "1,000 pages, in the currency, for a model that charges per page.",
+           "title": "1,000 pages"
+          },
+          "provider": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.ai.provider"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Provider",
+           "title": "Provider"
+          },
+          "used": {
+           "description": "True once a call was calculated with it: it never changes then, but it can be archived.",
            "title": "Used",
            "type": "boolean"
           }
@@ -6350,11 +6749,713 @@
     "x-atrion-operation": "ai_price.read",
     "x-atrion-read-only": true,
     "x-atrion-version": 1
+   },
+   "patch": {
+    "description": "Changes fields of an AI price. Fields left out stay as they are.",
+    "operationId": "ai_price_update",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "cache_read_price": {
+          "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
+          "title": "Read from the cache",
+          "type": "number"
+         },
+         "cache_write_price": {
+          "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
+          "title": "Written to the cache",
+          "type": "number"
+         },
+         "chf_rate": {
+          "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
+          "title": "Rate to CHF",
+          "type": "number"
+         },
+         "currency": {
+          "description": "Currency of the prices. USD when left out of a new one.",
+          "enum": [
+           "CHF",
+           "USD",
+           "EUR"
+          ],
+          "title": "Currency",
+          "type": "string",
+          "x-atrion-labels": {
+           "CHF": "CHF",
+           "EUR": "EUR",
+           "USD": "USD"
+          }
+         },
+         "date_start": {
+          "description": "First day of the price. Today when left out of a new one.",
+          "format": "date",
+          "title": "Valid from",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "input_price": {
+          "description": "A million tokens of the question, in the currency.",
+          "title": "Input",
+          "type": "number"
+         },
+         "markup_percent": {
+          "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
+          "title": "Markup (%)",
+          "type": "number"
+         },
+         "model": {
+          "description": "Name of the model, as the calls have it (ai_usage.search).",
+          "maxLength": 100,
+          "title": "Model",
+          "type": "string"
+         },
+         "output_price": {
+          "description": "A million tokens of the answer, in the currency.",
+          "title": "Output",
+          "type": "number"
+         },
+         "page_price": {
+          "description": "1,000 pages, in the currency, for a model that charges per page.",
+          "title": "1,000 pages",
+          "type": "number"
+         },
+         "provider": {
+          "description": "Provider",
+          "format": "uuid",
+          "title": "Provider",
+          "type": "string",
+          "x-atrion-resource": "atrion.ai.provider"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "active": {
+             "description": "Active",
+             "title": "Active",
+             "type": "boolean"
+            },
+            "cache_read_price": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
+             "title": "Read from the cache"
+            },
+            "cache_write_price": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
+             "title": "Written to the cache"
+            },
+            "chf_rate": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
+             "title": "Rate to CHF"
+            },
+            "currency": {
+             "anyOf": [
+              {
+               "enum": [
+                "CHF",
+                "USD",
+                "EUR"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "CHF": "CHF",
+                "EUR": "EUR",
+                "USD": "USD"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Currency of the prices. USD when left out of a new one.",
+             "title": "Currency"
+            },
+            "date_end": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Last day: the one before the next price of the model; null: open.",
+             "title": "Valid until"
+            },
+            "date_start": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "First day of the price. Today when left out of a new one.",
+             "title": "Valid from"
+            },
+            "id": {
+             "description": "Id of the AI price.",
+             "format": "uuid",
+             "title": "ID",
+             "type": "string"
+            },
+            "input_price": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "A million tokens of the question, in the currency.",
+             "title": "Input"
+            },
+            "markup_percent": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
+             "title": "Markup (%)"
+            },
+            "model": {
+             "anyOf": [
+              {
+               "maxLength": 100,
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Name of the model, as the calls have it (ai_usage.search).",
+             "title": "Model"
+            },
+            "output_price": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "A million tokens of the answer, in the currency.",
+             "title": "Output"
+            },
+            "page_price": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "1,000 pages, in the currency, for a model that charges per page.",
+             "title": "1,000 pages"
+            },
+            "provider": {
+             "anyOf": [
+              {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Id of the linked record.",
+                 "format": "uuid",
+                 "type": "string"
+                },
+                "name": {
+                 "description": "Display name of the linked record.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object",
+               "x-atrion-resource": "atrion.ai.provider"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Provider",
+             "title": "Provider"
+            },
+            "used": {
+             "description": "True once a call was calculated with it: it never changes then, but it can be archived.",
+             "title": "Used",
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "id",
+            "provider",
+            "model",
+            "date_start",
+            "date_end",
+            "currency",
+            "chf_rate",
+            "input_price",
+            "cache_read_price",
+            "cache_write_price",
+            "output_price",
+            "page_price",
+            "markup_percent",
+            "used",
+            "active"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Changes fields of an AI price.",
+    "tags": [
+     "ai_price"
+    ],
+    "x-atrion-area": "ai",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "ai_price.update",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/ai_prices/{id}/archive": {
+   "post": {
+    "description": "Archives an AI price. It stays stored and can be restored in atrion; nothing is deleted.",
+    "operationId": "ai_price_archive",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "Active",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "cache_read_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens read from the cache, in the currency. The input price when left out of a new one.",
+           "title": "Read from the cache"
+          },
+          "cache_write_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens written to the cache, in the currency. The input price when left out of a new one.",
+           "title": "Written to the cache"
+          },
+          "chf_rate": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "What one unit of the currency costs in CHF. A new price needs it, except in CHF, where it is 1.",
+           "title": "Rate to CHF"
+          },
+          "currency": {
+           "anyOf": [
+            {
+             "enum": [
+              "CHF",
+              "USD",
+              "EUR"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "CHF": "CHF",
+              "EUR": "EUR",
+              "USD": "USD"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Currency of the prices. USD when left out of a new one.",
+           "title": "Currency"
+          },
+          "date_end": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Last day: the one before the next price of the model; null: open.",
+           "title": "Valid until"
+          },
+          "date_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the price. Today when left out of a new one.",
+           "title": "Valid from"
+          },
+          "id": {
+           "description": "Id of the AI price.",
+           "format": "uuid",
+           "title": "ID",
+           "type": "string"
+          },
+          "input_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens of the question, in the currency.",
+           "title": "Input"
+          },
+          "markup_percent": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Added to the price of the provider, in percent. The one of the settings when left out of a new one.",
+           "title": "Markup (%)"
+          },
+          "model": {
+           "anyOf": [
+            {
+             "maxLength": 100,
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Name of the model, as the calls have it (ai_usage.search).",
+           "title": "Model"
+          },
+          "output_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "A million tokens of the answer, in the currency.",
+           "title": "Output"
+          },
+          "page_price": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "1,000 pages, in the currency, for a model that charges per page.",
+           "title": "1,000 pages"
+          },
+          "provider": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.ai.provider"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Provider",
+           "title": "Provider"
+          },
+          "used": {
+           "description": "True once a call was calculated with it: it never changes then, but it can be archived.",
+           "title": "Used",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "provider",
+          "model",
+          "date_start",
+          "date_end",
+          "currency",
+          "chf_rate",
+          "input_price",
+          "cache_read_price",
+          "cache_write_price",
+          "output_price",
+          "page_price",
+          "markup_percent",
+          "used",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Archives an AI price.",
+    "tags": [
+     "ai_price"
+    ],
+    "x-atrion-area": "ai",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "ai_price.archive",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
    }
   },
   "/ai_prices/{id}/delete_mistake": {
    "post": {
-    "description": "Deletes a price captured by mistake, for good: only while no call was calculated with it. A used one is archived in its form. Only atrion Administrator.",
+    "description": "Deletes a price captured by mistake, for good: only while no call was calculated with it. A used one is archived. Only atrion Administrator.",
     "operationId": "ai_price_delete_mistake",
     "parameters": [
      {
@@ -12723,6 +13824,8 @@
        "enum": [
         "code",
         "-code",
+        "sequence",
+        "-sequence",
         "id",
         "-id"
        ],
@@ -12730,8 +13833,10 @@
        "x-atrion-labels": {
         "-code": "-code",
         "-id": "-id",
+        "-sequence": "-sequence",
         "code": "code",
-        "id": "id"
+        "id": "id",
+        "sequence": "sequence"
        }
       }
      },
@@ -13012,6 +14117,20 @@
               "description": "On, a provider chosen and reachable, a model and, where needed, a key.",
               "title": "Ready to use",
               "type": "boolean"
+             },
+             "sequence": {
+              "anyOf": [
+               {
+                "maximum": 2147483647,
+                "minimum": -2147483648,
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Place in the list of the uses.",
+              "title": "Sequence"
              }
             },
             "required": [
@@ -13031,6 +14150,7 @@
              "daily_limit",
              "daily_tokens",
              "daily_pages",
+             "sequence",
              "active"
             ],
             "type": "object"
@@ -13383,6 +14503,20 @@
            "description": "On, a provider chosen and reachable, a model and, where needed, a key.",
            "title": "Ready to use",
            "type": "boolean"
+          },
+          "sequence": {
+           "anyOf": [
+            {
+             "maximum": 2147483647,
+             "minimum": -2147483648,
+             "type": "integer"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Place in the list of the uses.",
+           "title": "Sequence"
           }
          },
          "required": [
@@ -13402,6 +14536,7 @@
           "daily_limit",
           "daily_tokens",
           "daily_pages",
+          "sequence",
           "active"
          ],
          "type": "object"
@@ -13546,6 +14681,13 @@
           "title": "Provider",
           "type": "string",
           "x-atrion-resource": "atrion.ai.provider"
+         },
+         "sequence": {
+          "description": "Place in the list of the uses.",
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Sequence",
+          "type": "integer"
          }
         },
         "type": "object"
@@ -13805,6 +14947,20 @@
              "description": "On, a provider chosen and reachable, a model and, where needed, a key.",
              "title": "Ready to use",
              "type": "boolean"
+            },
+            "sequence": {
+             "anyOf": [
+              {
+               "maximum": 2147483647,
+               "minimum": -2147483648,
+               "type": "integer"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Place in the list of the uses.",
+             "title": "Sequence"
             }
            },
            "required": [
@@ -13824,6 +14980,7 @@
             "daily_limit",
             "daily_tokens",
             "daily_pages",
+            "sequence",
             "active"
            ],
            "type": "object"
@@ -21771,6 +22928,26 @@
               "description": "Residence permit",
               "title": "Residence permit"
              },
+             "residence_permit_agreement": {
+              "anyOf": [
+               {
+                "enum": [
+                 "eu_efta",
+                 "other"
+                ],
+                "type": "string",
+                "x-atrion-labels": {
+                 "eu_efta": "Under the EU/EFTA agreement",
+                 "other": "Not under the EU/EFTA agreement"
+                }
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Subcategory of eCH-0006; empty when not known.",
+              "title": "Permit agreement"
+             },
              "residence_permit_until": {
               "anyOf": [
                {
@@ -21916,6 +23093,7 @@
              "occupation",
              "employer",
              "residence_permit",
+             "residence_permit_agreement",
              "residence_permit_until",
              "legal_form",
              "business_uid",
@@ -23092,6 +24270,19 @@
            "unassigned": "Not assigned"
           },
           "x-atrion-resource": "l10n_ch.residence.permit"
+         },
+         "residence_permit_agreement": {
+          "description": "Subcategory of eCH-0006; empty when not known.",
+          "enum": [
+           "eu_efta",
+           "other"
+          ],
+          "title": "Permit agreement",
+          "type": "string",
+          "x-atrion-labels": {
+           "eu_efta": "Under the EU/EFTA agreement",
+           "other": "Not under the EU/EFTA agreement"
+          }
          },
          "residence_permit_until": {
           "description": "Residence permit until",
@@ -24671,6 +25862,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -24816,6 +26027,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -26442,6 +27654,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -26587,6 +27819,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -27380,6 +28613,11 @@
           "title": "Industry or occupation",
           "x-atrion-resource": "res.partner.industry"
          },
+         "is_company": {
+          "description": "True for a company, false for a person.",
+          "title": "Is a Company",
+          "type": "boolean"
+         },
          "lang": {
           "description": "Correspondence language.",
           "enum": [
@@ -27737,6 +28975,19 @@
            "unassigned": "Not assigned"
           },
           "x-atrion-resource": "l10n_ch.residence.permit"
+         },
+         "residence_permit_agreement": {
+          "description": "Subcategory of eCH-0006; empty when not known.",
+          "enum": [
+           "eu_efta",
+           "other"
+          ],
+          "title": "Permit agreement",
+          "type": "string",
+          "x-atrion-labels": {
+           "eu_efta": "Under the EU/EFTA agreement",
+           "other": "Not under the EU/EFTA agreement"
+          }
          },
          "residence_permit_until": {
           "description": "Residence permit until",
@@ -29308,6 +30559,26 @@
              "description": "Residence permit",
              "title": "Residence permit"
             },
+            "residence_permit_agreement": {
+             "anyOf": [
+              {
+               "enum": [
+                "eu_efta",
+                "other"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "eu_efta": "Under the EU/EFTA agreement",
+                "other": "Not under the EU/EFTA agreement"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Subcategory of eCH-0006; empty when not known.",
+             "title": "Permit agreement"
+            },
             "residence_permit_until": {
              "anyOf": [
               {
@@ -29453,6 +30724,7 @@
             "occupation",
             "employer",
             "residence_permit",
+            "residence_permit_agreement",
             "residence_permit_until",
             "legal_form",
             "business_uid",
@@ -31138,6 +32410,26 @@
              "description": "Residence permit",
              "title": "Residence permit"
             },
+            "residence_permit_agreement": {
+             "anyOf": [
+              {
+               "enum": [
+                "eu_efta",
+                "other"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "eu_efta": "Under the EU/EFTA agreement",
+                "other": "Not under the EU/EFTA agreement"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Subcategory of eCH-0006; empty when not known.",
+             "title": "Permit agreement"
+            },
             "residence_permit_until": {
              "anyOf": [
               {
@@ -31283,6 +32575,7 @@
             "occupation",
             "employer",
             "residence_permit",
+            "residence_permit_agreement",
             "residence_permit_until",
             "legal_form",
             "business_uid",
@@ -33100,6 +34393,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -33245,6 +34558,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -35224,6 +36538,26 @@
              "description": "Residence permit",
              "title": "Residence permit"
             },
+            "residence_permit_agreement": {
+             "anyOf": [
+              {
+               "enum": [
+                "eu_efta",
+                "other"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "eu_efta": "Under the EU/EFTA agreement",
+                "other": "Not under the EU/EFTA agreement"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Subcategory of eCH-0006; empty when not known.",
+             "title": "Permit agreement"
+            },
             "residence_permit_until": {
              "anyOf": [
               {
@@ -35369,6 +36703,7 @@
             "occupation",
             "employer",
             "residence_permit",
+            "residence_permit_agreement",
             "residence_permit_until",
             "legal_form",
             "business_uid",
@@ -37134,6 +38469,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -37279,6 +38634,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -38943,6 +40299,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -39088,6 +40464,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -40724,6 +42101,26 @@
            "description": "Residence permit",
            "title": "Residence permit"
           },
+          "residence_permit_agreement": {
+           "anyOf": [
+            {
+             "enum": [
+              "eu_efta",
+              "other"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "eu_efta": "Under the EU/EFTA agreement",
+              "other": "Not under the EU/EFTA agreement"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Subcategory of eCH-0006; empty when not known.",
+           "title": "Permit agreement"
+          },
           "residence_permit_until": {
            "anyOf": [
             {
@@ -40869,6 +42266,7 @@
           "occupation",
           "employer",
           "residence_permit",
+          "residence_permit_agreement",
           "residence_permit_until",
           "legal_form",
           "business_uid",
@@ -43027,12 +44425,113 @@
           "title": "Dry run",
           "type": "boolean"
          },
+         "kind": {
+          "description": "Kind of record that should have the document: mandate, property or unit.",
+          "enum": [
+           "mandate",
+           "property",
+           "unit"
+          ],
+          "title": "Kind of record",
+          "type": "string",
+          "x-atrion-labels": {
+           "mandate": "Mandate",
+           "property": "Property",
+           "unit": "Unit"
+          }
+         },
          "notice_days": {
           "description": "Days before the end of its validity from which the document counts as ending; default 60.",
           "maximum": 2147483647,
           "minimum": -2147483648,
           "title": "Notice (days)",
           "type": "integer"
+         },
+         "type": {
+          "anyOf": [
+           {
+            "description": "Id of the value.",
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "description": "Code of the value.",
+            "enum": [
+             "rental_contract",
+             "initial_rent_form",
+             "rent_change",
+             "termination",
+             "handover_protocol",
+             "house_rules",
+             "management_contract",
+             "power_of_attorney",
+             "service_contract",
+             "insurance",
+             "work_report",
+             "quote",
+             "invoice",
+             "statement",
+             "bank_document",
+             "tax",
+             "meeting_minutes",
+             "regulations",
+             "land_register",
+             "plan",
+             "permit",
+             "certificate",
+             "photo",
+             "correspondence",
+             "other",
+             "data_report"
+            ],
+            "type": "string"
+           },
+           {
+            "description": "A value as the API shows it; only id counts.",
+            "properties": {
+             "id": {
+              "description": "Id of the value.",
+              "minimum": 1,
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id"
+            ],
+            "type": "object"
+           }
+          ],
+          "description": "Document type: id or code of atrion.document.type, e.g. insurance.",
+          "title": "Document type",
+          "x-atrion-labels": {
+           "bank_document": "Bank and mortgage",
+           "certificate": "Inspection or certificate",
+           "correspondence": "Correspondence",
+           "data_report": "Data protection information",
+           "handover_protocol": "Handover protocol",
+           "house_rules": "House rules",
+           "initial_rent_form": "Form for the initial rent",
+           "insurance": "Insurance",
+           "invoice": "Invoice",
+           "land_register": "Land register extract",
+           "management_contract": "Management contract",
+           "meeting_minutes": "Minutes of the owners’ meeting",
+           "other": "Other",
+           "permit": "Permit",
+           "photo": "Photo",
+           "plan": "Plan",
+           "power_of_attorney": "Power of attorney",
+           "quote": "Quote",
+           "regulations": "Condominium regulations",
+           "rent_change": "Rent change",
+           "rental_contract": "Rental contract",
+           "service_contract": "Service contract",
+           "statement": "Statement of costs",
+           "tax": "Taxes",
+           "termination": "Termination",
+           "work_report": "Work report"
+          },
+          "x-atrion-resource": "atrion.document.type"
          }
         },
         "type": "object"
@@ -43368,6 +44867,145 @@
     "x-atrion-area": "documents",
     "x-atrion-group": "atrion_base.group_admin",
     "x-atrion-operation": "document_target.archive",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/document_targets/{id}/delete": {
+   "post": {
+    "description": "Deletes a required document from the list, for good; documents that are there stay. To pause it, archive it instead. Only atrion Administrator.",
+    "operationId": "document_target_delete",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "type": "string"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "dry_run": {
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "deleted": {
+             "description": "Always true.",
+             "type": "boolean"
+            },
+            "id": {
+             "description": "Id of the deleted entry.",
+             "format": "uuid",
+             "type": "string"
+            }
+           },
+           "required": [
+            "id",
+            "deleted"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Deletes a required document from the list, for good; documents that are there stay.",
+    "tags": [
+     "document_target"
+    ],
+    "x-atrion-area": "documents",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "document_target.delete",
     "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
@@ -105212,7 +106850,7 @@
                 "type": "null"
                }
               ],
-              "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+              "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
               "title": "Retention (years)"
              },
              "state": {
@@ -106111,6 +107749,13 @@
           "title": "Number",
           "type": "string"
          },
+         "retention_years": {
+          "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Retention (years)",
+          "type": "integer"
+         },
          "teams": {
           "description": "Teams that look after the mandate, beside those of its management unit; their members see it. The whole list of ids; one at a time: team.attach and team.detach.",
           "items": {
@@ -106648,7 +108293,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -107370,7 +109015,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -108253,6 +109898,13 @@
           "title": "Reason",
           "type": "string"
          },
+         "retention_years": {
+          "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
+          "maximum": 2147483647,
+          "minimum": -2147483648,
+          "title": "Retention (years)",
+          "type": "integer"
+         },
          "teams": {
           "description": "Teams that look after the mandate, beside those of its management unit; their members see it. The whole list of ids; one at a time: team.attach and team.detach.",
           "items": {
@@ -108733,7 +110385,7 @@
                "type": "null"
               }
              ],
-             "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+             "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
              "title": "Retention (years)"
             },
             "state": {
@@ -109470,7 +111122,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -110202,7 +111854,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -111073,7 +112725,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -111991,7 +113643,7 @@
              "type": "null"
             }
            ],
-           "description": "At least 10 years (Swiss Code of Obligations, art. 958f).",
+           "description": "Years its documents are kept at least after its end; 10 or more, default 10.",
            "title": "Retention (years)"
           },
           "state": {
@@ -138020,6 +139672,10 @@
            "description": "Groups beyond the limit; count and sums above have them all.",
            "type": "integer"
           },
+          "left_out": {
+           "description": "Rents of leases still in draft that match too: they are in none of the numbers. Say so when it is not 0.",
+           "type": "integer"
+          },
           "resource": {
            "description": "What was counted.",
            "type": "string"
@@ -138057,6 +139713,7 @@
           "resource",
           "count",
           "sums",
+          "left_out",
           "groups",
           "groups_left_out"
          ],
@@ -140485,6 +142142,315 @@
     "x-atrion-version": 1
    }
   },
+  "/op/inbox.configure": {
+   "post": {
+    "description": "Changes the e-mail address of the inbox and whose e-mails it takes. What is left out stays as it is. Only the administrator of the settings.",
+    "operationId": "inbox_configure",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "accept": {
+          "description": "Whose e-mails it takes; «employees» only with Odoo's app Employees.",
+          "enum": [
+           "everyone",
+           "partners",
+           "employees"
+          ],
+          "type": "string",
+          "x-atrion-labels": {
+           "employees": "Own staff",
+           "everyone": "Everybody",
+           "partners": "Known contacts"
+          }
+         },
+         "address": {
+          "anyOf": [
+           {
+            "maxLength": 64,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The part before the @, e.g. documents; null: the inbox takes no e-mails."
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "accept": {
+             "description": "Whose e-mails it takes; others get theirs back.",
+             "enum": [
+              "everyone",
+              "partners",
+              "employees"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "employees": "Own staff",
+              "everyone": "Everybody",
+              "partners": "Known contacts"
+             }
+            },
+            "address": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "The part before the @; null: the inbox takes no e-mails."
+            },
+            "domain": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "The mail domain, the part behind the @."
+            }
+           },
+           "required": [
+            "address",
+            "domain",
+            "accept"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Changes the e-mail address of the inbox and whose e-mails it takes.",
+    "tags": [
+     "inbox"
+    ],
+    "x-atrion-area": "inbox",
+    "x-atrion-group": "base.group_system",
+    "x-atrion-operation": "inbox.configure",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/inbox.settings": {
+   "post": {
+    "description": "Shows the e-mail address of the inbox and whose e-mails it takes. Only the administrator of the settings.",
+    "operationId": "inbox_settings",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "accept": {
+           "description": "Whose e-mails it takes; others get theirs back.",
+           "enum": [
+            "everyone",
+            "partners",
+            "employees"
+           ],
+           "type": "string",
+           "x-atrion-labels": {
+            "employees": "Own staff",
+            "everyone": "Everybody",
+            "partners": "Known contacts"
+           }
+          },
+          "address": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "The part before the @; null: the inbox takes no e-mails."
+          },
+          "domain": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "The mail domain, the part behind the @."
+          }
+         },
+         "required": [
+          "address",
+          "domain",
+          "accept"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Shows the e-mail address of the inbox and whose e-mails it takes.",
+    "tags": [
+     "inbox"
+    ],
+    "x-atrion-area": "inbox",
+    "x-atrion-group": "base.group_system",
+    "x-atrion-operation": "inbox.settings",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
   "/op/kai.archive": {
    "post": {
     "description": "Archives a conversation with Kai, with or without feedback of the person. The atrion Administrators read the feedback in the audit log.",
@@ -141052,6 +143018,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -141109,7 +143097,74 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
+                },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
                 },
                 "replaced_by": {
                  "description": "What took its place.",
@@ -141236,6 +143291,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -141246,7 +143302,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -141265,6 +143322,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -141275,7 +143336,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -142199,6 +144261,28 @@
               ],
               "description": "Its page in atrion."
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -142256,7 +144340,74 @@
                 "type": "null"
                }
               ],
-              "description": "Short quote; none of a record of atrion."
+              "description": "Short quote; of a calculation its steps, none of a record of atrion."
+             },
+             "records": {
+              "anyOf": [
+               {
+                "additionalProperties": false,
+                "properties": {
+                 "columns": {
+                  "description": "What values has of each record.",
+                  "items": {
+                   "type": "string"
+                  },
+                  "type": "array"
+                 },
+                 "rows": {
+                  "description": "The first 50, those without an amount before the others.",
+                  "items": {
+                   "additionalProperties": false,
+                   "properties": {
+                    "link": {
+                     "anyOf": [
+                      {
+                       "type": "string"
+                      },
+                      {
+                       "type": "null"
+                      }
+                     ],
+                     "description": "Its page in atrion; null: the person does not see it."
+                    },
+                    "name": {
+                     "description": "Name of the record.",
+                     "type": "string"
+                    },
+                    "values": {
+                     "description": "A text per column; empty: no value.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    }
+                   },
+                   "required": [
+                    "name",
+                    "link",
+                    "values"
+                   ],
+                   "type": "object"
+                  },
+                  "type": "array"
+                 },
+                 "total": {
+                  "description": "Number of records the person sees now.",
+                  "type": "integer"
+                 }
+                },
+                "required": [
+                 "total",
+                 "columns",
+                 "rows"
+                ],
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
              },
              "replaced_by": {
               "description": "What took its place.",
@@ -142383,6 +144534,7 @@
              "link",
              "place",
              "quote",
+             "records",
              "outdated",
              "changes",
              "also",
@@ -142393,7 +144545,8 @@
              "date_start",
              "date_end",
              "replaced_by",
-             "replaces"
+             "replaces",
+             "mentions"
             ],
             "type": "object"
            },
@@ -142412,6 +144565,10 @@
             "failed": "Kai could not answer",
             "waiting": "Kai still looks it up"
            }
+          },
+          "unlisted": {
+           "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+           "type": "boolean"
           }
          },
          "required": [
@@ -142423,6 +144580,7 @@
           "blocks",
           "cantons",
           "sources",
+          "unlisted",
           "number",
           "name",
           "conversation"
@@ -142472,6 +144630,786 @@
     "x-atrion-area": "kai",
     "x-atrion-group": "atrion_kai.group_kai",
     "x-atrion-operation": "kai.ask",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/kai.configuration": {
+   "post": {
+    "description": "Shows the configuration of Kai: its model, who may ask, whose law counts, what Kai may read, and the state of its knowledge file. Only atrion Administrator.",
+    "operationId": "kai_configuration",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "access": {
+           "description": "Who may ask.",
+           "enum": [
+            "user",
+            "admin"
+           ],
+           "type": "string",
+           "x-atrion-labels": {
+            "admin": "Only atrion Administrators",
+            "user": "Every atrion User"
+           }
+          },
+          "accounting": {
+           "description": "Kai reads invoices, payments, open items and balances.",
+           "type": "boolean"
+          },
+          "canton": {
+           "anyOf": [
+            {
+             "enum": [
+              "AG",
+              "AI",
+              "AR",
+              "BE",
+              "BL",
+              "BS",
+              "FR",
+              "GE",
+              "GL",
+              "GR",
+              "JU",
+              "LU",
+              "NE",
+              "NW",
+              "OW",
+              "SG",
+              "SH",
+              "SO",
+              "SZ",
+              "TG",
+              "TI",
+              "UR",
+              "VD",
+              "VS",
+              "ZG",
+              "ZH"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "AG": "Canton of Aargau",
+              "AI": "Canton of Appenzell Innerrhoden",
+              "AR": "Canton of Appenzell Ausserrhoden",
+              "BE": "Canton of Bern",
+              "BL": "Canton of Basel-Landschaft",
+              "BS": "Canton of Basel-Stadt",
+              "FR": "Canton of Fribourg",
+              "GE": "Canton of Geneva",
+              "GL": "Canton of Glarus",
+              "GR": "Canton of Graubünden",
+              "JU": "Canton of Jura",
+              "LU": "Canton of Lucerne",
+              "NE": "Canton of Neuchâtel",
+              "NW": "Canton of Nidwalden",
+              "OW": "Canton of Obwalden",
+              "SG": "Canton of St. Gallen",
+              "SH": "Canton of Schaffhausen",
+              "SO": "Canton of Solothurn",
+              "SZ": "Canton of Schwyz",
+              "TG": "Canton of Thurgau",
+              "TI": "Canton of Ticino",
+              "UR": "Canton of Uri",
+              "VD": "Canton of Vaud",
+              "VS": "Canton of Valais",
+              "ZG": "Canton of Zug",
+              "ZH": "Canton of Zurich"
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Whose cantonal rules count then; null: all of the country."
+          },
+          "country": {
+           "description": "Whose law counts when a question is about no property.",
+           "enum": [
+            "CH"
+           ],
+           "type": "string",
+           "x-atrion-labels": {
+            "CH": "Switzerland"
+           }
+          },
+          "created": {
+           "anyOf": [
+            {
+             "format": "date-time",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "When the knowledge file was prepared."
+          },
+          "documents": {
+           "description": "Kai finds and reads documents.",
+           "type": "boolean"
+          },
+          "inbox": {
+           "description": "Kai reads the inbox and the messages on the records.",
+           "type": "boolean"
+          },
+          "mcp": {
+           "description": "Kai answers over MCP too.",
+           "type": "boolean"
+          },
+          "model": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "The model Kai answers with."
+          },
+          "passages": {
+           "description": "Passages in the knowledge file.",
+           "type": "integer"
+          },
+          "problem": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Why Kai cannot answer; null: it can."
+          },
+          "provider": {
+           "anyOf": [
+            {
+             "additionalProperties": false,
+             "properties": {
+              "id": {
+               "description": "Id of the linked record.",
+               "format": "uuid",
+               "type": "string"
+              },
+              "name": {
+               "description": "Display name of the linked record.",
+               "type": "string"
+              }
+             },
+             "required": [
+              "id",
+              "name"
+             ],
+             "type": "object",
+             "x-atrion-resource": "atrion.ai.provider"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "The provider of the model; null: none can answer."
+          },
+          "records": {
+           "description": "Kai looks up the data of atrion with the rights of the person who asks.",
+           "type": "boolean"
+          },
+          "sorting": {
+           "description": "The model sorts the passages found; one more call to the provider for every question.",
+           "type": "boolean"
+          },
+          "sources": {
+           "description": "Sources in the knowledge file.",
+           "type": "integer"
+          },
+          "state": {
+           "description": "The knowledge file.",
+           "enum": [
+            "ready",
+            "no_file",
+            "no_key",
+            "wrong_key",
+            "wrong_format",
+            "damaged"
+           ],
+           "type": "string",
+           "x-atrion-labels": {
+            "damaged": "The file is damaged",
+            "no_file": "No knowledge file",
+            "no_key": "The server has no key",
+            "ready": "Loaded",
+            "wrong_format": "The file has a format this version of atrion does not read",
+            "wrong_key": "The key does not fit"
+           }
+          },
+          "web": {
+           "description": "Kai searches the internet when its knowledge is not enough.",
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "provider",
+          "model",
+          "problem",
+          "access",
+          "country",
+          "canton",
+          "records",
+          "documents",
+          "inbox",
+          "accounting",
+          "web",
+          "sorting",
+          "mcp",
+          "state",
+          "created",
+          "sources",
+          "passages"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Shows the configuration of Kai: its model, who may ask, whose law counts, what Kai may read, and the state of its knowledge file.",
+    "tags": [
+     "kai"
+    ],
+    "x-atrion-area": "kai",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "kai.configuration",
+    "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/kai.configure": {
+   "post": {
+    "description": "Changes the configuration of Kai. What is left out stays as it is. Only atrion Administrator.",
+    "operationId": "kai_configure",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "access": {
+          "description": "Who may ask.",
+          "enum": [
+           "user",
+           "admin"
+          ],
+          "type": "string",
+          "x-atrion-labels": {
+           "admin": "Only atrion Administrators",
+           "user": "Every atrion User"
+          }
+         },
+         "accounting": {
+          "description": "Kai reads invoices, payments, open items and balances.",
+          "type": "boolean"
+         },
+         "canton": {
+          "anyOf": [
+           {
+            "enum": [
+             "AG",
+             "AI",
+             "AR",
+             "BE",
+             "BL",
+             "BS",
+             "FR",
+             "GE",
+             "GL",
+             "GR",
+             "JU",
+             "LU",
+             "NE",
+             "NW",
+             "OW",
+             "SG",
+             "SH",
+             "SO",
+             "SZ",
+             "TG",
+             "TI",
+             "UR",
+             "VD",
+             "VS",
+             "ZG",
+             "ZH"
+            ],
+            "type": "string",
+            "x-atrion-labels": {
+             "AG": "Canton of Aargau",
+             "AI": "Canton of Appenzell Innerrhoden",
+             "AR": "Canton of Appenzell Ausserrhoden",
+             "BE": "Canton of Bern",
+             "BL": "Canton of Basel-Landschaft",
+             "BS": "Canton of Basel-Stadt",
+             "FR": "Canton of Fribourg",
+             "GE": "Canton of Geneva",
+             "GL": "Canton of Glarus",
+             "GR": "Canton of Graubünden",
+             "JU": "Canton of Jura",
+             "LU": "Canton of Lucerne",
+             "NE": "Canton of Neuchâtel",
+             "NW": "Canton of Nidwalden",
+             "OW": "Canton of Obwalden",
+             "SG": "Canton of St. Gallen",
+             "SH": "Canton of Schaffhausen",
+             "SO": "Canton of Solothurn",
+             "SZ": "Canton of Schwyz",
+             "TG": "Canton of Thurgau",
+             "TI": "Canton of Ticino",
+             "UR": "Canton of Uri",
+             "VD": "Canton of Vaud",
+             "VS": "Canton of Valais",
+             "ZG": "Canton of Zug",
+             "ZH": "Canton of Zurich"
+            }
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Whose cantonal rules count then; null: all of the country."
+         },
+         "country": {
+          "description": "Whose law counts when a question is about no property. A canton of another country goes.",
+          "enum": [
+           "CH"
+          ],
+          "type": "string",
+          "x-atrion-labels": {
+           "CH": "Switzerland"
+          }
+         },
+         "documents": {
+          "description": "Kai finds and reads documents.",
+          "type": "boolean"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "inbox": {
+          "description": "Kai reads the inbox and the messages on the records.",
+          "type": "boolean"
+         },
+         "mcp": {
+          "description": "Kai answers over MCP too.",
+          "type": "boolean"
+         },
+         "model": {
+          "description": "The chat model Kai answers with, of a provider that is reachable and may get personal data.",
+          "maxLength": 200,
+          "type": "string"
+         },
+         "provider": {
+          "description": "Provider of the model; needed only when several offer a model of this name.",
+          "format": "uuid",
+          "type": "string"
+         },
+         "records": {
+          "description": "Kai looks up the data of atrion with the rights of the person who asks.",
+          "type": "boolean"
+         },
+         "sorting": {
+          "description": "The model sorts the passages found; one more call to the provider for every question.",
+          "type": "boolean"
+         },
+         "web": {
+          "description": "Kai searches the internet when its knowledge is not enough.",
+          "type": "boolean"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "access": {
+             "description": "Who may ask.",
+             "enum": [
+              "user",
+              "admin"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "admin": "Only atrion Administrators",
+              "user": "Every atrion User"
+             }
+            },
+            "accounting": {
+             "description": "Kai reads invoices, payments, open items and balances.",
+             "type": "boolean"
+            },
+            "canton": {
+             "anyOf": [
+              {
+               "enum": [
+                "AG",
+                "AI",
+                "AR",
+                "BE",
+                "BL",
+                "BS",
+                "FR",
+                "GE",
+                "GL",
+                "GR",
+                "JU",
+                "LU",
+                "NE",
+                "NW",
+                "OW",
+                "SG",
+                "SH",
+                "SO",
+                "SZ",
+                "TG",
+                "TI",
+                "UR",
+                "VD",
+                "VS",
+                "ZG",
+                "ZH"
+               ],
+               "type": "string",
+               "x-atrion-labels": {
+                "AG": "Canton of Aargau",
+                "AI": "Canton of Appenzell Innerrhoden",
+                "AR": "Canton of Appenzell Ausserrhoden",
+                "BE": "Canton of Bern",
+                "BL": "Canton of Basel-Landschaft",
+                "BS": "Canton of Basel-Stadt",
+                "FR": "Canton of Fribourg",
+                "GE": "Canton of Geneva",
+                "GL": "Canton of Glarus",
+                "GR": "Canton of Graubünden",
+                "JU": "Canton of Jura",
+                "LU": "Canton of Lucerne",
+                "NE": "Canton of Neuchâtel",
+                "NW": "Canton of Nidwalden",
+                "OW": "Canton of Obwalden",
+                "SG": "Canton of St. Gallen",
+                "SH": "Canton of Schaffhausen",
+                "SO": "Canton of Solothurn",
+                "SZ": "Canton of Schwyz",
+                "TG": "Canton of Thurgau",
+                "TI": "Canton of Ticino",
+                "UR": "Canton of Uri",
+                "VD": "Canton of Vaud",
+                "VS": "Canton of Valais",
+                "ZG": "Canton of Zug",
+                "ZH": "Canton of Zurich"
+               }
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Whose cantonal rules count then; null: all of the country."
+            },
+            "country": {
+             "description": "Whose law counts when a question is about no property.",
+             "enum": [
+              "CH"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "CH": "Switzerland"
+             }
+            },
+            "created": {
+             "anyOf": [
+              {
+               "format": "date-time",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "When the knowledge file was prepared."
+            },
+            "documents": {
+             "description": "Kai finds and reads documents.",
+             "type": "boolean"
+            },
+            "inbox": {
+             "description": "Kai reads the inbox and the messages on the records.",
+             "type": "boolean"
+            },
+            "mcp": {
+             "description": "Kai answers over MCP too.",
+             "type": "boolean"
+            },
+            "model": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "The model Kai answers with."
+            },
+            "passages": {
+             "description": "Passages in the knowledge file.",
+             "type": "integer"
+            },
+            "problem": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Why Kai cannot answer; null: it can."
+            },
+            "provider": {
+             "anyOf": [
+              {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Id of the linked record.",
+                 "format": "uuid",
+                 "type": "string"
+                },
+                "name": {
+                 "description": "Display name of the linked record.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object",
+               "x-atrion-resource": "atrion.ai.provider"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "The provider of the model; null: none can answer."
+            },
+            "records": {
+             "description": "Kai looks up the data of atrion with the rights of the person who asks.",
+             "type": "boolean"
+            },
+            "sorting": {
+             "description": "The model sorts the passages found; one more call to the provider for every question.",
+             "type": "boolean"
+            },
+            "sources": {
+             "description": "Sources in the knowledge file.",
+             "type": "integer"
+            },
+            "state": {
+             "description": "The knowledge file.",
+             "enum": [
+              "ready",
+              "no_file",
+              "no_key",
+              "wrong_key",
+              "wrong_format",
+              "damaged"
+             ],
+             "type": "string",
+             "x-atrion-labels": {
+              "damaged": "The file is damaged",
+              "no_file": "No knowledge file",
+              "no_key": "The server has no key",
+              "ready": "Loaded",
+              "wrong_format": "The file has a format this version of atrion does not read",
+              "wrong_key": "The key does not fit"
+             }
+            },
+            "web": {
+             "description": "Kai searches the internet when its knowledge is not enough.",
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "provider",
+            "model",
+            "problem",
+            "access",
+            "country",
+            "canton",
+            "records",
+            "documents",
+            "inbox",
+            "accounting",
+            "web",
+            "sorting",
+            "mcp",
+            "state",
+            "created",
+            "sources",
+            "passages"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Changes the configuration of Kai.",
+    "tags": [
+     "kai"
+    ],
+    "x-atrion-area": "kai",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "kai.configure",
     "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
@@ -143026,6 +145964,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -143083,7 +146043,74 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
+                },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
                 },
                 "replaced_by": {
                  "description": "What took its place.",
@@ -143210,6 +146237,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -143220,7 +146248,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -143239,6 +146268,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -143249,7 +146282,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -144351,6 +147385,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -144408,7 +147464,74 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
+                },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
                 },
                 "replaced_by": {
                  "description": "What took its place.",
@@ -144535,6 +147658,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -144545,7 +147669,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -144564,6 +147689,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -144574,7 +147703,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -145376,6 +148506,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -145433,7 +148585,74 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
+                },
+                "records": {
+                 "anyOf": [
+                  {
+                   "additionalProperties": false,
+                   "properties": {
+                    "columns": {
+                     "description": "What values has of each record.",
+                     "items": {
+                      "type": "string"
+                     },
+                     "type": "array"
+                    },
+                    "rows": {
+                     "description": "The first 50, those without an amount before the others.",
+                     "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                       "link": {
+                        "anyOf": [
+                         {
+                          "type": "string"
+                         },
+                         {
+                          "type": "null"
+                         }
+                        ],
+                        "description": "Its page in atrion; null: the person does not see it."
+                       },
+                       "name": {
+                        "description": "Name of the record.",
+                        "type": "string"
+                       },
+                       "values": {
+                        "description": "A text per column; empty: no value.",
+                        "items": {
+                         "type": "string"
+                        },
+                        "type": "array"
+                       }
+                      },
+                      "required": [
+                       "name",
+                       "link",
+                       "values"
+                      ],
+                      "type": "object"
+                     },
+                     "type": "array"
+                    },
+                    "total": {
+                     "description": "Number of records the person sees now.",
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "total",
+                    "columns",
+                    "rows"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "description": "The records a number of the answer comes from, read now with the rights of the person; null: the source is none of these."
                 },
                 "replaced_by": {
                  "description": "What took its place.",
@@ -145560,6 +148779,7 @@
                 "link",
                 "place",
                 "quote",
+                "records",
                 "outdated",
                 "changes",
                 "also",
@@ -145570,7 +148790,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -145589,6 +148810,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -145599,7 +148824,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -146208,6 +149434,28 @@
               "description": "Its page in atrion.",
               "type": "string"
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -146365,6 +149613,7 @@
              "date_end",
              "replaced_by",
              "replaces",
+             "mentions",
              "place",
              "quote",
              "outdated",
@@ -146684,6 +149933,28 @@
            "description": "Its page in atrion.",
            "type": "string"
           },
+          "mentions": {
+           "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "description": "Number of the source, for kai.source.",
+              "type": "integer"
+             },
+             "name": {
+              "description": "Title of the source.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
           "municipality": {
            "anyOf": [
             {
@@ -147001,6 +150272,7 @@
           "date_end",
           "replaced_by",
           "replaces",
+          "mentions",
           "art",
           "label",
           "short",
@@ -147652,6 +150924,28 @@
               "description": "Its page in atrion.",
               "type": "string"
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -147925,6 +151219,7 @@
              "date_end",
              "replaced_by",
              "replaces",
+             "mentions",
              "art",
              "label",
              "short",
@@ -150555,6 +153850,19 @@
                 "unassigned": "Not assigned"
                },
                "x-atrion-resource": "l10n_ch.residence.permit"
+              },
+              "residence_permit_agreement": {
+               "description": "Subcategory of eCH-0006; empty when not known.",
+               "enum": [
+                "eu_efta",
+                "other"
+               ],
+               "title": "Permit agreement",
+               "type": "string",
+               "x-atrion-labels": {
+                "eu_efta": "Under the EU/EFTA agreement",
+                "other": "Not under the EU/EFTA agreement"
+               }
               },
               "residence_permit_until": {
                "description": "Residence permit until",
@@ -156977,7 +160285,7 @@
                  "type": "null"
                 }
                ],
-               "description": "Total index of the Federal Statistical Office (BFS).",
+               "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
                "title": "Index"
               }
              },
@@ -157060,7 +160368,7 @@
                  "type": "null"
                 }
                ],
-               "description": "Publication of the Federal Office for Housing (BWO).",
+               "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
                "title": "Source"
               }
              },
@@ -157127,6 +160435,343 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "rent_index.lookup",
     "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/target_rent.create_from_leases": {
+   "post": {
+    "description": "Takes the rents of today's leases over as target rents from today on, up to 500 units in one go, all or none. A unit that has a target rent for today or later keeps it, and no lease changes. A personal discount is not taken over. Look at target_rent.preview_from_leases first.",
+    "operationId": "target_rent_create_from_leases",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "mandate": {
+          "description": "Only the units of this mandate.",
+          "format": "uuid",
+          "type": "string"
+         },
+         "property": {
+          "description": "Only the units of this property.",
+          "format": "uuid",
+          "type": "string"
+         },
+         "units": {
+          "description": "Only these units; without units, property and mandate all you may see.",
+          "items": {
+           "format": "uuid",
+           "type": "string"
+          },
+          "maxItems": 500,
+          "type": "array"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "count": {
+           "description": "Number of items.",
+           "type": "integer"
+          },
+          "items": {
+           "description": "The units whose lease gives the target rent.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A target rent from the lease.",
+            "properties": {
+             "charges": {
+              "description": "Ancillary costs per month in CHF.",
+              "type": "number"
+             },
+             "components": {
+              "description": "The components taken over.",
+              "items": {
+               "additionalProperties": false,
+               "description": "A part of the rent.",
+               "properties": {
+                "amount": {
+                 "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                 "minimum": 0,
+                 "type": "number"
+                },
+                "component": {
+                 "additionalProperties": false,
+                 "description": "Rent component.",
+                 "properties": {
+                  "code": {
+                   "description": "Fixed code of the value.",
+                   "type": "string"
+                  },
+                  "id": {
+                   "description": "Id of the value.",
+                   "type": "integer"
+                  },
+                  "name": {
+                   "description": "Label of the value.",
+                   "type": "string"
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "code",
+                  "name"
+                 ],
+                 "type": "object",
+                 "x-atrion-resource": "atrion.master.rent.component"
+                }
+               },
+               "required": [
+                "component",
+                "amount"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "gross": {
+              "description": "Gross rent per month in CHF.",
+              "type": "number"
+             },
+             "lease": {
+              "additionalProperties": false,
+              "description": "Today's lease.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.lease"
+             },
+             "net": {
+              "description": "Net rent per month in CHF, without a personal discount.",
+              "type": "number"
+             },
+             "number": {
+              "description": "Full number of the unit, e.g. 12/101.",
+              "type": "string"
+             },
+             "unit": {
+              "additionalProperties": false,
+              "description": "The unit.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.unit"
+             }
+            },
+            "required": [
+             "unit",
+             "number",
+             "lease",
+             "components",
+             "net",
+             "charges",
+             "gross"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "skipped": {
+           "description": "The units left as they are, and why.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A unit left as it is.",
+            "properties": {
+             "number": {
+              "description": "Full number of the unit, e.g. 12/101.",
+              "type": "string"
+             },
+             "reason": {
+              "description": "The status of a unit that is not let; target_rent: it has one for today or later, which stays; no_rent: its lease has no rent today; zero_rent: the net rent is 0.",
+              "enum": [
+               "vacant",
+               "pending",
+               "owner_occupied",
+               "own_use",
+               "ended",
+               "target_rent",
+               "no_rent",
+               "zero_rent"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+               "ended": "ended",
+               "no_rent": "no_rent",
+               "own_use": "own_use",
+               "owner_occupied": "owner_occupied",
+               "pending": "pending",
+               "target_rent": "target_rent",
+               "vacant": "vacant",
+               "zero_rent": "zero_rent"
+              }
+             },
+             "unit": {
+              "additionalProperties": false,
+              "description": "The unit.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.unit"
+             }
+            },
+            "required": [
+             "unit",
+             "number",
+             "reason"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "totals": {
+           "additionalProperties": false,
+           "description": "Sums of the items.",
+           "properties": {
+            "charges": {
+             "description": "Ancillary costs per month in CHF.",
+             "type": "number"
+            },
+            "gross": {
+             "description": "Gross rent per month in CHF.",
+             "type": "number"
+            },
+            "net": {
+             "description": "Net rent per month in CHF, without a personal discount.",
+             "type": "number"
+            }
+           },
+           "required": [
+            "net",
+            "charges",
+            "gross"
+           ],
+           "type": "object"
+          }
+         },
+         "required": [
+          "items",
+          "skipped",
+          "count",
+          "totals"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Takes the rents of today's leases over as target rents from today on, up to 500 units in one go, all or none.",
+    "tags": [
+     "target_rent"
+    ],
+    "x-atrion-area": "contracts",
+    "x-atrion-group": "atrion_base.group_user",
+    "x-atrion-operation": "target_rent.create_from_leases",
+    "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
   },
@@ -157693,6 +161338,343 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "target_rent.create_many",
     "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/op/target_rent.preview_from_leases": {
+   "post": {
+    "description": "Shows which target rents target_rent.create_from_leases would create, and which units it leaves as they are and why. Saves nothing.",
+    "operationId": "target_rent_preview_from_leases",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "mandate": {
+          "description": "Only the units of this mandate.",
+          "format": "uuid",
+          "type": "string"
+         },
+         "property": {
+          "description": "Only the units of this property.",
+          "format": "uuid",
+          "type": "string"
+         },
+         "units": {
+          "description": "Only these units; without units, property and mandate all you may see.",
+          "items": {
+           "format": "uuid",
+           "type": "string"
+          },
+          "maxItems": 500,
+          "type": "array"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "count": {
+           "description": "Number of items.",
+           "type": "integer"
+          },
+          "items": {
+           "description": "The units whose lease gives the target rent.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A target rent from the lease.",
+            "properties": {
+             "charges": {
+              "description": "Ancillary costs per month in CHF.",
+              "type": "number"
+             },
+             "components": {
+              "description": "The components taken over.",
+              "items": {
+               "additionalProperties": false,
+               "description": "A part of the rent.",
+               "properties": {
+                "amount": {
+                 "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                 "minimum": 0,
+                 "type": "number"
+                },
+                "component": {
+                 "additionalProperties": false,
+                 "description": "Rent component.",
+                 "properties": {
+                  "code": {
+                   "description": "Fixed code of the value.",
+                   "type": "string"
+                  },
+                  "id": {
+                   "description": "Id of the value.",
+                   "type": "integer"
+                  },
+                  "name": {
+                   "description": "Label of the value.",
+                   "type": "string"
+                  }
+                 },
+                 "required": [
+                  "id",
+                  "code",
+                  "name"
+                 ],
+                 "type": "object",
+                 "x-atrion-resource": "atrion.master.rent.component"
+                }
+               },
+               "required": [
+                "component",
+                "amount"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "gross": {
+              "description": "Gross rent per month in CHF.",
+              "type": "number"
+             },
+             "lease": {
+              "additionalProperties": false,
+              "description": "Today's lease.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.lease"
+             },
+             "net": {
+              "description": "Net rent per month in CHF, without a personal discount.",
+              "type": "number"
+             },
+             "number": {
+              "description": "Full number of the unit, e.g. 12/101.",
+              "type": "string"
+             },
+             "unit": {
+              "additionalProperties": false,
+              "description": "The unit.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.unit"
+             }
+            },
+            "required": [
+             "unit",
+             "number",
+             "lease",
+             "components",
+             "net",
+             "charges",
+             "gross"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "skipped": {
+           "description": "The units left as they are, and why.",
+           "items": {
+            "additionalProperties": false,
+            "description": "A unit left as it is.",
+            "properties": {
+             "number": {
+              "description": "Full number of the unit, e.g. 12/101.",
+              "type": "string"
+             },
+             "reason": {
+              "description": "The status of a unit that is not let; target_rent: it has one for today or later, which stays; no_rent: its lease has no rent today; zero_rent: the net rent is 0.",
+              "enum": [
+               "vacant",
+               "pending",
+               "owner_occupied",
+               "own_use",
+               "ended",
+               "target_rent",
+               "no_rent",
+               "zero_rent"
+              ],
+              "type": "string",
+              "x-atrion-labels": {
+               "ended": "ended",
+               "no_rent": "no_rent",
+               "own_use": "own_use",
+               "owner_occupied": "owner_occupied",
+               "pending": "pending",
+               "target_rent": "target_rent",
+               "vacant": "vacant",
+               "zero_rent": "zero_rent"
+              }
+             },
+             "unit": {
+              "additionalProperties": false,
+              "description": "The unit.",
+              "properties": {
+               "id": {
+                "description": "Id of the linked record.",
+                "format": "uuid",
+                "type": "string"
+               },
+               "name": {
+                "description": "Display name of the linked record.",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name"
+              ],
+              "type": "object",
+              "x-atrion-resource": "atrion.unit"
+             }
+            },
+            "required": [
+             "unit",
+             "number",
+             "reason"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "totals": {
+           "additionalProperties": false,
+           "description": "Sums of the items.",
+           "properties": {
+            "charges": {
+             "description": "Ancillary costs per month in CHF.",
+             "type": "number"
+            },
+            "gross": {
+             "description": "Gross rent per month in CHF.",
+             "type": "number"
+            },
+            "net": {
+             "description": "Net rent per month in CHF, without a personal discount.",
+             "type": "number"
+            }
+           },
+           "required": [
+            "net",
+            "charges",
+            "gross"
+           ],
+           "type": "object"
+          }
+         },
+         "required": [
+          "items",
+          "skipped",
+          "count",
+          "totals"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Shows which target rents target_rent.create_from_leases would create, and which units it leaves as they are and why.",
+    "tags": [
+     "target_rent"
+    ],
+    "x-atrion-area": "contracts",
+    "x-atrion-group": "atrion_base.group_user",
+    "x-atrion-operation": "target_rent.preview_from_leases",
+    "x-atrion-read-only": true,
     "x-atrion-version": 1
    }
   },
@@ -165113,7 +169095,7 @@
                 "type": "null"
                }
               ],
-              "description": "Kind of party: id or code of atrion.master.party.type.",
+              "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
               "title": "Type"
              },
              "website": {
@@ -166119,7 +170101,7 @@
             "type": "object"
            }
           ],
-          "description": "Kind of party: id or code of atrion.master.party.type.",
+          "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
           "title": "Type",
           "x-atrion-labels": {
            "community": "Community",
@@ -167297,7 +171279,7 @@
              "type": "null"
             }
            ],
-           "description": "Kind of party: id or code of atrion.master.party.type.",
+           "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
            "title": "Type"
           },
           "website": {
@@ -168576,7 +172558,7 @@
              "type": "null"
             }
            ],
-           "description": "Kind of party: id or code of atrion.master.party.type.",
+           "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
            "title": "Type"
           },
           "website": {
@@ -169400,6 +173382,46 @@
           "maxLength": 128,
           "title": "Street2",
           "type": "string"
+         },
+         "type": {
+          "anyOf": [
+           {
+            "description": "Id of the value.",
+            "minimum": 1,
+            "type": "integer"
+           },
+           {
+            "description": "Code of the value.",
+            "enum": [
+             "individual",
+             "company",
+             "community"
+            ],
+            "type": "string"
+           },
+           {
+            "description": "A value as the API shows it; only id counts.",
+            "properties": {
+             "id": {
+              "description": "Id of the value.",
+              "minimum": 1,
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id"
+            ],
+            "type": "object"
+           }
+          ],
+          "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
+          "title": "Type",
+          "x-atrion-labels": {
+           "community": "Community",
+           "company": "Company",
+           "individual": "Individual"
+          },
+          "x-atrion-resource": "atrion.master.party.type"
          },
          "website": {
           "description": "Main website of the address contact; further ones in communications.",
@@ -170559,7 +174581,7 @@
                "type": "null"
               }
              ],
-             "description": "Kind of party: id or code of atrion.master.party.type.",
+             "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
              "title": "Type"
             },
             "website": {
@@ -171853,7 +175875,7 @@
              "type": "null"
             }
            ],
-           "description": "Kind of party: id or code of atrion.master.party.type.",
+           "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
            "title": "Type"
           },
           "website": {
@@ -173405,7 +177427,7 @@
              "type": "null"
             }
            ],
-           "description": "Kind of party: id or code of atrion.master.party.type.",
+           "description": "Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate.",
            "title": "Type"
           },
           "website": {
@@ -175427,7 +179449,7 @@
                 "type": "null"
                }
               ],
-              "description": "Total index of the Federal Statistical Office (BFS).",
+              "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
               "title": "Index"
              }
             },
@@ -175511,6 +179533,223 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "price_index.search",
     "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   },
+   "post": {
+    "description": "Creates a consumer price index (LIK). With dry_run it only checks and returns all errors.",
+    "operationId": "price_index_create",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "base_month": {
+          "description": "Index base: the month whose index is 100. Only values on the same base can be compared.",
+          "format": "date",
+          "title": "Index base",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "month": {
+          "description": "First day of the month.",
+          "format": "date",
+          "title": "Month",
+          "type": "string"
+         },
+         "published_on": {
+          "description": "Null counts as published from the second month after the month.",
+          "format": "date",
+          "title": "Published on",
+          "type": "string"
+         },
+         "value": {
+          "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
+          "title": "Index",
+          "type": "number"
+         }
+        },
+        "required": [
+         "month",
+         "base_month",
+         "value"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DryRun"
+        }
+       }
+      },
+      "description": "Result of a dry run."
+     },
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "False when the entry is no longer valid (archived).",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "base_month": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Index base: the month whose index is 100. Only values on the same base can be compared.",
+           "title": "Index base"
+          },
+          "id": {
+           "description": "Id of the consumer price index (LIK).",
+           "minimum": 1,
+           "title": "ID",
+           "type": "integer"
+          },
+          "month": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the month.",
+           "title": "Month"
+          },
+          "published_on": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Null counts as published from the second month after the month.",
+           "title": "Published on"
+          },
+          "value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
+           "title": "Index"
+          }
+         },
+         "required": [
+          "id",
+          "month",
+          "base_month",
+          "value",
+          "published_on",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Creates a consumer price index (LIK).",
+    "tags": [
+     "price_index"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "price_index.create",
+    "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
   },
@@ -175606,7 +179845,7 @@
              "type": "null"
             }
            ],
-           "description": "Total index of the Federal Statistical Office (BFS).",
+           "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
            "title": "Index"
           }
          },
@@ -175664,6 +179903,388 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "price_index.read",
     "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   },
+   "patch": {
+    "description": "Changes fields of a consumer price index (LIK). Fields left out stay as they are.",
+    "operationId": "price_index_update",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "base_month": {
+          "description": "Index base: the month whose index is 100. Only values on the same base can be compared.",
+          "format": "date",
+          "title": "Index base",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "month": {
+          "description": "First day of the month.",
+          "format": "date",
+          "title": "Month",
+          "type": "string"
+         },
+         "published_on": {
+          "description": "Null counts as published from the second month after the month.",
+          "format": "date",
+          "title": "Published on",
+          "type": "string"
+         },
+         "value": {
+          "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
+          "title": "Index",
+          "type": "number"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "active": {
+             "description": "False when the entry is no longer valid (archived).",
+             "title": "Active",
+             "type": "boolean"
+            },
+            "base_month": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Index base: the month whose index is 100. Only values on the same base can be compared.",
+             "title": "Index base"
+            },
+            "id": {
+             "description": "Id of the consumer price index (LIK).",
+             "minimum": 1,
+             "title": "ID",
+             "type": "integer"
+            },
+            "month": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "First day of the month.",
+             "title": "Month"
+            },
+            "published_on": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Null counts as published from the second month after the month.",
+             "title": "Published on"
+            },
+            "value": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
+             "title": "Index"
+            }
+           },
+           "required": [
+            "id",
+            "month",
+            "base_month",
+            "value",
+            "published_on",
+            "active"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Changes fields of a consumer price index (LIK).",
+    "tags": [
+     "price_index"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "price_index.update",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/price_indexes/{id}/archive": {
+   "post": {
+    "description": "Archives a consumer price index (LIK). It stays stored and can be restored in atrion; nothing is deleted.",
+    "operationId": "price_index_archive",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "False when the entry is no longer valid (archived).",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "base_month": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Index base: the month whose index is 100. Only values on the same base can be compared.",
+           "title": "Index base"
+          },
+          "id": {
+           "description": "Id of the consumer price index (LIK).",
+           "minimum": 1,
+           "title": "ID",
+           "type": "integer"
+          },
+          "month": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the month.",
+           "title": "Month"
+          },
+          "published_on": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Null counts as published from the second month after the month.",
+           "title": "Published on"
+          },
+          "value": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Total index of the Federal Statistical Office (BFS). A value changed here stays, whatever an update brings.",
+           "title": "Index"
+          }
+         },
+         "required": [
+          "id",
+          "month",
+          "base_month",
+          "value",
+          "published_on",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Archives a consumer price index (LIK).",
+    "tags": [
+     "price_index"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "price_index.archive",
+    "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
   },
@@ -189652,6 +194273,16 @@
            "monthly": "Monthly",
            "weekly": "Weekly"
           }
+         },
+         "name": {
+          "description": "Name",
+          "title": "Name",
+          "type": "string"
+         },
+         "purpose": {
+          "description": "What the check looks for.",
+          "title": "Description",
+          "type": "string"
          }
         },
         "type": "object"
@@ -193215,7 +197846,7 @@
                 "type": "null"
                }
               ],
-              "description": "Publication of the Federal Office for Housing (BWO).",
+              "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
               "title": "Source"
              }
             },
@@ -193299,6 +197930,214 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "reference_rate.search",
     "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   },
+   "post": {
+    "description": "Creates a mortgage reference interest rate. With dry_run it only checks and returns all errors.",
+    "operationId": "reference_rate_create",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "date_start": {
+          "description": "First day the rate is in force; it stays until the next one.",
+          "format": "date",
+          "title": "Valid from",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "rate": {
+          "description": "Rate in percent, in steps of 0.25.",
+          "title": "Rate (%)",
+          "type": "number"
+         },
+         "source_url": {
+          "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
+          "title": "Source",
+          "type": "string"
+         }
+        },
+        "required": [
+         "rate",
+         "date_start"
+        ],
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DryRun"
+        }
+       }
+      },
+      "description": "Result of a dry run."
+     },
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "False when the entry is no longer valid (archived).",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "checked_on": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Day the rate was last compared with the publication.",
+           "title": "Last confirmed on"
+          },
+          "date_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day the rate is in force; it stays until the next one.",
+           "title": "Valid from"
+          },
+          "id": {
+           "description": "Id of the mortgage reference interest rate.",
+           "minimum": 1,
+           "title": "ID",
+           "type": "integer"
+          },
+          "rate": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Rate in percent, in steps of 0.25.",
+           "title": "Rate (%)"
+          },
+          "source_url": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
+           "title": "Source"
+          }
+         },
+         "required": [
+          "id",
+          "rate",
+          "date_start",
+          "checked_on",
+          "source_url",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Creates a mortgage reference interest rate.",
+    "tags": [
+     "reference_rate"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "reference_rate.create",
+    "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
   },
@@ -193393,7 +198232,7 @@
              "type": "null"
             }
            ],
-           "description": "Publication of the Federal Office for Housing (BWO).",
+           "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
            "title": "Source"
           }
          },
@@ -193451,6 +198290,379 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "reference_rate.read",
     "x-atrion-read-only": true,
+    "x-atrion-version": 1
+   },
+   "patch": {
+    "description": "Changes fields of a mortgage reference interest rate. Fields left out stay as they are.",
+    "operationId": "reference_rate_update",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     },
+     {
+      "description": "Only check: run everything, save nothing, return {valid, errors} with all errors.",
+      "in": "query",
+      "name": "dry_run",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": false,
+        "properties": {
+         "date_start": {
+          "description": "First day the rate is in force; it stays until the next one.",
+          "format": "date",
+          "title": "Valid from",
+          "type": "string"
+         },
+         "dry_run": {
+          "default": false,
+          "description": "Only check: run everything, save nothing, return all errors.",
+          "title": "Dry run",
+          "type": "boolean"
+         },
+         "rate": {
+          "description": "Rate in percent, in steps of 0.25.",
+          "title": "Rate (%)",
+          "type": "number"
+         },
+         "source_url": {
+          "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
+          "title": "Source",
+          "type": "string"
+         }
+        },
+        "type": "object"
+       }
+      }
+     },
+     "required": false
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "additionalProperties": false,
+           "properties": {
+            "active": {
+             "description": "False when the entry is no longer valid (archived).",
+             "title": "Active",
+             "type": "boolean"
+            },
+            "checked_on": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Day the rate was last compared with the publication.",
+             "title": "Last confirmed on"
+            },
+            "date_start": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "First day the rate is in force; it stays until the next one.",
+             "title": "Valid from"
+            },
+            "id": {
+             "description": "Id of the mortgage reference interest rate.",
+             "minimum": 1,
+             "title": "ID",
+             "type": "integer"
+            },
+            "rate": {
+             "anyOf": [
+              {
+               "type": "number"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Rate in percent, in steps of 0.25.",
+             "title": "Rate (%)"
+            },
+            "source_url": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
+             "title": "Source"
+            }
+           },
+           "required": [
+            "id",
+            "rate",
+            "date_start",
+            "checked_on",
+            "source_url",
+            "active"
+           ],
+           "type": "object"
+          },
+          {
+           "$ref": "#/components/schemas/DryRun"
+          }
+         ]
+        }
+       }
+      },
+      "description": "Success, or the result of a dry run."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Changes fields of a mortgage reference interest rate.",
+    "tags": [
+     "reference_rate"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "reference_rate.update",
+    "x-atrion-read-only": false,
+    "x-atrion-version": 1
+   }
+  },
+  "/reference_rates/{id}/archive": {
+   "post": {
+    "description": "Archives a mortgage reference interest rate. It stays stored and can be restored in atrion; nothing is deleted.",
+    "operationId": "reference_rate_archive",
+    "parameters": [
+     {
+      "description": "Version of the operation; default the latest. The answer names the version used.",
+      "in": "header",
+      "name": "atrion-Version",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the record.",
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "minimum": 1,
+       "type": "integer"
+      }
+     },
+     {
+      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 128,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "active": {
+           "description": "False when the entry is no longer valid (archived).",
+           "title": "Active",
+           "type": "boolean"
+          },
+          "checked_on": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Day the rate was last compared with the publication.",
+           "title": "Last confirmed on"
+          },
+          "date_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day the rate is in force; it stays until the next one.",
+           "title": "Valid from"
+          },
+          "id": {
+           "description": "Id of the mortgage reference interest rate.",
+           "minimum": 1,
+           "title": "ID",
+           "type": "integer"
+          },
+          "rate": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Rate in percent, in steps of 0.25.",
+           "title": "Rate (%)"
+          },
+          "source_url": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Publication of the Federal Office for Housing (BWO); without it the page of the office.",
+           "title": "Source"
+          }
+         },
+         "required": [
+          "id",
+          "rate",
+          "date_start",
+          "checked_on",
+          "source_url",
+          "active"
+         ],
+         "type": "object"
+        }
+       }
+      },
+      "description": "Success."
+     },
+     "400": {
+      "$ref": "#/components/responses/Problem400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Problem401"
+     },
+     "403": {
+      "$ref": "#/components/responses/Problem403"
+     },
+     "404": {
+      "$ref": "#/components/responses/Problem404"
+     },
+     "409": {
+      "$ref": "#/components/responses/Problem409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Problem413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Problem422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Problem429"
+     }
+    },
+    "security": [
+     {
+      "oauth2": [
+       "atrion"
+      ]
+     }
+    ],
+    "summary": "Archives a mortgage reference interest rate.",
+    "tags": [
+     "reference_rate"
+    ],
+    "x-atrion-area": "master_data",
+    "x-atrion-group": "atrion_base.group_admin",
+    "x-atrion-operation": "reference_rate.archive",
+    "x-atrion-read-only": false,
     "x-atrion-version": 1
    }
   },

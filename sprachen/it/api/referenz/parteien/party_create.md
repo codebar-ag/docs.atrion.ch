@@ -55,6 +55,6 @@ Crea una parte. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `street` | string |  | Nome via |
 | `street2` | string |  | Indirizzo 2 |
-| `type` | Valore: id o codice (`individual`, `company`, `community`) | sì | Tipo di parte: id o codice di atrion.master.party.type. |
+| `type` | Valore: id o codice (`individual`, `company`, `community`) | sì | Tipo di parte: ID o codice di atrion.master.party.type. Cambia solo finché la parte non ha membri né mandati. |
 | `website` | string |  | Sito web principale del contatto dell'indirizzo; gli altri in communications. |
 | `zip` | string |  | NPA. 4 cifre in Svizzera e nel Liechtenstein, altrove al massimo 10 lettere e cifre, senza contare spazi e trattini. |

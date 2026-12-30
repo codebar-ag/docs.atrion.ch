@@ -42,6 +42,7 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 | `document_enclosure_update` | écriture | atrion User | Modifie des champs de l'annexe. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | écriture | atrion Administrator | Archive un document requis. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | écriture | atrion Administrator | Crée un document requis. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_delete` | écriture | atrion Administrator | Supprime définitivement un document requis de la liste ; les documents existants restent. ([REST](../../api/referenz/dokumente/document_target_delete.md)) |
 | `document_target_read` | lecture | atrion User | Lit un document requis par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
 | `document_target_search` | lecture | atrion User | Recherche les documents requis par filtre, texte libre et tri. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
 | `document_target_update` | écriture | atrion Administrator | Modifie des champs du document requis. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

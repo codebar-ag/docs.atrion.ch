@@ -19,9 +19,12 @@ KI-Provider, ihre Verwendungen und der Token-Verbrauch. Die Eingabefelder stehen
 | `ai_usage_search` | lesend | atrion Administrator | Sucht Einträge des Token-Verbrauchs nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_usage_search.md)) |
 | `ai_model_read` | lesend | atrion Administrator | Liest ein KI-Modell über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_model_read.md)) |
 | `ai_model_search` | lesend | atrion Administrator | Sucht KI-Modelle nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_model_search.md)) |
+| `ai_price_archive` | schreibend | atrion Administrator | Archiviert einen KI-Preis. ([REST](../../api/referenz/ki/ai_price_archive.md)) |
+| `ai_price_create` | schreibend | atrion Administrator | Legt einen KI-Preis an. ([REST](../../api/referenz/ki/ai_price_create.md)) |
 | `ai_price_delete_mistake` | schreibend | atrion Administrator | Löscht einen irrtümlich erfassten Preis endgültig: nur solange kein Aufruf mit ihm berechnet wurde. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
 | `ai_price_read` | lesend | atrion Administrator | Liest einen KI-Preis über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_price_read.md)) |
 | `ai_price_search` | lesend | atrion Administrator | Sucht KI-Preise nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_price_search.md)) |
+| `ai_price_update` | schreibend | atrion Administrator | Ändert Felder des KI-Preises. ([REST](../../api/referenz/ki/ai_price_update.md)) |
 | `ai_closing_close` | schreibend | atrion Administrator | Schliesst einen Monat ab: hält seine KI-Nutzung und Kosten endgültig für die Rechnung fest. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
 | `ai_closing_read` | lesend | atrion Administrator | Liest einen Monatsbeleg der KI-Nutzung über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_closing_read.md)) |
 | `ai_closing_search` | lesend | atrion Administrator | Sucht Monatsbelege der KI-Nutzung nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_closing_search.md)) |

@@ -52,5 +52,6 @@ Changes fields of a party. Fields left out stay as they are.
 | `po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |
+| `type` | Value: id or code (`individual`, `company`, `community`) |  | Kind of party: id or code of atrion.master.party.type. It changes only while the party has no members and no mandate. |
 | `website` | string |  | Main website of the address contact; further ones in communications. |
 | `zip` | string |  | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

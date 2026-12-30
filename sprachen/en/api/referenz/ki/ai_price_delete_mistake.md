@@ -8,7 +8,7 @@ description: "atrion API ai_price_delete_mistake (POST /ai_prices/{id}/delete_mi
 
 `POST /api/atrion/v1/ai_prices/{id}/delete_mistake`
 
-Deletes a price captured by mistake, for good: only while no call was calculated with it. A used one is archived in its form. Only atrion Administrator.
+Deletes a price captured by mistake, for good: only while no call was calculated with it. A used one is archived. Only atrion Administrator.
 
 | Property | Value |
 |---|---|

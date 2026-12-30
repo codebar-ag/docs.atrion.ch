@@ -35,3 +35,4 @@ Modifica campi dell'utilizzo dell'IA. I campi omessi restano invariati.
 | `daily_tokens` | integer |  | Dopo questo numero di token di domande e risposte, atrion non chiede più in quel giorno; 0: nessun limite. |
 | `model` | string |  | Modello proprio dell'utilizzo; vuoto: il modello del provider. |
 | `provider` | Valore: id o codice |  | Provider |
+| `sequence` | integer |  | Posizione nell'elenco degli utilizzi. |

@@ -19,6 +19,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 | `house_knowledge_read` | lesend | atrion Administrator | Liest einen Text des Hauswissens über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/house_knowledge_read.md)) |
 | `house_knowledge_search` | lesend | atrion Administrator | Sucht Texte des Hauswissens nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/house_knowledge_search.md)) |
 | `house_knowledge_update` | schreibend | atrion Administrator | Ändert Felder des Textes des Hauswissens. ([REST](../../api/referenz/stammdaten/house_knowledge_update.md)) |
+| `inbox_configure` | schreibend | base.group_system | Ändert die E-Mail-Adresse des Eingangs und wessen E-Mails er annimmt. ([REST](../../api/referenz/stammdaten/inbox_configure.md)) |
+| `inbox_settings` | lesend | base.group_system | Zeigt die E-Mail-Adresse des Eingangs und wessen E-Mails er annimmt. ([REST](../../api/referenz/stammdaten/inbox_settings.md)) |
 | `mandate_bank_account_confirm` | schreibend | account.group_validate_bank_account | Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank und gib die verglichene mit. ([REST](../../api/referenz/stammdaten/mandate_bank_account_confirm.md)) |
 | `mandate_bank_account_read` | lesend | atrion User | Liest ein Bankkonto eines Mandats über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/mandate_bank_account_read.md)) |
 | `mandate_bank_account_search` | lesend | atrion User | Sucht Bankkonten der Mandate nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/mandate_bank_account_search.md)) |

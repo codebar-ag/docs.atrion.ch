@@ -18,6 +18,8 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 [**house_knowledge_update** `PATCH /house_knowledge/{id}` Modifica campi del testo delle regole interne.](house_knowledge_update.md)
 [**house_knowledge_archive** `POST /house_knowledge/{id}/archive` Archivia un testo delle regole interne.](house_knowledge_archive.md)
 [**house_knowledge_delete_mistake** `POST /house_knowledge/{id}/delete_mistake` Elimina definitivamente un testo delle regole interne registrato per errore: nulla vi rimanda; le risposte già date conservano la loro breve citazione.](house_knowledge_delete_mistake.md)
+[**inbox_configure** `POST /op/inbox.configure` Modifica l'indirizzo e-mail della posta in arrivo e di chi accetta le e-mail.](inbox_configure.md)
+[**inbox_settings** `POST /op/inbox.settings` Mostra l'indirizzo e-mail della posta in arrivo e di chi accetta le e-mail.](inbox_settings.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Cerca i conti bancari dei mandati per filtro, testo libero e ordinamento.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Legge un conto bancario di un mandato tramite il suo id, con tutti i campi mostrati dall'API.](mandate_bank_account_read.md)
 [**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Conferma come autentico un conto di un mandato, affinché Odoo registri fatture con esso: confronta prima l'IBAN con un documento della banca e indica quello confrontato.](mandate_bank_account_confirm.md)

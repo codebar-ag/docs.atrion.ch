@@ -15,6 +15,8 @@ Ask Kai and search the knowledge of Swiss real estate management, with sources.
 [**data_summary** `POST /op/data.summary` Counts records and adds up amounts, in all and by group: vacant units by property, rents by mandate, leases that end by month.](data_summary.md)
 [**kai_archive** `POST /op/kai.archive` Archives a conversation with Kai, with or without feedback of the person.](kai_archive.md)
 [**kai_ask** `POST /op/kai.ask` Asks Kai, the expert for Swiss real estate management.](kai_ask.md)
+[**kai_configuration** `POST /op/kai.configuration` Shows the configuration of Kai: its model, who may ask, whose law counts, what Kai may read, and the state of its knowledge file.](kai_configuration.md)
+[**kai_configure** `POST /op/kai.configure` Changes the configuration of Kai.](kai_configure.md)
 [**kai_conversation** `POST /op/kai.conversation` Reads one of the person's own conversations with Kai: every question with its answer, its sources, the statements without a source and the canton of the rules.](kai_conversation.md)
 [**kai_conversations** `POST /op/kai.conversations` Lists the conversations with Kai of the person who asks, nobody else's.](kai_conversations.md)
 [**kai_restore** `POST /op/kai.restore` Takes a conversation with Kai out of the archive.](kai_restore.md)

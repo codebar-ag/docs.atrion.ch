@@ -63,6 +63,7 @@ Changes fields of a mandate. Fields left out stay as they are.
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
 | `reason` | string |  | Why the master data change. Required once the record is no longer a draft and one of these changes: date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Kept only with a change of one of them. |
+| `retention_years` | integer |  | Years its documents are kept at least after its end; 10 or more, default 10. |
 | `teams` | List of Value: id or code |  | Teams that look after the mandate, beside those of its management unit; their members see it. The whole list of ids; one at a time: team.attach and team.detach. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) |  | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |
 | `vat_liable` | boolean |  | The bookkeeping of the mandate is registered for VAT (with vat_number). |

@@ -8,7 +8,7 @@ description: "atrion API ai_price_delete_mistake (POST /ai_prices/{id}/delete_mi
 
 `POST /api/atrion/v1/ai_prices/{id}/delete_mistake`
 
-Supprime définitivement un prix saisi par erreur : seulement tant qu'aucun appel n'a été calculé avec lui. Un prix utilisé s'archive dans son formulaire. Seulement atrion Administrator.
+Supprime définitivement un prix saisi par erreur : seulement tant qu'aucun appel n'a été calculé avec lui. Un prix déjà utilisé s'archive. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

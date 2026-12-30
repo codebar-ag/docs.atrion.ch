@@ -55,6 +55,6 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
-| `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |
+| `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : ID ou code d'atrion.master.party.type. Il ne change que tant que la partie n'a ni membres ni mandat. |
 | `website` | string |  | Site web principal du contact d'adresse ; les autres dans communications. |
 | `zip` | string |  | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |
