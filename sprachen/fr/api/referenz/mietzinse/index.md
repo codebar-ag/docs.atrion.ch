@@ -8,7 +8,9 @@ description: "Référence de l'API atrion : Loyers. Chaque opération sur sa pro
 Loyers théoriques des objets, taux d'intérêt de référence et indice des prix à la consommation.
 
 <div class="atrion-karten" markdown>
+[**target_rent_create_from_leases** `POST /op/target_rent.create_from_leases` Reprend les loyers des baux d'aujourd'hui comme loyers théoriques dès aujourd'hui, jusqu'à 500 objets en une fois, tous ou aucun.](target_rent_create_from_leases.md)
 [**target_rent_create_many** `POST /op/target_rent.create_many` Crée jusqu'à 500 loyers théoriques en une fois, tous ou aucun, p. ex. ceux d'un immeuble ou d'une reprise d'un autre système.](target_rent_create_many.md)
+[**target_rent_preview_from_leases** `POST /op/target_rent.preview_from_leases` Montre quels loyers théoriques target_rent.create_from_leases créerait, et quels objets il laisse tels quels et pourquoi.](target_rent_preview_from_leases.md)
 [**target_rent_search** `GET /target_rents` Recherche les loyers théoriques par filtre, texte libre et tri.](target_rent_search.md)
 [**target_rent_create** `POST /target_rents` Crée un loyer théorique.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Lit un loyer théorique par son id, avec tous les champs que l'API affiche.](target_rent_read.md)

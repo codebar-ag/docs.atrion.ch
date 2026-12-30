@@ -8,7 +8,9 @@ description: "atrion API reference: Rents. Every operation on a page of its own.
 Target rents of the units, the reference interest rate and the consumer price index.
 
 <div class="atrion-karten" markdown>
+[**target_rent_create_from_leases** `POST /op/target_rent.create_from_leases` Takes the rents of today's leases over as target rents from today on, up to 500 units in one go, all or none.](target_rent_create_from_leases.md)
 [**target_rent_create_many** `POST /op/target_rent.create_many` Creates up to 500 target rents in one go, all or none, e.g. those of a property or of a takeover from another system.](target_rent_create_many.md)
+[**target_rent_preview_from_leases** `POST /op/target_rent.preview_from_leases` Shows which target rents target_rent.create_from_leases would create, and which units it leaves as they are and why.](target_rent_preview_from_leases.md)
 [**target_rent_search** `GET /target_rents` Searches target rents by filter, free text and sort.](target_rent_search.md)
 [**target_rent_create** `POST /target_rents` Creates a target rent.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Reads one target rent by its id with all fields the API shows.](target_rent_read.md)
