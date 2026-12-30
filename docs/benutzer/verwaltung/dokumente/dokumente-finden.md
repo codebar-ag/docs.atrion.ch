@@ -26,5 +26,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 - Ein Mandat zeigt auch die Dokumente seiner Liegenschaften, eine Liegenschaft die ihrer Gebäude und Objekte.
 - Im Reiter grenzt du die Liste mit **Alle**, **Hinzugefügt** und **Erzeugt** ein.
 - Mit den Pfeiltasten gehst du zum nächsten Dokument, mit Escape schliesst du die Ansicht.
-- Den Text eines neuen Dokuments liest atrion im Hintergrund; nach einigen Minuten findet ihn die Suche. Fehlt der Text ganz oder zum Teil, nennt die Ansicht den Grund, und mit **Text neu lesen** liest atrion ihn noch einmal. Abgelegte Scans und Fotos findet die Suche nur, wenn ihre Erkennung unter [Einstellungen](../atrion_settings.md) eingeschaltet ist.
+- Den Text eines neuen Dokuments liest atrion im Hintergrund; nach einigen Minuten findet ihn die Suche. Fehlt der Text ganz oder zum Teil, nennt die Ansicht den Grund, und mit **Text neu lesen** liest atrion ihn noch einmal. Word- und Excel-Dateien und andere Office-Dateien, für die beim Ablegen die Zeit nicht reichte, liest atrion später von selbst noch einmal, höchstens dreimal. Abgelegte Scans und Fotos findet die Suche nur, wenn ihre Erkennung unter [Einstellungen](../atrion_settings.md) eingeschaltet ist.
 - Über die Schnittstelle: `document_search`, `document_read` und `document_download`.

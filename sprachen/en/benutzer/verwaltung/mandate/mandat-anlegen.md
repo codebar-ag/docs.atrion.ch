@@ -36,6 +36,7 @@ People with the **atrion User** or **atrion Administrator** role.
 - If the end of the mandate is already fixed, enter **End of management** and the **Termination reason** when creating it. The mandate then starts as terminated (**atrion Administrator** only).
 - **Opted for VAT** is the default for new properties of the mandate; the option itself is kept per property. **Liable for VAT** means that the bookkeeping of the mandate is registered for VAT.
 - In accounting, the company of the mandate follows these details: if the mandate is not liable for VAT, its invoices have no VAT and there are no VAT returns. Otherwise the **VAT period** applies, quarterly unless you choose another. For an active mandate, change it with **Change master data**.
+- **Financial year ends in** names the month whose last day closes the financial year of the mandate; December unless you choose another. For an active mandate, change it with **Change master data**. You take over open amounts from the books kept before as [opening balances](../buchhaltung/eroeffnungssaldi.md).
 - If the legal owner lives abroad, their address keeps its country. The bookkeeping of the mandate is Swiss all the same, in CHF and with the Swiss chart of accounts.
 - An **atrion Administrator** deletes a mandate captured by mistake with **Delete mistake**, as long as it is a draft without properties and documents. Its company stays, archived.
 - How to activate the mandate afterwards: [Activating a mandate](mandat-aktivieren.md).

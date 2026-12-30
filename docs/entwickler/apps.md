@@ -30,6 +30,7 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `atrion_quality` | Datenqualität | `atrion_contracts` | [Datenqualität](../benutzer/datenqualitaet/index.md) |
 | `atrion` | atrion (installiert die Bereichsmodule) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_accounting` | atrion Buchhaltung | `account_bank_statement_extract`, `account_invoice_extract`, `account_iso20022`, `accountant`, `atrion_mandates`, `l10n_ch_reports` | MWST-Pflicht und Abrechnungsperiode aus dem Mandat; keine eigenen Funktionen |
+| `atrion_receivables` | Forderungen | `atrion_accounting`, `atrion_contracts` | [Buchhaltung](../benutzer/verwaltung/buchhaltung/atrion_receivables.md) |
 | `atrion_api` | API und MCP (zwei Apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | KI | `atrion`, `atrion_api`, `report_weasyprint` | [Administration › KI](../benutzer/administration/ki/atrion_ai.md) |
 | `atrion_kai` | Kai | `atrion_ai` | [Kai](../benutzer/kai/atrion_kai.md) |

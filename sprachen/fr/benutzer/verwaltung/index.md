@@ -12,6 +12,7 @@ Dans l'app **Gérance**, vous travaillez avec les mandats de votre gérance, ave
 [**Mandats** Trouver, créer, activer, résilier et archiver des mandats.](mandate/index.md)
 [**Parc immobilier** Saisir, trouver et tenir immeubles, bâtiments, objets et propriété.](bestand/index.md)
 [**Baux** Saisir et activer les baux, tenir le locataire et le cautionnement.](mietvertraege/index.md)
+[**Comptabilité** Reprendre les soldes d'ouverture des locataires et des propriétaires.](buchhaltung/index.md)
 [**Documents** Ajouter des documents, les retrouver partout et les générer à partir de modèles.](dokumente/index.md)
 [**Entrée** Faire reconnaître les documents reçus, les vérifier et les classer.](eingang/index.md)
 [**Contacts et parties** Saisir des personnes et des entreprises et voir qui fait partie d'une partie.](kontakte-und-parteien/index.md)

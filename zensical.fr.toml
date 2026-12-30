@@ -130,6 +130,11 @@ nav = [
         { "Formule de loyer initial" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
         { "App Formules de loyer initial" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
+      { "Comptabilité" = [
+        "benutzer/verwaltung/buchhaltung/index.md",
+        { "App Créances" = "benutzer/verwaltung/buchhaltung/atrion_receivables.md" },
+        { "Soldes d'ouverture" = "benutzer/verwaltung/buchhaltung/eroeffnungssaldi.md" },
+      ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "Application Documents" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

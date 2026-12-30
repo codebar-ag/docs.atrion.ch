@@ -28,6 +28,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Ci sono cinque tipi: garanzia in contanti, conto di garanzia, garanzia bancaria, assicurazione della garanzia e quota sociale.
 - Il nome di un'icona appare quando vi passi sopra con il mouse. L'icona a destra nell'intestazione dell'elenco mostra la banca o l'assicurazione e la data del pagamento.
+- Se una garanzia è stata ripresa e nessuno sa più quando è stata versata, **Prestata il** resta vuoto. Vale comunque come prestata. L'app [Qualità dei dati](../../datenqualitaet/index.md) indica il contratto in **Giorno della garanzia**. Se trovi il giorno, lo aggiungi alla garanzia con **Modificare i dati di base**. Un nuovo pagamento richiede sempre il suo giorno.
 - Per i locali d'abitazione sono ammesse al massimo tre pigioni mensili (art. 257e CO). atrion calcola con la pigione lorda e rifiuta importi superiori finché non è registrato un motivo.
 - Se una garanzia è già più alta, per esempio per un accordo precedente o ripresa con l'immobile, inseriscila così com'è. Oltre il massimo la finestra mostra il campo **Motivo del superamento del massimo**: indica lì il perché. Il campo non è pensato per un nuovo accordo. Il motivo compare poi nella garanzia e nella sua cronologia, e l'app [Qualità dei dati](../../datenqualitaet/index.md) non segnala più il contratto. Senza motivo vi figura in **Importo massimo della garanzia**.
 

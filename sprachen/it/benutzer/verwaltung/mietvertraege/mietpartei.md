@@ -35,5 +35,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Chi risponde come conduttore non può anche garantire.
 - Correggi importo, date o motivo di una fideiussione con **Correggi** nella sua riga e una nota.
 - Se cambia il conduttore del contratto principale, i contratti collegati lo seguono. Se ne togli uno dall'elenco, mantiene il suo conduttore e non è più collegato.
+- Uno [sconto personale](mietzins.md#note) vale solo per il conduttore precedente. Con il cambio atrion inserisce da quel giorno una pigione senza sconto.
 - Lettere e fatture vanno all'indirizzo del conduttore. Sotto **Lettere a** e **Fatture a** scegli invece l'oggetto o un contatto.
 - Tramite l'interfaccia: `lease_change_tenant`, `lease_guarantee_create` e `lease_guarantee_end`.

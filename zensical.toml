@@ -127,6 +127,11 @@ nav = [
         { "Formular zum Anfangsmietzins" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
         { "App Formulare Anfangsmietzins" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
+      { "Buchhaltung" = [
+        "benutzer/verwaltung/buchhaltung/index.md",
+        { "App Forderungen" = "benutzer/verwaltung/buchhaltung/atrion_receivables.md" },
+        { "Eröffnungssaldi" = "benutzer/verwaltung/buchhaltung/eroeffnungssaldi.md" },
+      ] },
       { "Dokumente" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "App Dokumente" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

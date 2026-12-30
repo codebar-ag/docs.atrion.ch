@@ -28,6 +28,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 - Il existe cinq genres : garantie en espèces, compte de garantie, garantie bancaire, assurance de garantie et part sociale.
 - Le nom d'une icône s'affiche quand vous passez la souris dessus. L'icône à droite dans l'en-tête de la liste affiche la banque ou l'assurance et la date du paiement.
+- Si une garantie a été reprise et que personne ne sait plus quand elle a été versée, **Fournie le** reste vide. Elle compte malgré tout comme fournie. L'app [Qualité des données](../../datenqualitaet/index.md) signale le bail sous **Jour de la garantie**. Si vous trouvez le jour, ajoutez-le à la garantie avec **Modifier les données de base**. Un nouveau paiement exige toujours son jour.
 - Pour un logement, trois mois de loyer au plus sont autorisés (art. 257e CO). atrion se fonde sur le loyer brut et refuse davantage tant qu'aucun motif n'est saisi.
 - Si une garantie est déjà plus élevée, par exemple selon un accord antérieur ou reprise avec l'immeuble, saisissez-la telle quelle. Au-dessus du maximum, la fenêtre affiche le champ **Motif du dépassement du maximum** : indiquez-y pourquoi. Ce champ n'est pas prévu pour un nouvel accord. Le motif figure ensuite sur la garantie et dans son historique, et l'app [Qualité des données](../../datenqualitaet/index.md) ne signale plus le bail. Sans motif, il y figure sous **Montant maximal de la garantie**.
 

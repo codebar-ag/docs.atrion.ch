@@ -28,6 +28,7 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 
 - There are five kinds: cash deposit, deposit account, bank guarantee, deposit insurance and share certificate.
 - Point at an icon with the mouse to see its name. Use the icon at the right of the list header to show the bank or insurance and the date of the payment.
+- If a deposit was taken over and nobody knows any more when it was paid, **Provided on** stays empty. It still counts as provided. The app [Data Checks](../../datenqualitaet/index.md) lists the lease under **Day of the deposit**. If you find the day, add it at the deposit with **Change master data**. A new payment always needs its day.
 - For living space at most three monthly rents are allowed (art. 257e CO). atrion uses the gross rent and refuses more as long as no reason is recorded.
 - If a deposit is higher already, for example from an earlier agreement or taken over with the property, enter it as it is. Above the maximum, the dialog shows the field **Reason above the maximum**: say why there. The field is not meant for a new agreement. The reason then stands at the deposit and in its history, and the app [Data Checks](../../datenqualitaet/index.md) no longer reports the lease. Without a reason it is listed there under **Maximum of the deposit**.
 

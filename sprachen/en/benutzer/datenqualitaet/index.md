@@ -33,6 +33,7 @@ atrion checks your data in the background, for example addresses against the str
 | Leases | **Definitive rent** | Active leases without a rent, or with a provisional one only. | |
 | Leases | **Basis of the rent** | Reference interest rate, index or cost level missing. | |
 | Leases | **Maximum of the deposit** | Active leases of living space whose deposits are above three gross rents, with the amount and the maximum. A lease with a recorded reason does not appear. | |
+| Leases | **Day of the deposit** | Active leases with a deposit that was provided on a day nobody knows, with the amount. | |
 | Leases | **Fixed term over** | The fixed term is over, without a termination and without a later lease of the unit. A draft counts as a later lease. | |
 | Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
