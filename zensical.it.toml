@@ -130,6 +130,11 @@ nav = [
         { "Modulo per la pigione iniziale" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
         { "App Moduli per la pigione iniziale" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
+      { "Contabilità" = [
+        "benutzer/verwaltung/buchhaltung/index.md",
+        { "App Crediti" = "benutzer/verwaltung/buchhaltung/atrion_receivables.md" },
+        { "Saldi di apertura" = "benutzer/verwaltung/buchhaltung/eroeffnungssaldi.md" },
+      ] },
       { "Documenti" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "App Documenti" = "benutzer/verwaltung/dokumente/atrion_documents.md" },

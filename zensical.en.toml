@@ -130,6 +130,11 @@ nav = [
         { "Form for the initial rent" = "benutzer/verwaltung/mietvertraege/formular-anfangsmietzins.md" },
         { "Initial rent forms app" = "benutzer/verwaltung/mietvertraege/atrion_lease_forms.md" },
       ] },
+      { "Accounting" = [
+        "benutzer/verwaltung/buchhaltung/index.md",
+        { "Receivables app" = "benutzer/verwaltung/buchhaltung/atrion_receivables.md" },
+        { "Opening balances" = "benutzer/verwaltung/buchhaltung/eroeffnungssaldi.md" },
+      ] },
       { "Documents" = [
         "benutzer/verwaltung/dokumente/index.md",
         { "Documents app" = "benutzer/verwaltung/dokumente/atrion_documents.md" },
