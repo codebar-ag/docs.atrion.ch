@@ -2095,6 +2095,7 @@ def fehlende_dokumente(a):
     a.gehe(f"/odoo/atrion-properties/{liegenschaft}", ".o_form_view .o_form_sheet")
     p.locator(".o_notebook .nav-link[name=documents]").click()
     p.locator(".o_atrion_document_gap").first.wait_for(); a.ruhe(1000)
+    p.locator(".o_atrion_document_gap").first.evaluate("z => z.scrollIntoView({block: 'center'})"); a.ruhe(500)
     a.bild("fehlende-dokumente", 2, "reiter")
     p.locator(".o_atrion_document_gap button").first.click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1200)
     a.bild("fehlende-dokumente", 3, "anfordern")
