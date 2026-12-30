@@ -382,6 +382,20 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
     for jahr, monat in monate[:-2]:
         env["atrion.ai.closing"].with_context(lang="de_CH")._atrion_close(datetime.date(jahr, monat, 1))
 
+# Kai mit der kleinen Wissensdatei der Tests von core, nie mit der echten: für die Bilder von Fragefeld, Quellen und
+# Konfiguration. Gefragt wird nichts, darum gibt es auch kein Bild einer Antwort
+if "atrion.kai" in env:
+    from odoo.addons.atrion_kai.tests.common import AUTHORITY, NAMES, knowledge_file
+
+    kai = env["atrion.kai"]._atrion_kai()
+    kai._atrion_drop_parts()
+    kai._atrion_add_part(knowledge_file(os.environ["ATRION_KAI_KEY"], NAMES + AUTHORITY))
+    kai._atrion_replace()
+    kai._atrion_confirm_file()
+    kai._atrion_use().provider_id = env["atrion.ai.provider"].search([("name", "=", "KI-Provider Beispiel")], limit=1)
+    kai.web = False
+    kai.canton = "ZH"
+
 # Kein Lizenzhinweis «Diese Datenbank läuft ab» auf den Bildern
 ICP = env["ir.config_parameter"].sudo()
 ICP.set_str("database.expiration_date", "2099-12-31 00:00:00")

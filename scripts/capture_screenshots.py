@@ -2377,6 +2377,27 @@ def mandatskonten(a):
 
 
 @seite
+def atrion_kai(a):
+    """Kai mit der Wissensdatei der Tests von core (seed_docs_db.py). Gestellt wird keine Frage: Es ginge ein Aufruf hinaus."""
+    p = a.neu()
+    a.gehe("/odoo/kai", ".o_atrion_kai_tag_canton")
+    p.mouse.move(720, 890); a.ruhe(700)
+    a.bild("atrion_kai", 1, "fragen")
+    p.locator(".o_atrion_kai_tag_canton").click(); p.locator(".o_atrion_kai_place_menu").wait_for()
+    p.mouse.move(5, 890); a.ruhe(700)
+    a.bild("atrion_kai", 2, "kanton")
+    a.gehe("/odoo/kai-sources", ".o_atrion_kai_list tbody tr")
+    p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("atrion_kai", 3, "quellen")
+    p.locator(".o_atrion_kai_title button").filter(has_text="Obligationenrecht").first.click()
+    p.locator(".o_atrion_kai_document blockquote, .o_atrion_kai_document dl").first.wait_for(); p.mouse.move(720, 890); a.ruhe(700)
+    a.bild("atrion_kai", 4, "quelle")
+    a.gehe("/odoo/kai-config", ".o_form_view .o_form_sheet")
+    p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("atrion_kai", 5, "konfiguration")
+
+
+@seite
 def eroeffnungssaldi(a):
     """Die Eröffnungssaldi des Mandats 1001, mit dem Recht «Buchhalter» und nur seiner Firma im Firmenwechsler."""
     p = a.neu()
