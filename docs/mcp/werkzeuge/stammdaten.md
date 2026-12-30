@@ -33,6 +33,11 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen. Die Eingab
 | `master_industry_read` | lesend | atrion User | Liest eine Branche oder einen Beruf über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | lesend | atrion User | Sucht Branchen und Berufe nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | schreibend | atrion Administrator | Ändert Felder der Branche oder des Berufs. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_team_role_archive` | schreibend | atrion Administrator | Archiviert eine Rolle im Team. ([REST](../../api/referenz/stammdaten/master_team_role_archive.md)) |
+| `master_team_role_create` | schreibend | atrion Administrator | Legt eine Rolle im Team an. ([REST](../../api/referenz/stammdaten/master_team_role_create.md)) |
+| `master_team_role_read` | lesend | atrion User | Liest eine Rolle im Team über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/master_team_role_read.md)) |
+| `master_team_role_search` | lesend | atrion User | Sucht Rollen im Team nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/master_team_role_search.md)) |
+| `master_team_role_update` | schreibend | atrion Administrator | Ändert Felder einer Rolle im Team. ([REST](../../api/referenz/stammdaten/master_team_role_update.md)) |
 | `municipality_read` | lesend | atrion User | Liest eine Gemeinde über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
 | `municipality_search` | lesend | atrion User | Sucht Gemeinden nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
 | `postal_code_read` | lesend | atrion User | Liest eine Postleitzahl über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |

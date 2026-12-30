@@ -12,7 +12,7 @@ Choisit le fournisseur d'IA pour chaque utilisation sans fournisseur qu'il peut 
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_use_for_fitting` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.use_for_fitting` version 1 |

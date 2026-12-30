@@ -12,7 +12,7 @@ Setzt oder ersetzt den Schlüssel eines KI-Providers und prüft den Provider gle
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_set_key` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.set_key` Version 1 |

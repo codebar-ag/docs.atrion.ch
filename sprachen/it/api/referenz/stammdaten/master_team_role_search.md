@@ -12,7 +12,7 @@ Cerca i ruoli nel team per filtro, testo libero e ordinamento. Restituisce una p
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | solo REST |
+| Strumento MCP | `master_team_role_search` |
 | Diritto | atrion User |
 | Tipo | lettura |
 | Operazione | `master_team_role.search` versione 1 |

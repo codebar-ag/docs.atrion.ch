@@ -5,7 +5,7 @@ description: "Tous les outils MCP d'atrion par domaine, générés à partir de 
 
 # Outils MCP
 
-atrion propose 329 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
+atrion propose 324 outils. Chacun correspond à une opération de l'API REST avec les mêmes champs d'entrée ; les champs figurent dans la [référence de l'API](../../api/referenz/index.md). Seules les personnes qui en ont le droit voient un outil. Avec une clé « lecture seule », seuls les outils de lecture apparaissent.
 
 <div class="atrion-karten" markdown>
 [**Mandats** 10 outils. Créer, rechercher et modifier des mandats et les conduire tout au long de leur cycle de vie.](mandate.md)
@@ -20,9 +20,9 @@ atrion propose 329 outils. Chacun correspond à une opération de l'API REST ave
 [**Entrée** 12 outils. Déposer des documents dans l'entrée, les vérifier, les classer et les reprendre, avec les règles par type de document.](eingang.md)
 [**Qualité des données** 9 outils. Exécuter les contrôles des données et lire, reprendre ou écarter leurs constats.](datenqualitaet.md)
 [**Protection des données** 9 outils. Saisir, vérifier, traiter et clôturer les demandes des personnes concernées.](datenschutz.md)
-[**IA** 26 outils. Les fournisseurs d'IA, leurs utilisations et la consommation de jetons.](ki.md)
+[**IA** 16 outils. Les fournisseurs d'IA, leurs utilisations et la consommation de jetons.](ki.md)
 [**Kai** 17 outils. Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, avec les sources.](kai.md)
 [**Paramètres** 4 outils. Lire, modifier et réinitialiser les paramètres d'atrion, aussi pour un seul mandat.](einstellungen.md)
 [**Import** 5 outils. L'import d'une instance avec début et fin, et des appels groupés jusqu'à 500 opérations, par exemple pour la reprise depuis un ancien système, aussi à titre d'essai.](import.md)
-[**Données de base** 30 outils. Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten.md)
+[**Données de base** 35 outils. Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lecture via REST.](stammdaten.md)
 </div>

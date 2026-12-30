@@ -12,7 +12,7 @@ Définit ou remplace la clé d'un fournisseur d'IA et vérifie aussitôt le four
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_set_key` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.set_key` version 1 |

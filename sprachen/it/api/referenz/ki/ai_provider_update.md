@@ -12,7 +12,7 @@ Modifica campi del provider di IA. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_provider_update` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_provider.update` versione 1 |

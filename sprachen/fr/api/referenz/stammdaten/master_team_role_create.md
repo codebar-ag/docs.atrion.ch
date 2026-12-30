@@ -12,7 +12,7 @@ Crée un rôle dans une équipe. Avec dry_run, la requête vérifie seulement et
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | REST uniquement |
+| Outil MCP | `master_team_role_create` |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `master_team_role.create` version 1 |

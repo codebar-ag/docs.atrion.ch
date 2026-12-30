@@ -33,6 +33,11 @@ Gli elenchi di selezione. Gli elenchi bloccati sono disponibili solo in lettura 
 | `master_industry_read` | lettura | atrion User | Legge un ramo o una professione tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | lettura | atrion User | Cerca i rami e le professioni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | scrittura | atrion Administrator | Modifica campi del ramo o della professione. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_team_role_archive` | scrittura | atrion Administrator | Archivia un ruolo nel team. ([REST](../../api/referenz/stammdaten/master_team_role_archive.md)) |
+| `master_team_role_create` | scrittura | atrion Administrator | Crea un ruolo nel team. ([REST](../../api/referenz/stammdaten/master_team_role_create.md)) |
+| `master_team_role_read` | lettura | atrion User | Legge un ruolo nel team tramite il suo id, con tutti i campi mostrati dall'API. ([REST](../../api/referenz/stammdaten/master_team_role_read.md)) |
+| `master_team_role_search` | lettura | atrion User | Cerca i ruoli nel team per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/master_team_role_search.md)) |
+| `master_team_role_update` | scrittura | atrion Administrator | Modifica i campi di un ruolo nel team. ([REST](../../api/referenz/stammdaten/master_team_role_update.md)) |
 | `municipality_read` | lettura | atrion User | Legge un comune tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
 | `municipality_search` | lettura | atrion User | Cerca i comuni per filtro, testo libero e ordinamento. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
 | `postal_code_read` | lettura | atrion User | Legge un numero postale tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |

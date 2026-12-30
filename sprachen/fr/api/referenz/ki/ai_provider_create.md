@@ -12,7 +12,7 @@ Crée un fournisseur d'IA. Avec dry_run, la requête vérifie seulement et renvo
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_create` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.create` version 1 |

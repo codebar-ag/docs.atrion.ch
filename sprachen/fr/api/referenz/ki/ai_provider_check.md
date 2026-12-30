@@ -12,7 +12,7 @@ Demande au fournisseur d'IA ses modèles (GET <url>/models) et enregistre statut
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_check` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.check` version 1 |

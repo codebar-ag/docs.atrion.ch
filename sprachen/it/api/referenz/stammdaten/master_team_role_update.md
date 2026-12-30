@@ -12,7 +12,7 @@ Modifica i campi di un ruolo nel team. I campi omessi restano invariati.
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | solo REST |
+| Strumento MCP | `master_team_role_update` |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `master_team_role.update` versione 1 |

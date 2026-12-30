@@ -5,7 +5,7 @@ description: "Vollständige Referenz der atrion REST-API: alle Operationen nach 
 
 # API-Referenz
 
-Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als MCP-Werkzeug, ausser den gesperrten Stammdatenlisten und dem Sammelaufruf.
+Alle Operationen der REST-API, nach Bereich. Jede Operation gibt es mit demselben Namen auch als MCP-Werkzeug, ausser den gesperrten Stammdatenlisten, dem Sammelaufruf und allem, was KI-Provider, ihre Modelle und Verwendungen ändert.
 
 <div class="atrion-karten" markdown>
 [**Mandate** Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate/index.md)

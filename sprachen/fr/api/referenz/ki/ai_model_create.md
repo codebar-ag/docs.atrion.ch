@@ -12,7 +12,7 @@ Crée un modèle d'IA. Avec dry_run, la requête vérifie seulement et renvoie t
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_model_create` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_model.create` version 1 |

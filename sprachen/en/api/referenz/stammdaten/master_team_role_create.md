@@ -12,7 +12,7 @@ Creates a role in a team. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|
-| MCP tool | REST only |
+| MCP tool | `master_team_role_create` |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `master_team_role.create` version 1 |

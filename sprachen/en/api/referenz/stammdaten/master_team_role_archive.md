@@ -12,7 +12,7 @@ Archives a role in a team. It stays stored and can be restored in atrion; nothin
 
 | Property | Value |
 |---|---|
-| MCP tool | REST only |
+| MCP tool | `master_team_role_archive` |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `master_team_role.archive` version 1 |

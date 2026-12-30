@@ -12,7 +12,7 @@ Fragt den KI-Provider nach seinen Modellen (GET <url>/models) und speichert Stat
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_check` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.check` Version 1 |

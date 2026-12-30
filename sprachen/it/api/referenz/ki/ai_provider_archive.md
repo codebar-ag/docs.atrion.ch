@@ -12,7 +12,7 @@ Archivia un provider di IA. Il record resta salvato e può essere ripristinato i
 
 | Proprietà | Valore |
 |---|---|
-| Strumento MCP | `ai_provider_archive` |
+| Strumento MCP | solo REST |
 | Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_provider.archive` versione 1 |

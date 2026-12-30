@@ -12,7 +12,7 @@ Modifie des champs d'un rôle dans une équipe. Les champs omis restent inchang�
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | REST uniquement |
+| Outil MCP | `master_team_role_update` |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `master_team_role.update` version 1 |

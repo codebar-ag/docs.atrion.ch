@@ -12,7 +12,7 @@ Sucht Rollen im Team nach Filter, Freitext und Sortierung. Gibt eine Seite und e
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | nur REST |
+| MCP-Werkzeug | `master_team_role_search` |
 | Recht | atrion User |
 | Art | lesend |
 | Operation | `master_team_role.search` Version 1 |

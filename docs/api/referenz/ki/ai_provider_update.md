@@ -12,7 +12,7 @@ description: "atrion API ai_provider_update (PATCH /ai_providers/{id}): Ändert 
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_update` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.update` Version 1 |

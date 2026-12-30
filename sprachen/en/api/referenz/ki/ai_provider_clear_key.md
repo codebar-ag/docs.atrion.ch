@@ -12,7 +12,7 @@ Removes the key of an AI provider; uses that need it are no longer ready. Only a
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_clear_key` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.clear_key` version 1 |

@@ -5,7 +5,7 @@ description: "All atrion MCP tools by area, generated from the OpenAPI descripti
 
 # MCP tools
 
-atrion offers 329 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
+atrion offers 324 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
 
 <div class="atrion-karten" markdown>
 [**Mandates** 10 tools. Create, search and change mandates and take them through their life cycle.](mandate.md)
@@ -20,9 +20,9 @@ atrion offers 329 tools. Each one corresponds to an operation of the REST API wi
 [**Inbox** 12 tools. Put documents into the inbox, check, file and take them back, and the rules per document type.](eingang.md)
 [**Data quality** 9 tools. Run data checks and read, take or dismiss their findings.](datenqualitaet.md)
 [**Data protection** 9 tools. Record, check, answer and complete the requests of data subjects.](datenschutz.md)
-[**AI** 26 tools. AI providers, their uses and the token usage.](ki.md)
+[**AI** 16 tools. AI providers, their uses and the token usage.](ki.md)
 [**Kai** 17 tools. Ask Kai and search the knowledge of Swiss real estate management, with sources.](kai.md)
 [**Settings** 4 tools. Read, change and reset the settings of atrion, also for a single mandate.](einstellungen.md)
 [**Import** 5 tools. The import of an instance with start and end, and batch calls with up to 500 operations, for example for migrating from a previous system, also as a dry run.](import.md)
-[**Master data** 30 tools. The selection lists. Locked lists are only available for reading through REST.](stammdaten.md)
+[**Master data** 35 tools. The selection lists. Locked lists are only available for reading through REST.](stammdaten.md)
 </div>

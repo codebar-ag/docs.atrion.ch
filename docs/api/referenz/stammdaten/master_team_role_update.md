@@ -12,7 +12,7 @@ description: "atrion API master_team_role_update (PATCH /master_team_roles/{id})
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | nur REST |
+| MCP-Werkzeug | `master_team_role_update` |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `master_team_role.update` Version 1 |

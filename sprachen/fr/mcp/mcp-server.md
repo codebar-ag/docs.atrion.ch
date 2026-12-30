@@ -26,7 +26,7 @@ Sans jeton ou avec un mauvais jeton, le serveur répond par `401` et une indicat
 
 ## Outils
 
-Chaque [opération de l'API](../api/referenz/index.md) est un outil avec le même nom et les mêmes champs d'entrée, par exemple `mandate_search` ou `membership_create`. Quelques-unes n'existent que par REST : les questions à l'IA (`ai.ask`), la gestion des fournisseurs d'IA et les listes fixes des données de base. `tools/list` ne montre que ce que la personne peut faire ; un client « lecture seule » ne voit que les outils de lecture. Les outils d'écriture connaissent `dry_run` pour d'abord seulement vérifier. Là où un motif (`reason`) ou une note (`note`) est obligatoire, l'outil l'exige comme l'interface web, voir [Écrire](../api/grundlagen.md#ecrire). Les recherches renvoient 50 entrées par page avec un curseur pour la suivante.
+Chaque [opération de l'API](../api/referenz/index.md) est un outil avec le même nom et les mêmes champs d'entrée, par exemple `mandate_search` ou `membership_create`. Quelques-unes n'existent que par REST : l'appel groupé (`batch`), tout ce qui modifie les fournisseurs d'IA, leurs modèles et leurs utilisations, et les listes fixes des données de base. `tools/list` ne montre que ce que la personne peut faire ; un client « lecture seule » ne voit que les outils de lecture. Les outils d'écriture connaissent `dry_run` pour d'abord seulement vérifier. Là où un motif (`reason`) ou une note (`note`) est obligatoire, l'outil l'exige comme l'interface web, voir [Écrire](../api/grundlagen.md#ecrire). Les recherches renvoient 50 entrées par page avec un curseur pour la suivante.
 
 ## Connaissance d'atrion
 

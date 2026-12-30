@@ -12,7 +12,7 @@ Creates an AI model. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_model_create` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_model.create` version 1 |
