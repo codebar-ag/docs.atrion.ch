@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 4373e9af
+quelle: 5bf61505
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -40,7 +40,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Ritrovare domande per numero o parola, archiviarle e ripristinarle | **Kai › Domande**, a sinistra |
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
 | Chiedere a Kai di un contratto, un oggetto, un immobile o un contatto | **Chiedi a Kai** in alto nel modulo |
-| Scegliere il cantone le cui regole contano | sotto il campo della domanda |
+| Scegliere il paese e il cantone il cui diritto conta | sotto il campo della domanda |
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
 | Vedere le fonti per tipo e tema, o cercarvi | **Kai › Fonti** |
@@ -66,7 +66,11 @@ Le **regole interne** dicono ciò che vale solo in un'amministrazione. Ogni test
 
 ### Cantone
 
-Alcune regole cambiano da un cantone all'altro, per esempio la distanza di una siepe dal confine. Per questo il cantone si trova sotto il campo della domanda. È preselezionato il cantone dell'immobile se Kai è stato aperto da questo immobile, da uno dei suoi oggetti o da un contratto di locazione. Altrimenti vale il cantone sotto **Kai › Configurazione**. Si può scegliere tra tutti i 26 cantoni, e la scelta resta salvata con la conversazione.
+Alcune regole cambiano da un cantone all'altro, per esempio la distanza di una siepe dal confine. Per questo il cantone si trova sotto il campo della domanda. È preselezionato il cantone dell'immobile se Kai è stato aperto da questo immobile, da uno dei suoi oggetti o da un contratto di locazione. Altrimenti vale il cantone sotto **Kai › Configurazione**. La scelta resta salvata con la conversazione.
+
+Sotto il campo della domanda ci sono due etichette: il paese e il cantone. Si può scegliere solo la Svizzera. Un clic sul cantone apre una mappa con tutti i 26 cantoni, un clic sul paese porta alla stessa mappa passando dal paese. **Cerca cantone** trova un cantone per nome o sigla, anche senza accenti e in tedesco o francese: «zurich», «GE» e «Genève» funzionano tutti. Con la tastiera ti sposti con le frecce, Invio sceglie, Esc chiude. La riga sotto le etichette dice quale diritto vale.
+
+Scegli in cima **Tutta la Svizzera, nessun cantone in particolare** per una domanda generale. Kai risponde allora secondo il diritto federale e con fonti che valgono in tutta la Svizzera. Se la risposta dipende dal cantone, lo dice. Usa la regola di un cantone solo se la domanda nomina un cantone, se confronta dei cantoni o se l'immobile si trova in un cantone.
 
 Se Kai conosce l'immobile in questione, il suo cantone conta prima di quello scelto. Se i due sono diversi, Kai lo dice. Anche un cantone nominato nella domanda conta prima di quello scelto.
 
@@ -94,7 +98,7 @@ Anche programmi e assistenti IA come Claude possono interrogare Kai, tramite l'[
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | Che cosa fa |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Fare una domanda e continuare con `conversation`. Una nuova conversazione può riguardare un record, indicato in `about` con il tipo (`lease`, `unit`, `property`, `contact`) e l'ID. `canton` sceglie il cantone. |
+| `kai.ask` | `kai_ask` | Fare una domanda e continuare con `conversation`. Una nuova conversazione può riguardare un record, indicato in `about` con il tipo (`lease`, `unit`, `property`, `contact`) e l'ID. `country` e `canton` scelgono il paese e il cantone. `country` da solo indica tutta la Svizzera, `canton` da solo funziona come prima. |
 | `kai.conversation` | `kai_conversation` | Leggere una delle proprie conversazioni con tutte le risposte |
 | `kai.conversations` | `kai_conversations` | Elencare le proprie conversazioni e cercarvi |
 | `kai.archive` | `kai_archive` | Archiviare, con o senza feedback della persona |
@@ -128,7 +132,7 @@ Quando una conversazione ha letto documenti, e-mail o altri testi esterni, Kai n
 |---|---|
 | **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi provider di IA che possono ricevere dati personali. |
 | **Fare domande** | **Tutte le persone con accesso ad atrion** o **Solo l'amministrazione atrion** |
-| **Cantone** | Il cantone le cui regole contano quando non è noto alcun immobile e non è scelto altro. È preimpostato quello dell'indirizzo della ditta; **atrion Administrator** può cambiarlo. |
+| **Cantone** | Il cantone le cui regole contano quando non è noto alcun immobile e non è scelto altro. È preimpostato quello dell'indirizzo della ditta; **atrion Administrator** può impostarne un altro o svuotare il campo: allora vale tutta la Svizzera. |
 | **Dati di atrion** | Se Kai consulta dati, con i diritti della persona che chiede. Legge soltanto e non modifica nulla. |
 | **Documenti** | Se Kai trova documenti e ne legge il testo. Legge una scansione solo se atrion ne ha riconosciuto il testo. |
 | **Posta in arrivo ed e-mail** | Se Kai legge la posta in arrivo, per le persone con il ruolo **atrion Posta in arrivo** |

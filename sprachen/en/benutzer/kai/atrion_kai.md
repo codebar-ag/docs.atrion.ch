@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 4373e9af
+quelle: 5bf61505
 description: "What Kai can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use Kai over MCP."
 ---
 
@@ -40,7 +40,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Find earlier questions by number or word, archive and restore them | **Kai › Questions**, on the left |
 | Look at the quote of a source, open its page or the original | click a number in the answer |
 | Ask Kai about a lease, unit, property or contact | **Ask Kai** at the top of the form |
-| Choose the canton whose rules count | below the question field |
+| Choose the country and canton whose law counts | below the question field |
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
 | Look at sources by kind and topic, or search them | **Kai › Sources** |
@@ -66,7 +66,11 @@ It has no fixed rule for several steps of the reference interest rate at once, f
 
 ### Canton
 
-Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. All 26 cantons can be chosen, and the choice is stored with the conversation.
+Some rules differ from canton to canton, for example how far a hedge must be from the boundary. That is why the canton stands below the question field. It is preset to the canton of the property if Kai was opened from it, from one of its units or from a lease. Otherwise the canton under **Kai › Configuration** applies. The choice is stored with the conversation.
+
+Below the question field are two tags: the country and the canton. Only Switzerland can be chosen. A click on the canton opens a map with all 26 cantons, a click on the country leads to the same map by way of the country. **Search canton** finds a canton by its name or short form, also without umlauts and in German, French or Italian: "zurich", "GE" and "Ginevra" all work. On the keyboard, the arrow keys move, Enter chooses and Escape closes. The line below the tags says whose law applies.
+
+Choose **All of Switzerland, no particular canton** at the top for a general question. Kai then answers by federal law and with sources that hold in all of Switzerland. Where the answer depends on the canton, it says so. It uses the rule of a canton only when the question names a canton, when it compares cantons, or when the property is in one.
 
 If Kai knows the property in question, its canton counts before the chosen one. If the two differ, Kai says so. A canton named in the question also counts before the chosen one.
 
@@ -94,7 +98,7 @@ Programs and AI assistants such as Claude can ask Kai too, over the [REST API](.
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | What it does |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `canton` chooses the canton. |
+| `kai.ask` | `kai_ask` | Ask, and ask further with `conversation`. A new conversation can be about a record, passed in `about` as its kind (`lease`, `unit`, `property`, `contact`) and id. `country` and `canton` choose the country and the canton. `country` alone means all of Switzerland, `canton` alone works as before. |
 | `kai.conversation` | `kai_conversation` | Read one of your own conversations with all its answers |
 | `kai.conversations` | `kai_conversations` | List and search your own conversations |
 | `kai.archive` | `kai_archive` | Archive, with or without the person's feedback |
@@ -128,7 +132,7 @@ Once a conversation has read documents, e-mails or other texts from outside, Kai
 |---|---|
 | **Model** | The chat model that writes the answers. You choose from the models of your providers under **AI › Providers** that may receive personal data. |
 | **Ask questions** | **Every atrion User** or **Only atrion Administrators** |
-| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can change it. |
+| **Canton** | Whose cantonal rules count when no property is known and nothing else is chosen. Preset to the canton in the address of the company; **atrion Administrator** can set another one or empty the field: then all of Switzerland counts. |
 | **Data of atrion** | Whether Kai looks up data, with the rights of the person who asks. It only reads and changes nothing. |
 | **Documents** | Whether Kai finds documents and reads their text. It reads a scan only if atrion recognised the text in it. |
 | **Inbox and e-mails** | Whether Kai reads the inbox, for people with the role **atrion Inbox** |

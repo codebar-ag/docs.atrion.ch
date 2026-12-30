@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 4373e9af
+quelle: 5bf61505
 description: "Was Kai kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und Kai über MCP nutzen."
 ---
 
@@ -40,7 +40,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Frühere Fragen über Nummer oder Wort finden, archivieren und wiederherstellen | **Kai › Fragen**, links |
 | Zitat einer Quelle ansehen, ihre Seite oder das Original öffnen | Nummer in der Antwort anklicken |
 | Kai zu einem Mietvertrag, Objekt, einer Liegenschaft oder einem Kontakt fragen | **Kai fragen** oben im Formular |
-| Kanton wählen, dessen Regeln zählen | unter dem Fragefeld |
+| Land und Kanton wählen, deren Recht zählt | unter dem Fragefeld |
 | Antwort kopieren | unter der Antwort |
 | Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
 | Quellen nach Art und Thema ansehen oder durchsuchen | **Kai › Quellen** |
@@ -66,7 +66,11 @@ Im **Hauswissen** steht, was nur in einer Verwaltung gilt. Jeder Text gehört zu
 
 ### Kanton
 
-Manche Regeln sind in jedem Kanton anders, zum Beispiel der Grenzabstand einer Hecke. Darum steht unter dem Fragefeld der Kanton. Vorgewählt ist der Kanton der Liegenschaft, wenn Kai aus ihr, einem ihrer Objekte oder einem Mietvertrag geöffnet wurde. Sonst gilt der Kanton unter **Kai › Konfiguration**. Alle 26 Kantone stehen zur Wahl, und die Wahl bleibt beim Gespräch gespeichert.
+Manche Regeln sind in jedem Kanton anders, zum Beispiel der Grenzabstand einer Hecke. Darum steht unter dem Fragefeld der Kanton. Vorgewählt ist der Kanton der Liegenschaft, wenn Kai aus ihr, einem ihrer Objekte oder einem Mietvertrag geöffnet wurde. Sonst gilt der Kanton unter **Kai › Konfiguration**. Die Wahl bleibt beim Gespräch gespeichert.
+
+Unter dem Fragefeld stehen zwei Marken: das Land und der Kanton. Zur Wahl steht nur die Schweiz. Ein Klick auf den Kanton öffnet eine Karte mit allen 26 Kantonen, ein Klick auf das Land führt über das Land zur gleichen Karte. Mit **Kanton suchen** findest du einen Kanton über den Namen oder das Kürzel, auch ohne Umlaute und auf Französisch oder Italienisch: «zurich», «GE» und «Ginevra» gehen alle. Mit der Tastatur bewegst du dich mit den Pfeiltasten, die Eingabetaste wählt, Escape schliesst. Unter den Marken steht, welches Recht gilt.
+
+Wähle zuoberst **Ganze Schweiz, kein bestimmter Kanton** für eine allgemeine Frage. Kai antwortet dann nach Bundesrecht und mit Quellen, die in der ganzen Schweiz gelten. Kommt es auf den Kanton an, sagt er das. Die Regel eines Kantons nimmt er nur dazu, wenn die Frage einen Kanton nennt, wenn sie Kantone vergleicht oder wenn die Liegenschaft in einem Kanton liegt.
 
 Kennt Kai die Liegenschaft, um die es geht, zählt ihr Kanton vor dem gewählten. Weichen die beiden voneinander ab, sagt Kai das. Auch ein Kanton, der in der Frage steht, zählt vor dem gewählten.
 
@@ -94,7 +98,7 @@ Auch Programme und KI-Assistenten wie Claude können Kai fragen, über die [REST
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | Was es tut |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Fragen und mit `conversation` weiterfragen. Ein neues Gespräch kann mit `about` einen Datensatz mitgeben, als Art (`lease`, `unit`, `property`, `contact`) und ID. `canton` wählt den Kanton. |
+| `kai.ask` | `kai_ask` | Fragen und mit `conversation` weiterfragen. Ein neues Gespräch kann mit `about` einen Datensatz mitgeben, als Art (`lease`, `unit`, `property`, `contact`) und ID. `country` und `canton` wählen Land und Kanton. `country` allein meint die ganze Schweiz, `canton` allein gilt wie bisher. |
 | `kai.conversation` | `kai_conversation` | Ein eigenes Gespräch mit allen Antworten lesen |
 | `kai.conversations` | `kai_conversations` | Eigene Gespräche auflisten und durchsuchen |
 | `kai.archive` | `kai_archive` | Archivieren, mit oder ohne Feedback der Person |
@@ -128,7 +132,7 @@ Hat ein Gespräch Dokumente, E-Mails oder andere fremde Texte gelesen, sucht Kai
 |---|---|
 | **Modell** | Das Chatmodell, das die Antworten schreibt. Zur Auswahl stehen die Modelle deiner Provider unter **KI › Provider**, die Personendaten erhalten dürfen. |
 | **Fragen stellen** | **Alle mit atrion Zugang** oder **Nur atrion Administration** |
-| **Kanton** | Wessen kantonale Regeln zählen, wenn keine Liegenschaft bekannt und nichts anderes gewählt ist. Vorgegeben ist der Kanton aus der Adresse der Firma, **atrion Administrator** kann ihn ändern. |
+| **Kanton** | Wessen kantonale Regeln zählen, wenn keine Liegenschaft bekannt und nichts anderes gewählt ist. Vorgegeben ist der Kanton aus der Adresse der Firma, **atrion Administrator** kann einen anderen vorgeben oder das Feld leeren: Dann gilt die ganze Schweiz. |
 | **Daten von atrion** | Ob Kai Daten nachschlägt, mit den Rechten der Person, die fragt. Er liest nur und ändert nichts. |
 | **Dokumente** | Ob Kai Dokumente findet und ihren Text liest. Einen Scan liest er nur, wenn atrion den Text darin erkannt hat. |
 | **Eingang und E-Mails** | Ob Kai den Eingang liest, für Personen mit der Rolle **atrion Eingang** |

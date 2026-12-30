@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
 version: 20.0.1.3.0
-quelle: 4373e9af
+quelle: 5bf61505
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -40,7 +40,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Retrouver des questions par numéro ou par mot, les archiver et les restaurer | **Kai › Questions**, à gauche |
 | Voir la citation d'une source, ouvrir sa page ou l'original | cliquer sur un numéro dans la réponse |
 | Interroger Kai sur un bail, une unité, un immeuble ou un contact | **Demander à Kai** en haut du formulaire |
-| Choisir le canton dont les règles comptent | sous le champ de la question |
+| Choisir le pays et le canton dont le droit compte | sous le champ de la question |
 | Copier la réponse | sous la réponse |
 | Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
 | Voir les sources par type et par thème, ou y chercher | **Kai › Sources** |
@@ -66,7 +66,11 @@ Les **règles internes** disent ce qui ne vaut que dans une gérance. Chaque tex
 
 ### Canton
 
-Certaines règles changent d'un canton à l'autre, par exemple la distance d'une haie à la limite. C'est pourquoi le canton figure sous le champ de la question. Le canton de l'immeuble est présélectionné si Kai a été ouvert depuis cet immeuble, l'une de ses unités ou un bail. Sinon, c'est le canton sous **Kai › Configuration** qui vaut. Les 26 cantons sont au choix, et le choix est enregistré avec la conversation.
+Certaines règles changent d'un canton à l'autre, par exemple la distance d'une haie à la limite. C'est pourquoi le canton figure sous le champ de la question. Le canton de l'immeuble est présélectionné si Kai a été ouvert depuis cet immeuble, l'une de ses unités ou un bail. Sinon, c'est le canton sous **Kai › Configuration** qui vaut. Le choix est enregistré avec la conversation.
+
+Sous le champ de la question se trouvent deux étiquettes : le pays et le canton. Seule la Suisse est au choix. Un clic sur le canton ouvre une carte des 26 cantons, un clic sur le pays mène à la même carte en passant par le pays. **Chercher un canton** trouve un canton par son nom ou son abréviation, aussi sans accents et en allemand ou en italien : « geneve », « GE » et « Ginevra » fonctionnent tous. Au clavier, les flèches déplacent la sélection, Entrée choisit et Échap ferme. La ligne sous les étiquettes indique quel droit s'applique.
+
+Choisissez tout en haut **Toute la Suisse, aucun canton en particulier** pour une question générale. Kai répond alors selon le droit fédéral et avec des sources qui valent dans toute la Suisse. Si la réponse dépend du canton, il le dit. Il n'utilise la règle d'un canton que si la question nomme un canton, si elle compare des cantons ou si l'immeuble se trouve dans un canton.
 
 Si Kai connaît l'immeuble concerné, son canton compte avant celui qui est choisi. Si les deux diffèrent, Kai le dit. Un canton nommé dans la question compte aussi avant celui qui est choisi.
 
@@ -94,7 +98,7 @@ Des programmes et des assistants IA comme Claude peuvent aussi interroger Kai, p
 
 | REST : `POST /api/atrion/v1/op/…` | MCP | Ce que cela fait |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Poser une question, et continuer avec `conversation`. Une nouvelle conversation peut porter sur un enregistrement, indiqué dans `about` par son type (`lease`, `unit`, `property`, `contact`) et son ID. `canton` choisit le canton. |
+| `kai.ask` | `kai_ask` | Poser une question, et continuer avec `conversation`. Une nouvelle conversation peut porter sur un enregistrement, indiqué dans `about` par son type (`lease`, `unit`, `property`, `contact`) et son ID. `country` et `canton` choisissent le pays et le canton. `country` seul désigne toute la Suisse, `canton` seul fonctionne comme avant. |
 | `kai.conversation` | `kai_conversation` | Lire une de ses propres conversations avec toutes les réponses |
 | `kai.conversations` | `kai_conversations` | Lister ses propres conversations et y chercher |
 | `kai.archive` | `kai_archive` | Archiver, avec ou sans avis de la personne |
@@ -128,7 +132,7 @@ Dès qu'une conversation a lu des documents, des e-mails ou d'autres textes exte
 |---|---|
 | **Modèle** | Le modèle de chat qui rédige les réponses. Vous choisissez parmi les modèles de vos fournisseurs d'IA qui peuvent recevoir des données personnelles. |
 | **Poser des questions** | **Toutes les personnes ayant accès à atrion** ou **Seulement l'administration atrion** |
-| **Canton** | Le canton dont les règles comptent quand aucun immeuble n'est connu et que rien d'autre n'est choisi. Par défaut, c'est celui de l'adresse de la société ; **atrion Administrator** peut le changer. |
+| **Canton** | Le canton dont les règles comptent quand aucun immeuble n'est connu et que rien d'autre n'est choisi. Par défaut, c'est celui de l'adresse de la société ; **atrion Administrator** peut en fixer un autre ou vider le champ : toute la Suisse compte alors. |
 | **Données d'atrion** | Si Kai consulte des données, avec les droits de la personne qui demande. Il lit seulement et ne change rien. |
 | **Documents** | Si Kai trouve des documents et lit leur texte. Il ne lit un scan que si atrion en a reconnu le texte. |
 | **Entrée et e-mails** | Si Kai lit l'entrée, pour les personnes avec le rôle **atrion Entrée** |
