@@ -44,17 +44,19 @@ Entrambe si trovano nella scheda **Condizioni** del contratto. Le inserisci come
 
 | Campo | Significato |
 |---|---|
+| **Rincaro considerato (%)** | Quanta parte di una variazione dell'indice segue la pigione; atrion propone 100, quindi tutta |
 | **Adeguamento nel mese** | Mese dell'anno in cui la pigione viene adeguata, da 1 a 12; vuoto: in qualsiasi mese |
 | **Mesi tra due adeguamenti** | Quanto tempo passa almeno fino al prossimo adeguamento |
 | **Soglia in punti** | Di quanti punti l'indice deve prima variare |
-| **Preavviso (mesi)** | Con quanto anticipo annunci un adeguamento |
+| **Preavviso di adeguamento** | Con quanto anticipo annunci un adeguamento |
+| **Preavviso in** | Se il preavviso si conta in giorni o in mesi; atrion propone i mesi |
 | **Pigione netta massima** | Limite superiore al mese |
 | **Può scendere sotto la prima pigione** | Se la pigione può scendere sotto quella iniziale |
 | **I forfait seguono l'indice** | Se vengono adeguati anche i forfait delle spese accessorie |
 
 Lo stato dell'indice su cui si basa la pigione di oggi non si trova qui, ma nella [base della pigione](mietzinsbasis.md).
 
-**Opzione di proroga:** un'opzione **propria** proroga il contratto alle condizioni note appena il conduttore la esercita. Con una **impropria** dovete ancora concordare le condizioni. Inserisci anche entro quando va esercitata l'opzione (**Da esercitare entro il**), di quanti mesi proroga il contratto e quante volte.
+**Opzione di proroga:** un'opzione **propria** proroga il contratto alle condizioni note appena il conduttore la esercita. Con una **impropria** dovete ancora concordare le condizioni. Inserisci anche entro quando va esercitata l'opzione (**Da esercitare entro il**), da quale giorno proroga il contratto (**Proroga dal**), di quanti mesi e quante volte.
 
 atrion registra entrambe. Non calcola ancora un adeguamento all'indice, non proroga alcun contratto e non ricorda l'ultimo giorno dell'opzione.
 

@@ -19,6 +19,9 @@ services:
       ATRION_KAI_KEY: ${ATRION_KAI_KEY:?über scripts/demo_db.py starten}
     extra_hosts: &gesperrt
       - "mobile.events.data.microsoft.com:0.0.0.0"  # keine Telemetrie von Bibliotheken
+      - "partner-autocomplete.odoo.com:0.0.0.0"  # die Namen der Demodaten bleiben hier
+      - "iap.odoo.com:0.0.0.0"
+      - "iap-services.odoo.com:0.0.0.0"
 
   odoo-update:
     environment: *schluessel

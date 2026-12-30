@@ -44,17 +44,19 @@ Les deux figurent dans l'onglet **Conditions** du bail. Vous les saisissez comme
 
 | Champ | Signification |
 |---|---|
+| **Renchérissement pris en compte (%)** | Quelle part d'une variation de l'indice le loyer suit ; atrion propose 100, donc la totalité |
 | **Adaptation au mois** | Mois de l'année où le loyer est adapté, 1 à 12 ; vide : n'importe quel mois |
 | **Mois entre deux adaptations** | Durée minimale jusqu'à la prochaine adaptation |
 | **Seuil en points** | De combien de points l'indice doit d'abord varier |
-| **Annonce à l'avance (mois)** | Combien de temps à l'avance vous annoncez une adaptation |
+| **Annonce à l'avance** | Combien de temps à l'avance vous annoncez une adaptation |
+| **Annonce en** | Si l'annonce se compte en jours ou en mois ; atrion propose les mois |
 | **Loyer net maximal** | Limite supérieure par mois |
 | **Peut descendre sous le premier loyer** | Si le loyer peut passer sous le loyer initial |
 | **Les forfaits suivent l'indice** | Si les forfaits des frais accessoires sont adaptés aussi |
 
 L'état de l'indice sur lequel repose le loyer actuel ne figure pas ici, mais dans la [base du loyer](mietzinsbasis.md).
 
-**Option de prolongation :** une option **proprement dite** prolonge le bail aux conditions connues dès que le locataire l'exerce. Avec une option **improprement dite**, vous devez encore convenir des conditions. Vous indiquez aussi jusqu'à quand l'option doit être exercée (**À exercer jusqu'au**), de combien de mois elle prolonge le bail et combien de fois.
+**Option de prolongation :** une option **proprement dite** prolonge le bail aux conditions connues dès que le locataire l'exerce. Avec une option **improprement dite**, vous devez encore convenir des conditions. Vous indiquez aussi jusqu'à quand l'option doit être exercée (**À exercer jusqu'au**), dès quel jour elle prolonge le bail (**Prolonge dès le**), de combien de mois et combien de fois.
 
 atrion consigne les deux. Il ne calcule pas encore d'adaptation à l'indice, ne prolonge aucun bail et ne rappelle pas le dernier jour de l'option.
 

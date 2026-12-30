@@ -44,17 +44,19 @@ Both are in the **Terms** tab of the lease. Enter them as the lease says.
 
 | Field | Meaning |
 |---|---|
+| **Share of inflation charged (%)** | How much of a change of the index the rent follows; atrion suggests 100, so all of it |
 | **Adjusted in the month** | Month of the year in which the rent is adjusted, 1 to 12; empty: in any month |
 | **Months between two adjustments** | How long it takes at least until the next adjustment |
 | **Threshold in points** | By how many points the index has to change first |
-| **Announced ahead (months)** | How early you announce an adjustment |
+| **Announced ahead** | How early you announce an adjustment |
+| **Announced ahead in** | Whether the notice counts in days or months; atrion suggests months |
 | **Highest net rent** | Upper limit per month |
 | **May fall below the first rent** | Whether the rent can fall below the initial one |
 | **Flat rates follow the index** | Whether the flat rates of the ancillary costs are adjusted too |
 
 The index level the rent is based on today is not here but in the [rent basis](mietzinsbasis.md) of the rent.
 
-**Option to extend:** a **real** option extends the lease on the known terms as soon as the tenant exercises it. With one that is **not real**, you still have to agree the terms. You also enter by when the option is to be exercised (**Exercised by**), by how many months it extends the lease and how many times.
+**Option to extend:** a **real** option extends the lease on the known terms as soon as the tenant exercises it. With one that is **not real**, you still have to agree the terms. You also enter by when the option is to be exercised (**Exercised by**), from which day it extends the lease (**Extends from**), by how many months and how many times.
 
 atrion records both. It does not calculate an adjustment to the index yet, extends no lease and does not remind you of the last day of the option.
 

@@ -44,17 +44,19 @@ Beides steht am Vertrag im Reiter **Konditionen**. Du trägst es ein, wie es im 
 
 | Feld | Bedeutung |
 |---|---|
+| **Angerechnete Teuerung (%)** | Wie viel einer Änderung des Index die Miete mitmacht; atrion schlägt 100 vor, also alles |
 | **Anpassung im Monat** | Monat im Jahr, in dem die Miete angepasst wird, 1 bis 12; leer: in jedem Monat |
 | **Monate zwischen zwei Anpassungen** | Wie lange es mindestens bis zur nächsten Anpassung dauert |
 | **Schwelle in Punkten** | Um wie viele Punkte sich der Index zuerst ändern muss |
-| **Ankündigung im Voraus (Monate)** | Wie früh du eine Anpassung ankündigst |
+| **Ankündigung im Voraus** | Wie früh du eine Anpassung ankündigst |
+| **Ankündigung in** | Ob die Ankündigung in Tagen oder Monaten zählt; atrion schlägt Monate vor |
 | **Höchste Nettomiete** | Obergrenze pro Monat |
 | **Darf unter die erste Miete fallen** | Ob die Miete unter die anfängliche sinken kann |
 | **Pauschalen folgen dem Index** | Ob auch die Pauschalen der Nebenkosten angepasst werden |
 
 Auf welchem Indexstand die Miete heute beruht, steht nicht hier, sondern bei der [Mietzinsbasis](mietzinsbasis.md) des Mietzinses.
 
-**Verlängerungsoption:** Eine **echte** Option verlängert den Vertrag zu den bekannten Bedingungen, sobald die Mietpartei sie ausübt. Bei einer **unechten** müsst ihr die Bedingungen erst noch vereinbaren. Dazu trägst du ein, bis wann die Option auszuüben ist (**Auszuüben bis**), um wie viele Monate sie verlängert und wie oft.
+**Verlängerungsoption:** Eine **echte** Option verlängert den Vertrag zu den bekannten Bedingungen, sobald die Mietpartei sie ausübt. Bei einer **unechten** müsst ihr die Bedingungen erst noch vereinbaren. Dazu trägst du ein, bis wann die Option auszuüben ist (**Auszuüben bis**), ab welchem Tag sie den Vertrag verlängert (**Verlängert ab**), um wie viele Monate sie verlängert und wie oft.
 
 atrion hält beides fest. Es berechnet noch keine Anpassung an den Index, verlängert keinen Vertrag und erinnert nicht an den letzten Tag der Option.
 

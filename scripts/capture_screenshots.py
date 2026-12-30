@@ -2198,6 +2198,7 @@ def firma_oder_person(a):
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     p.locator(":is(div[name=name], .oe_title) :is(textarea, input)").first.fill("Verein Beispiel")
     p.keyboard.press("Escape"); p.mouse.click(700, 650); a.ruhe(800)
+    p.locator(".o-autocomplete--dropdown-menu").first.wait_for(state="hidden", timeout=20000)
     a.bild("firma-oder-person", 1, "schalter")
     a.verwerfen()
 
