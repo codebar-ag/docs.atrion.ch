@@ -27,4 +27,4 @@ Sucht Bürgschaften nach Filter, Freitext und Sortierung. Gibt eine Seite und ei
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `at` | Abfrage |  | Stichtag: nur die Bürgschaften, die an diesem Tag gelten. |
 
-**Filter:** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[lease]`, `filter[party]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

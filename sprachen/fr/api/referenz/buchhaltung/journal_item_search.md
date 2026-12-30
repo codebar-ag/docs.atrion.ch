@@ -27,4 +27,4 @@ Recherche les lignes d'écriture par filtre, texte libre et tri. Renvoie une pag
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `mandate` | requête |  | Uniquement la comptabilité du mandat ayant cet id. |
 
-**Filtres :** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label][ilike]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`, `filter[property]`, `filter[lease]`, `filter[unit_ownership]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

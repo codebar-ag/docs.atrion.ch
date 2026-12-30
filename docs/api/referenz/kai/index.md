@@ -21,7 +21,7 @@ Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit
 [**kai_retry** `POST /op/kai.retry` Stellt die Fragen eines Gesprächs, die Kai nicht beantworten konnte, nochmals, ohne zu warten: Die Antwort liest man mit kai.conversation.](kai_retry.md)
 [**kai_search** `POST /op/kai.search` Findet Textstellen zur Schweizer Immobilienbewirtschaftung im Fachwissen von Kai: Gesetze, Urteile, Behörden, Lehrbücher und Artikel zu Miete, Stockwerkeigentum, Verwaltung, Bau und Bewertung.](kai_search.md)
 [**kai_source** `POST /op/kai.source` Zeigt eine Quelle von Kai: woher sie stammt, ihr Datum, was sich seither im Gesetz geändert hat, und kurze Zitate ihrer Textstellen.](kai_source.md)
-[**kai_sources** `POST /op/kai.sources` Listet die Quellen im Fachwissen von Kai mit Art, Thema und Datum auf, die neusten zuerst, und wie viele es je Art und Thema gibt.](kai_sources.md)
+[**kai_sources** `POST /op/kai.sources` Listet die Quellen im Wissen von Kai mit Art, Titel, Nummer, Herkunft, Datum und Status, die neusten zuerst, und wie viele es je Quellenart, Thema, Art, Herkunft, Status und Jahr gibt.](kai_sources.md)
 [**record_history** `POST /op/record.history` Was sich an einem Datensatz wann geändert hat: jedes Feld mit seinem Wert vorher und nachher, und Ereignisse wie eine Aktivierung.](record_history.md)
 [**record_messages** `POST /op/record.messages` Die Nachrichten und E-Mails an einem Datensatz: was Personen dazu geschrieben haben; was sich geändert hat, steht in record.history.](record_messages.md)
 [**record_tasks** `POST /op/record.tasks` Offene Aufgaben und Erinnerungen von atrion mit ihrem Fälligkeitstag: mit resource und id die eines Datensatzes, ohne sie die Aufgaben der fragenden Person.](record_tasks.md)

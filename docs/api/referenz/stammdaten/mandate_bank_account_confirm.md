@@ -8,7 +8,7 @@ description: "atrion API mandate_bank_account_confirm (POST /mandate_bank_accoun
 
 `POST /api/atrion/v1/mandate_bank_accounts/{id}/confirm`
 
-Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank und gib die verglichene mit. Abgelehnt, wenn das Konto eine andere IBAN hat, für ein Konto auf einen anderen Namen und für eines, das nicht mehr verwendet wird. Braucht das Recht «Bankkonto validieren».
+Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank und gib die verglichene mit. Abgelehnt, wenn das Konto eine andere IBAN hat, für ein Konto auf einen anderen Namen und für eines, das nicht mehr verwendet wird. Braucht die Rolle atrion Administrator oder das Recht «Bankkonto validieren».
 
 | Eigenschaft | Wert |
 |---|---|

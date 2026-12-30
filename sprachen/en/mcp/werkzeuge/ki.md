@@ -22,16 +22,16 @@ AI providers, their uses and the token usage. The input fields are on the linked
 | `ai_use_read` | reading | atrion Administrator | Reads one AI use by its id with all fields the API shows. ([REST](../../api/referenz/ki/ai_use_read.md)) |
 | `ai_use_search` | reading | atrion Administrator | Searches AI uses by filter, free text and sort. ([REST](../../api/referenz/ki/ai_use_search.md)) |
 | `ai_use_update` | writing | atrion Administrator | Changes fields of an AI use. ([REST](../../api/referenz/ki/ai_use_update.md)) |
-| `ai_usage_calculate_costs` | writing | base.group_system | Calculates the costs of the calls that have none (cost_state missing) and for which the price list has a price now. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
+| `ai_usage_calculate_costs` | writing | atrion Administrator | Calculates the costs of the calls that have none (cost_state missing) and for which the price list has a price now. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
 | `ai_usage_read` | reading | atrion Administrator | Reads one AI token usage by its id with all fields the API shows. ([REST](../../api/referenz/ki/ai_usage_read.md)) |
 | `ai_usage_search` | reading | atrion Administrator | Searches AI usages by filter, free text and sort. ([REST](../../api/referenz/ki/ai_usage_search.md)) |
 | `ai_model_create` | writing | atrion Administrator | Creates an AI model. ([REST](../../api/referenz/ki/ai_model_create.md)) |
 | `ai_model_read` | reading | atrion Administrator | Reads one AI model by its id with all fields the API shows. ([REST](../../api/referenz/ki/ai_model_read.md)) |
 | `ai_model_search` | reading | atrion Administrator | Searches AI models by filter, free text and sort. ([REST](../../api/referenz/ki/ai_model_search.md)) |
 | `ai_model_update` | writing | atrion Administrator | Changes fields of an AI model. ([REST](../../api/referenz/ki/ai_model_update.md)) |
-| `ai_price_delete_mistake` | writing | base.group_system | Deletes a price captured by mistake, for good: only while no call was calculated with it. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
+| `ai_price_delete_mistake` | writing | atrion Administrator | Deletes a price captured by mistake, for good: only while no call was calculated with it. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
 | `ai_price_read` | reading | atrion Administrator | Reads one AI price by its id with all fields the API shows. ([REST](../../api/referenz/ki/ai_price_read.md)) |
 | `ai_price_search` | reading | atrion Administrator | Searches AI prices by filter, free text and sort. ([REST](../../api/referenz/ki/ai_price_search.md)) |
-| `ai_closing_close` | writing | base.group_system | Closes a month: holds its AI usage and costs for the invoice, for good. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
+| `ai_closing_close` | writing | atrion Administrator | Closes a month: holds its AI usage and costs for the invoice, for good. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
 | `ai_closing_read` | reading | atrion Administrator | Reads one monthly receipt of the AI usage by its id with all fields the API shows. ([REST](../../api/referenz/ki/ai_closing_read.md)) |
 | `ai_closing_search` | reading | atrion Administrator | Searches AI closings by filter, free text and sort. ([REST](../../api/referenz/ki/ai_closing_search.md)) |

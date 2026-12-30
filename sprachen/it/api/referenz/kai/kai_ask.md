@@ -32,5 +32,7 @@ Chiede a Kai, l'esperto della gestione immobiliare svizzera. Kai risponde in bas
 | `about.resource` | string: `lease`, `unit`, `property`, `contact` | sì | Che cosa è il record. |
 | `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Il cantone le cui regole contano, in questa conversazione da ora. Per impostazione predefinita il cantone dell'immobile in about, altrimenti quello in Kai › Configurazione. Il cantone di un immobile di cui tratta la domanda ha sempre la precedenza. |
 | `conversation` | uuid |  | Conversazione a cui si collega questa domanda. |
+| `country` | string: `CH` |  | Quale diritto conta. Senza canton: tutto il paese; Kai risponde allora secondo il diritto federale e dice dove dipende dal cantone. |
+| `municipality` | string: `2881`, `2821`, `2763`, `2882`, `2846`, `2886`, `2887`, `2828`, `2889`, `2829`, `2891`, `2892`, `2831`, `2858`, `2859`, `2861`, `2863`, `2834`, `2869` |  | Numero UST del comune le cui regole contano, da ora per questa conversazione. Il comune di un immobile di cui tratta la domanda conta prima; uno nominato nella domanda si aggiunge. Senza comune non conta nessuna regola comunale. |
 | `text` | string | sì | La domanda. |
 | `wait` | boolean |  | True: la risposta arriva con questa chiamata, dopo al massimo due minuti. False: la chiamata risponde subito con lo stato waiting; la risposta si legge con kai.conversation. |

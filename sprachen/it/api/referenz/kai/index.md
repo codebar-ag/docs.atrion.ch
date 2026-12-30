@@ -21,7 +21,7 @@ Chiedere a Kai e cercare nel sapere sulla gestione immobiliare svizzera, con le 
 [**kai_retry** `POST /op/kai.retry` Pone di nuovo le domande di una conversazione a cui Kai non ha potuto rispondere, senza attendere: la risposta si legge con kai.conversation.](kai_retry.md)
 [**kai_search** `POST /op/kai.search` Trova passaggi sulla gestione immobiliare svizzera nel sapere di Kai: leggi, sentenze, autorità, manuali e articoli su locazione, proprietà per piani, amministrazione, costruzione e valutazione.](kai_search.md)
 [**kai_source** `POST /op/kai.source` Mostra una fonte di Kai: da dove viene, la data, cosa è cambiato da allora nella legge e brevi citazioni dei suoi passaggi.](kai_source.md)
-[**kai_sources** `POST /op/kai.sources` Elenca le fonti del sapere di Kai con tipo, tema e data, le più recenti per prime, e quante ce ne sono per tipo e tema.](kai_sources.md)
+[**kai_sources** `POST /op/kai.sources` Elenca le fonti nelle conoscenze di Kai con tipo, titolo, numero, origine, data e stato, le più recenti per prime, e quante ce ne sono per categoria, tema, tipo, origine, stato e anno.](kai_sources.md)
 [**record_history** `POST /op/record.history` Che cosa è cambiato in un record e quando: ogni campo con il valore prima e dopo, ed eventi come un'attivazione.](record_history.md)
 [**record_messages** `POST /op/record.messages` I messaggi e le e-mail di un record: ciò che le persone hanno scritto in merito; ciò che è cambiato è in record.history.](record_messages.md)
 [**record_tasks** `POST /op/record.tasks` Compiti aperti e promemoria di atrion con la loro scadenza: con resource e id quelli di un record, senza di essi i compiti della persona che chiede.](record_tasks.md)

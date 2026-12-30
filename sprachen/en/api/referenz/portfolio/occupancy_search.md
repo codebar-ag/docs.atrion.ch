@@ -27,4 +27,4 @@ Searches occupancies by filter, free text and sort. Returns one page and a curso
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `at` | query |  | Key date: only occupancies on that day, e.g. the vacancies on 31 December. |
 
-**Filters:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start]`, `filter[date_end]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Operators as `filter[field][operator]`, several values separated by commas.

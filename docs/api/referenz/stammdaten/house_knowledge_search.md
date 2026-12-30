@@ -26,4 +26,4 @@ Sucht Texte des Hauswissens nach Filter, Freitext und Sortierung. Gibt eine Seit
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[name]`, `filter[text]`, `filter[management_unit]`, `filter[date]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[name]`, `filter[text][ilike]`, `filter[management_unit]`, `filter[date]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

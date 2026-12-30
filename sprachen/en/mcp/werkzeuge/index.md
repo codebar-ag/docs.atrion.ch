@@ -5,7 +5,7 @@ description: "All atrion MCP tools by area, generated from the OpenAPI descripti
 
 # MCP tools
 
-atrion offers 327 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
+atrion offers 329 tools. Each one corresponds to an operation of the REST API with the same input fields; the fields are in the [API reference](../../api/referenz/index.md). Only people with the right for a tool see it. With a "read only" key, only the reading tools appear.
 
 <div class="atrion-karten" markdown>
 [**Mandates** 10 tools. Create, search and change mandates and take them through their life cycle.](mandate.md)
@@ -15,7 +15,7 @@ atrion offers 327 tools. Each one corresponds to an operation of the REST API wi
 [**Portfolio** 41 tools. Properties, buildings and units with occupancy and ownership, and the comparison with the GWR.](portfolio.md)
 [**Leases** 50 tools. Enter, activate and terminate leases, with tenant, rent, deposit, guarantee, rent roll, deadlines and official form.](mietvertraege.md)
 [**Rents** 11 tools. Target rents of the units, the reference interest rate and the consumer price index.](mietzinse.md)
-[**Accounting** 8 tools. Read the invoices, journal entries and payments of a mandate, with balances and open items.](buchhaltung.md)
+[**Accounting** 10 tools. Read the invoices, journal entries and payments of a mandate, with balances and open items.](buchhaltung.md)
 [**Documents and templates** 36 tools. File, find and download documents, generate them from templates and maintain the templates.](dokumente.md)
 [**Inbox** 12 tools. Put documents into the inbox, check, file and take them back, and the rules per document type.](eingang.md)
 [**Data quality** 9 tools. Run data checks and read, take or dismiss their findings.](datenqualitaet.md)

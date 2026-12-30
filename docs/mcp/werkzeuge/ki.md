@@ -22,16 +22,16 @@ KI-Provider, ihre Verwendungen und der Token-Verbrauch. Die Eingabefelder stehen
 | `ai_use_read` | lesend | atrion Administrator | Liest eine KI-Verwendung über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_use_read.md)) |
 | `ai_use_search` | lesend | atrion Administrator | Sucht KI-Verwendungen nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_use_search.md)) |
 | `ai_use_update` | schreibend | atrion Administrator | Ändert Felder der KI-Verwendung. ([REST](../../api/referenz/ki/ai_use_update.md)) |
-| `ai_usage_calculate_costs` | schreibend | base.group_system | Berechnet die Kosten der Aufrufe, die keine haben (cost_state missing) und für die es jetzt einen Preis in der Preisliste gibt. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
+| `ai_usage_calculate_costs` | schreibend | atrion Administrator | Berechnet die Kosten der Aufrufe, die keine haben (cost_state missing) und für die es jetzt einen Preis in der Preisliste gibt. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
 | `ai_usage_read` | lesend | atrion Administrator | Liest einen Eintrag des Token-Verbrauchs über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_usage_read.md)) |
 | `ai_usage_search` | lesend | atrion Administrator | Sucht Einträge des Token-Verbrauchs nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_usage_search.md)) |
 | `ai_model_create` | schreibend | atrion Administrator | Legt ein KI-Modell an. ([REST](../../api/referenz/ki/ai_model_create.md)) |
 | `ai_model_read` | lesend | atrion Administrator | Liest ein KI-Modell über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_model_read.md)) |
 | `ai_model_search` | lesend | atrion Administrator | Sucht KI-Modelle nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_model_search.md)) |
 | `ai_model_update` | schreibend | atrion Administrator | Ändert Felder des KI-Modells. ([REST](../../api/referenz/ki/ai_model_update.md)) |
-| `ai_price_delete_mistake` | schreibend | base.group_system | Löscht einen irrtümlich erfassten Preis endgültig: nur solange kein Aufruf mit ihm berechnet wurde. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
+| `ai_price_delete_mistake` | schreibend | atrion Administrator | Löscht einen irrtümlich erfassten Preis endgültig: nur solange kein Aufruf mit ihm berechnet wurde. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
 | `ai_price_read` | lesend | atrion Administrator | Liest einen KI-Preis über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_price_read.md)) |
 | `ai_price_search` | lesend | atrion Administrator | Sucht KI-Preise nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_price_search.md)) |
-| `ai_closing_close` | schreibend | base.group_system | Schliesst einen Monat ab: hält seine KI-Nutzung und Kosten endgültig für die Rechnung fest. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
+| `ai_closing_close` | schreibend | atrion Administrator | Schliesst einen Monat ab: hält seine KI-Nutzung und Kosten endgültig für die Rechnung fest. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
 | `ai_closing_read` | lesend | atrion Administrator | Liest einen Monatsbeleg der KI-Nutzung über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/ki/ai_closing_read.md)) |
 | `ai_closing_search` | lesend | atrion Administrator | Sucht Monatsbelege der KI-Nutzung nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/ki/ai_closing_search.md)) |

@@ -26,4 +26,4 @@ Searches quality checks by filter, free text and sort. Returns one page and a cu
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[code]`, `filter[category]`, `filter[source]`, `filter[enabled]`, `filter[interval]`, `filter[last_run_at]`, `filter[last_error]`, `filter[run_requested]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[code]`, `filter[category]`, `filter[source]`, `filter[enabled]`, `filter[interval]`, `filter[last_run_at][is_null]`, `filter[last_run_at][<]`, `filter[last_run_at][>=]`, `filter[last_error][is_null]`, `filter[run_requested]`. Operators as `filter[field][operator]`, several values separated by commas.

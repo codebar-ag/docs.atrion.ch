@@ -21,7 +21,7 @@ Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, a
 [**kai_retry** `POST /op/kai.retry` Pose à nouveau les questions d'une conversation auxquelles Kai n'a pas pu répondre, sans attendre : la réponse se lit avec kai.conversation.](kai_retry.md)
 [**kai_search** `POST /op/kai.search` Trouve des passages sur la gérance immobilière suisse dans le savoir de Kai : lois, arrêts, autorités, manuels et articles sur le bail, la propriété par étages, l'administration, la construction et l'évaluation.](kai_search.md)
 [**kai_source** `POST /op/kai.source` Montre une source de Kai : son origine, sa date, ce qui a changé dans la loi depuis et de courtes citations de ses passages.](kai_source.md)
-[**kai_sources** `POST /op/kai.sources` Liste les sources du savoir de Kai avec leur type, leur thème et leur date, les plus récentes d'abord, et leur nombre par type et par thème.](kai_sources.md)
+[**kai_sources** `POST /op/kai.sources` Liste les sources des connaissances de Kai avec type, titre, numéro, origine, date et statut, les plus récentes d'abord, et leur nombre par catégorie, thème, type, origine, statut et année.](kai_sources.md)
 [**record_history** `POST /op/record.history` Ce qui a changé sur un enregistrement et quand : chaque champ avec sa valeur avant et après, et des événements comme une activation.](record_history.md)
 [**record_messages** `POST /op/record.messages` Les messages et e-mails d'un enregistrement : ce que des personnes ont écrit à son sujet ; ce qui a changé est dans record.history.](record_messages.md)
 [**record_tasks** `POST /op/record.tasks` Tâches ouvertes et rappels d'atrion avec leur échéance : avec resource et id ceux d'un enregistrement, sans eux les tâches de la personne qui demande.](record_tasks.md)

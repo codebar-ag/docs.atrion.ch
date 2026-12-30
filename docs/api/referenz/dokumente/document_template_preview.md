@@ -28,6 +28,7 @@ Füllt den Arbeitstext einer Vorlage, auch eines Entwurfs, oder ihre freigegeben
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `date` | date |  | Datum des Dokuments, Standard heute: Es nennt die Vermieterschaft dieses Tages. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Standard: die Sprache der Partei, der Mietpartei oder des Mandats. |
 | `mandate` | uuid |  | Mandat, dessen Briefkopf es bekommt; nur bei einer Vorlage für eine Partei nötig. |
 | `record` | uuid | ja | Id des Datensatzes, mit dem es gefüllt wird: je nach Vorlage ein Mandat, eine Liegenschaft, ein Objekt, ein Mietvertrag oder eine Partei. |

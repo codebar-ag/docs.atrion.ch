@@ -44,7 +44,7 @@ Ein Mandat ist eine verwaltete Liegenschaft. Jedes Mandat hat seine eigene Odoo-
 
 ### atrion.mandate
 
-atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -62,6 +62,7 @@ atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contra
 | `contract_rent_currency_id` | → `res.currency` |  | Währung des Vertragsmietzinses *(berechnet)* |
 | `date_end` | date |  | Ende der Bewirtschaftung |
 | `date_start` | date | ja | Beginn der Bewirtschaftung |
+| `fiscal_year_end_month` | selection |  | Geschäftsjahr endet im: Monat, mit dessen letztem Tag das Geschäftsjahr des Mandats endet; Dezember, wenn nichts anderes vereinbart ist. *(berechnet)* |
 | `lang` | selection | ja | Sprache |
 | `lease_count` | integer |  | Anzahl Mietverträge *(berechnet)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Oder Kontakt wählen: Eine Person oder Firma: atrion verwendet ihre Partei oder legt sie beim Speichern an. *(berechnet)* |
@@ -77,7 +78,7 @@ atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contra
 | `opened_by_id` | → `res.users` |  | Eröffnet von |
 | `opened_channel` | selection |  | Eröffnet über |
 | `property_count` | integer |  | Anzahl Liegenschaften *(berechnet)* |
-| `property_ids` | ⇇ `atrion.property` |  | Eigenschaften |
+| `property_ids` | ⇇ `atrion.property` |  | Liegenschaften |
 | `retention_years` | integer | ja | Aufbewahrung (Jahre): Mindestens 10 Jahre (OR Art. 958f). |
 | `state` | selection | ja | Status |
 | `team_ids` | ⇄ `atrion.team` |  | Teams: Die Teams, die dieses Mandat betreuen, neben denen seiner Verwaltung. |
@@ -181,6 +182,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Zustellweg: Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `atrion_party_count` | integer |  | Anzahl Parteien: Parteien, in denen der Kontakt heute Mitglied ist oder deren Anschrift er ist. *(berechnet)* |
 | `atrion_party_id` | → `atrion.party` |  | Partei dieser Anschrift *(berechnet)* |
+| `atrion_phone_formatted` | char |  | Telefon zum Lesen *(berechnet)* |
 | `atrion_property_count` | integer |  | Anzahl Liegenschaften ihrer Parteien: Liegenschaften, die seinen Parteien heute gehören. *(berechnet)* |
 | `atrion_relation_badge` | char |  | Abzeichen der Beziehung: Z. B. «verbeiständet», solange eine Beistandschaft läuft. *(berechnet)* |
 | `atrion_relation_ids` | ⇄ `atrion.contact.relation` |  | Beziehungen: Beziehungen des Kontakts in beide Richtungen, laufende und beendete. *(berechnet)* |
@@ -364,7 +366,7 @@ Eine Liegenschaft gehört zu einem Mandat, hat Gebäude und besteht aus Objekten
 
 ### atrion.property
 
-atrion: Liegenschaft. Modul `atrion_contracts, atrion_documents, atrion_properties, atrion_quality`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: Liegenschaft. Modul `atrion_contracts, atrion_documents, atrion_properties, atrion_quality, atrion_receivables`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -749,7 +751,7 @@ Ein Mietvertrag gilt für genau ein Objekt; `main_lease_id` verknüpft zum Beisp
 
 ### atrion.lease
 
-atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_forms`, erbt `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_forms, atrion_receivables`, erbt `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -767,6 +769,7 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `correspondence_to` | selection | ja | Briefe an: Die Adresse der Liegenschaft gilt vom Mietbeginn bis zum Vertragsende. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Durch Kautionen abgedeckt |
 | `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
+| `current_lessor_id` | → `atrion.party` |  | Vermieterschaft heute: Eigentümerschaft der Liegenschaft, die heute vermietet, z. B. nach einem Verkauf. *(berechnet)* |
 | `date_end` | date |  | Mietende: Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Bewirtschaftung. |
 | `date_fixed_end` | date |  | Befristet bis: Leer: unbefristet. |
 | `date_signed` | date |  | Vertragsdatum: Wann der Vertrag unterzeichnet wurde. |
@@ -777,6 +780,16 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `furnished_room` | boolean |  | Möbliertes Zimmer: Ein einzeln vermietetes möbliertes Zimmer: Zwei Wochen Kündigungsfrist genügen (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Bürgschaften |
 | `handed_over` | boolean |  | Bewirtschaftung übergeben: Der Mietvertrag ging mit der Liegenschaft an die nächste Bewirtschaftung: Er wurde nicht gekündigt. |
+| `index_clause` | boolean |  | Indexmietvertrag: Die Miete folgt dem Landesindex der Konsumentenpreise (Art. 269b OR). |
+| `index_clause_below` | boolean |  | Darf unter die erste Miete fallen |
+| `index_clause_flat_rates` | boolean |  | Pauschalen folgen dem Index |
+| `index_clause_interval` | integer |  | Monate zwischen zwei Anpassungen |
+| `index_clause_max_rent` | monetary |  | Höchste Nettomiete: Pro Monat; 0: keine vereinbart. |
+| `index_clause_month` | integer |  | Anpassung im Monat: 1 bis 12; 0: in jedem Monat. |
+| `index_clause_notice` | integer |  | Ankündigung im Voraus |
+| `index_clause_notice_unit` | selection |  | Ankündigung in |
+| `index_clause_share` | float |  | Angerechnete Teuerung (%): Wie viel einer Änderung des Index der Mietzins mitmacht; 100: alles. |
+| `index_clause_threshold` | float |  | Schwelle in Punkten: So stark muss sich der Index ändern, bevor die Miete angepasst wird. |
 | `initial_form_checksum` | char |  | Prüfsumme des ausgefüllten Formulars: Zeigt, ob der Mietvertrag noch dem Formular entspricht. |
 | `initial_form_document_id` | → `documents.document` |  | Abgelegtes Formular *(berechnet)* |
 | `initial_form_first_letting` | boolean |  | Erstvermietung: Das Objekt war noch nie vermietet: Es gibt keinen bisherigen Mietzins. |
@@ -817,6 +830,11 @@ atrion: Mietvertrag. Modul `atrion_contracts, atrion_documents, atrion_lease_for
 | `notice_weeks` | integer |  | Kündigungsfrist (Wochen): Anstelle von Monaten, z. B. für einen Parkplatz. |
 | `number` | char |  | Nummer: Nummer des Objekts und Laufnummer, z. B. 12/101-3 für den dritten Vertrag. Wird nie neu vergeben und bleibt, wenn die Objektnummer ändert. |
 | `occupancy_ids` | ⇇ `atrion.occupancy` |  | Belegung |
+| `option_count` | integer |  | Wie oft |
+| `option_date` | date |  | Verlängert ab: Der Tag, ab dem die Option den Mietvertrag verlängert. |
+| `option_kind` | selection |  | Verlängerungsoption |
+| `option_months` | integer |  | Verlängerung um (Monate) |
+| `option_until` | date |  | Auszuüben bis: Der letzte Tag, an dem die Mietpartei die Option ausüben kann. |
 | `persons` | integer |  | Anzahl Personen |
 | `previous_tenant_number` | char |  | Bisherige Mieternummer: Nummer der Mietpartei im Altsystem, nur zum Suchen. |
 | `property_id` | → `atrion.property` |  | Liegenschaft |
@@ -909,6 +927,7 @@ atrion: Mietzins eines Vertrags. Modul `atrion_contracts`, erbt `atrion.chosen.m
 | `line_ids` | ⇇ `atrion.lease.rent.line` |  | Komponenten |
 | `mandate_id` | → `atrion.mandate` |  | Mandat |
 | `net` | monetary |  | Nettomiete: Nettomiete pro Monat, Rabatte abgezogen. |
+| `net_before_personal` | monetary |  | Nettomiete vor dem persönlichen Rabatt: Davon geht eine Anpassung aus, und so hoch ist die Nettomiete, wenn eine andere Mietpartei übernimmt. *(berechnet)* |
 | `net_per_m2_year` | monetary |  | Netto pro m² und Jahr: Nettomiete eines Jahres geteilt durch die Fläche des Objekts; leer ohne Fläche. *(berechnet)* |
 | `note` | char |  | Bemerkung |
 | `property_id` | → `atrion.property` |  | Liegenschaft |
@@ -944,10 +963,12 @@ atrion: im Vertrag genannte Nebenkostenart. Modul `atrion_contracts`, erbt `atri
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
+| `amount` | monetary |  | Betrag pro Monat: Einer Pauschale, wenn der Mietvertrag für jede Position einen nennt. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
 | `billing` | selection | ja | Abrechnung: Akonto mit jährlicher Abrechnung oder pauschal. |
 | `company_id` | → `res.company` |  | Firma |
 | `cost_id` | → `atrion.master.ancillary.cost` | ja | Nebenkostenart |
+| `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
 | `rent_id` | → `atrion.lease.rent` | ja | Mietzins |
 | `sequence` | integer |  | Reihenfolge |
 
@@ -970,7 +991,7 @@ atrion: Kaution eines Mietvertrags. Modul `atrion_contracts`, erbt `atrion.chose
 | `company_id` | → `res.company` |  | Firma |
 | `covered_lease_ids` | ⇄ `atrion.lease` |  | Deckt auch ab: Mit diesem Vertrag verknüpfte Verträge, die die Kaution auch abdeckt, z. B. jener des Parkplatzes. |
 | `currency_id` | → `res.currency` |  | Währung *(berechnet)* |
-| `date_paid` | date |  | Geleistet am: Datum der letzten Zahlung oder der Garantie. |
+| `date_paid` | date |  | Geleistet am: Tag der letzten Zahlung oder der Garantie; leer, wenn ihn niemand kennt. |
 | `date_released` | date |  | Kaution freigegeben am |
 | `deposit_type` | selection | ja | Art: Geld oder Wertpapiere gehören bei einer Bank auf ein Konto oder Depot auf den Namen der Mietpartei (Art. 257e Abs. 1 OR), auch eine Barkaution. |
 | `has_linked_leases` | boolean |  | Hat verknüpfte Verträge *(berechnet)* |
@@ -2219,21 +2240,42 @@ atrion: Kai. Modul `atrion_kai`, erbt `atrion.history.mixin`.
 | `accounting` | boolean |  | Buchhaltung: Kai liest Rechnungen, Zahlungen, offene Posten und Saldi für Personen mit Rechten in der Buchhaltung. Was Kai findet, geht an den KI-Provider. |
 | `areas` | char |  | Bereiche *(berechnet)* |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `canton` | selection |  | Kanton: Wessen kantonale Regeln zählen, wenn es um keine Liegenschaft geht. Vorgegeben ist der Kanton aus der Adresse der Firma. Keiner: Kai antwortet nach Bundesrecht und sagt, wo es auf den Kanton ankommt. *(berechnet)* |
+| `country` | selection | ja | Land: Wessen Recht zählt, wenn es um keine Liegenschaft geht. |
+| `country_cantons` | json |  | Kantone des Landes *(berechnet)* |
 | `created` | datetime |  | Erstellt |
 | `documents` | boolean |  | Dokumente: Kai findet Dokumente und liest ihren Text, mit den Rechten der Person, die fragt. Der Text geht an den KI-Provider. |
 | `embedding_model` | char |  | Embedding-Modell: Das Modell in der Datei, das eine Frage in Zahlen umrechnet, mit dem Anfang seiner Revision. *(berechnet)* |
 | `file_format` | char |  | Format *(berechnet)* |
 | `file_id` | integer |  | Datei *(berechnet)* |
 | `has_previous` | boolean |  | Bisherige Datei behalten *(berechnet)* |
-| `inbox` | boolean |  | Eingang und E-Mails: Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang. Der Text geht an den KI-Provider. |
+| `inbox` | boolean |  | Eingang und E-Mails: Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang und die Nachrichten auf den Datensätzen, die eine Person sieht. Der Text geht an den KI-Provider. |
 | `mcp` | boolean |  | Kai über MCP |
 | `model` | selection |  | Modell *(berechnet)* |
+| `own_canton` | char |  | Gewählter Kanton |
 | `passage_count` | integer |  | Stellen |
 | `problem` | char |  | Warum Kai nicht antworten kann *(berechnet)* |
 | `records` | boolean |  | Daten von atrion: Kai schaut alles nach, was atrion über MCP anbietet, zum Beispiel Mandate, Liegenschaften, Einheiten, Verträge und Mieter, mit den Rechten der Person, die fragt. Was Kai findet, geht mit der Frage an den KI-Provider. |
+| `sorting` | boolean |  | Stellen vom Modell sortieren lassen: Das Modell sortiert die 30 besten Stellen der ersten Suche, bevor Kai die 10 besten liest. Das ist für jede Frage ein weiterer Aufruf beim KI-Provider, mit dessen Kosten, und dauert bis zu 8 Sekunden. Kommt die Antwort nicht rechtzeitig, bleibt die Reihenfolge. |
 | `source_count` | integer |  | Quellen |
 | `state` | selection |  | Wissensdatei *(berechnet)* |
-| `web` | boolean |  | Internet: Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Provider verrechnet jede Suche und gibt sie an seine Suchmaschine weiter. Kai lässt Personen und Adressen weg und sucht nicht mehr, sobald es im gleichen Gespräch Dokumente, E-Mails oder die Buchhaltung gelesen hat. |
+| `web` | boolean |  | Internet: Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Anbieter verrechnet jede Suche und gibt sie an seine Suchmaschine weiter; Kai lässt Personen und Adressen weg. Hat Kai Dokumente, E-Mails, die Buchhaltung oder eine Seite aus dem Internet gelesen, bestimmen nur noch die getippten Fragen der Person, was gesucht wird. |
+
+
+### atrion.kai.house
+
+atrion: Hauswissen. Modul `atrion_kai`, erbt `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `active` | boolean |  | Aktiv |
+| `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
+| `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `date` | date | ja | Stand |
+| `management_unit_id` | → `atrion.management.unit` | ja | Verwaltung: Nur Personen, deren Teams für diese Verwaltung arbeiten, erhalten Antworten daraus. |
+| `name` | char | ja | Titel |
+| `text` | text | ja | Text |
+| `vectors` | json |  | Vektoren |
 
 
 ### atrion.kai.message
@@ -2249,10 +2291,9 @@ atrion: Antwort von Kai. Modul `atrion_kai`, erbt `atrion.public.id.mixin`.
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
 | `error` | char |  | Problem: Warum Kai nicht geantwortet hat. |
-| `feedback` | selection |  | Feedback |
 | `interrupted` | boolean |  | Unterbrochen *(berechnet)* |
 | `model` | char |  | Modell |
-| `outside` | boolean |  | Las Texte von anderen: Kai hat Dokumente, E-Mails oder die Buchhaltung gelesen: Dieses Gespräch sucht nicht mehr im Internet. |
+| `outside` | boolean |  | Las Texte von anderen: Es hat Dokumente, E-Mails, die Buchhaltung oder Seiten aus dem Internet gelesen: Von da an bestimmen nur die Fragen, die die Person getippt hat, was im Internet gesucht wird. |
 | `question_id` | → `atrion.kai.question` | ja | Frage |
 | `sources` | json |  | Quellen: Die Stellen, auf denen die Antwort beruht, wie sie damals waren. |
 | `started_on` | datetime |  | Antwort begonnen am |
@@ -2266,10 +2307,18 @@ atrion: Frage an Kai. Modul `atrion_kai`, erbt `atrion.public.id.mixin`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
+| `about_id` | many2one_reference |  | Zum Datensatz: Der Datensatz, von dem aus die Person Kai geöffnet hat. Nur welcher es ist: Kai liest ihn für jede Frage neu. |
+| `about_model` | char |  | Zum Modell |
+| `about_name` | char |  | Bezug *(berechnet)* |
 | `active` | boolean |  | Aktiv |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `canton` | selection |  | Kanton: Wessen kantonale Regeln zählen, wenn keine Liegenschaft es vorgibt. Keiner: das ganze Land, nach Bundesrecht. |
+| `country` | selection | ja | Land: Wessen Recht zählt. |
+| `feedback` | selection |  | Feedback: Die Seite fragt danach, wenn die Person das Gespräch archiviert. |
+| `feedback_text` | text |  | Bemerkung zum Gespräch: Was gut war oder nicht stimmt, in den Worten der Person. |
 | `message_ids` | ⇇ `atrion.kai.message` |  | Nachrichten |
+| `municipality` | selection |  | Gemeinde: Wessen Gemeinderegeln zählen, wenn keine Liegenschaft es vorgibt. Keine: Kai fragt nach, wo es auf die Gemeinde ankommt. |
 | `name` | char | ja | Titel |
 | `number` | integer | ja | Nummer |
 

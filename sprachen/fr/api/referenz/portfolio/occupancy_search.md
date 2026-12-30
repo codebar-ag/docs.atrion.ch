@@ -27,4 +27,4 @@ Recherche les occupations par filtre, texte libre et tri. Renvoie une page et un
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : uniquement les occupations de ce jour, p. ex. les vacances au 31 décembre. |
 
-**Filtres :** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start]`, `filter[date_end]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

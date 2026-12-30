@@ -43,6 +43,7 @@ Changes fields of an address. Fields left out stay as they are.
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Import source |
 | `name` | string |  | Recipient name if different. |
 | `po_box` | string |  | Number of the PO box. |
+| `po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
 | `reported_date` | date |  | When the change of address was reported. |
 | `street` | string |  | Street Name |
 | `street2` | string |  | Street2 |

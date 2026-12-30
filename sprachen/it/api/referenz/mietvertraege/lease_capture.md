@@ -34,7 +34,7 @@ Registra un contratto in una volta: un contratto per oggetto, collegato al primo
 | `deposit.amount_agreed` | number |  | Importo concordato in CHF, maggiore di 0. Per un'abitazione tutte le garanzie non ancora liberate sono insieme al massimo tre pigioni lorde dei contratti coperti (art. 257e cpv. 2 CO); di più viene rifiutato senza over_limit_reason. Le quote sociali non contano. |
 | `deposit.amount_paid` | number |  | Importo versato finora in CHF, al massimo quello concordato. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Se copre anche gli altri contratti indicati qui; predefinito true per una nuova garanzia. |
-| `deposit.date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia. Registrare un nuovo pagamento con lease_deposit.pay. |
+| `deposit.date_paid` | date |  | Giorno dell'ultimo pagamento o della garanzia; null se amount_paid è stato versato in un giorno che nessuno conosce, p. es. per una garanzia ripresa. Registrare un nuovo pagamento con lease_deposit.pay. |
 | `deposit.import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `deposit.import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |

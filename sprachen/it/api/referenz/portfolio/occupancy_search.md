@@ -27,4 +27,4 @@ Cerca le occupazioni per filtro, testo libero e ordinamento. Restituisce una pag
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `at` | query |  | Data di riferimento: solo le occupazioni di quel giorno, p. es. gli sfitti al 31 dicembre. |
 
-**Filtri:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start]`, `filter[date_end]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[unit]`, `filter[property]`, `filter[mandate]`, `filter[kind]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[vacancy_reason]`, `filter[counts_vacant]`, `filter[origin]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`, `filter[lease]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

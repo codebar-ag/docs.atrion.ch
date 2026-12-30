@@ -30,6 +30,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
 | `date_start` | date |  | Beginn der Bewirtschaftung; Standard heute. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Monat, dessen letzter Tag das Geschäftsjahr abschliesst: 1 bis 12, als Text; Standard 12. Ist das Mandat aktiv, ändert er sich nur mit einem Grund. |
 | `import_internal_key` | string |  | Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID. |
 | `import_reference` | string |  | Nummer, die im Altsystem sichtbar war. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Altsystem, aus dem dieser Datensatz importiert wurde. |
@@ -61,7 +62,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
 | `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Ändert nur im Entwurf. |
-| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: date_start, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Gespeichert nur, wenn sich eines davon ändert. |
+| `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Gespeichert nur, wenn sich eines davon ändert. |
 | `teams` | Liste von Wert: Id oder Code |  | Teams, die das Mandat betreuen, neben denen seiner Verwaltung; ihre Mitglieder sehen es. Die ganze Liste der Ids; einzeln: team.attach und team.detach. |
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) |  | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
 | `vat_liable` | boolean |  | Die Buchhaltung des Mandats ist für die Mehrwertsteuer registriert (mit vat_number). |

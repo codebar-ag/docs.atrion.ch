@@ -1,5 +1,5 @@
 ---
-description: "atrion API kai_sources (POST /op/kai.sources): Liste les sources du savoir de Kai avec leur type, leur thème et leur date, les plus récentes d'abord, et …"
+description: "atrion API kai_sources (POST /op/kai.sources): Liste les sources des connaissances de Kai avec type, titre, numéro, origine, date et statut, les plus …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API kai_sources (POST /op/kai.sources): Liste les sources d
 
 `POST /api/atrion/v1/op/kai.sources`
 
-Liste les sources du savoir de Kai avec leur type, leur thème et leur date, les plus récentes d'abord, et leur nombre par type et par thème.
+Liste les sources des connaissances de Kai avec type, titre, numéro, origine, date et statut, les plus récentes d'abord, et leur nombre par catégorie, thème, type, origine, statut et année.
 
 | Propriété | Valeur |
 |---|---|
@@ -27,8 +27,15 @@ Liste les sources du savoir de Kai avec leur type, leur thème et leur date, les
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `art` | string |  | Seulement les sources de ce type, p. ex. Gesetz : son code dans filters.arts. |
+| `descending` | boolean |  | Avec sort : dans l'ordre inverse. |
+| `historical` | boolean |  | Aussi ce qui ne vaut plus ; false l'écarte, sauf si status le demande. |
 | `kind` | string |  | Uniquement les sources de ce type : son code dans kinds. |
 | `limit` | integer |  | Nombre maximal de sources. |
 | `offset` | integer |  | Nombre de sources à sauter. |
-| `text` | string |  | Mots du titre, du thème ou de l'auteur. |
+| `origin` | string: `CH`, `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Seulement les sources de la Confédération (CH) ou de ce canton. |
+| `sort` | string: `art`, `title`, `number`, `origin`, `date`, `status` |  | Trier selon ce champ ; sans indication, les plus récentes d'abord. Ce qui ne l'a pas vient en dernier. |
+| `status` | string: `current`, `partly_outdated`, `past`, `future`, `unchecked` |  | Seulement les sources avec ce statut. |
+| `text` | string |  | Mots du titre, du numéro, de l'origine, de la date, du thème ou de l'auteur. |
 | `topic` | string |  | Uniquement les sources de ce thème : son code dans topics. |
+| `year` | integer |  | Seulement les sources dont la date est dans cette année. |

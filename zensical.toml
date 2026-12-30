@@ -456,6 +456,8 @@ nav = [
         "api/referenz/buchhaltung/index.md",
         { "journal_entry_search" = "api/referenz/buchhaltung/journal_entry_search.md" },
         { "journal_entry_read" = "api/referenz/buchhaltung/journal_entry_read.md" },
+        { "opening_balance_reverse" = "api/referenz/buchhaltung/opening_balance_reverse.md" },
+        { "opening_balance_create" = "api/referenz/buchhaltung/opening_balance_create.md" },
         { "journal_item_search" = "api/referenz/buchhaltung/journal_item_search.md" },
         { "journal_item_read" = "api/referenz/buchhaltung/journal_item_read.md" },
         { "accounting_balances" = "api/referenz/buchhaltung/accounting_balances.md" },

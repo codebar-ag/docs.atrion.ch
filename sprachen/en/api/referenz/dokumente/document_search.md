@@ -27,4 +27,4 @@ Searches documents by filter, free text and sort. Returns one page and a cursor 
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `record` | query |  | Only the documents of this record and of what lies below it, e.g. of a property with its units. |
 
-**Filters:** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until]`, `filter[sender]`, `filter[retain_until]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until][is_null]`, `filter[valid_until][<]`, `filter[valid_until][<=]`, `filter[valid_until][>]`, `filter[valid_until][>=]`, `filter[sender]`, `filter[retain_until][is_null]`, `filter[retain_until][<]`, `filter[retain_until][>=]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.

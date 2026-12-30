@@ -28,7 +28,7 @@ Corrige un loyer mal saisi ou encore provisoire. Pour un nouveau loyer dès un j
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `ancillary_costs` | Liste de object |  | La liste complète des frais accessoires cités dans le bail, chacun une fois. Seuls ceux-ci peuvent être facturés. |
+| `ancillary_costs` | Liste de object |  | La liste complète des frais accessoires cités dans le bail, chacun une fois. Seuls ceux-ci peuvent être facturés. Si le bail a un forfait pour tout sans rien nommer, all_costs avec flat_rate en tient lieu. |
 | `components` | Liste de object |  | La liste complète des composantes, chacune une fois. |
 | `correction_note` | string | oui | Pourquoi la correction est faite. |
 | `cost_date` | date ou null |  | Niveau des coûts : jusqu'à ce jour, le loyer couvre la hausse des coûts. Sans indication, pour le premier loyer : celui du jour du bail ; pour un loyer ultérieur : celui du loyer précédent. Jamais proposé pour un loyer importé. |

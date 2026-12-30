@@ -27,7 +27,9 @@ Trouve des passages sur la gérance immobilière suisse dans le savoir de Kai : 
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Écarter les règles de tous les autres cantons ; sans indication, chaque passage nomme le sien. |
+| `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Écarter les règles de tous les autres cantons. Sans country ni canton, chaque passage nomme le sien. |
+| `country` | string: `CH` |  | Quel droit s'applique. Sans canton : tout le pays, donc aucune règle cantonale sauf celles des cantons que le texte nomme ou compare. |
 | `history` | boolean |  | Aussi ce qui valait avant, pour une question sur le passé ou sur un changement ; la règle d'aujourd'hui l'accompagne. Sans indication, les mots du texte décident. |
 | `limit` | integer |  | Nombre maximal de passages. |
+| `municipality` | string: `2881`, `2821`, `2763`, `2882`, `2846`, `2886`, `2887`, `2828`, `2889`, `2829`, `2891`, `2892`, `2831`, `2858`, `2859`, `2861`, `2863`, `2834`, `2869` |  | Numéro OFS de la commune dont les règles comptent. Sans indication, seulement celles d'une commune nommée dans le texte ; la règle d'une autre commune n'est jamais trouvée. |
 | `text` | string | oui | Question ou mots, dans n'importe quelle langue. Les termes allemands de la loi et l'article trouvent le plus : «Mietzinsherabsetzung Mangel OR 259d». |

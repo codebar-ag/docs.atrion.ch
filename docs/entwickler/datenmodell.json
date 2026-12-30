@@ -9317,6 +9317,63 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Wessen kantonale Regeln zählen, wenn es um keine Liegenschaft geht. Vorgegeben ist der Kanton aus der Adresse der Firma. Keiner: Kai antwortet nach Bundesrecht und sagt, wo es auf den Kanton ankommt.",
+      "en": "Whose cantonal rules count when a question is about no property. At first the canton in the address of the company. None: Kai answers by federal law and says where the answer depends on the canton.",
+      "fr": "Le canton dont les règles comptent quand la question ne porte sur aucun immeuble. Au départ, c'est celui de l'adresse de la société. Aucun : Kai répond selon le droit fédéral et signale ce qui dépend du canton.",
+      "it": "Il cantone le cui regole contano quando la domanda non riguarda alcun immobile. All'inizio è quello dell'indirizzo della ditta. Nessuno: Kai risponde secondo il diritto federale e segnala ciò che dipende dal cantone."
+     },
+     "label": {
+      "de": "Kanton",
+      "en": "Canton",
+      "fr": "Canton",
+      "it": "Cantone"
+     },
+     "name": "canton",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Wessen Recht zählt, wenn es um keine Liegenschaft geht.",
+      "en": "Whose law counts when a question is about no property.",
+      "fr": "Le pays dont le droit compte quand la question ne porte sur aucun immeuble.",
+      "it": "Il paese il cui diritto conta quando la domanda non riguarda alcun immobile."
+     },
+     "label": {
+      "de": "Land",
+      "en": "Country",
+      "fr": "Pays",
+      "it": "Paese"
+     },
+     "name": "country",
+     "pflicht": true,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Kantone des Landes",
+      "en": "Country Cantons",
+      "fr": "Cantons du pays",
+      "it": "Cantoni del paese"
+     },
+     "name": "country_cantons",
+     "pflicht": false,
+     "typ": "json",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "",
@@ -9433,10 +9490,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang. Der Text geht an den KI-Provider.",
-      "en": "Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox. The text goes to the AI provider.",
-      "fr": "Kai lit les documents et e-mails de l'entrée pour les personnes qui ont le rôle atrion Entrée. Le texte est envoyé au fournisseur d'IA.",
-      "it": "Kai legge i documenti e le e-mail della posta in arrivo per le persone con il ruolo atrion Posta in arrivo. Il testo va al provider di IA."
+      "de": "Kai liest die Dokumente und E-Mails im Eingang für Personen mit der Rolle atrion Eingang und die Nachrichten auf den Datensätzen, die eine Person sieht. Der Text geht an den KI-Provider.",
+      "en": "Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox, and the messages on the records a person sees. The text goes to the AI provider.",
+      "fr": "Kai lit les documents et e-mails de l'entrée pour les personnes qui ont le rôle atrion Entrée, et les messages sur les enregistrements qu'une personne voit. Le texte est envoyé au fournisseur d'IA.",
+      "it": "Kai legge i documenti e le e-mail della posta in arrivo per le persone con il ruolo atrion Posta in arrivo e i messaggi sui record che una persona vede. Il testo va al provider di IA."
      },
      "label": {
       "de": "Eingang und E-Mails",
@@ -9485,6 +9542,25 @@
      "name": "model",
      "pflicht": false,
      "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gewählter Kanton",
+      "en": "Chosen canton",
+      "fr": "Canton choisi",
+      "it": "Cantone scelto"
+     },
+     "name": "own_canton",
+     "pflicht": false,
+     "typ": "char",
      "ziel": ""
     },
     {
@@ -9547,6 +9623,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Das Modell sortiert die 30 besten Stellen der ersten Suche, bevor Kai die 10 besten liest. Das ist für jede Frage ein weiterer Aufruf beim KI-Provider, mit dessen Kosten, und dauert bis zu 8 Sekunden. Kommt die Antwort nicht rechtzeitig, bleibt die Reihenfolge.",
+      "en": "The model sorts the 30 best passages of the first search before Kai reads the best 10. That is one more call to the AI provider for every question, with its costs, and takes up to 8 seconds. Without an answer in time the order stays.",
+      "fr": "Le modèle trie les 30 meilleurs passages de la première recherche avant que Kai lise les 10 meilleurs. C'est un appel de plus au fournisseur d'IA pour chaque question, avec ses coûts, et cela prend jusqu'à 8 secondes. Sans réponse à temps, l'ordre reste.",
+      "it": "Il modello ordina i 30 passaggi migliori della prima ricerca prima che Kai legga i 10 migliori. È una chiamata in più al fornitore di IA per ogni domanda, con i relativi costi, e richiede fino a 8 secondi. Senza risposta in tempo, l'ordine resta."
+     },
+     "label": {
+      "de": "Stellen vom Modell sortieren lassen",
+      "en": "Sort passages with the model",
+      "fr": "Trier les passages avec le modèle",
+      "it": "Ordinare i passaggi con il modello"
+     },
+     "name": "sorting",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -9585,10 +9680,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Provider verrechnet jede Suche und gibt sie an seine Suchmaschine weiter. Kai lässt Personen und Adressen weg und sucht nicht mehr, sobald es im gleichen Gespräch Dokumente, E-Mails oder die Buchhaltung gelesen hat.",
-      "en": "Kai searches the internet when its knowledge is not enough, through OpenAI or Azure Foundry. The provider charges for every search and passes it on to its search engine; Kai leaves out persons and addresses, and searches no more in a conversation in which it read documents, e-mails or the books.",
-      "fr": "Kai cherche sur internet quand ses connaissances ne suffisent pas, par OpenAI ou Azure Foundry. Le fournisseur facture chaque recherche et la transmet à son moteur de recherche ; Kai omet les personnes et les adresses, et ne cherche plus dans une conversation où il a lu des documents, des e-mails ou la comptabilité.",
-      "it": "Kai cerca in internet quando le sue conoscenze non bastano, tramite OpenAI o Azure Foundry. Il provider addebita ogni ricerca e la passa al suo motore di ricerca; Kai omette persone e indirizzi e non cerca più in una conversazione in cui ha letto documenti, e-mail o la contabilità."
+      "de": "Kai sucht im Internet, wenn sein Wissen nicht reicht, über OpenAI oder Azure Foundry. Der Anbieter verrechnet jede Suche und gibt sie an seine Suchmaschine weiter; Kai lässt Personen und Adressen weg. Hat Kai Dokumente, E-Mails, die Buchhaltung oder eine Seite aus dem Internet gelesen, bestimmen nur noch die getippten Fragen der Person, was gesucht wird.",
+      "en": "Kai searches the internet when its knowledge is not enough, through OpenAI or Azure Foundry. The provider charges for every search and passes it on to its search engine; Kai leaves out persons and addresses. Once it read documents, e-mails, the books or a page of the internet, only the questions the person typed decide what is searched.",
+      "fr": "Kai cherche sur internet lorsque ses connaissances ne suffisent pas, via OpenAI ou Azure Foundry. Le fournisseur facture chaque recherche et la transmet à son moteur de recherche ; Kai omet les personnes et les adresses. Une fois que Kai a lu des documents, des e-mails, la comptabilité ou une page d'internet, seules les questions saisies par la personne déterminent ce qui est cherché.",
+      "it": "Kai cerca in internet quando le sue conoscenze non bastano, tramite OpenAI o Azure Foundry. Il fornitore addebita ogni ricerca e la trasmette al suo motore di ricerca; Kai omette persone e indirizzi. Dopo che Kai ha letto documenti, e-mail, la contabilità o una pagina di internet, solo le domande digitate dalla persona determinano che cosa si cerca."
      },
      "label": {
       "de": "Internet",
@@ -9599,6 +9694,232 @@
      "name": "web",
      "pflicht": false,
      "typ": "boolean",
+     "ziel": ""
+    }
+   ],
+   "modul": "atrion_kai"
+  },
+  "atrion.kai.house": {
+   "abstrakt": false,
+   "beschreibung": {
+    "de": "atrion: Hauswissen",
+    "en": "atrion: house knowledge",
+    "fr": "atrion : règles internes",
+    "it": "atrion: regole interne"
+   },
+   "erbt": [
+    "atrion.archive.mixin",
+    "atrion.import.mixin",
+    "atrion.public.id.mixin"
+   ],
+   "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Aktiv",
+      "en": "Active",
+      "fr": "Actif",
+      "it": "Attivo"
+     },
+     "name": "active",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie.",
+      "en": "UUID by which REST and MCP name this record; it never changes.",
+      "fr": "UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais.",
+      "it": "UUID con cui REST e MCP indicano questo record; non cambia mai."
+     },
+     "label": {
+      "de": "Öffentliche ID",
+      "en": "Public ID",
+      "fr": "ID public",
+      "it": "ID pubblico"
+     },
+     "name": "atrion_uuid",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
+      "en": "The changes and events of this record as the audit recorded them; they appear about a minute later.",
+      "fr": "Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard.",
+      "it": "Le modifiche e gli eventi di questo record come li ha registrati l'audit; compaiono circa un minuto dopo."
+     },
+     "label": {
+      "de": "Verlauf",
+      "en": "History",
+      "fr": "Historique",
+      "it": "Cronologia"
+     },
+     "name": "audit_history_html",
+     "pflicht": false,
+     "typ": "html",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Stand",
+      "en": "As of",
+      "fr": "État au",
+      "it": "Stato al"
+     },
+     "name": "date",
+     "pflicht": true,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
+      "en": "Key of the record inside the legacy system, e.g. its database id or UUID.",
+      "fr": "Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID.",
+      "it": "Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID."
+     },
+     "label": {
+      "de": "Interne Importkennung",
+      "en": "Internal import key",
+      "fr": "Clé d'import interne",
+      "it": "Chiave d'importazione interna"
+     },
+     "name": "import_internal_key",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Nummer, die im Altsystem sichtbar war.",
+      "en": "Number users saw in the legacy system.",
+      "fr": "Numéro visible dans l'ancien système.",
+      "it": "Numero visibile agli utenti nel sistema precedente."
+     },
+     "label": {
+      "de": "Alte Nummer",
+      "en": "Import reference",
+      "fr": "Référence d'import",
+      "it": "Riferimento d'importazione"
+     },
+     "name": "import_reference",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Altsystem, aus dem dieser Datensatz importiert wurde.",
+      "en": "Legacy system this record was imported from.",
+      "fr": "Ancien système à partir duquel cet enregistrement a été importé.",
+      "it": "Sistema precedente da cui è stato importato questo record."
+     },
+     "label": {
+      "de": "Importquelle",
+      "en": "Import source",
+      "fr": "Source d'import",
+      "it": "Fonte d'importazione"
+     },
+     "name": "import_source",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Nur Personen, deren Teams für diese Verwaltung arbeiten, erhalten Antworten daraus.",
+      "en": "Only people whose teams work for this management unit get answers from it.",
+      "fr": "Seules les personnes dont les équipes travaillent pour cette gérance en reçoivent des réponses.",
+      "it": "Solo le persone i cui team lavorano per questa amministrazione ne ricevono risposte."
+     },
+     "label": {
+      "de": "Verwaltung",
+      "en": "Management unit",
+      "fr": "Gérance",
+      "it": "Amministrazione"
+     },
+     "name": "management_unit_id",
+     "pflicht": true,
+     "typ": "many2one",
+     "ziel": "atrion.management.unit"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Titel",
+      "en": "Title",
+      "fr": "Titre",
+      "it": "Titolo"
+     },
+     "name": "name",
+     "pflicht": true,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Text",
+      "en": "Text",
+      "fr": "Texte",
+      "it": "Testo"
+     },
+     "name": "text",
+     "pflicht": true,
+     "typ": "text",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Vektoren",
+      "en": "Vectors",
+      "fr": "Vecteurs",
+      "it": "Vettori"
+     },
+     "name": "vectors",
+     "pflicht": false,
+     "typ": "json",
      "ziel": ""
     }
    ],
@@ -9750,25 +10071,6 @@
      "ziel": ""
     },
     {
-     "gespeichert": true,
-     "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
-     },
-     "label": {
-      "de": "Feedback",
-      "en": "Feedback",
-      "fr": "Feedback",
-      "it": "Feedback"
-     },
-     "name": "feedback",
-     "pflicht": false,
-     "typ": "selection",
-     "ziel": ""
-    },
-    {
      "gespeichert": false,
      "hilfe": {
       "de": "",
@@ -9809,10 +10111,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Kai hat Dokumente, E-Mails oder die Buchhaltung gelesen: Dieses Gespräch sucht nicht mehr im Internet.",
-      "en": "It read documents, e-mails or the books: the conversation no longer searches the internet.",
-      "fr": "Kai a lu des documents, des e-mails ou la comptabilité : cette conversation ne cherche plus sur internet.",
-      "it": "Kai ha letto documenti, e-mail o la contabilità: questa conversazione non cerca più in internet."
+      "de": "Es hat Dokumente, E-Mails, die Buchhaltung oder Seiten aus dem Internet gelesen: Von da an bestimmen nur die Fragen, die die Person getippt hat, was im Internet gesucht wird.",
+      "en": "It read documents, e-mails, the books or pages of the internet: from then on only the questions the person typed decide what is searched on the internet.",
+      "fr": "Des documents, des e-mails, la comptabilité ou des pages d'internet ont été lus : dès lors, seules les questions saisies par la personne déterminent ce qui est cherché sur internet.",
+      "it": "Sono stati letti documenti, e-mail, la contabilità o pagine di internet: da quel momento solo le domande digitate dalla persona determinano che cosa si cerca in internet."
      },
      "label": {
       "de": "Las Texte von anderen",
@@ -9938,6 +10240,63 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Der Datensatz, von dem aus die Person Kai geöffnet hat. Nur welcher es ist: Kai liest ihn für jede Frage neu.",
+      "en": "The record from which the person opened Kai. Only which one it is: Kai reads it again for every question.",
+      "fr": "L'enregistrement depuis lequel la personne a ouvert Kai. Seulement lequel : Kai le relit pour chaque question.",
+      "it": "Il record da cui la persona ha aperto Kai. Solo quale è: Kai lo rilegge per ogni domanda."
+     },
+     "label": {
+      "de": "Zum Datensatz",
+      "en": "About the record",
+      "fr": "À propos de l'enregistrement",
+      "it": "Sul record"
+     },
+     "name": "about_id",
+     "pflicht": false,
+     "typ": "many2one_reference",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Zum Modell",
+      "en": "About the model",
+      "fr": "À propos du modèle",
+      "it": "Sul modello"
+     },
+     "name": "about_model",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Bezug",
+      "en": "About",
+      "fr": "Objet",
+      "it": "Riferimento"
+     },
+     "name": "about_name",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -9995,6 +10354,82 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Wessen kantonale Regeln zählen, wenn keine Liegenschaft es vorgibt. Keiner: das ganze Land, nach Bundesrecht.",
+      "en": "Whose cantonal rules count when no property says it. None: all of the country, by federal law.",
+      "fr": "Le canton dont les règles comptent quand aucun immeuble ne l'indique. Aucun : tout le pays, selon le droit fédéral.",
+      "it": "Il cantone le cui regole contano quando nessun immobile lo indica. Nessuno: tutto il paese, secondo il diritto federale."
+     },
+     "label": {
+      "de": "Kanton",
+      "en": "Canton",
+      "fr": "Canton",
+      "it": "Cantone"
+     },
+     "name": "canton",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Wessen Recht zählt.",
+      "en": "Whose law counts.",
+      "fr": "Le pays dont le droit compte.",
+      "it": "Il paese il cui diritto conta."
+     },
+     "label": {
+      "de": "Land",
+      "en": "Country",
+      "fr": "Pays",
+      "it": "Paese"
+     },
+     "name": "country",
+     "pflicht": true,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Die Seite fragt danach, wenn die Person das Gespräch archiviert.",
+      "en": "The page asks for it when the person archives the conversation.",
+      "fr": "La page le demande lorsque la personne archive la conversation.",
+      "it": "La pagina lo chiede quando la persona archivia la conversazione."
+     },
+     "label": {
+      "de": "Feedback",
+      "en": "Feedback",
+      "fr": "Feedback",
+      "it": "Feedback"
+     },
+     "name": "feedback",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Was gut war oder nicht stimmt, in den Worten der Person.",
+      "en": "What was good or wrong, in the words of the person.",
+      "fr": "Ce qui était bon ou faux, dans les mots de la personne.",
+      "it": "Che cosa andava bene o era sbagliato, con le parole della persona."
+     },
+     "label": {
+      "de": "Bemerkung zum Gespräch",
+      "en": "Remark on the conversation",
+      "fr": "Remarque sur la conversation",
+      "it": "Osservazione sulla conversazione"
+     },
+     "name": "feedback_text",
+     "pflicht": false,
+     "typ": "text",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -10010,6 +10445,25 @@
      "pflicht": false,
      "typ": "one2many",
      "ziel": "atrion.kai.message"
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Wessen Gemeinderegeln zählen, wenn keine Liegenschaft es vorgibt. Keine: Kai fragt nach, wo es auf die Gemeinde ankommt.",
+      "en": "Whose municipal rules count when no property says it. None: Kai asks where a municipality decides.",
+      "fr": "Quelles règles communales comptent quand aucun immeuble ne le dit. Aucune : Kai demande de quelle commune il s’agit là où la commune décide.",
+      "it": "Quali regole comunali valgono quando nessun immobile lo dice. Nessuna: Kai chiede di quale comune si tratta dove decide il comune."
+     },
+     "label": {
+      "de": "Gemeinde",
+      "en": "Municipality",
+      "fr": "Commune",
+      "it": "Comune"
+     },
+     "name": "municipality",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -10364,6 +10818,25 @@
      "ziel": "res.currency"
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Eigentümerschaft der Liegenschaft, die heute vermietet, z. B. nach einem Verkauf.",
+      "en": "Owner of the property who is the lessor today, e.g. after a sale.",
+      "fr": "Propriétaire de l'immeuble qui loue aujourd'hui, p. ex. après une vente.",
+      "it": "Proprietario dell'immobile che affitta oggi, ad es. dopo una vendita."
+     },
+     "label": {
+      "de": "Vermieterschaft heute",
+      "en": "Landlord today",
+      "fr": "Bailleur actuel",
+      "it": "Locatore attuale"
+     },
+     "name": "current_lessor_id",
+     "pflicht": false,
+     "typ": "many2one",
+     "ziel": "atrion.party"
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Der letzte Tag, sobald er bekannt ist: aus einer Kündigung oder das Ende der Bewirtschaftung.",
@@ -10608,6 +11081,196 @@
      "name": "import_source",
      "pflicht": false,
      "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Die Miete folgt dem Landesindex der Konsumentenpreise (Art. 269b OR).",
+      "en": "The rent follows the consumer price index (Art. 269b OR).",
+      "fr": "Le loyer suit l'indice suisse des prix à la consommation (art. 269b CO).",
+      "it": "La pigione segue l'indice nazionale dei prezzi al consumo (art. 269b CO)."
+     },
+     "label": {
+      "de": "Indexmietvertrag",
+      "en": "Index lease",
+      "fr": "Bail indexé",
+      "it": "Contratto indicizzato"
+     },
+     "name": "index_clause",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Darf unter die erste Miete fallen",
+      "en": "May fall below the first rent",
+      "fr": "Peut descendre sous le premier loyer",
+      "it": "Può scendere sotto la prima pigione"
+     },
+     "name": "index_clause_below",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Pauschalen folgen dem Index",
+      "en": "Flat rates follow the index",
+      "fr": "Les forfaits suivent l'indice",
+      "it": "I forfait seguono l'indice"
+     },
+     "name": "index_clause_flat_rates",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Monate zwischen zwei Anpassungen",
+      "en": "Months between two adjustments",
+      "fr": "Mois entre deux adaptations",
+      "it": "Mesi tra due adeguamenti"
+     },
+     "name": "index_clause_interval",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Pro Monat; 0: keine vereinbart.",
+      "en": "Per month; 0: none agreed.",
+      "fr": "Par mois ; 0 : aucun convenu.",
+      "it": "Al mese; 0: nessuna concordata."
+     },
+     "label": {
+      "de": "Höchste Nettomiete",
+      "en": "Highest net rent",
+      "fr": "Loyer net maximal",
+      "it": "Pigione netta massima"
+     },
+     "name": "index_clause_max_rent",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "1 bis 12; 0: in jedem Monat.",
+      "en": "1 to 12; 0: in any month.",
+      "fr": "1 à 12 ; 0 : n'importe quel mois.",
+      "it": "Da 1 a 12; 0: in qualsiasi mese."
+     },
+     "label": {
+      "de": "Anpassung im Monat",
+      "en": "Adjusted in the month",
+      "fr": "Adaptation au mois",
+      "it": "Adeguamento nel mese"
+     },
+     "name": "index_clause_month",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Ankündigung im Voraus",
+      "en": "Announced ahead",
+      "fr": "Annonce à l'avance",
+      "it": "Preavviso di adeguamento"
+     },
+     "name": "index_clause_notice",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Ankündigung in",
+      "en": "Announced ahead in",
+      "fr": "Annonce en",
+      "it": "Preavviso in"
+     },
+     "name": "index_clause_notice_unit",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Wie viel einer Änderung des Index der Mietzins mitmacht; 100: alles.",
+      "en": "How much of a change of the index the rent follows; 100: all of it.",
+      "fr": "Part d'une variation de l'indice que le loyer suit; 100 : la totalité.",
+      "it": "Quanta parte di una variazione dell'indice segue la pigione; 100: tutta."
+     },
+     "label": {
+      "de": "Angerechnete Teuerung (%)",
+      "en": "Share of inflation charged (%)",
+      "fr": "Renchérissement pris en compte (%)",
+      "it": "Rincaro considerato (%)"
+     },
+     "name": "index_clause_share",
+     "pflicht": false,
+     "typ": "float",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "So stark muss sich der Index ändern, bevor die Miete angepasst wird.",
+      "en": "The index has to change by this much before the rent is adjusted.",
+      "fr": "L'indice doit varier d'autant avant que le loyer soit adapté.",
+      "it": "L'indice deve variare di tanto prima che la pigione sia adeguata."
+     },
+     "label": {
+      "de": "Schwelle in Punkten",
+      "en": "Threshold in points",
+      "fr": "Seuil en points",
+      "it": "Soglia in punti"
+     },
+     "name": "index_clause_threshold",
+     "pflicht": false,
+     "typ": "float",
      "ziel": ""
     },
     {
@@ -11379,6 +12042,101 @@
       "it": ""
      },
      "label": {
+      "de": "Wie oft",
+      "en": "How many times",
+      "fr": "Combien de fois",
+      "it": "Quante volte"
+     },
+     "name": "option_count",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Der Tag, ab dem die Option den Mietvertrag verlängert.",
+      "en": "The day from which the option extends the lease.",
+      "fr": "Le jour à partir duquel l'option prolonge le bail.",
+      "it": "Il giorno a partire dal quale l'opzione proroga il contratto."
+     },
+     "label": {
+      "de": "Verlängert ab",
+      "en": "Extends from",
+      "fr": "Prolonge dès le",
+      "it": "Proroga dal"
+     },
+     "name": "option_date",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Verlängerungsoption",
+      "en": "Option to extend",
+      "fr": "Option de prolongation",
+      "it": "Opzione di proroga"
+     },
+     "name": "option_kind",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Verlängerung um (Monate)",
+      "en": "Extends by (months)",
+      "fr": "Prolongation de (mois)",
+      "it": "Proroga di (mesi)"
+     },
+     "name": "option_months",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Der letzte Tag, an dem die Mietpartei die Option ausüben kann.",
+      "en": "The last day the tenant can exercise the option.",
+      "fr": "Le dernier jour où le locataire peut exercer l'option.",
+      "it": "L'ultimo giorno in cui il conduttore può esercitare l'opzione."
+     },
+     "label": {
+      "de": "Auszuüben bis",
+      "en": "Exercised by",
+      "fr": "À exercer jusqu'au",
+      "it": "Da esercitare entro il"
+     },
+     "name": "option_until",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
       "de": "Anzahl Personen",
       "en": "Number of persons",
       "fr": "Nombre de personnes",
@@ -11941,7 +12699,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_contracts, atrion_documents, atrion_lease_forms"
+   "modul": "atrion_contracts, atrion_documents, atrion_lease_forms, atrion_receivables"
   },
   "atrion.lease.count.mixin": {
    "abstrakt": true,
@@ -12446,10 +13204,10 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Datum der letzten Zahlung oder der Garantie.",
-      "en": "Day of the last payment, or of the guarantee.",
-      "fr": "Date du dernier paiement ou de la garantie.",
-      "it": "Data dell'ultimo pagamento o della garanzia."
+      "de": "Tag der letzten Zahlung oder der Garantie; leer, wenn ihn niemand kennt.",
+      "en": "Day of the last payment, or of the guarantee; empty when nobody knows it.",
+      "fr": "Jour du dernier versement ou de la garantie ; vide si personne ne le connaît.",
+      "it": "Giorno dell'ultimo versamento o della garanzia; vuoto se nessuno lo conosce."
      },
      "label": {
       "de": "Geleistet am",
@@ -14831,6 +15589,25 @@
     {
      "gespeichert": false,
      "hilfe": {
+      "de": "Davon geht eine Anpassung aus, und so hoch ist die Nettomiete, wenn eine andere Mietpartei übernimmt.",
+      "en": "What an adjustment starts from, and the net rent when another tenant takes over.",
+      "fr": "Base d'une adaptation, et loyer net si un autre locataire reprend le bail.",
+      "it": "Base di un adeguamento, e pigione netta se subentra un altro conduttore."
+     },
+     "label": {
+      "de": "Nettomiete vor dem persönlichen Rabatt",
+      "en": "Net rent before the personal discount",
+      "fr": "Loyer net avant le rabais personnel",
+      "it": "Pigione netta prima dello sconto personale"
+     },
+     "name": "net_before_personal",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
       "de": "Nettomiete eines Jahres geteilt durch die Fläche des Objekts; leer ohne Fläche.",
       "en": "Net rent of a year divided by the area of the unit; empty without area.",
       "fr": "Loyer net annuel divisé par la surface de l'objet ; vide sans surface.",
@@ -15294,6 +16071,25 @@
    ],
    "felder": [
     {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Einer Pauschale, wenn der Mietvertrag für jede Position einen nennt.",
+      "en": "Of a flat rate, where the lease gives one for each cost.",
+      "fr": "D'un forfait, si le bail en indique un pour chaque frais.",
+      "it": "Di un forfait, se il contratto ne indica uno per ogni spesa."
+     },
+     "label": {
+      "de": "Betrag pro Monat",
+      "en": "Amount per month",
+      "fr": "Montant par mois",
+      "it": "Importo al mese"
+     },
+     "name": "amount",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
      "gespeichert": false,
      "hilfe": {
       "de": "Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später.",
@@ -15368,6 +16164,25 @@
      "pflicht": true,
      "typ": "many2one",
      "ziel": "atrion.master.ancillary.cost"
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Währung",
+      "en": "Currency",
+      "fr": "Devise",
+      "it": "Valuta"
+     },
+     "name": "currency_id",
+     "pflicht": false,
+     "typ": "many2one",
+     "ziel": "res.currency"
     },
     {
      "gespeichert": true,
@@ -17411,6 +18226,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Monat, mit dessen letztem Tag das Geschäftsjahr des Mandats endet; Dezember, wenn nichts anderes vereinbart ist.",
+      "en": "Month whose last day closes the financial year of the mandate; December unless something else is agreed.",
+      "fr": "Mois dont le dernier jour clôt l’exercice du mandat; décembre, sauf convention contraire.",
+      "it": "Mese il cui ultimo giorno chiude l’esercizio del mandato; dicembre, salvo accordo diverso."
+     },
+     "label": {
+      "de": "Geschäftsjahr endet im",
+      "en": "Financial year ends in",
+      "fr": "L’exercice se termine en",
+      "it": "L’esercizio termina a"
+     },
+     "name": "fiscal_year_end_month",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Kennung des Datensatzes im Altsystem, z. B. Datenbank-ID oder UUID.",
@@ -17761,10 +18595,10 @@
       "it": ""
      },
      "label": {
-      "de": "Eigenschaften",
+      "de": "Liegenschaften",
       "en": "Properties",
-      "fr": "Propriétés",
-      "it": "Proprietà"
+      "fr": "Immeubles",
+      "it": "Immobili"
      },
      "name": "property_ids",
      "pflicht": false,
@@ -17981,7 +18815,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties"
+   "modul": "atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables"
   },
   "atrion.master.allocation.key": {
    "abstrakt": false,
@@ -18331,6 +19165,25 @@
      "name": "import_source",
      "pflicht": false,
      "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Eine Pauschale für sämtliche Nebenkosten, ohne sie zu nennen; nie akonto.",
+      "en": "One flat rate for all ancillary costs, without naming them; never on account.",
+      "fr": "Un forfait pour tous les frais accessoires, sans les nommer ; jamais en acompte.",
+      "it": "Un forfait per tutte le spese accessorie, senza nominarle; mai in acconto."
+     },
+     "label": {
+      "de": "Steht für alle",
+      "en": "Stands for all",
+      "fr": "Vaut pour tous",
+      "it": "Vale per tutte"
+     },
+     "name": "is_total",
+     "pflicht": false,
+     "typ": "boolean",
      "ziel": ""
     },
     {
@@ -23913,6 +24766,25 @@
     {
      "gespeichert": true,
      "hilfe": {
+      "de": "Nur mit dieser Mietpartei vereinbart: endet, wenn eine andere Partei den Mietvertrag übernimmt.",
+      "en": "Agreed with this tenant only: it ends when another party takes over the lease.",
+      "fr": "Convenu avec ce locataire seulement : prend fin quand une autre partie reprend le bail.",
+      "it": "Concordato solo con questo conduttore: termina quando un'altra parte subentra nel contratto."
+     },
+     "label": {
+      "de": "Endet mit der Mietpartei",
+      "en": "Ends with the tenant",
+      "fr": "Prend fin avec le locataire",
+      "it": "Termina con il conduttore"
+     },
+     "name": "is_personal",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
       "de": "Nettomiete, Nebenkosten akonto (jährlich abgerechnet) oder pauschal.",
       "en": "Net rent, ancillary costs on account (settled every year) or at a flat rate.",
       "fr": "Loyer net, frais accessoires en acompte (décompte annuel) ou au forfait.",
@@ -29481,7 +30353,7 @@
      "label": {
       "de": "Eigentum heute (%)",
       "en": "Owned today (%)",
-      "fr": "Propriété aujourd'hui (%)",
+      "fr": "Détenu ce jour (%)",
       "it": "Proprietà oggi (%)"
      },
      "name": "owner_share",
@@ -30022,7 +30894,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_contracts, atrion_documents, atrion_properties, atrion_quality"
+   "modul": "atrion_contracts, atrion_documents, atrion_properties, atrion_quality, atrion_receivables"
   },
   "atrion.property.mortgage": {
    "abstrakt": false,
@@ -38580,7 +39452,7 @@
      },
      "label": {
       "de": "Hausnummer",
-      "en": "Building Number",
+      "en": "Building number",
       "fr": "Numéro",
       "it": "Numero civico"
      },
@@ -38789,7 +39661,7 @@
      },
      "label": {
       "de": "In Liquidation",
-      "en": "In Liquidation",
+      "en": "In liquidation",
       "fr": "En liquidation",
       "it": "In liquidazione"
      },
@@ -39074,7 +39946,7 @@
      },
      "label": {
       "de": "Gültig ab",
-      "en": "Valid From",
+      "en": "Valid from",
       "fr": "Valable dès",
       "it": "Valido dal"
      },
@@ -39093,7 +39965,7 @@
      },
      "label": {
       "de": "Gültig bis",
-      "en": "Valid To",
+      "en": "Valid until",
       "fr": "Valable jusqu'au",
       "it": "Valido fino al"
      },
@@ -42580,7 +43452,7 @@
      },
      "label": {
       "de": "Publiziert am",
-      "en": "Published On",
+      "en": "Published on",
       "fr": "Publié le",
       "it": "Pubblicato il"
      },
@@ -43105,7 +43977,7 @@
      },
      "label": {
       "de": "Gültig ab",
-      "en": "Valid From",
+      "en": "Valid from",
       "fr": "Valable dès",
       "it": "Valido dal"
      },
@@ -44717,6 +45589,25 @@
     {
      "gespeichert": false,
      "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Telefon zum Lesen",
+      "en": "Phone to read",
+      "fr": "Téléphone pour la lecture",
+      "it": "Telefono da leggere"
+     },
+     "name": "atrion_phone_formatted",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
       "de": "Liegenschaften, die seinen Parteien heute gehören.",
       "en": "Properties its parties own today.",
       "fr": "Immeubles que ses parties possèdent aujourd'hui.",
@@ -46322,7 +47213,7 @@
   }
  },
  "quelle": {
-  "commit": "1da5b1170646a77dabec1cdb61c2b20ea4beaeba",
+  "commit": "f191fce9bbb7a5cdcd3e30504a79e47252e60a90",
   "module": {
    "atrion": [
     "atrion_accounting",
@@ -46333,6 +47224,7 @@
     "atrion_parties",
     "atrion_properties",
     "atrion_quality",
+    "atrion_receivables",
     "atrion_settings"
    ],
    "atrion_accounting": [
@@ -46432,6 +47324,10 @@
     "l10n_ch_gwr"
    ],
    "atrion_quality": [
+    "atrion_contracts"
+   ],
+   "atrion_receivables": [
+    "atrion_accounting",
     "atrion_contracts"
    ],
    "atrion_settings": [

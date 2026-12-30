@@ -30,6 +30,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
 | `date_start` | date |  | Début de la gestion ; par défaut aujourd'hui. Une fois le mandat actif, elle ne change qu'avec un motif. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Mois dont le dernier jour clôt l'exercice : 1 à 12, en texte ; par défaut 12. Une fois le mandat actif, elle ne change qu'avec un motif. |
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
@@ -61,7 +62,7 @@ Modifie des champs du mandat. Les champs omis restent inchangés.
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
 | `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Ne change qu'en brouillon. |
-| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : date_start, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Conservé uniquement si l'un d'eux change. |
+| `reason` | string |  | Pourquoi les données de base changent. Obligatoire dès que l'enregistrement n'est plus un brouillon et que l'un de ces champs change : date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Conservé uniquement si l'un d'eux change. |
 | `teams` | Liste de Valeur : id ou code |  | Équipes qui s'occupent du mandat, en plus de celles de sa gérance ; leurs membres le voient. La liste complète des ids ; une à la fois : team.attach et team.detach. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) |  | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |
 | `vat_liable` | boolean |  | La comptabilité du mandat est immatriculée à la TVA (avec vat_number). |

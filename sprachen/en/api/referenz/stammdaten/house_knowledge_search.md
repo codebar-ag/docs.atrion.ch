@@ -26,4 +26,4 @@ Searches house knowledge by filter, free text and sort. Returns one page and a c
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[name]`, `filter[text]`, `filter[management_unit]`, `filter[date]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[name]`, `filter[text][ilike]`, `filter[management_unit]`, `filter[date]`, `filter[active]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

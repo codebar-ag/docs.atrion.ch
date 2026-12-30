@@ -8,7 +8,7 @@ description: "atrion API mandate_bank_account_confirm (POST /mandate_bank_accoun
 
 `POST /api/atrion/v1/mandate_bank_accounts/{id}/confirm`
 
-Conferma come autentico un conto di un mandato, affinché Odoo registri fatture con esso: confronta prima l'IBAN con un documento della banca e indica quello confrontato. Rifiutato se il conto ha un altro IBAN, per un conto intestato a un altro nome e per uno non più in uso. Richiede il diritto «Convalida conto bancario».
+Conferma come autentico un conto di un mandato, affinché Odoo registri fatture con esso: confronta prima l'IBAN con un documento della banca e indica quello confrontato. Rifiutato se il conto ha un altro IBAN, per un conto intestato a un altro nome e per uno non più in uso. Richiede il ruolo atrion Administrator o il diritto «Convalida conto bancario».
 
 | Proprietà | Valore |
 |---|---|

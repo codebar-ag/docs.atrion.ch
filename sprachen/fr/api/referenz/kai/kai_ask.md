@@ -32,5 +32,7 @@ Interroge Kai, l'expert de la gérance immobilière suisse. Kai répond à parti
 | `about.resource` | string: `lease`, `unit`, `property`, `contact` | oui | Ce qu'est l'enregistrement. |
 | `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Le canton dont les règles comptent, dans cette conversation dès maintenant. Par défaut, le canton de l'immeuble dans about, sinon celui sous Kai › Configuration. Le canton d'un immeuble dont traite la question prime toujours. |
 | `conversation` | uuid |  | Conversation que cette question poursuit. |
+| `country` | string: `CH` |  | Quel droit s'applique. Sans canton : tout le pays ; Kai répond alors selon le droit fédéral et dit où cela dépend du canton. |
+| `municipality` | string: `2881`, `2821`, `2763`, `2882`, `2846`, `2886`, `2887`, `2828`, `2889`, `2829`, `2891`, `2892`, `2831`, `2858`, `2859`, `2861`, `2863`, `2834`, `2869` |  | Numéro OFS de la commune dont les règles comptent, dès maintenant pour cette conversation. La commune d'un immeuble dont parle la question compte avant elle ; une commune nommée dans la question s'ajoute. Sans commune, aucune règle communale ne compte. |
 | `text` | string | oui | La question. |
 | `wait` | boolean |  | True : la réponse arrive avec cet appel, après deux minutes au plus. False : l'appel répond aussitôt avec l'état waiting ; la réponse se lit avec kai.conversation. |

@@ -43,6 +43,7 @@ Legt eine Adresse an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur�
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
 | `name` | string |  | Name des Empfängers, falls abweichend. |
 | `po_box` | string |  | Nummer des Postfachs. |
+| `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `reported_date` | date |  | Wann die Adressänderung gemeldet wurde. |
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |

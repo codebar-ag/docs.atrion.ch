@@ -1,5 +1,5 @@
 ---
-description: "atrion API kai_sources (POST /op/kai.sources): Elenca le fonti del sapere di Kai con tipo, tema e data, le più recenti per prime, e quante ce ne sono per …"
+description: "atrion API kai_sources (POST /op/kai.sources): Elenca le fonti nelle conoscenze di Kai con tipo, titolo, numero, origine, data e stato, le più recenti per …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API kai_sources (POST /op/kai.sources): Elenca le fonti del
 
 `POST /api/atrion/v1/op/kai.sources`
 
-Elenca le fonti del sapere di Kai con tipo, tema e data, le più recenti per prime, e quante ce ne sono per tipo e tema.
+Elenca le fonti nelle conoscenze di Kai con tipo, titolo, numero, origine, data e stato, le più recenti per prime, e quante ce ne sono per categoria, tema, tipo, origine, stato e anno.
 
 | Proprietà | Valore |
 |---|---|
@@ -27,8 +27,15 @@ Elenca le fonti del sapere di Kai con tipo, tema e data, le più recenti per pri
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `art` | string |  | Solo le fonti di questo tipo, ad es. Gesetz: il suo codice in filters.arts. |
+| `descending` | boolean |  | Con sort: in ordine inverso. |
+| `historical` | boolean |  | Anche ciò che non vale più; false lo esclude, salvo se status lo richiede. |
 | `kind` | string |  | Solo fonti di questo tipo: il suo codice da kinds. |
 | `limit` | integer |  | Numero massimo di fonti. |
 | `offset` | integer |  | Numero di fonti da saltare. |
-| `text` | string |  | Parole del titolo, del tema o dell'autore. |
+| `origin` | string: `CH`, `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Solo le fonti della Confederazione (CH) o di questo cantone. |
+| `sort` | string: `art`, `title`, `number`, `origin`, `date`, `status` |  | Ordinare secondo questo; se omesso, le più recenti per prime. Ciò che non lo ha viene per ultimo. |
+| `status` | string: `current`, `partly_outdated`, `past`, `future`, `unchecked` |  | Solo le fonti con questo stato. |
+| `text` | string |  | Parole del titolo, del numero, dell'origine, della data, del tema o dell'autore. |
 | `topic` | string |  | Solo fonti di questo tema: il suo codice da topics. |
+| `year` | integer |  | Solo le fonti la cui data è in questo anno. |

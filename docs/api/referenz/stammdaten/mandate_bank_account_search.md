@@ -26,4 +26,4 @@ Sucht Bankkonten der Mandate nach Filter, Freitext und Sortierung. Gibt eine Sei
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[confirmed]`, `filter[date_end]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[confirmed]`, `filter[date_end][is_null]`, `filter[date_end][<]`, `filter[date_end][>=]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

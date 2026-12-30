@@ -27,4 +27,4 @@ Sucht Eigentümer der Objekte nach Filter, Freitext und Sortierung. Gibt eine Se
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `at` | Abfrage |  | Stichtag: nur Eigentum an diesem Tag, z. B. wem das Objekt am 31. Dezember gehörte. |
 
-**Filter:** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

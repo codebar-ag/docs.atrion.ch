@@ -32,5 +32,7 @@ Fragt Kai, den Experten für Schweizer Immobilienbewirtschaftung. Kai antwortet 
 | `about.resource` | string: `lease`, `unit`, `property`, `contact` | ja | Was der Datensatz ist. |
 | `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Welcher Kanton für kantonale Regeln zählt, in diesem Gespräch ab jetzt. Standard ist der Kanton der Liegenschaft in about, sonst der unter Kai › Konfiguration. Der Kanton einer Liegenschaft, um die es in der Frage geht, geht immer vor. |
 | `conversation` | uuid |  | Gespräch, an das diese Frage anschliesst. |
+| `country` | string: `CH` |  | Wessen Recht zählt. Ohne canton: das ganze Land; Kai antwortet dann nach Bundesrecht und sagt, wo es auf den Kanton ankommt. |
+| `municipality` | string: `2881`, `2821`, `2763`, `2882`, `2846`, `2886`, `2887`, `2828`, `2889`, `2829`, `2891`, `2892`, `2831`, `2858`, `2859`, `2861`, `2863`, `2834`, `2869` |  | BFS-Nummer der Gemeinde, deren Regeln zählen, ab jetzt für dieses Gespräch. Die Gemeinde einer Liegenschaft, um die es in der Frage geht, zählt vor ihr; eine, die die Frage nennt, kommt dazu. Ohne Gemeinde zählt keine Regel einer Gemeinde. |
 | `text` | string | ja | Die Frage. |
 | `wait` | boolean |  | True: Die Antwort kommt mit diesem Aufruf, nach bis zu zwei Minuten. False: Der Aufruf kommt sofort zurück, mit dem Status waiting; die Antwort liest man mit kai.conversation. |

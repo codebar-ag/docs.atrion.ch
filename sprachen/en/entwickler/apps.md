@@ -28,7 +28,7 @@ All modules of atrion from [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `atrion_properties` | Portfolio | `analytic`, `atrion_mandates`, `l10n_ch_gwr` | [Portfolio](../benutzer/verwaltung/bestand/index.md), [Overview](../benutzer/verwaltung/uebersicht.md) |
 | `atrion_contracts` | Leases | `atrion_properties` | [Leases](../benutzer/verwaltung/mietvertraege/atrion_contracts.md) |
 | `atrion_quality` | Data Checks | `atrion_contracts` | [Data Checks](../benutzer/datenqualitaet/index.md) |
-| `atrion` | atrion (installs the area modules) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
+| `atrion` | atrion (installs the area modules) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_receivables`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_accounting` | atrion Accounting | `account_bank_statement_extract`, `account_invoice_extract`, `account_iso20022`, `accountant`, `atrion_mandates`, `l10n_ch_reports` | VAT liability and VAT period from the mandate; no features of its own |
 | `atrion_receivables` | Receivables | `atrion_accounting`, `atrion_contracts` | [Accounting](../benutzer/verwaltung/buchhaltung/atrion_receivables.md) |
 | `atrion_api` | API and MCP (two apps) | `atrion` | [API](../api/atrion_api.md) |

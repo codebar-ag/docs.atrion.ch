@@ -67,6 +67,7 @@ description: "atrion API contact_update (PATCH /contacts/{id}): Ändert Felder d
 | `phone` | string |  | Haupttelefonnummer, als E.164 gespeichert (nach dem Land des Kontakts); weitere unter communications. |
 | `place_of_origin` | string |  | Bei Schweizer Bürgerinnen und Bürgern; mehrere durch Komma getrennt, der Heimatkanton gehört zum ersten. |
 | `po_box` | string |  | Nummer des Postfachs. |
+| `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `residence_permit` | Wert: Id oder Code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Ausländerausweis |
 | `residence_permit_until` | date |  | Ausländerausweis gültig bis |
 | `search_key` | string |  | Kurzname, um den Kontakt schnell zu finden. |

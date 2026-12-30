@@ -28,7 +28,7 @@ Legt einen Mietzins an. Mit dry_run wird nur geprüft, und alle Fehler kommen zu
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `ancillary_costs` | Liste von object |  | Die vollständige Liste der Nebenkosten, die der Mietvertrag nennt, jede einmal. Nur diese dürfen verrechnet werden. |
+| `ancillary_costs` | Liste von object |  | Die vollständige Liste der Nebenkosten, die der Mietvertrag nennt, jede einmal. Nur diese dürfen verrechnet werden. Hat der Mietvertrag eine Pauschale für alles und nennt nichts einzeln, steht dafür all_costs mit flat_rate. |
 | `components` | Liste von object |  | Die vollständige Liste der Komponenten, jede einmal. |
 | `cost_date` | date |  | Kostenstand: Bis zu diesem Tag deckt der Mietzins gestiegene Kosten. Ohne Angabe beim ersten Mietzins: jener vom Tag des Vertrags; bei einem späteren: jener des Mietzinses davor. Wird bei einem importierten Mietzins nie vorgeschlagen. |
 | `cost_date_possible` | date |  | Kostenstand, der möglich wäre, wo er abweicht. |

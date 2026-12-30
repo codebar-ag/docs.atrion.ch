@@ -28,6 +28,7 @@ Riempie il testo di lavoro di un modello, anche di una bozza, o la sua versione 
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
+| `date` | date |  | Data del documento, predefinito oggi: indica il locatore di quel giorno. |
 | `language` | string: `de`, `fr`, `it`, `en` |  | Predefinita: la lingua della parte, del conduttore o del mandato. |
 | `mandate` | uuid |  | Mandato di cui porta la carta intestata; necessario solo per un modello per una parte. |
 | `record` | uuid | sì | Id del record con cui viene compilato: secondo il modello un mandato, un immobile, un oggetto, un contratto o una parte. |

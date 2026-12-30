@@ -32,7 +32,7 @@ Creates a lease deposit. With dry_run it only checks and returns all errors.
 | `amount_agreed` | number | yes | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count. |
 | `amount_paid` | number |  | Amount provided so far in CHF, at most the agreed one. Give a new payment with lease_deposit.pay. |
 | `covered_leases` | List of Value: id or code |  | Leases linked to this one that the deposit covers too, e.g. that of the parking space: their ids. |
-| `date_paid` | date |  | Day of the last payment, or of the guarantee. Give a new payment with lease_deposit.pay. |
+| `date_paid` | date |  | Day of the last payment, or of the guarantee; null when amount_paid was provided on a day nobody knows, e.g. for a deposit taken over. Give a new payment with lease_deposit.pay. |
 | `import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `import_reference` | string |  | Number users saw in the legacy system. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |

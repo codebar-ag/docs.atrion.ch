@@ -21,7 +21,7 @@ Ask Kai and search the knowledge of Swiss real estate management, with sources.
 [**kai_retry** `POST /op/kai.retry` Asks the questions of a conversation that Kai could not answer again, without waiting: read the answer with kai.conversation.](kai_retry.md)
 [**kai_search** `POST /op/kai.search` Finds passages about Swiss real estate management in the knowledge of Kai: laws, rulings, authorities, textbooks and articles on tenancy, condominium, administration, construction and valuation.](kai_search.md)
 [**kai_source** `POST /op/kai.source` Shows one source of Kai: where it is from, its date, what changed in the law since and short quotes of its passages.](kai_source.md)
-[**kai_sources** `POST /op/kai.sources` Lists the sources in the knowledge of Kai with their kind, topic and date, the newest first, and how many there are of each kind and topic.](kai_sources.md)
+[**kai_sources** `POST /op/kai.sources` Lists the sources in the knowledge of Kai with their art, title, number, origin, date and status, the newest first, and how many there are of each kind, topic, art, origin, status and year.](kai_sources.md)
 [**record_history** `POST /op/record.history` What changed on a record and when: every field with its value before and after, and events such as an activation.](record_history.md)
 [**record_messages** `POST /op/record.messages` The messages and e-mails on a record: what people wrote to or about it; what changed is in record.history.](record_messages.md)
 [**record_tasks** `POST /op/record.tasks` Open tasks and reminders of atrion with their due day: with resource and id those of one record, without them the tasks of the person who asks.](record_tasks.md)

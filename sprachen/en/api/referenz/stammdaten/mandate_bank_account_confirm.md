@@ -8,7 +8,7 @@ description: "atrion API mandate_bank_account_confirm (POST /mandate_bank_accoun
 
 `POST /api/atrion/v1/mandate_bank_accounts/{id}/confirm`
 
-Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared. Refused when the account has another IBAN, for an account in another name and for one that is no longer in use. Needs the right «Validate bank account».
+Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared. Refused when the account has another IBAN, for an account in another name and for one that is no longer in use. Needs the role atrion Administrator or the right «Validate bank account».
 
 | Property | Value |
 |---|---|

@@ -44,7 +44,7 @@ A mandate is a managed property. Every mandate has its own Odoo company (`res.co
 
 ### atrion.mandate
 
-atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -62,6 +62,7 @@ atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_cont
 | `contract_rent_currency_id` | → `res.currency` |  | Currency of the contract rent *(computed)* |
 | `date_end` | date |  | End of management |
 | `date_start` | date | yes | Start of management |
+| `fiscal_year_end_month` | selection |  | Financial year ends in: Month whose last day closes the financial year of the mandate; December unless something else is agreed. *(computed)* |
 | `lang` | selection | yes | Language |
 | `lease_count` | integer |  | Number of leases *(computed)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Or choose a contact: A person or company: atrion uses its party, or creates it when saving. *(computed)* |
@@ -181,6 +182,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `atrion_notification_channel_id` | → `atrion.master.notification.channel` |  | Notification channel: How letters and notices reach the contact. |
 | `atrion_party_count` | integer |  | Number of parties: Parties the contact is a member of today or whose address it is. *(computed)* |
 | `atrion_party_id` | → `atrion.party` |  | Party of this address *(computed)* |
+| `atrion_phone_formatted` | char |  | Phone to read *(computed)* |
 | `atrion_property_count` | integer |  | Number of properties of its parties: Properties its parties own today. *(computed)* |
 | `atrion_relation_badge` | char |  | Relation badge: E.g. «under deputyship» while a deputyship runs. *(computed)* |
 | `atrion_relation_ids` | ⇄ `atrion.contact.relation` |  | Relations: Relations of the contact in both directions, current and ended. *(computed)* |
@@ -364,7 +366,7 @@ A property belongs to a mandate, has buildings and consists of units. Ownership,
 
 ### atrion.property
 
-atrion: property. Module `atrion_contracts, atrion_documents, atrion_properties, atrion_quality`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: property. Module `atrion_contracts, atrion_documents, atrion_properties, atrion_quality, atrion_receivables`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `l10n_ch.address.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -749,7 +751,7 @@ A lease covers exactly one unit; `main_lease_id` links a parking space to the ap
 
 ### atrion.lease
 
-atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, inherits `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms, atrion_receivables`, inherits `atrion.chosen.mandates.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.vat.option.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -767,6 +769,7 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `correspondence_to` | selection | yes | Letters to: The address of the property holds from the start to the end of the lease. |
 | `covered_by_deposit_ids` | ⇄ `atrion.lease.deposit` |  | Covered by deposits |
 | `currency_id` | → `res.currency` |  | Currency *(computed)* |
+| `current_lessor_id` | → `atrion.party` |  | Landlord today: Owner of the property who is the lessor today, e.g. after a sale. *(computed)* |
 | `date_end` | date |  | End of the lease: The last day once it is known: from a termination, or the end of the management. |
 | `date_fixed_end` | date |  | Fixed term until: Empty: for an indefinite time. |
 | `date_signed` | date |  | Date of the lease: When the lease was signed. |
@@ -777,6 +780,16 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `furnished_room` | boolean |  | Furnished room: A furnished room let by itself: two weeks' notice are enough (Art. 266e OR). |
 | `guarantee_ids` | ⇇ `atrion.lease.guarantee` |  | Guarantees |
 | `handed_over` | boolean |  | Management handed over: The lease went to the next management with the property: it was not terminated. |
+| `index_clause` | boolean |  | Index lease: The rent follows the consumer price index (Art. 269b OR). |
+| `index_clause_below` | boolean |  | May fall below the first rent |
+| `index_clause_flat_rates` | boolean |  | Flat rates follow the index |
+| `index_clause_interval` | integer |  | Months between two adjustments |
+| `index_clause_max_rent` | monetary |  | Highest net rent: Per month; 0: none agreed. |
+| `index_clause_month` | integer |  | Adjusted in the month: 1 to 12; 0: in any month. |
+| `index_clause_notice` | integer |  | Announced ahead |
+| `index_clause_notice_unit` | selection |  | Announced ahead in |
+| `index_clause_share` | float |  | Share of inflation charged (%): How much of a change of the index the rent follows; 100: all of it. |
+| `index_clause_threshold` | float |  | Threshold in points: The index has to change by this much before the rent is adjusted. |
 | `initial_form_checksum` | char |  | Checksum of the filled form: Tells whether the lease still is what the form says. |
 | `initial_form_document_id` | → `documents.document` |  | Filed form *(computed)* |
 | `initial_form_first_letting` | boolean |  | First letting: The unit was never let before: there is no previous rent. |
@@ -817,6 +830,11 @@ atrion: lease. Module `atrion_contracts, atrion_documents, atrion_lease_forms`, 
 | `notice_weeks` | integer |  | Notice period (weeks): Instead of months, e.g. for a parking space. |
 | `number` | char |  | Number: Number of the unit and a running number, e.g. 12/101-3 for its third lease. Never given twice; it stays when the number of the unit changes. |
 | `occupancy_ids` | ⇇ `atrion.occupancy` |  | Occupancy |
+| `option_count` | integer |  | How many times |
+| `option_date` | date |  | Extends from: The day from which the option extends the lease. |
+| `option_kind` | selection |  | Option to extend |
+| `option_months` | integer |  | Extends by (months) |
+| `option_until` | date |  | Exercised by: The last day the tenant can exercise the option. |
 | `persons` | integer |  | Number of persons |
 | `previous_tenant_number` | char |  | Previous tenant number: Number of the tenant in the legacy system, only to search for it. |
 | `property_id` | → `atrion.property` |  | Property |
@@ -909,6 +927,7 @@ atrion: rent of a lease. Module `atrion_contracts`, inherits `atrion.chosen.mand
 | `line_ids` | ⇇ `atrion.lease.rent.line` |  | Components |
 | `mandate_id` | → `atrion.mandate` |  | Mandate |
 | `net` | monetary |  | Net rent: Net rent per month, discounts subtracted. |
+| `net_before_personal` | monetary |  | Net rent before the personal discount: What an adjustment starts from, and the net rent when another tenant takes over. *(computed)* |
 | `net_per_m2_year` | monetary |  | Net per m² and year: Net rent of a year divided by the area of the unit; empty without area. *(computed)* |
 | `note` | char |  | Note |
 | `property_id` | → `atrion.property` |  | Property |
@@ -944,10 +963,12 @@ atrion: ancillary cost named in a lease. Module `atrion_contracts`, inherits `at
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `amount` | monetary |  | Amount per month: Of a flat rate, where the lease gives one for each cost. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `billing` | selection | yes | Billing: On account and settled every year, or at a flat rate. |
 | `company_id` | → `res.company` |  | Company |
 | `cost_id` | → `atrion.master.ancillary.cost` | yes | Ancillary cost |
+| `currency_id` | → `res.currency` |  | Currency *(computed)* |
 | `rent_id` | → `atrion.lease.rent` | yes | Rent |
 | `sequence` | integer |  | Sequence |
 
@@ -970,7 +991,7 @@ atrion: deposit of a lease. Module `atrion_contracts`, inherits `atrion.chosen.m
 | `company_id` | → `res.company` |  | Company |
 | `covered_lease_ids` | ⇄ `atrion.lease` |  | Also covers: Leases linked to this one that the deposit covers too, e.g. that of the parking space. |
 | `currency_id` | → `res.currency` |  | Currency *(computed)* |
-| `date_paid` | date |  | Provided on: Day of the last payment, or of the guarantee. |
+| `date_paid` | date |  | Provided on: Day of the last payment, or of the guarantee; empty when nobody knows it. |
 | `date_released` | date |  | Deposit released on |
 | `deposit_type` | selection | yes | Kind: Money or securities belong in an account or deposit at a bank in the name of the tenant (Art. 257e para. 1 OR), also a cash deposit. |
 | `has_linked_leases` | boolean |  | Has linked leases *(computed)* |
@@ -1559,7 +1580,7 @@ Swiss bank master entry (IID). Module `l10n_ch_bank_master`, inherits `l10n_ch.l
 | `account_ids` | ⇇ `res.partner.bank` |  | Bank accounts |
 | `active` | boolean |  | Active |
 | `bic` | char |  | BIC |
-| `building_number` | char |  | Building Number |
+| `building_number` | char |  | Building number |
 | `changed_on` | date |  | Changed on |
 | `city` | char |  | City |
 | `concatenated` | boolean |  | Merged |
@@ -1570,7 +1591,7 @@ Swiss bank master entry (IID). Module `l10n_ch_bank_master`, inherits `l10n_ch.l
 | `iid` | integer | yes | IID: Institution identification (formerly clearing number), positions 5 to 9 of the IBAN. |
 | `iid_code` | char |  | IID (5 digits) |
 | `iid_type` | selection |  | Type |
-| `in_liquidation` | boolean |  | In Liquidation |
+| `in_liquidation` | boolean |  | In liquidation |
 | `ip_chf` | boolean |  | Instant payments CHF |
 | `is_qr_iid` | boolean |  | QR-IID: IIDs 30000 to 31999 are QR-IIDs: QR-IBANs for QR-bills with a QR reference only. |
 | `lsv_chf` | boolean |  | LSV+/BDD CHF |
@@ -1585,8 +1606,8 @@ Swiss bank master entry (IID). Module `l10n_ch_bank_master`, inherits `l10n_ch.l
 | `street` | char |  | Street |
 | `successor_id` | → `l10n_ch.bank` |  | Successor |
 | `successor_iid` | integer |  | Successor IID |
-| `valid_from` | date |  | Valid From |
-| `valid_to` | date |  | Valid To |
+| `valid_from` | date |  | Valid from |
+| `valid_to` | date |  | Valid until |
 | `zip` | char |  | Postcode |
 
 
@@ -2219,21 +2240,42 @@ atrion: Kai. Module `atrion_kai`, inherits `atrion.history.mixin`.
 | `accounting` | boolean |  | Accounting: Kai reads invoices, payments, open items and balances for people with rights in the accounting. What it finds goes to the AI provider. |
 | `areas` | char |  | Areas *(computed)* |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `canton` | selection |  | Canton: Whose cantonal rules count when a question is about no property. At first the canton in the address of the company. None: Kai answers by federal law and says where the answer depends on the canton. *(computed)* |
+| `country` | selection | yes | Country: Whose law counts when a question is about no property. |
+| `country_cantons` | json |  | Country Cantons *(computed)* |
 | `created` | datetime |  | Prepared |
 | `documents` | boolean |  | Documents: Kai finds documents and reads their text, with the rights of the person who asks. The text goes to the AI provider. |
 | `embedding_model` | char |  | Embedding model: The model in the file that turns a question into numbers, with the start of its revision. *(computed)* |
 | `file_format` | char |  | Format *(computed)* |
 | `file_id` | integer |  | File *(computed)* |
 | `has_previous` | boolean |  | Previous file kept *(computed)* |
-| `inbox` | boolean |  | Inbox and e-mails: Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox. The text goes to the AI provider. |
+| `inbox` | boolean |  | Inbox and e-mails: Kai reads the documents and e-mails of the inbox for people with the role atrion Inbox, and the messages on the records a person sees. The text goes to the AI provider. |
 | `mcp` | boolean |  | Kai over MCP |
 | `model` | selection |  | Model *(computed)* |
+| `own_canton` | char |  | Chosen canton |
 | `passage_count` | integer |  | Passages |
 | `problem` | char |  | Why Kai cannot answer *(computed)* |
 | `records` | boolean |  | Data of atrion: Kai looks up everything atrion offers over MCP, such as mandates, properties, units, leases and tenants, with the rights of the person who asks. What it finds goes to the AI provider with the question. |
+| `sorting` | boolean |  | Sort passages with the model: The model sorts the 30 best passages of the first search before Kai reads the best 10. That is one more call to the AI provider for every question, with its costs, and takes up to 8 seconds. Without an answer in time the order stays. |
 | `source_count` | integer |  | Sources |
 | `state` | selection |  | Knowledge file *(computed)* |
-| `web` | boolean |  | Internet: Kai searches the internet when its knowledge is not enough, through OpenAI or Azure Foundry. The provider charges for every search and passes it on to its search engine; Kai leaves out persons and addresses, and searches no more in a conversation in which it read documents, e-mails or the books. |
+| `web` | boolean |  | Internet: Kai searches the internet when its knowledge is not enough, through OpenAI or Azure Foundry. The provider charges for every search and passes it on to its search engine; Kai leaves out persons and addresses. Once it read documents, e-mails, the books or a page of the internet, only the questions the person typed decide what is searched. |
+
+
+### atrion.kai.house
+
+atrion: house knowledge. Module `atrion_kai`, inherits `atrion.archive.mixin`, `atrion.import.mixin`, `atrion.public.id.mixin`.
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `active` | boolean |  | Active |
+| `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
+| `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `date` | date | yes | As of |
+| `management_unit_id` | → `atrion.management.unit` | yes | Management unit: Only people whose teams work for this management unit get answers from it. |
+| `name` | char | yes | Title |
+| `text` | text | yes | Text |
+| `vectors` | json |  | Vectors |
 
 
 ### atrion.kai.message
@@ -2249,10 +2291,9 @@ atrion: answer of Kai. Module `atrion_kai`, inherits `atrion.public.id.mixin`.
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
 | `error` | char |  | Problem: Why Kai did not answer. |
-| `feedback` | selection |  | Feedback |
 | `interrupted` | boolean |  | Interrupted *(computed)* |
 | `model` | char |  | Model |
-| `outside` | boolean |  | Read what others wrote: It read documents, e-mails or the books: the conversation no longer searches the internet. |
+| `outside` | boolean |  | Read what others wrote: It read documents, e-mails, the books or pages of the internet: from then on only the questions the person typed decide what is searched on the internet. |
 | `question_id` | → `atrion.kai.question` | yes | Question |
 | `sources` | json |  | Sources: The passages the answer rests on, as they were then. |
 | `started_on` | datetime |  | Answer begun on |
@@ -2266,10 +2307,18 @@ atrion: question to Kai. Module `atrion_kai`, inherits `atrion.public.id.mixin`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
+| `about_id` | many2one_reference |  | About the record: The record from which the person opened Kai. Only which one it is: Kai reads it again for every question. |
+| `about_model` | char |  | About the model |
+| `about_name` | char |  | About *(computed)* |
 | `active` | boolean |  | Active |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `canton` | selection |  | Canton: Whose cantonal rules count when no property says it. None: all of the country, by federal law. |
+| `country` | selection | yes | Country: Whose law counts. |
+| `feedback` | selection |  | Feedback: The page asks for it when the person archives the conversation. |
+| `feedback_text` | text |  | Remark on the conversation: What was good or wrong, in the words of the person. |
 | `message_ids` | ⇇ `atrion.kai.message` |  | Messages |
+| `municipality` | selection |  | Municipality: Whose municipal rules count when no property says it. None: Kai asks where a municipality decides. |
 | `name` | char | yes | Title |
 | `number` | integer | yes | Number |
 
@@ -2586,7 +2635,7 @@ Swiss consumer price index. Module `l10n_ch_rent_index`.
 | `base_month` | date | yes | Index base: The month whose index is 100 points. |
 | `manual` | boolean |  | Entered by hand |
 | `month` | date | yes | Month |
-| `published_on` | date |  | Published On: Without a day, the value counts as published from the second month after its own. |
+| `published_on` | date |  | Published on: Without a day, the value counts as published from the second month after its own. |
 | `run_id` | → `l10n_ch.price.index.run` |  | Last update |
 | `value` | float | yes | Index |
 
@@ -2628,4 +2677,4 @@ Swiss mortgage reference interest rate. Module `l10n_ch_rent_index`, inherits `m
 | `checked_on` | date | yes | Last confirmed on: The day this rate was last compared with the publication of the Federal Office for Housing. |
 | `rate` | float | yes | Rate (%) |
 | `source_url` | char |  | Source |
-| `valid_from` | date | yes | Valid From |
+| `valid_from` | date | yes | Valid from |

@@ -52,6 +52,7 @@ Crée une partie. Avec dry_run, la requête vérifie seulement et renvoie toutes
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `phone` | string |  | Numéro de téléphone principal du contact d'adresse, enregistré en E.164 ; les autres dans communications. |
 | `po_box` | string |  | Numéro de la case postale. |
+| `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
 | `type` | Valeur : id ou code (`individual`, `company`, `community`) | oui | Type de partie : id ou code de atrion.master.party.type. |

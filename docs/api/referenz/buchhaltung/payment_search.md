@@ -27,4 +27,4 @@ Sucht Zahlungen nach Filter, Freitext und Sortierung. Gibt eine Seite und einen 
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `mandate` | Abfrage |  | Nur die Buchhaltung des Mandats mit dieser Id. |
 
-**Filter:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo][ilike]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

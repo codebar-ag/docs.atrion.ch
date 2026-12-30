@@ -28,7 +28,7 @@ Alle Module von atrion aus [core.atrion.ch](https://github.com/codebar-ag/core.a
 | `atrion_properties` | Portfolio und Übersicht | `analytic`, `atrion_mandates`, `l10n_ch_gwr` | [Portfolio](../benutzer/verwaltung/bestand/index.md), [Übersicht](../benutzer/verwaltung/uebersicht.md) |
 | `atrion_contracts` | Mietverträge | `atrion_properties` | [Mietverträge](../benutzer/verwaltung/mietvertraege/atrion_contracts.md) |
 | `atrion_quality` | Datenqualität | `atrion_contracts` | [Datenqualität](../benutzer/datenqualitaet/index.md) |
-| `atrion` | atrion (installiert die Bereichsmodule) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
+| `atrion` | atrion (installiert die Bereichsmodule) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_receivables`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_accounting` | atrion Buchhaltung | `account_bank_statement_extract`, `account_invoice_extract`, `account_iso20022`, `accountant`, `atrion_mandates`, `l10n_ch_reports` | MWST-Pflicht und Abrechnungsperiode aus dem Mandat; keine eigenen Funktionen |
 | `atrion_receivables` | Forderungen | `atrion_accounting`, `atrion_contracts` | [Buchhaltung](../benutzer/verwaltung/buchhaltung/atrion_receivables.md) |
 | `atrion_api` | API und MCP (zwei Apps) | `atrion` | [API](../api/atrion_api.md) |

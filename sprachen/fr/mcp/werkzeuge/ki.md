@@ -22,16 +22,16 @@ Les fournisseurs d'IA, leurs utilisations et la consommation de jetons. Les cham
 | `ai_use_read` | lecture | atrion Administrator | Lit une utilisation de l'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_use_read.md)) |
 | `ai_use_search` | lecture | atrion Administrator | Recherche les utilisations de l'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_use_search.md)) |
 | `ai_use_update` | écriture | atrion Administrator | Modifie des champs de l'utilisation de l'IA. ([REST](../../api/referenz/ki/ai_use_update.md)) |
-| `ai_usage_calculate_costs` | écriture | base.group_system | Calcule les coûts des appels qui n'en ont pas (cost_state missing) et pour lesquels la liste de prix a maintenant un prix. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
+| `ai_usage_calculate_costs` | écriture | atrion Administrator | Calcule les coûts des appels qui n'en ont pas (cost_state missing) et pour lesquels la liste de prix a maintenant un prix. ([REST](../../api/referenz/ki/ai_usage_calculate_costs.md)) |
 | `ai_usage_read` | lecture | atrion Administrator | Lit une entrée de la consommation de jetons par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_usage_read.md)) |
 | `ai_usage_search` | lecture | atrion Administrator | Recherche les entrées de la consommation de jetons par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_usage_search.md)) |
 | `ai_model_create` | écriture | atrion Administrator | Crée un modèle d'IA. ([REST](../../api/referenz/ki/ai_model_create.md)) |
 | `ai_model_read` | lecture | atrion Administrator | Lit un modèle d'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_model_read.md)) |
 | `ai_model_search` | lecture | atrion Administrator | Recherche les modèles d'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_model_search.md)) |
 | `ai_model_update` | écriture | atrion Administrator | Modifie des champs du modèle d'IA. ([REST](../../api/referenz/ki/ai_model_update.md)) |
-| `ai_price_delete_mistake` | écriture | base.group_system | Supprime définitivement un prix saisi par erreur : seulement tant qu'aucun appel n'a été calculé avec lui. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
+| `ai_price_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un prix saisi par erreur : seulement tant qu'aucun appel n'a été calculé avec lui. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
 | `ai_price_read` | lecture | atrion Administrator | Lit un prix d'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_price_read.md)) |
 | `ai_price_search` | lecture | atrion Administrator | Recherche les prix d'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_price_search.md)) |
-| `ai_closing_close` | écriture | base.group_system | Clôture un mois : fixe définitivement son utilisation de l'IA et ses coûts pour la facture. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
+| `ai_closing_close` | écriture | atrion Administrator | Clôture un mois : fixe définitivement son utilisation de l'IA et ses coûts pour la facture. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
 | `ai_closing_read` | lecture | atrion Administrator | Lit un justificatif mensuel de l'utilisation de l'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_closing_read.md)) |
 | `ai_closing_search` | lecture | atrion Administrator | Recherche les justificatifs mensuels de l'utilisation de l'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_closing_search.md)) |

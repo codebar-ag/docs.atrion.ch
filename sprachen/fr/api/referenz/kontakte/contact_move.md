@@ -35,7 +35,8 @@ Déménage un contact vers une nouvelle adresse principale à partir d'une date.
 | `date` | date |  | Jour du déménagement ; par défaut aujourd'hui. L'ancienne adresse principale prend fin la veille. |
 | `house_number` | string |  | Numéro de maison. |
 | `house_number_suffix` | string |  | Complément, par exemple a. |
-| `po_box` | string |  | Case postale. |
-| `street` | string | oui | Rue. |
+| `po_box` | string |  | Numéro de la case postale. |
+| `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
+| `street` | string |  | Rue ; elle ne peut manquer qu'avec une case postale. |
 | `street2` | string |  | Deuxième ligne d'adresse. |
 | `zip` | string | oui | NPA. 4 chiffres en Suisse et au Liechtenstein, ailleurs au plus 10 lettres et chiffres, sans compter les espaces et les traits d'union. |

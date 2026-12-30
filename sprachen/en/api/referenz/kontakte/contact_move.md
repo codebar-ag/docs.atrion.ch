@@ -35,7 +35,8 @@ Moves a contact to a new main address from a date on. The old main address stays
 | `date` | date |  | Day of the move; default today. The old main address ends the day before. |
 | `house_number` | string |  | House number. |
 | `house_number_suffix` | string |  | Suffix, for example a. |
-| `po_box` | string |  | PO box. |
-| `street` | string | yes | Street. |
+| `po_box` | string |  | Number of the PO box. |
+| `po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
+| `street` | string |  | Street; it may only be missing with a PO box. |
 | `street2` | string |  | Second address line. |
 | `zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |
