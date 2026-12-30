@@ -207,11 +207,11 @@
     }
   },
   "atrion_ai": {
-    "eingabe": "a5c4aaa34643258eddec39d4ee3961c5eafe88f5cfdf7687cb56d98747fdd70c",
+    "eingabe": "721fb58ef2e070cea77f96db2e7c5a4ba4f7c732bd5fb2d87f829634c5d9e991",
     "screenshots": {
-      "01-pruefen.png": "754cc37b4612fb6c746458a30c60d19c8f634e611b526b9c28e8e1c49e388ed8",
-      "02-neue-adresse.png": "79d2d29734b3137c4b5afa65257ec34ee973ada5b602332c78447282065f778a",
-      "03-passende-verwendungen.png": "9905d075206282adcbb6bfea96684a3269466bb2e6827da191549f56c2e6f002"
+      "01-pruefen.png": "425530fd0d55709e9bfd28ba3997ba9e00b9c5ba10d2aae7874242477f27478d",
+      "02-neue-adresse.png": "afc06c5b3203a00d5fc27b5c594796a99d0b099374287e8675286da3c8943717",
+      "03-passende-verwendungen.png": "e2ab15d6623f9809b7e0afec756eec9d54c569d49d46ad35d5f4d0b213a45d06"
     }
   },
   "atrion_kai": {
@@ -497,7 +497,8 @@
   "dokumente-hinzufuegen": {
     "eingabe": "357e75e3a1a4a3f8e54806d3d490ec425deec8b8c2ac015c39e15e8404780c7f",
     "screenshots": {
-      "02-reiter.png": "b18b26f3474d3c8ddd3030f3fb22d5db04e7d992e3fc0cd59e0d7dfdeb17d710"
+      "01-hinzufuegen.png": "54f6cbe3066fec6b9e70b58caece1bec062a681979aff591ef64cdc57928286c",
+      "02-reiter.png": "d898ed655a80831afe185f953a0d67587b8161356439a82d7eb29e71237baff4"
     }
   },
   "dokumentvorlagen": {
@@ -593,11 +594,11 @@
     }
   },
   "fehlende-dokumente": {
-    "eingabe": "741f827673f9de727b7d2e1ef042fdfaa474490a687b2504ae1fda6f69842e7e",
+    "eingabe": "a24b22ea8579b60440a81591628f5d8df71c7151ae22f041a6358752d4c11de3",
     "screenshots": {
       "01-liste.png": "bfc8605a220c7225d44373354fc8c7e0ffd195c843b92b1f55fbd22c9035ec11",
-      "02-reiter.png": "f145beba02608998106dea2e4dd3236bb705b31706896730788b6f8eb37fa004",
-      "03-anfordern.png": "a6b6b64c22d641adfc0a356e5dac846b9e5411ff1d8d99916754ebd031cb9e03",
+      "02-reiter.png": "1e274c11dc5cd3f3cc3ea0c5a6d94754926a1492093dc825aac80cf025bf5b45",
+      "03-anfordern.png": "e1ab11a39357301811c4d3c3ecf5415e1af5ee2abd40ff874f145dcd151e3806",
       "04-benoetigte-dokumente.png": "0a9d2da78cf323a05b1d5bcaaa81b2e758c59869a15685ec270149d21efec337",
       "05-hochladen.png": "0665e8ed7e98881129e9a4edadd032b891a9aa52670e8a50dba95ab6604a489b",
       "06-hochgeladen.png": "ed5925c6caa98f65e9133aa24b7f0a05380aabcf7f4457f8845ee22ed1c687d2"
@@ -620,9 +621,9 @@
     }
   },
   "firma-oder-person": {
-    "eingabe": "2c5d1222bcb203e479766071619d76b8286a6c0f7495939334a36da771b6013d",
+    "eingabe": "1fb3d003b9bca84f4f07d1064b91275815853d7ee5ad78637b1b5e08a00f591a",
     "screenshots": {
-      "01-schalter.png": "6314a949ab2b2cb3ff7d0863eac85489884d37164b5882a895f1836de7eeb653"
+      "01-schalter.png": "16376d686b6463d7bfec6080d58a53b740a7fa4694c68a58831cfccee75da5e9"
     },
     "video": {
       "datei": "firma-oder-person.mp4",
@@ -699,11 +700,11 @@
     }
   },
   "ki-kosten": {
-    "eingabe": "d895ba793fe4e16a245dc9baba1c89d990fbe98b54f87036edb8ee2a581426f0",
+    "eingabe": "af1f69a29624356aed0f8dadbf919afe1cac636b231b075a2d6a146d7d285dd7",
     "screenshots": {
-      "01-uebersicht.png": "f9ffaeda8660e41fd491eac2626ac24878654e5849eabba929bfb39e778adfc8",
-      "02-preis.png": "003bab23515f20b5214783011cfb342756a3f9f405524e68387330174b9e5446",
-      "03-monatsbeleg.png": "6006a6575e64dddf138ec3af638e8db92a308f361b0324c94b8ce52ff2904379"
+      "01-uebersicht.png": "4660152edad7bbdfa73e6ecf583da43c572beff6a8c0b3d68a0d56433e804cc8",
+      "02-preis.png": "968e96e175ff0ecdf926ba12d872ccf7e9b966cae12f3733ec2dab2aca3ef31d",
+      "03-monatsbeleg.png": "ac76116885c042004ac956490d8c5597538af3d90bdc9051c5073a1c0ab37108"
     }
   },
   "kontakt-anlegen": {
@@ -884,9 +885,9 @@
     }
   },
   "mcp-werkzeuge": {
-    "eingabe": "302b67d1d893a736f989a9268da5759a9fb2b72ad9b078955295fb94366e7e63",
+    "eingabe": "d8ab1d54c1c184932f932caabf039f222c82fa98f7bd6601e14c7ddcf88f9014",
     "screenshots": {
-      "01-liste.png": "d0135967b8757b700b582827e699f624055a1840f9e89645abbdbcac3d88419e"
+      "01-liste.png": "21d7d54812e0752cc0fe3d5a1753e3008d9093bbb1d8ce68f8f2792d4c79ecfb"
     },
     "video": {
       "datei": "mcp-werkzeuge.mp4",

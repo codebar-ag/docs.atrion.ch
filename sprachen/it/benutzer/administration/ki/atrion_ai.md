@@ -37,7 +37,7 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 **Modello OCR.** Un modello che legge scansioni e foto, per esempio Mistral Document AI, si inserisce sul provider in **Modello OCR**. Viene usato appena scegli il provider per **Leggere scansioni e foto** in **IA › Utilizzi**.
 
-**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del fornitore** mostra ciò che il provider stesso ha scritto, di solito in inglese. Se sostituisci o rimuovi la chiave, atrion cancella il risultato dell'ultima verifica: poi verifica di nuovo il provider.
+**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del provider** mostra ciò che il provider stesso ha scritto, di solito in inglese. Se sostituisci o rimuovi la chiave, atrion cancella il risultato dell'ultima verifica: poi verifica di nuovo il provider.
 
 ![Scheda Verificare con la risposta del provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
