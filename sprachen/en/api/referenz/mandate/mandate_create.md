@@ -62,6 +62,7 @@ Creates a mandate. With dry_run it only checks and returns all errors.
 | `management_scope` | Value: id or code (`full`, `administrative`, `technical`) |  | Kind of management: id or code of atrion.master.management.scope; default full. |
 | `management_unit` | Value: id or code |  | Management unit: id or code of atrion.management.unit. Required when more than one is active; default: the only active one. |
 | `number` | string |  | Mandate number, e.g. 1001; proposed from the sequence when left out. Changes only in draft. |
+| `retention_years` | integer |  | Years its documents are kept at least after its end; 10 or more, default 10. |
 | `teams` | List of Value: id or code |  | Teams that look after the mandate, beside those of its management unit; their members see it. The whole list of ids; one at a time: team.attach and team.detach. |
 | `termination_reason` | Value: id or code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Why the mandate ends: id or code of atrion.master.termination.reason; at creation only together with date_end. |
 | `type` | Value: id or code (`rental`, `condominium`, `cooperative`) | yes | Kind of property management: id or code of atrion.master.mandate.type; changes only in draft. |

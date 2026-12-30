@@ -44,4 +44,5 @@ Dokumente ablegen, finden und herunterladen, aus Vorlagen erzeugen und die Vorla
 [**document_target_read** `GET /document_targets/{id}` Liest ein benötigtes Dokument über die Id, mit allen Feldern, die die API zeigt.](document_target_read.md)
 [**document_target_update** `PATCH /document_targets/{id}` Ändert Felder des benötigten Dokuments.](document_target_update.md)
 [**document_target_archive** `POST /document_targets/{id}/archive` Archiviert ein benötigtes Dokument.](document_target_archive.md)
+[**document_target_delete** `POST /document_targets/{id}/delete` Löscht ein verlangtes Dokument endgültig von der Liste; vorhandene Dokumente bleiben.](document_target_delete.md)
 </div>

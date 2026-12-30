@@ -55,6 +55,6 @@ Legt eine Partei an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurü
 | `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |
-| `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Parteiart: Id oder Code von atrion.master.party.type. |
+| `type` | Wert: Id oder Code (`individual`, `company`, `community`) | ja | Art der Partei: ID oder Code von atrion.master.party.type. Sie lässt sich nur ändern, solange die Partei keine Mitglieder und kein Mandat hat. |
 | `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |
 | `zip` | string |  | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

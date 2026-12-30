@@ -53,6 +53,7 @@ Modifica campi del contatto. I campi omessi restano invariati.
 | `import_reference` | string |  | Numero precedente |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Fonte d'importazione |
 | `industry` | Valore: id o codice |  | Settore o professione: id o codice di res.partner.industry (dati di base). |
+| `is_company` | boolean |  | True per un'azienda, false per una persona. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Lingua di corrispondenza. |
 | `last_name` | string |  | Cognome |
 | `legal_form` | Valore: id o codice (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Forma giuridica |
@@ -69,6 +70,7 @@ Modifica campi del contatto. I campi omessi restano invariati.
 | `po_box` | string |  | Numero della casella postale. |
 | `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `residence_permit` | Valore: id o codice (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Permesso per stranieri |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Sottocategoria secondo eCH-0006; vuota se non è nota. |
 | `residence_permit_until` | date |  | Permesso per stranieri valido fino al |
 | `search_key` | string |  | Nome breve per trovare rapidamente il contatto. |
 | `street` | string |  | Nome via |

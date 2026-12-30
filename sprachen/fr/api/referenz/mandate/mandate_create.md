@@ -62,6 +62,7 @@ Crée un mandat. Avec dry_run, la requête vérifie seulement et renvoie toutes 
 | `management_scope` | Valeur : id ou code (`full`, `administrative`, `technical`) |  | Type de gérance : id ou code de atrion.master.management.scope ; par défaut full. |
 | `management_unit` | Valeur : id ou code |  | Gérance : id ou code de atrion.management.unit. Obligatoire si plusieurs sont actives ; par défaut : la seule active. |
 | `number` | string |  | Numéro de mandat, p. ex. 1001 ; proposé à partir de la séquence s'il est omis. Ne change qu'en brouillon. |
+| `retention_years` | integer |  | Nombre d'années pendant lesquelles ses documents sont conservés au moins après sa fin ; 10 ou plus, 10 par défaut. |
 | `teams` | Liste de Valeur : id ou code |  | Équipes qui s'occupent du mandat, en plus de celles de sa gérance ; leurs membres le voient. La liste complète des ids ; une à la fois : team.attach et team.detach. |
 | `termination_reason` | Valeur : id ou code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Pourquoi le mandat prend fin : id ou code de atrion.master.termination.reason ; à la création uniquement avec date_end. |
 | `type` | Valeur : id ou code (`rental`, `condominium`, `cooperative`) | oui | Type de mandat : id ou code de atrion.master.mandate.type ; modifiable uniquement en brouillon. |

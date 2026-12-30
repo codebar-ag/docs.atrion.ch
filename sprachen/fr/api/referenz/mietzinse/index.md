@@ -16,7 +16,13 @@ Loyers théoriques des objets, taux d'intérêt de référence et indice des pri
 [**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Supprime définitivement un loyer théorique saisi par erreur : rien ne renvoie à un loyer théorique.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Termine un loyer théorique sans en créer un nouveau, p. ex. quand le propriétaire utilise lui-même l'objet.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Recherche les taux d'intérêt de référence par filtre, texte libre et tri.](reference_rate_search.md)
+[**reference_rate_create** `POST /reference_rates` Crée un taux d'intérêt de référence.](reference_rate_create.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Lit un taux d'intérêt de référence par son id, avec tous les champs que l'API affiche.](reference_rate_read.md)
+[**reference_rate_update** `PATCH /reference_rates/{id}` Modifie des champs du taux d'intérêt de référence.](reference_rate_update.md)
+[**reference_rate_archive** `POST /reference_rates/{id}/archive` Archive un taux d'intérêt de référence.](reference_rate_archive.md)
 [**price_index_search** `GET /price_indexes` Recherche les valeurs de l'indice des prix à la consommation par filtre, texte libre et tri.](price_index_search.md)
+[**price_index_create** `POST /price_indexes` Crée une valeur de l'indice des prix à la consommation.](price_index_create.md)
 [**price_index_read** `GET /price_indexes/{id}` Lit une valeur de l'indice des prix à la consommation par son id, avec tous les champs que l'API affiche.](price_index_read.md)
+[**price_index_update** `PATCH /price_indexes/{id}` Modifie des champs de l'indice des prix à la consommation.](price_index_update.md)
+[**price_index_archive** `POST /price_indexes/{id}/archive` Archive une valeur de l'indice des prix à la consommation.](price_index_archive.md)
 </div>

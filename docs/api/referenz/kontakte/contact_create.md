@@ -70,6 +70,7 @@ Legt einen Kontakt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zur
 | `po_box` | string |  | Nummer des Postfachs. |
 | `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `residence_permit` | Wert: Id oder Code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Ausländerausweis |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Unterkategorie nach eCH-0006; leer, wenn nicht bekannt. |
 | `residence_permit_until` | date |  | Ausländerausweis gültig bis |
 | `search_key` | string |  | Kurzname, um den Kontakt schnell zu finden. |
 | `street` | string |  | Strassenname |

@@ -62,6 +62,7 @@ Legt ein Mandat an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `management_scope` | Wert: Id oder Code (`full`, `administrative`, `technical`) |  | Verwaltungsart: Id oder Code von atrion.master.management.scope; Standard full. |
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
 | `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Ändert nur im Entwurf. |
+| `retention_years` | integer |  | Wie viele Jahre seine Dokumente nach dem Ende mindestens aufbewahrt werden; 10 oder mehr, Standard 10. |
 | `teams` | Liste von Wert: Id oder Code |  | Teams, die das Mandat betreuen, neben denen seiner Verwaltung; ihre Mitglieder sehen es. Die ganze Liste der Ids; einzeln: team.attach und team.detach. |
 | `termination_reason` | Wert: Id oder Code (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Warum das Mandat endet: Id oder Code von atrion.master.termination.reason; beim Anlegen nur zusammen mit date_end. |
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) | ja | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |

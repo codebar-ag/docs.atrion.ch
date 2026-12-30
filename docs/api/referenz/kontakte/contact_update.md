@@ -53,6 +53,7 @@ description: "atrion API contact_update (PATCH /contacts/{id}): Ändert Felder d
 | `import_reference` | string |  | Alte Nummer |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Importquelle |
 | `industry` | Wert: Id oder Code |  | Branche oder Beruf: Id oder Code von res.partner.industry (Stammdaten). |
+| `is_company` | boolean |  | True für eine Firma, false für eine Person. |
 | `lang` | string: `en_GB`, `en_US`, `fr_CH`, `de_CH`, `it_IT` |  | Korrespondenzsprache. |
 | `last_name` | string |  | Nachname |
 | `legal_form` | Wert: Id oder Code (`sole_proprietorship`, `partnership`, `limited_partnership`, `partnership_limited_by_shares`, `ag`, `gmbh`, `cooperative`, `association`, `foundation`, `foreign_branch`, `special_form`, `collective_investment_partnership`, `sicav`, `sicaf`, `public_institution`, `non_commercial_procuration`, `family_community_head`, `swiss_branch`, `federal_administration`, `cantonal_administration`, `district_administration`, `municipal_administration`, `public_body`, `federal_enterprise`, `cantonal_enterprise`, `district_enterprise`, `municipal_enterprise`, `public_corporation_enterprise`, `simple_partnership`, `foreign_branch_unregistered`, `foreign_public_enterprise`, `foreign_public_administration`, `international_organisation`, `other_cooperative`, `trust`, `fund`, `foreign_enterprise`, `other`) |  | Rechtsform |
@@ -69,6 +70,7 @@ description: "atrion API contact_update (PATCH /contacts/{id}): Ändert Felder d
 | `po_box` | string |  | Nummer des Postfachs. |
 | `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `residence_permit` | Wert: Id oder Code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Ausländerausweis |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Unterkategorie nach eCH-0006; leer, wenn nicht bekannt. |
 | `residence_permit_until` | date |  | Ausländerausweis gültig bis |
 | `search_key` | string |  | Kurzname, um den Kontakt schnell zu finden. |
 | `street` | string |  | Strassenname |

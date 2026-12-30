@@ -42,6 +42,7 @@ File, find and download documents, generate them from templates and maintain the
 | `document_enclosure_update` | writing | atrion User | Changes fields of an enclosure. ([REST](../../api/referenz/dokumente/document_enclosure_update.md)) |
 | `document_target_archive` | writing | atrion Administrator | Archives a required document. ([REST](../../api/referenz/dokumente/document_target_archive.md)) |
 | `document_target_create` | writing | atrion Administrator | Creates a required document. ([REST](../../api/referenz/dokumente/document_target_create.md)) |
+| `document_target_delete` | writing | atrion Administrator | Deletes a required document from the list, for good; documents that are there stay. ([REST](../../api/referenz/dokumente/document_target_delete.md)) |
 | `document_target_read` | reading | atrion User | Reads one required document by its id with all fields the API shows. ([REST](../../api/referenz/dokumente/document_target_read.md)) |
 | `document_target_search` | reading | atrion User | Searches document targets by filter, free text and sort. ([REST](../../api/referenz/dokumente/document_target_search.md)) |
 | `document_target_update` | writing | atrion Administrator | Changes fields of a required document. ([REST](../../api/referenz/dokumente/document_target_update.md)) |

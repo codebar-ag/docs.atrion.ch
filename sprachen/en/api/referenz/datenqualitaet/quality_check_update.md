@@ -32,3 +32,5 @@ Changes fields of a data check. Fields left out stay as they are.
 | `batch_size` | integer |  | Records checked before the findings are saved, 1 to 1000; for checks that ask a register online. |
 | `enabled` | boolean |  | True: it runs in the background at its interval. |
 | `interval` | string: `daily`, `weekly`, `monthly` |  | Interval |
+| `name` | string |  | Name |
+| `purpose` | string |  | What the check looks for. |

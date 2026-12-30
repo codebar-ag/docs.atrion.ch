@@ -16,7 +16,13 @@ Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsume
 | `target_rent_end` | schreibend | atrion User | Beendet einen Soll-Mietzins ohne neuen, z. B. wenn die Eigentümerschaft das Objekt selbst nutzt. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
 | `target_rent_read` | lesend | atrion User | Liest einen Soll-Mietzins über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
 | `target_rent_search` | lesend | atrion User | Sucht Soll-Mietzinse nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |
+| `reference_rate_archive` | schreibend | atrion Administrator | Archiviert einen Referenzzinssatz. ([REST](../../api/referenz/mietzinse/reference_rate_archive.md)) |
+| `reference_rate_create` | schreibend | atrion Administrator | Legt einen Referenzzinssatz an. ([REST](../../api/referenz/mietzinse/reference_rate_create.md)) |
 | `reference_rate_read` | lesend | atrion User | Liest einen Referenzzinssatz über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietzinse/reference_rate_read.md)) |
 | `reference_rate_search` | lesend | atrion User | Sucht Referenzzinssätze nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietzinse/reference_rate_search.md)) |
+| `reference_rate_update` | schreibend | atrion Administrator | Ändert Felder des Referenzzinssatzes. ([REST](../../api/referenz/mietzinse/reference_rate_update.md)) |
+| `price_index_archive` | schreibend | atrion Administrator | Archiviert einen Wert des Landesindex der Konsumentenpreise. ([REST](../../api/referenz/mietzinse/price_index_archive.md)) |
+| `price_index_create` | schreibend | atrion Administrator | Legt einen Wert des Landesindex der Konsumentenpreise an. ([REST](../../api/referenz/mietzinse/price_index_create.md)) |
 | `price_index_read` | lesend | atrion User | Liest einen Wert des Landesindex der Konsumentenpreise über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/mietzinse/price_index_read.md)) |
 | `price_index_search` | lesend | atrion User | Sucht Werte des Landesindex der Konsumentenpreise nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/mietzinse/price_index_search.md)) |
+| `price_index_update` | schreibend | atrion Administrator | Ändert Felder des Landesindex der Konsumentenpreise. ([REST](../../api/referenz/mietzinse/price_index_update.md)) |

@@ -16,7 +16,13 @@ Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsume
 [**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Löscht einen irrtümlich erfassten Soll-Mietzins endgültig: Nichts verweist auf einen Soll-Mietzins.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Beendet einen Soll-Mietzins ohne neuen, z. B. wenn die Eigentümerschaft das Objekt selbst nutzt.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Sucht Referenzzinssätze nach Filter, Freitext und Sortierung.](reference_rate_search.md)
+[**reference_rate_create** `POST /reference_rates` Legt einen Referenzzinssatz an.](reference_rate_create.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Liest einen Referenzzinssatz über die Id, mit allen Feldern, die die API zeigt.](reference_rate_read.md)
+[**reference_rate_update** `PATCH /reference_rates/{id}` Ändert Felder des Referenzzinssatzes.](reference_rate_update.md)
+[**reference_rate_archive** `POST /reference_rates/{id}/archive` Archiviert einen Referenzzinssatz.](reference_rate_archive.md)
 [**price_index_search** `GET /price_indexes` Sucht Werte des Landesindex der Konsumentenpreise nach Filter, Freitext und Sortierung.](price_index_search.md)
+[**price_index_create** `POST /price_indexes` Legt einen Wert des Landesindex der Konsumentenpreise an.](price_index_create.md)
 [**price_index_read** `GET /price_indexes/{id}` Liest einen Wert des Landesindex der Konsumentenpreise über die Id, mit allen Feldern, die die API zeigt.](price_index_read.md)
+[**price_index_update** `PATCH /price_indexes/{id}` Ändert Felder des Landesindex der Konsumentenpreise.](price_index_update.md)
+[**price_index_archive** `POST /price_indexes/{id}/archive` Archiviert einen Wert des Landesindex der Konsumentenpreise.](price_index_archive.md)
 </div>

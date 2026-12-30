@@ -16,7 +16,13 @@ Target rents of the units, the reference interest rate and the consumer price in
 [**target_rent_delete_mistake** `POST /target_rents/{id}/delete_mistake` Deletes a target rent captured by mistake, for good: nothing refers to a target rent.](target_rent_delete_mistake.md)
 [**target_rent_end** `POST /target_rents/{id}/end` Ends a target rent without a new one, e.g. when the unit is used by its owner.](target_rent_end.md)
 [**reference_rate_search** `GET /reference_rates` Searches reference rates by filter, free text and sort.](reference_rate_search.md)
+[**reference_rate_create** `POST /reference_rates` Creates a mortgage reference interest rate.](reference_rate_create.md)
 [**reference_rate_read** `GET /reference_rates/{id}` Reads one mortgage reference interest rate by its id with all fields the API shows.](reference_rate_read.md)
+[**reference_rate_update** `PATCH /reference_rates/{id}` Changes fields of a mortgage reference interest rate.](reference_rate_update.md)
+[**reference_rate_archive** `POST /reference_rates/{id}/archive` Archives a mortgage reference interest rate.](reference_rate_archive.md)
 [**price_index_search** `GET /price_indexes` Searches price indexes by filter, free text and sort.](price_index_search.md)
+[**price_index_create** `POST /price_indexes` Creates a consumer price index (LIK).](price_index_create.md)
 [**price_index_read** `GET /price_indexes/{id}` Reads one consumer price index (LIK) by its id with all fields the API shows.](price_index_read.md)
+[**price_index_update** `PATCH /price_indexes/{id}` Changes fields of a consumer price index (LIK).](price_index_update.md)
+[**price_index_archive** `POST /price_indexes/{id}/archive` Archives a consumer price index (LIK).](price_index_archive.md)
 </div>

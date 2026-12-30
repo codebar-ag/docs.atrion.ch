@@ -63,6 +63,7 @@ Modifica campi del mandato. I campi omessi restano invariati.
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
 | `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Cambia solo in bozza. |
 | `reason` | string |  | Perché cambiano i dati di base. Obbligatorio quando il record non è più una bozza e cambia uno di questi campi: date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Conservato solo se uno di essi cambia. |
+| `retention_years` | integer |  | Anni per cui i suoi documenti si conservano almeno dopo la fine; 10 o più, predefinito 10. |
 | `teams` | Elenco di Valore: id o codice |  | Team che seguono il mandato, oltre a quelli della sua amministrazione; i loro membri lo vedono. L'elenco completo degli id; uno alla volta: team.attach e team.detach. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) |  | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |
 | `vat_liable` | boolean |  | La contabilità del mandato è iscritta nel registro IVA (con vat_number). |

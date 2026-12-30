@@ -15,6 +15,8 @@ Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit
 [**data_summary** `POST /op/data.summary` Zählt Datensätze und summiert Beträge, insgesamt und nach Gruppe: leere Objekte je Liegenschaft, Mietzinse je Mandat, endende Mietverträge je Monat.](data_summary.md)
 [**kai_archive** `POST /op/kai.archive` Archiviert ein Gespräch mit Kai, mit oder ohne Rückmeldung der Person.](kai_archive.md)
 [**kai_ask** `POST /op/kai.ask` Fragt Kai, den Experten für Schweizer Immobilienbewirtschaftung.](kai_ask.md)
+[**kai_configuration** `POST /op/kai.configuration` Zeigt die Konfiguration von Kai: das Modell, wer fragen darf, wessen Recht gilt, was Kai lesen darf und den Stand der Wissensdatei.](kai_configuration.md)
+[**kai_configure** `POST /op/kai.configure` Ändert die Konfiguration von Kai.](kai_configure.md)
 [**kai_conversation** `POST /op/kai.conversation` Liest ein eigenes Gespräch der Person mit Kai: jede Frage mit ihrer Antwort, ihren Quellen, den Aussagen ohne Quelle und dem Kanton der Regeln.](kai_conversation.md)
 [**kai_conversations** `POST /op/kai.conversations` Listet die Gespräche der fragenden Person mit Kai, nie die von anderen.](kai_conversations.md)
 [**kai_restore** `POST /op/kai.restore` Holt ein Gespräch mit Kai aus dem Archiv zurück.](kai_restore.md)

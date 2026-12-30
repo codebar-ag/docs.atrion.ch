@@ -16,7 +16,13 @@ Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al cons
 | `target_rent_end` | scrittura | atrion User | Termina una pigione teorica senza crearne una nuova, per es. quando il proprietario usa lui stesso l'oggetto. ([REST](../../api/referenz/mietzinse/target_rent_end.md)) |
 | `target_rent_read` | lettura | atrion User | Legge una pigione teorica tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietzinse/target_rent_read.md)) |
 | `target_rent_search` | lettura | atrion User | Cerca le pigioni teoriche per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietzinse/target_rent_search.md)) |
+| `reference_rate_archive` | scrittura | atrion Administrator | Archivia un tasso di riferimento. ([REST](../../api/referenz/mietzinse/reference_rate_archive.md)) |
+| `reference_rate_create` | scrittura | atrion Administrator | Crea un tasso di riferimento. ([REST](../../api/referenz/mietzinse/reference_rate_create.md)) |
 | `reference_rate_read` | lettura | atrion User | Legge un tasso di riferimento tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietzinse/reference_rate_read.md)) |
 | `reference_rate_search` | lettura | atrion User | Cerca i tassi di riferimento per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietzinse/reference_rate_search.md)) |
+| `reference_rate_update` | scrittura | atrion Administrator | Modifica campi del tasso di riferimento. ([REST](../../api/referenz/mietzinse/reference_rate_update.md)) |
+| `price_index_archive` | scrittura | atrion Administrator | Archivia un valore dell'indice dei prezzi al consumo. ([REST](../../api/referenz/mietzinse/price_index_archive.md)) |
+| `price_index_create` | scrittura | atrion Administrator | Crea un valore dell'indice dei prezzi al consumo. ([REST](../../api/referenz/mietzinse/price_index_create.md)) |
 | `price_index_read` | lettura | atrion User | Legge un valore dell'indice dei prezzi al consumo tramite il suo id, con tutti i campi che l'API mostra. ([REST](../../api/referenz/mietzinse/price_index_read.md)) |
 | `price_index_search` | lettura | atrion User | Cerca i valori dell'indice dei prezzi al consumo per filtro, testo libero e ordinamento. ([REST](../../api/referenz/mietzinse/price_index_search.md)) |
+| `price_index_update` | scrittura | atrion Administrator | Modifica campi dell'indice dei prezzi al consumo. ([REST](../../api/referenz/mietzinse/price_index_update.md)) |

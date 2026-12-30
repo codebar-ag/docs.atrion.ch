@@ -35,3 +35,4 @@ Changes fields of an AI use. Fields left out stay as they are.
 | `daily_tokens` | integer |  | After so many tokens of questions and answers atrion asks no more that day; 0: no limit. |
 | `model` | string |  | Own model of the use; empty: the model of the provider. |
 | `provider` | Value: id or code |  | Provider |
+| `sequence` | integer |  | Place in the list of the uses. |
