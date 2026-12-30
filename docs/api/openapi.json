@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "0d9017957a42df734084c92af504c30b00d8b6d6"
+  "x-atrion-commit": "ef165e8ba310183b1375fc854585c315f532df0c"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -143018,6 +143018,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -143075,7 +143097,7 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
                 },
                 "records": {
                  "anyOf": [
@@ -143280,7 +143302,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -143299,6 +143322,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -143309,7 +143336,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -144233,6 +144261,28 @@
               ],
               "description": "Its page in atrion."
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -144290,7 +144340,7 @@
                 "type": "null"
                }
               ],
-              "description": "Short quote; none of a record of atrion."
+              "description": "Short quote; of a calculation its steps, none of a record of atrion."
              },
              "records": {
               "anyOf": [
@@ -144495,7 +144545,8 @@
              "date_start",
              "date_end",
              "replaced_by",
-             "replaces"
+             "replaces",
+             "mentions"
             ],
             "type": "object"
            },
@@ -144514,6 +144565,10 @@
             "failed": "Kai could not answer",
             "waiting": "Kai still looks it up"
            }
+          },
+          "unlisted": {
+           "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+           "type": "boolean"
           }
          },
          "required": [
@@ -144525,6 +144580,7 @@
           "blocks",
           "cantons",
           "sources",
+          "unlisted",
           "number",
           "name",
           "conversation"
@@ -145908,6 +145964,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -145965,7 +146043,7 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
                 },
                 "records": {
                  "anyOf": [
@@ -146170,7 +146248,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -146189,6 +146268,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -146199,7 +146282,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -147301,6 +147385,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -147358,7 +147464,7 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
                 },
                 "records": {
                  "anyOf": [
@@ -147563,7 +147669,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -147582,6 +147689,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -147592,7 +147703,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -148394,6 +148506,28 @@
                  ],
                  "description": "Its page in atrion."
                 },
+                "mentions": {
+                 "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+                 "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                   "id": {
+                    "description": "Number of the source, for kai.source.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Title of the source.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "name"
+                  ],
+                  "type": "object"
+                 },
+                 "type": "array"
+                },
                 "municipality": {
                  "anyOf": [
                   {
@@ -148451,7 +148585,7 @@
                    "type": "null"
                   }
                  ],
-                 "description": "Short quote; none of a record of atrion."
+                 "description": "Short quote; of a calculation its steps, none of a record of atrion."
                 },
                 "records": {
                  "anyOf": [
@@ -148656,7 +148790,8 @@
                 "date_start",
                 "date_end",
                 "replaced_by",
-                "replaces"
+                "replaces",
+                "mentions"
                ],
                "type": "object"
               },
@@ -148675,6 +148810,10 @@
                "failed": "Kai could not answer",
                "waiting": "Kai still looks it up"
               }
+             },
+             "unlisted": {
+              "description": "True: numbers of it come from the data of atrion, but the answer is from before Kai kept the records behind them. Ask the question again to get them.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -148685,7 +148824,8 @@
              "answered",
              "blocks",
              "cantons",
-             "sources"
+             "sources",
+             "unlisted"
             ],
             "type": "object"
            },
@@ -149294,6 +149434,28 @@
               "description": "Its page in atrion.",
               "type": "string"
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -149451,6 +149613,7 @@
              "date_end",
              "replaced_by",
              "replaces",
+             "mentions",
              "place",
              "quote",
              "outdated",
@@ -149770,6 +149933,28 @@
            "description": "Its page in atrion.",
            "type": "string"
           },
+          "mentions": {
+           "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "id": {
+              "description": "Number of the source, for kai.source.",
+              "type": "integer"
+             },
+             "name": {
+              "description": "Title of the source.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
           "municipality": {
            "anyOf": [
             {
@@ -150087,6 +150272,7 @@
           "date_end",
           "replaced_by",
           "replaces",
+          "mentions",
           "art",
           "label",
           "short",
@@ -150738,6 +150924,28 @@
               "description": "Its page in atrion.",
               "type": "string"
              },
+             "mentions": {
+              "description": "The other sources standing_note names, e.g. the ruling that changed a part. They need not be newer: standing_note says what each is there for.",
+              "items": {
+               "additionalProperties": false,
+               "properties": {
+                "id": {
+                 "description": "Number of the source, for kai.source.",
+                 "type": "integer"
+                },
+                "name": {
+                 "description": "Title of the source.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
              "municipality": {
               "anyOf": [
                {
@@ -151011,6 +151219,7 @@
              "date_end",
              "replaced_by",
              "replaces",
+             "mentions",
              "art",
              "label",
              "short",
