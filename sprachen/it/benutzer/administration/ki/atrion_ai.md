@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 4373e9af
+quelle: f191fce9
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire costi e token di ogni chiamata."
 ---
 
@@ -37,17 +37,17 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 **Modello OCR.** Un modello che legge scansioni e foto, per esempio Mistral Document AI, si inserisce sul provider in **Modello OCR**. Viene usato appena scegli il provider per **Leggere scansioni e foto** in **IA › Utilizzi**.
 
-**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del fornitore** mostra ciò che il provider stesso ha scritto, di solito in inglese.
+**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del provider** mostra ciò che il provider stesso ha scritto, di solito in inglese. Se sostituisci o rimuovi la chiave, atrion cancella il risultato dell'ultima verifica: poi verifica di nuovo il provider.
 
 ![Scheda Verificare con la risposta del provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
 | Messaggio | Cosa fai |
 |---|---|
 | «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Impostare la chiave**. |
-| «Il fornitore non è raggiungibile.» o «Il fornitore non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
+| «Il provider non è raggiungibile.» o «Il provider non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
 | «L'indirizzo porta nella rete locale.» | Inserisci l'indirizzo pubblico del provider. |
-| «Il fornitore rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
-| «Il fornitore non risponde in tempo.», «Al momento il fornitore non accetta altre richieste.» o «Il fornitore ha un guasto.» | Riprova più tardi. |
+| «Il provider rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
+| «Il provider non risponde in tempo.», «Al momento il fornitore non accetta altre richieste.» o «Il provider ha un guasto.» | Riprova più tardi. |
 
 **Autorizzazione per i dati personali.** **Può ricevere dati personali** vale per l'indirizzo per cui l'hai concessa. Se inserisci l'indirizzo di un altro server o un'altra interfaccia, atrion avvisa: salvando l'autorizzazione finisce e gli utilizzi che la richiedono vengono disattivati. Anche la chiave appartiene solo al suo server. Concedi di nuovo l'autorizzazione quando per il nuovo indirizzo esiste un contratto di trattamento dei dati, poi riattiva gli utilizzi.
 
@@ -63,12 +63,13 @@ In **IA › Utilizzi** scegli il **Modello** dall'elenco del provider non appena
 
 Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggere scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
 
-Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue tre casi:
+Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue quattro casi:
 
 | Motivo | Cosa succede | Cosa fai |
 |---|---|---|
 | **Il provider rifiuta la sua chiave** | Il provider risponde ma non accetta la chiave, per esempio perché è scaduta. Il provider mostra **Chiave rifiutata**. | Impostare una nuova chiave in **IA › Provider** e verificare il provider. |
-| **Provider non ancora verificato** | Il provider non è mai stato verificato. | Verificare il provider in **IA › Provider**. |
+| **Nessuna chiave** | Il provider non ha una chiave. | Impostare una chiave in **IA › Provider** e verificare il provider. |
+| **Provider non ancora verificato** | Il provider non è mai stato verificato, o da allora il suo indirizzo o la sua chiave sono cambiati. | Verificare il provider in **IA › Provider**. |
 | **Provider non raggiungibile** | atrion non raggiunge il provider. | Verificare l'indirizzo del provider in **IA › Provider**. |
 
 Se un utilizzo non ha un provider proprio e nessuno funziona, mostra il motivo del primo provider attivo che può ricevere i suoi dati. **Nessun provider** significa che nessun provider è attivo. Un programma come l'importatore atrion non riceve alcuna risposta per un utilizzo non pronto, ma il motivo e una frase su cosa fare in atrion, nella sua lingua. Dove è atrion a interrogare, vale solo il provider che hai scelto per questo utilizzo: senza di esso mostra **Nessun provider**, anche se altri provider sono attivi.
@@ -79,4 +80,4 @@ Sotto **Amministrazione › Impostazioni**, categoria **IA**, **Giorni di conser
 
 ## Diritti
 
-L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token, i costi e i prezzi con il ricarico. Solo le persone con diritti di amministrazione in Odoo inseriscono i prezzi e chiudono i mesi. Un programma che usa l'IA ha bisogno di un client API il cui utente è **atrion Administrator** e può scrivere: con esso pone le sue domande tramite atrion. atrion non consegna e non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, costi, stato, durata e record, mai i testi.
+L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token e i costi. Inseriscono anche i prezzi con il ricarico e chiudono i mesi. Un programma che usa l'IA ha bisogno di un client API il cui utente è **atrion Administrator** e può scrivere: con esso pone le sue domande tramite atrion. atrion non consegna e non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, costi, stato, durata e record, mai i testi.

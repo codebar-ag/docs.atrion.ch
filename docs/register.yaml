@@ -764,3 +764,14 @@
   - atrion_contracts.view_rent_roll_list
   - atrion_contracts.view_rent_roll_wizard_form
   screenshots: assets/screenshots/mieterspiegel
+- funktion: modul.atrion_receivables
+  seite: benutzer/verwaltung/buchhaltung/atrion_receivables
+  modul: atrion_receivables
+- funktion: buchhaltung.eroeffnungssaldi
+  seite: benutzer/verwaltung/buchhaltung/eroeffnungssaldi
+  modul: atrion_receivables
+  sichten:
+  - atrion_receivables.view_opening_balance_list
+  - atrion_receivables.view_opening_balance_wizard_form
+  - atrion_receivables.view_opening_balance_reverse_wizard_form
+  screenshots: assets/screenshots/eroeffnungssaldi

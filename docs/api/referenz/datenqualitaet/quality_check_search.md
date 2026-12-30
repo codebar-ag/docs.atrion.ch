@@ -26,4 +26,4 @@ Sucht Datenprüfungen nach Filter, Freitext und Sortierung. Gibt eine Seite und 
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[code]`, `filter[category]`, `filter[source]`, `filter[enabled]`, `filter[interval]`, `filter[last_run_at]`, `filter[last_error]`, `filter[run_requested]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[code]`, `filter[category]`, `filter[source]`, `filter[enabled]`, `filter[interval]`, `filter[last_run_at][is_null]`, `filter[last_run_at][<]`, `filter[last_run_at][>=]`, `filter[last_error][is_null]`, `filter[run_requested]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

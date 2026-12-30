@@ -8,7 +8,7 @@ description: "atrion API team_restore (POST /teams/{id}/restore): Rétablit une 
 
 `POST /api/atrion/v1/teams/{id}/restore`
 
-Rétablit une équipe archivée : ses membres voient de nouveau les mandats auxquels elle est affectée. Déjà active : rien ne change. Uniquement atrion Administrator.
+Rétablit une équipe archivée : ses membres voient de nouveau les mandats auxquels elle est affectée. Déjà active : rien ne change. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

@@ -27,4 +27,4 @@ Recherche les locataires des baux par filtre, texte libre et tri. Renvoie une pa
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : seulement les locataires de ce jour, p. ex. qui louait l'appartement au 30 juin. |
 
-**Filtres :** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[lease]`, `filter[party]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

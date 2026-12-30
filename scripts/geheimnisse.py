@@ -1,6 +1,6 @@
 """Passwort und Schlüssel der Demodatenbank: Jeder Rechner würfelt eigene, im Repo steht keines.
 
-Sie liegen in .cache/demo-geheimnisse.json (nicht im Repo, nur für dich lesbar). Der gesicherte Stand der
+Sie liegen in .demo/geheimnisse.json (nicht im Repo, nur für dich lesbar; nicht in .cache, das `bauen.py` leert). Der gesicherte Stand der
 Demodatenbank ist damit verschlüsselt: Fehlt die Datei, baut `demo_db.py aufbauen` die Datenbank neu.
 Eine gesetzte Umgebungsvariable mit demselben Namen geht vor.
 """
@@ -10,7 +10,7 @@ import os
 import pathlib
 import secrets
 
-DATEI = pathlib.Path(__file__).resolve().parent.parent / ".cache" / "demo-geheimnisse.json"
+DATEI = pathlib.Path(__file__).resolve().parent.parent / ".demo" / "geheimnisse.json"
 NEU = {
     "ATRION_PASSWORD": lambda: secrets.token_urlsafe(18),
     "ATRION_AI_SECRET_KEY": lambda: base64.urlsafe_b64encode(secrets.token_bytes(32)).decode(),

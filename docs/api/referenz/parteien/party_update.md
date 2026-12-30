@@ -49,6 +49,7 @@ description: "atrion API party_update (PATCH /parties/{id}): Ändert Felder der 
 | `notification_channel` | Wert: Id oder Code (`post`, `email`, `portal`) |  | Wie Briefe und Mitteilungen den Kontakt erreichen. |
 | `phone` | string |  | Haupttelefonnummer des Adresskontakts, als E.164 gespeichert; weitere unter communications. |
 | `po_box` | string |  | Nummer des Postfachs. |
+| `po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
 | `street` | string |  | Strassenname |
 | `street2` | string |  | Strasse2 |
 | `website` | string |  | Hauptwebsite des Adresskontakts; weitere unter communications. |

@@ -8,7 +8,7 @@ description: "atrion API property_reactivate (POST /properties/{id}/reactivate):
 
 `POST /api/atrion/v1/properties/{id}/reactivate`
 
-Annule la fin d'un immeuble non archivé, même une fin à venir : il est en brouillon ou actif comme avant, avec sa propriété, son occupation et ses loyers théoriques, et les baux remis continuent comme avant. Son mandat doit être actif. Uniquement atrion Administrator.
+Annule la fin d'un immeuble non archivé, même une fin à venir : il est en brouillon ou actif comme avant, avec sa propriété, son occupation et ses loyers théoriques, et les baux remis continuent comme avant. Son mandat doit être actif. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

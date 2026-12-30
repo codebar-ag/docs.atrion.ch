@@ -24,6 +24,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 - atrion builds the salutation, for example "Dear Nina", from gender, title and name.
 - You enter **Email**, **Phone** and **Website** directly in the form, further numbers and addresses (invoice, correspondence) in the **Addresses and communication** tab, bank details in the **Bank** tab.
+- If a PO box has no number, tick **PO box without number** and leave **PO box** empty: the address block then says only «PO box», in the language of the contact. If the field holds a number, that number counts. An address with a PO box needs no street.
 - Date of birth, nationality and other personal details are only visible to people with the corresponding right.
 - atrion assigns the contact number (for example K-10028) when saving.
 - If name and town, date of birth or UID match an existing contact, the form warns you and names it, at the top and right where you type the name. If it is the same one, open it instead of creating a second one. If you save anyway, the audit records it.

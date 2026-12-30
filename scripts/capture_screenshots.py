@@ -154,6 +154,9 @@ INHALT = {
     "Police": {"en": "Policy", "fr": "Police", "it": "Polizza"},
     "Anhang": {"en": "Annex", "fr": "Annexe", "it": "Allegato"},
     "KI-Assistent": {"en": "AI assistant", "fr": "Assistant IA", "it": "Assistente IA"},
+    "Ein Saldo stammt aus einer älteren Liste": {
+        "en": "One balance came from an older list", "fr": "Un solde provient d’une liste plus ancienne",
+        "it": "Un saldo proviene da un elenco più vecchio"},
     "Eigener KI-Assistent für Auswertungen.": {
         "en": "Own AI assistant for reports.", "fr": "Assistant IA propre pour les analyses.",
         "it": "Assistente IA proprio per le analisi."},
@@ -178,6 +181,10 @@ BENUTZER = "/odoo/action-base.action_res_users"
 GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]", ".modal-content [name=code] input", "input[name=totp_token]"]
 # Zweite Demoperson für Zwei-Faktor (gleiches Passwort, siehe scripts/seed_docs_db.py)
 JUTTA = os.environ.get("ATRION_LOGIN_2", "jutta.musterfrau@example.ch")
+
+
+# Der Browser spricht nur mit dem Stack auf diesem Rechner, nie mit dem Internet
+NUR_STACK = ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost"]
 
 
 class Aufnahme:
@@ -312,6 +319,12 @@ class Aufnahme:
         ordner.mkdir(parents=True, exist_ok=True)
         datei = ordner / f"{nr:02d}-{name}.png"
         self.pruefen(f"{slug}/{datei.name}")
+        if os.environ.get("TEXTE"):  # was auf dem Bild zu lesen ist, zum Vergleich mit dem Text der Seite
+            texte = pathlib.Path(os.environ["TEXTE"]); texte.mkdir(parents=True, exist_ok=True)
+            (texte / f"{SPRACHE['code']}-{slug}-{datei.stem}.txt").write_text(self.page.evaluate(
+                "() => document.body.innerText + '\\n' + [...document.querySelectorAll('[placeholder],[title],[aria-label],[data-tooltip]')]"
+                ".flatMap(e => ['placeholder', 'title', 'aria-label', 'data-tooltip'].map(n => e.getAttribute(n))).concat([...document.querySelectorAll('input,textarea,select')]"
+                ".map(e => e.tagName === 'SELECT' ? e.selectedOptions[0]?.text : e.value)).filter(Boolean).join('\\n')"), encoding="utf-8")
         # Der Rahmen um den kleinen Pfeil der Suche sieht ohne Menü aus wie ein Fehler
         self.page.evaluate("() => { const e = document.activeElement; if (e && e.matches('.o_searchview_dropdown_toggler:not(.show)')) e.blur() }")
         png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske) if s not in offen],
@@ -607,6 +620,7 @@ def passwort_zuruecksetzen(a):
 
 @seite
 def passwort_aendern(a):
+    a.sitzung = None  # neu anmelden, sonst entfällt die Zugriffskontrolle, wenn eine Seite davor sie bestätigt hat
     p = a.neu()
     a.praeferenzen("Security")
     a.bild("passwort-aendern", 1, "reiter-sicherheit")
@@ -787,7 +801,7 @@ def suchen(a):
     a.liste()
     p.click(".o_searchview_input"); p.keyboard.type("Musterfrau"); a.ruhe(800)
     a.bild("suchen", 1, "suchbegriff")
-    p.keyboard.press("Enter"); a.ruhe(1200)
+    p.keyboard.press("Enter"); p.mouse.move(720, 890); a.ruhe(1200)  # sonst liegt der Stift über dem Suchfeld
     a.bild("suchen", 2, "ergebnis")
 
 
@@ -1921,7 +1935,7 @@ def dokumente_hinzufuegen(a):
 def dokumente_finden(a):
     p = a.neu()
     dokumente_des_objekts(a)
-    if not p.locator(".o_atrion_document").count():
+    if not p.locator(".o_atrion_document", has_text=L("Hausordnung")).count():
         dokumente_hinzufuegen(a)
         a.bilder.pop("dokumente-hinzufuegen", None)
         p = a.page
@@ -2081,6 +2095,7 @@ def fehlende_dokumente(a):
     a.gehe(f"/odoo/atrion-properties/{liegenschaft}", ".o_form_view .o_form_sheet")
     p.locator(".o_notebook .nav-link[name=documents]").click()
     p.locator(".o_atrion_document_gap").first.wait_for(); a.ruhe(1000)
+    p.locator(".o_atrion_document_gap").first.evaluate("z => z.scrollIntoView({block: 'center'})"); a.ruhe(500)
     a.bild("fehlende-dokumente", 2, "reiter")
     p.locator(".o_atrion_document_gap button").first.click(); p.locator(".modal .o_form_view").wait_for(); a.ruhe(1200)
     a.bild("fehlende-dokumente", 3, "anfordern")
@@ -2166,7 +2181,13 @@ def verlauf_ansehen(a):
     p.locator(".o_data_row:has-text('Muster Immobilien AG') td.o_data_cell").nth(1).click()
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     reiter(a, "audit_history"); a.ruhe(1500)
-    p.locator(".o_notebook .tab-pane.active table").last.scroll_into_view_if_needed(); a.ruhe(800)
+    # die Reiter zuoberst, gleich unter den Knöpfen, damit der Reiter und die Spaltentitel auf dem Bild stehen
+    p.locator(".o_notebook .nav-tabs").first.evaluate("""(e) => {
+        let k = e.parentElement;
+        while (k && !(k.scrollHeight > k.clientHeight + 5 && /auto|scroll/.test(getComputedStyle(k).overflowY))) k = k.parentElement;
+        if (k) k.scrollTop += e.getBoundingClientRect().top - 185;
+    }""")
+    p.mouse.move(5, 890); a.ruhe(800)
     a.bild("verlauf-ansehen", 1, "verlauf")
 
 
@@ -2178,6 +2199,7 @@ def firma_oder_person(a):
     p.wait_for_selector(".o_form_view .o_form_sheet"); a.ruhe(1200)
     p.locator(":is(div[name=name], .oe_title) :is(textarea, input)").first.fill("Verein Beispiel")
     p.keyboard.press("Escape"); p.mouse.click(700, 650); a.ruhe(800)
+    p.locator(".o-autocomplete--dropdown-menu").first.wait_for(state="hidden", timeout=20000)
     a.bild("firma-oder-person", 1, "schalter")
     a.verwerfen()
 
@@ -2368,6 +2390,72 @@ def mandatskonten(a):
     a.bild("mandatskonten", 3, "wer-kann-bestaetigen")
 
 
+@seite(slugs=("atrion_kai",))
+def atrion_kai(a):
+    """Kai mit der Wissensdatei der Tests von core (seed_docs_db.py). Gestellt wird keine Frage: Es ginge ein Aufruf hinaus."""
+    p = a.neu()
+    a.gehe("/odoo/kai", ".o_atrion_kai_tag_canton")
+    p.mouse.move(720, 890); a.ruhe(700)
+    a.bild("atrion_kai", 1, "fragen")
+    p.locator(".o_atrion_kai_tag_canton").click(); p.locator(".o_atrion_kai_place_menu").wait_for()
+    p.mouse.move(5, 890); a.ruhe(700)
+    a.bild("atrion_kai", 2, "kanton")
+    a.gehe("/odoo/kai-sources", ".o_atrion_kai_list tbody tr")
+    p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("atrion_kai", 3, "quellen")
+    p.locator(".o_atrion_kai_title button").filter(has_text="Obligationenrecht").first.click()
+    p.locator(".o_atrion_kai_document blockquote, .o_atrion_kai_document dl").first.wait_for(); p.mouse.move(720, 890); a.ruhe(700)
+    a.bild("atrion_kai", 4, "quelle")
+    a.gehe("/odoo/kai-config", ".o_form_view .o_form_sheet")
+    p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("atrion_kai", 5, "konfiguration")
+
+
+@seite
+def eroeffnungssaldi(a):
+    """Die Eröffnungssaldi des Mandats 1001, mit dem Recht «Buchhalter» und nur seiner Firma im Firmenwechsler."""
+    p = a.neu()
+    recht = xmlid_id(a, "account.group_account_user")
+    a.rpc("res.users", "write", [a.rpc("res.users", "search", [[["login", "=", LOGIN]]]), {"group_ids": [[4, recht]]}])
+    saldi = [("101/1", "Lea Muster", "Lea Muster", "1001/1100101", "2090"),
+             ("101/2", "Ruth und Peter Beispiel", "Ruth", "1001/1100102", "1930"),
+             ("101/3", "Nina Mustermieterin", "Nina Mustermieterin", "1001/1100103", "-120.50")]
+    vertraege = [vermietet(a, nummer, wer) for nummer, wer, *_ in saldi]
+    firma = a.rpc("atrion.mandate", "search_read", [[["number", "=", "1001"]], ["company_id"]])[0]["company_id"][0]
+    p.context.add_cookies([{"name": "cids", "value": str(firma), "url": URL}])
+    a.gehe("/odoo/atrion-opening-balances", ".o_action_manager .o_view_controller")
+    dialog, zelle = p.locator(".modal"), lambda feld: p.locator(f".modal .o_selected_row [name={feld}] input").first
+
+    def waehlen(feld, text):
+        zelle(feld).click(); zelle(feld).fill(text)
+        vorschlag = p.locator(".o-autocomplete--dropdown-menu li", has_text=text); vorschlag.first.wait_for(timeout=15000)
+        a.vorschlag_nehmen(vorschlag)
+    p.locator(".o_control_panel button[name], .o_list_buttons button[name]").filter(has_text=T("Enter opening balances", "atrion_receivables")).first.click()
+    dialog.locator("div[name=mandate_id]").wait_for(); a.ruhe(700)
+    a.auswahl("mandate_id", "1001")
+    datum_setzen(a, "date", f"{JAHR}-11-30")
+    for (nummer, _, kontakt, konto, betrag), vertrag in zip(saldi, vertraege):
+        dialog.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); zelle("partner_id").wait_for(); a.ruhe(400)
+        waehlen("partner_id", kontakt)
+        waehlen("property_id", "101")
+        waehlen("lease_id", vertrag["number"])
+        zelle("reference").fill(konto)
+        zelle("amount").fill(betrag); a.ruhe(300)
+    dialog.locator(".modal-title").click(); a.ruhe(700)
+    a.bild("eroeffnungssaldi", 2, "erfassen")
+    dialog.locator("button[name=action_confirm]").click()
+    stornieren = p.locator(".o_form_statusbar button[name=action_atrion_reverse_opening]")
+    stornieren.wait_for(timeout=30000); p.mouse.move(720, 890); a.ruhe(1500)
+    a.bild("eroeffnungssaldi", 3, "buchung")
+    stornieren.click(); dialog.locator("div[name=reason] textarea").wait_for(); a.ruhe(500)
+    dialog.locator("div[name=reason] textarea").fill(L("Ein Saldo stammt aus einer älteren Liste")); a.ruhe(400)
+    a.bild("eroeffnungssaldi", 4, "stornieren")
+    dialog.locator("button[special=cancel]:visible").first.click(); dialog.wait_for(state="detached")
+    a.gehe("/odoo/atrion-opening-balances", ".o_list_view")
+    p.locator(".o_data_row").first.wait_for(); p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("eroeffnungssaldi", 1, "liste")
+
+
 @seite
 def stammdaten_uebersicht(a):
     p = a.neu()
@@ -2441,6 +2529,17 @@ def oauth_client_anlegen(a):
 
 @seite
 def verbundene_apps(a):
+    p = a.neu()
+    # Max Mustermann verbindet die erfundene App «Claude», damit die Liste nicht leer ist. Claude selbst erreicht der Browser
+    # nicht (NUR_STACK): Der Code steht in der Adresse, zu der atrion zurückleitet, und wird hier gegen das Token getauscht
+    client = claude_zustimmung(a)
+    with p.expect_request(lambda r: r.url.startswith("https://claude.ai/")) as zurueck:
+        p.locator("form button.btn-primary").last.click()
+    code = urllib.parse.parse_qs(urllib.parse.urlparse(zurueck.value.url).query)["code"][0]
+    urllib.request.urlopen(urllib.request.Request(URL + "/atrion/oauth/token", method="POST", data=urllib.parse.urlencode({
+        "grant_type": "authorization_code", "client_id": client, "code": code, "resource": URL + "/atrion/mcp",
+        "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
+        "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"}).encode()), timeout=30).close()  # RFC 7636, Anhang B
     p = a.neu()
     schnittstelle(a, "MCP", "atrion_api.menu_atrion_oauth_grants")
     a.bild("verbundene-apps", 1, "liste")
@@ -2566,12 +2665,10 @@ def mcp_protokolle(a):
     protokoll_knopf(a, "MCP", "action_open_calls", "mcp-protokolle", 1, "aufrufe")
 
 
-@seite
-def claude_verbinden(a):
-    """Die Zustimmungsseite, die Claude beim Verbinden öffnet (nur ansehen, nicht zustimmen). Claude
-    registriert sich wie im Alltag selbst (dynamische Registrierung), darum zeigt die Seite den Hinweis
-    «nicht von deiner Administration geprüft»."""
-    p = a.neu()
+def claude_zustimmung(a):
+    """Die Zustimmungsseite öffnen, wie sie Claude beim Verbinden öffnet. Claude registriert sich wie im Alltag selbst
+    (dynamische Registrierung), darum zeigt die Seite den Hinweis «nicht von deiner Administration geprüft»."""
+    p = a.page
     ids = a.rpc("atrion.oauth.client", "search_read",
                 [[["name", "=", "Claude"], ["registration_type", "=", "registered"]]], {"fields": ["client_id"]})
     if not ids:
@@ -2583,9 +2680,16 @@ def claude_verbinden(a):
             ids = [{"client_id": json.load(antwort)["client_id"]}]
     query = urllib.parse.urlencode({
         "response_type": "code", "client_id": ids[0]["client_id"], "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
-        "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoe2OwvFrEMTJguCQaoeKPfXzJ6PZGNwh3nKl4",
+        "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         "code_challenge_method": "S256", "resource": URL + "/atrion/mcp"})
     p.goto(URL + "/atrion/oauth/authorize?" + query); p.wait_for_load_state("networkidle"); a.ruhe(1200)
+    return ids[0]["client_id"]
+
+
+@seite
+def claude_verbinden(a):
+    """Die Zustimmungsseite nur ansehen, nicht zustimmen."""
+    a.neu(); claude_zustimmung(a)
     a.bild("claude-verbinden", 1, "zustimmung")
 
 
@@ -2598,7 +2702,7 @@ def audit(a, *seite):
 
 @seite
 def audit_dashboard(a):
-    a.neu(); audit(a)
+    a.neu(); audit_schreiben(a); audit(a)
     a.bild("audit-dashboard", 1, "dashboard")
 
 
@@ -2792,7 +2896,7 @@ def videos(ziel, gewuenscht, alle, eingebettet=False):
             status[s] = "unverändert"
     ff, fehler, zeilen = ffmpeg(), [], []
     with sync_playwright() as pw:
-        a = Aufnahme(pw.chromium.launch(slow_mo=250), video_dir=ziel / "roh")
+        a = Aufnahme(pw.chromium.launch(slow_mo=250, args=NUR_STACK), video_dir=ziel / "roh")
         a.neu()
         a.sprache_setzen(SPRACHE["odoo"])
         a.page.context.close(); a.page = None
@@ -2865,7 +2969,7 @@ def zusammenfassung(was, status):
 def screenshots(gewuenscht, alle):
     fehler, lock, status = [], lock_lesen(), {}
     with sync_playwright() as pw:
-        a = Aufnahme(pw.chromium.launch())
+        a = Aufnahme(pw.chromium.launch(args=NUR_STACK))
         a.neu()
         a.sprache_setzen(SPRACHE["odoo"])
         a.neu()

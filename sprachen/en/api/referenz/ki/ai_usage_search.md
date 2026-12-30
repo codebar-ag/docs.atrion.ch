@@ -26,4 +26,4 @@ Searches AI usages by filter, free text and sort. Returns one page and a cursor 
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[called_at]`, `filter[use]`, `filter[kind]`, `filter[provider]`, `filter[model]`, `filter[day]`, `filter[cost_state]`, `filter[user]`, `filter[client]`, `filter[source]`, `filter[status]`, `filter[record_model]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[called_at][>=]`, `filter[called_at][<]`, `filter[use]`, `filter[kind]`, `filter[provider]`, `filter[model]`, `filter[day][>=]`, `filter[day][<]`, `filter[cost_state]`, `filter[user]`, `filter[client]`, `filter[source]`, `filter[status]`, `filter[record_model]`. Operators as `filter[field][operator]`, several values separated by commas.

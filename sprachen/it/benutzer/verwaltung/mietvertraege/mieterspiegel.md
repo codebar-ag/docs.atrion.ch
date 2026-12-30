@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Gli oggetti sfitti indicano il motivo se dice più di «Sfitto», per esempio «Ristrutturazione».
+1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Con l'icona a destra nell'intestazione dell'elenco mostri il **Motivo dello sfitto**: compare per gli oggetti sfitti se dice più di «Sfitto», per esempio «Ristrutturazione».
 
     ![Specchietto locativo di un immobile](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
@@ -26,7 +26,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Note
 
-- Un oggetto in cui abita il proprietario ha lo stato **Abitato dal proprietario** e non conta come sfitto.
+- Un oggetto in cui abita il proprietario ha lo stato **Abitato dal proprietario** e non conta come sfitto. Lo stesso vale per **Uso proprio**: il proprietario usa l'oggetto senza abitarci. Un filtro con lo stesso nome trova ciascuno dei due.
 - Se consegni la gestione di un immobile, l'oggetto resta affittato fino all'ultimo giorno, senza disdetta. Dopo non conta come sfitto, perché non lo gestisci più.
 - L'icona a destra nell'intestazione dell'elenco mostra la superficie, la differenza dalla [pigione teorica](../bestand/soll-mietzins.md), il prezzo al m² e anno e il tasso di riferimento. Il filtro **Sotto la pigione teorica** mostra dove chiedi meno.
 - Per Excel seleziona le righe e poi **Azioni › Esporta**.

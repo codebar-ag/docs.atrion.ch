@@ -8,12 +8,12 @@ description: "atrion API ai_price_delete_mistake (POST /ai_prices/{id}/delete_mi
 
 `POST /api/atrion/v1/ai_prices/{id}/delete_mistake`
 
-Elimina definitivamente un prezzo registrato per errore: solo finché nessuna chiamata è stata calcolata con esso. Uno utilizzato si archivia nella sua scheda. Solo un amministratore di sistema.
+Elimina definitivamente un prezzo registrato per errore: solo finché nessuna chiamata è stata calcolata con esso. Uno utilizzato si archivia nella sua scheda. Solo atrion Administrator.
 
 | Proprietà | Valore |
 |---|---|
 | Strumento MCP | `ai_price_delete_mistake` |
-| Diritto | base.group_system |
+| Diritto | atrion Administrator |
 | Tipo | scrittura |
 | Operazione | `ai_price.delete_mistake` versione 1 |
 

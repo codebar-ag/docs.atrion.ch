@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.1
-quelle: 4373e9af
+quelle: f191fce9
 description: "The atrion API app: connect programs over REST and AI assistants such as Claude or ChatGPT over MCP to atrion securely."
 ---
 
@@ -43,7 +43,7 @@ The app is part of every atrion installation, you do not install it separately. 
 
 Technical details are in the [API documentation](grundlagen.md) and the [MCP documentation](../mcp/mcp-server.md).
 
-**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, records for every record where it comes from, and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). A dry run of the importer is a single event in the audit, not thousands of changes. The importer only creates and changes no existing record. There is one import per instance: atrion refuses a second one. A run that stops is not continued; the instance is set up anew and the import starts again. A run cannot be undone through the interface. The importer never confirms bank accounts: a person does that afterwards, see [Confirming the bank accounts of the mandates](../benutzer/datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates).
+**Import from a legacy system.** The atrion importer takes over data from a legacy system through an ordinary API client. It may do what the client's user may do: with the **atrion Administrator** role it creates managements and teams, records for every record where it comes from, and takes over mandates in their previous state (create mandates that have already ended, activate, terminate and archive them). Former owners of condominium units come along as history when their first and last day are known. A dry run of the importer is a single event in the audit, not thousands of changes. The importer only creates and changes no existing record. There is one import per instance: atrion refuses a second one. A run that stops is not continued; the instance is set up anew and the import starts again. A run cannot be undone through the interface. The importer never confirms bank accounts: a person does that afterwards, see [Confirming the bank accounts of the mandates](../benutzer/datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates).
 
 ## Settings
 

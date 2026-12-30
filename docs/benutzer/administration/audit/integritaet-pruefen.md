@@ -8,7 +8,7 @@ Nachweisen, dass das Audit-Protokoll seit seiner Aufzeichnung nicht verändert w
 
 ## Wer darf das
 
-Personen mit dem Recht **Audit: Lesen**. Eine Prüfung starten dürfen Personen mit **Audit: Administrieren**. Das Konto der Administration hat beide Rechte von Anfang an.
+Personen mit dem Recht **Audit: Lesend**. Eine Prüfung starten dürfen Personen mit **Audit: Administrieren**. Das Konto der Administration hat beide Rechte von Anfang an.
 
 ## Schritte
 

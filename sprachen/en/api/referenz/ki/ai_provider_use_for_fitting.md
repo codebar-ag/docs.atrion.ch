@@ -12,7 +12,7 @@ Chooses the AI provider for every use without a provider that it can serve. A us
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_use_for_fitting` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.use_for_fitting` version 1 |

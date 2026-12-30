@@ -25,3 +25,4 @@ People with the **atrion User** or **atrion Administrator** role, for the mandat
 - atrion writes the text of the reservation from the difference between effective and possible.
 - You must tell the tenant about a reservation in order to rely on it later.
 - atrion does not calculate a rent adjustment from it yet.
+- What the lease agrees on the index, for example the threshold and the month of adjustment, is at the lease: [index rent and option to extend](mietvertrag-erfassen.md#index-rent-and-option-to-extend).

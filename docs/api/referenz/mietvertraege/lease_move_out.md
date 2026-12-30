@@ -38,7 +38,8 @@ Hält den Auszug aus einem gekündigten Mietvertrag fest: den Tag der Rückgabe 
 | `new_address.country` | Wert: Id oder Code |  | Land: seine Id oder sein ISO-3166-Code, z. B. CH; Standard CH. |
 | `new_address.house_number` | string |  | Hausnummer. |
 | `new_address.house_number_suffix` | string |  | Zusatz, zum Beispiel a. |
-| `new_address.po_box` | string |  | Postfach. |
-| `new_address.street` | string | ja | Strasse. |
+| `new_address.po_box` | string |  | Nummer des Postfachs. |
+| `new_address.po_box_only` | boolean |  | True für ein Postfach ohne Nummer: Im Brief steht nur «Postfach». Mit einer Nummer in po_box zählt diese. |
+| `new_address.street` | string |  | Strasse; sie darf nur bei einem Postfach fehlen. |
 | `new_address.street2` | string |  | Zweite Adresszeile. |
 | `new_address.zip` | string | ja | Postleitzahl. 4 Ziffern in der Schweiz und in Liechtenstein, sonst höchstens 10 Buchstaben und Ziffern, ohne Leerzeichen und Bindestriche gezählt. |

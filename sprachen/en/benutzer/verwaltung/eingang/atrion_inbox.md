@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 4373e9af
+quelle: f191fce9
 description: "atrion Inbox: read incoming documents, recognise them and file them at the right mandate, with clear rules for data protection."
 ---
 

@@ -27,4 +27,4 @@ Searches payments by filter, free text and sort. Returns one page and a cursor f
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `mandate` | query |  | Only the books of the mandate with this id. |
 
-**Filters:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo][ilike]`. Operators as `filter[field][operator]`, several values separated by commas.

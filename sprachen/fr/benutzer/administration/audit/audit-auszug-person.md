@@ -23,4 +23,5 @@ Les personnes ayant le droit **Audit : Lecture**. Le compte d'administration l'a
 ## Remarques
 
 - Chaque extrait créé est lui-même journalisé dans l'audit, avec son motif.
+- Un PDF contient au maximum 10'000 entrées. S'il y en a davantage, atrion ne le crée pas et vous le dit : choisissez CSV ou une période plus courte. Le CSV n'a pas de limite.
 - Sous **Rapports › Liste des ancrages**, vous trouvez les ancrages quotidiens comme preuve pour les réviseurs.

@@ -8,11 +8,11 @@ description: "atrion API ai_provider_set_key (POST /ai_providers/{id}/set_key): 
 
 `POST /api/atrion/v1/ai_providers/{id}/set_key`
 
-Définit ou remplace la clé d'un fournisseur d'IA et vérifie aussitôt le fournisseur. La clé est enregistrée chiffrée et n'est plus jamais affichée. Uniquement atrion Administrator.
+Définit ou remplace la clé d'un fournisseur d'IA et vérifie aussitôt le fournisseur. La clé est enregistrée chiffrée et n'est plus jamais affichée. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_set_key` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.set_key` version 1 |

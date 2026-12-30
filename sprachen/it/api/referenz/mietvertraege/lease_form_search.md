@@ -26,4 +26,4 @@ Cerca i moduli cantonali per la pigione iniziale per filtro, testo libero e ordi
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
-**Filtri:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[language]`, `filter[date_start]`, `filter[date_end]`, `filter[delivery]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[code]`, `filter[name]`, `filter[canton]`, `filter[active]`, `filter[language]`, `filter[date_start]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[delivery]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

@@ -12,7 +12,7 @@ Entfernt den Schlüssel eines KI-Providers; Verwendungen, die ihn brauchen, sind
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_clear_key` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.clear_key` Version 1 |

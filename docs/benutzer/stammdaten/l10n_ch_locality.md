@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Ortschaften und Gemeinden: amtliche Postleitzahlen, Gemeinden, Bezirke, Kantone und Strassen der Schweiz in atrion, laufend aktualisiert."
 ---
 
@@ -45,7 +45,7 @@ Die App **Schweizer Register** auf dem Startbildschirm sehen nur Administratoren
 
 Jeden Kanton gibt es genau einmal. Sein Name erscheint in der Sprache der Person, die gerade arbeitet, und die Suche findet ihn in jeder Sprache, zum Beispiel mit «Genève» oder «Genf».
 
-Die Verzeichnisse sind nur zum Lesen da: Ändern kann sie nur die Aktualisierung. Verschwundene Einträge werden archiviert, nie gelöscht, damit alte Adressen ihren Bezug behalten. Einzig Strassen und Hausnummern der Post löscht atrion, und erst, wenn sie in zwei Dateien hintereinander fehlen. Angebundene Programme und KI-Assistenten lesen Postleitzahlen und Gemeinden über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md).
+Die Verzeichnisse sind nur zum Lesen da: Ändern kann sie nur die Aktualisierung. Verschwundene Einträge werden archiviert, nie gelöscht, damit alte Adressen ihren Bezug behalten. Eine Gemeinde zeigt darum auch ihre archivierten Ortschaften und unter **Vorgänger** die Gemeinden, die in ihr aufgegangen sind. Einzig Strassen und Hausnummern der Post löscht atrion, und erst, wenn sie in zwei Dateien hintereinander fehlen. Angebundene Programme und KI-Assistenten lesen Postleitzahlen und Gemeinden über die [atrion API](../../api/referenz/stammdaten/index.md) und die [MCP-Werkzeuge](../../mcp/werkzeuge/stammdaten.md).
 
 ## Einstellungen
 

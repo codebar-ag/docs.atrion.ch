@@ -27,4 +27,4 @@ Recherche les documents par filtre, texte libre et tri. Renvoie une page et un c
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `record` | requête |  | Seulement les documents de cet enregistrement et de ce qui en dépend, p. ex. d'un immeuble avec ses objets. |
 
-**Filtres :** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until]`, `filter[sender]`, `filter[retain_until]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[reference]`, `filter[name]`, `filter[type]`, `filter[origin]`, `filter[signed]`, `filter[date]`, `filter[valid_until][is_null]`, `filter[valid_until][<]`, `filter[valid_until][<=]`, `filter[valid_until][>]`, `filter[valid_until][>=]`, `filter[sender]`, `filter[retain_until][is_null]`, `filter[retain_until][<]`, `filter[retain_until][>=]`, `filter[active]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

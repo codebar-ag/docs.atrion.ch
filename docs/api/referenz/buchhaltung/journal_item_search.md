@@ -27,4 +27,4 @@ Sucht Buchungszeilen nach Filter, Freitext und Sortierung. Gibt eine Seite und e
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 | `mandate` | Abfrage |  | Nur die Buchhaltung des Mandats mit dieser Id. |
 
-**Filter:** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label][ilike]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`, `filter[property]`, `filter[lease]`, `filter[unit_ownership]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

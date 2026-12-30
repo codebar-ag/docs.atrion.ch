@@ -8,11 +8,11 @@ description: "atrion API ai_provider_clear_key (POST /ai_providers/{id}/clear_ke
 
 `POST /api/atrion/v1/ai_providers/{id}/clear_key`
 
-Supprime la clé d'un fournisseur d'IA ; les utilisations qui en ont besoin ne sont plus prêtes. Uniquement atrion Administrator.
+Supprime la clé d'un fournisseur d'IA ; les utilisations qui en ont besoin ne sont plus prêtes. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_clear_key` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.clear_key` version 1 |

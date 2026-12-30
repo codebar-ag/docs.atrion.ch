@@ -26,4 +26,4 @@ Searches lease deposits by filter, free text and sort. Returns one page and a cu
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[lease]`, `filter[property]`, `filter[mandate]`, `filter[type]`, `filter[amount_agreed]`, `filter[date_paid]`, `filter[institution]`, `filter[date_released]`, `filter[state]`, `filter[outstanding]`, `filter[to_release]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[lease]`, `filter[property]`, `filter[mandate]`, `filter[type]`, `filter[amount_agreed]`, `filter[date_paid][is_null]`, `filter[date_paid][<=]`, `filter[date_paid][>=]`, `filter[institution]`, `filter[date_released][is_null]`, `filter[date_released][<=]`, `filter[date_released][>=]`, `filter[state]`, `filter[outstanding]`, `filter[to_release]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operators as `filter[field][operator]`, several values separated by commas.

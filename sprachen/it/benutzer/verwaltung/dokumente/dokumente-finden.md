@@ -26,5 +26,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Un mandato mostra anche i documenti dei suoi immobili, un immobile quelli dei suoi edifici e oggetti.
 - Nella scheda limiti l'elenco con **Tutti**, **Aggiunto** e **Generato**.
 - I tasti freccia portano al documento successivo, Esc chiude la vista.
-- atrion legge il testo di un nuovo documento in background; la ricerca lo trova dopo qualche minuto. Se il testo manca del tutto o in parte, la vista ne indica il motivo e **Rileggi il testo** lo fa leggere ancora una volta. La ricerca trova scansioni e foto archiviate solo se il loro riconoscimento è attivo sotto [Impostazioni](../atrion_settings.md).
+- atrion legge il testo di un nuovo documento in background; la ricerca lo trova dopo qualche minuto. Se il testo manca del tutto o in parte, la vista ne indica il motivo e **Rileggi il testo** lo fa leggere ancora una volta. I file Word, Excel e altri file d'ufficio la cui lettura ha richiesto troppo tempo all'archiviazione vengono riletti più tardi da soli, al massimo tre volte. La ricerca trova scansioni e foto archiviate solo se il loro riconoscimento è attivo sotto [Impostazioni](../atrion_settings.md).
 - Tramite l'interfaccia: `document_search`, `document_read` e `document_download`.

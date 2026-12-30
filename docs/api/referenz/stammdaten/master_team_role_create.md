@@ -12,7 +12,7 @@ Legt eine Rolle im Team an. Mit dry_run wird nur geprüft, und alle Fehler komme
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | nur REST |
+| MCP-Werkzeug | `master_team_role_create` |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `master_team_role.create` Version 1 |

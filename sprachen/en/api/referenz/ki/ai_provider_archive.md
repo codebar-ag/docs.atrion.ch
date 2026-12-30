@@ -12,7 +12,7 @@ Archives an AI provider. It stays stored and can be restored in atrion; nothing 
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_archive` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.archive` version 1 |

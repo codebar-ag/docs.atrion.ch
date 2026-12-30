@@ -8,7 +8,7 @@ description: "atrion API unit_archive (POST /units/{id}/archive): Archive un obj
 
 `POST /api/atrion/v1/units/{id}/archive`
 
-Archive un objet avec son dernier jour et un motif : son occupation se termine ce jour-là et son statut est terminé. Rien n'est supprimé. Uniquement atrion Administrator.
+Archive un objet avec son dernier jour et un motif : son occupation se termine ce jour-là et son statut est terminé. Rien n'est supprimé. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

@@ -27,5 +27,5 @@ Everyone with two-factor authentication switched on.
 ## Notes
 
 - The code changes every 30 seconds. If it is about to expire, wait for the next one.
-- With the tick box **Don't ask again on this device**, atrion stops asking for the code on this device for a while.
+- With the tick box **Remember this device**, atrion stops asking for the code on this device for a while.
 - Lost your phone? Your administration can switch two-factor authentication off for you.

@@ -1,7 +1,7 @@
 ---
 modul: atrion_api
 version: 20.0.2.0.1
-quelle: 4373e9af
+quelle: f191fce9
 description: "L'app atrion API: collegare in modo sicuro ad atrion programmi tramite REST e assistenti di IA come Claude o ChatGPT tramite MCP."
 ---
 
@@ -43,7 +43,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. S
 
 I dettagli tecnici sono nella [documentazione dell'API](grundlagen.md) e nella [documentazione MCP](../mcp/mcp-server.md).
 
-**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). Un'esecuzione di prova dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. L'importatore crea soltanto e non modifica alcun record esistente. C'è una sola importazione per istanza: atrion ne rifiuta una seconda. Un'esecuzione interrotta non viene proseguita; l'istanza viene reinstallata e l'importazione ricomincia. Un'esecuzione non si può annullare tramite l'interfaccia. L'importatore non conferma mai conti bancari: lo fa poi una persona, vedi [Confermare i conti bancari dei mandati](../benutzer/datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati).
+**Importazione da un sistema precedente.** L'importatore di atrion riprende i dati da un sistema precedente tramite un normale client API. Può fare ciò che può fare l'utente del client: con il ruolo **atrion Administrator** crea amministrazioni e team, annota per ogni record la sua provenienza e riprende i mandati nel loro stato precedente (creare mandati già conclusi, attivarli, disdirli e archiviarli). I precedenti proprietari di oggetti in proprietà per piani sono ripresi come cronologia se il primo e l'ultimo giorno sono noti. Un'esecuzione di prova dell'importatore compare nell'audit come un unico evento, non come migliaia di modifiche. L'importatore crea soltanto e non modifica alcun record esistente. C'è una sola importazione per istanza: atrion ne rifiuta una seconda. Un'esecuzione interrotta non viene proseguita; l'istanza viene reinstallata e l'importazione ricomincia. Un'esecuzione non si può annullare tramite l'interfaccia. L'importatore non conferma mai conti bancari: lo fa poi una persona, vedi [Confermare i conti bancari dei mandati](../benutzer/datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati).
 
 ## Impostazioni
 

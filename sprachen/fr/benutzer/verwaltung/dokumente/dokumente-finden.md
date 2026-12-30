@@ -26,5 +26,5 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Un mandat montre aussi les documents de ses immeubles, un immeuble ceux de ses bâtiments et de ses objets.
 - Dans l’onglet, vous limitez la liste avec **Tous**, **Ajouté** et **Généré**.
 - Les touches fléchées mènent au document suivant, Échap ferme la vue.
-- atrion lit le texte d’un nouveau document en arrière-plan ; la recherche le trouve après quelques minutes. Si le texte manque en tout ou en partie, la vue indique le motif, et **Relire le texte** le fait lire encore une fois. La recherche ne trouve les scans et les photos classés que si leur reconnaissance est activée sous [Paramètres](../atrion_settings.md).
+- atrion lit le texte d’un nouveau document en arrière-plan ; la recherche le trouve après quelques minutes. Si le texte manque en tout ou en partie, la vue indique le motif, et **Relire le texte** le fait lire encore une fois. Les fichiers Word, Excel et autres fichiers bureautiques dont la lecture a pris trop de temps lors du classement sont relus plus tard automatiquement, trois fois au plus. La recherche ne trouve les scans et les photos classés que si leur reconnaissance est activée sous [Paramètres](../atrion_settings.md).
 - Par l’interface : `document_search`, `document_read` et `document_download`.

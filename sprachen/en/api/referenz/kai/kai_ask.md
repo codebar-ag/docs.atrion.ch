@@ -8,7 +8,7 @@ description: "atrion API kai_ask (POST /op/kai.ask): Asks Kai, the expert for Sw
 
 `POST /api/atrion/v1/op/kai.ask`
 
-Asks Kai, the expert for Swiss real estate management. It answers from its knowledge, the data of atrion the person sees and the internet, and names the source of every statement. The question goes to the AI provider of Kai; the person who asked and the audit log keep it. To answer yourself from the passages, use kai.search.
+Asks Kai, the expert for Swiss real estate management. It answers from its knowledge, the data of atrion the person sees, the house knowledge of the person's management units, the documentation of atrion and the internet, and names the source of every statement and the canton of a cantonal rule. The question goes to the AI provider of Kai; the person who asked and the audit log keep it. Once a conversation read documents, e-mails or other texts from outside, Kai no longer searches the internet for questions of a program. To answer yourself from the passages, use kai.search.
 
 | Property | Value |
 |---|---|
@@ -27,5 +27,12 @@ Asks Kai, the expert for Swiss real estate management. It answers from its knowl
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `about` | object |  | The record a new conversation is about: Kai reads it for every question, and the canton of its property counts. |
+| `about.id` | uuid | yes | Id of the record. |
+| `about.resource` | string: `lease`, `unit`, `property`, `contact` | yes | What the record is. |
+| `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Whose cantonal rules count, for this conversation from now on. By default the canton of the property in about, else the one under Kai › Configuration. The canton of a property the question is about always counts before it. |
 | `conversation` | uuid |  | Conversation this question follows on. |
+| `country` | string: `CH` |  | Whose law counts. Without canton: all of the country, so Kai answers by federal law and says where it depends on the canton. |
+| `municipality` | string: `2881`, `2821`, `2763`, `2882`, `2846`, `2886`, `2887`, `2828`, `2889`, `2829`, `2891`, `2892`, `2831`, `2858`, `2859`, `2861`, `2863`, `2834`, `2869` |  | BFS number of the municipality whose rules count, for this conversation from now on. The municipality of a property the question is about counts before it, one the question names is added. Without any no rule of a municipality counts. |
 | `text` | string | yes | The question. |
+| `wait` | boolean |  | True: the answer comes with this call, after up to two minutes. False: the call returns at once with the state waiting; read the answer with kai.conversation. |

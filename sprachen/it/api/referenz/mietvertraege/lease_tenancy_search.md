@@ -27,4 +27,4 @@ Cerca i conduttori dei contratti per filtro, testo libero e ordinamento. Restitu
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `at` | query |  | Giorno di riferimento: solo i conduttori di quel giorno, per es. chi locava l'appartamento il 30 giugno. |
 
-**Filtri:** `filter[lease]`, `filter[party]`, `filter[date_start]`, `filter[date_end]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[lease]`, `filter[party]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

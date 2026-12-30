@@ -28,7 +28,7 @@ Corrects a rent captured wrongly or still provisional. For a new rent from a day
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `ancillary_costs` | List of object |  | The complete list of ancillary costs the lease names, each one once. Only these can be charged. |
+| `ancillary_costs` | List of object |  | The complete list of ancillary costs the lease names, each one once. Only these can be charged. Where the lease has one flat rate for everything and names nothing, all_costs with flat_rate stands for it. |
 | `components` | List of object |  | The complete list of components, each one once. |
 | `correction_note` | string | yes | Why it is corrected. |
 | `cost_date` | date or null |  | Cost level: up to this day the rent covers higher costs. Left out for the first rent: the one of the day of the lease; for a later rent: that of the rent before. Never proposed for an imported rent. |

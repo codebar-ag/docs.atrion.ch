@@ -8,7 +8,7 @@ description: "atrion API party_delete_mistake (POST /parties/{id}/delete_mistake
 
 `POST /api/atrion/v1/parties/{id}/delete_mistake`
 
-Supprime définitivement une partie saisie par erreur : seulement tant qu'aucun mandat, bail, garantie de loyer ou immeuble n'y renvoie, avec ses affiliations et l'adresse d'une communauté. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement une partie saisie par erreur : seulement tant qu'aucun mandat, bail, garantie de loyer ou immeuble n'y renvoie, avec ses affiliations et l'adresse d'une communauté. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

@@ -49,6 +49,7 @@ Modifie des champs de la partie. Les champs omis restent inchangés.
 | `notification_channel` | Valeur : id ou code (`post`, `email`, `portal`) |  | Comment les lettres et les communications parviennent au contact. |
 | `phone` | string |  | Numéro de téléphone principal du contact d'adresse, enregistré en E.164 ; les autres dans communications. |
 | `po_box` | string |  | Numéro de la case postale. |
+| `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `street` | string |  | Nom de rue |
 | `street2` | string |  | Rue 2 |
 | `website` | string |  | Site web principal du contact d'adresse ; les autres dans communications. |

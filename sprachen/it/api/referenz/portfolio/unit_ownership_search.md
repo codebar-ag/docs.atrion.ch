@@ -27,4 +27,4 @@ Cerca i proprietari degli oggetti per filtro, testo libero e ordinamento. Restit
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `at` | query |  | Data di riferimento: solo la proprietà in quel giorno, p. es. a chi apparteneva l'oggetto il 31 dicembre. |
 
-**Filtri:** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

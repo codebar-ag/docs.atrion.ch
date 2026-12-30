@@ -32,6 +32,6 @@ Der Mieterspiegel an einem Stichtag: jedes Objekt mit Mietpartei, Mietzinsen, Di
 | `limit` | integer |  | Einträge je Seite, höchstens 200. |
 | `mandate` | uuid |  | Nur die Objekte dieses Mandats. |
 | `property` | uuid |  | Nur die Objekte dieser Liegenschaft. |
-| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Nur Objekte mit diesem Status am Stichtag. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied`, `own_use` |  | Nur Objekte mit diesem Status am Stichtag. |
 | `text` | string |  | Nur Objekte, deren Nummer oder Mietpartei dies enthält, z. B. 12/101. |
 | `unit` | uuid |  | Nur dieses Objekt. |

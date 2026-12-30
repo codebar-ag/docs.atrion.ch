@@ -28,7 +28,7 @@ Crea una pigione. Con dry_run verifica soltanto e restituisce tutti gli errori.
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `ancillary_costs` | Elenco di object |  | L'elenco completo delle spese accessorie indicate nel contratto, ciascuna una volta. Solo queste possono essere addebitate. |
+| `ancillary_costs` | Elenco di object |  | L'elenco completo delle spese accessorie indicate nel contratto, ciascuna una volta. Solo queste possono essere addebitate. Se il contratto ha un forfait per tutto e non nomina nulla, vale all_costs con flat_rate. |
 | `components` | Elenco di object |  | L'elenco completo delle componenti, ognuna una volta. |
 | `cost_date` | date |  | Livello dei costi: fino a questo giorno la pigione copre l'aumento dei costi. Se omesso, per la prima pigione: quello del giorno del contratto; per una pigione successiva: quello della pigione precedente. Mai proposto per una pigione importata. |
 | `cost_date_possible` | date |  | Livello dei costi che sarebbe possibile, se diverso. |

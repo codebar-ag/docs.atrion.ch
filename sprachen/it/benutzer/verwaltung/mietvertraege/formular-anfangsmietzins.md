@@ -37,6 +37,7 @@ I moduli li compilano le persone con il ruolo **atrion User** o **atrion Adminis
 
 - Il giorno della firma determina se il modulo è obbligatorio e quale versione vale.
 - Se dopo la compilazione cambia qualcosa che figura sul modulo, questo è **Superato**: l'inizio, l'oggetto, i conduttori, la pigione precedente o nuova o le tue indicazioni come il motivo. Compilalo di nuovo prima di consegnarlo. Il nuovo indirizzo di una persona non conta.
+- Come locatore il modulo indica chi possiede l'immobile il giorno della compilazione. Se la proprietà cambia prima della consegna, compilalo di nuovo; per questo motivo non risulta **Superato**.
 - Se più tardi archivi un altro modulo, devi consegnare anche quello e inserire il giorno.
 - L'obbligo per Cantone, distretto e Comune si trova sotto **Dati di base › Patrimonio immobiliare › Obbligo del modulo per la pigione iniziale**. Non lo gestisci tu.
 - Controlla il modulo compilato prima di firmarlo.

@@ -35,5 +35,6 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 - Qui répond en tant que locataire ne peut pas aussi se porter caution.
 - Vous corrigez le montant, les dates ou le motif d'un cautionnement avec **Corriger** dans sa ligne et une note.
 - Si le locataire du bail principal change, les baux liés suivent. Si vous en retirez un de la liste, il garde son locataire et n'est plus lié.
+- Un [rabais personnel](mietzins.md#remarques) ne vaut que pour le locataire précédent. Lors du changement, atrion saisit un loyer sans lui dès ce jour.
 - Les lettres et les factures vont à l'adresse du locataire. Sous **Lettres à** et **Factures à**, vous choisissez à la place l'objet ou un contact.
 - Par l'interface : `lease_change_tenant`, `lease_guarantee_create` et `lease_guarantee_end`.

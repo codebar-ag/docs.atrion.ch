@@ -12,7 +12,7 @@ Sets or replaces the key of an AI provider and checks the provider right away. T
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_set_key` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.set_key` version 1 |

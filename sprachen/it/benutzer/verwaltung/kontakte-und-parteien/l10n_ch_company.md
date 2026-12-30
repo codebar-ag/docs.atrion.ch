@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_company
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Dati aziendali svizzeri: IDI con cifra di controllo, numero di registro di commercio e forme giuridiche ufficiali."
 ---
 

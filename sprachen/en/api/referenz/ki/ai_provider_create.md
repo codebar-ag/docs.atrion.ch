@@ -12,7 +12,7 @@ Creates an AI provider. With dry_run it only checks and returns all errors.
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_create` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.create` version 1 |

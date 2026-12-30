@@ -27,5 +27,5 @@ Tutte le persone con l'autenticazione a due fattori attiva.
 ## Note
 
 - Il codice cambia ogni 30 secondi. Se sta per scadere, attendi il successivo.
-- Con la casella **Non chiedere di nuovo su questo dispositivo** atrion per un certo tempo non chiede più il codice su questo dispositivo.
+- Con la casella **Ricorda questo dispositivo** atrion per un certo tempo non chiede più il codice su questo dispositivo.
 - Telefono perso? La tua amministrazione può disattivare per te l'autenticazione a due fattori.

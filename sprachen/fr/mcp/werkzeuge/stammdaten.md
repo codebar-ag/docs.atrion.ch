@@ -13,6 +13,12 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 | `bank_search` | lecture | atrion User | Recherche les banques du répertoire des banques par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
 | `document_type_read` | lecture | atrion User | Lit un type de document par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/document_type_read.md)) |
 | `document_type_search` | lecture | atrion User | Recherche les types de documents par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/document_type_search.md)) |
+| `house_knowledge_archive` | écriture | atrion Administrator | Archive un texte des règles internes. ([REST](../../api/referenz/stammdaten/house_knowledge_archive.md)) |
+| `house_knowledge_create` | écriture | atrion Administrator | Crée un texte des règles internes. ([REST](../../api/referenz/stammdaten/house_knowledge_create.md)) |
+| `house_knowledge_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un texte des règles internes saisi par erreur : rien n'y renvoie ; les réponses déjà données gardent leur courte citation. ([REST](../../api/referenz/stammdaten/house_knowledge_delete_mistake.md)) |
+| `house_knowledge_read` | lecture | atrion Administrator | Lit un texte des règles internes par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/house_knowledge_read.md)) |
+| `house_knowledge_search` | lecture | atrion Administrator | Recherche les textes des règles internes par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/house_knowledge_search.md)) |
+| `house_knowledge_update` | écriture | atrion Administrator | Modifie des champs du texte des règles internes. ([REST](../../api/referenz/stammdaten/house_knowledge_update.md)) |
 | `mandate_bank_account_confirm` | écriture | account.group_validate_bank_account | Confirme comme authentique un compte d'un mandat, afin qu'Odoo comptabilise des factures avec ce compte : comparez d'abord l'IBAN avec un document de la banque et indiquez celui que vous avez comparé. ([REST](../../api/referenz/stammdaten/mandate_bank_account_confirm.md)) |
 | `mandate_bank_account_read` | lecture | atrion User | Lit un compte bancaire d'un mandat par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/mandate_bank_account_read.md)) |
 | `mandate_bank_account_search` | lecture | atrion User | Recherche les comptes bancaires des mandats par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/mandate_bank_account_search.md)) |
@@ -27,6 +33,11 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 | `master_industry_read` | lecture | atrion User | Lit une branche ou profession par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | lecture | atrion User | Recherche les branches et professions par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | écriture | atrion Administrator | Modifie des champs de la branche ou profession. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_team_role_archive` | écriture | atrion Administrator | Archive un rôle dans une équipe. ([REST](../../api/referenz/stammdaten/master_team_role_archive.md)) |
+| `master_team_role_create` | écriture | atrion Administrator | Crée un rôle dans une équipe. ([REST](../../api/referenz/stammdaten/master_team_role_create.md)) |
+| `master_team_role_read` | lecture | atrion User | Lit un rôle dans une équipe par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/master_team_role_read.md)) |
+| `master_team_role_search` | lecture | atrion User | Recherche les rôles dans une équipe par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/master_team_role_search.md)) |
+| `master_team_role_update` | écriture | atrion Administrator | Modifie des champs d'un rôle dans une équipe. ([REST](../../api/referenz/stammdaten/master_team_role_update.md)) |
 | `municipality_read` | lecture | atrion User | Lit une commune par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
 | `municipality_search` | lecture | atrion User | Recherche les communes par filtre, texte libre et tri. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
 | `postal_code_read` | lecture | atrion User | Lit un numéro postal par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |

@@ -13,6 +13,12 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `bank_search` | reading | atrion User | Searches banks by filter, free text and sort. ([REST](../../api/referenz/stammdaten/bank_search.md)) |
 | `document_type_read` | reading | atrion User | Reads one document type by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/document_type_read.md)) |
 | `document_type_search` | reading | atrion User | Searches document types by filter, free text and sort. ([REST](../../api/referenz/stammdaten/document_type_search.md)) |
+| `house_knowledge_archive` | writing | atrion Administrator | Archives a text of the house knowledge. ([REST](../../api/referenz/stammdaten/house_knowledge_archive.md)) |
+| `house_knowledge_create` | writing | atrion Administrator | Creates a text of the house knowledge. ([REST](../../api/referenz/stammdaten/house_knowledge_create.md)) |
+| `house_knowledge_delete_mistake` | writing | atrion Administrator | Deletes a text of the house knowledge captured by mistake, for good: nothing refers to it; answers given before keep their short quote. ([REST](../../api/referenz/stammdaten/house_knowledge_delete_mistake.md)) |
+| `house_knowledge_read` | reading | atrion Administrator | Reads one text of the house knowledge by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/house_knowledge_read.md)) |
+| `house_knowledge_search` | reading | atrion Administrator | Searches house knowledge by filter, free text and sort. ([REST](../../api/referenz/stammdaten/house_knowledge_search.md)) |
+| `house_knowledge_update` | writing | atrion Administrator | Changes fields of a text of the house knowledge. ([REST](../../api/referenz/stammdaten/house_knowledge_update.md)) |
 | `mandate_bank_account_confirm` | writing | account.group_validate_bank_account | Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared. ([REST](../../api/referenz/stammdaten/mandate_bank_account_confirm.md)) |
 | `mandate_bank_account_read` | reading | atrion User | Reads one bank account of a mandate by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/mandate_bank_account_read.md)) |
 | `mandate_bank_account_search` | reading | atrion User | Searches mandate bank accounts by filter, free text and sort. ([REST](../../api/referenz/stammdaten/mandate_bank_account_search.md)) |
@@ -27,6 +33,11 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `master_industry_read` | reading | atrion User | Reads one industry or occupation by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_industry_read.md)) |
 | `master_industry_search` | reading | atrion User | Searches master industries by filter, free text and sort. ([REST](../../api/referenz/stammdaten/master_industry_search.md)) |
 | `master_industry_update` | writing | atrion Administrator | Changes fields of an industry or occupation. ([REST](../../api/referenz/stammdaten/master_industry_update.md)) |
+| `master_team_role_archive` | writing | atrion Administrator | Archives a role in a team. ([REST](../../api/referenz/stammdaten/master_team_role_archive.md)) |
+| `master_team_role_create` | writing | atrion Administrator | Creates a role in a team. ([REST](../../api/referenz/stammdaten/master_team_role_create.md)) |
+| `master_team_role_read` | reading | atrion User | Reads one role in a team by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/master_team_role_read.md)) |
+| `master_team_role_search` | reading | atrion User | Searches master team roles by filter, free text and sort. ([REST](../../api/referenz/stammdaten/master_team_role_search.md)) |
+| `master_team_role_update` | writing | atrion Administrator | Changes fields of a role in a team. ([REST](../../api/referenz/stammdaten/master_team_role_update.md)) |
 | `municipality_read` | reading | atrion User | Reads one municipality by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/municipality_read.md)) |
 | `municipality_search` | reading | atrion User | Searches municipalities by filter, free text and sort. ([REST](../../api/referenz/stammdaten/municipality_search.md)) |
 | `postal_code_read` | reading | atrion User | Reads one postal code by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/postal_code_read.md)) |

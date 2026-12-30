@@ -25,3 +25,4 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 - Dalla differenza tra effettivo e possibile atrion scrive il testo della riserva.
 - Devi comunicare la riserva al conduttore per poterla far valere in seguito.
 - atrion non ne calcola ancora un adeguamento della pigione.
+- Ciò che il contratto prevede sull'indice, ad esempio soglia e mese dell'adeguamento, si trova nel contratto: [pigione indicizzata e opzione di proroga](mietvertrag-erfassen.md#pigione-indicizzata-e-opzione-di-proroga).

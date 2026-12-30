@@ -22,5 +22,5 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Apri un collegamento e revocalo. Questo termina subito il collegamento e tutti i suoi token.
+- Con **Revoca**, nella riga o nel collegamento aperto, togli l'accesso a un'app. Questo termina subito il collegamento e tutti i suoi token.
 - Un collegamento dura quanto impostato in [Impostazioni MCP](mcp-einstellungen.md). Poi la persona deve dare di nuovo il consenso.

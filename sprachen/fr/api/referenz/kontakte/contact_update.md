@@ -67,6 +67,7 @@ Modifie des champs du contact. Les champs omis restent inchangés.
 | `phone` | string |  | Numéro de téléphone principal, enregistré en E.164 (selon le pays du contact) ; les autres dans communications. |
 | `place_of_origin` | string |  | Pour les citoyens suisses ; plusieurs séparés par des virgules, le canton d'origine se rapporte au premier. |
 | `po_box` | string |  | Numéro de la case postale. |
+| `po_box_only` | boolean |  | True pour une case postale sans numéro : la lettre indique seulement « Case postale ». Avec un numéro dans po_box, c'est lui qui compte. |
 | `residence_permit` | Valeur : id ou code (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Autorisation de séjour |
 | `residence_permit_until` | date |  | Autorisation de séjour valable jusqu'au |
 | `search_key` | string |  | Nom court pour trouver rapidement le contact. |

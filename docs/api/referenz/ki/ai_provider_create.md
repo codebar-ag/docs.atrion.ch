@@ -12,7 +12,7 @@ Legt einen KI-Provider an. Mit dry_run wird nur geprüft, und alle Fehler kommen
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_create` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.create` Version 1 |

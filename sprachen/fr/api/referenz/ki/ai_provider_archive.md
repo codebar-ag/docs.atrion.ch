@@ -12,7 +12,7 @@ Archive un fournisseur d'IA. L'enregistrement reste stocké et peut être restau
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_provider_archive` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_provider.archive` version 1 |

@@ -8,7 +8,7 @@ description: "atrion API lease_guarantee_delete_mistake (POST /lease_guarantees/
 
 `POST /api/atrion/v1/lease_guarantees/{id}/delete_mistake`
 
-Supprime définitivement un cautionnement d'un bail saisi par erreur : rien ne renvoie à un cautionnement. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un cautionnement d'un bail saisi par erreur : rien ne renvoie à un cautionnement. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

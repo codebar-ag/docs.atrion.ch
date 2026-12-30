@@ -22,5 +22,5 @@ People with the **atrion Administrator** role.
 
 ## Notes
 
-- Open a connection and revoke it. This ends the connection and all its tokens immediately.
+- With **Revoke** in the row or in the opened connection you take away an app's access. This ends the connection and all its tokens immediately.
 - A connection lasts as long as set under [MCP settings](mcp-einstellungen.md). Afterwards the person has to consent again.

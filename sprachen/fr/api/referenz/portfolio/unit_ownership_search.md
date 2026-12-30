@@ -27,4 +27,4 @@ Recherche les propriétaires des objets par filtre, texte libre et tri. Renvoie 
 | `cursor` | requête |  | next_cursor de la page précédente, pour obtenir la suivante. |
 | `at` | requête |  | Date de référence : uniquement la propriété à ce jour, p. ex. à qui appartenait l'objet le 31 décembre. |
 
-**Filtres :** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start]`, `filter[date_end]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.
+**Filtres :** `filter[unit]`, `filter[property]`, `filter[party]`, `filter[share_percent]`, `filter[date_start][<=]`, `filter[date_start][>=]`, `filter[date_end][is_null]`, `filter[date_end][<=]`, `filter[date_end][>=]`, `filter[owner_occupied]`, `filter[end_reason]`, `filter[import_source]`, `filter[import_internal_key]`, `filter[import_reference]`. Opérateurs sous la forme `filter[champ][opérateur]`, plusieurs valeurs séparées par des virgules.

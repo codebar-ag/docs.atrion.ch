@@ -27,4 +27,4 @@ Cerca i pagamenti per filtro, testo libero e ordinamento. Restituisce una pagina
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `mandate` | query |  | Solo la contabilità del mandato con questo id. |
 
-**Filtri:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[number]`, `filter[direction]`, `filter[state]`, `filter[date]`, `filter[partner]`, `filter[amount]`, `filter[memo][ilike]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

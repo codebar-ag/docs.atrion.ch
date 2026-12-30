@@ -5,7 +5,7 @@ description: "Complete reference of the atrion REST API: all operations by area,
 
 # API reference
 
-All operations of the REST API, by area. Every operation is also available as an MCP tool with the same name, except the locked master data lists and the batch call.
+All operations of the REST API, by area. Every operation is also available as an MCP tool with the same name, except the locked master data lists, the batch call and everything that changes AI providers, their models and uses.
 
 <div class="atrion-karten" markdown>
 [**Mandates** Create, search and change mandates and take them through their life cycle.](mandate/index.md)

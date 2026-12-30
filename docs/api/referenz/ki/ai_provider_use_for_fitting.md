@@ -12,7 +12,7 @@ Wählt den KI-Provider für jede Verwendung ohne Provider, die er bedienen kann.
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_provider_use_for_fitting` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_provider.use_for_fitting` Version 1 |

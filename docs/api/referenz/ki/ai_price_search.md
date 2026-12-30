@@ -26,4 +26,4 @@ Sucht KI-Preise nach Filter, Freitext und Sortierung. Gibt eine Seite und einen 
 | `limit` | Abfrage |  | Einträge je Seite, höchstens 200. |
 | `cursor` | Abfrage |  | next_cursor der vorigen Seite, um die nächste zu holen. |
 
-**Filter:** `filter[provider]`, `filter[model]`, `filter[date_start]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.
+**Filter:** `filter[provider]`, `filter[model]`, `filter[date_start][>=]`, `filter[date_start][<]`, `filter[active]`. Operatoren als `filter[feld][operator]`, mehrere Werte mit Komma.

@@ -38,7 +38,8 @@ Records the move-out of a terminated lease: the day the unit was returned and th
 | `new_address.country` | Value: id or code |  | Country: its id or ISO 3166 code, e.g. CH; default CH. |
 | `new_address.house_number` | string |  | House number. |
 | `new_address.house_number_suffix` | string |  | Suffix, for example a. |
-| `new_address.po_box` | string |  | PO box. |
-| `new_address.street` | string | yes | Street. |
+| `new_address.po_box` | string |  | Number of the PO box. |
+| `new_address.po_box_only` | boolean |  | True for a PO box without a number: the letter says only «PO box». With a number in po_box that one counts. |
+| `new_address.street` | string |  | Street; it may only be missing with a PO box. |
 | `new_address.street2` | string |  | Second address line. |
 | `new_address.zip` | string | yes | Postcode. 4 digits in Switzerland and Liechtenstein, elsewhere at most 10 letters and digits besides spaces and hyphens. |

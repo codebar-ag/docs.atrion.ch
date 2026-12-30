@@ -26,4 +26,4 @@ Cerca i prezzi dell'IA per filtro, testo libero e ordinamento. Restituisce una p
 | `limit` | query |  | Voci per pagina, al massimo 200. |
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 
-**Filtri:** `filter[provider]`, `filter[model]`, `filter[date_start]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[provider]`, `filter[model]`, `filter[date_start][>=]`, `filter[date_start][<]`, `filter[active]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

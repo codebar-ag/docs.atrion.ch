@@ -27,4 +27,4 @@ Cerca le righe di registrazione per filtro, testo libero e ordinamento. Restitui
 | `cursor` | query |  | next_cursor della pagina precedente, per ottenere la successiva. |
 | `mandate` | query |  | Solo la contabilità del mandato con questo id. |
 
-**Filtri:** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.
+**Filtri:** `filter[entry]`, `filter[state]`, `filter[date]`, `filter[label][ilike]`, `filter[account]`, `filter[partner]`, `filter[debit]`, `filter[credit]`, `filter[date_due]`, `filter[reconciled]`, `filter[property]`, `filter[lease]`, `filter[unit_ownership]`. Operatori nella forma `filter[campo][operatore]`, più valori separati da virgole.

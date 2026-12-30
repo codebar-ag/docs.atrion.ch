@@ -28,8 +28,9 @@ Tous les modules d'atrion issus de [core.atrion.ch](https://github.com/codebar-a
 | `atrion_properties` | Parc immobilier | `analytic`, `atrion_mandates`, `l10n_ch_gwr` | [Parc immobilier](../benutzer/verwaltung/bestand/index.md), [Vue d'ensemble](../benutzer/verwaltung/uebersicht.md) |
 | `atrion_contracts` | Baux | `atrion_properties` | [Baux](../benutzer/verwaltung/mietvertraege/atrion_contracts.md) |
 | `atrion_quality` | Qualité des données | `atrion_contracts` | [Qualité des données](../benutzer/datenqualitaet/index.md) |
-| `atrion` | atrion (installe les modules de domaine) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
+| `atrion` | atrion (installe les modules de domaine) | `atrion_accounting`, `atrion_base`, `atrion_contracts`, `atrion_mandates`, `atrion_master_data`, `atrion_parties`, `atrion_properties`, `atrion_quality`, `atrion_receivables`, `atrion_settings` | [atrion](../benutzer/verwaltung/atrion.md) |
 | `atrion_accounting` | atrion Comptabilité | `account_bank_statement_extract`, `account_invoice_extract`, `account_iso20022`, `accountant`, `atrion_mandates`, `l10n_ch_reports` | Assujettissement à la TVA et période de décompte du mandat ; pas de fonctions propres |
+| `atrion_receivables` | Créances | `atrion_accounting`, `atrion_contracts` | [Comptabilité](../benutzer/verwaltung/buchhaltung/atrion_receivables.md) |
 | `atrion_api` | API et MCP (deux apps) | `atrion` | [API](../api/atrion_api.md) |
 | `atrion_ai` | IA | `atrion`, `atrion_api`, `report_weasyprint` | [Administration › IA](../benutzer/administration/ki/atrion_ai.md) |
 | `atrion_kai` | Kai | `atrion_ai` | [Kai](../benutzer/kai/atrion_kai.md) |

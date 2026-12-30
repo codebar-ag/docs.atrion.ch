@@ -12,7 +12,7 @@ Searches master team roles by filter, free text and sort. Returns one page and a
 
 | Property | Value |
 |---|---|
-| MCP tool | REST only |
+| MCP tool | `master_team_role_search` |
 | Right | atrion User |
 | Type | reading |
 | Operation | `master_team_role.search` version 1 |

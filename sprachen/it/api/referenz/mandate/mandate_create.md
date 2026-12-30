@@ -30,6 +30,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 |---|---|---|---|
 | `date_end` | date |  | Fine della gestione. Indicata alla creazione, il mandato inizia come disdetto: resta attivo fino ad allora, e una data passata lo rende subito archiviabile. Richiede termination_reason; solo atrion Administrator. In seguito solo tramite mandate.terminate. |
 | `date_start` | date |  | Inizio della gestione; predefinito oggi. Quando il mandato è attivo, cambia solo con un motivo. |
+| `fiscal_year_end_month` | string: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` |  | Mese il cui ultimo giorno chiude l'esercizio: da 1 a 12, come testo; predefinito 12. Quando il mandato è attivo, cambia solo con un motivo. |
 | `import_internal_key` | string |  | Chiave del record nel sistema precedente, p. es. il suo ID di database o UUID. |
 | `import_reference` | string |  | Numero visibile agli utenti nel sistema precedente. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Sistema precedente da cui è stato importato questo record. |

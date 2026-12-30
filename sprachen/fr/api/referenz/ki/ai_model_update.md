@@ -12,7 +12,7 @@ Modifie des champs du modèle d'IA. Les champs omis restent inchangés.
 
 | Propriété | Valeur |
 |---|---|
-| Outil MCP | `ai_model_update` |
+| Outil MCP | REST uniquement |
 | Droit | atrion Administrator |
 | Type | écriture |
 | Opération | `ai_model.update` version 1 |

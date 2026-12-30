@@ -1,6 +1,7 @@
 site/
 site-lokal/
 .cache/
+.demo/
 __pycache__/
 .venv/
 .DS_Store

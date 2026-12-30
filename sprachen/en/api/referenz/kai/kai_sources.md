@@ -1,5 +1,5 @@
 ---
-description: "atrion API kai_sources (POST /op/kai.sources): Lists the sources in the knowledge of Kai with their kind, topic and date, the newest first, and how many …"
+description: "atrion API kai_sources (POST /op/kai.sources): Lists the sources in the knowledge of Kai with their art, title, number, origin, date and status, the newest …"
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API kai_sources (POST /op/kai.sources): Lists the sources i
 
 `POST /api/atrion/v1/op/kai.sources`
 
-Lists the sources in the knowledge of Kai with their kind, topic and date, the newest first, and how many there are of each kind and topic.
+Lists the sources in the knowledge of Kai with their art, title, number, origin, date and status, the newest first, and how many there are of each kind, topic, art, origin, status and year.
 
 | Property | Value |
 |---|---|
@@ -27,8 +27,15 @@ Lists the sources in the knowledge of Kai with their kind, topic and date, the n
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `art` | string |  | Only sources of this art, e.g. Gesetz: its code from filters.arts. |
+| `descending` | boolean |  | With sort: the other way round. |
+| `historical` | boolean |  | Also what does not hold any more; false leaves it out, unless status asks for it. |
 | `kind` | string |  | Only sources of this kind: its code from kinds. |
 | `limit` | integer |  | Sources at most. |
 | `offset` | integer |  | Sources to skip. |
-| `text` | string |  | Words of the title, topic or author. |
+| `origin` | string: `CH`, `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Only sources from the Confederation (CH) or from this canton. |
+| `sort` | string: `art`, `title`, `number`, `origin`, `date`, `status` |  | Sort by this; without it the newest first. What does not have it comes last. |
+| `status` | string: `current`, `partly_outdated`, `past`, `future`, `unchecked` |  | Only sources with this status. |
+| `text` | string |  | Words of the title, number, origin, date, topic or author. |
 | `topic` | string |  | Only sources of this topic: its code from topics. |
+| `year` | integer |  | Only sources whose date is in this year. |

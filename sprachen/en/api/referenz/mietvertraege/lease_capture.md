@@ -34,7 +34,7 @@ Enters a lease in one go: one lease per unit, linked with the first one, with it
 | `deposit.amount_agreed` | number |  | Agreed amount in CHF, more than 0. For living space all deposits not yet released are together at most three gross rents of the covered leases (Art. 257e para. 2 OR); more is refused without over_limit_reason. Share certificates do not count. |
 | `deposit.amount_paid` | number |  | Amount provided so far in CHF, at most the agreed one. Give a new payment with lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Whether it covers the other leases given here too; default true for a new deposit. |
-| `deposit.date_paid` | date |  | Day of the last payment, or of the guarantee. Give a new payment with lease_deposit.pay. |
+| `deposit.date_paid` | date |  | Day of the last payment, or of the guarantee; null when amount_paid was provided on a day nobody knows, e.g. for a deposit taken over. Give a new payment with lease_deposit.pay. |
 | `deposit.import_internal_key` | string |  | Key of the record inside the legacy system, e.g. its database id or UUID. |
 | `deposit.import_reference` | string |  | Number users saw in the legacy system. |
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Legacy system this record was imported from. |

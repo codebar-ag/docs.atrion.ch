@@ -33,6 +33,7 @@ atrion checks your data in the background, for example addresses against the str
 | Leases | **Definitive rent** | Active leases without a rent, or with a provisional one only. | |
 | Leases | **Basis of the rent** | Reference interest rate, index or cost level missing. | |
 | Leases | **Maximum of the deposit** | Active leases of living space whose deposits are above three gross rents, with the amount and the maximum. A lease with a recorded reason does not appear. | |
+| Leases | **Day of the deposit** | Active leases with a deposit that was provided on a day nobody knows, with the amount. | |
 | Leases | **Fixed term over** | The fixed term is over, without a termination and without a later lease of the unit. A draft counts as a later lease. | |
 | Contacts | **Phone and email** | Invalid numbers and addresses, at the top of the contact as under **Further communication**, or not in the format atrion uses. | |
 | Contacts | **Persons** | Deceased persons who are still members or owners, expired residence permits. | |
@@ -58,7 +59,7 @@ From then on the accounts may stand on the invoices of the mandates, and payment
 
 | What you see | What you do |
 |---|---|
-| **Who can confirm?** stands in place of **Confirm** | You lack the right **Validate bank account**. Click it: atrion names who has it. A system administrator gives it on the user, under **Settings › Users**. |
+| **Who can confirm?** stands in place of **Confirm** | **atrion Administrator** and people with the right **Validate bank account** may confirm. Click it: atrion names who may. A system administrator gives the single right on the user, under **Settings › Users**. |
 | "The account has another IBAN than the one you compared: …" | Somebody changed the IBAN while the dialog was open. Compare it with the document of the bank again, then confirm. |
 | "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |

@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.3.0
-quelle: 4373e9af
+version: 20.0.1.5.0
+quelle: f191fce9
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -34,16 +34,19 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 
 ## Funzioni
 
+![Kai con il campo della domanda, il paese e il cantone](../../assets/screenshots/atrion_kai/01-fragen.png)
+
 | Funzione | Dove |
 |---|---|
 | Fare una domanda e continuare | **Kai › Domande** |
 | Ritrovare domande per numero o parola, archiviarle e ripristinarle | **Kai › Domande**, a sinistra |
 | Vedere la citazione di una fonte, aprire la sua pagina o l'originale | clic su un numero nella risposta |
+| Vedere i record dietro un numero e aprirli | clic sul numero nella risposta |
 | Chiedere a Kai di un contratto, un oggetto, un immobile o un contatto | **Chiedi a Kai** in alto nel modulo |
-| Scegliere il cantone le cui regole contano | sotto il campo della domanda |
+| Scegliere il paese e il cantone il cui diritto conta | sotto il campo della domanda |
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
-| Vedere le fonti per tipo e tema, o cercarvi | **Kai › Fonti** |
+| Vedere le fonti in una tabella, ordinarle, filtrarle e cercarvi | **Kai › Fonti** |
 | Scrivere, modificare, archiviare ed eliminare le regole interne | **Kai › Regole interne** |
 | Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
@@ -62,15 +65,70 @@ Kai calcola queste pigioni secondo regole fisse e mostra il calcolo con la fonte
 
 Non ha una regola fissa per più passi del tasso di riferimento insieme, gli aumenti forfettari dei costi, la pigione per una parte del mese e il rendimento.
 
+Kai prende il tasso di riferimento e l'indice dei prezzi al consumo dai [registri di atrion](../stammdaten/l10n_ch_rent_index.md), mai da un testo del file delle conoscenze.
+
+Se serve, una risposta contiene una tabella e parole in grassetto. Se ogni cifra della tabella è nelle fonti, tutte hanno la stessa unità e nessuna è negativa, Kai può anche disegnarla come grafico a linee o a barre. Se copi la risposta, la tabella arriva in Excel come tabella.
+
 Le **regole interne** dicono ciò che vale solo in un'amministrazione. Ogni testo appartiene a un'amministrazione. Nella risposta Kai lo cita come **Regole interne**, separato dalla legge. Se una legge dice altro, vale la legge. Non scriverci dati personali.
+
+### Record dietro un numero
+
+Se fai una domanda sui tuoi dati, Kai mostra i record dietro la risposta. Vale per un conteggio, un elenco e una somma.
+
+Per un conteggio o un elenco, i primi 10 record si trovano di solito subito sotto la risposta. **Mostra tutti** apre l'elenco intero. Per una somma c'è invece un pulsante, per esempio **Mostra i 24 record**. L'elenco si apre anche quando fai clic sul numero nella risposta o sul nome sotto **Fonti**.
+
+- In cima c'è ciò che è stato cercato e, per una somma, il totale. Gli importi dell'elenco danno insieme questo totale.
+- Un clic su un record lo apre in atrion.
+- Un elenco lungo mostra prima 50 voci. **Mostra altri** carica le 50 successive.
+- Le voci senza importo sono in cima e portano l'indicazione **Nessun importo**.
+- Le pigioni di contratti di locazione in bozza non contano in una somma. L'elenco dice quante sono.
+- Per i contratti di locazione l'elenco dice quanti sono disdetti e ancora in corso, iniziano più tardi, sono terminati o in bozza.
+
+atrion rilegge l'elenco ogni volta che lo apri e verifica i tuoi diritti. Ciò che nel frattempo è stato eliminato o che non puoi più vedere manca, e l'elenco ne indica il numero. Se un totale è cambiato dopo la risposta, è indicato anche quello precedente.
+
+I numeri nelle risposte precedenti a questa funzione non hanno un elenco. In questo caso fai di nuovo la domanda.
 
 ### Cantone
 
-Alcune regole cambiano da un cantone all'altro, per esempio la distanza di una siepe dal confine. Per questo il cantone si trova sotto il campo della domanda. È preselezionato il cantone dell'immobile se Kai è stato aperto da questo immobile, da uno dei suoi oggetti o da un contratto di locazione. Altrimenti vale il cantone sotto **Kai › Configurazione**. Si può scegliere tra tutti i 26 cantoni, e la scelta resta salvata con la conversazione.
+Alcune regole cambiano da un cantone all'altro, per esempio la distanza di una siepe dal confine. Per questo il cantone si trova sotto il campo della domanda. È preselezionato il cantone dell'immobile se Kai è stato aperto da questo immobile, da uno dei suoi oggetti o da un contratto di locazione. Altrimenti vale il cantone sotto **Kai › Configurazione**. La scelta resta salvata con la conversazione.
+
+Sotto il campo della domanda ci sono due etichette: il paese e il cantone. Si può scegliere solo la Svizzera. Un clic sul cantone apre una mappa con tutti i 26 cantoni, un clic sul paese porta alla stessa mappa passando dal paese. **Cerca cantone** trova un cantone per nome o sigla, anche senza accenti e in tedesco o francese: «zurich», «GE» e «Genève» funzionano tutti. Con la tastiera ti sposti con le frecce, Invio sceglie, Esc chiude. La riga sotto le etichette dice quale diritto vale.
+
+![Mappa dei 26 cantoni](../../assets/screenshots/atrion_kai/02-kanton.png)
+
+Scegli in cima **Tutta la Svizzera, nessun cantone in particolare** per una domanda generale. Kai risponde allora secondo il diritto federale e con fonti che valgono in tutta la Svizzera. Se la risposta dipende dal cantone, lo dice. Usa la regola di un cantone solo se la domanda nomina un cantone, se confronta dei cantoni o se l'immobile si trova in un cantone.
 
 Se Kai conosce l'immobile in questione, il suo cantone conta prima di quello scelto. Se i due sono diversi, Kai lo dice. Anche un cantone nominato nella domanda conta prima di quello scelto.
 
 Se una risposta si basa su una regola cantonale, una frase dice in quale cantone vale, e un badge sotto la risposta indica il cantone. Senza regola cantonale non c'è alcun badge. Quali cantoni Kai conosce dipende dal file delle conoscenze. Se non ha le regole di un cantone, lo dice e non usa quelle di un altro.
+
+Se la tua domanda confronta dei cantoni, contano tutti quelli che nomina, qualunque sia la scelta sotto il campo della domanda.
+
+### Comune
+
+Alcune cose le regola il comune, per esempio nel suo regolamento edilizio. La regola di un comune vale solo lì. Kai la usa quindi solo se conosce il comune: dall'immobile, dalla tua domanda o dalle tue domande precedenti nella stessa conversazione. Sulla pagina non puoi scegliere un comune.
+
+Se Kai non conosce il comune, chiede: «La regola dipende dal comune. Di quale comune si tratta?» Rispondi semplicemente con il nome. Se mancano i suoi regolamenti, dice: «Kai non ha ancora i regolamenti del comune di … .» Al momento conosce solo comuni del cantone di Basilea Campagna, e solo per quanto i loro regolamenti sono nel file delle conoscenze.
+
+### Vedere le fonti
+
+**Kai › Fonti** mostra tutte le fonti del file delle conoscenze in una tabella: **Tipo**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare.
+
+![Elenco delle fonti con tipo, origine, data e stato, qui con esempi](../../assets/screenshots/atrion_kai/03-quellen.png)
+
+Il campo di ricerca trova parole del titolo, del numero, dell'origine, della data, del tema e dell'autore, anche senza accenti. I filtri **Tipo**, **Origine**, **Stato** e **Anno** restringono l'elenco; accanto a ogni scelta c'è il numero di fonti. Ciò che non vale più è nascosto finché non attivi **Mostra le fonti storiche**.
+
+| Stato | Significato |
+|---|---|
+| **In vigore** | vale oggi |
+| **In parte superato** | una parte del diritto è cambiata dopo la fonte |
+| **Vale più avanti** | deciso, ma non ancora in vigore |
+| **Storica** | non vale più |
+| **Non verificato** | il file delle conoscenze non dice se la fonte vale ancora |
+
+Un clic su una riga apre la fonte con i suoi dati e brevi citazioni. Se il titolo è diverso da quello ufficiale, questo compare come **Titolo ufficiale**.
+
+![Una fonte con i suoi dati e i suoi passaggi, qui un esempio](../../assets/screenshots/atrion_kai/04-quelle.png)
 
 ### Diritto anteriore
 
@@ -94,12 +152,15 @@ Anche programmi e assistenti IA come Claude possono interrogare Kai, tramite l'[
 
 | REST: `POST /api/atrion/v1/op/…` | MCP | Che cosa fa |
 |---|---|---|
-| `kai.ask` | `kai_ask` | Fare una domanda e continuare con `conversation`. Una nuova conversazione può riguardare un record, indicato in `about` con il tipo (`lease`, `unit`, `property`, `contact`) e l'ID. `canton` sceglie il cantone. |
+| `kai.ask` | `kai_ask` | Fare una domanda e continuare con `conversation`. Una nuova conversazione può riguardare un record, indicato in `about` con il tipo (`lease`, `unit`, `property`, `contact`) e l'ID. `country` e `canton` scelgono il paese e il cantone. `country` da solo indica tutta la Svizzera, `canton` da solo funziona come prima. `municipality` indica il comune con il suo numero UST. |
 | `kai.conversation` | `kai_conversation` | Leggere una delle proprie conversazioni con tutte le risposte |
 | `kai.conversations` | `kai_conversations` | Elencare le proprie conversazioni e cercarvi |
 | `kai.archive` | `kai_archive` | Archiviare, con o senza feedback della persona |
 | `kai.restore` | `kai_restore` | Ripristinare dall'archivio |
 | `kai.retry` | `kai_retry` | Ripetere le domande a cui Kai non ha potuto rispondere |
+| `kai.search` | `kai_search` | Trovare i passaggi adatti con una breve citazione e la fonte, senza risposta di Kai. Anche qui `country`, `canton` e `municipality` scelgono quali regole contano. |
+| `kai.sources` | `kai_sources` | Elencare, cercare, filtrare (`art`, `origin`, `status`, `year`) e ordinare (`sort`, `descending`) le fonti. `filters` indica le scelte possibili. Le fonti storiche sono comprese, salvo con `"historical": false`. |
+| `kai.source` | `kai_source` | Leggere una fonte con i suoi dati e brevi citazioni |
 
 Una domanda tramite REST:
 
@@ -116,7 +177,7 @@ La chiamata aspetta la risposta fino a due minuti. Con `"wait": false` torna sub
 {"name": "kai_ask", "arguments": {"text": "E per un locale commerciale?", "conversation": "<uuid>", "wait": false}}
 ```
 
-La risposta indica le sue fonti (`sources`) e i cantoni delle sue regole (`cantons`). `blocks` contiene il testo, con gli stessi contrassegni della pagina: `no_source` per un'affermazione senza fonte, `unconfirmed` per indicazioni che non sono nella fonte.
+La risposta indica le sue fonti (`sources`) e i cantoni delle sue regole (`cantons`). `blocks` contiene il testo, con gli stessi contrassegni della pagina: `no_source` per un'affermazione senza fonte, `unconfirmed` per indicazioni che non sono nella fonte. Una tabella (`kind`: `table`) ha `columns`, `rows` e, se Kai la disegna, `chart`. `bold` indica le parole in grassetto. Se la regola è di un comune, la fonte lo indica come `municipality`.
 
 Il token agisce con i diritti e gli scope della sua persona e vede solo le conversazioni di questa persona. Un accesso di sola lettura può leggere le conversazioni, ma non fare domande. Anche qui solo **atrion Administrator** scrive le regole interne.
 
@@ -124,11 +185,14 @@ Quando una conversazione ha letto documenti, e-mail o altri testi esterni, Kai n
 
 ## Impostazioni
 
+![Configurazione di Kai](../../assets/screenshots/atrion_kai/05-konfiguration.png)
+
 | Impostazione sotto **Kai › Configurazione** | Significato |
 |---|---|
 | **Modello** | Il modello di chat che scrive le risposte. Scegli tra i modelli dei tuoi provider di IA che possono ricevere dati personali. |
 | **Fare domande** | **Tutte le persone con accesso ad atrion** o **Solo l'amministrazione atrion** |
-| **Cantone** | Il cantone le cui regole contano quando non è noto alcun immobile e non è scelto altro. È preimpostato quello dell'indirizzo della ditta; **atrion Administrator** può cambiarlo. |
+| **Paese** | Si può scegliere solo la Svizzera. |
+| **Cantone** | Il cantone le cui regole contano quando non è noto alcun immobile e non è scelto altro. È preimpostato quello dell'indirizzo della ditta; **atrion Administrator** può impostarne un altro o svuotare il campo: allora vale tutta la Svizzera. |
 | **Dati di atrion** | Se Kai consulta dati, con i diritti della persona che chiede. Legge soltanto e non modifica nulla. |
 | **Documenti** | Se Kai trova documenti e ne legge il testo. Legge una scansione solo se atrion ne ha riconosciuto il testo. |
 | **Posta in arrivo ed e-mail** | Se Kai legge la posta in arrivo, per le persone con il ruolo **atrion Posta in arrivo** |
@@ -154,7 +218,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 ## Diritti
 
-Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Se ne possono modificare solo il titolo, il cantone, l'archiviazione e il tuo feedback, anche tramite le interfacce di Odoo. Tutto il resto lo scrive solo Kai. Solo **atrion Administrator** vede la configurazione.
+Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Se ne possono modificare solo il titolo, il paese, il cantone, il comune, l'archiviazione e il tuo feedback, anche tramite le interfacce di Odoo. Tutto il resto lo scrive solo Kai. Solo **atrion Administrator** vede la configurazione.
 
 Solo **atrion Administrator** scrive, modifica ed elimina le **regole interne**. Tutti gli altri ne ricevono risposte, ma solo se uno dei loro team lavora per questa amministrazione. Se archivi un testo, Kai non lo usa più e puoi ripristinarlo. **Eliminare l'inserimento errato** lo rimuove definitivamente. La breve citazione resta nelle risposte precedenti.
 

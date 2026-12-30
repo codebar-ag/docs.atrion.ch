@@ -32,6 +32,6 @@ L'état locatif à une date de référence : chaque objet avec son locataire, le
 | `limit` | integer |  | Entrées par page, 200 au maximum. |
 | `mandate` | uuid |  | Seulement les objets de ce mandat. |
 | `property` | uuid |  | Seulement les objets de cet immeuble. |
-| `state` | string: `let`, `notice`, `vacant`, `owner_occupied` |  | Seulement les objets avec ce statut à la date de référence. |
+| `state` | string: `let`, `notice`, `vacant`, `owner_occupied`, `own_use` |  | Seulement les objets avec ce statut à la date de référence. |
 | `text` | string |  | Seulement les objets dont le numéro ou le locataire contient ce texte, p. ex. 12/101. |
 | `unit` | uuid |  | Seulement cet objet. |

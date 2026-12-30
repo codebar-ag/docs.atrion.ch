@@ -40,6 +40,16 @@ Modifie des champs du bail. Les champs omis restent inchangés.
 | `import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |
+| `index_clause` | boolean |  | Bail indexé : le loyer suit l'indice des prix à la consommation (art. 269b CO). L'indice sur lequel il repose figure dans le loyer (index_month, index_base_month, index_value). False retire la clause avec ses conditions. |
+| `index_clause_below` | boolean |  | Si le loyer peut descendre au-dessous du premier. |
+| `index_clause_flat_rates` | boolean |  | Si les forfaits des frais accessoires suivent aussi l'indice. |
+| `index_clause_interval` | integer |  | Nombre minimal de mois entre deux adaptations ; 0 : rien de convenu. |
+| `index_clause_max_rent` | number |  | Loyer net maximal par mois en CHF ; 0 : rien de convenu. |
+| `index_clause_month` | integer |  | Mois de l'année où le loyer est adapté, 1 à 12 ; 0 : n'importe quel mois. |
+| `index_clause_notice` | integer |  | Combien de temps à l'avance une adaptation est annoncée, en index_clause_notice_unit ; 0 : rien de convenu. |
+| `index_clause_notice_unit` | string: `days`, `months` |  | Unité de index_clause_notice : jours ou mois ; mois si elle est omise. |
+| `index_clause_share` | number |  | Part du renchérissement répercutée en pour cent, au plus 100 ; 100 pour une nouvelle clause sans indication. |
+| `index_clause_threshold` | number |  | Points dont l'indice doit changer avant que le loyer soit adapté ; 0 : rien de convenu. |
 | `initial_form_first_letting` | boolean |  | L'objet n'a jamais été loué : il n'y a pas de loyer précédent. |
 | `initial_form_improvements` | boolean |  | Le loyer augmente en raison d'améliorations créant des plus-values. |
 | `initial_form_increase_reason` | string |  | Obligatoire si le loyer initial est supérieur au précédent, et pour une première location. Dans la langue de la formule. |
@@ -63,6 +73,11 @@ Modifie des champs du bail. Les champs omis restent inchangés.
 | `notice_dates` | Liste de string |  | Jours de l'année pour lesquels le bail peut être résilié, MM-JJ, p. ex. 03-31 ; null : chaque fin de mois. |
 | `notice_months` | integer |  | Délai de congé en mois ; proposé par le type de bail. |
 | `notice_weeks` | integer |  | Délai de congé en semaines au lieu de mois. |
+| `option_count` | integer |  | Combien de fois elle peut être exercée ; 0 : non indiqué. |
+| `option_date` | date |  | Le jour à partir duquel l'option prolonge le bail. |
+| `option_kind` | string: `real`, `not_real` |  | Option du locataire de prolonger le bail : real (aux conditions connues) ou not_real (les conditions sont convenues le moment venu) ; null : aucune, ce qui retire ses conditions. |
+| `option_months` | integer |  | Nombre de mois dont l'option prolonge le bail, chaque fois ; 0 : non indiqué. |
+| `option_until` | date |  | Dernier jour où le locataire peut exercer l'option. |
 | `persons` | integer |  | Nombre de personnes. |
 | `previous_tenant_number` | string |  | Numéro du locataire dans l'ancien système, seulement pour la recherche. |
 | `purpose` | string |  | Usage prévu. |

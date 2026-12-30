@@ -67,6 +67,7 @@ Modifica campi del contatto. I campi omessi restano invariati.
 | `phone` | string |  | Numero di telefono principale, salvato in E.164 (secondo il paese del contatto); gli altri in communications. |
 | `place_of_origin` | string |  | Per i cittadini svizzeri; più luoghi separati da virgola, il cantone di attinenza si riferisce al primo. |
 | `po_box` | string |  | Numero della casella postale. |
+| `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `residence_permit` | Valore: id o codice (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Permesso per stranieri |
 | `residence_permit_until` | date |  | Permesso per stranieri valido fino al |
 | `search_key` | string |  | Nome breve per trovare rapidamente il contatto. |

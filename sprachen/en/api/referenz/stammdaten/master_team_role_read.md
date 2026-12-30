@@ -12,7 +12,7 @@ Reads one role in a team by its id with all fields the API shows.
 
 | Property | Value |
 |---|---|
-| MCP tool | REST only |
+| MCP tool | `master_team_role_read` |
 | Right | atrion User |
 | Type | reading |
 | Operation | `master_team_role.read` version 1 |

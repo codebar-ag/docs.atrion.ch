@@ -8,7 +8,7 @@ description: "atrion API rent_delete_mistake (POST /rents/{id}/delete_mistake): 
 
 `POST /api/atrion/v1/rents/{id}/delete_mistake`
 
-Supprime définitivement un loyer saisi par erreur : le loyer précédent continue de s'appliquer ; le premier loyer seulement tant qu'il est le seul d'un bail en brouillon. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un loyer saisi par erreur : le loyer précédent continue de s'appliquer ; le premier loyer seulement tant qu'il est le seul d'un bail en brouillon. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

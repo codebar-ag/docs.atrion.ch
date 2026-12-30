@@ -23,4 +23,5 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 ## Note
 
 - Ogni estratto creato viene a sua volta registrato nell'audit, con il suo motivo.
+- Un PDF contiene al massimo 10'000 voci. Se sono di più, atrion non lo crea e te lo dice: scegli CSV o un periodo più breve. Il CSV non ha limiti.
 - Sotto **Rapporti › Elenco degli ancoraggi** trovi gli ancoraggi giornalieri come prova per i revisori.

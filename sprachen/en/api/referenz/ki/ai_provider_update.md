@@ -12,7 +12,7 @@ Changes fields of an AI provider. Fields left out stay as they are.
 
 | Property | Value |
 |---|---|
-| MCP tool | `ai_provider_update` |
+| MCP tool | REST only |
 | Right | atrion Administrator |
 | Type | writing |
 | Operation | `ai_provider.update` version 1 |

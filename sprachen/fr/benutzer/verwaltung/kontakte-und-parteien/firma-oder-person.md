@@ -22,6 +22,6 @@ Toute personne qui peut modifier des contacts.
 
 ## Remarques
 
-- Un numéro de TVA n'y change rien : une personne privée peut aussi être assujettie à la TVA et reste une personne.
+- Un numéro de TVA n'y change rien : une personne privée peut aussi être assujettie à la TVA et reste une personne. Dans **Gérance › Contacts › Contacts**, le numéro figure dans l'onglet **Personne** ou **Entreprise**.
 - Dans **Gérance › Contacts › Contacts**, le même interrupteur s'appelle **Entreprise**.
 - Lors d'un import, vous pouvez aussi indiquer si un contact est une entreprise.

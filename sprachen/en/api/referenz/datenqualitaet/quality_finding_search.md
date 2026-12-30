@@ -27,4 +27,4 @@ Searches quality findings by filter, free text and sort. Returns one page and a 
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 | `record` | query |  | Only findings of this record: the id of a contact, mandate, property, building, unit or lease. |
 
-**Filters:** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at]`, `filter[last_found_at]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[check]`, `filter[category]`, `filter[problem]`, `filter[state]`, `filter[next_step]`, `filter[mandate]`, `filter[first_found_at][<]`, `filter[first_found_at][>=]`, `filter[last_found_at][<]`, `filter[last_found_at][>=]`. Operators as `filter[field][operator]`, several values separated by commas.

@@ -37,6 +37,7 @@ Formulare füllen Personen mit der Rolle **atrion User** oder **atrion Administr
 
 - Ob die Pflicht gilt und welche Fassung zählt, richtet sich nach dem Tag der Unterzeichnung.
 - Ändert sich nach dem Ausfüllen etwas, das auf dem Formular steht, gilt es als **Überholt**: Beginn, Objekt, Mietpartei, bisheriger oder neuer Mietzins oder deine Angaben wie die Begründung. Fülle es dann vor der Übergabe neu aus. Eine neue Adresse einer Person zählt nicht.
+- Als Vermieterschaft nennt das Formular, wem die Liegenschaft am Tag des Ausfüllens gehört. Wechselt das Eigentum vor der Übergabe, füllst du es neu aus; als **Überholt** gilt es deswegen nicht.
 - Legst du später ein weiteres Formular ab, musst du auch dieses übergeben und den Tag eintragen.
 - Die Pflicht je Kanton, Bezirk und Gemeinde steht unter **Stammdaten › Portfolio › Formularpflicht Anfangsmietzins**. Du pflegst sie nicht selbst.
 - Prüfe das ausgefüllte Formular, bevor du es unterschreibst.

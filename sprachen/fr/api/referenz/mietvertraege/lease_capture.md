@@ -34,7 +34,7 @@ Saisit un bail en une fois : un bail par objet, lié au premier, avec son premie
 | `deposit.amount_agreed` | number |  | Montant convenu en CHF, supérieur à 0. Pour un logement, toutes les garanties non encore libérées font ensemble au plus trois loyers bruts des baux couverts (art. 257e al. 2 CO) ; davantage est refusé sans over_limit_reason. Les parts sociales ne comptent pas. |
 | `deposit.amount_paid` | number |  | Montant fourni jusqu'ici en CHF, au plus le montant convenu. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `deposit.covers_linked` | boolean |  | Si elle couvre aussi les autres baux indiqués ici ; par défaut true pour une nouvelle garantie. |
-| `deposit.date_paid` | date |  | Jour du dernier paiement ou de la garantie. Saisir un nouveau paiement avec lease_deposit.pay. |
+| `deposit.date_paid` | date |  | Jour du dernier paiement ou de la garantie ; null si amount_paid a été fourni un jour que personne ne connaît, p. ex. pour une garantie reprise. Saisir un nouveau paiement avec lease_deposit.pay. |
 | `deposit.import_internal_key` | string |  | Clé de l'enregistrement dans l'ancien système, p. ex. son ID de base de données ou son UUID. |
 | `deposit.import_reference` | string |  | Numéro visible dans l'ancien système. |
 | `deposit.import_source` | string: `rimo_r5`, `immotop2`, `other` |  | Ancien système à partir duquel cet enregistrement a été importé. |

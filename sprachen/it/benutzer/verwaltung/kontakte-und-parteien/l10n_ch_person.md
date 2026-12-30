@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Dati personali svizzeri: nome, sesso, nascita, luogo di attinenza, stato civile e permesso per stranieri con codici ufficiali, e appellativo."
 ---
 

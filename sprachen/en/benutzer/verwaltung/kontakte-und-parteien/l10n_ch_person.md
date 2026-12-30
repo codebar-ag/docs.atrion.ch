@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.30.0
-quelle: 115b191
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Swiss personal data: name, gender, date of birth, place of origin, marital status and residence permit with official codes, plus salutation."
 ---
 

@@ -12,7 +12,7 @@ description: "atrion API ai_use_update (PATCH /ai_uses/{id}): Ändert Felder der
 
 | Eigenschaft | Wert |
 |---|---|
-| MCP-Werkzeug | `ai_use_update` |
+| MCP-Werkzeug | nur REST |
 | Recht | atrion Administrator |
 | Art | schreibend |
 | Operation | `ai_use.update` Version 1 |

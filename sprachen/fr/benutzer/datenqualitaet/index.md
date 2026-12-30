@@ -33,6 +33,7 @@ atrion contrôle vos données en arrière-plan, par exemple les adresses selon l
 | Baux | **Loyer définitif** | Baux actifs sans loyer, ou avec un loyer provisoire seulement. | |
 | Baux | **Base du loyer** | Taux d'intérêt de référence, état de l'indice ou niveau des coûts manquant. | |
 | Baux | **Montant maximal de la garantie** | Baux actifs de logements dont les garanties dépassent trois loyers bruts, avec le montant et le maximum. Un bail dont le motif est saisi n'y figure pas. | |
+| Baux | **Jour de la garantie** | Baux actifs avec une garantie fournie à une date inconnue, avec le montant. | |
 | Baux | **Durée déterminée échue** | La durée déterminée est échue, sans résiliation et sans bail ultérieur pour l'objet. Un brouillon compte comme bail ultérieur. | |
 | Contacts | **Téléphone et e-mail** | Numéros et adresses invalides, en haut du contact comme sous **Autres moyens de communication**, ou pas au format qu'atrion utilise. | |
 | Contacts | **Personnes** | Personnes décédées encore membres ou propriétaires, autorisations de séjour échues. | |
@@ -58,7 +59,7 @@ Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des
 
 | Ce que vous voyez | Que faire |
 |---|---|
-| **Qui peut confirmer ?** remplace **Confirmer** | Il vous manque le droit **Valider le compte bancaire**. Cliquez dessus : atrion nomme les personnes qui l'ont. L'administration du système le donne sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
+| **Qui peut confirmer ?** remplace **Confirmer** | Peuvent confirmer **atrion Administrator** et les personnes ayant le droit **Valider le compte bancaire**. Cliquez dessus : atrion nomme qui peut le faire. L'administration du système donne ce droit seul sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
 | « Le compte a un autre IBAN que celui que vous avez comparé : … » | Quelqu'un a modifié l'IBAN pendant que la fenêtre était ouverte. Comparez-le à nouveau avec le document de la banque, puis confirmez. |
 | « … est au nom de …, pas de … » | Corrigez le titulaire sur le contact, ou mettez-y fin au compte. |
 | « … n'est plus utilisé » | Le compte a pris fin. Confirmez le compte valable aujourd'hui. |

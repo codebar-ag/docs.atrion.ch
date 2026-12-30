@@ -26,4 +26,4 @@ Searches AI prices by filter, free text and sort. Returns one page and a cursor 
 | `limit` | query |  | Entries per page, at most 200. |
 | `cursor` | query |  | next_cursor of the previous page, to get the next one. |
 
-**Filters:** `filter[provider]`, `filter[model]`, `filter[date_start]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.
+**Filters:** `filter[provider]`, `filter[model]`, `filter[date_start][>=]`, `filter[date_start][<]`, `filter[active]`. Operators as `filter[field][operator]`, several values separated by commas.

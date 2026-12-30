@@ -28,7 +28,7 @@ Crée un loyer. Avec dry_run, la requête vérifie seulement et renvoie toutes l
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `ancillary_costs` | Liste de object |  | La liste complète des frais accessoires cités dans le bail, chacun une fois. Seuls ceux-ci peuvent être facturés. |
+| `ancillary_costs` | Liste de object |  | La liste complète des frais accessoires cités dans le bail, chacun une fois. Seuls ceux-ci peuvent être facturés. Si le bail a un forfait pour tout sans rien nommer, all_costs avec flat_rate en tient lieu. |
 | `components` | Liste de object |  | La liste complète des composantes, chacune une fois. |
 | `cost_date` | date |  | Niveau des coûts : jusqu'à ce jour, le loyer couvre la hausse des coûts. Sans indication, pour le premier loyer : celui du jour du bail ; pour un loyer ultérieur : celui du loyer précédent. Jamais proposé pour un loyer importé. |
 | `cost_date_possible` | date |  | Niveau des coûts qui serait possible, s'il diffère. |

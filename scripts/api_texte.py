@@ -254,6 +254,9 @@ BEGRIFFE = {
     "inbox rule": {"de": ('eine Regel des Eingangs', 'der Regel des Eingangs', 'Regel des Eingangs', 'Regeln des Eingangs'),
         "fr": ("une règle de l'application Entrée", "de la règle de l'application Entrée", "règle de l'application Entrée", "les règles de l'application Entrée"),
         "it": ('una regola della posta in arrivo', 'della regola della posta in arrivo', 'regola della posta in arrivo', 'le regole della posta in arrivo')},
+    "text of the house knowledge": {"de": ("einen Text des Hauswissens", "des Textes des Hauswissens", "Text des Hauswissens", "Texte des Hauswissens"),
+        "fr": ("un texte des règles internes", "du texte des règles internes", "texte des règles internes", "les textes des règles internes"),
+        "it": ("un testo delle regole interne", "del testo delle regole interne", "testo delle regole interne", "i testi delle regole interne")},
     "required document": {"de": ('ein benötigtes Dokument', 'des benötigten Dokuments', 'benötigtes Dokument', 'benötigte Dokumente'),
         "fr": ('un document requis', 'du document requis', 'document requis', 'les documents requis'),
         "it": ('un documento richiesto', 'del documento richiesto', 'documento richiesto', 'i documenti richiesti')},
@@ -292,6 +295,7 @@ MEHRZAHL = {
     "target rents": "target rent", "master rent components": "rent component",
     "AI providers": "AI provider", "AI uses": "AI use", "AI models": "AI model", "AI prices": "AI price", "AI closings": "monthly receipt of the AI usage", "AI usages": "AI token usage",
     "document targets": "required document", "inbox entries": "inbox entry", "inbox rules": "inbox rule",
+    "house knowledge": "text of the house knowledge",
     "reference rates": "mortgage reference interest rate", "price indexes": "consumer price index (LIK)",
 }
 _B = "|".join(sorted((re.escape(b) for b in BEGRIFFE), key=len, reverse=True))
