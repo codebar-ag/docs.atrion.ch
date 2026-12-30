@@ -22,5 +22,5 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Hinweise
 
-- Öffne eine Verbindung und widerrufe sie. Das beendet die Verbindung und alle ihre Tokens sofort.
+- Mit **Widerrufen** in der Zeile oder in der geöffneten Verbindung nimmst du einer App den Zugriff. Das beendet die Verbindung und alle ihre Tokens sofort.
 - Eine Verbindung gilt so lange, wie unter [MCP-Einstellungen](mcp-einstellungen.md) festgelegt ist. Danach muss die Person neu zustimmen.

@@ -964,10 +964,10 @@
     }
   },
   "oauth-client-anlegen": {
-    "eingabe": "9ad342cc84084f749746f5879d126270e09a2f10db2732af83f69cd5fc9f3b36",
+    "eingabe": "bb50b9a1a441ac6df9462e11e620db64f44be6f39aacfef8498ba61e8d914837",
     "screenshots": {
-      "01-liste.png": "cd59da7986ecc583bd668c87b4feac2d1ed18f3508a9b75c2fa9b623ed37c4c3",
-      "02-formular.png": "f6727d7f4940d57da4b4c39e877ba8d528cfe30801b53725922de9161294120a"
+      "01-liste.png": "2ab21d8f8961d3dab009d258ef571653343bc71d51e9e3e23d48d889cb089c32",
+      "02-formular.png": "3d9d46b7d6739371441cba0fc828551233e4ae85d4eedd89aef5164b7a073ecb"
     },
     "video": {
       "datei": "oauth-client-anlegen.mp4",
@@ -1316,9 +1316,9 @@
     }
   },
   "verbundene-apps": {
-    "eingabe": "27b46709de3b51dfb605702434c9c3d810e5cd4c7065053ba557a54228a33281",
+    "eingabe": "bb0d1c6908c2bd2f9ec81f861f824708e264d24f288798e26587ba98115a1b03",
     "screenshots": {
-      "01-liste.png": "1e80aba27c79cc1abca7cd201a93f62e58b34e80f1f3461040776f4cf2f9b19e"
+      "01-liste.png": "9a4f7ede90bab721b6d7d895d2baf2758c918844f4d26fd4c88c950da3c28918"
     },
     "video": {
       "datei": "verbundene-apps.mp4",
