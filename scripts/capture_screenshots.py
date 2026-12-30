@@ -2528,6 +2528,17 @@ def oauth_client_anlegen(a):
 @seite
 def verbundene_apps(a):
     p = a.neu()
+    # Max Mustermann verbindet die erfundene App «Claude», damit die Liste nicht leer ist. Claude selbst erreicht der Browser
+    # nicht (NUR_STACK): Der Code steht in der Adresse, zu der atrion zurückleitet, und wird hier gegen das Token getauscht
+    client = claude_zustimmung(a)
+    with p.expect_request(lambda r: r.url.startswith("https://claude.ai/")) as zurueck:
+        p.locator("form button.btn-primary").last.click()
+    code = urllib.parse.parse_qs(urllib.parse.urlparse(zurueck.value.url).query)["code"][0]
+    urllib.request.urlopen(urllib.request.Request(URL + "/atrion/oauth/token", method="POST", data=urllib.parse.urlencode({
+        "grant_type": "authorization_code", "client_id": client, "code": code, "resource": URL + "/atrion/mcp",
+        "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
+        "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"}).encode()), timeout=30).close()  # RFC 7636, Anhang B
+    p = a.neu()
     schnittstelle(a, "MCP", "atrion_api.menu_atrion_oauth_grants")
     a.bild("verbundene-apps", 1, "liste")
 
@@ -2652,12 +2663,10 @@ def mcp_protokolle(a):
     protokoll_knopf(a, "MCP", "action_open_calls", "mcp-protokolle", 1, "aufrufe")
 
 
-@seite
-def claude_verbinden(a):
-    """Die Zustimmungsseite, die Claude beim Verbinden öffnet (nur ansehen, nicht zustimmen). Claude
-    registriert sich wie im Alltag selbst (dynamische Registrierung), darum zeigt die Seite den Hinweis
-    «nicht von deiner Administration geprüft»."""
-    p = a.neu()
+def claude_zustimmung(a):
+    """Die Zustimmungsseite öffnen, wie sie Claude beim Verbinden öffnet. Claude registriert sich wie im Alltag selbst
+    (dynamische Registrierung), darum zeigt die Seite den Hinweis «nicht von deiner Administration geprüft»."""
+    p = a.page
     ids = a.rpc("atrion.oauth.client", "search_read",
                 [[["name", "=", "Claude"], ["registration_type", "=", "registered"]]], {"fields": ["client_id"]})
     if not ids:
@@ -2672,6 +2681,13 @@ def claude_verbinden(a):
         "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoe2OwvFrEMTJguCQaoeKPfXzJ6PZGNwh3nKl4",
         "code_challenge_method": "S256", "resource": URL + "/atrion/mcp"})
     p.goto(URL + "/atrion/oauth/authorize?" + query); p.wait_for_load_state("networkidle"); a.ruhe(1200)
+    return ids[0]["client_id"]
+
+
+@seite
+def claude_verbinden(a):
+    """Die Zustimmungsseite nur ansehen, nicht zustimmen."""
+    a.neu(); claude_zustimmung(a)
     a.bild("claude-verbinden", 1, "zustimmung")
 
 

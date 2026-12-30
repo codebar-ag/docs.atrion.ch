@@ -27,5 +27,5 @@ Toute personne dont l'authentification à deux facteurs est activée.
 ## Remarques
 
 - Le code change toutes les 30 secondes. S'il est sur le point d'expirer, attendez le suivant.
-- Avec la case **Ne plus demander sur cet appareil**, atrion ne demande plus le code sur cet appareil pendant un certain temps.
+- Avec la case **Mémoriser cet appareil**, atrion ne demande plus le code sur cet appareil pendant un certain temps.
 - Téléphone perdu ? Votre administration peut désactiver pour vous l'authentification à deux facteurs.

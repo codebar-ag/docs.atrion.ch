@@ -27,5 +27,5 @@ Alle Personen mit eingeschalteter Zwei-Faktor-Anmeldung.
 ## Hinweise
 
 - Der Code wechselt alle 30 Sekunden. Läuft er gerade ab, warte auf den nächsten.
-- Mit dem Häkchen **Auf diesem Gerät nicht noch einmal nachfragen** fragt atrion auf diesem Gerät eine Zeit lang nicht mehr nach dem Code.
+- Mit dem Häkchen **Dieses Gerät merken** fragt atrion auf diesem Gerät eine Zeit lang nicht mehr nach dem Code.
 - Handy verloren? Die Administration kann die Zwei-Faktor-Anmeldung für dich ausschalten.
