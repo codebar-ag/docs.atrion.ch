@@ -154,6 +154,9 @@ INHALT = {
     "Police": {"en": "Policy", "fr": "Police", "it": "Polizza"},
     "Anhang": {"en": "Annex", "fr": "Annexe", "it": "Allegato"},
     "KI-Assistent": {"en": "AI assistant", "fr": "Assistant IA", "it": "Assistente IA"},
+    "Ein Saldo stammt aus einer älteren Liste": {
+        "en": "One balance came from an older list", "fr": "Un solde provient d’une liste plus ancienne",
+        "it": "Un saldo proviene da un elenco più vecchio"},
     "Eigener KI-Assistent für Auswertungen.": {
         "en": "Own AI assistant for reports.", "fr": "Assistant IA propre pour les analyses.",
         "it": "Assistente IA proprio per le analisi."},
@@ -2367,6 +2370,51 @@ def mandatskonten(a):
     p.locator("button[name=action_atrion_who_confirms]").click(); p.locator(".o_notification").first.wait_for()
     p.locator(".o_notification").first.hover(); a.ruhe(700)  # so steht die ganze Meldung da
     a.bild("mandatskonten", 3, "wer-kann-bestaetigen")
+
+
+@seite
+def eroeffnungssaldi(a):
+    """Die Eröffnungssaldi des Mandats 1001, mit dem Recht «Buchhalter» und nur seiner Firma im Firmenwechsler."""
+    p = a.neu()
+    recht = xmlid_id(a, "account.group_account_user")
+    a.rpc("res.users", "write", [a.rpc("res.users", "search", [[["login", "=", LOGIN]]]), {"group_ids": [[4, recht]]}])
+    saldi = [("101/1", "Lea Muster", "Lea Muster", "1001/1100101", "2090"),
+             ("101/2", "Ruth und Peter Beispiel", "Ruth", "1001/1100102", "1930"),
+             ("101/3", "Nina Mustermieterin", "Nina Mustermieterin", "1001/1100103", "-120.50")]
+    vertraege = [vermietet(a, nummer, wer) for nummer, wer, *_ in saldi]
+    firma = a.rpc("atrion.mandate", "search_read", [[["number", "=", "1001"]], ["company_id"]])[0]["company_id"][0]
+    p.context.add_cookies([{"name": "cids", "value": str(firma), "url": URL}])
+    a.gehe("/odoo/atrion-opening-balances", ".o_action_manager .o_view_controller")
+    dialog, zelle = p.locator(".modal"), lambda feld: p.locator(f".modal .o_selected_row [name={feld}] input").first
+
+    def waehlen(feld, text):
+        zelle(feld).click(); zelle(feld).fill(text)
+        vorschlag = p.locator(".o-autocomplete--dropdown-menu li", has_text=text); vorschlag.first.wait_for(timeout=15000)
+        a.vorschlag_nehmen(vorschlag)
+    p.locator(".o_control_panel button[name], .o_list_buttons button[name]").filter(has_text=T("Enter opening balances", "atrion_receivables")).first.click()
+    dialog.locator("div[name=mandate_id]").wait_for(); a.ruhe(700)
+    a.auswahl("mandate_id", "1001")
+    datum_setzen(a, "date", f"{JAHR}-11-30")
+    for (nummer, _, kontakt, konto, betrag), vertrag in zip(saldi, vertraege):
+        dialog.locator(".o_field_x2many_list_row_add :is(a, button)").first.click(); zelle("partner_id").wait_for(); a.ruhe(400)
+        waehlen("partner_id", kontakt)
+        waehlen("property_id", "101")
+        waehlen("lease_id", vertrag["number"])
+        zelle("reference").fill(konto)
+        zelle("amount").fill(betrag); a.ruhe(300)
+    dialog.locator(".modal-title").click(); a.ruhe(700)
+    a.bild("eroeffnungssaldi", 2, "erfassen")
+    dialog.locator("button[name=action_confirm]").click()
+    stornieren = p.locator(".o_form_statusbar button[name=action_atrion_reverse_opening]")
+    stornieren.wait_for(timeout=30000); p.mouse.move(720, 890); a.ruhe(1500)
+    a.bild("eroeffnungssaldi", 3, "buchung")
+    stornieren.click(); dialog.locator("div[name=reason] textarea").wait_for(); a.ruhe(500)
+    dialog.locator("div[name=reason] textarea").fill(L("Ein Saldo stammt aus einer älteren Liste")); a.ruhe(400)
+    a.bild("eroeffnungssaldi", 4, "stornieren")
+    dialog.locator("button[special=cancel]:visible").first.click(); dialog.wait_for(state="detached")
+    a.gehe("/odoo/atrion-opening-balances", ".o_list_view")
+    p.locator(".o_data_row").first.wait_for(); p.mouse.move(720, 890); a.ruhe(500)
+    a.bild("eroeffnungssaldi", 1, "liste")
 
 
 @seite
