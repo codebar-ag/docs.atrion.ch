@@ -8,7 +8,7 @@ description: "atrion API mandate_terminate (POST /mandates/{id}/terminate): Rés
 
 `POST /api/atrion/v1/mandates/{id}/terminate`
 
-Résilie un mandat actif pour date_end, le dernier jour de sa gérance. Aucun immeuble n'y reste géré : terminez-les d'abord ou avec end_properties. Uniquement atrion Administrator.
+Résilie un mandat actif pour date_end, le dernier jour de sa gérance. Aucun immeuble n'y reste géré : terminez-les d'abord ou avec end_properties. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

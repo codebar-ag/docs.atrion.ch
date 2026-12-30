@@ -8,7 +8,7 @@ description: "atrion API document_enclosure_delete_mistake (POST /document_enclo
 
 `POST /api/atrion/v1/document_enclosures/{id}/delete_mistake`
 
-Supprime définitivement une annexe saisie par erreur : seulement tant qu'aucun modèle ne l'utilise. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement une annexe saisie par erreur : seulement tant qu'aucun modèle ne l'utilise. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

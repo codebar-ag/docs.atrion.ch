@@ -8,7 +8,7 @@ description: "atrion API ai_provider_use_for_fitting (POST /ai_providers/{id}/us
 
 `POST /api/atrion/v1/ai_providers/{id}/use_for_fitting`
 
-Choisit le fournisseur d'IA pour chaque utilisation sans fournisseur qu'il peut servir. Une utilisation dans laquelle atrion interroge de lui-même est laissée de côté : son fournisseur se choisit avec ai_use.update. Uniquement atrion Administrator.
+Choisit le fournisseur d'IA pour chaque utilisation sans fournisseur qu'il peut servir. Une utilisation dans laquelle atrion interroge de lui-même est laissée de côté : son fournisseur se choisit avec ai_use.update. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

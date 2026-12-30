@@ -8,7 +8,7 @@ description: "atrion API privacy_request_delete_mistake (POST /privacy_requests/
 
 `POST /api/atrion/v1/privacy_requests/{id}/delete_mistake`
 
-Supprime définitivement une demande de protection des données saisie par erreur : seulement tant qu'elle n'a pas reçu de réponse. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement une demande de protection des données saisie par erreur : seulement tant qu'elle n'a pas reçu de réponse. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

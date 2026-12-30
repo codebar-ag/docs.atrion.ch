@@ -8,7 +8,7 @@ description: "atrion API kai_search (POST /op/kai.search): Findet Textstellen zu
 
 `POST /api/atrion/v1/op/kai.search`
 
-Findet Textstellen zur Schweizer Immobilienbewirtschaftung im Fachwissen von Kai: Gesetze, Urteile, Behörden, Lehrbücher und Artikel zu Miete, Stockwerkeigentum, Verwaltung, Bau und Bewertung. Jede Textstelle hat ein kurzes Zitat und ihre Quelle: Nenne die Quelle zu allem, was du daraus übernimmst.
+Findet Textstellen zur Schweizer Immobilienbewirtschaftung im Fachwissen von Kai: Gesetze, Urteile, Behörden, Lehrbücher und Artikel zu Miete, Stockwerkeigentum, Verwaltung, Bau und Bewertung. Jede Textstelle hat ein kurzes Zitat und ihre Quelle: Zu allem, was daraus stammt, gehören Amt oder Autor, Titel und Datum, mit dem Link. standing sagt, ob es noch gilt.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -27,5 +27,7 @@ Findet Textstellen zur Schweizer Immobilienbewirtschaftung im Fachwissen von Kai
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Die Regeln aller anderen Kantone weglassen; ohne Angabe nennt jede Textstelle ihren Kanton. |
+| `history` | boolean |  | Auch was früher galt, für eine Frage zur Vergangenheit oder zu einer Änderung; die heutige Regel kommt mit. Ohne Angabe entscheiden die Wörter des Textes. |
 | `limit` | integer |  | Höchste Anzahl Textstellen. |
-| `text` | string | ja | Frage oder Wörter, in jeder Sprache. |
+| `text` | string | ja | Frage oder Wörter, in jeder Sprache. Deutsche Begriffe des Gesetzes und der Artikel finden am meisten: «Mietzinsherabsetzung Mangel OR 259d». |

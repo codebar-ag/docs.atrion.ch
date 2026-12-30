@@ -8,7 +8,7 @@ description: "atrion API lease_delete_mistake (POST /leases/{id}/delete_mistake)
 
 `POST /api/atrion/v1/leases/{id}/delete_mistake`
 
-Supprime définitivement un bail saisi par erreur : seulement un brouillon auquel aucun autre bail n'est lié, avec son locataire, ses loyers, sa garantie de loyer et ses cautionnements. Ce qui a été vrai une fois est archivé ou terminé à la place. Uniquement atrion Administrator.
+Supprime définitivement un bail saisi par erreur : seulement un brouillon auquel aucun autre bail n'est lié, avec son locataire, ses loyers, sa garantie de loyer et ses cautionnements. Ce qui a été vrai une fois est archivé ou terminé à la place. Seulement atrion Administrator.
 
 | Propriété | Valeur |
 |---|---|

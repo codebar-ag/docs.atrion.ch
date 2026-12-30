@@ -5,7 +5,7 @@ description: "Alle MCP-Werkzeuge von atrion nach Bereich, erzeugt aus der OpenAP
 
 # MCP-Werkzeuge
 
-atrion bietet 308 Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; die Felder stehen in der [API-Referenz](../../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. Mit einem Schlüssel «nur lesen» erscheinen nur die lesenden Werkzeuge.
+atrion bietet 327 Werkzeuge. Jedes entspricht einer Operation der REST-API mit denselben Eingabefeldern; die Felder stehen in der [API-Referenz](../../api/referenz/index.md). Ein Werkzeug sieht nur, wer das Recht dafür hat. Mit einem Schlüssel «nur lesen» erscheinen nur die lesenden Werkzeuge.
 
 <div class="atrion-karten" markdown>
 [**Mandate** 10 Werkzeuge. Mandate anlegen, suchen, ändern und durch ihren Lebenslauf führen.](mandate.md)
@@ -21,8 +21,8 @@ atrion bietet 308 Werkzeuge. Jedes entspricht einer Operation der REST-API mit d
 [**Datenqualität** 9 Werkzeuge. Datenprüfungen ausführen und ihre Befunde lesen, übernehmen oder verwerfen.](datenqualitaet.md)
 [**Datenschutz** 9 Werkzeuge. Begehren betroffener Personen erfassen, prüfen, beantworten und abschliessen.](datenschutz.md)
 [**KI** 26 Werkzeuge. KI-Provider, ihre Verwendungen und der Token-Verbrauch.](ki.md)
-[**Kai** 4 Werkzeuge. Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit Quellen.](kai.md)
+[**Kai** 17 Werkzeuge. Kai fragen und im Fachwissen zur Schweizer Immobilienbewirtschaftung suchen, mit Quellen.](kai.md)
 [**Einstellungen** 4 Werkzeuge. Die Einstellungen von atrion lesen, ändern und zurücksetzen, auch für ein einzelnes Mandat.](einstellungen.md)
 [**Import** 5 Werkzeuge. Der Import einer Instanz mit Anfang und Ende und Sammelaufrufe mit bis zu 500 Operationen, zum Beispiel für die Übernahme aus einem Vorsystem, auch als Probelauf.](import.md)
-[**Stammdaten** 24 Werkzeuge. Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](stammdaten.md)
+[**Stammdaten** 30 Werkzeuge. Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.](stammdaten.md)
 </div>

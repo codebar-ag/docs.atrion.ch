@@ -8,7 +8,7 @@ description: "atrion API kai_ask (POST /op/kai.ask): Fragt Kai, den Experten fü
 
 `POST /api/atrion/v1/op/kai.ask`
 
-Fragt Kai, den Experten für Schweizer Immobilienbewirtschaftung. Kai antwortet aus dem eigenen Fachwissen, den Daten von atrion, die die Person sieht, und dem Internet und nennt zu jeder Aussage die Quelle. Die Frage geht an den KI-Provider von Kai; sie bleibt bei der Person, die gefragt hat, und im Audit-Protokoll. Willst du selbst aus den Textstellen antworten, nimm kai.search.
+Fragt Kai, den Experten für Schweizer Immobilienbewirtschaftung. Kai antwortet aus seinem Fachwissen, den Daten von atrion, die die Person sieht, dem Hauswissen ihrer Verwaltungen, der Dokumentation von atrion und dem Internet und nennt zu jeder Aussage die Quelle und bei einer kantonalen Regel den Kanton. Die Frage geht an den KI-Provider von Kai; sie bleibt bei der Person, die gefragt hat, und im Audit-Protokoll. Hat ein Gespräch Dokumente, E-Mails oder andere Texte von aussen gelesen, sucht Kai bei Fragen eines Programms nicht mehr im Internet. Willst du selbst aus den Textstellen antworten, nimm kai.search.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -27,5 +27,10 @@ Fragt Kai, den Experten für Schweizer Immobilienbewirtschaftung. Kai antwortet 
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
+| `about` | object |  | Der Datensatz, um den es in einem neuen Gespräch geht: Kai liest ihn bei jeder Frage, und der Kanton seiner Liegenschaft zählt. |
+| `about.id` | uuid | ja | Id des Datensatzes. |
+| `about.resource` | string: `lease`, `unit`, `property`, `contact` | ja | Was der Datensatz ist. |
+| `canton` | string: `AG`, `AI`, `AR`, `BE`, `BL`, `BS`, `FR`, `GE`, `GL`, `GR`, `JU`, `LU`, `NE`, `NW`, `OW`, `SG`, `SH`, `SO`, `SZ`, `TG`, `TI`, `UR`, `VD`, `VS`, `ZG`, `ZH` |  | Welcher Kanton für kantonale Regeln zählt, in diesem Gespräch ab jetzt. Standard ist der Kanton der Liegenschaft in about, sonst der unter Kai › Konfiguration. Der Kanton einer Liegenschaft, um die es in der Frage geht, geht immer vor. |
 | `conversation` | uuid |  | Gespräch, an das diese Frage anschliesst. |
 | `text` | string | ja | Die Frage. |
+| `wait` | boolean |  | True: Die Antwort kommt mit diesem Aufruf, nach bis zu zwei Minuten. False: Der Aufruf kommt sofort zurück, mit dem Status waiting; die Antwort liest man mit kai.conversation. |
