@@ -44,10 +44,10 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 | Messaggio | Cosa fai |
 |---|---|
 | «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Impostare la chiave**. |
-| «Il fornitore non è raggiungibile.» o «Il fornitore non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
+| «Il provider non è raggiungibile.» o «Il provider non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
 | «L'indirizzo porta nella rete locale.» | Inserisci l'indirizzo pubblico del provider. |
-| «Il fornitore rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
-| «Il fornitore non risponde in tempo.», «Al momento il fornitore non accetta altre richieste.» o «Il fornitore ha un guasto.» | Riprova più tardi. |
+| «Il provider rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
+| «Il provider non risponde in tempo.», «Al momento il fornitore non accetta altre richieste.» o «Il provider ha un guasto.» | Riprova più tardi. |
 
 **Autorizzazione per i dati personali.** **Può ricevere dati personali** vale per l'indirizzo per cui l'hai concessa. Se inserisci l'indirizzo di un altro server o un'altra interfaccia, atrion avvisa: salvando l'autorizzazione finisce e gli utilizzi che la richiedono vengono disattivati. Anche la chiave appartiene solo al suo server. Concedi di nuovo l'autorizzazione quando per il nuovo indirizzo esiste un contratto di trattamento dei dati, poi riattiva gli utilizzi.
 
