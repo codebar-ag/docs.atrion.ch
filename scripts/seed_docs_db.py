@@ -385,6 +385,16 @@ if "atrion.ai.price" in env and not env["atrion.ai.price"].search_count([]):
 # Kai mit der kleinen Wissensdatei der Tests von core, nie mit der echten: für die Bilder von Fragefeld, Quellen und
 # Konfiguration. Gefragt wird nichts, darum gibt es auch kein Bild einer Antwort
 if "atrion.kai" in env:
+    import sys
+    import types
+
+    # nur die eine Datei: Die Pakete der Tests brauchen Bibliotheken, die es auf dem Server nicht gibt
+    kai_tests = types.ModuleType("odoo.addons.atrion_kai.tests")
+    kai_tests.__path__ = [os.path.dirname(file_path("atrion_kai/tests/common.py"))]
+    ki_tests = types.ModuleType("odoo.addons.atrion_ai.tests.common")
+    ki_tests.AiData = object
+    sys.modules.update({"odoo.addons.atrion_kai.tests": kai_tests, "odoo.addons.atrion_ai.tests": types.ModuleType("odoo.addons.atrion_ai.tests"),
+                        "odoo.addons.atrion_ai.tests.common": ki_tests})
     from odoo.addons.atrion_kai.tests.common import AUTHORITY, NAMES, knowledge_file
 
     kai = env["atrion.kai"]._atrion_kai()
