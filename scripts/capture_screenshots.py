@@ -183,6 +183,10 @@ GEHEIM = ["input[type=password]", "[name=secret]", "[name=key]", "[name=qrcode]"
 JUTTA = os.environ.get("ATRION_LOGIN_2", "jutta.musterfrau@example.ch")
 
 
+# Der Browser spricht nur mit dem Stack auf diesem Rechner, nie mit dem Internet
+NUR_STACK = ["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost"]
+
+
 class Aufnahme:
     def __init__(self, browser, video_dir=None):
         self.browser = browser
@@ -2841,7 +2845,7 @@ def videos(ziel, gewuenscht, alle, eingebettet=False):
             status[s] = "unverändert"
     ff, fehler, zeilen = ffmpeg(), [], []
     with sync_playwright() as pw:
-        a = Aufnahme(pw.chromium.launch(slow_mo=250), video_dir=ziel / "roh")
+        a = Aufnahme(pw.chromium.launch(slow_mo=250, args=NUR_STACK), video_dir=ziel / "roh")
         a.neu()
         a.sprache_setzen(SPRACHE["odoo"])
         a.page.context.close(); a.page = None
@@ -2914,7 +2918,7 @@ def zusammenfassung(was, status):
 def screenshots(gewuenscht, alle):
     fehler, lock, status = [], lock_lesen(), {}
     with sync_playwright() as pw:
-        a = Aufnahme(pw.chromium.launch())
+        a = Aufnahme(pw.chromium.launch(args=NUR_STACK))
         a.neu()
         a.sprache_setzen(SPRACHE["odoo"])
         a.neu()
