@@ -1,7 +1,7 @@
 ---
 modul: atrion_contracts
 version: 20.0.1.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "Die App Mietverträge von atrion: ein Vertrag je Objekt mit Mietpartei, Konditionen, verknüpften Verträgen und Bürgschaften."
 ---
 

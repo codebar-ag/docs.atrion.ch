@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_address
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Swiss addresses: c/o, PO box, house number suffix, address block by the rules of Swiss Post, address types with validity and moves."
 ---
 

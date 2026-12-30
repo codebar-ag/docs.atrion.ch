@@ -22,7 +22,7 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
 ## Note
 
-- **Integrità: Avviso** con «Nessuna verifica finora» indica che non è ancora stata eseguita alcuna verifica dell'integrità. Vedi [Verificare l'integrità](integritaet-pruefen.md).
+- **Integrità: Avviso** con «Nessuna verifica finora» indica che non è ancora stata eseguita alcuna verifica dell'integrità. Dopo la prima verifica compare la sua data. Vedi [Verificare l'integrità](integritaet-pruefen.md).
 - **Dimensione dell'audit: Non ancora misurata** compare finché atrion non ha misurato il registro per la prima volta. Lo fa ogni notte.
 - Il registro non può essere modificato né eliminato, nemmeno dall'amministrazione.
 - Un clic su un riquadro apre le voci corrispondenti, ad esempio le modifiche di oggi.

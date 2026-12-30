@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "L'app IA : gérer les fournisseurs d'IA et leurs clés, choisir les utilisations et suivre les coûts et les jetons de chaque appel."
 ---
 
@@ -80,4 +80,4 @@ Sous **Gérance › Paramètres**, catégorie **IA**, **Jours de conservation de
 
 ## Droits
 
-L'app appartient à **atrion Administrator**. Seules ces personnes la voient, saisissent des fournisseurs, définissent des clés, choisissent les utilisations et voient la consommation de jetons, les coûts et les prix avec la majoration. Seules les personnes ayant les droits d'administration dans Odoo saisissent les prix et clôturent les mois. Un programme qui utilise l'IA a besoin d'un client API dont l'utilisateur est **atrion Administrator** et peut écrire : avec lui, il pose ses questions par atrion. atrion ne remet et n'affiche jamais la clé elle-même, seulement ses quatre derniers caractères. Personne ne peut modifier ou supprimer la consommation de jetons ; seul atrion vide question, réponse et erreur après le délai fixé. Par les interfaces (REST, MCP), atrion ne donne que les nombres, les coûts, le statut, la durée et l'enregistrement, jamais les textes.
+L'app appartient à **atrion Administrator**. Seules ces personnes la voient, saisissent des fournisseurs, définissent des clés, choisissent les utilisations et voient la consommation de jetons et les coûts. Elles saisissent aussi les prix avec la majoration et clôturent les mois. Un programme qui utilise l'IA a besoin d'un client API dont l'utilisateur est **atrion Administrator** et peut écrire : avec lui, il pose ses questions par atrion. atrion ne remet et n'affiche jamais la clé elle-même, seulement ses quatre derniers caractères. Personne ne peut modifier ou supprimer la consommation de jetons ; seul atrion vide question, réponse et erreur après le délai fixé. Par les interfaces (REST, MCP), atrion ne donne que les nombres, les coûts, le statut, la durée et l'enregistrement, jamais les textes.

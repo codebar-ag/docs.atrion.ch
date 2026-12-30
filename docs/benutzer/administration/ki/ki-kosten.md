@@ -8,7 +8,7 @@ atrion zeigt, was die KI kostet: den Preis des Providers, den Zuschlag und das T
 
 ## Wer darf das
 
-Personen mit der Rolle **atrion Administrator** sehen Kosten, Preise und Monatsbelege. Preise erfassen und Monate abschliessen dürfen nur Personen mit Administratorrechten in Odoo (**Einstellungen**).
+Personen mit der Rolle **atrion Administrator** sehen Kosten, Preise und Monatsbelege, erfassen Preise, berechnen fehlende Kosten und schliessen Monate ab. Administratorrechte in Odoo allein genügen nicht.
 
 ## Schritte
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "The AI app: manage AI providers and their keys, choose the uses and follow the costs and token usage of every AI call."
 ---
 
@@ -80,4 +80,4 @@ Under **Management › Settings**, category **AI**, **Days to keep question and 
 
 ## Access rights
 
-The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage, the costs and the prices with the markup. Only people with administrator rights in Odoo enter prices and close months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it asks its questions through atrion. atrion never hands out or shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.
+The app belongs to **atrion Administrator**. Only these people see it, add providers, set keys, choose uses and see the token usage and the costs. They also enter the prices with the markup and close the months. A program that uses AI needs an API client whose user is **atrion Administrator** and may write: with it, it asks its questions through atrion. atrion never hands out or shows the key itself, only its last four characters. Nobody can change or delete the token usage; only atrion empties question, answer and error after the set period. Over the interfaces (REST, MCP) atrion gives only numbers, costs, status, duration and record, never the texts.

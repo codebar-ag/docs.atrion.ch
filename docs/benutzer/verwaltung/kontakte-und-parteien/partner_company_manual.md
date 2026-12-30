@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "Firma oder Person: in atrion jeden Kontakt als Firma oder Person führen, auch einen Verein oder eine Firma ohne Mehrwertsteuernummer."
 ---
 

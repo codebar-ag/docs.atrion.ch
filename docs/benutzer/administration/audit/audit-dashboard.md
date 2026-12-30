@@ -22,7 +22,7 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 
 ## Hinweise
 
-- **Integrität: Warnung** mit «Noch keine Prüfung» heisst, dass noch keine Integritätsprüfung gelaufen ist. Siehe [Integrität prüfen](integritaet-pruefen.md).
+- **Integrität: Warnung** mit «Noch keine Prüfung» heisst, dass noch keine Integritätsprüfung gelaufen ist. Nach der ersten Prüfung steht dort ihr Datum. Siehe [Integrität prüfen](integritaet-pruefen.md).
 - **Audit-Grösse: Noch nicht gemessen** steht da, bis atrion das Protokoll zum ersten Mal gemessen hat. Das geschieht jede Nacht.
 - Ein Klick auf eine Kachel öffnet die Einträge dazu, zum Beispiel die Änderungen von heute.
 - Das Protokoll lässt sich nicht ändern und nicht löschen, auch nicht von der Administration.

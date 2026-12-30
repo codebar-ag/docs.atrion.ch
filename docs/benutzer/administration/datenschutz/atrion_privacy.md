@@ -1,7 +1,7 @@
 ---
 modul: atrion_privacy
 version: 20.0.1.0.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "Die App Datenschutz von atrion: Auskunft über alle Daten einer Person, Register der Begehren mit Frist, Adress- und Geburtstagsliste."
 ---
 

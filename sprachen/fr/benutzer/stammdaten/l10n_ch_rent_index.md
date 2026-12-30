@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Taux d’intérêt de référence et indice des prix à la consommation dans atrion : les chiffres officiels pour les loyers suisses."
 ---
 
@@ -23,13 +23,13 @@ Installée automatiquement avec [atrion](../verwaltung/atrion.md). Les taux de r
 
 ![Liste des taux d’intérêt de référence](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Après chaque annonce, une activité le rappelle à l’administrateur des paramètres responsable. Si le taux ne change pas, il ouvre l’entrée la plus récente et clique sur **Confirmer sans changement**. S’il change, il saisit avec **Nouveau** le taux et **Valable dès**.
+Après chaque annonce, une activité le rappelle à l’administrateur des paramètres responsable. Si le taux ne change pas, il ouvre l’entrée la plus récente et clique sur **Confirmer sans changement** ; lui seul voit ce bouton. Si le taux change, **atrion Administrator** ou l’administrateur des paramètres le saisit avec **Nouveau** : le taux et **Valable dès**, au plus tard demain, car un taux vaut dès le lendemain de sa publication. Le rappel est alors aussi réglé.
 
 **Données de base › Registres › Indice des prix à la consommation** montre l’indice par mois et par base. Ne comparez que des valeurs de la même base ; atrion ne convertit pas.
 
 ![Liste de l’indice des prix à la consommation](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 
-Un administrateur des paramètres corrige une valeur erronée dans l’entrée. Une mise à jour ne l’écrase pas, et la correction figure dans l’[audit](../administration/audit/audit_trail.md). Les entrées sont archivées, jamais supprimées.
+S’il manque un mois, par exemple parce que le serveur n’atteint pas l’OFS, **atrion Administrator** ou un administrateur des paramètres le saisit avec **Nouveau**. Cela n’est possible que pour un mois qui a déjà commencé. Ils corrigent une valeur erronée dans l’entrée. Une mise à jour ne l’écrase pas, et la correction figure dans l’[audit](../administration/audit/audit_trail.md). Les entrées sont archivées, jamais supprimées.
 
 Les programmes connectés et les assistants d’IA lisent les deux séries par l’[API d’atrion](../../api/index.md) et [MCP](../../mcp/index.md) ; `rent_index_lookup` donne pour un jour le taux en vigueur et le dernier indice.
 
@@ -42,4 +42,5 @@ Sous **Paramètres › Registres suisses**, bloc **Indices des loyers**, vous ch
 | Rôle | Peut |
 |---|---|
 | **atrion User** | consulter les deux listes |
-| **Administrateur des paramètres** | en plus saisir, confirmer et corriger des valeurs, lancer la mise à jour et modifier les paramètres |
+| **atrion Administrator** | en plus saisir, corriger et archiver des valeurs à la main |
+| **Administrateur des paramètres** | consulter les deux listes dans l’app **Registres suisses**, saisir, corriger et archiver des valeurs, confirmer le taux de référence avec **Confirmer sans changement**, lancer la mise à jour et modifier les paramètres |

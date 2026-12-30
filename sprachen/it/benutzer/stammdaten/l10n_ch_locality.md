@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_locality
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Località e comuni: numeri postali, comuni, distretti, cantoni e vie ufficiali della Svizzera in atrion, sempre aggiornati."
 ---
 
@@ -45,7 +45,7 @@ Solo gli amministratori delle impostazioni vedono l'app **Registri svizzeri** ne
 
 Ogni cantone esiste una sola volta. Il suo nome appare nella lingua della persona che sta lavorando e la ricerca lo trova in ogni lingua, ad esempio con «Genève» o «Genf».
 
-Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che scompaiono vengono archiviate, mai eliminate, così i vecchi indirizzi mantengono il loro riferimento. Solo le vie e i numeri civici della Posta vengono eliminati, e solo quando mancano in due file di seguito. I programmi collegati e gli assistenti IA leggono numeri postali e comuni tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md).
+Gli elenchi sono di sola lettura: solo l'aggiornamento li modifica. Le voci che scompaiono vengono archiviate, mai eliminate, così i vecchi indirizzi mantengono il loro riferimento. Per questo un comune mostra anche le sue località archiviate e, sotto **Predecessori**, i comuni confluiti in esso. Solo le vie e i numeri civici della Posta vengono eliminati, e solo quando mancano in due file di seguito. I programmi collegati e gli assistenti IA leggono numeri postali e comuni tramite l'[API atrion](../../api/referenz/stammdaten/index.md) e gli [strumenti MCP](../../mcp/werkzeuge/stammdaten.md).
 
 ## Impostazioni
 

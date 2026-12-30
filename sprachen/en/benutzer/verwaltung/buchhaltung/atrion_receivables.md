@@ -1,7 +1,7 @@
 ---
 modul: atrion_receivables
 version: 20.0.1.0.0
-quelle: 9f334892
+quelle: f191fce9
 description: "The Receivables app of atrion: take over, reverse and look up the opening balances of tenants and owners per mandate."
 ---
 
@@ -17,7 +17,7 @@ atrion does not charge rents yet. The balances therefore stay as you took them o
 
 ## Installation
 
-The app is part of every atrion installation, you do not install it separately: the command `odoo atrion_setup` sets it up, also on an instance that exists already. It builds on the [Leases](../mietvertraege/atrion_contracts.md) app and the accounting of Odoo Enterprise.
+The app is part of every atrion installation, you do not install it separately. It builds on the [Leases](../mietvertraege/atrion_contracts.md) app and the accounting of Odoo Enterprise.
 
 ## Features
 

@@ -1,7 +1,7 @@
 ---
 modul: atrion_documents
 version: 20.0.1.0.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "atrion Documents : classer les documents des mandats, les retrouver partout et générer des PDF à partir de vos propres modèles."
 ---
 

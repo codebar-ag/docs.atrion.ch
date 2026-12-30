@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Reference interest rate and consumer price index in atrion: the official figures for Swiss rents, with a reminder and updates."
 ---
 
@@ -23,13 +23,13 @@ Installed automatically with [atrion](../verwaltung/atrion.md). The reference in
 
 ![List of reference interest rates](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-After every announcement an activity reminds the responsible Settings administrator. If the rate stays the same, they open the latest entry and click **Confirm unchanged**. If it changes, they enter the rate and **Valid from** with **New**.
+After every announcement an activity reminds the responsible Settings administrator. If the rate stays the same, they open the latest entry and click **Confirm unchanged**; only they see this button. If the rate changes, **atrion Administrator** or the Settings administrator enters it with **New**: the rate and **Valid from**, tomorrow at the latest, because a rate applies from the day after its publication. That also settles the reminder.
 
 **Master data › Registers › Consumer price index** shows the index per month and index base. Compare only values on the same index base; atrion does not convert them.
 
 ![List of the consumer price index](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 
-A Settings administrator corrects a wrong value in the entry. An update does not overwrite it, and the correction is in the [audit](../administration/audit/audit_trail.md). Entries are archived, never deleted.
+If a month is missing, for example because the server cannot reach the BFS, **atrion Administrator** or a Settings administrator enters it with **New**. That only works for a month that has begun. They correct a wrong value in the entry. An update does not overwrite it, and the correction is in the [audit](../administration/audit/audit_trail.md). Entries are archived, never deleted.
 
 Connected programs and AI assistants read both series through the [atrion API](../../api/index.md) and [MCP](../../mcp/index.md); `rent_index_lookup` gives the rate in force and the last index for a day.
 
@@ -42,4 +42,5 @@ Under **Settings › Swiss registers**, block **Rent indexes**, you choose who i
 | Role | May |
 |---|---|
 | **atrion User** | view both lists |
-| **Settings administrator** | also enter, confirm and correct values, start the update and change the settings |
+| **atrion Administrator** | also enter, correct and archive values by hand |
+| **Settings administrator** | view both lists in the **Swiss registers** app, enter, correct and archive values, confirm the reference interest rate with **Confirm unchanged**, start the update and change the settings |

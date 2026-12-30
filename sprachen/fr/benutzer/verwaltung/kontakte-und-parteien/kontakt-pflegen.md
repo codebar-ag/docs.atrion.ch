@@ -26,7 +26,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Remarques
 
-- **E-mail**, **Téléphone** et **Site web** en haut du formulaire sont les coordonnées principales du contact. Les autres apps voient les mêmes valeurs, par exemple **Contacts** ou la fenêtre d'envoi d'un e-mail. atrion met le numéro de téléphone au format international et écrit l'adresse e-mail en minuscules, comme pour les autres entrées.
+- **E-mail**, **Téléphone** et **Site web** en haut du formulaire sont les coordonnées principales du contact. Les autres apps voient les mêmes valeurs, par exemple **Contacts** ou la fenêtre d'envoi d'un e-mail. atrion met le numéro de téléphone au format international, l'affiche par groupes (+41 44 000 01 01) et écrit l'adresse e-mail en minuscules, comme pour les autres entrées.
 - Passez un numéro qui n'est plus valable en inactif au lieu de le supprimer. Il reste en gris dans la liste.
 - Chaque modification apparaît dans le chatter à droite et dans l'audit.
 - Un contact dont vous n'avez plus besoin, vous l'archivez. Ce n'est possible que lorsqu'il n'est plus titulaire d'un mandat non archivé et plus membre d'une partie active. Sinon atrion montre toutes les raisons d'un coup au clic sur **Archiver**.

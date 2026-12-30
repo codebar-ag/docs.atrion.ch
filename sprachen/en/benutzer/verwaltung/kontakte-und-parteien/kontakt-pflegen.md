@@ -26,7 +26,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Notes
 
-- **Email**, **Phone** and **Website** at the top of the form are the contact's main details. The other apps see the same values, for example **Contacts** or the dialog for an email. atrion puts the phone number into international format and writes the email address in lower case, as for the further entries.
+- **Email**, **Phone** and **Website** at the top of the form are the contact's main details. The other apps see the same values, for example **Contacts** or the dialog for an email. atrion puts the phone number into international format, shows it in groups (+41 44 000 01 01) and writes the email address in lower case, as for the further entries.
 - Switch a number that is no longer valid to inactive instead of deleting it. It stays grey in the list.
 - Every change is shown in the chatter on the right and in the audit.
 - You archive a contact you no longer need. That works only once it is no longer the legal owner of a mandate that is not archived and no longer a member of an active party. Otherwise atrion shows all reasons at once when you click **Archive**.

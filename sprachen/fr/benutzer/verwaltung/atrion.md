@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "L'app atrion : mandats, parties, contacts, gérances et données de base pour la gérance immobilière sur Odoo."
 ---
 
@@ -88,8 +88,8 @@ La **Vue carte** des contacts est désactivée. Une personne ayant les droits d'
 
 | Rôle | Peut |
 |---|---|
-| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, affecter des équipes à un mandat, consulter les **Registres** sous **Données de base** ; voit les mandats de ses propres équipes (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
-| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, terminer des immeubles, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des mandats en brouillon, des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances, les équipes, les [paramètres](atrion_settings.md) et les données de base, régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
+| **atrion User** | Consulter, créer et modifier des mandats, des parties, des contacts et le parc immobilier, archiver des contacts et des parties, corriger des saisies erronées avec une note, demander l'activation d'un mandat ou d'un immeuble, affecter des équipes à un mandat, consulter les **Registres** sous **Données de base**, [exporter](../im-alltag/daten-austauschen/exportieren.md) des listes ; voit les mandats de ses propres équipes (voir [Autorisations](../administration/berechtigungen/index.md)) et ceux qu'elle a ouverts tant qu'ils sont en brouillon |
+| **atrion Administrator** | En plus activer, résilier, archiver et réactiver des mandats, terminer des immeubles, retirer ce qui a été saisi par erreur avec **Supprimer la saisie erronée**, par exemple des mandats en brouillon, des parties, des baux, des hypothèques et des dérogations de clés, tenir à jour les gérances, les équipes, les [paramètres](atrion_settings.md) et les données de base, saisir à la main l'[indice des prix à la consommation et le taux d'intérêt de référence](../stammdaten/l10n_ch_rent_index.md), [confirmer les comptes bancaires des mandats](../datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats), [saisir les prix de l'IA et clôturer ses mois](../administration/ki/ki-kosten.md), régler et lancer les contrôles de données et utiliser les apps **Autorisations**, **API** et **MCP**, avec leurs appels dans le journal d'audit ; voit tous les mandats |
 
 Les mandats que quelqu'un voit dépendent uniquement de ces droits, pas du sélecteur de sociétés en haut à droite. Un mandat choisi là ne pose que le filtre **Mandats choisis** dans les listes **Contacts**, **Parties**, **Mandats**, **Immeubles**, **Bâtiments**, **Objets**, **Propriétaires des objets** et **Constats**. Retirez-le dans la recherche pour tout voir de vos mandats ; si seule la société de gérance est choisie en haut à droite, ou si toutes les entrées sont cochées, les listes s'ouvrent sans lui et montrent tout. Contacts et parties restent un carnet d'adresses commun : un nouveau contact sans mandat apparaît dès que vous retirez le filtre. Le filtre **Sans mandat** montre les contacts qui n'appartiennent à aucun mandat.
 

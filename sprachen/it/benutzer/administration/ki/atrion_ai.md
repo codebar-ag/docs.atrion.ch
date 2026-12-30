@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "L'app IA: gestire i provider di IA e le loro chiavi, scegliere gli utilizzi e seguire costi e token di ogni chiamata."
 ---
 
@@ -80,4 +80,4 @@ Sotto **Amministrazione › Impostazioni**, categoria **IA**, **Giorni di conser
 
 ## Diritti
 
-L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token, i costi e i prezzi con il ricarico. Solo le persone con diritti di amministrazione in Odoo inseriscono i prezzi e chiudono i mesi. Un programma che usa l'IA ha bisogno di un client API il cui utente è **atrion Administrator** e può scrivere: con esso pone le sue domande tramite atrion. atrion non consegna e non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, costi, stato, durata e record, mai i testi.
+L'app appartiene ad **atrion Administrator**. Solo queste persone la vedono, inseriscono provider, impostano chiavi, scelgono gli utilizzi e vedono il consumo di token e i costi. Inseriscono anche i prezzi con il ricarico e chiudono i mesi. Un programma che usa l'IA ha bisogno di un client API il cui utente è **atrion Administrator** e può scrivere: con esso pone le sue domande tramite atrion. atrion non consegna e non mostra mai la chiave stessa, solo i suoi ultimi quattro caratteri. Nessuno può modificare o eliminare il consumo di token; solo atrion svuota domanda, risposta ed errore dopo il periodo impostato. Tramite le interfacce (REST, MCP) atrion fornisce solo numeri, costi, stato, durata e record, mai i testi.

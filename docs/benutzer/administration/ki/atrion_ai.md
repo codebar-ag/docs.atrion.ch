@@ -1,7 +1,7 @@
 ---
 modul: atrion_ai
 version: 20.0.1.4.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "Die App KI: KI-Provider und ihre Schlüssel verwalten, Verwendungen festlegen und Kosten und Token-Verbrauch jedes Aufrufs sehen."
 ---
 
@@ -80,4 +80,4 @@ Unter **Verwaltung › Einstellungen**, Kategorie **KI**, bestimmt **Tage, die A
 
 ## Rechte
 
-Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch, die Kosten und die Preise mit dem Zuschlag. Preise erfassen und Monate abschliessen dürfen nur Personen mit Administratorrechten in Odoo. Ein Programm, das KI nutzt, braucht einen API-Client, dessen Benutzer **atrion Administrator** ist und schreiben darf: damit stellt es seine Fragen über atrion. Den Schlüssel selbst gibt atrion nie heraus und zeigt ihn nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Kosten, Status, Dauer und Datensatz heraus, nie die Texte.
+Die App gehört zu **atrion Administrator**. Nur diese Personen sehen sie, erfassen Provider, setzen Schlüssel, wählen Verwendungen und sehen den Token-Verbrauch und die Kosten. Sie erfassen auch die Preise mit dem Zuschlag und schliessen die Monate ab. Ein Programm, das KI nutzt, braucht einen API-Client, dessen Benutzer **atrion Administrator** ist und schreiben darf: damit stellt es seine Fragen über atrion. Den Schlüssel selbst gibt atrion nie heraus und zeigt ihn nie an, nur seine letzten vier Zeichen. Den Token-Verbrauch kann niemand ändern oder löschen; nur atrion leert Anfrage, Antwort und Fehler nach der eingestellten Frist. Über die Schnittstellen (REST, MCP) gibt atrion nur Zahlen, Kosten, Status, Dauer und Datensatz heraus, nie die Texte.

@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_address
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Adresses suisses : c/o, case postale, complément du numéro, bloc d'adresse selon les règles de La Poste, types d'adresse avec validité et déménagements."
 ---
 

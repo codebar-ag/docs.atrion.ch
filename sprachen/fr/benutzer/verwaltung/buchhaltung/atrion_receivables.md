@@ -1,7 +1,7 @@
 ---
 modul: atrion_receivables
 version: 20.0.1.0.0
-quelle: 9f334892
+quelle: f191fce9
 description: "L'app Créances d'atrion : reprendre, extourner et consulter les soldes d'ouverture des locataires et propriétaires par mandat."
 ---
 
@@ -17,7 +17,7 @@ atrion ne facture pas encore les loyers. Les soldes restent donc tels que vous l
 
 ## Installation
 
-L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément : la commande `odoo atrion_setup` la met en place, aussi sur une instance qui existe déjà. Elle s'appuie sur l'app [Baux](../mietvertraege/atrion_contracts.md) et sur la comptabilité d'Odoo Enterprise.
+L'app fait partie de chaque installation d'atrion, vous ne l'installez pas séparément. Elle s'appuie sur l'app [Baux](../mietvertraege/atrion_contracts.md) et sur la comptabilité d'Odoo Enterprise.
 
 ## Fonctions
 

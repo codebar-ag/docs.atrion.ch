@@ -1,7 +1,7 @@
 ---
 modul: atrion_inbox
 version: 20.0.1.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "atrion Entrée : lire les documents reçus, les reconnaître et les classer dans le bon mandat, avec des règles claires de protection des données."
 ---
 

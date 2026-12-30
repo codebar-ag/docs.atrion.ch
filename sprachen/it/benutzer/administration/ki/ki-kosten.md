@@ -8,7 +8,7 @@ atrion mostra quanto costa l'IA: il prezzo del provider, il ricarico e il totale
 
 ## Chi può farlo
 
-Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustificativi mensili. Solo le persone con diritti di amministrazione in Odoo (**Impostazioni**) inseriscono i prezzi e chiudono i mesi.
+Le persone con il ruolo **atrion Administrator** vedono costi, prezzi e giustificativi mensili, inseriscono i prezzi, calcolano i costi mancanti e chiudono i mesi. I soli diritti di amministrazione in Odoo non bastano.
 
 ## Passaggi
 

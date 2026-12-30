@@ -1,7 +1,7 @@
 ---
 modul: audit_trail
-version: 20.0.1.17.0
-quelle: c4e3706
+version: 20.0.1.19.0
+quelle: f191fce9
 description: "L'app Audit: un registro immutabile di tutte le modifiche, gli accessi e le consultazioni in atrion, con estratti e verifiche dell'integrità."
 ---
 

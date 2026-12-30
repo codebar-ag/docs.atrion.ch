@@ -1,7 +1,7 @@
 ---
 modul: atrion
 version: 20.0.3.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "Die App atrion: Mandate, Parteien, Kontakte, Verwaltungen und Stammdaten der Liegenschaftsverwaltung auf Odoo."
 ---
 
@@ -88,8 +88,8 @@ Die **Kartenansicht** der Kontakte ist ausgeschaltet. Eine Person mit Administra
 
 | Rolle | Darf |
 |---|---|
-| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, Kontakte und Parteien archivieren, Fehlerfassungen mit einer Notiz korrigieren, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, einem Mandat Teams zuordnen, die Register unter **Stammdaten** ansehen; sieht die Mandate der eigenen Teams (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
-| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Liegenschaften beenden, irrtümlich Erfasstes mit **Fehlerfassung löschen** entfernen, zum Beispiel Mandate im Entwurf, Parteien, Mietverträge, Hypotheken und Übersteuerungen von Schlüsseln, Verwaltungen, Teams und [Einstellungen](atrion_settings.md) pflegen, die Stammdaten-Listen sehen und pflegen, Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
+| **atrion User** | Mandate, Parteien, Kontakte und das Portfolio ansehen, anlegen und bearbeiten, Kontakte und Parteien archivieren, Fehlerfassungen mit einer Notiz korrigieren, die Aktivierung eines Mandats oder einer Liegenschaft anfragen, einem Mandat Teams zuordnen, die Register unter **Stammdaten** ansehen, Listen [exportieren](../im-alltag/daten-austauschen/exportieren.md); sieht die Mandate der eigenen Teams (siehe [Berechtigungen](../administration/berechtigungen/index.md)) und die selbst eröffneten, solange sie im Entwurf sind |
+| **atrion Administrator** | zusätzlich Mandate aktivieren, kündigen, archivieren und reaktivieren, Liegenschaften beenden, irrtümlich Erfasstes mit **Fehlerfassung löschen** entfernen, zum Beispiel Mandate im Entwurf, Parteien, Mietverträge, Hypotheken und Übersteuerungen von Schlüsseln, Verwaltungen, Teams und [Einstellungen](atrion_settings.md) pflegen, die Stammdaten-Listen sehen und pflegen, [Landesindex und Referenzzinssatz](../stammdaten/l10n_ch_rent_index.md) von Hand erfassen, [Bankkonten der Mandate bestätigen](../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen), [KI-Preise erfassen und KI-Monate abschliessen](../administration/ki/ki-kosten.md), Datenprüfungen einstellen und starten und die Apps **Berechtigungen**, **API** und **MCP** nutzen, mit ihren Aufrufen im Audit-Protokoll; sieht alle Mandate |
 
 Welche Mandate jemand sieht, hängt nur von diesen Rechten ab, nicht vom Firmenwechsler oben rechts. Ein dort gewähltes Mandat setzt in den Listen **Kontakte**, **Parteien**, **Mandate**, **Liegenschaften**, **Gebäude**, **Objekte**, **Eigentümer der Objekte** und **Befunde** nur den Filter **Gewählte Mandate**. Du nimmst ihn in der Suche weg, um alles aus deinen Mandaten zu sehen; ist oben rechts nur die Verwaltungsfirma gewählt oder sind alle Einträge angehakt, öffnen sich die Listen ohne ihn und zeigen alles. Kontakte und Parteien bleiben ein gemeinsames Adressbuch: Ein neuer Kontakt ohne Mandat erscheint, sobald du den Filter wegnimmst. Der Filter **Ohne Mandat** zeigt die Kontakte, die zu keinem Mandat gehören.
 

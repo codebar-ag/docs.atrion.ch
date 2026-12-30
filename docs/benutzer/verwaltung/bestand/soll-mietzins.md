@@ -35,5 +35,5 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Eine Fehle
 - Einen falschen Betrag oder Tag änderst du im Reiter **Mietzins** mit dem Symbol **Korrigieren** in der Zeile (Stift) und nennst den Grund. Das Symbol daneben, **Beenden**, setzt den letzten Tag. Den Namen siehst du, wenn du mit der Maus auf das Symbol zeigst. Ein Rabatt ist ein positiver Betrag und wird abgezogen.
 - Ohne Fläche bleibt der Preis pro m² leer.
 - Im Reiter **Mietzins** blendest du die **Nebenkosten** mit dem Symbol rechts im Kopf der Liste ein.
-- Pro Durchgang erfasst du bis zu 500 Objekte. Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**; dafür brauchst du in Odoo das Recht zum Exportieren.
+- Pro Durchgang erfasst du bis zu 500 Objekte. Für Excel wählst du die Zeilen aus und dann **Aktionen › Exportieren**, siehe [Exportieren](../../im-alltag/daten-austauschen/exportieren.md).
 - Über die Schnittstelle: `target_rent_create`, `target_rent_create_many`, `target_rent_end` und `target_rent_correct`.

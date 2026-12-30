@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_rent_index
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Referenzzinssatz und Landesindex der Konsumentenpreise in atrion: die amtlichen Zahlen für Mietzinse, mit Erinnerung und Aktualisierung."
 ---
 
@@ -23,13 +23,13 @@ Wird mit [atrion](../verwaltung/atrion.md) automatisch installiert. Die Referenz
 
 ![Liste der Referenzzinssätze](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Nach jeder Bekanntgabe erinnert eine Aktivität den zuständigen Administrator der Einstellungen. Bleibt der Satz gleich, öffnet er den neusten Eintrag und klickt auf **Unverändert bestätigen**. Ändert er sich, erfasst er mit **Neu** den Satz und **Gültig ab**.
+Nach jeder Bekanntgabe erinnert eine Aktivität den zuständigen Administrator der Einstellungen. Bleibt der Satz gleich, öffnet er den neusten Eintrag und klickt auf **Unverändert bestätigen**; diesen Knopf sieht nur er. Ändert sich der Satz, erfasst ihn **atrion Administrator** oder der Administrator der Einstellungen mit **Neu**: den Satz und **Gültig ab**, spätestens morgen, denn ein Satz gilt ab dem Tag nach der Bekanntgabe. Damit ist auch die Erinnerung erledigt.
 
 **Stammdaten › Register › Landesindex der Konsumentenpreise** zeigt den Index je Monat und Indexbasis. Vergleiche nur Werte derselben Indexbasis; atrion rechnet nicht um.
 
 ![Liste des Landesindex](../../assets/screenshots/l10n_ch_rent_index/02-landesindex.png)
 
-Einen falschen Wert korrigiert ein Administrator der Einstellungen im Eintrag. Eine Aktualisierung überschreibt ihn nicht, und die Korrektur steht im [Audit](../administration/audit/audit_trail.md). Einträge werden archiviert, nie gelöscht.
+Fehlt ein Monat, zum Beispiel weil der Server das BFS nicht erreicht, erfasst ihn **atrion Administrator** oder ein Administrator der Einstellungen mit **Neu**. Das geht nur für einen Monat, der schon begonnen hat. Einen falschen Wert korrigieren sie im Eintrag. Eine Aktualisierung überschreibt ihn nicht, und die Korrektur steht im [Audit](../administration/audit/audit_trail.md). Einträge werden archiviert, nie gelöscht.
 
 Angebundene Programme und KI-Assistenten lesen beide Reihen über die [atrion API](../../api/index.md) und [MCP](../../mcp/index.md); `rent_index_lookup` nennt zu einem Tag den gültigen Satz und den letzten Index.
 
@@ -42,4 +42,5 @@ Unter **Einstellungen › Schweizer Register**, Block **Mietzins-Indizes**, legs
 | Rolle | Darf |
 |---|---|
 | **atrion User** | beide Listen ansehen |
-| **Administrator der Einstellungen** | zusätzlich Werte erfassen, bestätigen und korrigieren, die Aktualisierung starten und die Einstellungen ändern |
+| **atrion Administrator** | zusätzlich Werte von Hand erfassen, korrigieren und archivieren |
+| **Administrator der Einstellungen** | beide Listen in der App **Schweizer Register** ansehen, Werte erfassen, korrigieren und archivieren, den Referenzzinssatz mit **Unverändert bestätigen** bestätigen, die Aktualisierung starten und die Einstellungen ändern |

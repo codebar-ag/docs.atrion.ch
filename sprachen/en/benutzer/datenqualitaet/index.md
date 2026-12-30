@@ -59,7 +59,7 @@ From then on the accounts may stand on the invoices of the mandates, and payment
 
 | What you see | What you do |
 |---|---|
-| **Who can confirm?** stands in place of **Confirm** | You lack the right **Validate bank account**. Click it: atrion names who has it. A system administrator gives it on the user, under **Settings › Users**. |
+| **Who can confirm?** stands in place of **Confirm** | **atrion Administrator** and people with the right **Validate bank account** may confirm. Click it: atrion names who may. A system administrator gives the single right on the user, under **Settings › Users**. |
 | "The account has another IBAN than the one you compared: …" | Somebody changed the IBAN while the dialog was open. Compare it with the document of the bank again, then confirm. |
 | "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |

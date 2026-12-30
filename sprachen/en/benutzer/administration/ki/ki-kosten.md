@@ -8,7 +8,7 @@ atrion shows what the AI costs: the provider's price, the markup and the total, 
 
 ## Who can do this
 
-People with the role **atrion Administrator** see costs, prices and monthly receipts. Only people with administrator rights in Odoo (**Settings**) enter prices and close months.
+People with the role **atrion Administrator** see costs, prices and monthly receipts, enter prices, calculate missing costs and close months. Administrator rights in Odoo alone are not enough.
 
 ## Steps
 

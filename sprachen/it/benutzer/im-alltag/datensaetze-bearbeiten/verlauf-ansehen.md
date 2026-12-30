@@ -20,6 +20,7 @@ Tutte le persone che vedono il record. Vedi solo i campi che puoi leggere anche 
 
 - Contratto di locazione, oggetto e immobile mostrano anche cosa è successo a ciò che ne fa parte: garanzia, pigione, fideiussione, sfitto, pigione teorica, proprietà e documenti. **Attivato da** indica allora il record. Vedi solo ciò che puoi vedere anche altrove.
 - Sotto le modifiche si trovano, chiusi, **Sistema** (chi ha creato il record e quando) e, per i record importati, **Importazione** (vecchio sistema e vecchio numero). Un clic li apre.
+- Nella cronologia giorni e ore compaiono come nel modulo, le ore nel tuo fuso orario. Tramite REST e MCP (`record.history`) arrivano in formato ISO.
 - Una modifica compare nella cronologia circa un minuto dopo il salvataggio.
 - Se qualcuno modifica lo stesso record più volte in un passaggio, c'è una sola riga con il primo valore precedente e l'ultimo nuovo.
 - La cronologia proviene dall'[audit](../../administration/audit/audit_trail.md) e non può essere modificata. Chi ha il diritto **Audit: Lettura** trova tutte le voci in [Ricostruire le modifiche](../../administration/audit/aenderungen-nachvollziehen.md).

@@ -1,7 +1,7 @@
 ---
 modul: atrion_receivables
 version: 20.0.1.0.0
-quelle: 9f334892
+quelle: f191fce9
 description: "L'app Crediti di atrion: riprendere, stornare e consultare i saldi di apertura di conduttori e proprietari per mandato."
 ---
 
@@ -17,7 +17,7 @@ atrion non fattura ancora le pigioni. I saldi restano quindi come li hai ripresi
 
 ## Installazione
 
-L'app fa parte di ogni installazione di atrion, non la installi separatamente: il comando `odoo atrion_setup` la predispone, anche su un'istanza già esistente. Si basa sull'app [Contratti di locazione](../mietvertraege/atrion_contracts.md) e sulla contabilità di Odoo Enterprise.
+L'app fa parte di ogni installazione di atrion, non la installi separatamente. Si basa sull'app [Contratti di locazione](../mietvertraege/atrion_contracts.md) e sulla contabilità di Odoo Enterprise.
 
 ## Funzioni
 

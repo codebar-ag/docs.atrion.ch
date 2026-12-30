@@ -8,7 +8,7 @@ Scaricare i dati di un elenco in un file Excel o CSV.
 
 ## Chi può farlo
 
-Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni elenco; le immagini mostrano come esempio l'elenco degli utenti sotto **Impostazioni › Utenti e aziende › Utenti**.
+Tutte le persone con il ruolo **atrion User** o **atrion Administrator**, per ogni elenco che possono vedere. Il file contiene solo ciò che puoi vedere anche in atrion. Funziona allo stesso modo in ogni elenco; le immagini mostrano come esempio l'elenco degli utenti sotto **Impostazioni › Utenti e aziende › Utenti**.
 
 ## Passaggi
 
@@ -27,3 +27,5 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 ## Note
 
 - Salvi una selezione di campi come modello con **Seleziona un modello...**.
+- L'[audit](../../administration/audit/audit_trail.md) registra ogni esportazione: chi, quale elenco, quante righe e quali campi.
+- Le [informazioni su una persona](../../administration/datenschutz/auskunft-erteilen.md) non sono l'esportazione di un elenco. Richiedono un diritto a parte.

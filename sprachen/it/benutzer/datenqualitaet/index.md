@@ -59,7 +59,7 @@ Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pa
 
 | Cosa vedi | Cosa fai |
 |---|---|
-| Al posto di **Conferma** c'è **Chi può confermare?** | Ti manca il diritto **Convalida conto bancario**. Fai clic: atrion indica chi lo ha. L'amministrazione del sistema lo assegna all'utente, in **Impostazioni › Utenti**. |
+| Al posto di **Conferma** c'è **Chi può confermare?** | Possono confermare **atrion Administrator** e chi ha il diritto **Convalida conto bancario**. Fai clic: atrion indica chi può farlo. L'amministrazione del sistema assegna il singolo diritto all'utente, in **Impostazioni › Utenti**. |
 | «Il conto ha un IBAN diverso da quello che hai confrontato: …» | Qualcuno ha modificato l'IBAN mentre la finestra era aperta. Confrontalo di nuovo con il documento della banca, poi conferma. |
 | «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto. |
 | «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |

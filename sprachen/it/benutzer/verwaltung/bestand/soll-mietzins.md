@@ -35,5 +35,5 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo un **at
 - Correggi un importo o un giorno sbagliato nella scheda **Pigione** con l'icona **Correggi** (matita) nella riga e indichi il motivo. L'icona accanto, **Termina**, imposta l'ultimo giorno. Il nome appare quando punti l'icona con il mouse. Uno sconto è un importo positivo e viene dedotto.
 - Senza superficie il prezzo per m² resta vuoto.
 - Nella scheda **Pigione** mostri le **Spese accessorie** con l'icona a destra nell'intestazione dell'elenco.
-- Registri fino a 500 oggetti alla volta. Per Excel seleziona le righe e poi **Azioni › Esporta**; in Odoo serve il diritto di esportare.
+- Registri fino a 500 oggetti alla volta. Per Excel seleziona le righe e poi **Azioni › Esporta**, vedi [Esportare](../../im-alltag/daten-austauschen/exportieren.md).
 - Tramite l'interfaccia: `target_rent_create`, `target_rent_create_many`, `target_rent_end` e `target_rent_correct`.

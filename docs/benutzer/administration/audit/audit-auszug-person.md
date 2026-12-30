@@ -23,4 +23,5 @@ Personen mit dem Recht **Audit: Lesen**. Das Konto der Administration hat es von
 ## Hinweise
 
 - Jeder erstellte Auszug wird selbst im Audit protokolliert, mit Begründung.
+- Ein PDF fasst höchstens 10'000 Einträge. Sind es mehr, erstellt atrion es nicht und sagt es dir: Wähle CSV oder einen kürzeren Zeitraum. CSV hat keine Grenze.
 - Unter **Berichte › Ankerliste** findest du die Tagesanker als Nachweis für Revision und Prüfung.

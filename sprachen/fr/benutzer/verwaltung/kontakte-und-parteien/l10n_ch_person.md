@@ -1,7 +1,7 @@
 ---
 modul: l10n_ch_person
-version: 20.0.1.31.0
-quelle: 79777cc
+version: 20.0.1.33.0
+quelle: f191fce9
 description: "Données personnelles suisses : nom, sexe, naissance, lieu d'origine, état civil et autorisation de séjour avec codes officiels, et formule d'appel."
 ---
 

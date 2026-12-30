@@ -1,7 +1,7 @@
 ---
 modul: feedback_widget
 version: 20.0.1.3.0
-quelle: 3c3eb6e
+quelle: f191fce9
 description: "App Feedback : signaler un problème ou un souhait directement depuis atrion, avec un message et une image de la page."
 ---
 

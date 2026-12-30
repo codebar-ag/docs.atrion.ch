@@ -1,7 +1,7 @@
 ---
 modul: atrion_lease_forms
 version: 20.0.1.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "Die App Formulare Anfangsmietzins von atrion: weiss, wo das amtliche Formular Pflicht ist, füllt es aus und legt es beim Vertrag ab."
 ---
 

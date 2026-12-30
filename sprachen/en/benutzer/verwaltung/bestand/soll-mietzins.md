@@ -35,5 +35,5 @@ People with the **atrion User** or **atrion Administrator** role. Only an **atri
 - To change a wrong amount or day, use the icon **Correct** (pencil) in the row on the **Rent** tab and give the reason. The icon beside it, **End**, sets the last day. The name shows when you point at the icon. A discount is a positive amount and is subtracted.
 - Without an area the price per m² stays empty.
 - On the **Rent** tab you show the **Ancillary costs** with the icon at the right of the list header.
-- You enter up to 500 units at a time. For Excel select the rows and then **Actions › Export**; you need the export right in Odoo for that.
+- You enter up to 500 units at a time. For Excel select the rows and then **Actions › Export**, see [Exporting](../../im-alltag/daten-austauschen/exportieren.md).
 - Through the interface: `target_rent_create`, `target_rent_create_many`, `target_rent_end` and `target_rent_correct`.

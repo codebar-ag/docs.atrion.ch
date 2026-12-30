@@ -23,4 +23,5 @@ People with the **Audit: Read** right. The administration account has it from th
 ## Notes
 
 - Every extract created is itself logged in the audit, with its reason.
+- A PDF holds 10,000 entries at most. If there are more, atrion does not create it and tells you: choose CSV or a shorter period. CSV has no limit.
 - Under **Reports › Anchor list** you find the daily anchors as evidence for auditors.

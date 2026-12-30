@@ -8,7 +8,7 @@ Télécharger les données d'une liste dans un fichier Excel ou CSV.
 
 ## Qui peut le faire
 
-Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans toutes les listes ; les images montrent comme exemple la liste des utilisateurs sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**.
+Toute personne ayant le rôle **atrion User** ou **atrion Administrator**, pour chaque liste qu'elle peut voir. Le fichier ne contient que ce que vous pouvez aussi voir dans atrion. Cela fonctionne de la même façon dans toutes les listes ; les images montrent comme exemple la liste des utilisateurs sous **Paramètres › Utilisateurs & Sociétés › Utilisateurs**.
 
 ## Étapes
 
@@ -27,3 +27,5 @@ Toute personne qui peut voir la liste. Cela fonctionne de la même façon dans t
 ## Remarques
 
 - Vous enregistrez une sélection de champs comme modèle avec **Sélectionner un modèle...**.
+- L'[audit](../../administration/audit/audit_trail.md) retient chaque export : qui, quelle liste, combien de lignes et quels champs.
+- Les [renseignements sur une personne](../../administration/datenschutz/auskunft-erteilen.md) ne sont pas l'export d'une liste. Ils demandent un droit à part.

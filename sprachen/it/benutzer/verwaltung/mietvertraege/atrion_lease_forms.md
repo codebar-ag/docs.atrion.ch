@@ -1,7 +1,7 @@
 ---
 modul: atrion_lease_forms
 version: 20.0.1.0.0
-quelle: 65ef1558
+quelle: f191fce9
 description: "L'app Moduli per la pigione iniziale di atrion: sa dove il modulo ufficiale è obbligatorio, lo compila e lo archivia nel contratto."
 ---
 

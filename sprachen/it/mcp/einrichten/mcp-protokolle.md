@@ -29,3 +29,4 @@ Le persone con il ruolo **atrion Administrator**. Nel log dell'audit vedono solo
 - Un'esecuzione di prova e una chiamata non riuscita non lasciano eventi aziendali, perché non è stato salvato nulla. La chiamata stessa è nell'elenco, un'esecuzione di prova con l'aggiunta «(esecuzione di prova)». Con i filtri **Esecuzione di prova** e **Senza esecuzioni di prova** mostri solo queste o le nascondi.
 - Se una modifica a un client OAuth o a un'app collegata non può essere registrata, atrion la rifiuta.
 - Le voci non vengono mai eliminate.
+- Un clic su una riga apre la chiamata. Ciò che ha modificato e letto, e cos'altro è successo nella stessa sessione, atrion lo mostra solo a chi ha il diritto **Audit: Lettura**.

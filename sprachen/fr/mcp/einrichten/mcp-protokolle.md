@@ -29,3 +29,4 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 - Un essai à blanc et un appel échoué ne laissent aucun événement métier, car rien n'a été enregistré. L'appel lui-même figure dans la liste, un essai à blanc avec la mention « (essai à blanc) ». Avec les filtres **Essai à blanc** et **Sans essais à blanc**, vous n'affichez qu'eux ou vous les masquez.
 - Si une modification d'un client OAuth ou d'une app connectée ne peut pas être journalisée, atrion la refuse.
 - Les entrées ne sont jamais supprimées.
+- Un clic sur une ligne ouvre l'appel. Ce qu'il a modifié et lu, et ce qui s'est passé d'autre dans la même session, atrion ne le montre qu'aux personnes ayant le droit **Audit : Lecture**.

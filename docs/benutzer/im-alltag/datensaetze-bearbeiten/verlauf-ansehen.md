@@ -20,6 +20,7 @@ Alle, die den Datensatz sehen dürfen. Du siehst nur die Felder, die du auch im 
 
 - Mietvertrag, Objekt und Liegenschaft zeigen auch, was mit dem geschah, was dazugehört: Kaution, Mietzins, Bürgschaft, Leerstand, Soll-Mietzins, Eigentum und Dokumente. **Ausgelöst von** nennt dann den Datensatz. Du siehst davon nur, was du auch sonst sehen darfst.
 - Unter den Änderungen stehen zugeklappt **System** (wer den Datensatz wann angelegt hat) und, bei importierten Datensätzen, **Import** (Altsystem und alte Nummer). Ein Klick öffnet sie.
+- Tage und Zeiten stehen im Verlauf so wie im Formular, die Zeiten in deiner Zeitzone. Über REST und MCP (`record.history`) kommen sie im ISO-Format.
 - Eine Änderung erscheint im Verlauf etwa eine Minute nach dem Speichern.
 - Ändert jemand denselben Datensatz in einem Schritt mehrmals, steht eine Zeile mit dem ersten alten und dem letzten neuen Wert da.
 - Der Verlauf kommt aus dem [Audit](../../administration/audit/audit_trail.md) und lässt sich nicht ändern. Wer das Recht **Audit: Lesen** hat, findet alle Einträge unter [Änderungen nachvollziehen](../../administration/audit/aenderungen-nachvollziehen.md).

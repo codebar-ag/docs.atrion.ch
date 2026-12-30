@@ -21,6 +21,10 @@ I dati di atrion cambiano solo per tre vie: l'interfaccia web, l'[API REST](grun
 
 La risposta ha lo stato `403` e indica la via `/api/atrion/v1`. Lo stesso vale per le vie più vecchie di Odoo, `/jsonrpc` e `/xmlrpc`.
 
+## Solo lettura: /json/1
+
+Accanto, Odoo offre `/json/1`. Questa interfaccia legge un elenco o un modulo così come lo mostra l'interfaccia web e non modifica nulla. È disattivata finché l'amministrazione del sistema non imposta il parametro di sistema `web.json.enabled`. Da quel momento chi può [esportare](../benutzer/im-alltag/daten-austauschen/exportieren.md) elenchi, quindi ogni **atrion User**, legge così anche dati di atrion, con i propri diritti. Odoo la definisce sperimentale. Per i programmi usa l'API REST.
+
 ## Perché
 
 - **Regole:** a ogni modifica atrion controlla diritti, periodi, motivi e note. Scrivere direttamente in una tabella aggira i testi e i processi che ci sono dietro.
@@ -36,4 +40,4 @@ Gli elenchi di atrion non hanno un'importazione da un file CSV o Excel. Un file 
 
 - **Riprendere molti record:** con la chiamata cumulativa dell'API REST, prima come esecuzione di prova, vedi [Scrivere](grundlagen.md#scrivere).
 - **Inserire singoli record:** nell'interfaccia web.
-- **Le esportazioni restano:** puoi sempre scaricare ogni elenco come file Excel o CSV, vedi [Esportare](../benutzer/im-alltag/daten-austauschen/exportieren.md).
+- **Le esportazioni restano:** con il ruolo **atrion User** puoi scaricare ogni elenco che vedi come file Excel o CSV, vedi [Esportare](../benutzer/im-alltag/daten-austauschen/exportieren.md).

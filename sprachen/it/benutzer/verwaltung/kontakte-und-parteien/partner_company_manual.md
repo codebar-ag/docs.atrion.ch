@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "Azienda o persona: gestire ogni contatto in atrion come azienda o come persona, anche un'associazione o un'azienda senza numero IVA."
 ---
 

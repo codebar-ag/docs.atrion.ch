@@ -33,5 +33,6 @@ Les personnes ayant le rôle **atrion Administrator**. Dans le journal d'audit, 
 - Les événements désignent un client et les autres enregistrements par leur code ou leur numéro, jamais par un numéro interne de la base de données.
 - Si une modification d'un client API, d'un client OAuth ou d'une app connectée ne peut pas être journalisée, atrion la refuse.
 - Les entrées ne sont jamais supprimées.
+- Un clic sur une ligne ouvre l'appel. Ce qu'il a modifié et lu, et ce qui s'est passé d'autre dans la même session, atrion ne le montre qu'aux personnes ayant le droit **Audit : Lecture**.
 - Les appels des assistants IA se trouvent sous [Retracer les appels MCP](../../mcp/einrichten/mcp-protokolle.md).
 - La liste fait partie de l'[audit](../../benutzer/administration/audit/aenderungen-nachvollziehen.md). Qui a le droit **Audit : Lecture** y trouve aussi, sous **Audit › Journaux**, ce que les personnes ont fait dans l'interface.

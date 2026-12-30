@@ -1,7 +1,7 @@
 ---
 modul: atrion_receivables
 version: 20.0.1.0.0
-quelle: 9f334892
+quelle: f191fce9
 description: "Die App Forderungen von atrion: Eröffnungssaldi der Mietparteien und Eigentümer je Mandat übernehmen, stornieren und nachschlagen."
 ---
 
@@ -17,7 +17,7 @@ atrion stellt noch keine Mietzinse in Rechnung. Die Saldi bleiben darum, wie du 
 
 ## Installation
 
-Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln: Der Befehl `odoo atrion_setup` richtet sie ein, auch auf einer Instanz, die es schon gibt. Sie baut auf der App [Mietverträge](../mietvertraege/atrion_contracts.md) und der Buchhaltung von Odoo Enterprise auf.
+Die App gehört zu jeder Installation von atrion, du installierst sie nicht einzeln. Sie baut auf der App [Mietverträge](../mietvertraege/atrion_contracts.md) und der Buchhaltung von Odoo Enterprise auf.
 
 ## Funktionen
 

@@ -1,7 +1,7 @@
 ---
 modul: partner_company_manual
 version: 20.0.1.0.1
-quelle: 65ef1558
+quelle: f191fce9
 description: "Company or Person: keep every contact in atrion as a company or a person, including an association or a company without a VAT number."
 ---
 
