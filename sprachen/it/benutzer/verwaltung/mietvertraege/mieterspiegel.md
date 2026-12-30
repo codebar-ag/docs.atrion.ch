@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Gli oggetti sfitti indicano il motivo se dice più di «Sfitto», per esempio «Ristrutturazione».
+1. Apri **Amministrazione › Contratti di locazione › Specchietto locativo**. Ogni oggetto compare una volta, con conduttore, pigione netta, spese accessorie e pigione lorda. Con l'icona a destra nell'intestazione dell'elenco mostri il **Motivo dello sfitto**: compare per gli oggetti sfitti se dice più di «Sfitto», per esempio «Ristrutturazione».
 
     ![Specchietto locativo di un immobile](../../../assets/screenshots/mieterspiegel/01-liste.png)
 

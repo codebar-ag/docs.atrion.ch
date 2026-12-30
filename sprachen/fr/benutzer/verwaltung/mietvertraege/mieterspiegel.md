@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**, pour l
 
 ## Étapes
 
-1. Ouvrez **Gérance › Baux › État locatif**. Chaque objet figure une seule fois, avec locataire, loyer net, frais accessoires et loyer brut. Les objets vacants indiquent le motif s'il en dit plus que « Vacant », par exemple « Transformation ».
+1. Ouvrez **Gérance › Baux › État locatif**. Chaque objet figure une seule fois, avec locataire, loyer net, frais accessoires et loyer brut. Avec l'icône à droite dans l'en-tête de la liste, vous affichez le **Motif de vacance** : il figure pour les objets vacants s'il en dit plus que « Vacant », par exemple « Transformation ».
 
     ![État locatif d'un immeuble](../../../assets/screenshots/mieterspiegel/01-liste.png)
 
