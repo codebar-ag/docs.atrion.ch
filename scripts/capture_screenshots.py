@@ -319,6 +319,11 @@ class Aufnahme:
         ordner.mkdir(parents=True, exist_ok=True)
         datei = ordner / f"{nr:02d}-{name}.png"
         self.pruefen(f"{slug}/{datei.name}")
+        if os.environ.get("TEXTE"):  # was auf dem Bild zu lesen ist, zum Vergleich mit dem Text der Seite
+            texte = pathlib.Path(os.environ["TEXTE"]); texte.mkdir(parents=True, exist_ok=True)
+            (texte / f"{SPRACHE['code']}-{slug}-{datei.stem}.txt").write_text(self.page.evaluate(
+                "() => document.body.innerText + '\\n' + [...document.querySelectorAll('[placeholder],[title],[aria-label],[data-tooltip]')]"
+                ".flatMap(e => ['placeholder', 'title', 'aria-label', 'data-tooltip'].map(n => e.getAttribute(n))).filter(Boolean).join('\\n')"), encoding="utf-8")
         # Der Rahmen um den kleinen Pfeil der Suche sieht ohne Menü aus wie ein Fehler
         self.page.evaluate("() => { const e = document.activeElement; if (e && e.matches('.o_searchview_dropdown_toggler:not(.show)')) e.blur() }")
         png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske) if s not in offen],
@@ -2376,7 +2381,7 @@ def mandatskonten(a):
     a.bild("mandatskonten", 3, "wer-kann-bestaetigen")
 
 
-@seite
+@seite(slugs=("atrion_kai",))
 def atrion_kai(a):
     """Kai mit der Wissensdatei der Tests von core (seed_docs_db.py). Gestellt wird keine Frage: Es ginge ein Aufruf hinaus."""
     p = a.neu()
