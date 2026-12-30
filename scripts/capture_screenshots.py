@@ -323,7 +323,8 @@ class Aufnahme:
             texte = pathlib.Path(os.environ["TEXTE"]); texte.mkdir(parents=True, exist_ok=True)
             (texte / f"{SPRACHE['code']}-{slug}-{datei.stem}.txt").write_text(self.page.evaluate(
                 "() => document.body.innerText + '\\n' + [...document.querySelectorAll('[placeholder],[title],[aria-label],[data-tooltip]')]"
-                ".flatMap(e => ['placeholder', 'title', 'aria-label', 'data-tooltip'].map(n => e.getAttribute(n))).filter(Boolean).join('\\n')"), encoding="utf-8")
+                ".flatMap(e => ['placeholder', 'title', 'aria-label', 'data-tooltip'].map(n => e.getAttribute(n))).concat([...document.querySelectorAll('input,textarea,select')]"
+                ".map(e => e.tagName === 'SELECT' ? e.selectedOptions[0]?.text : e.value)).filter(Boolean).join('\\n')"), encoding="utf-8")
         # Der Rahmen um den kleinen Pfeil der Suche sieht ohne Menü aus wie ein Fehler
         self.page.evaluate("() => { const e = document.activeElement; if (e && e.matches('.o_searchview_dropdown_toggler:not(.show)')) e.blur() }")
         png = self.page.screenshot(full_page=True, mask=[self.page.locator(s) for s in (*GEHEIM, *maske) if s not in offen],

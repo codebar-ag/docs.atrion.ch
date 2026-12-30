@@ -214,6 +214,16 @@
       "03-passende-verwendungen.png": "9905d075206282adcbb6bfea96684a3269466bb2e6827da191549f56c2e6f002"
     }
   },
+  "atrion_kai": {
+    "eingabe": "9f0bbe3a8d24378880171c12f3982dc54ec29ed4e560fb01a892dda1c3a5e93d",
+    "screenshots": {
+      "01-fragen.png": "3ce0b106011f9f7c26a19fa436ed6f71d5eefbe5de98fb2caab42a7500f74604",
+      "02-kanton.png": "8f5a21ea77c5191a13673ae2c699016f35971200452297be378c95b4095c678e",
+      "03-quellen.png": "3656c1c728cf4802a09e4eba1b26fb734bc656df48d46fbc82c8a3e4094a7f3c",
+      "04-quelle.png": "b7d0af193e0b961cfc1edbb01ece928d300b55837a0bba00e527c1cd6c4d9d11",
+      "05-konfiguration.png": "34ebf0b4542043bff8d310cf8629528f7d4d19c57974fc0e5f5c8e9169f2158c"
+    }
+  },
   "atrion_settings": {
     "eingabe": "aa648368d24d5db53eeabdd777a5a78d9ca035c56415b50c1b78c99edbfc8205",
     "screenshots": {
@@ -534,6 +544,15 @@
     "screenshots": {
       "01-regeln.png": "900fb7f4d86e0367225569d2bd0df74e005422beb5e590b20ea5bc88a02fc616",
       "02-regel.png": "27e695669f1d9b2c9fddfefdb872fe88335f14784089e982d879c757f6da2485"
+    }
+  },
+  "eroeffnungssaldi": {
+    "eingabe": "2956805c985198728a480a5a148804296a3f6a1ec641657184ee392e974f9163",
+    "screenshots": {
+      "01-liste.png": "9c8c29667574714daa8ea174a9989ab39246ea4237496ac78f91bd593d449cbe",
+      "02-erfassen.png": "9f04d06533bd6c9e926763fb77735db2776815597a6592be7d9b549ddb4af4af",
+      "03-buchung.png": "c4e993de34e038b3cb60a026416728437c98e21d822d208af00e5da7ede99bcc",
+      "04-stornieren.png": "dac8ef5eac1c38812f29cde5e043353c539a635d3b5942a88303c0900596c8c6"
     }
   },
   "exportieren": {
