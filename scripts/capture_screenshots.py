@@ -2680,7 +2680,7 @@ def claude_zustimmung(a):
             ids = [{"client_id": json.load(antwort)["client_id"]}]
     query = urllib.parse.urlencode({
         "response_type": "code", "client_id": ids[0]["client_id"], "redirect_uri": "https://claude.ai/api/mcp/auth_callback",
-        "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoe2OwvFrEMTJguCQaoeKPfXzJ6PZGNwh3nKl4",
+        "scope": "mcp", "state": "doku", "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
         "code_challenge_method": "S256", "resource": URL + "/atrion/mcp"})
     p.goto(URL + "/atrion/oauth/authorize?" + query); p.wait_for_load_state("networkidle"); a.ruhe(1200)
     return ids[0]["client_id"]
