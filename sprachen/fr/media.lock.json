@@ -248,9 +248,9 @@
     }
   },
   "audit-dashboard": {
-    "eingabe": "a4d34c003b7a33abf3dd4e6f1c4e802e6c05fe5f972c449901149160a6d1f3cc",
+    "eingabe": "50deb484efc27eeb90890fb99f176ea444b5e5ef627234fcd41d23a8929990b3",
     "screenshots": {
-      "01-dashboard.png": "c3cd11b56ecd2d77028405c207328aa224aadfa5bf71dec0fcdaeda7ae3dcbac"
+      "01-dashboard.png": "6b77d3cba0bd1db679f37719771ac565f9b2c667e09c022da6980931a39ff7b3"
     },
     "video": {
       "datei": "audit-dashboard.mp4",
@@ -1332,9 +1332,9 @@
     }
   },
   "verlauf-ansehen": {
-    "eingabe": "ef0e200c1f0030cd4c9b282c42513bb0b9b589815f2ebf7b96240b0a758d4f66",
+    "eingabe": "aa58a3440cb23d641dee46158e3300377765db82b75bdf7db2c95d65e75fe808",
     "screenshots": {
-      "01-verlauf.png": "503b200ab2703653ca3b9a1e3a730499e201c8d16c591bad6eaf29a5cae22556"
+      "01-verlauf.png": "d5633fa88318a87816b9dc1abbef6c2ce146985b673d22030d27b9a6299646b1"
     }
   },
   "verwaltung-anlegen": {
