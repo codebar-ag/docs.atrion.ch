@@ -38,6 +38,5 @@ Personen mit dem Recht **atrion Datenschutz: Export**.
 - Ein Mietvertrag, der nie begann, steht als «kam nicht zustande» darin. Hast du Kontakte [zusammengeführt](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#kontakte-zusammenfuhren), enthält die Auskunft auch die Änderungen, früheren Namen und KI-Aufrufe der gelöschten Kontakte.
 - Zu jedem Empfänger nennt die Auskunft den Staat und, ausserhalb der Schweiz, die Garantie. Du trägst beides beim API-Client und beim KI-Provider ein: **Bearbeitung der Daten in** und **Garantie im Ausland**. Verspricht ein Empfänger nur ein Gebiet, wählst du **Gebiet statt Staat**. Bei OpenAI, Mistral und Anthropic schlägt atrion den Ort vor. Fehlt etwas, steht dort **Staat oder Garantie fehlt**.
 - Andere Mitglieder einer Gemeinschaft stehen nur mit Namen und Rolle darin.
-- Ohne Begehren erstellst du die Auskunft direkt am Kontakt: im Menü **⋮** neben dem Namen mit **Datenschutzauskunft erstellen**.
 - Erteilst du keine Auskunft, wählst du **Ablehnen** und nennst den Grund.
 - Ein beantwortetes Begehren wird archiviert, nie gelöscht.

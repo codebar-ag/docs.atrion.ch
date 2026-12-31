@@ -38,6 +38,5 @@ People with the right **atrion Data protection: Export**.
 - A lease that never began is listed as "did not take place". If you [merged](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#merging-contacts) contacts, the information also contains the changes, former names and AI calls of the deleted contacts.
 - For every recipient the information names the country and, outside Switzerland, the safeguard. You enter both on the API client and the AI provider: **Data are processed in** and **Safeguard abroad**. If a recipient commits to an area only, choose **Area instead of a country**. For OpenAI, Mistral and Anthropic, atrion proposes the place. If something is missing, it says **Country or safeguard missing**.
 - Other members of a community appear only with their name and role.
-- Without a request, you create the information directly on the contact: in the menu **⋮** beside the name with **Create information**.
 - If you give no information, choose **Refuse** and state the reason.
 - An answered request is archived, never deleted.
