@@ -8,7 +8,7 @@ description: "atrion API privacy_request_complete (POST /privacy_requests/{id}/c
 
 `POST /api/atrion/v1/privacy_requests/{id}/complete`
 
-Chiude una richiesta una volta inviata la risposta. Servono un'identità verificata e, secondo il tipo, le informazioni create a tale scopo (contact.data_report con request) o il risultato: una rettifica o una cancellazione indica che cosa è stato fatto; una cancellazione richiede il contatto anonimizzato o una menzione di contestazione.
+Chiude una richiesta una volta inviata la risposta. Servono un'identità verificata e, secondo il tipo, le informazioni create a tale scopo (contact.data_report con request) o il risultato: una rettifica o una cancellazione indica che cosa è stato fatto; una cancellazione richiede il contatto anonimizzato o dati contrassegnati come contestati.
 
 | Proprietà | Valore |
 |---|---|

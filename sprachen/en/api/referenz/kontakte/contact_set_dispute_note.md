@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Sets, changes or removes the dispute note of a contact (art."
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Marks data of a contact as disputed; null removes the mark."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispu
 
 `POST /api/atrion/v1/contacts/{id}/set_dispute_note`
 
-Sets, changes or removes the dispute note of a contact (art. 32 par. 3 FADP): for data whose accuracy cannot be proved, or that must be kept although the person wants them erased.
+Marks data of a contact as disputed; null removes the mark. This is the dispute note of art. 32 par. 3 FADP, for data whose accuracy cannot be proved, or that must be kept although the person wants them erased.
 
 | Property | Value |
 |---|---|
@@ -28,4 +28,4 @@ Sets, changes or removes the dispute note of a contact (art. 32 par. 3 FADP): fo
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `note` | string or null | yes | What the person disputes; null removes the note. |
+| `note` | string or null | yes | What the person disputes; null removes the mark. |

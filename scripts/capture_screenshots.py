@@ -1756,7 +1756,8 @@ def formular_anfangsmietzins(a):
     mandat = uuid(a, "atrion.mandate", ["number", "=", "1001"])  # Basel-Stadt: dort liefert atrion das Formular mit
     haus = op(a, "property.create", mandate=mandat, number="104", type="residential", street="Beispielstrasse", house_number="25", zip="4057", city="Basel",
               date_start=f"{JAHR}-01-01")
-    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76)
+    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76,
+       target_rent=[{"component": "net", "amount": 1640}, {"component": "advance_heating_ancillary", "amount": 180}])
     einheit = a.rpc("atrion.mandate", "read", [[a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]], ["management_unit_id"]])[0]["management_unit_id"][0]
     absender = a.rpc("res.partner", "create", [{"name": "Bewirtschaftung Zürich", "is_company": True, "street_name": "Musterstrasse", "street_number": "1", "zip": "8000", "city": "Zürich"}])
     a.rpc("atrion.management.unit", "write", [[einheit], {"partner_id": absender if isinstance(absender, int) else absender[0]}])

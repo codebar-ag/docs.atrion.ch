@@ -53,6 +53,8 @@ Crea un oggetto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `room_height` | number |  | Altezza del locale in m. |
 | `rooms` | number |  | Locali a passi di 0.5, p. es. 3.5. |
 | `shared_use` | Elenco di Valore: id o codice (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Locali e superfici condivisi con altri, l'elenco completo: id o codici di atrion.master.shared.facility, p. es. laundry. |
+| `target_rent` | Elenco di object |  | A quanto l'oggetto va locato, dal suo primo giorno: l'elenco completo delle componenti con una pigione netta superiore a 0. Obbligatorio, salvo nella proprietà per piani e per uso proprio (vacancy_reason own_use). Modifiche successive: target_rent.create. |
+| `target_rent_start` | date |  | Primo giorno di target_rent; predefinito il primo giorno dell'oggetto. Per un oggetto più vecchio di quanto si sa della sua pigione; al più tardi oggi. |
 | `type` | Valore: id o codice (`apartment`, `house`, `studio`, `office`, `retail`, `commercial`, `storage`, `hobby`, `ancillary`, `garage_space`, `garage`, `outdoor_parking`, `motorbike`, `other`) | sì | Tipo di oggetto: id o codice di atrion.master.unit.type. |
 | `usage` | Valore: id o codice (`residential`, `commercial`, `mixed`) |  | Uso: id o codice di atrion.master.unit.usage; per default dal tipo di oggetto. |
 | `vacancy_reason` | Valore: id o codice (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Motivo dello sfitto odierno; alla creazione il motivo del primo sfitto: id o codice di atrion.master.vacancy.reason, per default vacant (first_letting per un nuovo edificio). |

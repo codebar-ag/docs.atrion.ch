@@ -1163,12 +1163,12 @@
     }
   },
   "soll-mietzins": {
-    "eingabe": "c434f9bc59d1e30d5811eee2c66f1be5cae14fb641abc50054df299bb7d04ba5",
+    "eingabe": "81a2ab89b0eac88f89b7a27189cea306c0c0b6a59eea9f24338662fe28e34cb5",
     "screenshots": {
-      "01-reiter.png": "065bc680d6c465436eb760cf8d6783c699905979fdf64e599ee42b6b5ef19219",
-      "02-neuer-soll-mietzins.png": "a23d44c17e4837fe893ff3ab6694419cda9fee8fca70bcfca181bfcfbacd7f55",
-      "03-mietzinse.png": "1ff54e866e22822260be258761162122598e06cb7cc39392dc68e69ebdb36d3f",
-      "04-mehrere-erfassen.png": "e02b5450dadcf57bc9424e62b38b651000efa7b198232d4ddd58b8e05483a8fa"
+      "01-reiter.png": "6c1ef320eedfbe0f01df8818a659e3ee0129da38ab85c417db10a2580cedee6a",
+      "02-neuer-soll-mietzins.png": "7e4739e836049db045155ad5b84e8be54634477503e2a5f975596fbf845d4669",
+      "03-mietzinse.png": "1d64d0260ceb5eab5ddae6970fab416dfaf273af2ec4970a3153b6748d0dc27b",
+      "04-mehrere-erfassen.png": "1704c75ece8a81223314b48a042341f3186c8cc3a3aa769b230e54a04e894f89"
     }
   },
   "sortieren-und-blaettern": {
