@@ -16,7 +16,7 @@ Personen mit dem Recht **Buchhalter** in der Buchhaltung, bei den Mandaten, die 
 
 ## Schritte
 
-1. Öffne **Buchhaltung › Transaktionen › Eröffnungssaldi**. Die Liste zeigt je Mandat die Buchung mit ihrem Datum und, falls sie storniert ist, wodurch. Klicke auf **Eröffnungssaldi erfassen**.
+1. Öffne **Buchhaltung › Transaktionen › Eröffnungssaldi**. Die Liste zeigt je Mandat die Buchung mit ihrem Datum. Klicke auf **Eröffnungssaldi erfassen**.
 
     ![Liste der Eröffnungssaldi](../../../assets/screenshots/eroeffnungssaldi/01-liste.png)
 

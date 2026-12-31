@@ -20,7 +20,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
     ![Click the arrow in the search field](../../../assets/screenshots/mandate-finden/02-filter.png)
 
-3. Choose **Terminated**, for example. The list now only shows the terminated mandates, with the end of management.
+3. Choose **Terminated**, for example. The list now only shows the terminated mandates. You can show the end of management as a column.
 
     ![Choose Terminated, for example](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 
