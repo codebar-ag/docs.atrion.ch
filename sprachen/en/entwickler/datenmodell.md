@@ -2335,6 +2335,28 @@ atrion: question to Kai. Module `atrion_kai`, inherits `atrion.public.id.mixin`.
 | `number` | integer | yes | Number |
 
 
+### atrion.kai.source
+
+atrion: source of Kai. Module `atrion_kai`.
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `art` | char |  | Kind |
+| `date` | char |  | Date |
+| `date_end` | char |  | Holds until |
+| `date_start` | char |  | Holds from |
+| `day` | date |  | First day of the date |
+| `municipality` | char |  | Municipality |
+| `name` | char |  | Title |
+| `number` | char |  | Number |
+| `origin` | selection |  | Origin |
+| `standing` | selection |  | Written status |
+| `status` | selection |  | Status *(computed)* |
+| `text` | char |  | Search *(computed)* |
+| `words` | text |  | Words |
+| `year` | integer |  | Year |
+
+
 ### res.partner.industry
 
 Odoo model. Only the fields atrion and its modules add or change are listed here.

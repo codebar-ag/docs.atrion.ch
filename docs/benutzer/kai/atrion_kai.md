@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.5.0
-quelle: f191fce9
+version: 20.0.1.6.0
+quelle: 6ed9148d
 description: "Was Kai kann: Fragen zur Immobilienbewirtschaftung stellen, Quellen ansehen, Wissensdatei laden, Modell wählen und Kai über MCP nutzen."
 ---
 
@@ -46,7 +46,7 @@ Die App gehört zu jeder Installation von atrion, du installierst sie nicht einz
 | Land und Kanton wählen, deren Recht zählt | unter dem Fragefeld |
 | Antwort kopieren | unter der Antwort |
 | Ein Gespräch als **Hilfreich** oder **Stimmt nicht** bewerten, auf Wunsch mit einem Text | beim Archivieren |
-| Quellen als Tabelle ansehen, sortieren, filtern und durchsuchen | **Kai › Quellen** |
+| Quellen in einer Liste ansehen, sortieren, filtern, gruppieren und durchsuchen | **Kai › Quellen** |
 | Hauswissen schreiben, ändern, archivieren und löschen | **Kai › Hauswissen** |
 | Sehen, was gefragt wurde und was offen blieb | **Kai › Protokoll** |
 | Modell wählen und Wissensdatei ersetzen | **Kai › Konfiguration** |
@@ -112,11 +112,11 @@ Weiss Kai die Gemeinde nicht, fragt er: «Die Regel hängt von der Gemeinde ab. 
 
 ### Quellen ansehen
 
-**Kai › Quellen** zeigt alle Quellen der Wissensdatei in einer Tabelle: **Art**, **Titel**, **Nummer**, **Herkunft**, **Datum** und **Status**. Zuoberst steht die neuste. Klicke auf einen Spaltentitel, um danach zu sortieren.
+**Kai › Quellen** zeigt die Quellen der Wissensdatei in einer Liste: **Art**, **Titel**, **Nummer**, **Herkunft**, **Datum** und **Status**. Zuoberst steht die neuste. Klicke auf einen Spaltentitel, um danach zu sortieren. Oben rechts steht, wie viele Quellen es sind. Mit den Pfeilen daneben blätterst du weiter.
 
 ![Liste der Quellen mit Art, Herkunft, Datum und Status, hier mit Beispielen](../../assets/screenshots/atrion_kai/03-quellen.png)
 
-Das Suchfeld findet Wörter aus Titel, Nummer, Herkunft, Datum, Thema und Autor, auch ohne Akzente. Mit den Filtern **Art**, **Herkunft**, **Status** und **Jahr** grenzt du weiter ein; neben jeder Auswahl steht die Anzahl Quellen. Was nicht mehr gilt, ist ausgeblendet, bis du **Historisches anzeigen** einschaltest.
+Das Suchfeld findet Wörter aus Titel, Nummer, Art, Herkunft, Datum, Thema und Autor, auch ohne Akzente. Mit dem Pfeil im Suchfeld öffnest du die Filter, zum Beispiel nach Status, Art, Herkunft oder Datum, und gruppierst die Liste nach **Art**, **Herkunft**, **Status** oder **Jahr**. Was nicht mehr gilt, blendet am Anfang der Filter **Ohne Historisches** aus. Über der Liste steht, wie viele Quellen das sind. Mit **Historisches anzeigen** siehst du auch diese.
 
 | Status | Bedeutung |
 |---|---|
@@ -125,6 +125,8 @@ Das Suchfeld findet Wörter aus Titel, Nummer, Herkunft, Datum, Thema und Autor,
 | **Gilt später** | beschlossen, aber noch nicht in Kraft |
 | **Historisch** | gilt nicht mehr |
 | **Nicht geprüft** | die Wissensdatei sagt nicht, ob die Quelle noch gilt |
+
+Den Status **Teilweise überholt** oder **Historisch** kannst du in einer Antwort und auf der Seite der Quelle anklicken. Dann steht dort, was sich geändert hat und, falls Kai sie kennt, welche Quelle heute gilt.
 
 Ein Klick auf eine Zeile öffnet die Quelle mit ihren Angaben und kurzen Zitaten. Weicht der Titel vom amtlichen ab, steht dieser als **Amtlicher Titel** dabei.
 

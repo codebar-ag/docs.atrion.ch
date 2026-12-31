@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "7b60537d58ee2e5ec35c435b9f07dec8a31de428"
+  "x-atrion-commit": "f402422514f18769240be2831303110efc6008fd"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -143182,6 +143182,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -143194,7 +143198,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -143209,6 +143213,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -144425,6 +144433,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -144437,7 +144449,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -144452,6 +144464,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -146128,6 +146144,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -146140,7 +146160,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -146155,6 +146175,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -147549,6 +147573,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -147561,7 +147589,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -147576,6 +147604,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -148670,6 +148702,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -148682,7 +148718,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -148697,6 +148733,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -149506,6 +149546,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -149518,7 +149562,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -149533,6 +149577,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -150136,6 +150184,10 @@
              "name": {
               "description": "Title of the source.",
               "type": "string"
+             },
+             "ruling": {
+              "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -150148,7 +150200,7 @@
            "type": "array"
           },
           "replaces": {
-           "description": "The earlier versions it took the place of.",
+           "description": "The earlier versions it took the place of, and the rulings it overtook.",
            "items": {
             "additionalProperties": false,
             "properties": {
@@ -150163,6 +150215,10 @@
              "name": {
               "description": "Title of the source.",
               "type": "string"
+             },
+             "ruling": {
+              "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -151083,6 +151139,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -151095,7 +151155,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -151110,6 +151170,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
