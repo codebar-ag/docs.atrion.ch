@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Registra la richiesta come una [richiesta di informazioni](auskunft-erteilen.md), ma con il **Tipo** Cancellazione, e verifica l'identità.
+1. Registra la richiesta come una [richiesta di informazioni](auskunft-erteilen.md), ma con il **Natura** Cancellazione, e verifica l'identità.
 
     ![Richiesta del tipo Cancellazione](../../../assets/screenshots/kontakt-anonymisieren/01-begehren.png)
 

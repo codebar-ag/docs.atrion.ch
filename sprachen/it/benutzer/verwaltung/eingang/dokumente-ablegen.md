@@ -28,7 +28,7 @@ Le persone con il ruolo **atrion Posta in arrivo: archiviare**. Archiviano nei m
 
     ![Una disdetta è pronta da archiviare](../../../assets/screenshots/dokumente-ablegen/04-bereit.png)
 
-5. Se qualcosa è nel posto sbagliato, togli il filtro nella ricerca, apri il documento archiviato e fai clic su **Riprendere**. È di nuovo sotto **Elabora** e mantiene il suo riferimento.
+5. Se qualcosa è nel posto sbagliato, togli il filtro nella ricerca, apri il documento archiviato e fai clic su **Riprendi**. È di nuovo sotto **Elabora** e mantiene il suo riferimento.
 
     ![Un documento archiviato automaticamente](../../../assets/screenshots/dokumente-ablegen/05-abgelegt.png)
 

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri Amministrazione › Contatti › Parti e fai clic su Nuovo](../../../assets/screenshots/partei-anlegen/01-neu.png)
 
-2. Scegli il **Tipo**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci i membri, con ruolo, quota e **Membro dal**. atrion forma da sé il nome; per dare un nome proprio, scrivilo in alto nel titolo. Salva poi con **Salva**.
+2. Scegli il **Natura**. Per una comunione scegli **Comunione** e il **Tipo di comunione**, ad esempio **Comunione ereditaria**. Inserisci l'indirizzo a cui vanno le lettere. Nella scheda **Membri** inserisci i membri, con ruolo, quota e **Membro dal**. atrion forma da sé il nome; per dare un nome proprio, scrivilo in alto nel titolo. Salva poi con **Salva**.
 
     ![Scegli il tipo e inserisci l'indirizzo](../../../assets/screenshots/partei-anlegen/02-formular.png)
 

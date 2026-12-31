@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri il mandato disdetto la cui **Fine della gestione** è passata e fai clic su **Archiviare**.
+1. Apri il mandato disdetto la cui **Fine della gestione** è passata e fai clic su **Archivia**.
 
     ![Apri il mandato disdetto la cui fine della gestione è passata e fai clic su Archiviare](../../../assets/screenshots/mandat-archivieren/01-gekuendigt.png)
 
@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Puoi archiviare solo quando la fine della gestione è nel passato e nessun immobile del mandato è ancora in bozza o attivo. Gli immobili che terminano con il mandato, atrion li termina la notte dopo l'ultimo giorno. Se manca qualcosa, atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
-- Un mandato archiviato resta conservato con tutti i dati e tutta la cronologia. **Riattivare** lo riporta allo stato **Attivo**; disdetta e fine della gestione vengono rimosse. Gli immobili terminati con il mandato e non archiviati riprendono.
+- Puoi archiviare solo quando la fine della gestione è nel passato e nessun immobile del mandato è ancora in bozza o attivo. Gli immobili che terminano con il mandato, atrion li termina la notte dopo l'ultimo giorno. Se manca qualcosa, atrion mostra tutti i motivi in una volta al clic su **Archivia**.
+- Un mandato archiviato resta conservato con tutti i dati e tutta la cronologia. **Riattiva** lo riporta allo stato **Attivo**; disdetta e fine della gestione vengono rimosse. Gli immobili terminati con il mandato e non archiviati riprendono.
 - Il periodo di conservazione (10 anni per impostazione predefinita) si trova nella scheda **Cronologia** sotto **Apertura**.

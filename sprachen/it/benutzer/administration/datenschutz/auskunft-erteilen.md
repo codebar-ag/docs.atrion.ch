@@ -20,15 +20,15 @@ Le persone con il diritto **atrion Protezione dei dati: esportazione**.
 
     ![Domanda di una persona](../../../assets/screenshots/auskunft-erteilen/01-begehren.png)
 
-2. Fai clic su **Verificare l'identità** e indica come hai riconosciuto la persona, ad esempio con un documento d'identità.
+2. Fai clic su **Verifica l'identità** e indica come hai riconosciuto la persona, ad esempio con un documento d'identità.
 
     ![Verificare l'identità della persona](../../../assets/screenshots/auskunft-erteilen/02-identitaet.png)
 
-3. Fai clic su **Creare l'informazione**, scegli la lingua e poi **Creare e archiviare**. Puoi scaricare subito il PDF; si trova anche tra i documenti della persona.
+3. Fai clic su **Crea l'informazione**, scegli la lingua e poi **Crea e archivia**. Puoi scaricare subito il PDF; si trova anche tra i documenti della persona.
 
     ![Creare e archiviare l'informazione](../../../assets/screenshots/auskunft-erteilen/03-auskunft.png)
 
-4. Consegna l'informazione, fai clic su **Concludere** e scegli come è arrivata alla persona.
+4. Consegna l'informazione, fai clic su **Concludi** e scegli come è arrivata alla persona.
 
     ![Concludere la domanda](../../../assets/screenshots/auskunft-erteilen/04-abschliessen.png)
 
@@ -38,5 +38,5 @@ Le persone con il diritto **atrion Protezione dei dati: esportazione**.
 - Un contratto che non è mai iniziato vi figura con «non ha avuto luogo». Se hai [unito](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#unire-contatti) dei contatti, l'informazione contiene anche le modifiche, i nomi precedenti e le chiamate all'IA dei contatti eliminati.
 - Per ogni destinatario l'informazione indica lo Stato e, fuori dalla Svizzera, la garanzia. Inserisci entrambi nel client API e nel provider di IA: **Trattamento dei dati in** e **Garanzia all'estero**. Se un destinatario si impegna solo per un'area, scegli **Area invece di uno Stato**. Per OpenAI, Mistral e Anthropic atrion propone il luogo. Se manca qualcosa, atrion mostra **Stato o garanzia mancante**.
 - Gli altri membri di una comunità compaiono solo con nome e ruolo.
-- Se non fornisci l'informazione, scegli **Rifiutare** e indica il motivo.
+- Se non fornisci l'informazione, scegli **Rifiuta** e indica il motivo.
 - Una domanda conclusa viene archiviata, mai eliminata.

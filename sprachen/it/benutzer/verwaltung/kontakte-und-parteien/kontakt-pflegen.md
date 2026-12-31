@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Apri il contatto sotto Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
-2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Tipo** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con **Salva**.
+2. Altri numeri e indirizzi, per esempio un secondo numero di cellulare o un fax, li registri nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**: fai clic su **Aggiungi riga**, scegli il **Natura** (ad esempio Cellulare) e inserisci il numero o l'indirizzo e-mail. Salva con **Salva**.
 
     ![Aggiungi una riga sotto Altri recapiti](../../../assets/screenshots/kontakt-pflegen/02-kommunikation.png)
 
@@ -29,7 +29,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 - **E-mail**, **Telefono** e **Sito web** in alto nel modulo sono i recapiti principali del contatto. Le altre app vedono gli stessi valori, per esempio **Contatti** o la finestra per un'e-mail. atrion porta il numero di telefono nel formato internazionale, lo mostra a gruppi (+41 44 000 01 01) e scrive l'indirizzo e-mail in minuscolo, come per gli altri recapiti.
 - Imposta come non attivo un numero non più valido invece di eliminarlo. Resta in grigio nell'elenco.
 - Ogni modifica compare nel chatter a destra e nell'audit.
-- Un contatto che non ti serve più lo archivi. È possibile solo quando non è più titolare di un mandato non archiviato e non è più membro di una parte attiva. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
+- Un contatto che non ti serve più lo archivi. È possibile solo quando non è più titolare di un mandato non archiviato e non è più membro di una parte attiva. Altrimenti atrion mostra tutti i motivi in una volta al clic su **Archivia**.
 - Ciò che i controlli dell'app [Qualità dei dati](../../datenqualitaet/index.md) trovano su un contatto, per esempio un numero di telefono nel formato sbagliato o un possibile doppione, lo vedi lì in **Risultati**.
 
 ## Unire contatti
