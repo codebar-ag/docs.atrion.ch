@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; terme de recherche, langue, canal de notification, e-mail, téléphone et site web à droite. Les autres numéros figurent dans l'onglet **Adresses et communication** sous **Autres moyens de communication**.
+1. Ouvrez **Gérance › Contacts › Contacts** et cliquez sur le contact. Numéro, formule d'appel et adresse figurent en haut ; langue, canal de notification, e-mail et téléphone à droite. Les champs vides et rarement utilisés, comme c/o, case postale ou site web, s'affichent avec **Autres données**. Les autres numéros figurent dans l'onglet **Adresses et communication** sous **Autres moyens de communication**.
 
     ![Ouvrez Gérance › Contacts › Contacts et cliquez sur le contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 

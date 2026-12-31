@@ -16,7 +16,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
     ![Ouvrez le mandat au statut Brouillon et cliquez sur Activer](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
 
-2. Le mandat est maintenant **Actif**. Le changement figure dans l'historique à droite, et sous **Ouverture** vous voyez quand et par qui il a été ouvert.
+2. Le mandat est maintenant **Actif**. Le changement figure dans l'historique à droite, et dans l'onglet **Historique**, sous **Ouverture**, vous voyez quand et par qui il a été ouvert.
 
     ![Le mandat est maintenant Actif](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 
