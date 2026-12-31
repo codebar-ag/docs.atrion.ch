@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Imposta, modifica o rimuove la menzione di contestazione di un contatto (art."
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Contrassegna dati di un contatto come contestati; null rimuove il contrassegno."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispu
 
 `POST /api/atrion/v1/contacts/{id}/set_dispute_note`
 
-Imposta, modifica o rimuove la menzione di contestazione di un contatto (art. 32 cpv. 3 LPD): per dati la cui esattezza non può essere provata, o che devono essere conservati benché la persona ne chieda la cancellazione.
+Contrassegna dati di un contatto come contestati; null rimuove il contrassegno. È la menzione di contestazione dell'art. 32 cpv. 3 LPD, per dati la cui esattezza non può essere provata, o che devono essere conservati benché la persona ne chieda la cancellazione.
 
 | Proprietà | Valore |
 |---|---|
@@ -28,4 +28,4 @@ Imposta, modifica o rimuove la menzione di contestazione di un contatto (art. 32
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `note` | string o null | sì | Che cosa contesta la persona; null rimuove la menzione. |
+| `note` | string o null | sì | Che cosa contesta la persona; null rimuove il contrassegno. |

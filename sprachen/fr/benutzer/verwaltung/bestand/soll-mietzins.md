@@ -22,7 +22,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Seul u
 
     ![Nouveau loyer théorique](../../../assets/screenshots/soll-mietzins/02-neuer-soll-mietzins.png)
 
-4. **Gérance › Parc immobilier › Loyers** montre tous les objets avec surface, loyer net, frais accessoires, loyer brut et loyer net par m² et par an, avec à côté le loyer du bail d’aujourd’hui et l’écart. Pour un seul immeuble, utilisez le bouton **Loyers théoriques** dans l’immeuble. Le filtre **Sans loyer théorique** montre les objets plus anciens qui n’en ont pas encore.
+4. **Gérance › Parc immobilier › Loyers** montre tous les objets avec loyer net, frais accessoires et loyer brut, avec à côté le loyer net du bail d’aujourd’hui et l’écart. Pour afficher la surface et le loyer net par m² et par an, utilisez l’icône à droite dans l’en-tête de la liste. Pour un seul immeuble, utilisez le bouton **Loyers théoriques** dans l’immeuble. Le filtre **Sans loyer théorique** montre les objets plus anciens qui n’en ont pas encore.
 
     ![Liste des loyers](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
 

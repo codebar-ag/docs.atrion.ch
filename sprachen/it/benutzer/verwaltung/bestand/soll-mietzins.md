@@ -22,7 +22,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo un **at
 
     ![Nuova pigione teorica](../../../assets/screenshots/soll-mietzins/02-neuer-soll-mietzins.png)
 
-4. **Amministrazione › Patrimonio immobiliare › Pigioni** mostra tutti gli oggetti con superficie, pigione netta, spese accessorie, pigione lorda e pigione netta per m² e anno, accanto la pigione del contratto di oggi e la differenza. Per un solo immobile usa il pulsante **Pigioni teoriche** nell'immobile. Il filtro **Senza pigione teorica** mostra gli oggetti più vecchi che non ne hanno ancora una.
+4. **Amministrazione › Patrimonio immobiliare › Pigioni** mostra tutti gli oggetti con pigione netta, spese accessorie e pigione lorda, accanto la pigione netta del contratto di oggi e la differenza. Per mostrare la superficie e la pigione netta per m² e anno usa l'icona a destra nell'intestazione della lista. Per un solo immobile usa il pulsante **Pigioni teoriche** nell'immobile. Il filtro **Senza pigione teorica** mostra gli oggetti più vecchi che non ne hanno ancora una.
 
     ![Elenco delle pigioni](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
 

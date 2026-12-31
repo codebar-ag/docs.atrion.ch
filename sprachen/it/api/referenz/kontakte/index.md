@@ -18,7 +18,7 @@ Persone e aziende con i loro ulteriori indirizzi e le relazioni tra loro, per es
 [**contact_data_report** `POST /contacts/{id}/data_report` Crea le informazioni complete su una persona secondo l'art.](contact_data_report.md)
 [**contact_merge** `POST /contacts/{id}/merge` Unisce i duplicati in un solo contatto con l'unione di Odoo: appartenenze, indirizzi, comunicazioni, conti bancari, mandati e storico passano al contatto che resta, i duplicati vengono eliminati.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Trasferisce un contatto a un nuovo indirizzo principale a partire da una data.](contact_move.md)
-[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Imposta, modifica o rimuove la menzione di contestazione di un contatto (art.](contact_set_dispute_note.md)
+[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Contrassegna dati di un contatto come contestati; null rimuove il contrassegno.](contact_set_dispute_note.md)
 [**contact_update_from_zefix** `POST /contacts/{id}/update_from_zefix` Aggiorna un'azienda da ZEFIX, l'indice centrale delle ditte dei registri di commercio svizzeri: tramite il suo IDI, altrimenti tramite il nome quando esattamente una voce porta esattamente quel nome.](contact_update_from_zefix.md)
 [**contact_address_list** `POST /op/contact.address_list` Elenca conduttori, proprietari e membri con il blocco indirizzo di una lettera (Posta svizzera), come PDF o CSV, per i mandati che l'utente vede.](contact_address_list.md)
 [**contact_birthday_list** `POST /op/contact.birthday_list` Elenca i compleanni di conduttori, proprietari e membri in un periodo, come PDF o CSV, per i mandati che l'utente vede.](contact_birthday_list.md)

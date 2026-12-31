@@ -53,6 +53,8 @@ Legt ein Objekt an. Mit dry_run wird nur geprüft, und alle Fehler kommen zurüc
 | `room_height` | number |  | Raumhöhe in m. |
 | `rooms` | number |  | Zimmer in Schritten von 0.5, z. B. 3.5. |
 | `shared_use` | Liste von Wert: Id oder Code (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Räume und Flächen, die mit anderen geteilt werden, die vollständige Liste: Ids oder Codes von atrion.master.shared.facility, z. B. laundry. |
+| `target_rent` | Liste von object |  | Wofür das Objekt vermietet werden soll, ab seinem ersten Tag: die vollständige Liste der Bestandteile mit einer Nettomiete über 0. Pflicht, ausser im Stockwerkeigentum und bei Eigennutzung (vacancy_reason own_use). Spätere Änderungen: target_rent.create. |
+| `target_rent_start` | date |  | Erster Tag von target_rent; Standard ist der erste Tag des Objekts. Für ein Objekt, das älter ist als das, was über seinen Mietzins bekannt ist; spätestens heute. |
 | `type` | Wert: Id oder Code (`apartment`, `house`, `studio`, `office`, `retail`, `commercial`, `storage`, `hobby`, `ancillary`, `garage_space`, `garage`, `outdoor_parking`, `motorbike`, `other`) | ja | Objektart: Id oder Code von atrion.master.unit.type. |
 | `usage` | Wert: Id oder Code (`residential`, `commercial`, `mixed`) |  | Nutzung: Id oder Code von atrion.master.unit.usage; Standard aus der Objektart. |
 | `vacancy_reason` | Wert: Id oder Code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Grund des heutigen Leerstands; beim Anlegen der Grund des ersten Leerstands: Id oder Code von atrion.master.vacancy.reason, Standard vacant (first_letting bei einem Neubau). |

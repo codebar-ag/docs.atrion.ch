@@ -22,7 +22,7 @@ People with the **atrion User** or **atrion Administrator** role. Only an **atri
 
     ![New target rent](../../../assets/screenshots/soll-mietzins/02-neuer-soll-mietzins.png)
 
-4. **Management › Portfolio › Rents** shows all units with area, net rent, ancillary costs, gross rent and net rent per m² and year, beside them the rent of today's lease and the difference. For one property only, use the **Target rents** button in the property. The **Without target rent** filter shows older units that still have none.
+4. **Management › Portfolio › Rents** shows all units with net rent, ancillary costs and gross rent, beside them the net rent of today's lease and the difference. To show the area and the net rent per m² and year, use the icon at the right of the list header. For one property only, use the **Target rents** button in the property. The **Without target rent** filter shows older units that still have none.
 
     ![List of rents](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
 

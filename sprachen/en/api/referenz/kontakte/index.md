@@ -18,7 +18,7 @@ People and companies with their further addresses and the relations between them
 [**contact_data_report** `POST /contacts/{id}/data_report` Creates the complete information about a person under art.](contact_data_report.md)
 [**contact_merge** `POST /contacts/{id}/merge` Merges duplicates into one contact with Odoo's merge: memberships, addresses, communications, bank accounts, mandates and history move to the contact that stays, the duplicates are deleted.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Moves a contact to a new main address from a date on.](contact_move.md)
-[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Sets, changes or removes the dispute note of a contact (art.](contact_set_dispute_note.md)
+[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Marks data of a contact as disputed; null removes the mark.](contact_set_dispute_note.md)
 [**contact_update_from_zefix** `POST /contacts/{id}/update_from_zefix` Updates a company from ZEFIX, the central business name index of the Swiss commercial registers: by its UID, else by its name when exactly one entry carries exactly that name.](contact_update_from_zefix.md)
 [**contact_address_list** `POST /op/contact.address_list` Lists tenants, owners and members with the recipient block of a letter (Swiss Post), as PDF or CSV, for the mandates the user sees.](contact_address_list.md)
 [**contact_birthday_list** `POST /op/contact.birthday_list` Lists the birthdays of tenants, owners and members in a period, as PDF or CSV, for the mandates the user sees.](contact_birthday_list.md)

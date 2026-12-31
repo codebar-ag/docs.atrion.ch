@@ -8,7 +8,7 @@ description: "atrion API privacy_request_complete (POST /privacy_requests/{id}/c
 
 `POST /api/atrion/v1/privacy_requests/{id}/complete`
 
-Completes a request once its answer has been sent. It needs a verified identity and, by its kind, the information created for it (contact.data_report with request) or the result: a correction or erasure says what was done; an erasure needs the anonymised contact or a dispute note.
+Completes a request once its answer has been sent. It needs a verified identity and, by its kind, the information created for it (contact.data_report with request) or the result: a correction or erasure says what was done; an erasure needs the anonymised contact or data marked as disputed.
 
 | Property | Value |
 |---|---|

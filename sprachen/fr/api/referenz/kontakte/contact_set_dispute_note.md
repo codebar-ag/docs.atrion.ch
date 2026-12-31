@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art."
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Marque des données d'un contact comme contestées ; null supprime le marquage."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispu
 
 `POST /api/atrion/v1/contacts/{id}/set_dispute_note`
 
-Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art. 32 al. 3 LPD) : pour des données dont l'exactitude ne peut être prouvée, ou qui doivent être conservées bien que la personne en demande l'effacement.
+Marque des données d'un contact comme contestées ; null supprime le marquage. C'est la mention du caractère litigieux de l'art. 32 al. 3 LPD, pour des données dont l'exactitude ne peut être prouvée, ou qui doivent être conservées bien que la personne en demande l'effacement.
 
 | Propriété | Valeur |
 |---|---|
@@ -28,4 +28,4 @@ Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
-| `note` | string ou null | oui | Ce que la personne conteste ; null supprime la mention. |
+| `note` | string ou null | oui | Ce que la personne conteste ; null supprime le marquage. |

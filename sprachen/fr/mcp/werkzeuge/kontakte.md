@@ -20,7 +20,7 @@ Personnes et entreprises avec leurs autres adresses et les relations entre elles
 | `contact_move` | écriture | atrion User | Déménage un contact vers une nouvelle adresse principale à partir d'une date. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | lecture | atrion User | Lit un contact par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lecture | atrion User | Recherche les contacts par filtre, texte libre et tri. ([REST](../../api/referenz/kontakte/contact_search.md)) |
-| `contact_set_dispute_note` | écriture | atrion_privacy.group_person_export | Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art. ([REST](../../api/referenz/kontakte/contact_set_dispute_note.md)) |
+| `contact_set_dispute_note` | écriture | atrion_privacy.group_person_export | Marque des données d'un contact comme contestées ; null supprime le marquage. ([REST](../../api/referenz/kontakte/contact_set_dispute_note.md)) |
 | `contact_update` | écriture | atrion User | Modifie des champs du contact. ([REST](../../api/referenz/kontakte/contact_update.md)) |
 | `contact_update_from_zefix` | écriture | atrion User | Met à jour une entreprise à partir de ZEFIX, l'index central des raisons de commerce des registres du commerce suisses : par son IDE, sinon par son nom lorsqu'exactement une entrée porte exactement ce nom. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | écriture | atrion User | Archive une adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |

@@ -440,9 +440,7 @@ nav = [
       ] },
       { "Mietzinse" = [
         "api/referenz/mietzinse/index.md",
-        { "target_rent_create_from_leases" = "api/referenz/mietzinse/target_rent_create_from_leases.md" },
         { "target_rent_create_many" = "api/referenz/mietzinse/target_rent_create_many.md" },
-        { "target_rent_preview_from_leases" = "api/referenz/mietzinse/target_rent_preview_from_leases.md" },
         { "target_rent_search" = "api/referenz/mietzinse/target_rent_search.md" },
         { "target_rent_create" = "api/referenz/mietzinse/target_rent_create.md" },
         { "target_rent_read" = "api/referenz/mietzinse/target_rent_read.md" },

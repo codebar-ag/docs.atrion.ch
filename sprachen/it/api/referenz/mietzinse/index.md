@@ -8,9 +8,7 @@ description: "Riferimento dell'API di atrion: Pigioni. Ogni operazione su una pa
 Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.
 
 <div class="atrion-karten" markdown>
-[**target_rent_create_from_leases** `POST /op/target_rent.create_from_leases` Riprende le pigioni dei contratti odierni come pigioni teoriche a partire da oggi, fino a 500 oggetti in una volta, tutti o nessuno.](target_rent_create_from_leases.md)
 [**target_rent_create_many** `POST /op/target_rent.create_many` Crea fino a 500 pigioni teoriche in una volta, tutte o nessuna, per es. quelle di un immobile o di una ripresa da un altro sistema.](target_rent_create_many.md)
-[**target_rent_preview_from_leases** `POST /op/target_rent.preview_from_leases` Mostra quali pigioni teoriche creerebbe target_rent.create_from_leases e quali oggetti lascia come sono e perché.](target_rent_preview_from_leases.md)
 [**target_rent_search** `GET /target_rents` Cerca le pigioni teoriche per filtro, testo libero e ordinamento.](target_rent_search.md)
 [**target_rent_create** `POST /target_rents` Crea una pigione teorica.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Legge una pigione teorica tramite il suo id, con tutti i campi che l'API mostra.](target_rent_read.md)
