@@ -1691,6 +1691,9 @@ def mietvertrag_kuendigen(a):
 def mieterspiegel(a):
     p = a.neu()
     for nummer, wer, netto, akonto in (("301/1", "Ruth und Peter Beispiel", 1650, 210), ("301/2", "Lea Muster", 1480, 190), ("301/4", "Nina Mustermieterin", 1920, 240)):
+        # im Stockwerkeigentum kommt ein Objekt ohne Soll-Mietzins, zum Vermieten braucht es ihn
+        op(a, "target_rent.create", unit=objekt(a, nummer), date_start=f"{JAHR}-05-01",
+           components=[{"component": "net", "amount": netto}, {"component": "advance_heating_ancillary", "amount": akonto}])
         vermietet(a, nummer, wer, netto, akonto)
     for nummer, zimmer, m2 in (("301/1", 3.5, 78), ("301/2", 2.5, 62), ("301/3", 3.5, 80), ("301/4", 4.5, 98)):
         op(a, "unit.update", id=objekt(a, nummer), rooms=zimmer, area_m2=m2)
