@@ -35,7 +35,7 @@ Cerca *atrion* sotto **Applicazioni** e installala. atrion porta i suoi ambiti c
 | [Archiviare un mandato](mandate/mandat-archivieren.md) | Pulsanti **Archiviare** e **Riattivare** nel mandato |
 | [Gestire i risultati dei controlli](../datenqualitaet/befunde-bearbeiten.md) | App **Qualità dei dati › Risultati**, **Applica** e **Scartare** anche per più risultati selezionati |
 | [Impostare i controlli](../datenqualitaet/pruefungen-einstellen.md) | **Qualità dei dati › Configurazione** (atrion Administrator), pulsante **Controlla ora** per i controlli selezionati |
-| [Confermare i conti bancari dei mandati](../datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati) | **Qualità dei dati › Conti bancari dei mandati**, pulsante **Conferma** |
+| [Confermare i conti bancari dei mandati](../datenqualitaet/index.md#confermare-i-conti-bancari-dei-mandati) | Mandato o contatto, scheda **Banca**, pulsante **Conferma**, oppure **Qualità dei dati › Risultati**, pulsante **Conferma i conti** |
 | [Modificare i dati di base di un mandato attivo](mandate/mandat-anlegen.md#note) | Pulsante **Modificare i dati di base** nel mandato |
 | [Creare un contatto](kontakte-und-parteien/kontakt-anlegen.md) | **Amministrazione › Contatti › Contatti › Nuovo** |
 | [Consultare un contatto](kontakte-und-parteien/kontakt-ansehen.md) | **Amministrazione › Contatti › Contatti**; dall'app **Contatti** con **Apri in atrion** |

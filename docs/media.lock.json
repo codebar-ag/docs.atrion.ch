@@ -326,10 +326,10 @@
     }
   },
   "befunde-bearbeiten": {
-    "eingabe": "5a5b21ec5ec8df8a8fd84dc51214d121c716ecff529b9df3cb1dbc6365a0bd9e",
+    "eingabe": "958ab406ea8a953481f3242eec3fdba678d49e6cff70ab8a22764789947b0ccc",
     "screenshots": {
-      "01-liste.png": "3eee3d8d778bcf2e0047913e7a3ff3ec6b3a5837a66b30672fc9e3e4d410ea82",
-      "02-befund.png": "ca1d814485c459b08d1ff812350f1ecdad66a6ff7806394e1315def0975be219"
+      "01-liste.png": "5cfca8e973bfc92868ae38daf63ec5403f45e89509742e74b6de39893951cd28",
+      "02-befund.png": "f4b21e3d595ed3c202aabc1ec16ca19059ae17294540860c45adbf23330ec929"
     }
   },
   "benachrichtigungen": {
@@ -839,11 +839,11 @@
     }
   },
   "mandatskonten": {
-    "eingabe": "ddce89e3dcfc6ac7ce1273ecb54748fdaaf746df37e9fced428b4cea113d4a79",
+    "eingabe": "fcf1bfff49bec241ba7bf77c6650779e2dc4bcdd95e6f6018ca421b79bbd47b6",
     "screenshots": {
-      "01-liste.png": "b51a19305cb9443a8ed41d98b1ce61d5ddb72d0f0f7c8bb500ccbd54c24aa1dd",
-      "02-bestaetigen.png": "14601025bfc48ee9e6bf6d27bf283e3c0067a4730526da6fc18df5f1efe4bd72",
-      "03-wer-kann-bestaetigen.png": "c2d1c60766700cd12fd45c13024344bb9107c583240e7e44249ea6f2ca64aed5"
+      "01-mandat.png": "cf4099533682aca37646590785f1279b687d45913e6f729759f0cfda4b6b16d6",
+      "02-bestaetigen.png": "eeae7e14eaef35e54da5c6d5e4acea8cb4cbf42d40f31840f1b244f28c3ef093",
+      "03-wer-kann-bestaetigen.png": "384ef3e12bf0bb09b7d9814426ec42bf09f919b9bb142c09d34dfc7abe3ad603"
     }
   },
   "mcp-einstellungen": {
@@ -1140,11 +1140,11 @@
     }
   },
   "pruefungen-einstellen": {
-    "eingabe": "8f4539c6bbde88825529f1833d8e4f1c1e3c1e902cac3ac9268de35e78048dd6",
+    "eingabe": "5d81a6f6543c9101b163f859234df5f7f99d9e55a9ca106eb3a42cc05c2e7a8c",
     "screenshots": {
-      "01-liste.png": "69c09102d17ba069c0a7f9d7cc5e4092573c5ac160ed6860b9819b2c18790313",
-      "02-auswahl.png": "8277737c086be2037f81084c8f7b752737ee43bf849e285de5f9b02c1292dcbd",
-      "03-pruefung.png": "27911c492f669bc786a8fed6e393b399a2b528f10bd93643832d452ea82e1cc5"
+      "01-liste.png": "20ab8118f0286d95d58f7785c949414caad66bc7078c3020b312fc510ea7c2ee",
+      "02-auswahl.png": "2711a58dfb647458a0fd2d78c6bd9e98bd7daff0f7d755c0fe0264110b466537",
+      "03-pruefung.png": "8006abd8c4eb6a7d5c3026dd09becd09c292bcceeb57c9e462f2ce7e24789d22"
     }
   },
   "rate-limits": {
