@@ -23,7 +23,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 ## Remarques
 
 - atrion compose la formule d'appel, par exemple « Chère Nina », à partir du genre, du titre et du nom.
-- Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros et adresses (facture, correspondance) dans l'onglet **Adresses et communication**, les coordonnées bancaires dans l'onglet **Banque**.
+- Vous saisissez **E-mail**, **Téléphone** et **Site web** directement dans le formulaire, les autres numéros et adresses (facture, correspondance) dans l'onglet **Adresses et communication**, les coordonnées bancaires dans l'onglet **Banque**. Vous pouvez [afficher](../../im-alltag/finden-und-ordnen/spalten-anpassen.md) les colonnes **Valable jusqu'au** et **Utilisation**.
 - Si une case postale n'a pas de numéro, cochez **Case postale sans numéro** et laissez **Case postale** vide : le bloc d'adresse n'indique alors que « Case postale », dans la langue du contact. Si le champ contient un numéro, c'est lui qui compte. Une adresse avec case postale n'a pas besoin de rue.
 - La date de naissance, la nationalité et d'autres données personnelles ne sont visibles que pour les personnes disposant du droit correspondant.
 - atrion attribue le numéro de contact (par exemple K-10028) à l'enregistrement.
