@@ -470,11 +470,11 @@
     }
   },
   "dokument-erzeugen": {
-    "eingabe": "5628f9e02f71cf38db70761aa7ac8115c7caf318bdffb4e94d6f3a80a1713b50",
+    "eingabe": "270f1ac23f42cd4cddf98491d9bb98961f0b6f062559d39f59983d9e6951edf4",
     "screenshots": {
-      "01-vorlage.png": "04d547dace646186b341b82539b27d1aaf8e2efc4159b770132752da60a64584",
-      "02-vorschau.png": "101ef653ea005c7f27ac48c05690bd5edefd2834a40fdc3ac83343c9087df775",
-      "03-abgelegt.png": "486661dd3acaa297390e7a800d6bd0f45ffb95570971081fa738d623305432ac"
+      "01-vorlage.png": "426aa420223420fb3c477d177f5dca96b391ea7d77ba39e122d4cbcfb48a919a",
+      "02-vorschau.png": "ce37c45583a00b5ff61562f3297efd2163971e3d93189c2699b9bd9886e3ffc3",
+      "03-abgelegt.png": "c8581379d24f9f28f2c1825afbb2e549ab734b4cf1c3e718bcdac19e81cb135c"
     }
   },
   "dokumente-ablegen": {
@@ -488,17 +488,17 @@
     }
   },
   "dokumente-finden": {
-    "eingabe": "0cfe6604bf2bbb01070660ab9c77b4a83499394f6979e0a8debe592402cc45b1",
+    "eingabe": "d297f9a02b57e448e2587156455dd63dd1f4227b95c7acbd07a7d46f74074846",
     "screenshots": {
-      "01-ansicht.png": "622e7aed7d9f4431dbee98403408ecdd2faf170dab83999f786543db19583bd3",
-      "02-suche.png": "2a0d2ecaf722883d6a6b7697a2970150738a9b8d357d12a50d26a1f656b27e7d"
+      "01-ansicht.png": "0100dbdef0df59e9227a23a167e00891d3e388029948cebb7ad1a9b3341e3165",
+      "02-suche.png": "91d1a196d9fa76c5255ee1c720f153dfe57c8c30e81db434154eea910a7df714"
     }
   },
   "dokumente-hinzufuegen": {
-    "eingabe": "922c73927661e27eae870ec62acf0554c8e489c7ea41fed71aae06bbefa3be9e",
+    "eingabe": "74ef380ceb73bb570c4b1cbd6fb37cd19b109a1536a4997c5f76d160955f41b7",
     "screenshots": {
-      "01-hinzufuegen.png": "5f79ce8fd797409ec9ad5c870a851b2d143cc619897b1fc5b2a416bad34c301c",
-      "02-reiter.png": "4b3de1f8c76c154f08b190166abb7cfd1c75a7c95efa70e397788feb820c9412"
+      "01-hinzufuegen.png": "6af6849f784049e88a5198ae55779e1340e1c987ef6777355915cdcf05f33563",
+      "02-reiter.png": "26eddebb777c26fb711db8c6c5a6dbcf689ad95043a97f0db336e04c72e436da"
     }
   },
   "dokumentvorlagen": {
@@ -524,12 +524,12 @@
     }
   },
   "eigentum": {
-    "eingabe": "a9f246757b7c34ff31d484737c53d7a34af8c4a0a2e2f3231ef6ac30df578f27",
+    "eingabe": "ec09453cd3b0a719d8f7de3bc066f523b0383cb478c5d98326da5564bf1b4611",
     "screenshots": {
-      "01-liegenschaft.png": "dde02d58d1cd0365ca219b66ce2581bc87e2c9793fac0a6eb505757788e0e1cf",
-      "02-objekt.png": "29772839c95c43d08e3bcd89c48d514cd4672fe90b42f885e190a9eabe907694",
-      "03-eigentuemer-wechseln.png": "a80e6491bda56d47b03461883aabd6bce4b1adb43c3f081b5af98136878ae0ad",
-      "04-korrigieren.png": "5837ff28fe83ac00e06e4d1d5cc45a997dc34b2b264044418f4e7e54f8eaac86"
+      "01-liegenschaft.png": "f89719ee6527dc776c26c0d888ce1ed3b213a19e6db44949e7f313fb00562055",
+      "02-objekt.png": "7048626b349bd0ec8fbf80f1065e0066b100615d72f0ae26bb4d2665dce0136d",
+      "03-eigentuemer-wechseln.png": "89b49d517aa29b528941974de5d764d2a8f84de14ede8717ac0b60c64e129c85",
+      "04-korrigieren.png": "93719871996a75685b76c51ece56aee557d77d1263e2adf6c540dd8e05c90114"
     }
   },
   "eingang-einrichten": {
@@ -1307,13 +1307,13 @@
     }
   },
   "uebersicht": {
-    "eingabe": "d655fdc2cf9eec5c2ef2e99c1358773a7f593000e3c71612bc70e7f948497964",
+    "eingabe": "3a37364f37e4d526d8114e7e087c14e7cd2f1dab6efb22bbd18cb4d503812077",
     "screenshots": {
-      "01-karte.png": "0b5d81e727881bbc437b8592c479db274976c5cd6830abd1c3f8de01f9b7bc21",
-      "02-filter.png": "7a8be14f98aa73500cdaab0be20ba9554c50409d1124f70409b3a77e8757ae67",
-      "03-suche.png": "f767c67438cb3a70ae8b8e68688f5acfcebc4ccd03803004cd883b61787dcfe0",
-      "04-liegenschaften.png": "df0533a326c7bcfc1211025971cbb77a52bf7c76b6285a9a69f124837f1c7926",
-      "05-formular.png": "0f42eb4757dd510aa15af71d3eec4b9b9f1372d0c6074dfa699d96cda8b1bb7e"
+      "01-karte.png": "8b1efa4a8e90df5ceee4506d8fb14e3d2541c86815658673ef384828f6e57e71",
+      "02-filter.png": "83c9775c1406fd1e98c230a46e6075950c6764bf838d44e6f073ecf7294eba0f",
+      "03-suche.png": "35d1d483c3ae140e3bc5068c399f49598b22e238f3f2757ca4c7450f161d3568",
+      "04-liegenschaften.png": "509c966cb06e3f15d3f60f85b0bf043878c19128e8bb1db2555d94d6ea9e1feb",
+      "05-formular.png": "2bbb4ca51d8969e23645cffebfc2d9d506cb749dfc44e87f52e40cb737c81f77"
     }
   },
   "verbundene-apps": {

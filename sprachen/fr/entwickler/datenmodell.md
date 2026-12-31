@@ -387,7 +387,7 @@ atrion : immeuble. Module `atrion_contracts, atrion_documents, atrion_properties
 | `city_id` | → `res.city` |  | Localité officielle: La localité officielle du NPA. |
 | `company_id` | → `res.company` |  | Entreprise |
 | `condominium_house_html` | html |  | Vue de l'immeuble *(calculé)* |
-| `condominium_html` | html |  | Lots PPE *(calculé)* |
+| `condominium_unit_ids` | ⇇ `atrion.unit` |  | Lots PPE: Les objets actifs, de l’étage le plus haut vers le bas. *(calculé)* |
 | `contract_rent` | monetary |  | Loyer contractuel par mois: Loyer brut par mois des baux en cours aujourd'hui. *(calculé)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
 | `country_id` | → `res.country` | oui | Pays |
@@ -2094,6 +2094,7 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 |---|---|---|---|
 | `atrion_date` | date |  | Date du document |
 | `atrion_document_type_id` | → `atrion.document.type` |  | Type de document |
+| `atrion_filed_at` | char |  | Classé sous l’enregistrement: Un enregistrement sous la forme «modèle,ID»: ses documents et ceux de tout ce qui en dépend. *(calculé)* |
 | `atrion_filing` | selection |  | Classement: D’un document de l’entrée. Automatique : atrion l’a classé seul. Vérifié : une personne l’a classé. |
 | `atrion_folder` | boolean |  | Dossier d’atrion |
 | `atrion_language` | selection |  | Langue: Langue du texte généré. |
@@ -2105,7 +2106,9 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 | `atrion_retain_until` | date |  | Conservé jusqu’au: Dernier jour de la conservation ; avant, le document peut être archivé, mais pas supprimé. Vide : conservé définitivement. |
 | `atrion_sender_id` | → `atrion.party` |  | Expéditeur |
 | `atrion_signed` | boolean |  | Signé: La version actuelle est le scan du document signé. |
+| `atrion_subject` | char |  | Appartient à: L’enregistrement le plus précis sous lequel le document est classé. *(calculé)* |
 | `atrion_template_version_id` | → `atrion.document.template.version` |  | Créé à partir de: La version validée du modèle à partir de laquelle le document a été créé. |
+| `atrion_text` | char |  | Nom, texte ou référence *(calculé)* |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `atrion_valid_until` | date |  | Valable jusqu'au |
 | `atrion_waiting` | boolean |  | En attente de classement: Il est arrivé et n’appartient encore à aucun enregistrement. |

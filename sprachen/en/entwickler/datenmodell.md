@@ -387,7 +387,7 @@ atrion: property. Module `atrion_contracts, atrion_documents, atrion_properties,
 | `city_id` | → `res.city` |  | Locality: The official locality of the postcode. |
 | `company_id` | → `res.company` |  | Company |
 | `condominium_house_html` | html |  | House view *(computed)* |
-| `condominium_html` | html |  | Condominium units *(computed)* |
+| `condominium_unit_ids` | ⇇ `atrion.unit` |  | Condominium units: The active units, from the top floor down. *(computed)* |
 | `contract_rent` | monetary |  | Contract rent per month: Gross rent per month of the leases that run today. *(computed)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Currency of the contract rent *(computed)* |
 | `country_id` | → `res.country` | yes | Country |
@@ -2094,6 +2094,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 |---|---|---|---|
 | `atrion_date` | date |  | Document date |
 | `atrion_document_type_id` | → `atrion.document.type` |  | Document type |
+| `atrion_filed_at` | char |  | Filed at the record: A record as «model,id»: its documents and those of what lies below it. *(computed)* |
 | `atrion_filing` | selection |  | Filing: Of a document from the inbox. Automatic: atrion filed it alone. Checked: a person did. |
 | `atrion_folder` | boolean |  | Folder of atrion |
 | `atrion_language` | selection |  | Language: Language of the generated text. |
@@ -2105,7 +2106,9 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `atrion_retain_until` | date |  | Kept until: Last day of the retention; before it the document can be archived, not deleted. Empty: kept for good. |
 | `atrion_sender_id` | → `atrion.party` |  | Sender |
 | `atrion_signed` | boolean |  | Signed: The current version is the scan of the signed document. |
+| `atrion_subject` | char |  | Belongs to: The most specific record the document is filed at. *(computed)* |
 | `atrion_template_version_id` | → `atrion.document.template.version` |  | Made from: The released version of the template the document was made from. |
+| `atrion_text` | char |  | Name, text or reference *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `atrion_valid_until` | date |  | Valid until |
 | `atrion_waiting` | boolean |  | Waiting to be filed: It came in and belongs to no record yet. |

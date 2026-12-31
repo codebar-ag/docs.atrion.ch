@@ -387,7 +387,7 @@ atrion: immobile. Modulo `atrion_contracts, atrion_documents, atrion_properties,
 | `city_id` | → `res.city` |  | Località ufficiale: La località ufficiale dell'NPA. |
 | `company_id` | → `res.company` |  | Ditta |
 | `condominium_house_html` | html |  | Vista dell'immobile *(calcolato)* |
-| `condominium_html` | html |  | Unità PPP *(calcolato)* |
+| `condominium_unit_ids` | ⇇ `atrion.unit` |  | Unità PPP: Gli oggetti attivi, dal piano più alto verso il basso. *(calcolato)* |
 | `contract_rent` | monetary |  | Pigione contrattuale al mese: Pigione lorda al mese dei contratti in corso oggi. *(calcolato)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Valuta della pigione contrattuale *(calcolato)* |
 | `country_id` | → `res.country` | sì | Paese |
@@ -2094,6 +2094,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 |---|---|---|---|
 | `atrion_date` | date |  | Data del documento |
 | `atrion_document_type_id` | → `atrion.document.type` |  | Tipo di documento |
+| `atrion_filed_at` | char |  | Archiviato nel record: Un record nella forma «modello,ID»: i suoi documenti e quelli di tutto ciò che ne dipende. *(calcolato)* |
 | `atrion_filing` | selection |  | Archiviazione: Di un documento della posta in arrivo. Automatico: atrion lo ha archiviato da solo. Verificato: lo ha archiviato una persona. |
 | `atrion_folder` | boolean |  | Cartella di atrion |
 | `atrion_language` | selection |  | Lingua: Lingua del testo generato. |
@@ -2105,7 +2106,9 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `atrion_retain_until` | date |  | Conservato fino al: Ultimo giorno della conservazione; prima il documento può essere archiviato, non eliminato. Vuoto: conservato per sempre. |
 | `atrion_sender_id` | → `atrion.party` |  | Mittente |
 | `atrion_signed` | boolean |  | Firmato: La versione attuale è la scansione del documento firmato. |
+| `atrion_subject` | char |  | Appartiene a: Il record più preciso in cui il documento è archiviato. *(calcolato)* |
 | `atrion_template_version_id` | → `atrion.document.template.version` |  | Creato da: La versione rilasciata del modello da cui è stato creato il documento. |
+| `atrion_text` | char |  | Nome, testo o riferimento *(calcolato)* |
 | `atrion_uuid` | char |  | ID pubblico: UUID con cui REST e MCP indicano questo record; non cambia mai. |
 | `atrion_valid_until` | date |  | Valido fino al |
 | `atrion_waiting` | boolean |  | In attesa di archiviazione: È arrivato e non appartiene ancora a nessun record. |

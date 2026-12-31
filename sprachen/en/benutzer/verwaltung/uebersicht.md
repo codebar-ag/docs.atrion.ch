@@ -24,11 +24,11 @@ People with the **atrion User** or **atrion Administrator** role. You see the sa
 
     ![Filtered by management unit and name](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Click a mandate. A dialog shows its properties, each with number, name, postcode and city, property type and the number of its units.
+4. Click a mandate. The list of its properties opens, each with number, name, city, the number of its units and the status, with search and filters as in every list.
 
-    ![The properties of a mandate in the dialog](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+    ![The list of the properties of a mandate](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 
-5. **↗** opens the form, here next to the property **101 · Seestrasse 12**. The same symbol is on every mandate card and in the row of every management unit.
+5. Click a property, here **101 · Seestrasse 12**, to open its form. In the overview, **↗** on the card or in the row opens the form of a mandate or a management unit.
 
     ![The form of the property](../../assets/screenshots/uebersicht/05-formular.png)
 
