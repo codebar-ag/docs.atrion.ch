@@ -24,6 +24,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 - Die Anrede, zum Beispiel «Guten Tag Nina», bildet atrion aus Geschlecht, Titel und Namen.
 - **E-Mail**, **Telefon** und **Website** trägst du direkt im Formular ein, weitere Nummern und Adressen (Rechnung, Korrespondenz) im Reiter **Adressen und Kommunikation**, Bankverbindungen im Reiter **Bank**.
+- Selten gebrauchte Felder stehen hinter **Weitere Angaben**: bei der Adresse Adresszusatz, c/o, Postfach, Kanton und Land, daneben Website, Stichwörter und Suchbegriff. Ist eines ausgefüllt, siehst du es immer, das Land, sobald es nicht die Schweiz ist. Ebenso ist es bei Mietvertrag, Liegenschaft, Gebäude und Objekt.
 - Hat ein Postfach keine Nummer, setzt du den Haken **Postfach ohne Nummer** und lässt **Postfach** leer: Im Adressblock steht dann nur «Postfach», in der Sprache des Kontakts. Steht eine Nummer im Feld, gilt sie. Eine Adresse mit Postfach braucht keine Strasse.
 - Geburtsdatum, Nationalität und weitere persönliche Angaben sehen nur Personen mit dem entsprechenden Recht.
 - atrion vergibt die Kontaktnummer (zum Beispiel K-10028) beim Speichern.
