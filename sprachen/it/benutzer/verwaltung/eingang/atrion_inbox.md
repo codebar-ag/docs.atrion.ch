@@ -43,10 +43,10 @@ Se un numero porta a più mandati, non dice più nulla e scegli tu. atrion non s
 
 | Impostazione | Dove | All'inizio |
 |---|---|---|
-| Provider, modello e chiamate al giorno | **IA › Utilizzi**, **Riconoscere i documenti** | nessun provider: compili tu i dati |
-| Leggere scansioni e foto | **IA › Utilizzi**, **Leggere scansioni e foto** | nessun provider: atrion le legge sul tuo server |
+| Provider, modello e chiamate al giorno | **IA › Utilizzi**, **Riconosci i documenti** | nessun provider: compili tu i dati |
+| Leggere scansioni e foto | **IA › Utilizzi**, **Leggi scansioni e foto** | nessun provider: atrion le legge sul tuo server |
 | Indirizzo per e-mail e scanner | **Posta in arrivo › Configurazione** | vuoto: non arrivano e-mail |
-| Archiviare automaticamente, compito per una persona | **Posta in arrivo › Regole** | **Verificare sempre**, nessun compito |
+| Archiviare automaticamente, compito per una persona | **Posta in arrivo › Regole** | **Verifica sempre**, nessun compito |
 
 ## Diritti
 
@@ -62,9 +62,9 @@ Un documento nella posta in arrivo non appartiene ancora a nessun mandato. Perci
 
 I documenti in arrivo contengono dati personali. atrion li tratta così:
 
-- **Lettura sul proprio server.** Il riconoscimento del testo e il confronto con i dati di base avvengono sul tuo server. Nulla lascia atrion. Solo se scegli un provider per **Leggere scansioni e foto**, è lui a leggere scansioni e foto.
-- **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconoscere i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Un provider che ti serve solo per altri utilizzi non riceve documenti. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
-- **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia i tuoi dati di base. Il file stesso lo riceve solo il provider scelto per **Leggere scansioni e foto**.
+- **Lettura sul proprio server.** Il riconoscimento del testo e il confronto con i dati di base avvengono sul tuo server. Nulla lascia atrion. Solo se scegli un provider per **Leggi scansioni e foto**, è lui a leggere scansioni e foto.
+- **IA solo con la tua autorizzazione.** atrion interroga un provider di IA solo se lo scegli per **Riconosci i documenti** in **IA › Utilizzi** e se è autorizzato per i dati personali. Un provider che ti serve solo per altri utilizzi non riceve documenti. Autorizza un provider solo se hai con lui un contratto per il trattamento dei dati su incarico.
+- **Cosa riceve il provider.** Il testo del documento e l'elenco dei tipi di documento. atrion non invia i tuoi dati di base. Il file stesso lo riceve solo il provider scelto per **Leggi scansioni e foto**.
 - **Cosa registra atrion.** Il **Consumo di token** mostra per ogni chiamata momento, modello, numero di token e durata. atrion non vi salva né domanda né risposta.
 - **Cosa ricorda atrion.** Per ogni documento in arrivo atrion salva il conto e il numero cliente che vi figurano. Così trova il mandato dei documenti successivi.
 - **Documenti scartati.** Un documento scartato si trova nel cestino dell'app **Documenti** e viene eliminato lì dopo il periodo impostato.

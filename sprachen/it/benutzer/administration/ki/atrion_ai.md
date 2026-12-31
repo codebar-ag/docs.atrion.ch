@@ -13,7 +13,7 @@ Qui decidi quale IA usano atrion e i suoi programmi e vedi quanto costa.
 
 Programmi come l'importatore atrion chiedono consiglio a un'IA, per esempio come correggere un record che atrion rifiuta durante un'importazione. Quale IA sia, lo decidi in un solo punto in atrion: inserisci i **Provider** (OpenAI, Anthropic, Azure Foundry o un servizio con l'interfaccia di OpenAI), salvi la loro chiave e scegli provider e modello per ogni **Utilizzo**. Se un provider può ricevere dati personali lo indichi sul provider; consentilo solo con un contratto per il trattamento dei dati su incarico, perché riceve allora valori dei record; gli utilizzi che inviano dati personali ammettono solo tali provider.
 
-Un programma invia la sua domanda ad atrion (`ai.ask`). atrion interroga il provider, restituisce la risposta e conta i token; la chiave non lascia mai il server. Di propria iniziativa atrion interroga un'IA solo per gli utilizzi **Riconoscere i documenti** e **Leggere scansioni e foto** della [posta in arrivo](../../verwaltung/eingang/atrion_inbox.md), e solo se scegli per essi un provider che può ricevere dati personali. Sotto **Consumo di token** vedi in un solo punto quale provider e quale modello hanno consumato quanto, per quale utilizzo, da chi e da quale programma. Per ogni chiamata vedi anche se c'è stato un errore e quanto è durata. atrion conserva domanda e risposta solo se il programma lo chiede con la sua domanda. Rimuove tutto ciò che sembra una chiave, accorcia i testi lunghi e li cancella dopo un periodo che imposti tu; i numeri restano.
+Un programma invia la sua domanda ad atrion (`ai.ask`). atrion interroga il provider, restituisce la risposta e conta i token; la chiave non lascia mai il server. Di propria iniziativa atrion interroga un'IA solo per gli utilizzi **Riconosci i documenti** e **Leggi scansioni e foto** della [posta in arrivo](../../verwaltung/eingang/atrion_inbox.md), e solo se scegli per essi un provider che può ricevere dati personali. Sotto **Consumo di token** vedi in un solo punto quale provider e quale modello hanno consumato quanto, per quale utilizzo, da chi e da quale programma. Per ogni chiamata vedi anche se c'è stato un errore e quanto è durata. atrion conserva domanda e risposta solo se il programma lo chiede con la sua domanda. Rimuove tutto ciò che sembra una chiave, accorcia i testi lunghi e li cancella dopo un periodo che imposti tu; i numeri restano.
 
 ## Installazione
 
@@ -33,17 +33,17 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 | Vedere, sommare e analizzare il consumo di token di ogni chiamata, come elenco, pivot o grafico | **IA › Consumo di token** |
 | Vedere i dettagli di una chiamata: domanda, risposta, errore, durata e record | **IA › Consumo di token**, aprire una chiamata |
 
-**Azure Foundry.** Scegli sul provider l'interfaccia **Azure Foundry** e incolla un qualsiasi indirizzo della tua risorsa, anche quello lungo del portale Azure; atrion riconosce la risorsa. Come modello inserisci il nome della distribuzione in Azure. Funziona con tutti i modelli della risorsa, per esempio di OpenAI, Mistral o Anthropic. Imposta la chiave con **Impostare la chiave**, poi verifica il provider con **Verificare**.
+**Azure Foundry.** Scegli sul provider l'interfaccia **Azure Foundry** e incolla un qualsiasi indirizzo della tua risorsa, anche quello lungo del portale Azure; atrion riconosce la risorsa. Come modello inserisci il nome della distribuzione in Azure. Funziona con tutti i modelli della risorsa, per esempio di OpenAI, Mistral o Anthropic. Imposta la chiave con **Imposta la chiave**, poi verifica il provider con **Verifica**.
 
-**Modello OCR.** Un modello che legge scansioni e foto, per esempio Mistral Document AI, si inserisce sul provider in **Modello OCR**. Viene usato appena scegli il provider per **Leggere scansioni e foto** in **IA › Utilizzi**.
+**Modello OCR.** Un modello che legge scansioni e foto, per esempio Mistral Document AI, si inserisce sul provider in **Modello OCR**. Viene usato appena scegli il provider per **Leggi scansioni e foto** in **IA › Utilizzi**.
 
-**Verificare un provider.** Fai clic su **Verificare** nel provider. La scheda **Verificare** dice in una frase cosa succede e cosa fai; sotto, **Risposta del provider** mostra ciò che il provider stesso ha scritto, di solito in inglese. Se sostituisci o rimuovi la chiave, atrion cancella il risultato dell'ultima verifica: poi verifica di nuovo il provider.
+**Verificare un provider.** Fai clic su **Verifica** nel provider. La scheda **Verifica** dice in una frase cosa succede e cosa fai; sotto, **Risposta del provider** mostra ciò che il provider stesso ha scritto, di solito in inglese. Se sostituisci o rimuovi la chiave, atrion cancella il risultato dell'ultima verifica: poi verifica di nuovo il provider.
 
 ![Scheda Verificare con la risposta del provider](../../../assets/screenshots/atrion_ai/01-pruefen.png)
 
 | Messaggio | Cosa fai |
 |---|---|
-| «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituire la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Impostare la chiave**. |
+| «Il provider rifiuta la chiave.» | Impostane una valida con **Sostituisci la chiave**. Se non ce n'è ancora nessuna, il pulsante si chiama **Imposta la chiave**. |
 | «Il provider non è raggiungibile.» o «Il provider non dà un elenco dei suoi modelli.» | Controlla l'indirizzo. |
 | «L'indirizzo porta nella rete locale.» | Inserisci l'indirizzo pubblico del provider. |
 | «Il provider rinvia atrion a un altro indirizzo.» | Inserisci quell'indirizzo. |
@@ -53,7 +53,7 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 ![Avviso per un nuovo indirizzo](../../../assets/screenshots/atrion_ai/02-neue-adresse.png)
 
-**Per tutti gli utilizzi adatti.** **Usare per tutti gli utilizzi adatti** sceglie il provider per ogni utilizzo che non ne ha ancora uno e a cui è adatto. Il messaggio indica gli utilizzi che ora lo hanno e quelli esclusi, ognuno con il motivo. Un utilizzo con dati personali resta escluso finché il provider non può riceverne.
+**Per tutti gli utilizzi adatti.** **Usa per tutti gli utilizzi adatti** sceglie il provider per ogni utilizzo che non ne ha ancora uno e a cui è adatto. Il messaggio indica gli utilizzi che ora lo hanno e quelli esclusi, ognuno con il motivo. Un utilizzo con dati personali resta escluso finché il provider non può riceverne.
 
 ![Messaggio dopo Usare per tutti gli utilizzi adatti](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
@@ -61,7 +61,7 @@ In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origi
 
 In **IA › Utilizzi** scegli il **Modello** dall'elenco del provider non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal provider)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il provider non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal provider**.
 
-Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggere scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
+Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggi scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
 
 Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue quattro casi:
 

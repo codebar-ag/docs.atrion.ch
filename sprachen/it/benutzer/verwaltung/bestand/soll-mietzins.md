@@ -24,7 +24,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Solo un **at
 
     ![Elenco delle pigioni](../../../assets/screenshots/soll-mietzins/03-mietzinse.png)
 
-4. Per più oggetti seleziona le righe e fai clic su **Registrare le pigioni teoriche**. Compili una riga per oggetto; **Valido dal** vale per tutte. Vengono salvate tutte le righe o nessuna; quelle che non modifichi restano come sono.
+4. Per più oggetti seleziona le righe e fai clic su **Registra le pigioni teoriche**. Compili una riga per oggetto; **Valido dal** vale per tutte. Vengono salvate tutte le righe o nessuna; quelle che non modifichi restano come sono.
 
     ![Registrare le pigioni teoriche di più oggetti](../../../assets/screenshots/soll-mietzins/04-mehrere-erfassen.png)
 

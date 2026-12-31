@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri il mandato nello stato **Bozza** e fai clic in alto a sinistra su **Attivare**.
+1. Apri il mandato nello stato **Bozza** e fai clic in alto a sinistra su **Attiva**.
 
     ![Apri il mandato nello stato Bozza e fai clic su Attivare](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
 
@@ -26,6 +26,6 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Note
 
-- Se manca qualcosa, ad esempio un indirizzo completo (via, NPA, località) del titolare, atrion mostra un elenco numerato di tutto ciò che manca. Completa e fai di nuovo clic su **Attivare**.
+- Se manca qualcosa, ad esempio un indirizzo completo (via, NPA, località) del titolare, atrion mostra un elenco numerato di tutto ciò che manca. Completa e fai di nuovo clic su **Attiva**.
 - Dopo l'attivazione **Numero** e **Tipo di mandato** sono fissati.
-- Con il ruolo **atrion User** su una bozza vedi **Richiedi l'attivazione** al posto di **Attivare**. atrion crea allora un'attività per ogni persona responsabile dei suoi team e dei team della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator, e ti dice a chi l'ha chiesto. L'attività si chiama **Attivare** ed è nella lingua della persona che la riceve. Una seconda richiesta mentre la prima è aperta non aggiunge nulla.
+- Con il ruolo **atrion User** su una bozza vedi **Richiedi l'attivazione** al posto di **Attiva**. atrion crea allora un'attività per ogni persona responsabile dei suoi team e dei team della sua amministrazione che è atrion Administrator, altrimenti per tutti gli atrion Administrator, e ti dice a chi l'ha chiesto. L'attività si chiama **Attiva** ed è nella lingua della persona che la riceve. Una seconda richiesta mentre la prima è aperta non aggiunge nulla.

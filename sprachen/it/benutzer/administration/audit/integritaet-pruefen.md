@@ -16,7 +16,7 @@ Le persone con il diritto **Audit: Lettura**. Le persone con **Audit: Amministra
 
     ![Apri Audit › Integrità › Ancoraggio giornaliero](../../../assets/screenshots/integritaet-pruefen/01-tagesanker.png)
 
-2. Apri **Integrità › Verificare l'integrità**, scegli il periodo e le tabelle e fai clic su **Avviare la verifica**. La verifica viene eseguita in background. Trovi il risultato sotto **Integrità › Verifiche**: **OK** o **Scostamento**, con i dettagli nella scheda **Rilievi**. **Stampare il rapporto di verifica** crea il rapporto in PDF.
+2. Apri **Integrità › Verificare l'integrità**, scegli il periodo e le tabelle e fai clic su **Avvia la verifica**. La verifica viene eseguita in background. Trovi il risultato sotto **Integrità › Verifiche**: **OK** o **Scostamento**, con i dettagli nella scheda **Rilievi**. **Stampa il rapporto di verifica** crea il rapporto in PDF.
 
     ![Apri Integrità › Verificare l'integrità e fai clic su Avviare la verifica](../../../assets/screenshots/integritaet-pruefen/02-dialog.png)
 

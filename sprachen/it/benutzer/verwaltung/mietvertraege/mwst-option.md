@@ -24,6 +24,6 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 - Un contratto può essere optato solo finché lo è l'immobile.
 - Le abitazioni non possono essere optate, nemmeno il posteggio che appartiene a un'abitazione (art. 21 e 22 LIVA).
-- Per un contratto attivo cambi l'opzione con **Modificare i dati di base**.
+- Per un contratto attivo cambi l'opzione con **Modifica i dati di base**.
 - Se manca la superficie o la pigione di un contratto, atrion indica quanti sono. Questi contratti non sono compresi nella quota.
 - atrion mostra la quota, ma non riduce ancora l'imposta precedente.

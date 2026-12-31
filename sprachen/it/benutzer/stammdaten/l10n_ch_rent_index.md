@@ -23,7 +23,7 @@ Viene installata automaticamente con [atrion](../verwaltung/atrion.md). I tassi 
 
 ![Elenco dei tassi di riferimento](../../assets/screenshots/l10n_ch_rent_index/01-referenzzinssatz.png)
 
-Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Confermare invariato**; solo lui vede questo pulsante. Se il tasso cambia, lo registra **atrion Administrator** o l'amministratore delle impostazioni con **Nuovo**: il tasso e **Valido dal**, al più tardi domani, perché un tasso vale dal giorno dopo la sua pubblicazione. Così è evaso anche il promemoria.
+Dopo ogni comunicazione un'attività lo ricorda all'amministratore delle impostazioni responsabile. Se il tasso resta uguale, apre la voce più recente e fa clic su **Conferma invariato**; solo lui vede questo pulsante. Se il tasso cambia, lo registra **atrion Administrator** o l'amministratore delle impostazioni con **Nuovo**: il tasso e **Valido dal**, al più tardi domani, perché un tasso vale dal giorno dopo la sua pubblicazione. Così è evaso anche il promemoria.
 
 **Dati di base › Registri › Indice dei prezzi al consumo** mostra l'indice per mese e base. Confronta solo valori della stessa base; atrion non converte.
 
@@ -43,4 +43,4 @@ In **Impostazioni › Registri svizzeri**, blocco degli indici delle pigioni, sc
 |---|---|
 | **atrion User** | consultare i due elenchi |
 | **atrion Administrator** | inoltre registrare, correggere e archiviare valori a mano |
-| **Amministratore delle impostazioni** | consultare i due elenchi nell'app **Registri svizzeri**, registrare, correggere e archiviare valori, confermare il tasso di riferimento con **Confermare invariato**, avviare l'aggiornamento e modificare le impostazioni |
+| **Amministratore delle impostazioni** | consultare i due elenchi nell'app **Registri svizzeri**, registrare, correggere e archiviare valori, confermare il tasso di riferimento con **Conferma invariato**, avviare l'aggiornamento e modificare le impostazioni |

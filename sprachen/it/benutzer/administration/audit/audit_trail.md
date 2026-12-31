@@ -29,7 +29,7 @@ In esercizio Odoo lavora con un secondo ruolo che può solo leggere il registro 
 | [Verificare l'integrità](integritaet-pruefen.md) | **Audit › Integrità** |
 | [Configurare l'audit](audit-einstellungen.md) | **Audit › Configurazione** |
 
-Sotto **Rapporti** si trovano anche l'**Elenco degli ancoraggi** e, per **Audit: Amministrazione**, **Esportare in JSON Lines** per l'archiviazione.
+Sotto **Rapporti** si trovano anche l'**Elenco degli ancoraggi** e, per **Audit: Amministrazione**, **Esporta in JSON Lines** per l'archiviazione.
 
 Cosa c'è nel registro e cosa no:
 
