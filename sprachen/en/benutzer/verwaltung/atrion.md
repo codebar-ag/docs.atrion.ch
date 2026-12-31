@@ -49,7 +49,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
 | [End a property, hand over its leases](bestand/index.md#ending-a-property) | **End** and **Take back end** buttons in the property (atrion Administrator) |
 | [Leases: tenant, rent, deposit, termination, rent roll](mietvertraege/index.md) | **Management › Leases** |
-| [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Target rents** |
+| [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **Keys and numbers** tab in the unit |
 | [Fit-out and equipment of a unit](bestand/ausstattung.md) | **Fit-out** section in the unit, filters in **Management › Portfolio › Units** |
