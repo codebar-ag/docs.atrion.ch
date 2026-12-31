@@ -24,7 +24,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**, bei den Ma
 
 - In der App **Dokumente** stehen die Mandate nach ihrer Nummer geordnet, darunter ihre Liegenschaften. Dokumente, die nur zu einer Partei gehören, liegen unter **Parteien ohne Mandat**. Was noch im Eingang wartet, siehst du nur in der App **Eingang**.
 - Ein Mandat zeigt auch die Dokumente seiner Liegenschaften, eine Liegenschaft die ihrer Gebäude und Objekte.
-- Im Reiter grenzt du die Liste mit **Alle**, **Hinzugefügt** und **Erzeugt** ein.
+- Im Reiter suchst du wie in jeder Liste nach Name, Text oder Referenz. Mit dem Pfeil rechts in der Suche öffnest du die Filter **Hinzugefügt**, **Erzeugt**, **Dokumentdatum** und **Gültig bis** und gruppierst nach Dokumentart, Herkunft oder Datum. Mehr als 40 Dokumente verteilt atrion auf Seiten.
 - Mit den Pfeiltasten gehst du zum nächsten Dokument, mit Escape schliesst du die Ansicht.
 - Den Text eines neuen Dokuments liest atrion im Hintergrund; nach einigen Minuten findet ihn die Suche. Fehlt der Text ganz oder zum Teil, nennt die Ansicht den Grund, und mit **Text neu lesen** liest atrion ihn noch einmal. Word- und Excel-Dateien und andere Office-Dateien, für die beim Ablegen die Zeit nicht reichte, liest atrion später von selbst noch einmal, höchstens dreimal. Abgelegte Scans und Fotos findet die Suche nur, wenn ihre Erkennung unter [Einstellungen](../atrion_settings.md) eingeschaltet ist.
 - Über die Schnittstelle: `document_search`, `document_read` und `document_download`.

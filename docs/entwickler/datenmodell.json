@@ -30092,10 +30092,10 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Die aktiven Objekte, vom obersten Stockwerk nach unten.",
+      "en": "The active units, from the top floor down.",
+      "fr": "Les objets actifs, de l’étage le plus haut vers le bas.",
+      "it": "Gli oggetti attivi, dal piano più alto verso il basso."
      },
      "label": {
       "de": "Stockwerkeinheiten",
@@ -30103,10 +30103,10 @@
       "fr": "Lots PPE",
       "it": "Unità PPP"
      },
-     "name": "condominium_html",
+     "name": "condominium_unit_ids",
      "pflicht": false,
-     "typ": "html",
-     "ziel": ""
+     "typ": "one2many",
+     "ziel": "atrion.unit"
     },
     {
      "gespeichert": false,
@@ -38909,6 +38909,25 @@
      "ziel": "atrion.document.type"
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Ein Datensatz als «Modell,ID»: seine Dokumente und die von allem, was darunter liegt.",
+      "en": "A record as «model,id»: its documents and those of what lies below it.",
+      "fr": "Un enregistrement sous la forme «modèle,ID»: ses documents et ceux de tout ce qui en dépend.",
+      "it": "Un record nella forma «modello,ID»: i suoi documenti e quelli di tutto ciò che ne dipende."
+     },
+     "label": {
+      "de": "Abgelegt beim Datensatz",
+      "en": "Filed at the record",
+      "fr": "Classé sous l’enregistrement",
+      "it": "Archiviato nel record"
+     },
+     "name": "atrion_filed_at",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Eines Dokuments aus dem Eingang. Automatisch: atrion hat es allein abgelegt. Geprüft: eine Person hat es abgelegt.",
@@ -39118,6 +39137,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Der genauste Datensatz, bei dem das Dokument abgelegt ist.",
+      "en": "The most specific record the document is filed at.",
+      "fr": "L’enregistrement le plus précis sous lequel le document est classé.",
+      "it": "Il record più preciso in cui il documento è archiviato."
+     },
+     "label": {
+      "de": "Gehört zu",
+      "en": "Belongs to",
+      "fr": "Appartient à",
+      "it": "Appartiene a"
+     },
+     "name": "atrion_subject",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Die freigegebene Version der Vorlage, aus der das Dokument erzeugt wurde.",
@@ -39135,6 +39173,25 @@
      "pflicht": false,
      "typ": "many2one",
      "ziel": "atrion.document.template.version"
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Name, Text oder Referenz",
+      "en": "Name, text or reference",
+      "fr": "Nom, texte ou référence",
+      "it": "Nome, testo o riferimento"
+     },
+     "name": "atrion_text",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
     },
     {
      "gespeichert": true,
@@ -47720,7 +47777,7 @@
   }
  },
  "quelle": {
-  "commit": "6ed9148d6ef5a001522fced15669cbb867906ab2",
+  "commit": "c1e8edc56204b0d98b78ee85fa53e39481d0c070",
   "module": {
    "atrion": [
     "atrion_accounting",

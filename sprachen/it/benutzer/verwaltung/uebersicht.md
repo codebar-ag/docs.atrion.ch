@@ -24,11 +24,11 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**. Qui vedi gli
 
     ![Filtrato per amministrazione e nome](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Clicca su un mandato. Una finestra di dialogo mostra i suoi immobili, ognuno con numero, nome, NPA e località, tipo di immobile e il numero dei suoi oggetti.
+4. Clicca su un mandato. Si apre l'elenco dei suoi immobili, ognuno con numero, nome, località, numero dei suoi oggetti e stato, con ricerca e filtri come in ogni elenco.
 
-    ![Gli immobili di un mandato nella finestra di dialogo](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+    ![L'elenco degli immobili di un mandato](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 
-5. Con **↗** apri il modulo, qui accanto all'immobile **101 · Seestrasse 12**. Lo stesso simbolo si trova su ogni scheda di mandato e nella riga di ogni amministrazione.
+5. Clicca su un immobile, qui **101 · Seestrasse 12**, per aprire il suo modulo. Nella panoramica, **↗** sulla scheda o nella riga apre il modulo di un mandato o di un'amministrazione.
 
     ![Il modulo dell'immobile](../../assets/screenshots/uebersicht/05-formular.png)
 

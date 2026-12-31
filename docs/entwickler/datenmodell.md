@@ -387,7 +387,7 @@ atrion: Liegenschaft. Modul `atrion_contracts, atrion_documents, atrion_properti
 | `city_id` | → `res.city` |  | Ortschaft: Die amtliche Ortschaft der Postleitzahl. |
 | `company_id` | → `res.company` |  | Firma |
 | `condominium_house_html` | html |  | Hausansicht *(berechnet)* |
-| `condominium_html` | html |  | Stockwerkeinheiten *(berechnet)* |
+| `condominium_unit_ids` | ⇇ `atrion.unit` |  | Stockwerkeinheiten: Die aktiven Objekte, vom obersten Stockwerk nach unten. *(berechnet)* |
 | `contract_rent` | monetary |  | Vertragsmietzins pro Monat: Bruttomiete pro Monat der heute laufenden Mietverträge. *(berechnet)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Währung des Vertragsmietzinses *(berechnet)* |
 | `country_id` | → `res.country` | ja | Land |
@@ -2094,6 +2094,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 |---|---|---|---|
 | `atrion_date` | date |  | Dokumentdatum |
 | `atrion_document_type_id` | → `atrion.document.type` |  | Dokumentart |
+| `atrion_filed_at` | char |  | Abgelegt beim Datensatz: Ein Datensatz als «Modell,ID»: seine Dokumente und die von allem, was darunter liegt. *(berechnet)* |
 | `atrion_filing` | selection |  | Ablage: Eines Dokuments aus dem Eingang. Automatisch: atrion hat es allein abgelegt. Geprüft: eine Person hat es abgelegt. |
 | `atrion_folder` | boolean |  | Ordner von atrion |
 | `atrion_language` | selection |  | Sprache: Sprache des erzeugten Textes. |
@@ -2105,7 +2106,9 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 | `atrion_retain_until` | date |  | Aufbewahrt bis: Letzter Tag der Aufbewahrung; vorher kann das Dokument archiviert, aber nicht gelöscht werden. Leer: dauerhaft aufbewahrt. |
 | `atrion_sender_id` | → `atrion.party` |  | Absender |
 | `atrion_signed` | boolean |  | Unterschrieben: Die aktuelle Fassung ist der Scan des unterschriebenen Dokuments. |
+| `atrion_subject` | char |  | Gehört zu: Der genauste Datensatz, bei dem das Dokument abgelegt ist. *(berechnet)* |
 | `atrion_template_version_id` | → `atrion.document.template.version` |  | Erzeugt aus: Die freigegebene Version der Vorlage, aus der das Dokument erzeugt wurde. |
+| `atrion_text` | char |  | Name, Text oder Referenz *(berechnet)* |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `atrion_valid_until` | date |  | Gültig bis |
 | `atrion_waiting` | boolean |  | Wartet auf Ablage: Es kam herein und gehört noch zu keinem Datensatz. |

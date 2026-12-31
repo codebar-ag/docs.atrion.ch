@@ -1057,9 +1057,9 @@ def uebersicht(a):
     such.locator(".o_searchview_input").press("Enter"); a.ruhe(1200)
     a.bild("uebersicht", 3, "suche")
     p.locator(".o_atrion_map_mandate[data-number='1001'] .fw-bold").first.click()  # die Marke in der Mitte öffnet die fehlenden Dokumente
-    p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
+    p.wait_for_selector(".o_list_view .o_data_row", timeout=20000); a.ruhe(1000)
     a.bild("uebersicht", 4, "liegenschaften")
-    p.locator(".o_atrion_map_dialog .o_atrion_map_property", has_text="Seestrasse 12").locator(".o_atrion_map_open_record").click()
+    p.locator(".o_list_view .o_data_row", has_text="Seestrasse 12").locator("td[name=name]").click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1500)
     a.bild("uebersicht", 5, "formular")
 
@@ -1922,7 +1922,7 @@ def dokumente_hinzufuegen(a):
     p = a.neu()
     dokumente_des_objekts(a)
     for titel in ("Schlüsselquittung", "Hausordnung"):
-        if p.locator(".o_atrion_document", has_text=L(titel)).count():
+        if p.locator(".o_atrion_documents .o_data_row", has_text=L(titel)).count():
             continue
         p.locator(".o_atrion_documents_add").click(); p.locator(".modal").wait_for()
         p.locator(".modal input[type=file]").set_input_files(ein_pdf(a, L(titel)))
@@ -1939,11 +1939,11 @@ def dokumente_hinzufuegen(a):
 def dokumente_finden(a):
     p = a.neu()
     dokumente_des_objekts(a)
-    if not p.locator(".o_atrion_document", has_text=L("Hausordnung")).count():
+    if not p.locator(".o_atrion_documents .o_data_row", has_text=L("Hausordnung")).count():
         dokumente_hinzufuegen(a)
         a.bilder.pop("dokumente-hinzufuegen", None)
         p = a.page
-    p.locator(".o_atrion_document").first.click(); p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
+    p.locator(".o_atrion_documents .o_data_row").first.click(); p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
     a.bild("dokumente-finden", 1, "ansicht")
     p.locator(".o_atrion_flyover_close").click(); a.ruhe(600)
     p.locator(".o_atrion_document_search").click(); a.ruhe(1000)
@@ -1963,7 +1963,7 @@ def dokument_erzeugen(a):
     p.locator(".modal .o_atrion_template_pdf iframe").wait_for(); a.ruhe(3500)
     a.bild("dokument-erzeugen", 2, "vorschau")
     p.locator(".modal button[name=action_generate]").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
-    p.locator(".o_atrion_document", has=p.locator(".o_atrion_origin_generated")).first.click()
+    p.locator(".o_atrion_documents .o_data_row", has_not_text=re.compile("|".join(L(t) for t in ("Schlüsselquittung", "Hausordnung")))).first.click()
     p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
     a.bild("dokument-erzeugen", 3, "abgelegt")
 

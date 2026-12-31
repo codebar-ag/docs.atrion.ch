@@ -24,11 +24,11 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**. Du siehst 
 
     ![Gefiltert nach Verwaltung und Name](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Klicke auf ein Mandat. Ein Dialog zeigt seine Liegenschaften, jede mit Nummer, Name, Postleitzahl und Ort, Liegenschaftsart und der Zahl ihrer Objekte.
+4. Klicke auf ein Mandat. Die Liste seiner Liegenschaften öffnet sich, jede mit Nummer, Name, Ort, der Zahl ihrer Objekte und dem Status, mit Suche und Filtern wie in jeder Liste.
 
-    ![Die Liegenschaften eines Mandats im Dialog](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+    ![Die Liste der Liegenschaften eines Mandats](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 
-5. Mit **↗** öffnest du das Formular, hier neben der Liegenschaft **101 · Seestrasse 12**. Dasselbe Symbol steht auf jeder Mandatskarte und in der Zeile jeder Verwaltung.
+5. Klicke auf eine Liegenschaft, hier **101 · Seestrasse 12**, um ihr Formular zu öffnen. Das Formular eines Mandats oder einer Verwaltung öffnest du in der Übersicht mit **↗** auf der Karte oder in der Zeile.
 
     ![Das Formular der Liegenschaft](../../assets/screenshots/uebersicht/05-formular.png)
 

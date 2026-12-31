@@ -24,11 +24,11 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**. Vous v
 
     ![Filtré par gérance et par nom](../../assets/screenshots/uebersicht/03-suche.png)
 
-4. Cliquez sur un mandat. Une boîte de dialogue montre ses immeubles, chacun avec numéro, nom, NPA et localité, type d'immeuble et le nombre de ses objets.
+4. Cliquez sur un mandat. La liste de ses immeubles s'ouvre, chacun avec numéro, nom, localité, nombre d'objets et statut, avec recherche et filtres comme dans chaque liste.
 
-    ![Les immeubles d'un mandat dans la boîte de dialogue](../../assets/screenshots/uebersicht/04-liegenschaften.png)
+    ![La liste des immeubles d'un mandat](../../assets/screenshots/uebersicht/04-liegenschaften.png)
 
-5. **↗** ouvre le formulaire, ici à côté de l'immeuble **101 · Seestrasse 12**. Le même symbole figure sur chaque carte de mandat et dans la ligne de chaque gérance.
+5. Cliquez sur un immeuble, ici **101 · Seestrasse 12**, pour ouvrir son formulaire. Dans la vue d'ensemble, **↗** sur la carte ou dans la ligne ouvre le formulaire d'un mandat ou d'une gérance.
 
     ![Le formulaire de l'immeuble](../../assets/screenshots/uebersicht/05-formular.png)
 
