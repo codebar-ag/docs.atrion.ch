@@ -31,5 +31,5 @@ People with the **atrion Administrator** role.
 - A lease that did not take place, for example an archived draft, does not prevent the anonymisation. This holds for tenants and for guarantors.
 - If the name stands in a note on a unit, building or property the person rented, guaranteed for or owned, atrion replaces it there too. Their bank accounts are no longer confirmed afterwards.
 - Earlier values in the audit and filed documents are not changed. The preview lists them under **Stays**.
-- If data must stay and the person disputes an entry, click **Mark data as disputed** in the request. Without a request, you find it on the contact in the menu **⋮** beside the name. Your text is then shown at the top of the contact. The Data Protection Act calls this a dispute note (art. 32 par. 3 FADP).
+- If data must stay and the person disputes an entry, click **Mark data as disputed** in the request. Your text is then shown at the top of the contact. The Data Protection Act calls this a dispute note (art. 32 par. 3 FADP).
 - If the person asks for a correction, choose that kind and change the details with **Correct contact**.
