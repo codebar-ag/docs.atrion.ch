@@ -231,14 +231,25 @@ if "atrion.mandate" in env:
     if "atrion.property" in env:
         Liegenschaft = env["atrion.property"].with_context(active_test=False)
 
+        # Nettomiete und Nebenkosten je Objektart, ohne die Wohnungen
+        MIETZINSE = {"studio": (980, 130), "office": (2400, 320), "retail": (3100, 380), "house": (3400, 350)}
+
         def liegenschaft(mandat_rec, nummer, typ, strasse, nr, plz, ort, objekte):
             if Liegenschaft.search_count([("number", "=", nummer)]):
                 return
             rec = op("property.create", {"mandate": mandat_rec.atrion_uuid, "number": nummer, "type": typ,
                                          "street": strasse, "house_number": nr, "zip": plz, "city": ort,
                                          "date_start": str(mandat_rec.date_start)})
+            # jedes Objekt kommt mit seinem Soll-Mietzins; im Stockwerkeigentum braucht es keinen
+            wohnungen = iter([(1850, 240), (2320, 290), (1490, 190)] * 4)
             for objekt in objekte:
-                op("unit.create", {"property": rec["id"], "type": objekt})
+                angaben = {"property": rec["id"], "type": objekt}
+                if mandat_rec.mandate_type_id.code != "condominium":
+                    netto, nebenkosten = next(wohnungen) if objekt == "apartment" else MIETZINSE.get(objekt, (160, 0))
+                    angaben["target_rent"] = [{"component": "net", "amount": netto}] + (
+                        [{"component": "advance_heating_ancillary", "amount": nebenkosten}] if nebenkosten else [])
+                    angaben["target_rent_start"] = max("2026-01-01", str(mandat_rec.date_start))
+                op("unit.create", angaben)
 
         liegenschaft(m1001, "101", "residential", "Seestrasse", "12", "8002", "Zürich",
                      ["apartment", "apartment", "apartment", "studio", "garage_space", "garage_space"])
@@ -262,17 +273,11 @@ if "atrion.mandate" in env:
                     op("unit_ownership.create", {"unit": objekt.atrion_uuid, "owner": {"contact": {"id": kontakt_rec.atrion_uuid}},
                                                  "share": {"numerator": zaehler, "denominator": nenner}, "date_start": "2020-01-01"})
 
-    # Soll-Mietzinse der Liegenschaft 101 (ein Einstellplatz bleibt ohne), für die Mietzinsliste und erzeugte Dokumente
-    if "atrion.unit.target.rent" in env and not env["atrion.unit.target.rent"].search_count([]):
-        objekte = env["atrion.unit"].search([("property_id.number", "=", "101")], order="id")
-        angaben = [(3.5, 82, 1850, 240), (4.5, 104, 2320, 290), (2.5, 61, 1490, 190), (1, 34, 980, 130), (0, 0, 160, 0)]
-        for objekt, (zimmer, flaeche, netto, nebenkosten) in zip(objekte, angaben):
-            if flaeche:
-                objekt.write({"rooms": zimmer, "area_m2": flaeche})
-            komponenten = [{"component": "net", "amount": netto}]
-            if nebenkosten:
-                komponenten.append({"component": "advance_heating_ancillary", "amount": nebenkosten})
-            op("target_rent.create", {"unit": objekt.atrion_uuid, "date_start": "2026-01-01", "components": komponenten})
+    # Zimmer und Flächen der Liegenschaft 101, für die Mietzinsliste und erzeugte Dokumente
+    if "atrion.unit" in env:
+        for objekt, (zimmer, flaeche) in zip(env["atrion.unit"].search([("property_id.number", "=", "101")], order="id"),
+                                             [(3.5, 82), (4.5, 104), (2.5, 61), (1, 34)]):
+            objekt.write({"rooms": zimmer, "area_m2": flaeche})
 
     # Briefkopf der Verwaltung und ein hinzugefügtes Dokument, für die Seiten zu den Dokumenten
     if "atrion.document.template" in env:

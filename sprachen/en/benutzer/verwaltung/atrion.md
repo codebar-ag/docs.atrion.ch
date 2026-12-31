@@ -35,7 +35,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
 | [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app, **Apply** and **Dismiss** also for several selected findings |
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration** (atrion Administrator), **Check now** button for the selected checks |
-| [Confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates) | **Data Checks › Bank accounts of the mandates**, button **Confirm** |
+| [Confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates) | Mandate or contact, tab **Bank**, button **Confirm**, or **Data Checks › Findings**, button **Confirm accounts** |
 | [Changing the master data of an active mandate](mandate/mandat-anlegen.md#notes) | **Change master data** button in the mandate |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |
@@ -49,7 +49,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Portfolio: properties, buildings, units, ownership, vacancy](bestand/index.md) | **Management › Portfolio** |
 | [End a property, hand over its leases](bestand/index.md#ending-a-property) | **End** and **Take back end** buttons in the property (atrion Administrator) |
 | [Leases: tenant, rent, deposit, termination, rent roll](mietvertraege/index.md) | **Management › Leases** |
-| [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Target rents** |
+| [Target rent](bestand/soll-mietzins.md) | **Rent** tab in the unit, **Management › Portfolio › Rents** |
 | [Unit for the lease](bestand/objekt-mietvertrag.md) | **Lease** tab in the unit: name, ancillary rooms, shared use, note |
 | [External numbers of a unit](bestand/externe-nummern.md) | **Keys and numbers** tab in the unit |
 | [Fit-out and equipment of a unit](bestand/ausstattung.md) | **Fit-out** section in the unit, filters in **Management › Portfolio › Units** |

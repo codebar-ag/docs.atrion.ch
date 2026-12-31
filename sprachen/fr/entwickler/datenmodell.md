@@ -44,7 +44,7 @@ Un mandat est un immeuble géré. Chaque mandat a sa propre entreprise Odoo (`re
 
 ### atrion.mandate
 
-atrion : mandat. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables`, hérite de `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion : mandat. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_quality, atrion_receivables`, hérite de `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Champ | Type | Obligatoire | Signification |
 |---|---|---|---|
@@ -56,13 +56,14 @@ atrion : mandat. Module `atrion_accounting, atrion_api, atrion_base, atrion_cont
 | `atrion_map_user_id` | → `res.users` |  | Utilisateur *(calculé)* |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
+| `bank_account_ids` | ⇄ `res.partner.bank` |  | Comptes bancaires: Les comptes de la société du mandat valables aujourd'hui. *(calculé)* |
 | `building_count` | integer |  | Nombre de bâtiments *(calculé)* |
 | `company_id` | → `res.company` | oui | Entreprise |
 | `contract_rent` | monetary |  | Loyer contractuel par mois: Loyer brut par mois des baux en cours aujourd'hui. *(calculé)* |
 | `contract_rent_currency_id` | → `res.currency` |  | Monnaie du loyer contractuel *(calculé)* |
 | `date_end` | date |  | Fin de la gestion |
 | `date_start` | date | oui | Début de la gestion |
-| `fiscal_year_end_month` | selection |  | L’exercice se termine en: Mois dont le dernier jour clôt l’exercice du mandat; décembre, sauf convention contraire. *(calculé)* |
+| `fiscal_year_end_month` | selection |  | L’exercice se termine en: Mois dont le dernier jour clôt l’exercice du mandat ; décembre, sauf convention contraire. *(calculé)* |
 | `lang` | selection | oui | Langue |
 | `lease_count` | integer |  | Nombre de baux *(calculé)* |
 | `legal_owner_contact_pick_id` | → `res.partner` |  | Ou choisir un contact: Une personne ou une entreprise : atrion utilise sa partie ou la crée à l'enregistrement. *(calculé)* |
@@ -383,7 +384,7 @@ atrion : immeuble. Module `atrion_contracts, atrion_documents, atrion_properties
 | `building_ids` | ⇇ `atrion.building` |  | Bâtiments |
 | `canton_id` | → `res.country.state` |  | Canton |
 | `city` | char | oui | Localité |
-| `city_id` | → `res.city` |  | Localité: La localité officielle du NPA. |
+| `city_id` | → `res.city` |  | Localité officielle: La localité officielle du NPA. |
 | `company_id` | → `res.company` |  | Entreprise |
 | `condominium_house_html` | html |  | Vue de l'immeuble *(calculé)* |
 | `condominium_html` | html |  | Lots PPE *(calculé)* |
@@ -457,7 +458,7 @@ atrion : bâtiment. Module `atrion_documents, atrion_properties, atrion_quality`
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
 | `city` | char | oui | Localité |
-| `city_id` | → `res.city` |  | Localité: La localité officielle du NPA. |
+| `city_id` | → `res.city` |  | Localité officielle: La localité officielle du NPA. |
 | `company_id` | → `res.company` |  | Entreprise |
 | `country_id` | → `res.country` | oui | Pays |
 | `currency_id` | → `res.currency` |  | Devise *(calculé)* |
@@ -511,20 +512,29 @@ atrion : objet. Module `atrion_contracts, atrion_documents, atrion_properties, a
 | `equipment_ids` | ⇄ `atrion.master.equipment` |  | Équipement: Ce que l'objet possède, p. ex. lave-vaisselle, balcon, parquet. |
 | `ewid` | integer |  | EWID: Identificateur fédéral de logement (RegBL) dans l'EGID du bâtiment : 1 à 999. |
 | `external_number_ids` | ⇇ `atrion.unit.external.number` |  | Numéros externes |
+| `first_target_charges` | monetary |  | Acompte frais accessoires: Acompte de chauffage et de frais accessoires par mois. *(calculé)* |
+| `first_target_needed` | boolean |  | Premier loyer théorique requis *(calculé)* |
+| `first_target_net` | monetary |  | Loyer net théorique: Loyer net par mois auquel l'objet doit être loué. *(calculé)* |
+| `first_target_rent` | json |  | Premier loyer théorique *(calculé)* |
+| `first_target_start` | date |  | Loyer théorique dès le *(calculé)* |
 | `first_vacancy_start` | date |  | Début de la première vacance: Conservé lorsqu'une autre occupation remplace la première vacance, afin de la rétablir si celle-ci est déplacée. |
 | `fit_out_standard_id` | → `atrion.master.fit.out.standard` |  | Standard d'aménagement: Comment l'objet est aménagé, p. ex. supérieur. |
 | `floor_id` | → `atrion.master.floor` |  | Étage |
 | `full_number` | char |  | Numéro complet: Numéro d'immeuble et d'objet, p. ex. 12/101. |
 | `is_condominium` | boolean |  | PPE (propriété par étages): Le mandat est de type PPE : les objets ont leurs propres propriétaires. *(calculé)* |
 | `key_override_ids` | ⇇ `atrion.unit.key.override` |  | Dérogations aux clés |
+| `lease_charges` | monetary |  | Frais accessoires du bail: Frais accessoires par mois, en acompte et au forfait. *(calculé)* |
 | `lease_count` | integer |  | Nombre de baux *(calculé)* |
 | `lease_date_end` | date |  | Loué jusqu'au *(calculé)* |
 | `lease_date_start` | date |  | Loué depuis *(calculé)* |
-| `lease_gross` | monetary |  | Loyer brut du bail *(calculé)* |
+| `lease_gross` | monetary |  | Loyer brut du bail: Loyer net et frais accessoires par mois. *(calculé)* |
 | `lease_id` | → `atrion.lease` |  | Bail aujourd'hui *(calculé)* |
 | `lease_ids` | ⇇ `atrion.lease` |  | Baux |
 | `lease_name` | char |  | Désignation dans le bail: Par défaut : le nom. |
+| `lease_net` | monetary |  | Loyer net du bail: Loyer net par mois, rabais déduits. *(calculé)* |
 | `lease_note` | text |  | Note pour le bail |
+| `lease_rent_difference` | monetary |  | Écart avec le loyer théorique: Loyer net moins loyer net théorique ; vide si l'un des deux manque. *(calculé)* |
+| `lease_rent_id` | → `atrion.lease.rent` |  | Loyer actuel du bail *(calculé)* |
 | `lease_sequence` | integer |  | Dernier numéro de bail: Numéro courant du dernier bail de l’objet ; un numéro n’est jamais attribué deux fois. |
 | `lease_tenant_id` | → `atrion.party` |  | Locataire actuel *(calculé)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(calculé)* |
@@ -788,7 +798,7 @@ atrion : bail. Module `atrion_contracts, atrion_documents, atrion_lease_forms, a
 | `index_clause_month` | integer |  | Adaptation au mois: 1 à 12 ; 0 : n'importe quel mois. |
 | `index_clause_notice` | integer |  | Annonce à l'avance |
 | `index_clause_notice_unit` | selection |  | Annonce en |
-| `index_clause_share` | float |  | Renchérissement pris en compte (%): Part d'une variation de l'indice que le loyer suit; 100 : la totalité. |
+| `index_clause_share` | float |  | Renchérissement pris en compte (%): Part d'une variation de l'indice que le loyer suit ; 100 : la totalité. |
 | `index_clause_threshold` | float |  | Seuil en points: L'indice doit varier d'autant avant que le loyer soit adapté. |
 | `initial_form_checksum` | char |  | Somme de contrôle de la formule remplie: Indique si le bail correspond encore à la formule. |
 | `initial_form_document_id` | → `documents.document` |  | Formule classée *(calculé)* |
@@ -2290,8 +2300,10 @@ atrion : réponse de Kai. Module `atrion_kai`, hérite de `atrion.public.id.mixi
 | `asked_on` | datetime | oui | Demandé le |
 | `atrion_uuid` | char |  | ID public: UUID par lequel REST et MCP désignent cet enregistrement ; il ne change jamais. |
 | `audit_history_html` | html |  | Historique: Les modifications et événements de cet enregistrement tels que l'audit les a enregistrés ; ils apparaissent environ une minute plus tard. *(calculé)* |
+| `delivered` | json |  | Tel qu'affiché: La réponse et ses sources telles que chaque canal les affiche : sans les sources dont seul le titre a été enregistré. *(calculé)* |
 | `error` | char |  | Problème: Pourquoi Kai n'a pas répondu. |
 | `interrupted` | boolean |  | Interrompu *(calculé)* |
+| `lists` | json |  | Listes: De quels enregistrements vient un chiffre de la réponse, selon le numéro de la source : seulement leurs identifiants, ce qui a été demandé et les totaux. Ils sont relus quand quelqu'un ouvre la liste. |
 | `model` | char |  | Modèle |
 | `outside` | boolean |  | A lu des textes d'autres personnes: Des documents, des e-mails, la comptabilité ou des pages d'internet ont été lus : dès lors, seules les questions saisies par la personne déterminent ce qui est cherché sur internet. |
 | `question_id` | → `atrion.kai.question` | oui | Question |

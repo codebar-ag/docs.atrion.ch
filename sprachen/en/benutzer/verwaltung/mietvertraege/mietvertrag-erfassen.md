@@ -70,6 +70,6 @@ atrion records both. It does not calculate an adjustment to the index yet, exten
 - From **Active** on, unit, lease type and start of the lease are locked. You change them with **Change master data** and state the reason.
 - On activation the lease takes over the name, ancillary rooms and shared use [from the unit](../bestand/objekt-mietvertrag.md). Later changes to the unit do not change the lease, unless you click **Take over from the unit again**.
 - After a sale of the property, the lease goes on with the new owner (art. 261 CO). The lease keeps the landlord of its start; below it stands **Landlord today** as soon as it is another one. [Documents](../dokumente/dokument-erzeugen.md) name the one of the day you create them.
-- The tenant number from the previous system is under **Previous tenant number**; the search finds the lease by it.
+- The tenant number from the previous system is under **Previous tenant number**; while it is empty, **More details** shows the field; the search finds the lease by it.
 - You discard a draft that you entered yourself in the assistant. Any other draft is removed by an atrion Administrator with **Delete mistake**.
 - Through the interface: `lease_capture`, `lease_create`, `lease_update` and `lease_activate`.

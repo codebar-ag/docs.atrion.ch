@@ -45,27 +45,34 @@ The two checks with ZEFIX are switched off at the start because they need access
 
 An invoice of a mandate can be posted only once its bank account is confirmed. atrion confirms none by itself: a person compares the IBAN with a document of the bank, for example an account statement, and confirms the account.
 
-1. Open **Data Checks › Bank accounts of the mandates**. With the filter **Not confirmed**, the list shows the open accounts of the mandates with **Holder**, **IBAN** and **Bank**. Accounts of tenants and suppliers are never in it.
+You confirm an account wherever you are working:
 
-    ![Unconfirmed bank accounts of the mandates](../../assets/screenshots/mandatskonten/01-liste.png)
+| Where | Button |
+|---|---|
+| Mandate, tab **Bank** | **Confirm** in the row of the account |
+| Contact of the company of the mandate, tab **Bank** | **Confirm** in the row of the account |
+| **Data Checks › Findings**, filter **Account not confirmed** | **Confirm accounts**, in the finding or at the top of the list for several together |
 
-2. Compare every IBAN with the document of the bank. A click on the row opens the contact that holds the account.
-3. Tick the accounts you have checked and click **Confirm**.
-4. The dialog counts the accounts you confirm and lists them. Accounts it leaves out are named one by one with the reason under **These accounts cannot be confirmed**. Click **Confirm accounts**.
+1. Open the mandate and its tab **Bank**. It shows the accounts that apply today with **Holder**, **IBAN**, **Bank** and **Confirmed**. **Edit accounts** leads to the contact where accounts are entered and corrected.
 
-    ![Confirming two bank accounts](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+    ![Tab Bank of a mandate with an account that is not confirmed yet](../../assets/screenshots/mandatskonten/01-mandat.png)
 
-From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done. The contact also shows whether an account is confirmed: tab **Bank**, column **Confirmed**.
+2. Compare the IBAN with the document of the bank and click **Confirm**. Accounts of tenants and suppliers do not have the button.
+3. The dialog counts the accounts you confirm and lists them. Accounts it leaves out are named one by one with the reason under **These accounts cannot be confirmed**. Click **Confirm accounts**.
+
+    ![Confirming a bank account](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+
+From then on the accounts may stand on the invoices of the mandates, and payments may go to them. The audit records who confirmed, and the finding is done.
 
 | What you see | What you do |
 |---|---|
-| **Who can confirm?** stands in place of **Confirm** | **atrion Administrator** and people with the right **Validate bank account** may confirm. Click it: atrion names who may. A system administrator gives the single right on the user, under **Settings › Users**. |
+| A message about who can confirm appears in place of the dialog | **atrion Administrator** and people with the right **Validate bank account** may confirm. The message names them. A system administrator gives the single right on the user, under **Settings › Users**. |
 | "The account has another IBAN than the one you compared: …" | Somebody changed the IBAN while the dialog was open. Compare it with the document of the bank again, then confirm. |
-| "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there. |
+| "… is held in the name of …, not of …" | Correct the holder on the contact, or end the account there in the column **Valid until**. It is [hidden](../im-alltag/finden-und-ordnen/spalten-anpassen.md) at first. |
 | "… is no longer in use" | The account has ended. Confirm the account that applies today. |
 | Finding **Mandate without a bank account of its own** | Enter the account on the contact of the mandate, tab **Bank**. |
 | Finding **Bank journal of the mandate without a bank account** | Choose the account in the bank journal. **Go to journal** in the finding leads there if you may administer accounting. |
 
-![Who can confirm? names the people with the right](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
+![The message names the people with the right](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
-atrion does not check mandates in draft yet. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`. When confirming, you send the `iban` you compared with the document of the bank.
+atrion does not check mandates in draft yet; confirm their accounts on the mandate or on the contact. Through the interface: `mandate_bank_account_search`, `mandate_bank_account_read` and `mandate_bank_account_confirm`. When confirming, you send the `iban` you compared with the document of the bank.

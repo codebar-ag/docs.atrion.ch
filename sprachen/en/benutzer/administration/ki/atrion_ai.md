@@ -57,13 +57,13 @@ You set a new OpenAI key, for example when the old one has expired, under **AI �
 
 ![Message after Use for all fitting uses](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
-In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the totals of input and output tokens, the provider's price, the markup and the costs in CHF. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
+In **Token usage** you group by provider, model, use, user, source, status or month; the list shows the total costs in CHF. You can show input and output tokens and the provider's price as columns. The filter **Errors** finds the calls the provider did not answer. A click on a call opens its details with the tabs **Error**, **Question** and **Answer**. On a provider and on a use, the **Token usage** button leads straight to their calls.
 
 Under **AI › Uses** you choose the **Model** from the provider's list once its check has read the models; the list shows only models of the matching kind. A model the list does not show goes under **Other model**. Without a list the model is a free field. If you leave it empty, atrion shows the model that applies instead as a placeholder, for example «(from the provider)». The column **Model used** shows which model is actually taken. If the provider does not offer the chosen model, the use is not ready, with the reason **Model not offered by the provider**.
 
 For every use you set how much it may take per day at most, for programs and for atrion itself: **Calls per day** (default 1,000; 0 means no calls) and **Tokens per day** (default 20 million), for **Read scans and photos** **Pages per day** instead (default 2,000). For tokens and pages, 0 means no limit. The day in Switzerland counts; once a limit is reached, atrion asks again only the next day. When atrion itself asks, the **Token usage** shows the call with tokens and duration, without question and answer.
 
-If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason. For the provider, atrion tells four cases apart:
+If a use is not ready, the **Why not ready** column under **AI › Uses** gives the reason; you show it with the icon on the right of the list header. For the provider, atrion tells four cases apart:
 
 | Reason | What is wrong | What you do |
 |---|---|---|

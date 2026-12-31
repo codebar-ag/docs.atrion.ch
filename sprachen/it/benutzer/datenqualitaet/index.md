@@ -45,27 +45,34 @@ I due controlli con ZEFIX sono disattivati all'inizio, perché richiedono l'acce
 
 Una fattura di un mandato si può registrare solo quando il suo conto bancario è confermato. atrion non ne conferma nessuno da sé: una persona confronta l'IBAN con un documento della banca, per esempio un estratto conto, e conferma il conto.
 
-1. Apri **Qualità dei dati › Conti bancari dei mandati**. Con il filtro **Non confermato** l'elenco mostra i conti aperti dei mandati con **Intestatario**, **IBAN** e **Banca**. I conti di conduttori e fornitori non vi compaiono mai.
+Confermi un conto lì dove stai lavorando:
 
-    ![Conti bancari dei mandati non confermati](../../assets/screenshots/mandatskonten/01-liste.png)
+| Dove | Pulsante |
+|---|---|
+| Mandato, scheda **Banca** | **Conferma** nella riga del conto |
+| Contatto della società del mandato, scheda **Banca** | **Conferma** nella riga del conto |
+| **Qualità dei dati › Risultati**, filtro **Conto non confermato** | **Conferma i conti**, nel risultato o in alto nell'elenco per più conti insieme |
 
-2. Confronta ogni IBAN con il documento della banca. Un clic sulla riga apre il contatto a cui appartiene il conto.
-3. Seleziona i conti controllati e fai clic su **Conferma**.
-4. La finestra conta i conti che confermi e li elenca. Quelli che esclude sono indicati uno per uno, con il motivo, sotto **Questi conti non possono essere confermati**. Fai clic su **Conferma i conti**.
+1. Apri il mandato e la scheda **Banca**. Mostra i conti validi oggi con **Intestatario**, **IBAN**, **Banca** e **Confermato**. **Modifica i conti** porta al contatto in cui i conti si inseriscono e si correggono.
 
-    ![Confermare due conti bancari](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+    ![Scheda Banca di un mandato con un conto non ancora confermato](../../assets/screenshots/mandatskonten/01-mandat.png)
 
-Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto. Anche il contatto mostra se un conto è confermato: scheda **Banca**, colonna **Confermato**.
+2. Confronta l'IBAN con il documento della banca e fai clic su **Conferma**. I conti di conduttori e fornitori non hanno questo pulsante.
+3. La finestra conta i conti che confermi e li elenca. Quelli che esclude sono indicati uno per uno, con il motivo, sotto **Questi conti non possono essere confermati**. Fai clic su **Conferma i conti**.
+
+    ![Confermare un conto bancario](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+
+Da quel momento i conti possono figurare sulle fatture dei mandati e ricevere pagamenti. L'audit registra chi ha confermato, e il risultato è risolto.
 
 | Cosa vedi | Cosa fai |
 |---|---|
-| Al posto di **Conferma** c'è **Chi può confermare?** | Possono confermare **atrion Administrator** e chi ha il diritto **Convalida conto bancario**. Fai clic: atrion indica chi può farlo. L'amministrazione del sistema assegna il singolo diritto all'utente, in **Impostazioni › Utenti**. |
+| Al posto della finestra appare un messaggio su chi può confermare | Possono confermare **atrion Administrator** e chi ha il diritto **Convalida conto bancario**. Il messaggio li indica. L'amministrazione del sistema assegna il singolo diritto all'utente, in **Impostazioni › Utenti**. |
 | «Il conto ha un IBAN diverso da quello che hai confrontato: …» | Qualcuno ha modificato l'IBAN mentre la finestra era aperta. Confrontalo di nuovo con il documento della banca, poi conferma. |
-| «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto. |
+| «… è intestato a …, non a …» | Correggi l'intestatario sul contatto, oppure termina lì il conto nella colonna **Valido fino al**. All'inizio è [nascosta](../im-alltag/finden-und-ordnen/spalten-anpassen.md). |
 | «… non è più in uso» | Il conto è terminato. Conferma il conto valido oggi. |
 | Risultato **Mandato senza conto bancario proprio** | Inserisci il conto sul contatto del mandato, scheda **Banca**. |
 | Risultato **Giornale di banca del mandato senza conto bancario** | Scegli il conto nel giornale di banca. **Vai al giornale** nel risultato ti ci porta, se puoi amministrare la contabilità. |
 
-![Chi può confermare? indica le persone con il diritto](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
+![Il messaggio indica le persone con il diritto](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
-atrion non controlla ancora i mandati in bozza. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`. Per confermare invii l'`iban` che hai confrontato con il documento della banca.
+atrion non controlla ancora i mandati in bozza; conferma i loro conti sul mandato o sul contatto. Tramite l'interfaccia: `mandate_bank_account_search`, `mandate_bank_account_read` e `mandate_bank_account_confirm`. Per confermare invii l'`iban` che hai confrontato con il documento della banca.

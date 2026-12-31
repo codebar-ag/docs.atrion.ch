@@ -35,7 +35,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Archiver un mandat](mandate/mandat-archivieren.md) | Boutons **Archiver** et **Réactiver** dans le mandat |
 | [Traiter les constats des contrôles](../datenqualitaet/befunde-bearbeiten.md) | App **Qualité des données › Constats**, **Reprendre** et **Écarter** aussi pour plusieurs constats sélectionnés |
 | [Régler les contrôles](../datenqualitaet/pruefungen-einstellen.md) | **Qualité des données › Configuration** (atrion Administrator), bouton **Contrôler maintenant** pour les contrôles sélectionnés |
-| [Confirmer les comptes bancaires des mandats](../datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats) | **Qualité des données › Comptes bancaires des mandats**, bouton **Confirmer** |
+| [Confirmer les comptes bancaires des mandats](../datenqualitaet/index.md#confirmer-les-comptes-bancaires-des-mandats) | Mandat ou contact, onglet **Banque**, bouton **Confirmer**, ou **Qualité des données › Constats**, bouton **Confirmer les comptes** |
 | [Modifier les données de base d'un mandat actif](mandate/mandat-anlegen.md#remarques) | Bouton **Modifier les données de base** dans le mandat |
 | [Créer un contact](kontakte-und-parteien/kontakt-anlegen.md) | **Gérance › Contacts › Contacts › Nouveau** |
 | [Consulter un contact](kontakte-und-parteien/kontakt-ansehen.md) | **Gérance › Contacts › Contacts** ; depuis l'app **Contacts** avec **Ouvrir dans atrion** |
@@ -49,7 +49,7 @@ Cherchez *atrion* sous **Apps** et installez-la. atrion apporte ses domaines com
 | [Parc immobilier : immeubles, bâtiments, objets, propriété, vacance](bestand/index.md) | **Gérance › Parc immobilier** |
 | [Terminer un immeuble, remettre ses baux](bestand/index.md#terminer-un-immeuble) | Boutons **Terminer** et **Annuler la fin** dans l'immeuble (atrion Administrator) |
 | [Baux : locataire, loyer, garantie de loyer, résiliation, état locatif](mietvertraege/index.md) | **Gérance › Baux** |
-| [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers théoriques** |
+| [Loyer théorique](bestand/soll-mietzins.md) | Onglet **Loyer** de l'objet, **Gérance › Parc immobilier › Loyers** |
 | [Objet pour le bail](bestand/objekt-mietvertrag.md) | Onglet **Bail** de l'objet : désignation, annexes, usage commun, note |
 | [Numéros externes d'un objet](bestand/externe-nummern.md) | Onglet **Clés et numéros** de l'objet |
 | [Aménagement et équipement d'un objet](bestand/ausstattung.md) | Section **Aménagement** de l'objet, filtres dans **Gérance › Parc immobilier › Objets** |

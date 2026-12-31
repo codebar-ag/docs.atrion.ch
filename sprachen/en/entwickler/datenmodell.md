@@ -44,7 +44,7 @@ A mandate is a managed property. Every mandate has its own Odoo company (`res.co
 
 ### atrion.mandate
 
-atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_quality, atrion_receivables`, inherits `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
@@ -56,6 +56,7 @@ atrion: mandate. Module `atrion_accounting, atrion_api, atrion_base, atrion_cont
 | `atrion_map_user_id` | → `res.users` |  | User *(computed)* |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `bank_account_ids` | ⇄ `res.partner.bank` |  | Bank accounts: The accounts in use of the company of the mandate. *(computed)* |
 | `building_count` | integer |  | Number of buildings *(computed)* |
 | `company_id` | → `res.company` | yes | Company |
 | `contract_rent` | monetary |  | Contract rent per month: Gross rent per month of the leases that run today. *(computed)* |
@@ -511,20 +512,29 @@ atrion: unit. Module `atrion_contracts, atrion_documents, atrion_properties, atr
 | `equipment_ids` | ⇄ `atrion.master.equipment` |  | Equipment: What the unit has, e.g. dishwasher, balcony, parquet. |
 | `ewid` | integer |  | EWID: Federal dwelling id (GWR) within the building's EGID: 1 to 999. |
 | `external_number_ids` | ⇇ `atrion.unit.external.number` |  | External numbers |
+| `first_target_charges` | monetary |  | Ancillary costs on account: Heating and ancillary costs on account per month. *(computed)* |
+| `first_target_needed` | boolean |  | First Target Needed *(computed)* |
+| `first_target_net` | monetary |  | Target net rent: Net rent per month the unit is to be let for. *(computed)* |
+| `first_target_rent` | json |  | First target rent *(computed)* |
+| `first_target_start` | date |  | Target rent from *(computed)* |
 | `first_vacancy_start` | date |  | Start of the first vacancy: Kept when another occupancy takes the place of the first vacancy, to bring it back when that one moves. |
 | `fit_out_standard_id` | → `atrion.master.fit.out.standard` |  | Fit-out standard: How the unit is fitted out, e.g. upscale. |
 | `floor_id` | → `atrion.master.floor` |  | Floor |
 | `full_number` | char |  | Full number: Property and unit number, e.g. 12/101. |
 | `is_condominium` | boolean |  | Condominium: The mandate is of type condominium ownership: units have owners of their own. *(computed)* |
 | `key_override_ids` | ⇇ `atrion.unit.key.override` |  | Key overrides |
+| `lease_charges` | monetary |  | Ancillary costs of the lease: Ancillary costs per month, on account and at a flat rate. *(computed)* |
 | `lease_count` | integer |  | Number of leases *(computed)* |
 | `lease_date_end` | date |  | Let until *(computed)* |
 | `lease_date_start` | date |  | Let since *(computed)* |
-| `lease_gross` | monetary |  | Gross rent of the lease *(computed)* |
+| `lease_gross` | monetary |  | Gross rent of the lease: Net rent and ancillary costs per month. *(computed)* |
 | `lease_id` | → `atrion.lease` |  | Lease today *(computed)* |
 | `lease_ids` | ⇇ `atrion.lease` |  | Leases |
 | `lease_name` | char |  | Name in the lease: Default: the name. |
+| `lease_net` | monetary |  | Net rent of the lease: Net rent per month, discounts subtracted. *(computed)* |
 | `lease_note` | text |  | Note for the lease |
+| `lease_rent_difference` | monetary |  | Difference to the target rent: Net rent minus target net rent; empty without one of them. *(computed)* |
+| `lease_rent_id` | → `atrion.lease.rent` |  | Rent of the lease today *(computed)* |
 | `lease_sequence` | integer |  | Last lease number: Running number of the last lease of the unit; a number is never given twice. |
 | `lease_tenant_id` | → `atrion.party` |  | Current tenant *(computed)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandate *(computed)* |
@@ -2290,8 +2300,10 @@ atrion: answer of Kai. Module `atrion_kai`, inherits `atrion.public.id.mixin`.
 | `asked_on` | datetime | yes | Asked on |
 | `atrion_uuid` | char |  | Public ID: UUID by which REST and MCP name this record; it never changes. |
 | `audit_history_html` | html |  | History: The changes and events of this record as the audit recorded them; they appear about a minute later. *(computed)* |
+| `delivered` | json |  | As shown: The answer and its sources as every channel shows them: without the sources of which nothing but the title was kept. *(computed)* |
 | `error` | char |  | Problem: Why Kai did not answer. |
 | `interrupted` | boolean |  | Interrupted *(computed)* |
+| `lists` | json |  | Lists: Which records a number of the answer comes from, by the number of the source: only their ids, what was asked for and the totals. They are read again when somebody opens the list. |
 | `model` | char |  | Model |
 | `outside` | boolean |  | Read what others wrote: It read documents, e-mails, the books or pages of the internet: from then on only the questions the person typed decide what is searched on the internet. |
 | `question_id` | → `atrion.kai.question` | yes | Question |

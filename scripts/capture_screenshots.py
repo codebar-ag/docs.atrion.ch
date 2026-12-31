@@ -1756,7 +1756,8 @@ def formular_anfangsmietzins(a):
     mandat = uuid(a, "atrion.mandate", ["number", "=", "1001"])  # Basel-Stadt: dort liefert atrion das Formular mit
     haus = op(a, "property.create", mandate=mandat, number="104", type="residential", street="Beispielstrasse", house_number="25", zip="4057", city="Basel",
               date_start=f"{JAHR}-01-01")
-    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76)
+    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76,
+       target_rent=[{"component": "net", "amount": 1640}, {"component": "advance_heating_ancillary", "amount": 180}])
     einheit = a.rpc("atrion.mandate", "read", [[a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]], ["management_unit_id"]])[0]["management_unit_id"][0]
     absender = a.rpc("res.partner", "create", [{"name": "Bewirtschaftung Zürich", "is_company": True, "street_name": "Musterstrasse", "street_number": "1", "zip": "8000", "city": "Zürich"}])
     a.rpc("atrion.management.unit", "write", [[einheit], {"partner_id": absender if isinstance(absender, int) else absender[0]}])
@@ -2373,19 +2374,22 @@ def mandatskonten(a):
         firma = a.rpc("res.company", "read", [[m["company_id"][0]], ["partner_id"]])[0]["partner_id"][0]
         if not a.rpc("res.partner.bank", "search_count", [[["partner_id", "=", firma]]]):
             a.rpc("res.partner.bank", "create", [{"partner_id": firma, "account_number": beispiel_iban(100200300 + i)}])
+    mandat = a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]
     p = a.neu()
-    a.oeffne("atrion_quality.menu_quality_root", "atrion_quality.menu_quality_mandate_banks")
-    p.locator(".o_data_row").first.wait_for(); a.ruhe(600)
-    a.bild("mandatskonten", 1, "liste")
-    for zeile in p.locator(".o_data_row").all()[:2]:
-        zeile.locator(".o_list_record_selector input").check(); a.ruhe(300)
-    p.locator("button[name=action_atrion_confirm]").click(); p.locator(".modal div[name=account_ids]").wait_for(); a.ruhe(900)
+
+    def reiter_bank():
+        a.gehe(f"/odoo/atrion-mandates/{mandat}", ".o_form_view .o_form_sheet")
+        p.locator(".o_notebook .nav-link[name=bank]").click()
+        p.locator("button[name=action_atrion_confirm]").first.wait_for(); a.ruhe(600)
+    reiter_bank()
+    a.bild("mandatskonten", 1, "mandat")
+    p.locator("button[name=action_atrion_confirm]").first.click(); p.locator(".modal div[name=account_ids]").wait_for(); a.ruhe(900)
     a.bild("mandatskonten", 2, "bestaetigen")
     p.locator(".modal button[special=cancel]:visible").first.click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(500)
     p = a.neu(anmelden=False)
     a.anmelden(JUTTA)
-    a.gehe("/odoo/atrion-mandate-bank-accounts", ".o_list_view")
-    p.locator("button[name=action_atrion_who_confirms]").click(); p.locator(".o_notification").first.wait_for()
+    reiter_bank()
+    p.locator("button[name=action_atrion_confirm]").first.click(); p.locator(".o_notification").first.wait_for()
     p.locator(".o_notification").first.hover(); a.ruhe(700)  # so steht die ganze Meldung da
     a.bild("mandatskonten", 3, "wer-kann-bestaetigen")
 

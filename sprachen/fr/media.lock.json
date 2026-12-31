@@ -326,10 +326,10 @@
     }
   },
   "befunde-bearbeiten": {
-    "eingabe": "8a755309f8ceb11ee60d572d7a90f0dba43d4ca3b8a328a87aac411e73295adc",
+    "eingabe": "858a07fd3304ebbc6cc97c59b503cd3d8b625589f0cc47d1199cb54511d2d619",
     "screenshots": {
-      "01-liste.png": "bbbf2dc08273cde9e9e1a40ccc38b7226fb24c65e6b4320c2873e322af06a7db",
-      "02-befund.png": "94fa1b3ea7c7521aef339089e77f4b44bafd89616af3421815fbdfebddb885f0"
+      "01-liste.png": "6f3006e37eddffd0d83f70660ef1dc56850d8c2fd781ab5bfb05caa1bd347ce2",
+      "02-befund.png": "79b551a98618d069211f518b0210fd3e503174e02004dceb09c25da93a86c31c"
     }
   },
   "benachrichtigungen": {
@@ -839,11 +839,11 @@
     }
   },
   "mandatskonten": {
-    "eingabe": "617a4687dd658658990461778e3add746d0b2c07999849fd604886598967052b",
+    "eingabe": "72f3c2c2241da5c24ab9a0ddb0048c3d757e412b013d4ed4f243bb21933e5e6c",
     "screenshots": {
-      "01-liste.png": "bbbe34e3588ef07ffc6b9460e905b503f882a37ad755333990797e26156d54b2",
-      "02-bestaetigen.png": "4837f90d5420bfc4ef92f450fb321e44c2683ab3bc2848eb33dc0abdde9b378b",
-      "03-wer-kann-bestaetigen.png": "2877c883cfb1b82b17ba489232dc70e340ffb4e26de7c6c7fe51c639269914d9"
+      "01-mandat.png": "1f4b779151addb67532c5818390aaa4547e7757d4ad920faad59662a386b69ad",
+      "02-bestaetigen.png": "08b208dbd7e9120013aad4b1cc25a267808d89ff4e85aedcef7258a1ba05bf1a",
+      "03-wer-kann-bestaetigen.png": "7bf4988c72e7089f92fb4a1ea07a9e0d22c60fe4150992390d5f446953c973b5"
     }
   },
   "mcp-einstellungen": {
@@ -1140,11 +1140,11 @@
     }
   },
   "pruefungen-einstellen": {
-    "eingabe": "286dce4243f56dcb253cd44131bd4370714672e6cc63775394d4111dd88b0e12",
+    "eingabe": "3d0ab2388721012f41157af098175e5f5e506e6d544899368b9558855874b516",
     "screenshots": {
-      "01-liste.png": "2b7e4fb34e53e9af008d62ac838e5d8900ce53f0fb861dc949cd45e2e043317c",
-      "02-auswahl.png": "bc49fcef404166ddf19347d2f472e92a914a67f8c83cbe2492b69b1e280d4eb5",
-      "03-pruefung.png": "3ba8df13c1c76d81ad7c90cb8253ace605558fa39bdeb13f99a3b2c64da80863"
+      "01-liste.png": "22c40cf2f4b7a1da1693353113ad3327721c00c2817eadcd9fe1b40f457968d1",
+      "02-auswahl.png": "6c699663831fa9a327cf4432d2c6c817908af8d5df1abd9a92bac6e95abfe7b5",
+      "03-pruefung.png": "79c978cee86deaa8b9ffd9bec00024c9a8502ce3b10bf623398137b5a451f923"
     }
   },
   "rate-limits": {
@@ -1163,12 +1163,12 @@
     }
   },
   "soll-mietzins": {
-    "eingabe": "ac2b4897ba182f38ff87ba6437f7f68da512322def05868bf3e8b521110ad9c7",
+    "eingabe": "5902fd8addbb2021547406634a7241e829b5e754ec881e63f81adc8c9c19d741",
     "screenshots": {
-      "01-reiter.png": "bf292d6a2d6bf6ff26ca4f30fc2d317c015058d5ab37f5450e502878798445b6",
-      "02-neuer-soll-mietzins.png": "6d610ab85c4783cf9481083e2802a2b203e05f7b8d95d6602d0b350ec670b750",
-      "03-mietzinse.png": "75c267a548701f665ad8200a6ad936fbe85b3dd4af2d917dd1cfbf08b4fd1ca2",
-      "04-mehrere-erfassen.png": "4f9ab9848ad7df695692ac9726c2ca82965d1dbe00e80b8b37a199e1e7a89bf9"
+      "01-reiter.png": "1073c4f4e5bffa31841049ed60f5155e333d3f29ea61dd08bbf6fea685dcb082",
+      "02-neuer-soll-mietzins.png": "2b19611fab2be78c704d049d44a69c53db70ddf4bde2b066a39492f967e8c8da",
+      "03-mietzinse.png": "e3555d7005aed4f6372ecf883dd79261485e0034e2efe8272b2fc7c6000c91bd",
+      "04-mehrere-erfassen.png": "aa740ec2a90e56e1b787f899d040612e75da64daf8ac9a4ce9906de3db2566b5"
     }
   },
   "sortieren-und-blaettern": {

@@ -16,7 +16,7 @@ Le persone con il diritto **Contabile** nella contabilità, per i mandati che ve
 
 ## Passaggi
 
-1. Apri **Contabilità › Transazioni › Saldi di apertura**. Per ogni mandato l'elenco mostra la registrazione con la data e, se è stornata, da che cosa. Fai clic su **Registra saldi di apertura**.
+1. Apri **Contabilità › Transazioni › Saldi di apertura**. Per ogni mandato l'elenco mostra la registrazione con la data. Fai clic su **Registra saldi di apertura**.
 
     ![Elenco dei saldi di apertura](../../../assets/screenshots/eroeffnungssaldi/01-liste.png)
 

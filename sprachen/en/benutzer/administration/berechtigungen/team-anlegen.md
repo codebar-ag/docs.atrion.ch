@@ -12,7 +12,7 @@ People with the **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Permissions › Teams**. The list shows every team with responsible person, clerk, people, management units and the number of its mandates. Click **New**.
+1. Open **Permissions › Teams**. The list shows every team with responsible person, clerk and people. Click **New**.
 
     ![Open Permissions › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 

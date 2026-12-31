@@ -44,7 +44,7 @@ Ein Mandat ist eine verwaltete Liegenschaft. Jedes Mandat hat seine eigene Odoo-
 
 ### atrion.mandate
 
-atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
+atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_quality, atrion_receivables`, erbt `atrion.chosen.mandates.mixin`, `atrion.contract.rent.mixin`, `atrion.documents.mixin`, `atrion.import.mixin`, `atrion.lease.count.mixin`, `atrion.lifecycle.mixin`, `atrion.public.id.mixin`, `atrion.team.link.mixin`, `mail.activity.mixin`, `mail.thread`.
 
 | Feld | Typ | Pflicht | Bedeutung |
 |---|---|---|---|
@@ -56,6 +56,7 @@ atrion: Mandat. Modul `atrion_accounting, atrion_api, atrion_base, atrion_contra
 | `atrion_map_user_id` | → `res.users` |  | Benutzer *(berechnet)* |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `bank_account_ids` | ⇄ `res.partner.bank` |  | Bankverbindungen: Die Konten der Firma des Mandats, die heute gelten. *(berechnet)* |
 | `building_count` | integer |  | Anzahl Gebäude *(berechnet)* |
 | `company_id` | → `res.company` | ja | Firma |
 | `contract_rent` | monetary |  | Vertragsmietzins pro Monat: Bruttomiete pro Monat der heute laufenden Mietverträge. *(berechnet)* |
@@ -511,20 +512,29 @@ atrion: Objekt. Modul `atrion_contracts, atrion_documents, atrion_properties, at
 | `equipment_ids` | ⇄ `atrion.master.equipment` |  | Ausstattung: Was das Objekt hat, z. B. Geschirrspüler, Balkon, Parkett. |
 | `ewid` | integer |  | EWID: Eidgenössischer Wohnungsidentifikator (GWR) innerhalb der EGID des Gebäudes: 1 bis 999. |
 | `external_number_ids` | ⇇ `atrion.unit.external.number` |  | Externe Nummern |
+| `first_target_charges` | monetary |  | Akonto Nebenkosten: Akonto Heiz- und Nebenkosten pro Monat. *(berechnet)* |
+| `first_target_needed` | boolean |  | Erster Soll-Mietzins nötig *(berechnet)* |
+| `first_target_net` | monetary |  | Soll-Nettomiete: Nettomiete pro Monat, zu der das Objekt vermietet werden soll. *(berechnet)* |
+| `first_target_rent` | json |  | Erster Soll-Mietzins *(berechnet)* |
+| `first_target_start` | date |  | Soll-Mietzins ab *(berechnet)* |
 | `first_vacancy_start` | date |  | Beginn des ersten Leerstands: Bleibt erhalten, wenn eine andere Belegung den ersten Leerstand ersetzt, damit er zurückkommt, wenn sich diese verschiebt. |
 | `fit_out_standard_id` | → `atrion.master.fit.out.standard` |  | Ausbaustandard: Wie das Objekt ausgebaut ist, z. B. gehoben. |
 | `floor_id` | → `atrion.master.floor` |  | Geschoss |
 | `full_number` | char |  | Vollständige Nummer: Liegenschafts- und Objektnummer, z. B. 12/101. |
 | `is_condominium` | boolean |  | Stockwerkeigentum: Das Mandat ist vom Typ Stockwerkeigentum: Objekte haben eigene Eigentümer. *(berechnet)* |
 | `key_override_ids` | ⇇ `atrion.unit.key.override` |  | Übersteuerte Schlüssel |
+| `lease_charges` | monetary |  | Nebenkosten des Mietvertrags: Nebenkosten pro Monat, akonto und pauschal. *(berechnet)* |
 | `lease_count` | integer |  | Anzahl Mietverträge *(berechnet)* |
 | `lease_date_end` | date |  | Vermietet bis *(berechnet)* |
 | `lease_date_start` | date |  | Vermietet seit *(berechnet)* |
-| `lease_gross` | monetary |  | Bruttomiete des Mietvertrags *(berechnet)* |
+| `lease_gross` | monetary |  | Bruttomiete des Mietvertrags: Nettomiete und Nebenkosten pro Monat. *(berechnet)* |
 | `lease_id` | → `atrion.lease` |  | Mietvertrag heute *(berechnet)* |
 | `lease_ids` | ⇇ `atrion.lease` |  | Mietverträge |
 | `lease_name` | char |  | Bezeichnung im Mietvertrag: Standard: der Name. |
+| `lease_net` | monetary |  | Nettomiete des Mietvertrags: Nettomiete pro Monat, Rabatte abgezogen. *(berechnet)* |
 | `lease_note` | text |  | Notiz für den Mietvertrag |
+| `lease_rent_difference` | monetary |  | Abweichung vom Soll-Mietzins: Nettomiete minus Soll-Nettomiete; leer, wenn eine davon fehlt. *(berechnet)* |
+| `lease_rent_id` | → `atrion.lease.rent` |  | Heutiger Mietzins des Mietvertrags *(berechnet)* |
 | `lease_sequence` | integer |  | Letzte Vertragsnummer: Laufnummer des letzten Vertrags des Objekts; eine Nummer wird nie neu vergeben. |
 | `lease_tenant_id` | → `atrion.party` |  | Aktuelle Mietpartei *(berechnet)* |
 | `mandate_id` | → `atrion.mandate` |  | Mandat *(berechnet)* |
@@ -2290,8 +2300,10 @@ atrion: Antwort von Kai. Modul `atrion_kai`, erbt `atrion.public.id.mixin`.
 | `asked_on` | datetime | ja | Gefragt am |
 | `atrion_uuid` | char |  | Öffentliche ID: UUID, mit der REST und MCP diesen Datensatz bezeichnen; sie ändert sich nie. |
 | `audit_history_html` | html |  | Verlauf: Die Änderungen und Ereignisse dieses Datensatzes, wie das Audit sie erfasst hat; sie erscheinen etwa eine Minute später. *(berechnet)* |
+| `delivered` | json |  | Wie angezeigt: Die Antwort und ihre Quellen, wie jeder Kanal sie zeigt: ohne die Quellen, von denen nur der Titel gespeichert wurde. *(berechnet)* |
 | `error` | char |  | Problem: Warum Kai nicht geantwortet hat. |
 | `interrupted` | boolean |  | Unterbrochen *(berechnet)* |
+| `lists` | json |  | Listen: Aus welchen Datensätzen eine Zahl der Antwort stammt, nach der Nummer der Quelle: nur ihre IDs, wonach gefragt wurde und die Totale. Sie werden neu gelesen, wenn jemand die Liste öffnet. |
 | `model` | char |  | Modell |
 | `outside` | boolean |  | Las Texte von anderen: Es hat Dokumente, E-Mails, die Buchhaltung oder Seiten aus dem Internet gelesen: Von da an bestimmen nur die Fragen, die die Person getippt hat, was im Internet gesucht wird. |
 | `question_id` | → `atrion.kai.question` | ja | Frage |
