@@ -16,7 +16,7 @@ Personen mit der Rolle **atrion Administrator**.
 
     ![Öffne das Mandat im Status Entwurf und klicke oben links Aktivieren](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
 
-2. Das Mandat ist jetzt **Aktiv**. Der Wechsel steht rechts im Verlauf, und unter **Eröffnung** siehst du, wann und von wem es eröffnet wurde.
+2. Das Mandat ist jetzt **Aktiv**. Der Wechsel steht rechts im Verlauf, und im Reiter **Verlauf** unter **Eröffnung** siehst du, wann und von wem es eröffnet wurde.
 
     ![Das Mandat ist jetzt Aktiv](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 

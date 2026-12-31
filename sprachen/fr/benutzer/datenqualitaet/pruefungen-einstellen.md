@@ -12,7 +12,7 @@ Les personnes avec le rôle **atrion Administrator**. Les autres ne voient pas c
 
 ## Étapes
 
-1. Ouvrez **Qualité des données › Configuration**. Le tableau montre chaque contrôle avec catégorie, source, intervalle, dernière exécution et nombre de constats actifs. L'interrupteur **Actif** active ou désactive un contrôle directement dans le tableau.
+1. Ouvrez **Qualité des données › Configuration**. Le tableau montre chaque contrôle avec catégorie, source, dernière exécution et nombre de constats actifs. L'interrupteur **Actif** active ou désactive un contrôle directement dans le tableau.
 
     ![Ouvrez Qualité des données › Configuration](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 

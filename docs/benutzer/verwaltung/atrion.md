@@ -35,7 +35,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Mandat archivieren](mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
 | [Befunde der Datenprüfungen bearbeiten](../datenqualitaet/befunde-bearbeiten.md) | App **Datenqualität › Befunde**, Knöpfe **Übernehmen** und **Verwerfen** auch für mehrere ausgewählte Befunde |
 | [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Datenqualität › Konfiguration** (atrion Administrator), Knopf **Jetzt prüfen** für die ausgewählten Prüfungen |
-| [Bankkonten der Mandate bestätigen](../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen) | **Datenqualität › Bankkonten der Mandate**, Knopf **Bestätigen** |
+| [Bankkonten der Mandate bestätigen](../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen) | Mandat oder Kontakt, Reiter **Bank**, Knopf **Bestätigen**, oder **Datenqualität › Befunde**, Knopf **Konten bestätigen** |
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
 | [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
 | [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte**; aus der App **Kontakte** mit **In atrion öffnen** |
@@ -49,7 +49,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Portfolio: Liegenschaften, Gebäude, Objekte, Eigentum, Leerstand](bestand/index.md) | **Verwaltung › Portfolio** |
 | [Liegenschaft beenden, Mietverträge übergeben](bestand/index.md#liegenschaft-beenden) | Knöpfe **Beenden** und **Ende zurücknehmen** in der Liegenschaft (atrion Administrator) |
 | [Mietverträge: Mietpartei, Mietzins, Kaution, Kündigung, Mieterspiegel](mietvertraege/index.md) | **Verwaltung › Mietverträge** |
-| [Soll-Mietzins](bestand/soll-mietzins.md) | Reiter **Mietzins** im Objekt, **Verwaltung › Portfolio › Soll-Mietzinse** |
+| [Soll-Mietzins](bestand/soll-mietzins.md) | Reiter **Mietzins** im Objekt, **Verwaltung › Portfolio › Mietzinse** |
 | [Objekt für den Mietvertrag](bestand/objekt-mietvertrag.md) | Reiter **Mietvertrag** im Objekt: Bezeichnung, Nebenräume, Mitbenützung, Notiz |
 | [Externe Nummern eines Objekts](bestand/externe-nummern.md) | Reiter **Schlüssel und Nummern** im Objekt |
 | [Ausbau und Ausstattung eines Objekts](bestand/ausstattung.md) | Abschnitt **Ausbau** im Objekt, Filter in **Verwaltung › Portfolio › Objekte** |

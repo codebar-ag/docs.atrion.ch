@@ -18,7 +18,7 @@ Personnes et entreprises avec leurs autres adresses et les relations entre elles
 [**contact_data_report** `POST /contacts/{id}/data_report` Crée les renseignements complets sur une personne selon l'art.](contact_data_report.md)
 [**contact_merge** `POST /contacts/{id}/merge` Fusionne des doublons en un seul contact avec la fusion d'Odoo : affiliations, adresses, communications, comptes bancaires, mandats et historique passent au contact qui reste, les doublons sont supprimés.](contact_merge.md)
 [**contact_move** `POST /contacts/{id}/move` Déménage un contact vers une nouvelle adresse principale à partir d'une date.](contact_move.md)
-[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Ajoute, modifie ou supprime la mention du caractère litigieux d'un contact (art.](contact_set_dispute_note.md)
+[**contact_set_dispute_note** `POST /contacts/{id}/set_dispute_note` Marque des données d'un contact comme contestées ; null supprime le marquage.](contact_set_dispute_note.md)
 [**contact_update_from_zefix** `POST /contacts/{id}/update_from_zefix` Met à jour une entreprise à partir de ZEFIX, l'index central des raisons de commerce des registres du commerce suisses : par son IDE, sinon par son nom lorsqu'exactement une entrée porte exactement ce nom.](contact_update_from_zefix.md)
 [**contact_address_list** `POST /op/contact.address_list` Liste les locataires, propriétaires et membres avec le bloc d'adresse d'une lettre (Poste suisse), en PDF ou CSV, pour les mandats que l'utilisateur voit.](contact_address_list.md)
 [**contact_birthday_list** `POST /op/contact.birthday_list` Liste les anniversaires des locataires, propriétaires et membres sur une période, en PDF ou CSV, pour les mandats que l'utilisateur voit.](contact_birthday_list.md)

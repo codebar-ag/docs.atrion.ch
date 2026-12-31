@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open **Management › Contacts › Contacts** and click the contact. Number, salutation and address are at the top; search key, language, notification channel, email, phone and website on the right. Further numbers are in the **Addresses and communication** tab under **Further communication**.
+1. Open **Management › Contacts › Contacts** and click the contact. Number, salutation and address are at the top; language, notification channel, email and phone on the right. Empty fields that are seldom needed, such as c/o, PO box or website, appear with **More details**. Further numbers are in the **Addresses and communication** tab under **Further communication**.
 
     ![Open Management › Contacts › Contacts and click the contact](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 

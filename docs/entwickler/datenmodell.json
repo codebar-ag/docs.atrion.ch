@@ -2981,7 +2981,7 @@
       "de": "Leer lassen für das Modell des Providers.",
       "en": "Leave empty for the model of the provider.",
       "fr": "Laisser vide pour le modèle du fournisseur.",
-      "it": "Lasciare vuoto per il modello del provider."
+      "it": "Lascia vuoto per il modello del provider."
      },
      "label": {
       "de": "Modell",
@@ -3019,7 +3019,7 @@
       "de": "Die Modelle, die der Provider bei der letzten Prüfung angeboten hat. Leer lassen für das Modell des Providers.",
       "en": "The models the provider offered at its last check. Leave empty for the model of the provider.",
       "fr": "Les modèles que le fournisseur proposait lors de sa dernière vérification. Laisser vide pour le modèle du fournisseur.",
-      "it": "I modelli offerti dal provider all'ultima verifica. Lasciare vuoto per il modello del provider."
+      "it": "I modelli offerti dal provider all'ultima verifica. Lascia vuoto per il modello del provider."
      },
      "label": {
       "de": "Modell aus der Liste",
@@ -3763,8 +3763,8 @@
      "label": {
       "de": "Ortschaft",
       "en": "Locality",
-      "fr": "Localité",
-      "it": "Località"
+      "fr": "Localité officielle",
+      "it": "Località ufficiale"
      },
      "name": "city_id",
      "pflicht": false,
@@ -9117,7 +9117,7 @@
       "de": "Automatisch ablegen: ohne eine Person, wenn Art, Datensätze und Daten klar sind. Ein Dokument, das eine Partei braucht, wird immer geprüft.",
       "en": "File automatically: without a person when type, records and dates are clear. A document that needs a party is always checked.",
       "fr": "Classer automatiquement : sans personne, si le type, les enregistrements et les dates sont clairs. Un document qui nécessite une partie est toujours vérifié.",
-      "it": "Archiviare automaticamente: senza una persona, se tipo, record e date sono chiari. Un documento che richiede una parte è sempre verificato."
+      "it": "Archivia automaticamente: senza una persona, se tipo, record e date sono chiari. Un documento che richiede una parte è sempre verificato."
      },
      "label": {
       "de": "Ablage",
@@ -9632,7 +9632,7 @@
       "de": "Stellen vom Modell sortieren lassen",
       "en": "Sort passages with the model",
       "fr": "Trier les passages avec le modèle",
-      "it": "Ordinare i passaggi con il modello"
+      "it": "Ordina i passaggi con il modello"
      },
      "name": "sorting",
      "pflicht": false,
@@ -10052,6 +10052,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Die Antwort und ihre Quellen, wie jeder Kanal sie zeigt: ohne die Quellen, von denen nur der Titel gespeichert wurde.",
+      "en": "The answer and its sources as every channel shows them: without the sources of which nothing but the title was kept.",
+      "fr": "La réponse et ses sources telles que chaque canal les affiche : sans les sources dont seul le titre a été enregistré.",
+      "it": "La risposta e le sue fonti come le mostra ogni canale: senza le fonti di cui è stato salvato solo il titolo."
+     },
+     "label": {
+      "de": "Wie angezeigt",
+      "en": "As shown",
+      "fr": "Tel qu'affiché",
+      "it": "Come mostrato"
+     },
+     "name": "delivered",
+     "pflicht": false,
+     "typ": "json",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Warum Kai nicht geantwortet hat.",
@@ -10087,6 +10106,25 @@
      "name": "interrupted",
      "pflicht": false,
      "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "Aus welchen Datensätzen eine Zahl der Antwort stammt, nach der Nummer der Quelle: nur ihre IDs, wonach gefragt wurde und die Totale. Sie werden neu gelesen, wenn jemand die Liste öffnet.",
+      "en": "Which records a number of the answer comes from, by the number of the source: only their ids, what was asked for and the totals. They are read again when somebody opens the list.",
+      "fr": "De quels enregistrements vient un chiffre de la réponse, selon le numéro de la source : seulement leurs identifiants, ce qui a été demandé et les totaux. Ils sont relus quand quelqu'un ouvre la liste.",
+      "it": "Da quali record proviene un numero della risposta, secondo il numero della fonte: solo i loro ID, ciò che è stato chiesto e i totali. Vengono riletti quando qualcuno apre l'elenco."
+     },
+     "label": {
+      "de": "Listen",
+      "en": "Lists",
+      "fr": "Listes",
+      "it": "Elenchi"
+     },
+     "name": "lists",
+     "pflicht": false,
+     "typ": "json",
      "ziel": ""
     },
     {
@@ -11240,7 +11278,7 @@
      "hilfe": {
       "de": "Wie viel einer Änderung des Index der Mietzins mitmacht; 100: alles.",
       "en": "How much of a change of the index the rent follows; 100: all of it.",
-      "fr": "Part d'une variation de l'indice que le loyer suit; 100 : la totalité.",
+      "fr": "Part d'une variation de l'indice que le loyer suit ; 100 : la totalité.",
       "it": "Quanta parte di una variazione dell'indice segue la pigione; 100: tutta."
      },
      "label": {
@@ -18114,6 +18152,25 @@
     {
      "gespeichert": false,
      "hilfe": {
+      "de": "Die Konten der Firma des Mandats, die heute gelten.",
+      "en": "The accounts in use of the company of the mandate.",
+      "fr": "Les comptes de la société du mandat valables aujourd'hui.",
+      "it": "I conti della società del mandato validi oggi."
+     },
+     "label": {
+      "de": "Bankverbindungen",
+      "en": "Bank accounts",
+      "fr": "Comptes bancaires",
+      "it": "Conti bancari"
+     },
+     "name": "bank_account_ids",
+     "pflicht": false,
+     "typ": "many2many",
+     "ziel": "res.partner.bank"
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -18230,7 +18287,7 @@
      "hilfe": {
       "de": "Monat, mit dessen letztem Tag das Geschäftsjahr des Mandats endet; Dezember, wenn nichts anderes vereinbart ist.",
       "en": "Month whose last day closes the financial year of the mandate; December unless something else is agreed.",
-      "fr": "Mois dont le dernier jour clôt l’exercice du mandat; décembre, sauf convention contraire.",
+      "fr": "Mois dont le dernier jour clôt l’exercice du mandat ; décembre, sauf convention contraire.",
       "it": "Mese il cui ultimo giorno chiude l’esercizio del mandato; dicembre, salvo accordo diverso."
      },
      "label": {
@@ -18815,7 +18872,7 @@
      "ziel": ""
     }
    ],
-   "modul": "atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_receivables"
+   "modul": "atrion_accounting, atrion_api, atrion_base, atrion_contracts, atrion_documents, atrion_mandates, atrion_properties, atrion_quality, atrion_receivables"
   },
   "atrion.master.allocation.key": {
    "abstrakt": false,
@@ -29707,8 +29764,8 @@
      "label": {
       "de": "Ortschaft",
       "en": "Locality",
-      "fr": "Localité",
-      "it": "Località"
+      "fr": "Localité officielle",
+      "it": "Località ufficiale"
      },
      "name": "city_id",
      "pflicht": false,
@@ -35282,6 +35339,101 @@
      "ziel": "atrion.unit.external.number"
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Akonto Heiz- und Nebenkosten pro Monat.",
+      "en": "Heating and ancillary costs on account per month.",
+      "fr": "Acompte de chauffage et de frais accessoires par mois.",
+      "it": "Acconto mensile per riscaldamento e spese accessorie."
+     },
+     "label": {
+      "de": "Akonto Nebenkosten",
+      "en": "Ancillary costs on account",
+      "fr": "Acompte frais accessoires",
+      "it": "Acconto spese accessorie"
+     },
+     "name": "first_target_charges",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Erster Soll-Mietzins nötig",
+      "en": "First Target Needed",
+      "fr": "Premier loyer théorique requis",
+      "it": "Prima pigione teorica necessaria"
+     },
+     "name": "first_target_needed",
+     "pflicht": false,
+     "typ": "boolean",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Nettomiete pro Monat, zu der das Objekt vermietet werden soll.",
+      "en": "Net rent per month the unit is to be let for.",
+      "fr": "Loyer net par mois auquel l'objet doit être loué.",
+      "it": "Pigione netta mensile alla quale l'oggetto va locato."
+     },
+     "label": {
+      "de": "Soll-Nettomiete",
+      "en": "Target net rent",
+      "fr": "Loyer net théorique",
+      "it": "Pigione netta teorica"
+     },
+     "name": "first_target_net",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Erster Soll-Mietzins",
+      "en": "First target rent",
+      "fr": "Premier loyer théorique",
+      "it": "Prima pigione teorica"
+     },
+     "name": "first_target_rent",
+     "pflicht": false,
+     "typ": "json",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Soll-Mietzins ab",
+      "en": "Target rent from",
+      "fr": "Loyer théorique dès le",
+      "it": "Pigione teorica dal"
+     },
+     "name": "first_target_start",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "Bleibt erhalten, wenn eine andere Belegung den ersten Leerstand ersetzt, damit er zurückkommt, wenn sich diese verschiebt.",
@@ -35455,6 +35607,25 @@
     {
      "gespeichert": false,
      "hilfe": {
+      "de": "Nebenkosten pro Monat, akonto und pauschal.",
+      "en": "Ancillary costs per month, on account and at a flat rate.",
+      "fr": "Frais accessoires par mois, en acompte et au forfait.",
+      "it": "Spese accessorie al mese, in acconto e a forfait."
+     },
+     "label": {
+      "de": "Nebenkosten des Mietvertrags",
+      "en": "Ancillary costs of the lease",
+      "fr": "Frais accessoires du bail",
+      "it": "Spese accessorie del contratto"
+     },
+     "name": "lease_charges",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
       "de": "",
       "en": "",
       "fr": "",
@@ -35512,10 +35683,10 @@
     {
      "gespeichert": false,
      "hilfe": {
-      "de": "",
-      "en": "",
-      "fr": "",
-      "it": ""
+      "de": "Nettomiete und Nebenkosten pro Monat.",
+      "en": "Net rent and ancillary costs per month.",
+      "fr": "Loyer net et frais accessoires par mois.",
+      "it": "Pigione netta e spese accessorie al mese."
      },
      "label": {
       "de": "Bruttomiete des Mietvertrags",
@@ -35586,6 +35757,25 @@
      "ziel": ""
     },
     {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Nettomiete pro Monat, Rabatte abgezogen.",
+      "en": "Net rent per month, discounts subtracted.",
+      "fr": "Loyer net par mois, rabais déduits.",
+      "it": "Pigione netta al mese, sconti dedotti."
+     },
+     "label": {
+      "de": "Nettomiete des Mietvertrags",
+      "en": "Net rent of the lease",
+      "fr": "Loyer net du bail",
+      "it": "Pigione netta del contratto"
+     },
+     "name": "lease_net",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
      "gespeichert": true,
      "hilfe": {
       "de": "",
@@ -35603,6 +35793,44 @@
      "pflicht": false,
      "typ": "text",
      "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "Nettomiete minus Soll-Nettomiete; leer, wenn eine davon fehlt.",
+      "en": "Net rent minus target net rent; empty without one of them.",
+      "fr": "Loyer net moins loyer net théorique ; vide si l'un des deux manque.",
+      "it": "Pigione netta meno pigione netta teorica; vuoto se manca una delle due."
+     },
+     "label": {
+      "de": "Abweichung vom Soll-Mietzins",
+      "en": "Difference to the target rent",
+      "fr": "Écart avec le loyer théorique",
+      "it": "Scarto dalla pigione teorica"
+     },
+     "name": "lease_rent_difference",
+     "pflicht": false,
+     "typ": "monetary",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Heutiger Mietzins des Mietvertrags",
+      "en": "Rent of the lease today",
+      "fr": "Loyer actuel du bail",
+      "it": "Pigione attuale del contratto"
+     },
+     "name": "lease_rent_id",
+     "pflicht": false,
+     "typ": "many2one",
+     "ziel": "atrion.lease.rent"
     },
     {
      "gespeichert": true,
@@ -45304,16 +45532,16 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Die Person bestreitet Daten, die nicht überprüft werden können oder aufbewahrt werden müssen; der Vermerk begleitet die Daten überall, wo sie gezeigt werden (Art. 32 Abs. 3 DSG).",
-      "en": "The person disputes data that cannot be verified or must be kept; it goes with the data wherever they are shown (art. 32 par. 3 FADP).",
-      "fr": "La personne conteste des données qui ne peuvent pas être vérifiées ou qui doivent être conservées ; la mention accompagne les données partout où elles sont affichées (art. 32 al. 3 LPD).",
-      "it": "La persona contesta dati che non possono essere verificati o che devono essere conservati; la menzione accompagna i dati ovunque siano mostrati (art. 32 cpv. 3 LPD)."
+      "de": "Was die Person für falsch hält und niemand überprüfen kann oder was aufbewahrt werden muss; der Einwand begleitet die Daten überall, wo sie gezeigt werden (Bestreitungsvermerk, Art. 32 Abs. 3 DSG).",
+      "en": "What the person disputes and nobody can verify, or what must be kept; it goes with the data wherever they are shown (dispute note, art. 32 par. 3 FADP).",
+      "fr": "Ce que la personne conteste et que personne ne peut vérifier, ou ce qui doit être conservé ; le texte accompagne les données partout où elles sont affichées (mention du caractère litigieux, art. 32 al. 3 LPD).",
+      "it": "Ciò che la persona contesta e nessuno può verificare, o che deve essere conservato; il testo accompagna i dati ovunque siano mostrati (menzione di contestazione, art. 32 cpv. 3 LPD)."
      },
      "label": {
-      "de": "Bestreitungsvermerk",
-      "en": "Dispute note",
-      "fr": "Mention de contestation",
-      "it": "Menzione di contestazione"
+      "de": "Einwand der Person",
+      "en": "Disputed data",
+      "fr": "Données contestées",
+      "it": "Dati contestati"
      },
      "name": "atrion_dispute_note",
      "pflicht": false,
@@ -45839,7 +46067,7 @@
       "de": "Den Adressblock wie erfasst behalten; er wird nicht mehr erzeugt.",
       "en": "Keep the address block as typed; it is no longer generated.",
       "fr": "Conserver le bloc d'adresse tel que saisi ; il n'est plus généré.",
-      "it": "Mantenere il blocco indirizzo come inserito; non viene più generato."
+      "it": "Mantieni il blocco indirizzo come inserito; non viene più generato."
      },
      "label": {
       "de": "Adressblock von Hand",
@@ -47213,7 +47441,7 @@
   }
  },
  "quelle": {
-  "commit": "f191fce9bbb7a5cdcd3e30504a79e47252e60a90",
+  "commit": "5d6406c59406fa4583bb4990d8ec1bffe25fa924",
   "module": {
    "atrion": [
     "atrion_accounting",

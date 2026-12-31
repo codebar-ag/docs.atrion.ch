@@ -16,7 +16,7 @@ People with the **atrion Administrator** role.
 
     ![Open the mandate in the Draft state and click Activate at the top left](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
 
-2. The mandate is now **Active**. The change is shown in the history on the right, and under **Opening** you see when and by whom it was opened.
+2. The mandate is now **Active**. The change is shown in the history on the right, and in the **History** tab under **Opening** you see when and by whom it was opened.
 
     ![The mandate is now Active](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 

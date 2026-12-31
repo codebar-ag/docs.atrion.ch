@@ -12,7 +12,7 @@ People with the role **atrion Administrator**. Others do not see the menu item.
 
 ## Steps
 
-1. Open **Data Checks › Configuration**. The table shows each check with category, source, interval, last run and the number of active findings. The **Active** switch turns a check on or off right in the table.
+1. Open **Data Checks › Configuration**. The table shows each check with category, source, last run and the number of active findings. The **Active** switch turns a check on or off right in the table.
 
     ![Open Data Checks › Configuration](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 

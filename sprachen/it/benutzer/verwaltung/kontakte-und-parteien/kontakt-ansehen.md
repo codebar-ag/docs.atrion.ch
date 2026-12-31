@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; termine di ricerca, lingua, canale di notifica, e-mail, telefono e sito web a destra. Altri numeri sono nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**.
+1. Apri **Amministrazione › Contatti › Contatti** e fai clic sul contatto. Numero, formula di saluto e indirizzo sono in alto; lingua, canale di notifica, e-mail e telefono a destra. I campi vuoti e usati di rado, come c/o, casella postale o sito web, compaiono con **Altri dati**. Altri numeri sono nella scheda **Indirizzi e comunicazione** sotto **Altri recapiti**.
 
     ![Apri Amministrazione › Contatti › Contatti e fai clic sul contatto](../../../assets/screenshots/kontakt-ansehen/01-formular.png)
 

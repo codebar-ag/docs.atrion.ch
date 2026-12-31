@@ -8,9 +8,7 @@ description: "atrion API-Referenz: Mietzinse. Jede Operation auf einer eigenen S
 Soll-Mietzinse der Objekte, der Referenzzinssatz und der Landesindex der Konsumentenpreise.
 
 <div class="atrion-karten" markdown>
-[**target_rent_create_from_leases** `POST /op/target_rent.create_from_leases` Übernimmt die Mietzinse der heutigen Mietverträge ab heute als Soll-Mietzinse, für bis zu 500 Objekte auf einmal, alle oder keines.](target_rent_create_from_leases.md)
 [**target_rent_create_many** `POST /op/target_rent.create_many` Legt bis zu 500 Soll-Mietzinse auf einmal an, alle oder keinen, z. B. jene einer Liegenschaft oder einer Übernahme aus einem anderen System.](target_rent_create_many.md)
-[**target_rent_preview_from_leases** `POST /op/target_rent.preview_from_leases` Zeigt, welche Soll-Mietzinse target_rent.create_from_leases anlegen würde und welche Objekte es warum so lässt, wie sie sind.](target_rent_preview_from_leases.md)
 [**target_rent_search** `GET /target_rents` Sucht Soll-Mietzinse nach Filter, Freitext und Sortierung.](target_rent_search.md)
 [**target_rent_create** `POST /target_rents` Legt einen Soll-Mietzins an.](target_rent_create.md)
 [**target_rent_read** `GET /target_rents/{id}` Liest einen Soll-Mietzins über die Id, mit allen Feldern, die die API zeigt.](target_rent_read.md)

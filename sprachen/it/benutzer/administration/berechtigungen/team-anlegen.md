@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri **Autorizzazioni › Team**. L'elenco mostra ogni team con responsabile, addetto, persone, amministrazioni e il numero dei suoi mandati. Fai clic su **Nuovo**.
+1. Apri **Autorizzazioni › Team**. L'elenco mostra ogni team con responsabile, addetto e persone. Fai clic su **Nuovo**.
 
     ![Apri Autorizzazioni › Team](../../../assets/screenshots/team-anlegen/01-liste.png)
 

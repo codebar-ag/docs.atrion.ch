@@ -45,27 +45,34 @@ Les deux contrôles avec ZEFIX sont désactivés au départ, car ils ont besoin 
 
 Une facture d'un mandat ne peut être comptabilisée que lorsque son compte bancaire est confirmé. atrion n'en confirme aucun de lui-même : une personne compare l'IBAN avec un document de la banque, par exemple un extrait de compte, et confirme le compte.
 
-1. Ouvrez **Qualité des données › Comptes bancaires des mandats**. Avec le filtre **Pas confirmé**, la liste montre les comptes en suspens des mandats avec **Titulaire**, **IBAN** et **Banque**. Les comptes des locataires et des fournisseurs n'y figurent jamais.
+Vous confirmez un compte là où vous travaillez :
 
-    ![Comptes bancaires des mandats pas confirmés](../../assets/screenshots/mandatskonten/01-liste.png)
+| Où | Bouton |
+|---|---|
+| Mandat, onglet **Banque** | **Confirmer** sur la ligne du compte |
+| Contact de la société du mandat, onglet **Banque** | **Confirmer** sur la ligne du compte |
+| **Qualité des données › Constats**, filtre **Compte pas confirmé** | **Confirmer les comptes**, dans le constat ou en haut de la liste pour plusieurs à la fois |
 
-2. Comparez chaque IBAN avec le document de la banque. Un clic sur la ligne ouvre le contact à qui appartient le compte.
-3. Cochez les comptes contrôlés et cliquez sur **Confirmer**.
-4. La fenêtre compte les comptes que vous confirmez et les énumère. Ceux qu'elle laisse de côté sont nommés un par un, avec le motif, sous **Ces comptes ne peuvent pas être confirmés**. Cliquez sur **Confirmer les comptes**.
+1. Ouvrez le mandat et son onglet **Banque**. Il montre les comptes valables aujourd'hui avec **Titulaire**, **IBAN**, **Banque** et **Confirmé**. **Modifier les comptes** mène au contact sur lequel les comptes se saisissent et se corrigent.
 
-    ![Confirmer deux comptes bancaires](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+    ![Onglet Banque d'un mandat avec un compte pas encore confirmé](../../assets/screenshots/mandatskonten/01-mandat.png)
 
-Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des paiements. L'audit consigne qui a confirmé, et le constat est réglé. Le contact montre aussi si un compte est confirmé : onglet **Banque**, colonne **Confirmé**.
+2. Comparez l'IBAN avec le document de la banque et cliquez sur **Confirmer**. Les comptes des locataires et des fournisseurs n'ont pas ce bouton.
+3. La fenêtre compte les comptes que vous confirmez et les énumère. Ceux qu'elle laisse de côté sont nommés un par un, avec le motif, sous **Ces comptes ne peuvent pas être confirmés**. Cliquez sur **Confirmer les comptes**.
+
+    ![Confirmer un compte bancaire](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+
+Les comptes peuvent ensuite figurer sur les factures des mandats et recevoir des paiements. L'audit consigne qui a confirmé, et le constat est réglé.
 
 | Ce que vous voyez | Que faire |
 |---|---|
-| **Qui peut confirmer ?** remplace **Confirmer** | Peuvent confirmer **atrion Administrator** et les personnes ayant le droit **Valider le compte bancaire**. Cliquez dessus : atrion nomme qui peut le faire. L'administration du système donne ce droit seul sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
+| Un message indiquant qui peut confirmer remplace la fenêtre | Peuvent confirmer **atrion Administrator** et les personnes ayant le droit **Valider le compte bancaire**. Le message les nomme. L'administration du système donne ce droit seul sur l'utilisateur, sous **Paramètres › Utilisateurs**. |
 | « Le compte a un autre IBAN que celui que vous avez comparé : … » | Quelqu'un a modifié l'IBAN pendant que la fenêtre était ouverte. Comparez-le à nouveau avec le document de la banque, puis confirmez. |
-| « … est au nom de …, pas de … » | Corrigez le titulaire sur le contact, ou mettez-y fin au compte. |
+| « … est au nom de …, pas de … » | Corrigez le titulaire sur le contact, ou clôturez-y le compte dans la colonne **Valable jusqu'au**. Elle est [masquée](../im-alltag/finden-und-ordnen/spalten-anpassen.md) au début. |
 | « … n'est plus utilisé » | Le compte a pris fin. Confirmez le compte valable aujourd'hui. |
 | Constat **Mandat sans compte bancaire propre** | Saisissez le compte sur le contact du mandat, onglet **Banque**. |
 | Constat **Journal de banque du mandat sans compte bancaire** | Choisissez le compte dans le journal de banque. **Vers le journal** dans le constat y mène si vous pouvez administrer la comptabilité. |
 
-![Qui peut confirmer ? nomme les personnes qui ont le droit](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
+![Le message nomme les personnes qui ont le droit](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
-atrion ne contrôle pas encore les mandats en brouillon. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`. Pour confirmer, vous envoyez l'`iban` que vous avez comparé avec le document de la banque.
+atrion ne contrôle pas encore les mandats en brouillon ; confirmez leurs comptes sur le mandat ou sur le contact. Par l'interface : `mandate_bank_account_search`, `mandate_bank_account_read` et `mandate_bank_account_confirm`. Pour confirmer, vous envoyez l'`iban` que vous avez comparé avec le document de la banque.

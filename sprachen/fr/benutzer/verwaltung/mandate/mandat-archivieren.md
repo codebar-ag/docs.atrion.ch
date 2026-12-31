@@ -28,4 +28,4 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 - L'archivage n'est possible qu'une fois la fin de la gestion passée et quand aucun immeuble du mandat n'est plus en brouillon ou actif. Les immeubles qui se terminent avec le mandat, atrion les termine la nuit qui suit le dernier jour. S'il manque quelque chose, atrion montre toutes les raisons d'un coup au clic sur **Archiver**.
 - Un mandat archivé est conservé avec toutes ses données et tout son historique. **Réactiver** le remet au statut **Actif** ; la résiliation et la fin de la gestion sont supprimées. Les immeubles terminés avec le mandat et non archivés reprennent.
-- La durée de conservation (10 ans par défaut) figure dans l'onglet **Ouverture**.
+- La durée de conservation (10 ans par défaut) figure dans l'onglet **Historique**, sous **Ouverture**.

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion Administrator**.
 
     ![Apri il mandato nello stato Bozza e fai clic su Attivare](../../../assets/screenshots/mandat-aktivieren/01-entwurf.png)
 
-2. Il mandato è ora **Attivo**. Il cambiamento compare nella cronologia a destra e sotto **Apertura** vedi quando e da chi è stato aperto.
+2. Il mandato è ora **Attivo**. Il cambiamento compare nella cronologia a destra e nella scheda **Cronologia** sotto **Apertura** vedi quando e da chi è stato aperto.
 
     ![Il mandato è ora Attivo](../../../assets/screenshots/mandat-aktivieren/02-aktiv.png)
 

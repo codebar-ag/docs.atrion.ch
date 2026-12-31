@@ -20,7 +20,7 @@ Personen und Firmen mit ihren weiteren Adressen und den Beziehungen zwischen ihn
 | `contact_move` | schreibend | atrion User | Zügelt einen Kontakt ab einem Datum an eine neue Hauptadresse. ([REST](../../api/referenz/kontakte/contact_move.md)) |
 | `contact_read` | lesend | atrion User | Liest einen Kontakt über die Id, mit allen Feldern, die die API zeigt. ([REST](../../api/referenz/kontakte/contact_read.md)) |
 | `contact_search` | lesend | atrion User | Sucht Kontakte nach Filter, Freitext und Sortierung. ([REST](../../api/referenz/kontakte/contact_search.md)) |
-| `contact_set_dispute_note` | schreibend | atrion_privacy.group_person_export | Setzt, ändert oder entfernt den Bestreitungsvermerk eines Kontakts (Art. ([REST](../../api/referenz/kontakte/contact_set_dispute_note.md)) |
+| `contact_set_dispute_note` | schreibend | atrion_privacy.group_person_export | Erfasst den Einwand der Person gegen Daten eines Kontakts; null entfernt ihn. ([REST](../../api/referenz/kontakte/contact_set_dispute_note.md)) |
 | `contact_update` | schreibend | atrion User | Ändert Felder des Kontakts. ([REST](../../api/referenz/kontakte/contact_update.md)) |
 | `contact_update_from_zefix` | schreibend | atrion User | Aktualisiert ein Unternehmen aus ZEFIX, dem zentralen Firmenindex der Schweizer Handelsregister: nach seiner UID, sonst nach seinem Namen, wenn genau ein Eintrag genau diesen Namen trägt. ([REST](../../api/referenz/kontakte/contact_update_from_zefix.md)) |
 | `address_archive` | schreibend | atrion User | Archiviert eine Adresse. ([REST](../../api/referenz/kontakte/address_archive.md)) |
