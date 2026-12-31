@@ -209,7 +209,7 @@
   "description": "REST interface of atrion, generated from its operation registry. Every operation is also an MCP tool under /atrion/mcp. Authentication: OAuth 2.0 access token only (client credentials for an API client, authorization code with PKCE for a person).",
   "title": "atrion API",
   "version": "1",
-  "x-atrion-commit": "ef165e8ba310183b1375fc854585c315f532df0c"
+  "x-atrion-commit": "f402422514f18769240be2831303110efc6008fd"
  },
  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
  "openapi": "3.1.0",
@@ -22117,7 +22117,7 @@
                }
               ],
               "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-              "title": "Dispute note"
+              "title": "Disputed data"
              },
              "email": {
               "anyOf": [
@@ -25051,7 +25051,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -26843,7 +26843,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -29748,7 +29748,7 @@
               }
              ],
              "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-             "title": "Dispute note"
+             "title": "Disputed data"
             },
             "email": {
              "anyOf": [
@@ -31599,7 +31599,7 @@
               }
              ],
              "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-             "title": "Dispute note"
+             "title": "Disputed data"
             },
             "email": {
              "anyOf": [
@@ -33582,7 +33582,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -35727,7 +35727,7 @@
               }
              ],
              "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-             "title": "Dispute note"
+             "title": "Disputed data"
             },
             "email": {
              "anyOf": [
@@ -37658,7 +37658,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -38725,7 +38725,7 @@
   },
   "/contacts/{id}/set_dispute_note": {
    "post": {
-    "description": "Sets, changes or removes the dispute note of a contact (art. 32 par. 3 FADP): for data whose accuracy cannot be proved, or that must be kept although the person wants them erased.",
+    "description": "Marks data of a contact as disputed; null removes the mark. This is the dispute note of art. 32 par. 3 FADP, for data whose accuracy cannot be proved, or that must be kept although the person wants them erased.",
     "operationId": "contact_set_dispute_note",
     "parameters": [
      {
@@ -38775,7 +38775,7 @@
             "type": "null"
            }
           ],
-          "description": "What the person disputes; null removes the note."
+          "description": "What the person disputes; null removes the mark."
          }
         },
         "required": [
@@ -39488,7 +39488,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -40542,7 +40542,7 @@
       ]
      }
     ],
-    "summary": "Sets, changes or removes the dispute note of a contact (art.",
+    "summary": "Marks data of a contact as disputed; null removes the mark.",
     "tags": [
      "contact"
     ],
@@ -41290,7 +41290,7 @@
             }
            ],
            "description": "The person disputes data of this contact (art. 32 par. 3 FADP): show it wherever you show the data.",
-           "title": "Dispute note"
+           "title": "Disputed data"
           },
           "email": {
            "anyOf": [
@@ -73232,7 +73232,7 @@
                 ],
                 "type": "string",
                 "x-atrion-labels": {
-                 "missing": "Missing",
+                 "missing": "File missing",
                  "not_approved": "Not approved yet",
                  "ready": "Available"
                 }
@@ -73551,7 +73551,7 @@
              ],
              "type": "string",
              "x-atrion-labels": {
-              "missing": "Missing",
+              "missing": "File missing",
               "not_approved": "Not approved yet",
               "ready": "Available"
              }
@@ -143182,6 +143182,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -143194,7 +143198,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -143209,6 +143213,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -144425,6 +144433,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -144437,7 +144449,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -144452,6 +144464,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -146128,6 +146144,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -146140,7 +146160,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -146155,6 +146175,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -147549,6 +147573,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -147561,7 +147589,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -147576,6 +147604,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -148670,6 +148702,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -148682,7 +148718,7 @@
                  "type": "array"
                 },
                 "replaces": {
-                 "description": "The earlier versions it took the place of.",
+                 "description": "The earlier versions it took the place of, and the rulings it overtook.",
                  "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -148697,6 +148733,10 @@
                    "name": {
                     "description": "Title of the source.",
                     "type": "string"
+                   },
+                   "ruling": {
+                    "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                    "type": "boolean"
                    }
                   },
                   "required": [
@@ -149506,6 +149546,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -149518,7 +149562,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -149533,6 +149577,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -150136,6 +150184,10 @@
              "name": {
               "description": "Title of the source.",
               "type": "string"
+             },
+             "ruling": {
+              "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -150148,7 +150200,7 @@
            "type": "array"
           },
           "replaces": {
-           "description": "The earlier versions it took the place of.",
+           "description": "The earlier versions it took the place of, and the rulings it overtook.",
            "items": {
             "additionalProperties": false,
             "properties": {
@@ -150163,6 +150215,10 @@
              "name": {
               "description": "Title of the source.",
               "type": "string"
+             },
+             "ruling": {
+              "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+              "type": "boolean"
              }
             },
             "required": [
@@ -151083,6 +151139,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -151095,7 +151155,7 @@
               "type": "array"
              },
              "replaces": {
-              "description": "The earlier versions it took the place of.",
+              "description": "The earlier versions it took the place of, and the rulings it overtook.",
               "items": {
                "additionalProperties": false,
                "properties": {
@@ -151110,6 +151170,10 @@
                 "name": {
                  "description": "Title of the source.",
                  "type": "string"
+                },
+                "ruling": {
+                 "description": "The older one is a ruling a newer one overtook, not an earlier version.",
+                 "type": "boolean"
                 }
                },
                "required": [
@@ -158389,7 +158453,7 @@
                 ],
                 "type": "string",
                 "x-atrion-labels": {
-                 "missing": "Missing",
+                 "missing": "File missing",
                  "not_approved": "Not approved yet",
                  "ready": "Available"
                 }
@@ -160438,343 +160502,6 @@
     "x-atrion-version": 1
    }
   },
-  "/op/target_rent.create_from_leases": {
-   "post": {
-    "description": "Takes the rents of today's leases over as target rents from today on, up to 500 units in one go, all or none. A unit that has a target rent for today or later keeps it, and no lease changes. A personal discount is not taken over. Look at target_rent.preview_from_leases first.",
-    "operationId": "target_rent_create_from_leases",
-    "parameters": [
-     {
-      "description": "Version of the operation; default the latest. The answer names the version used.",
-      "in": "header",
-      "name": "atrion-Version",
-      "required": false,
-      "schema": {
-       "minimum": 1,
-       "type": "integer"
-      }
-     },
-     {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
-      "in": "header",
-      "name": "Idempotency-Key",
-      "required": false,
-      "schema": {
-       "maxLength": 128,
-       "type": "string"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "mandate": {
-          "description": "Only the units of this mandate.",
-          "format": "uuid",
-          "type": "string"
-         },
-         "property": {
-          "description": "Only the units of this property.",
-          "format": "uuid",
-          "type": "string"
-         },
-         "units": {
-          "description": "Only these units; without units, property and mandate all you may see.",
-          "items": {
-           "format": "uuid",
-           "type": "string"
-          },
-          "maxItems": 500,
-          "type": "array"
-         }
-        },
-        "type": "object"
-       }
-      }
-     },
-     "required": false
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": false,
-         "properties": {
-          "count": {
-           "description": "Number of items.",
-           "type": "integer"
-          },
-          "items": {
-           "description": "The units whose lease gives the target rent.",
-           "items": {
-            "additionalProperties": false,
-            "description": "A target rent from the lease.",
-            "properties": {
-             "charges": {
-              "description": "Ancillary costs per month in CHF.",
-              "type": "number"
-             },
-             "components": {
-              "description": "The components taken over.",
-              "items": {
-               "additionalProperties": false,
-               "description": "A part of the rent.",
-               "properties": {
-                "amount": {
-                 "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
-                 "minimum": 0,
-                 "type": "number"
-                },
-                "component": {
-                 "additionalProperties": false,
-                 "description": "Rent component.",
-                 "properties": {
-                  "code": {
-                   "description": "Fixed code of the value.",
-                   "type": "string"
-                  },
-                  "id": {
-                   "description": "Id of the value.",
-                   "type": "integer"
-                  },
-                  "name": {
-                   "description": "Label of the value.",
-                   "type": "string"
-                  }
-                 },
-                 "required": [
-                  "id",
-                  "code",
-                  "name"
-                 ],
-                 "type": "object",
-                 "x-atrion-resource": "atrion.master.rent.component"
-                }
-               },
-               "required": [
-                "component",
-                "amount"
-               ],
-               "type": "object"
-              },
-              "type": "array"
-             },
-             "gross": {
-              "description": "Gross rent per month in CHF.",
-              "type": "number"
-             },
-             "lease": {
-              "additionalProperties": false,
-              "description": "Today's lease.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.lease"
-             },
-             "net": {
-              "description": "Net rent per month in CHF, without a personal discount.",
-              "type": "number"
-             },
-             "number": {
-              "description": "Full number of the unit, e.g. 12/101.",
-              "type": "string"
-             },
-             "unit": {
-              "additionalProperties": false,
-              "description": "The unit.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.unit"
-             }
-            },
-            "required": [
-             "unit",
-             "number",
-             "lease",
-             "components",
-             "net",
-             "charges",
-             "gross"
-            ],
-            "type": "object"
-           },
-           "type": "array"
-          },
-          "skipped": {
-           "description": "The units left as they are, and why.",
-           "items": {
-            "additionalProperties": false,
-            "description": "A unit left as it is.",
-            "properties": {
-             "number": {
-              "description": "Full number of the unit, e.g. 12/101.",
-              "type": "string"
-             },
-             "reason": {
-              "description": "The status of a unit that is not let; target_rent: it has one for today or later, which stays; no_rent: its lease has no rent today; zero_rent: the net rent is 0.",
-              "enum": [
-               "vacant",
-               "pending",
-               "owner_occupied",
-               "own_use",
-               "ended",
-               "target_rent",
-               "no_rent",
-               "zero_rent"
-              ],
-              "type": "string",
-              "x-atrion-labels": {
-               "ended": "ended",
-               "no_rent": "no_rent",
-               "own_use": "own_use",
-               "owner_occupied": "owner_occupied",
-               "pending": "pending",
-               "target_rent": "target_rent",
-               "vacant": "vacant",
-               "zero_rent": "zero_rent"
-              }
-             },
-             "unit": {
-              "additionalProperties": false,
-              "description": "The unit.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.unit"
-             }
-            },
-            "required": [
-             "unit",
-             "number",
-             "reason"
-            ],
-            "type": "object"
-           },
-           "type": "array"
-          },
-          "totals": {
-           "additionalProperties": false,
-           "description": "Sums of the items.",
-           "properties": {
-            "charges": {
-             "description": "Ancillary costs per month in CHF.",
-             "type": "number"
-            },
-            "gross": {
-             "description": "Gross rent per month in CHF.",
-             "type": "number"
-            },
-            "net": {
-             "description": "Net rent per month in CHF, without a personal discount.",
-             "type": "number"
-            }
-           },
-           "required": [
-            "net",
-            "charges",
-            "gross"
-           ],
-           "type": "object"
-          }
-         },
-         "required": [
-          "items",
-          "skipped",
-          "count",
-          "totals"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "Success."
-     },
-     "400": {
-      "$ref": "#/components/responses/Problem400"
-     },
-     "401": {
-      "$ref": "#/components/responses/Problem401"
-     },
-     "403": {
-      "$ref": "#/components/responses/Problem403"
-     },
-     "404": {
-      "$ref": "#/components/responses/Problem404"
-     },
-     "409": {
-      "$ref": "#/components/responses/Problem409"
-     },
-     "413": {
-      "$ref": "#/components/responses/Problem413"
-     },
-     "422": {
-      "$ref": "#/components/responses/Problem422"
-     },
-     "429": {
-      "$ref": "#/components/responses/Problem429"
-     }
-    },
-    "security": [
-     {
-      "oauth2": [
-       "atrion"
-      ]
-     }
-    ],
-    "summary": "Takes the rents of today's leases over as target rents from today on, up to 500 units in one go, all or none.",
-    "tags": [
-     "target_rent"
-    ],
-    "x-atrion-area": "contracts",
-    "x-atrion-group": "atrion_base.group_user",
-    "x-atrion-operation": "target_rent.create_from_leases",
-    "x-atrion-read-only": false,
-    "x-atrion-version": 1
-   }
-  },
   "/op/target_rent.create_many": {
    "post": {
     "description": "Creates up to 500 target rents in one go, all or none, e.g. those of a property or of a takeover from another system. Every error names the unit and the field, e.g. rents[3].components[0].amount; dry_run only checks and returns all errors. From Rimo: nettoneu is the component net, nkneu advance_ancillary; with onlybtoneu, btoneu is net.",
@@ -161338,343 +161065,6 @@
     "x-atrion-group": "atrion_base.group_user",
     "x-atrion-operation": "target_rent.create_many",
     "x-atrion-read-only": false,
-    "x-atrion-version": 1
-   }
-  },
-  "/op/target_rent.preview_from_leases": {
-   "post": {
-    "description": "Shows which target rents target_rent.create_from_leases would create, and which units it leaves as they are and why. Saves nothing.",
-    "operationId": "target_rent_preview_from_leases",
-    "parameters": [
-     {
-      "description": "Version of the operation; default the latest. The answer names the version used.",
-      "in": "header",
-      "name": "atrion-Version",
-      "required": false,
-      "schema": {
-       "minimum": 1,
-       "type": "integer"
-      }
-     },
-     {
-      "description": "The same key with the same input within 24 hours returns the stored answer with Idempotent-Replayed: true; another input gives 409. Stored are successful answers and input that breaks the schema; after any other error, for a dry run and for what only reads, the request runs again. 404 when you may not see the record of the stored answer any more.",
-      "in": "header",
-      "name": "Idempotency-Key",
-      "required": false,
-      "schema": {
-       "maxLength": 128,
-       "type": "string"
-      }
-     }
-    ],
-    "requestBody": {
-     "content": {
-      "application/json": {
-       "schema": {
-        "additionalProperties": false,
-        "properties": {
-         "mandate": {
-          "description": "Only the units of this mandate.",
-          "format": "uuid",
-          "type": "string"
-         },
-         "property": {
-          "description": "Only the units of this property.",
-          "format": "uuid",
-          "type": "string"
-         },
-         "units": {
-          "description": "Only these units; without units, property and mandate all you may see.",
-          "items": {
-           "format": "uuid",
-           "type": "string"
-          },
-          "maxItems": 500,
-          "type": "array"
-         }
-        },
-        "type": "object"
-       }
-      }
-     },
-     "required": false
-    },
-    "responses": {
-     "200": {
-      "content": {
-       "application/json": {
-        "schema": {
-         "additionalProperties": false,
-         "properties": {
-          "count": {
-           "description": "Number of items.",
-           "type": "integer"
-          },
-          "items": {
-           "description": "The units whose lease gives the target rent.",
-           "items": {
-            "additionalProperties": false,
-            "description": "A target rent from the lease.",
-            "properties": {
-             "charges": {
-              "description": "Ancillary costs per month in CHF.",
-              "type": "number"
-             },
-             "components": {
-              "description": "The components taken over.",
-              "items": {
-               "additionalProperties": false,
-               "description": "A part of the rent.",
-               "properties": {
-                "amount": {
-                 "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
-                 "minimum": 0,
-                 "type": "number"
-                },
-                "component": {
-                 "additionalProperties": false,
-                 "description": "Rent component.",
-                 "properties": {
-                  "code": {
-                   "description": "Fixed code of the value.",
-                   "type": "string"
-                  },
-                  "id": {
-                   "description": "Id of the value.",
-                   "type": "integer"
-                  },
-                  "name": {
-                   "description": "Label of the value.",
-                   "type": "string"
-                  }
-                 },
-                 "required": [
-                  "id",
-                  "code",
-                  "name"
-                 ],
-                 "type": "object",
-                 "x-atrion-resource": "atrion.master.rent.component"
-                }
-               },
-               "required": [
-                "component",
-                "amount"
-               ],
-               "type": "object"
-              },
-              "type": "array"
-             },
-             "gross": {
-              "description": "Gross rent per month in CHF.",
-              "type": "number"
-             },
-             "lease": {
-              "additionalProperties": false,
-              "description": "Today's lease.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.lease"
-             },
-             "net": {
-              "description": "Net rent per month in CHF, without a personal discount.",
-              "type": "number"
-             },
-             "number": {
-              "description": "Full number of the unit, e.g. 12/101.",
-              "type": "string"
-             },
-             "unit": {
-              "additionalProperties": false,
-              "description": "The unit.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.unit"
-             }
-            },
-            "required": [
-             "unit",
-             "number",
-             "lease",
-             "components",
-             "net",
-             "charges",
-             "gross"
-            ],
-            "type": "object"
-           },
-           "type": "array"
-          },
-          "skipped": {
-           "description": "The units left as they are, and why.",
-           "items": {
-            "additionalProperties": false,
-            "description": "A unit left as it is.",
-            "properties": {
-             "number": {
-              "description": "Full number of the unit, e.g. 12/101.",
-              "type": "string"
-             },
-             "reason": {
-              "description": "The status of a unit that is not let; target_rent: it has one for today or later, which stays; no_rent: its lease has no rent today; zero_rent: the net rent is 0.",
-              "enum": [
-               "vacant",
-               "pending",
-               "owner_occupied",
-               "own_use",
-               "ended",
-               "target_rent",
-               "no_rent",
-               "zero_rent"
-              ],
-              "type": "string",
-              "x-atrion-labels": {
-               "ended": "ended",
-               "no_rent": "no_rent",
-               "own_use": "own_use",
-               "owner_occupied": "owner_occupied",
-               "pending": "pending",
-               "target_rent": "target_rent",
-               "vacant": "vacant",
-               "zero_rent": "zero_rent"
-              }
-             },
-             "unit": {
-              "additionalProperties": false,
-              "description": "The unit.",
-              "properties": {
-               "id": {
-                "description": "Id of the linked record.",
-                "format": "uuid",
-                "type": "string"
-               },
-               "name": {
-                "description": "Display name of the linked record.",
-                "type": "string"
-               }
-              },
-              "required": [
-               "id",
-               "name"
-              ],
-              "type": "object",
-              "x-atrion-resource": "atrion.unit"
-             }
-            },
-            "required": [
-             "unit",
-             "number",
-             "reason"
-            ],
-            "type": "object"
-           },
-           "type": "array"
-          },
-          "totals": {
-           "additionalProperties": false,
-           "description": "Sums of the items.",
-           "properties": {
-            "charges": {
-             "description": "Ancillary costs per month in CHF.",
-             "type": "number"
-            },
-            "gross": {
-             "description": "Gross rent per month in CHF.",
-             "type": "number"
-            },
-            "net": {
-             "description": "Net rent per month in CHF, without a personal discount.",
-             "type": "number"
-            }
-           },
-           "required": [
-            "net",
-            "charges",
-            "gross"
-           ],
-           "type": "object"
-          }
-         },
-         "required": [
-          "items",
-          "skipped",
-          "count",
-          "totals"
-         ],
-         "type": "object"
-        }
-       }
-      },
-      "description": "Success."
-     },
-     "400": {
-      "$ref": "#/components/responses/Problem400"
-     },
-     "401": {
-      "$ref": "#/components/responses/Problem401"
-     },
-     "403": {
-      "$ref": "#/components/responses/Problem403"
-     },
-     "404": {
-      "$ref": "#/components/responses/Problem404"
-     },
-     "409": {
-      "$ref": "#/components/responses/Problem409"
-     },
-     "413": {
-      "$ref": "#/components/responses/Problem413"
-     },
-     "422": {
-      "$ref": "#/components/responses/Problem422"
-     },
-     "429": {
-      "$ref": "#/components/responses/Problem429"
-     }
-    },
-    "security": [
-     {
-      "oauth2": [
-       "atrion"
-      ]
-     }
-    ],
-    "summary": "Shows which target rents target_rent.create_from_leases would create, and which units it leaves as they are and why.",
-    "tags": [
-     "target_rent"
-    ],
-    "x-atrion-area": "contracts",
-    "x-atrion-group": "atrion_base.group_user",
-    "x-atrion-operation": "target_rent.preview_from_leases",
-    "x-atrion-read-only": true,
     "x-atrion-version": 1
    }
   },
@@ -162363,6 +161753,79 @@
              },
              "maxItems": 20,
              "type": "array"
+            },
+            "target_rent": {
+             "description": "What the unit is to be let for, from its first day: the complete list of components with a net rent above 0. Required, except in a condominium and for own use (vacancy_reason own_use). Later changes: target_rent.create.",
+             "items": {
+              "additionalProperties": false,
+              "description": "A part of the rent.",
+              "properties": {
+               "amount": {
+                "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                "minimum": 0,
+                "type": "number"
+               },
+               "component": {
+                "anyOf": [
+                 {
+                  "description": "Id of the value.",
+                  "minimum": 1,
+                  "type": "integer"
+                 },
+                 {
+                  "description": "Code of the value.",
+                  "enum": [
+                   "net",
+                   "advance_heating",
+                   "advance_ancillary",
+                   "advance_heating_ancillary",
+                   "flat_ancillary",
+                   "discount",
+                   "personal_discount"
+                  ],
+                  "type": "string"
+                 },
+                 {
+                  "description": "A value as the API shows it; only id counts.",
+                  "properties": {
+                   "id": {
+                    "description": "Id of the value.",
+                    "minimum": 1,
+                    "type": "integer"
+                   }
+                  },
+                  "required": [
+                   "id"
+                  ],
+                  "type": "object"
+                 }
+                ],
+                "description": "Component: id or code of atrion.master.rent.component, e.g. net.",
+                "x-atrion-labels": {
+                 "advance_ancillary": "Ancillary costs on account",
+                 "advance_heating": "Heating costs on account",
+                 "advance_heating_ancillary": "Heating and ancillary costs on account",
+                 "discount": "Discount",
+                 "flat_ancillary": "Ancillary costs at a flat rate",
+                 "net": "Net rent",
+                 "personal_discount": "Personal discount"
+                },
+                "x-atrion-resource": "atrion.master.rent.component"
+               }
+              },
+              "required": [
+               "component",
+               "amount"
+              ],
+              "type": "object"
+             },
+             "maxItems": 20,
+             "type": "array"
+            },
+            "target_rent_start": {
+             "description": "First day of target_rent; default the first day of the unit. For a unit that is older than what is known of its rent; today at the latest.",
+             "format": "date",
+             "type": "string"
             },
             "type": {
              "anyOf": [
@@ -163437,6 +162900,70 @@
               },
               "title": "Followed by",
               "type": "array"
+             },
+             "target_rent": {
+              "anyOf": [
+               {
+                "items": {
+                 "additionalProperties": false,
+                 "description": "A part of the rent.",
+                 "properties": {
+                  "amount": {
+                   "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                   "minimum": 0,
+                   "type": "number"
+                  },
+                  "component": {
+                   "additionalProperties": false,
+                   "description": "Rent component.",
+                   "properties": {
+                    "code": {
+                     "description": "Fixed code of the value.",
+                     "type": "string"
+                    },
+                    "id": {
+                     "description": "Id of the value.",
+                     "type": "integer"
+                    },
+                    "name": {
+                     "description": "Label of the value.",
+                     "type": "string"
+                    }
+                   },
+                   "required": [
+                    "id",
+                    "code",
+                    "name"
+                   ],
+                   "type": "object",
+                   "x-atrion-resource": "atrion.master.rent.component"
+                  }
+                 },
+                 "required": [
+                  "component",
+                  "amount"
+                 ],
+                 "type": "object"
+                },
+                "type": "array"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Components of the target rent today; null without one."
+             },
+             "target_rent_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "First day of the target rent today; null without one."
              },
              "type": {
               "anyOf": [
@@ -183097,7 +182624,7 @@
   },
   "/privacy_requests/{id}/complete": {
    "post": {
-    "description": "Completes a request once its answer has been sent. It needs a verified identity and, by its kind, the information created for it (contact.data_report with request) or the result: a correction or erasure says what was done; an erasure needs the anonymised contact or a dispute note.",
+    "description": "Completes a request once its answer has been sent. It needs a verified identity and, by its kind, the information created for it (contact.data_report with request) or the result: a correction or erasure says what was done; an erasure needs the anonymised contact or data marked as disputed.",
     "operationId": "privacy_request_complete",
     "parameters": [
      {
@@ -220533,6 +220060,70 @@
               "title": "Followed by",
               "type": "array"
              },
+             "target_rent": {
+              "anyOf": [
+               {
+                "items": {
+                 "additionalProperties": false,
+                 "description": "A part of the rent.",
+                 "properties": {
+                  "amount": {
+                   "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                   "minimum": 0,
+                   "type": "number"
+                  },
+                  "component": {
+                   "additionalProperties": false,
+                   "description": "Rent component.",
+                   "properties": {
+                    "code": {
+                     "description": "Fixed code of the value.",
+                     "type": "string"
+                    },
+                    "id": {
+                     "description": "Id of the value.",
+                     "type": "integer"
+                    },
+                    "name": {
+                     "description": "Label of the value.",
+                     "type": "string"
+                    }
+                   },
+                   "required": [
+                    "id",
+                    "code",
+                    "name"
+                   ],
+                   "type": "object",
+                   "x-atrion-resource": "atrion.master.rent.component"
+                  }
+                 },
+                 "required": [
+                  "component",
+                  "amount"
+                 ],
+                 "type": "object"
+                },
+                "type": "array"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Components of the target rent today; null without one."
+             },
+             "target_rent_start": {
+              "anyOf": [
+               {
+                "format": "date",
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "First day of the target rent today; null without one."
+             },
              "type": {
               "anyOf": [
                {
@@ -221468,6 +221059,79 @@
           },
           "maxItems": 20,
           "type": "array"
+         },
+         "target_rent": {
+          "description": "What the unit is to be let for, from its first day: the complete list of components with a net rent above 0. Required, except in a condominium and for own use (vacancy_reason own_use). Later changes: target_rent.create.",
+          "items": {
+           "additionalProperties": false,
+           "description": "A part of the rent.",
+           "properties": {
+            "amount": {
+             "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+             "minimum": 0,
+             "type": "number"
+            },
+            "component": {
+             "anyOf": [
+              {
+               "description": "Id of the value.",
+               "minimum": 1,
+               "type": "integer"
+              },
+              {
+               "description": "Code of the value.",
+               "enum": [
+                "net",
+                "advance_heating",
+                "advance_ancillary",
+                "advance_heating_ancillary",
+                "flat_ancillary",
+                "discount",
+                "personal_discount"
+               ],
+               "type": "string"
+              },
+              {
+               "description": "A value as the API shows it; only id counts.",
+               "properties": {
+                "id": {
+                 "description": "Id of the value.",
+                 "minimum": 1,
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id"
+               ],
+               "type": "object"
+              }
+             ],
+             "description": "Component: id or code of atrion.master.rent.component, e.g. net.",
+             "x-atrion-labels": {
+              "advance_ancillary": "Ancillary costs on account",
+              "advance_heating": "Heating costs on account",
+              "advance_heating_ancillary": "Heating and ancillary costs on account",
+              "discount": "Discount",
+              "flat_ancillary": "Ancillary costs at a flat rate",
+              "net": "Net rent",
+              "personal_discount": "Personal discount"
+             },
+             "x-atrion-resource": "atrion.master.rent.component"
+            }
+           },
+           "required": [
+            "component",
+            "amount"
+           ],
+           "type": "object"
+          },
+          "maxItems": 20,
+          "type": "array"
+         },
+         "target_rent_start": {
+          "description": "First day of target_rent; default the first day of the unit. For a unit that is older than what is known of its rent; today at the latest.",
+          "format": "date",
+          "type": "string"
          },
          "type": {
           "anyOf": [
@@ -222538,6 +222202,70 @@
            },
            "title": "Followed by",
            "type": "array"
+          },
+          "target_rent": {
+           "anyOf": [
+            {
+             "items": {
+              "additionalProperties": false,
+              "description": "A part of the rent.",
+              "properties": {
+               "amount": {
+                "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                "minimum": 0,
+                "type": "number"
+               },
+               "component": {
+                "additionalProperties": false,
+                "description": "Rent component.",
+                "properties": {
+                 "code": {
+                  "description": "Fixed code of the value.",
+                  "type": "string"
+                 },
+                 "id": {
+                  "description": "Id of the value.",
+                  "type": "integer"
+                 },
+                 "name": {
+                  "description": "Label of the value.",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "type": "object",
+                "x-atrion-resource": "atrion.master.rent.component"
+               }
+              },
+              "required": [
+               "component",
+               "amount"
+              ],
+              "type": "object"
+             },
+             "type": "array"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Components of the target rent today; null without one."
+          },
+          "target_rent_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the target rent today; null without one."
           },
           "type": {
            "anyOf": [
@@ -223678,6 +223406,70 @@
            },
            "title": "Followed by",
            "type": "array"
+          },
+          "target_rent": {
+           "anyOf": [
+            {
+             "items": {
+              "additionalProperties": false,
+              "description": "A part of the rent.",
+              "properties": {
+               "amount": {
+                "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                "minimum": 0,
+                "type": "number"
+               },
+               "component": {
+                "additionalProperties": false,
+                "description": "Rent component.",
+                "properties": {
+                 "code": {
+                  "description": "Fixed code of the value.",
+                  "type": "string"
+                 },
+                 "id": {
+                  "description": "Id of the value.",
+                  "type": "integer"
+                 },
+                 "name": {
+                  "description": "Label of the value.",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "type": "object",
+                "x-atrion-resource": "atrion.master.rent.component"
+               }
+              },
+              "required": [
+               "component",
+               "amount"
+              ],
+              "type": "object"
+             },
+             "type": "array"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Components of the target rent today; null without one."
+          },
+          "target_rent_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the target rent today; null without one."
           },
           "type": {
            "anyOf": [
@@ -225612,6 +225404,70 @@
              "title": "Followed by",
              "type": "array"
             },
+            "target_rent": {
+             "anyOf": [
+              {
+               "items": {
+                "additionalProperties": false,
+                "description": "A part of the rent.",
+                "properties": {
+                 "amount": {
+                  "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                  "minimum": 0,
+                  "type": "number"
+                 },
+                 "component": {
+                  "additionalProperties": false,
+                  "description": "Rent component.",
+                  "properties": {
+                   "code": {
+                    "description": "Fixed code of the value.",
+                    "type": "string"
+                   },
+                   "id": {
+                    "description": "Id of the value.",
+                    "type": "integer"
+                   },
+                   "name": {
+                    "description": "Label of the value.",
+                    "type": "string"
+                   }
+                  },
+                  "required": [
+                   "id",
+                   "code",
+                   "name"
+                  ],
+                  "type": "object",
+                  "x-atrion-resource": "atrion.master.rent.component"
+                 }
+                },
+                "required": [
+                 "component",
+                 "amount"
+                ],
+                "type": "object"
+               },
+               "type": "array"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "Components of the target rent today; null without one."
+            },
+            "target_rent_start": {
+             "anyOf": [
+              {
+               "format": "date",
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "description": "First day of the target rent today; null without one."
+            },
             "type": {
              "anyOf": [
               {
@@ -226803,6 +226659,70 @@
            },
            "title": "Followed by",
            "type": "array"
+          },
+          "target_rent": {
+           "anyOf": [
+            {
+             "items": {
+              "additionalProperties": false,
+              "description": "A part of the rent.",
+              "properties": {
+               "amount": {
+                "description": "CHF per month, to the centime; a discount is a positive amount too and is subtracted.",
+                "minimum": 0,
+                "type": "number"
+               },
+               "component": {
+                "additionalProperties": false,
+                "description": "Rent component.",
+                "properties": {
+                 "code": {
+                  "description": "Fixed code of the value.",
+                  "type": "string"
+                 },
+                 "id": {
+                  "description": "Id of the value.",
+                  "type": "integer"
+                 },
+                 "name": {
+                  "description": "Label of the value.",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "id",
+                 "code",
+                 "name"
+                ],
+                "type": "object",
+                "x-atrion-resource": "atrion.master.rent.component"
+               }
+              },
+              "required": [
+               "component",
+               "amount"
+              ],
+              "type": "object"
+             },
+             "type": "array"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Components of the target rent today; null without one."
+          },
+          "target_rent_start": {
+           "anyOf": [
+            {
+             "format": "date",
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "First day of the target rent today; null without one."
           },
           "type": {
            "anyOf": [

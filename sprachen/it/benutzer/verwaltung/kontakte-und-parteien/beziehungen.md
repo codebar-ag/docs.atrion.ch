@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator** vedono e aggi
 
     ![Scheda Relazioni di un contatto](../../../assets/screenshots/beziehungen/01-reiter.png)
 
-2. Fai clic su **Aggiungi relazione**. Scegli il **Tipo** e la **Rappresentanza**, cioè la persona che rappresenta il contatto o gli appartiene, e la data **Dal**. Sotto **Base** scrivi su cosa si fonda la relazione, ad esempio «Decisione ARP del 12.02.2027».
+2. Fai clic su **Aggiungi relazione**. Scegli il **Natura** e la **Rappresentanza**, cioè la persona che rappresenta il contatto o gli appartiene, e la data **Dal**. Sotto **Base** scrivi su cosa si fonda la relazione, ad esempio «Decisione ARP del 12.02.2027».
 
     ![Finestra Aggiungi relazione](../../../assets/screenshots/beziehungen/02-dialog.png)
 

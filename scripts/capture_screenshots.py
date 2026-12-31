@@ -1057,9 +1057,9 @@ def uebersicht(a):
     such.locator(".o_searchview_input").press("Enter"); a.ruhe(1200)
     a.bild("uebersicht", 3, "suche")
     p.locator(".o_atrion_map_mandate[data-number='1001'] .fw-bold").first.click()  # die Marke in der Mitte öffnet die fehlenden Dokumente
-    p.wait_for_selector(".o_atrion_map_dialog .o_atrion_map_property", timeout=20000); a.ruhe(1000)
+    p.wait_for_selector(".o_list_view .o_data_row", timeout=20000); a.ruhe(1000)
     a.bild("uebersicht", 4, "liegenschaften")
-    p.locator(".o_atrion_map_dialog .o_atrion_map_property", has_text="Seestrasse 12").locator(".o_atrion_map_open_record").click()
+    p.locator(".o_list_view .o_data_row", has_text="Seestrasse 12").locator("td[name=name]").click()
     p.wait_for_selector(".o_form_view .o_form_sheet", timeout=20000); a.ruhe(1500)
     a.bild("uebersicht", 5, "formular")
 
@@ -1691,6 +1691,9 @@ def mietvertrag_kuendigen(a):
 def mieterspiegel(a):
     p = a.neu()
     for nummer, wer, netto, akonto in (("301/1", "Ruth und Peter Beispiel", 1650, 210), ("301/2", "Lea Muster", 1480, 190), ("301/4", "Nina Mustermieterin", 1920, 240)):
+        # im Stockwerkeigentum kommt ein Objekt ohne Soll-Mietzins, zum Vermieten braucht es ihn
+        op(a, "target_rent.create", unit=objekt(a, nummer), date_start=f"{JAHR}-05-01",
+           components=[{"component": "net", "amount": netto}, {"component": "advance_heating_ancillary", "amount": akonto}])
         vermietet(a, nummer, wer, netto, akonto)
     for nummer, zimmer, m2 in (("301/1", 3.5, 78), ("301/2", 2.5, 62), ("301/3", 3.5, 80), ("301/4", 4.5, 98)):
         op(a, "unit.update", id=objekt(a, nummer), rooms=zimmer, area_m2=m2)
@@ -1756,7 +1759,8 @@ def formular_anfangsmietzins(a):
     mandat = uuid(a, "atrion.mandate", ["number", "=", "1001"])  # Basel-Stadt: dort liefert atrion das Formular mit
     haus = op(a, "property.create", mandate=mandat, number="104", type="residential", street="Beispielstrasse", house_number="25", zip="4057", city="Basel",
               date_start=f"{JAHR}-01-01")
-    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76)
+    op(a, "unit.create", property=haus["id"], type="apartment", rooms=3.5, area_m2=76,
+       target_rent=[{"component": "net", "amount": 1640}, {"component": "advance_heating_ancillary", "amount": 180}])
     einheit = a.rpc("atrion.mandate", "read", [[a.rpc("atrion.mandate", "search", [[["number", "=", "1001"]]])[0]], ["management_unit_id"]])[0]["management_unit_id"][0]
     absender = a.rpc("res.partner", "create", [{"name": "Bewirtschaftung Zürich", "is_company": True, "street_name": "Musterstrasse", "street_number": "1", "zip": "8000", "city": "Zürich"}])
     a.rpc("atrion.management.unit", "write", [[einheit], {"partner_id": absender if isinstance(absender, int) else absender[0]}])
@@ -1918,7 +1922,7 @@ def dokumente_hinzufuegen(a):
     p = a.neu()
     dokumente_des_objekts(a)
     for titel in ("Schlüsselquittung", "Hausordnung"):
-        if p.locator(".o_atrion_document", has_text=L(titel)).count():
+        if p.locator(".o_atrion_documents .o_data_row", has_text=L(titel)).count():
             continue
         p.locator(".o_atrion_documents_add").click(); p.locator(".modal").wait_for()
         p.locator(".modal input[type=file]").set_input_files(ein_pdf(a, L(titel)))
@@ -1935,11 +1939,11 @@ def dokumente_hinzufuegen(a):
 def dokumente_finden(a):
     p = a.neu()
     dokumente_des_objekts(a)
-    if not p.locator(".o_atrion_document", has_text=L("Hausordnung")).count():
+    if not p.locator(".o_atrion_documents .o_data_row", has_text=L("Hausordnung")).count():
         dokumente_hinzufuegen(a)
         a.bilder.pop("dokumente-hinzufuegen", None)
         p = a.page
-    p.locator(".o_atrion_document").first.click(); p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
+    p.locator(".o_atrion_documents .o_data_row").first.click(); p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
     a.bild("dokumente-finden", 1, "ansicht")
     p.locator(".o_atrion_flyover_close").click(); a.ruhe(600)
     p.locator(".o_atrion_document_search").click(); a.ruhe(1000)
@@ -1959,7 +1963,7 @@ def dokument_erzeugen(a):
     p.locator(".modal .o_atrion_template_pdf iframe").wait_for(); a.ruhe(3500)
     a.bild("dokument-erzeugen", 2, "vorschau")
     p.locator(".modal button[name=action_generate]").click(); p.locator(".modal").wait_for(state="detached"); a.ruhe(1500)
-    p.locator(".o_atrion_document", has=p.locator(".o_atrion_origin_generated")).first.click()
+    p.locator(".o_atrion_documents .o_data_row", has_not_text=re.compile("|".join(L(t) for t in ("Schlüsselquittung", "Hausordnung")))).first.click()
     p.locator(".o_atrion_flyover canvas").wait_for(); a.ruhe(2000)
     a.bild("dokument-erzeugen", 3, "abgelegt")
 
@@ -2403,10 +2407,10 @@ def atrion_kai(a):
     p.locator(".o_atrion_kai_tag_canton").click(); p.locator(".o_atrion_kai_place_menu").wait_for()
     p.mouse.move(5, 890); a.ruhe(700)
     a.bild("atrion_kai", 2, "kanton")
-    a.gehe("/odoo/kai-sources", ".o_atrion_kai_list tbody tr")
+    a.gehe("/odoo/kai-sources", ".o_list_view .o_data_row")
     p.mouse.move(720, 890); a.ruhe(500)
     a.bild("atrion_kai", 3, "quellen")
-    p.locator(".o_atrion_kai_title button").filter(has_text="Obligationenrecht").first.click()
+    p.locator(".o_data_row td[name=name]").filter(has_text="Obligationenrecht").first.click()
     p.locator(".o_atrion_kai_document blockquote, .o_atrion_kai_document dl").first.wait_for(); p.mouse.move(720, 890); a.ruhe(700)
     a.bild("atrion_kai", 4, "quelle")
     a.gehe("/odoo/kai-config", ".o_form_view .o_form_sheet")

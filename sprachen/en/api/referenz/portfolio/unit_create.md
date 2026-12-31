@@ -53,6 +53,8 @@ Creates a unit. With dry_run it only checks and returns all errors.
 | `room_height` | number |  | Room height in m. |
 | `rooms` | number |  | Rooms in steps of 0.5, e.g. 3.5. |
 | `shared_use` | List of Value: id or code (`laundry`, `drying`, `bicycle`, `garden`, `hobby`, `roof_terrace`) |  | Rooms and areas shared with others, the complete list: ids or codes of atrion.master.shared.facility, e.g. laundry. |
+| `target_rent` | List of object |  | What the unit is to be let for, from its first day: the complete list of components with a net rent above 0. Required, except in a condominium and for own use (vacancy_reason own_use). Later changes: target_rent.create. |
+| `target_rent_start` | date |  | First day of target_rent; default the first day of the unit. For a unit that is older than what is known of its rent; today at the latest. |
 | `type` | Value: id or code (`apartment`, `house`, `studio`, `office`, `retail`, `commercial`, `storage`, `hobby`, `ancillary`, `garage_space`, `garage`, `outdoor_parking`, `motorbike`, `other`) | yes | Unit type: id or code of atrion.master.unit.type. |
 | `usage` | Value: id or code (`residential`, `commercial`, `mixed`) |  | Usage: id or code of atrion.master.unit.usage; default from the unit type. |
 | `vacancy_reason` | Value: id or code (`first_letting`, `renovation`, `vacant`, `not_lettable`, `own_use`) |  | Reason of the vacancy today; on create the reason of the first vacancy: id or code of atrion.master.vacancy.reason, default vacant (first_letting for a new building). |

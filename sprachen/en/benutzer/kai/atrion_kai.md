@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.5.0
-quelle: f191fce9
+version: 20.0.1.6.0
+quelle: 6ed9148d
 description: "What Kai can do: ask questions about property management, look at sources, load the knowledge file, choose the model and use Kai over MCP."
 ---
 
@@ -46,7 +46,7 @@ The app is part of every atrion installation, you do not install it separately. 
 | Choose the country and canton whose law counts | below the question field |
 | Copy an answer | below the answer |
 | Rate a conversation as **Helpful** or **Not right**, with a text if you like | when you archive it |
-| View the sources as a table, sort, filter and search them | **Kai › Sources** |
+| View the sources in a list, sort, filter, group and search them | **Kai › Sources** |
 | Write, change, archive and delete house knowledge | **Kai › House knowledge** |
 | See what was asked and what stayed open | **Kai › Log** |
 | Choose the model and replace the knowledge file | **Kai › Configuration** |
@@ -112,11 +112,11 @@ If Kai does not know the municipality, it asks: "The rule depends on the municip
 
 ### Viewing the sources
 
-**Kai › Sources** shows all sources of the knowledge file in one table: **Kind**, **Title**, **Number**, **Origin**, **Date** and **Status**. The newest is at the top. Click a column title to sort by it.
+**Kai › Sources** shows the sources of the knowledge file in a list: **Kind**, **Title**, **Number**, **Origin**, **Date** and **Status**. The newest is at the top. Click a column title to sort by it. The number of sources stands at the top right, with arrows to turn the pages.
 
 ![List of the sources with type, origin, date and status, here with examples](../../assets/screenshots/atrion_kai/03-quellen.png)
 
-The search field finds words of the title, number, origin, date, topic and author, also without accents. The filters **Kind**, **Origin**, **Status** and **Year** narrow the list further; beside every choice stands the number of sources. What no longer holds is hidden until you switch on **Show historical**.
+The search field finds words of the title, number, kind, origin, date, topic and author, also without accents. The arrow in the search field opens the filters, for example by status, kind, origin or date, and groups the list by **Kind**, **Origin**, **Status** or **Year**. At first the filter **Without historical** hides what no longer holds. Above the list you see how many sources these are. **Show historical** shows them too.
 
 | Status | Meaning |
 |---|---|
@@ -125,6 +125,8 @@ The search field finds words of the title, number, origin, date, topic and autho
 | **Holds later** | decided, but not yet in force |
 | **Historical** | no longer holds |
 | **Not checked** | the knowledge file does not say whether the source still holds |
+
+You can click the status **Partly outdated** or **Historical** in an answer and on the page of the source. It then says what has changed and, if Kai knows it, which source holds today.
 
 A click on a row opens the source with its details and short quotes. If the title differs from the official one, that one is shown as **Official title**.
 

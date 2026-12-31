@@ -5,7 +5,7 @@ description: "Tutti gli strumenti MCP di atrion per ambito, generati dalla descr
 
 # Strumenti MCP
 
-atrion offre 340 strumenti. Ognuno corrisponde a un'operazione dell'API REST con gli stessi campi di input; i campi si trovano nel [riferimento API](../../api/referenz/index.md). Uno strumento è visibile solo a chi ne ha il diritto. Con una chiave «sola lettura» compaiono solo gli strumenti di lettura.
+atrion offre 338 strumenti. Ognuno corrisponde a un'operazione dell'API REST con gli stessi campi di input; i campi si trovano nel [riferimento API](../../api/referenz/index.md). Uno strumento è visibile solo a chi ne ha il diritto. Con una chiave «sola lettura» compaiono solo gli strumenti di lettura.
 
 <div class="atrion-karten" markdown>
 [**Mandati** 10 strumenti. Creare, cercare e modificare mandati e accompagnarli lungo il loro ciclo di vita.](mandate.md)
@@ -14,7 +14,7 @@ atrion offre 340 strumenti. Ognuno corrisponde a un'operazione dell'API REST con
 [**Amministrazioni, team e utenti** 20 strumenti. Amministrazioni, team e quali persone lavorano per quale amministrazione (app Autorizzazioni).](berechtigungen.md)
 [**Patrimonio immobiliare** 41 strumenti. Immobili, edifici e oggetti con occupazione e proprietà, e il confronto con il REA.](portfolio.md)
 [**Contratti di locazione** 50 strumenti. Registrare, attivare e disdire contratti, con conduttore, pigione, garanzia locativa, fideiussione, specchietto locativo, scadenze e modulo ufficiale.](mietvertraege.md)
-[**Pigioni** 19 strumenti. Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.](mietzinse.md)
+[**Pigioni** 17 strumenti. Pigioni teoriche degli oggetti, tasso di riferimento e indice dei prezzi al consumo.](mietzinse.md)
 [**Contabilità** 10 strumenti. Leggere fatture, registrazioni e pagamenti di un mandato, con saldi e partite aperte.](buchhaltung.md)
 [**Documenti e modelli** 37 strumenti. Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i modelli.](dokumente.md)
 [**Posta in arrivo** 12 strumenti. Mettere documenti nella posta in arrivo, verificarli, archiviarli e riprenderli, con le regole per tipo di documento.](eingang.md)

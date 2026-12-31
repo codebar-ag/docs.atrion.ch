@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
 ## Passaggi
 
-1. Fai clic su **Generare** nella scheda **Documenti** e scegli il **Modello**. Per una parte scegli anche il mandato di cui vale la carta intestata.
+1. Fai clic su **Genera** nella scheda **Documenti** e scegli il **Modello**. Per una parte scegli anche il mandato di cui vale la carta intestata.
 
     ![Scegliere il modello](../../../assets/screenshots/dokument-erzeugen/01-vorlage.png)
 
@@ -20,7 +20,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**, per i mandat
 
     ![Anteprima del documento](../../../assets/screenshots/dokument-erzeugen/02-vorschau.png)
 
-3. **Generare e archiviare** archivia il PDF. Il riferimento è anche sulla pagina. Quando il documento torna firmato, aggiungi la scansione con **Aggiungere la versione firmata**.
+3. **Genera e archivia** archivia il PDF. Il riferimento è anche sulla pagina. Quando il documento torna firmato, aggiungi la scansione con **Aggiungi la versione firmata**.
 
     ![Il documento archiviato](../../../assets/screenshots/dokument-erzeugen/03-abgelegt.png)
 

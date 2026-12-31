@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.5.0
-quelle: f191fce9
+version: 20.0.1.6.0
+quelle: 6ed9148d
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -46,7 +46,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Scegliere il paese e il cantone il cui diritto conta | sotto il campo della domanda |
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
-| Vedere le fonti in una tabella, ordinarle, filtrarle e cercarvi | **Kai › Fonti** |
+| Vedere le fonti in un elenco, ordinarle, filtrarle, raggrupparle e cercarvi | **Kai › Fonti** |
 | Scrivere, modificare, archiviare ed eliminare le regole interne | **Kai › Regole interne** |
 | Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
@@ -112,11 +112,11 @@ Se Kai non conosce il comune, chiede: «La regola dipende dal comune. Di quale c
 
 ### Vedere le fonti
 
-**Kai › Fonti** mostra tutte le fonti del file delle conoscenze in una tabella: **Tipo**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare.
+**Kai › Fonti** mostra le fonti del file delle conoscenze in un elenco: **Natura**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare. In alto a destra c'è il numero di fonti, con le frecce per cambiare pagina.
 
 ![Elenco delle fonti con tipo, origine, data e stato, qui con esempi](../../assets/screenshots/atrion_kai/03-quellen.png)
 
-Il campo di ricerca trova parole del titolo, del numero, dell'origine, della data, del tema e dell'autore, anche senza accenti. I filtri **Tipo**, **Origine**, **Stato** e **Anno** restringono l'elenco; accanto a ogni scelta c'è il numero di fonti. Ciò che non vale più è nascosto finché non attivi **Mostra le fonti storiche**.
+Il campo di ricerca trova parole del titolo, del numero, della natura, dell'origine, della data, del tema e dell'autore, anche senza accenti. La freccia nel campo di ricerca apre i filtri, per esempio per stato, natura, origine o data, e permette di raggruppare l'elenco per **Natura**, **Origine**, **Stato** o **Anno**. All'inizio il filtro **Senza lo storico** nasconde ciò che non vale più. Sopra l'elenco si legge quante fonti sono. Con **Mostra le fonti storiche** vedi anche queste.
 
 | Stato | Significato |
 |---|---|
@@ -125,6 +125,8 @@ Il campo di ricerca trova parole del titolo, del numero, dell'origine, della dat
 | **Vale più avanti** | deciso, ma non ancora in vigore |
 | **Storica** | non vale più |
 | **Non verificato** | il file delle conoscenze non dice se la fonte vale ancora |
+
+Puoi fare clic sullo stato **In parte superato** o **Storica** in una risposta e sulla pagina della fonte. Vi si legge che cosa è cambiato e, se Kai la conosce, quale fonte vale oggi.
 
 Un clic su una riga apre la fonte con i suoi dati e brevi citazioni. Se il titolo è diverso da quello ufficiale, questo compare come **Titolo ufficiale**.
 
@@ -198,7 +200,7 @@ Quando una conversazione ha letto documenti, e-mail o altri testi esterni, Kai n
 | **Posta in arrivo ed e-mail** | Se Kai legge la posta in arrivo, per le persone con il ruolo **atrion Posta in arrivo** |
 | **Contabilità** | Se Kai legge la contabilità, per le persone con un ruolo nella contabilità di Odoo |
 | **Internet** | Se Kai cerca in internet. Funziona con OpenAI e Azure Foundry. Il provider addebita ogni ricerca, una domanda può richiederne due. |
-| **Ordinare i passaggi con il modello** | Se il modello ordina i 30 passaggi migliori della prima ricerca prima che Kai legga i 10 migliori. È una chiamata in più al provider per ogni domanda, costa e dura fino a 8 secondi. Disattivato all'inizio. |
+| **Ordina i passaggi con il modello** | Se il modello ordina i 30 passaggi migliori della prima ricerca prima che Kai legga i 10 migliori. È una chiamata in più al provider per ogni domanda, costa e dura fino a 8 secondi. Disattivato all'inizio. |
 | **Kai tramite MCP** | Se gli assistenti IA possono interrogare Kai |
 | **Sostituisci knowledge.sqlite** | Carica un nuovo file delle conoscenze. Kai lo usa subito, e quello precedente resta finché non confermi il nuovo. atrion controlla prima tutto il file e vi fa una ricerca di prova. Se non riesce, non cambia nulla. |
 | **Conferma il nuovo file**, **Torna al file precedente** | Compaiono dopo il caricamento. Confermare elimina il file precedente, tornare elimina quello nuovo. Entrambi valgono solo per il file che vedi: se nel frattempo qualcuno ne ha caricato un altro, ricarica la pagina e controlla di nuovo. |
@@ -220,7 +222,7 @@ odoo atrion_kai -c odoo.conf -d <database> back
 
 Chi lavora in atrion può fare domande, a meno che tu non lo limiti all'amministrazione. In Kai vedi solo le tue domande. Se ne possono modificare solo il titolo, il paese, il cantone, il comune, l'archiviazione e il tuo feedback, anche tramite le interfacce di Odoo. Tutto il resto lo scrive solo Kai. Solo **atrion Administrator** vede la configurazione.
 
-Solo **atrion Administrator** scrive, modifica ed elimina le **regole interne**. Tutti gli altri ne ricevono risposte, ma solo se uno dei loro team lavora per questa amministrazione. Se archivi un testo, Kai non lo usa più e puoi ripristinarlo. **Eliminare l'inserimento errato** lo rimuove definitivamente. La breve citazione resta nelle risposte precedenti.
+Solo **atrion Administrator** scrive, modifica ed elimina le **regole interne**. Tutti gli altri ne ricevono risposte, ma solo se uno dei loro team lavora per questa amministrazione. Se archivi un testo, Kai non lo usa più e puoi ripristinarlo. **Elimina l'inserimento errato** lo rimuove definitivamente. La breve citazione resta nelle risposte precedenti.
 
 L'audit registra tutto ciò che accade con Kai, per migliorarlo continuamente: ogni domanda e risposta con i passaggi trovati, le domande senza risposta, gli errori, le valutazioni, i dati consultati, le ricerche e le fonti aperte. **Kai › Registro** mostra queste voci, anche il tuo feedback con il testo. Vede la voce di menu solo chi può leggere l'audit, e quindi anche le domande di tutti gli altri.
 

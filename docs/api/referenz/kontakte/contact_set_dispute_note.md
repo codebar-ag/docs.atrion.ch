@@ -1,5 +1,5 @@
 ---
-description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Setzt, ändert oder entfernt den Bestreitungsvermerk eines Kontakts (Art."
+description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispute_note): Erfasst den Einwand der Person gegen Daten eines Kontakts; null entfernt ihn."
 ---
 
 <!-- Erzeugt von scripts/gen_api_referenz.py aus docs/api/openapi.json, bitte nicht von Hand ändern. -->
@@ -8,7 +8,7 @@ description: "atrion API contact_set_dispute_note (POST /contacts/{id}/set_dispu
 
 `POST /api/atrion/v1/contacts/{id}/set_dispute_note`
 
-Setzt, ändert oder entfernt den Bestreitungsvermerk eines Kontakts (Art. 32 Abs. 3 DSG): für Daten, deren Richtigkeit sich nicht beweisen lässt oder die bleiben müssen, obwohl die Person sie löschen lassen will.
+Erfasst den Einwand der Person gegen Daten eines Kontakts; null entfernt ihn. Das ist der Bestreitungsvermerk von Art. 32 Abs. 3 DSG, für Daten, deren Richtigkeit sich nicht beweisen lässt oder die bleiben müssen, obwohl die Person sie löschen lassen will.
 
 | Eigenschaft | Wert |
 |---|---|
@@ -28,4 +28,4 @@ Setzt, ändert oder entfernt den Bestreitungsvermerk eines Kontakts (Art. 32 Abs
 
 | Feld | Typ | Pflicht | Beschreibung |
 |---|---|---|---|
-| `note` | string oder null | ja | Was die Person bestreitet; null entfernt den Vermerk. |
+| `note` | string oder null | ja | Was die Person für falsch hält; null entfernt den Einwand. |

@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Numeri esterni di un oggetto](../../../assets/screenshots/externe-nummern/01-reiter.png)
 
-2. Fai clic su **Aggiungi riga**. Sotto **Fornitore** scegli chi ha assegnato il numero, poi il **Tipo** (lettura contatori, elettricità, gas, acqua o fibra ottica (OTO)), inserisci il **Numero** e la data **Dal**. Salva con **Salva**.
+2. Fai clic su **Aggiungi riga**. Sotto **Fornitore** scegli chi ha assegnato il numero, poi il **Natura** (lettura contatori, elettricità, gas, acqua o fibra ottica (OTO)), inserisci il **Numero** e la data **Dal**. Salva con **Salva**.
 
     ![Un nuovo numero esterno](../../../assets/screenshots/externe-nummern/02-zeile.png)
 

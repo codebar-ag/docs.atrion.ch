@@ -1,5 +1,5 @@
 ---
-description: "Anonimizzare un contatto in atrion: anteprima di ciò che viene cancellato e di ciò che resta, e menzione di contestazione."
+description: "Anonimizzare un contatto in atrion: anteprima di ciò che viene cancellato e di ciò che resta, e dati contrassegnati come contestati."
 ---
 
 # Anonimizzare un contatto
@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**.
 
 ## Passaggi
 
-1. Registra la richiesta come una [richiesta di informazioni](auskunft-erteilen.md), ma con il **Tipo** Cancellazione, e verifica l'identità.
+1. Registra la richiesta come una [richiesta di informazioni](auskunft-erteilen.md), ma con il **Natura** Cancellazione, e verifica l'identità.
 
     ![Richiesta del tipo Cancellazione](../../../assets/screenshots/kontakt-anonymisieren/01-begehren.png)
 
@@ -31,5 +31,5 @@ Le persone con il ruolo **atrion Administrator**.
 - Un contratto che non ha avuto luogo, per esempio una bozza archiviata, non impedisce l'anonimizzazione. Vale per i conduttori e per i fideiussori.
 - Se il nome compare in una nota su un oggetto, un edificio o un immobile che la persona ha preso in locazione, garantito o posseduto, atrion lo sostituisce anche lì. I suoi conti bancari poi non sono più confermati.
 - I valori precedenti nell'audit e i documenti archiviati non vengono modificati. L'anteprima li indica sotto **Resta**.
-- Se i dati devono restare e la persona contesta un'indicazione, inserisci una **Menzione di contestazione**. Compare in alto nel contatto.
+- Se i dati devono restare e la persona contesta un'indicazione, fai clic nella richiesta su **Contrassegna un dato come contestato**. Il tuo testo compare poi in alto nel contatto. La legge sulla protezione dei dati prevede questa menzione all'art. 32 cpv. 3 LPD.
 - Se la persona chiede una rettifica, scegli questo tipo e modifica i dati con **Rettifica contatto**.

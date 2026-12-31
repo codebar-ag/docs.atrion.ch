@@ -16,7 +16,7 @@ Tutte le persone che possono vedere l'elenco. Funziona allo stesso modo in ogni 
 
     ![Seleziona a sinistra le righe desiderate](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/01-auswahl.png)
 
-2. **Azioni** contiene i comandi per tutti i record selezionati, ad esempio **Esporta**, **Archiviare** o **Elimina**.
+2. **Azioni** contiene i comandi per tutti i record selezionati, ad esempio **Esporta**, **Archivia** o **Elimina**.
 
     ![Azioni contiene i comandi per tutti i record selezionati](../../../assets/screenshots/auswaehlen-und-massenbearbeitung/02-aktionen.png)
 
