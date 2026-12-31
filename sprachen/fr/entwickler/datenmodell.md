@@ -2335,6 +2335,28 @@ atrion : question à Kai. Module `atrion_kai`, hérite de `atrion.public.id.mixi
 | `number` | integer | oui | Numéro |
 
 
+### atrion.kai.source
+
+atrion : source de Kai. Module `atrion_kai`.
+
+| Champ | Type | Obligatoire | Signification |
+|---|---|---|---|
+| `art` | char |  | Type |
+| `date` | char |  | Date |
+| `date_end` | char |  | S'applique jusqu'au |
+| `date_start` | char |  | S'applique dès |
+| `day` | date |  | Premier jour de la date |
+| `municipality` | char |  | Commune |
+| `name` | char |  | Titre |
+| `number` | char |  | Numéro |
+| `origin` | selection |  | Origine |
+| `standing` | selection |  | Statut consigné |
+| `status` | selection |  | Statut *(calculé)* |
+| `text` | char |  | Rechercher *(calculé)* |
+| `words` | text |  | Mots |
+| `year` | integer |  | Année |
+
+
 ### res.partner.industry
 
 Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient figurent ici.

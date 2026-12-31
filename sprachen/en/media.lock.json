@@ -215,13 +215,13 @@
     }
   },
   "atrion_kai": {
-    "eingabe": "9f0bbe3a8d24378880171c12f3982dc54ec29ed4e560fb01a892dda1c3a5e93d",
+    "eingabe": "ac828495fe00bcb61a46b47358a553288e5dc3788b60b476e82026937bb3bf52",
     "screenshots": {
-      "01-fragen.png": "3ce0b106011f9f7c26a19fa436ed6f71d5eefbe5de98fb2caab42a7500f74604",
-      "02-kanton.png": "8f5a21ea77c5191a13673ae2c699016f35971200452297be378c95b4095c678e",
-      "03-quellen.png": "3656c1c728cf4802a09e4eba1b26fb734bc656df48d46fbc82c8a3e4094a7f3c",
-      "04-quelle.png": "b7d0af193e0b961cfc1edbb01ece928d300b55837a0bba00e527c1cd6c4d9d11",
-      "05-konfiguration.png": "34ebf0b4542043bff8d310cf8629528f7d4d19c57974fc0e5f5c8e9169f2158c"
+      "01-fragen.png": "b56acd40389007259830d9c4fe76a4910119eae5b0c0f6a06846b370d0af5fdd",
+      "02-kanton.png": "68f1f18ac34a5c2e53341294244a55e479e512f5d2a2fdf8470da34c008f11b3",
+      "03-quellen.png": "b294b2895a0c595bdbc66524bea05cc58889689c554ae4e838c5e7479a3f10e9",
+      "04-quelle.png": "a3e2c4eb667800b852461ca2b04066e9adbfce3baa342b1954bfb6159035c6b1",
+      "05-konfiguration.png": "ebf4e30a90711576d47644bafb50f92a4c8089e8613f6e8a3de950f1217079e8"
     }
   },
   "atrion_settings": {
