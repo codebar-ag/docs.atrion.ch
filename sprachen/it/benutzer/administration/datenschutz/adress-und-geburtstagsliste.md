@@ -12,7 +12,7 @@ L'elenco degli indirizzi: tutte le persone con il ruolo **atrion User**. L'elenc
 
 ## Passaggi
 
-1. Apri **Amministrazione › Contatti › Elenco degli indirizzi**. Scegli mandato, immobile, ruolo e **Giorno di riferimento**, poi il **Formato**, e fai clic su **Creare l'elenco**. Poi scarica il file.
+1. Apri **Amministrazione › Contatti › Elenco degli indirizzi**. Scegli mandato, immobile, ruolo e **Giorno di riferimento**, poi il **Formato**, e fai clic su **Crea l'elenco**. Poi scarica il file.
 
     ![Creare l'elenco degli indirizzi](../../../assets/screenshots/adress-und-geburtstagsliste/01-adressliste.png)
 

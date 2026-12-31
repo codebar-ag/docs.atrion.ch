@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
     ![Scheda Contratto di locazione di un oggetto](../../../assets/screenshots/objekt-mietvertrag/01-reiter.png)
 
-2. Sotto **Locali accessori a uso esclusivo** fai clic su **Aggiungi riga** e scegli il **Tipo**, ad esempio cantina o solaio, poi il **Numero** del locale (ad esempio K 05) e la **Superficie (m²)**. Se il locale è a sua volta un oggetto dell'immobile, sceglilo sotto **Oggetto del locale**.
+2. Sotto **Locali accessori a uso esclusivo** fai clic su **Aggiungi riga** e scegli il **Natura**, ad esempio cantina o solaio, poi il **Numero** del locale (ad esempio K 05) e la **Superficie (m²)**. Se il locale è a sua volta un oggetto dell'immobile, sceglilo sotto **Oggetto del locale**.
 
     ![Una cantina come locale accessorio](../../../assets/screenshots/objekt-mietvertrag/02-nebenraum.png)
 

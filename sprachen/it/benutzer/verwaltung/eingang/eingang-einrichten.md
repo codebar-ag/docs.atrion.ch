@@ -12,7 +12,7 @@ Per l'IA le persone con il ruolo **atrion Administrator**. Per l'indirizzo e-mai
 
 ## Passaggi
 
-1. Apri **IA › Utilizzi** e scegli **Riconoscere i documenti**. Scegli il **Provider** e il **Modello**. Sono proposti solo i provider che possono ricevere dati personali. **Chiamate al giorno** limita quante volte atrion lo interroga. Se arrivano molte scansioni o foto di scarsa qualità, scegli anche per **Leggere scansioni e foto** un provider con un modello OCR; riceve allora il file.
+1. Apri **IA › Utilizzi** e scegli **Riconosci i documenti**. Scegli il **Provider** e il **Modello**. Sono proposti solo i provider che possono ricevere dati personali. **Chiamate al giorno** limita quante volte atrion lo interroga. Se arrivano molte scansioni o foto di scarsa qualità, scegli anche per **Leggi scansioni e foto** un provider con un modello OCR; riceve allora il file.
 
     ![L'utilizzo Riconoscere i documenti](../../../assets/screenshots/eingang-einrichten/01-verwendung.png)
 

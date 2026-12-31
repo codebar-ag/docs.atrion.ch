@@ -56,7 +56,7 @@ I programmi collegati e gli assistenti IA fanno lo stesso tramite REST e MCP: `s
 | Numerazione | **Prossimo numero di immobile** | Numero del prossimo nuovo immobile | nessuno, inizia da 1 | no |
 | Protezione dei dati | **Informativa sulla protezione dei dati** | Link indicato nell'[informazione su una persona](../administration/datenschutz/auskunft-erteilen.md). Il link proprio di un mandato compare accanto al suo titolare. | nessuno | sì |
 | Protezione dei dati | **Anonimizzazione** | Se un [contatto può essere anonimizzato](../administration/datenschutz/kontakt-anonymisieren.md). Non si può annullare. | No | no |
-| Documenti | **Riconoscere scansioni e foto** | Se atrion riconosce anche il testo di scansioni e foto archiviate, così la ricerca le trova. La [posta in arrivo](eingang/atrion_inbox.md) lo riconosce sempre. | No | no |
+| Documenti | **Riconosci scansioni e foto** | Se atrion riconosce anche il testo di scansioni e foto archiviate, così la ricerca le trova. La [posta in arrivo](eingang/atrion_inbox.md) lo riconosce sempre. | No | no |
 | Documenti | **Dimensione massima di un file in MB** | atrion rifiuta i file più grandi, che vengano da persone o da programmi. Vale anche per i file che alleghi a un messaggio o a un record nel chatter. | 50 | no |
 | IA | **Ricarico sui costi IA in percento** | Ricarico che atrion propone per un nuovo [prezzo](../administration/ki/ki-kosten.md), da 0 a 1000 | 0 | no |
 | IA | **Giorni di conservazione di domanda e risposta** | Per quanto tempo il consumo di token conserva domanda e risposta quando un programma lo chiede; poi restano solo i numeri | 30 | no |

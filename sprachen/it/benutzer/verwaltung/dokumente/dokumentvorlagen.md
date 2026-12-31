@@ -16,7 +16,7 @@ Le persone con il ruolo **atrion User** creano e modificano modelli. Solo un **a
 
     ![Un modello di documento](../../../assets/screenshots/dokumentvorlagen/01-vorlage.png)
 
-2. **Anteprima** mostra il PDF per un record a tua scelta. Poi un **atrion Administrator** rilascia il modello con **Rilasciare**.
+2. **Anteprima** mostra il PDF per un record a tua scelta. Poi un **atrion Administrator** rilascia il modello con **Rilascia**.
 
     ![Anteprima di un modello](../../../assets/screenshots/dokumentvorlagen/02-vorschau.png)
 

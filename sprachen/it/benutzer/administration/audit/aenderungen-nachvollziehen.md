@@ -16,7 +16,7 @@ Le persone con il diritto **Audit: Lettura**. L'account di amministrazione lo ha
 
     ![Apri Audit › Log](../../../assets/screenshots/aenderungen-nachvollziehen/01-liste.png)
 
-2. Apri una modifica. La scheda **Precedente/nuovo** mostra il valore precedente e quello nuovo di ogni campo, per i record collegati il nome seguito dal numero interno tra parentesi. **Aprire il record** porta al record modificato, **Aprire la richiesta** alla richiesta in cui è avvenuta la modifica.
+2. Apri una modifica. La scheda **Precedente/nuovo** mostra il valore precedente e quello nuovo di ogni campo, per i record collegati il nome seguito dal numero interno tra parentesi. **Apri il record** porta al record modificato, **Apri la richiesta** alla richiesta in cui è avvenuta la modifica.
 
     ![Apri una modifica](../../../assets/screenshots/aenderungen-nachvollziehen/02-eintrag.png)
 

@@ -24,9 +24,9 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. O
 | [Aggiungere documenti](dokumente-hinzufuegen.md) | Scheda **Documenti** in mandato, immobile, edificio, oggetto e parte |
 | [Trovare documenti](dokumente-finden.md) | Scheda **Documenti** e **Cerca documento** nella barra in alto |
 | [Documenti mancanti](fehlende-dokumente.md) | **Amministrazione › Patrimonio immobiliare › Documenti mancanti**, **Panoramica** e scheda **Documenti** |
-| [Generare un documento](dokument-erzeugen.md) | Pulsante **Generare** nella scheda **Documenti** |
+| [Generare un documento](dokument-erzeugen.md) | Pulsante **Genera** nella scheda **Documenti** |
 | [Modelli di documenti](dokumentvorlagen.md) | App **Documenti**, **Modelli** |
-| [Stampare un contratto di locazione](../mietvertraege/mietvertrag-drucken.md) | Pulsante **Stampare il contratto** nel contratto |
+| [Stampare un contratto di locazione](../mietvertraege/mietvertrag-drucken.md) | Pulsante **Stampa il contratto** nel contratto |
 | [Carta intestata](briefkopf.md) | **Amministrazione › Mandati › Amministrazioni**, scheda **Carta intestata** |
 
 I programmi collegati e gli assistenti IA lavorano con gli stessi documenti e diritti tramite l'[API di atrion](../../../api/index.md) e [MCP](../../../mcp/index.md).
@@ -37,7 +37,7 @@ I tipi di documento si trovano sotto **Dati di base › Patrimonio immobiliare �
 
 I documenti in arrivo li riceve l'app [Posta in arrivo](../eingang/atrion_inbox.md).
 
-atrion legge il testo di ogni documento in background, così la [ricerca](dokumente-finden.md) lo trova, con un limite di dimensione e di tempo; dei file molto grandi può mancare una parte. Riconosce il testo di scansioni e foto archiviate solo se un atrion Administrator attiva **Riconoscere scansioni e foto** sotto [Impostazioni](../atrion_settings.md). Lì si imposta anche la dimensione massima di un file.
+atrion legge il testo di ogni documento in background, così la [ricerca](dokumente-finden.md) lo trova, con un limite di dimensione e di tempo; dei file molto grandi può mancare una parte. Riconosce il testo di scansioni e foto archiviate solo se un atrion Administrator attiva **Riconosci scansioni e foto** sotto [Impostazioni](../atrion_settings.md). Lì si imposta anche la dimensione massima di un file.
 
 ## Diritti
 
