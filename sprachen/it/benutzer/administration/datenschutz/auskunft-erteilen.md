@@ -38,6 +38,5 @@ Le persone con il diritto **atrion Protezione dei dati: esportazione**.
 - Un contratto che non è mai iniziato vi figura con «non ha avuto luogo». Se hai [unito](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#unire-contatti) dei contatti, l'informazione contiene anche le modifiche, i nomi precedenti e le chiamate all'IA dei contatti eliminati.
 - Per ogni destinatario l'informazione indica lo Stato e, fuori dalla Svizzera, la garanzia. Inserisci entrambi nel client API e nel provider di IA: **Trattamento dei dati in** e **Garanzia all'estero**. Se un destinatario si impegna solo per un'area, scegli **Area invece di uno Stato**. Per OpenAI, Mistral e Anthropic atrion propone il luogo. Se manca qualcosa, atrion mostra **Stato o garanzia mancante**.
 - Gli altri membri di una comunità compaiono solo con nome e ruolo.
-- Senza una domanda, crei l'informazione direttamente sul contatto con **Crea l'informazione**.
 - Se non fornisci l'informazione, scegli **Rifiuta** e indica il motivo.
 - Una domanda conclusa viene archiviata, mai eliminata.

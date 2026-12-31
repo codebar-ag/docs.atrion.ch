@@ -38,6 +38,5 @@ Les personnes ayant le droit **atrion Protection des données : export**.
 - Un bail qui n'a jamais commencé y figure avec la mention « n'a pas eu lieu ». Si vous avez [fusionné](../../verwaltung/kontakte-und-parteien/kontakt-pflegen.md#fusionner-des-contacts) des contacts, les renseignements contiennent aussi les modifications, les anciens noms et les appels d'IA des contacts supprimés.
 - Pour chaque destinataire, les renseignements nomment l'État et, hors de Suisse, la garantie. Vous saisissez les deux sur le client API et le fournisseur d'IA : **Traitement des données en** et **Garantie à l'étranger**. Si un destinataire ne s'engage que pour une zone, choisissez **Zone au lieu d’un État**. Pour OpenAI, Mistral et Anthropic, atrion propose le lieu. S'il manque quelque chose, atrion affiche **État ou garantie manquants**.
 - Les autres membres d'une communauté n'y figurent qu'avec leur nom et leur rôle.
-- Sans demande, vous créez les renseignements directement sur le contact avec **Créer les renseignements**.
 - Si vous ne donnez pas de renseignements, choisissez **Refuser** et indiquez le motif.
 - Une demande traitée est archivée, jamais supprimée.
