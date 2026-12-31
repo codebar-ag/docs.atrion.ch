@@ -35,7 +35,7 @@ Search for *atrion* under **Apps** and install it. atrion brings its areas as mo
 | [Archiving a mandate](mandate/mandat-archivieren.md) | **Archive** and **Reactivate** buttons in the mandate |
 | [Working on findings of the data checks](../datenqualitaet/befunde-bearbeiten.md) | **Data Checks › Findings** app, **Apply** and **Dismiss** also for several selected findings |
 | [Setting up the data checks](../datenqualitaet/pruefungen-einstellen.md) | **Data Checks › Configuration** (atrion Administrator), **Check now** button for the selected checks |
-| [Confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates) | **Data Checks › Bank accounts of the mandates**, button **Confirm** |
+| [Confirm the bank accounts of the mandates](../datenqualitaet/index.md#confirming-the-bank-accounts-of-the-mandates) | Mandate or contact, tab **Bank**, button **Confirm**, or **Data Checks › Findings**, button **Confirm accounts** |
 | [Changing the master data of an active mandate](mandate/mandat-anlegen.md#notes) | **Change master data** button in the mandate |
 | [Creating a contact](kontakte-und-parteien/kontakt-anlegen.md) | **Management › Contacts › Contacts › New** |
 | [Viewing a contact](kontakte-und-parteien/kontakt-ansehen.md) | **Management › Contacts › Contacts**; from the **Contacts** app with **Open in atrion** |

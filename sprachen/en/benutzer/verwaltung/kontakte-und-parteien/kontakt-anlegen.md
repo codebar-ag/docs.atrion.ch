@@ -23,8 +23,8 @@ People with the **atrion User** or **atrion Administrator** role.
 ## Notes
 
 - atrion builds the salutation, for example "Dear Nina", from gender, title and name.
-- You enter **Email**, **Phone** and **Website** directly in the form, further numbers and addresses (invoice, correspondence) in the **Addresses and communication** tab, bank details in the **Bank** tab.
-- Seldom used fields are behind **More details**: for the address the supplement, c/o, PO box, canton and country, beside it website, tags and search key. Once one is filled in you always see it, the country as soon as it is not Switzerland. Lease, property, building and unit work the same way.
+- You enter **Email**, **Phone** and **Website** directly in the form, further numbers and addresses (invoice, correspondence) in the **Addresses and communication** tab, bank details in the **Bank** tab. You can [show](../../im-alltag/finden-und-ordnen/spalten-anpassen.md) the columns **Valid until** and **Usage**.
+- Seldom used fields are behind **More details**: for the address the supplement, c/o, PO box, canton and country, beside it website, tags and search key. Once one is filled in you always see it, canton and country as soon as the address is abroad. Lease, property, building and unit work the same way.
 - If a PO box has no number, tick **PO box without number** and leave **PO box** empty: the address block then says only «PO box», in the language of the contact. If the field holds a number, that number counts. An address with a PO box needs no street.
 - Date of birth, nationality and other personal details are only visible to people with the corresponding right.
 - atrion assigns the contact number (for example K-10028) when saving.

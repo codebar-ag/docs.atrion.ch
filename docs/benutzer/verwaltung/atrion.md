@@ -35,7 +35,7 @@ Unter **Apps** nach *atrion* suchen und installieren. atrion bringt seine Bereic
 | [Mandat archivieren](mandate/mandat-archivieren.md) | Knöpfe **Archivieren** und **Reaktivieren** im Mandat |
 | [Befunde der Datenprüfungen bearbeiten](../datenqualitaet/befunde-bearbeiten.md) | App **Datenqualität › Befunde**, Knöpfe **Übernehmen** und **Verwerfen** auch für mehrere ausgewählte Befunde |
 | [Datenprüfungen einstellen](../datenqualitaet/pruefungen-einstellen.md) | **Datenqualität › Konfiguration** (atrion Administrator), Knopf **Jetzt prüfen** für die ausgewählten Prüfungen |
-| [Bankkonten der Mandate bestätigen](../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen) | **Datenqualität › Bankkonten der Mandate**, Knopf **Bestätigen** |
+| [Bankkonten der Mandate bestätigen](../datenqualitaet/index.md#bankkonten-der-mandate-bestatigen) | Mandat oder Kontakt, Reiter **Bank**, Knopf **Bestätigen**, oder **Datenqualität › Befunde**, Knopf **Konten bestätigen** |
 | [Stammdaten eines aktiven Mandats ändern](mandate/mandat-anlegen.md#hinweise) | Knopf **Stammdaten ändern** im Mandat |
 | [Kontakt anlegen](kontakte-und-parteien/kontakt-anlegen.md) | **Verwaltung › Kontakte › Kontakte › Neu** |
 | [Kontakt ansehen](kontakte-und-parteien/kontakt-ansehen.md) | **Verwaltung › Kontakte › Kontakte**; aus der App **Kontakte** mit **In atrion öffnen** |
