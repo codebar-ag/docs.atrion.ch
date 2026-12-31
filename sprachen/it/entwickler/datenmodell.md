@@ -170,7 +170,7 @@ Modello di Odoo. Qui figurano solo i campi che atrion e i suoi moduli aggiungono
 | `atrion_chosen_mandate` | boolean |  | Nei mandati scelti: Appartiene a un mandato selezionato nel selettore di azienda; se nessuno è selezionato, ogni record. *(calcolato)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Altri recapiti: Numeri di telefono, indirizzi e-mail e siti web oltre ai valori principali del contatto. |
 | `atrion_contact_person_ids` | ⇇ `res.partner` |  | Persone di contatto: Persone che lavorano per questa azienda (#248). |
-| `atrion_dispute_note` | text |  | Menzione di contestazione: La persona contesta dati che non possono essere verificati o che devono essere conservati; la menzione accompagna i dati ovunque siano mostrati (art. 32 cpv. 3 LPD). |
+| `atrion_dispute_note` | text |  | Dati contestati: Ciò che la persona contesta e nessuno può verificare, o che deve essere conservato; il testo accompagna i dati ovunque siano mostrati (menzione di contestazione, art. 32 cpv. 3 LPD). |
 | `atrion_duplicate_hint` | char |  | Possibili doppioni: Contatti con lo stesso nome già presenti in atrion, mostrati mentre si inserisce un nuovo contatto. *(calcolato)* |
 | `atrion_has_mandate` | boolean |  | Appartiene a un mandato: Titolare giuridico di un mandato, proprietario di uno dei suoi immobili o oggetti, conduttore o garante di un contratto, o membro di una tale parte. *(calcolato)* |
 | `atrion_is_party_address` | boolean |  | Indirizzo di una comunione: Il contatto indirizzo di una parte comunione; non è mai esso stesso membro. |

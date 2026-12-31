@@ -170,7 +170,7 @@ Odoo model. Only the fields atrion and its modules add or change are listed here
 | `atrion_chosen_mandate` | boolean |  | In the chosen mandates: Belongs to a mandate ticked in the company switcher; with none ticked, every record. *(computed)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Further communication: Phone numbers, email addresses and websites beyond the main ones of the contact. |
 | `atrion_contact_person_ids` | ⇇ `res.partner` |  | Contact persons: Persons who work for this company (#248). |
-| `atrion_dispute_note` | text |  | Dispute note: The person disputes data that cannot be verified or must be kept; it goes with the data wherever they are shown (art. 32 par. 3 FADP). |
+| `atrion_dispute_note` | text |  | Disputed data: What the person disputes and nobody can verify, or what must be kept; it goes with the data wherever they are shown (dispute note, art. 32 par. 3 FADP). |
 | `atrion_duplicate_hint` | char |  | Possible duplicates: Contacts of the same name that atrion knows already, shown while a new contact is entered. *(computed)* |
 | `atrion_has_mandate` | boolean |  | Belongs to a mandate: Legal owner of a mandate, owner of one of its properties or units, tenant or guarantor of a lease, or member of such a party. *(computed)* |
 | `atrion_is_party_address` | boolean |  | Address of a community: The address contact of a community party; it is never a member itself. |

@@ -170,7 +170,7 @@ Modèle d'Odoo. Seuls les champs qu'atrion et ses modules ajoutent ou modifient 
 | `atrion_chosen_mandate` | boolean |  | Dans les mandats choisis: Appartient à un mandat coché dans le sélecteur de société ; si aucun n'est coché, chaque enregistrement. *(calculé)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Autres moyens de communication: Numéros de téléphone, adresses e-mail et sites web en plus des valeurs principales du contact. |
 | `atrion_contact_person_ids` | ⇇ `res.partner` |  | Personnes de contact: Personnes qui travaillent pour cette entreprise (#248). |
-| `atrion_dispute_note` | text |  | Mention de contestation: La personne conteste des données qui ne peuvent pas être vérifiées ou qui doivent être conservées ; la mention accompagne les données partout où elles sont affichées (art. 32 al. 3 LPD). |
+| `atrion_dispute_note` | text |  | Données contestées: Ce que la personne conteste et que personne ne peut vérifier, ou ce qui doit être conservé ; le texte accompagne les données partout où elles sont affichées (mention du caractère litigieux, art. 32 al. 3 LPD). |
 | `atrion_duplicate_hint` | char |  | Doublons possibles: Contacts du même nom déjà connus d'atrion, affichés pendant la saisie d'un nouveau contact. *(calculé)* |
 | `atrion_has_mandate` | boolean |  | Appartient à un mandat: Titulaire juridique d'un mandat, propriétaire d'un de ses immeubles ou objets, locataire ou garant d'un bail, ou membre d'une telle partie. *(calculé)* |
 | `atrion_is_party_address` | boolean |  | Adresse d'une communauté: Le contact d'adresse d'une communauté ; il n'est jamais membre lui-même. |

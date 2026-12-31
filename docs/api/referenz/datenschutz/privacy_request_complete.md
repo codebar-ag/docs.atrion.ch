@@ -8,7 +8,7 @@ description: "atrion API privacy_request_complete (POST /privacy_requests/{id}/c
 
 `POST /api/atrion/v1/privacy_requests/{id}/complete`
 
-Schliesst ein Begehren ab, sobald die Antwort versandt ist. Es braucht eine geprüfte Identität und je nach Art die dafür erstellte Auskunft (contact.data_report mit request) oder das Ergebnis: Eine Berichtigung oder Löschung nennt, was getan wurde; eine Löschung braucht den anonymisierten Kontakt oder einen Bestreitungsvermerk.
+Schliesst ein Begehren ab, sobald die Antwort versandt ist. Es braucht eine geprüfte Identität und je nach Art die dafür erstellte Auskunft (contact.data_report mit request) oder das Ergebnis: Eine Berichtigung oder Löschung nennt, was getan wurde; eine Löschung braucht den anonymisierten Kontakt oder als bestritten markierte Angaben.
 
 | Eigenschaft | Wert |
 |---|---|

@@ -8,7 +8,7 @@ description: "atrion API privacy_request_complete (POST /privacy_requests/{id}/c
 
 `POST /api/atrion/v1/privacy_requests/{id}/complete`
 
-Clôture une demande une fois la réponse envoyée. Il faut une identité vérifiée et, selon le type, les renseignements créés à cet effet (contact.data_report avec request) ou le résultat : une rectification ou un effacement indique ce qui a été fait ; un effacement exige le contact anonymisé ou une mention du caractère litigieux.
+Clôture une demande une fois la réponse envoyée. Il faut une identité vérifiée et, selon le type, les renseignements créés à cet effet (contact.data_report avec request) ou le résultat : une rectification ou un effacement indique ce qui a été fait ; un effacement exige le contact anonymisé ou des données marquées comme contestées.
 
 | Propriété | Valeur |
 |---|---|
