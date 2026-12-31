@@ -594,12 +594,12 @@
     }
   },
   "fehlende-dokumente": {
-    "eingabe": "06a8ee6f15b123dc9d8899ea9f623aa2867a4744cca781edb7c0cb6bdad4e8aa",
+    "eingabe": "2bad34d5cb3a44184089ff52d6d864afb56d1f703bd84e98b85738d9568d6aed",
     "screenshots": {
-      "01-liste.png": "513aea78c59faa2f233ac3bb0e5621750929ec51c446dca444599981042fab9c",
-      "02-reiter.png": "ffc6c3c43932374b77c21bcc0efc64a65135130f62392c4c609e835ad42c77fb",
-      "03-anfordern.png": "6b15c6bd2dcf8b93294976a2cad92a8b611c25a47e6a06ddd1f8444234ccc45c",
-      "04-benoetigte-dokumente.png": "7254e355aa79814caab30e4a19074764efda9a65c8b8a7b6a854922f262b0e87",
+      "01-liste.png": "ab29d3a79cc33d81e1ed5703486befa0757e35db060f881aa434287fef49068c",
+      "02-reiter.png": "832d25a29c4efa4ea2ec66a6cadafe00c4e33b0f47c370f0bc74c5dbe41404f6",
+      "03-anfordern.png": "7fee2b2e82dd63a9b6e440515fc0daff6c5e4ae8eb33fece6ef8f4a78c03f6c5",
+      "04-benoetigte-dokumente.png": "1b049ddad015a70436a7d88ebcb12bb23a24a4e8a3741b5965c9936404c7fc64",
       "05-hochladen.png": "c1c67d0b944e1837610aeb67cb02b69d9eacbf3e06efe38074117f8d7e7500f5",
       "06-hochgeladen.png": "2b78a77d9b2ed8baa34f0fb5284a95b9111b8d5c55cd81b821ee52c237f4d2ef"
     }
@@ -700,11 +700,11 @@
     }
   },
   "ki-kosten": {
-    "eingabe": "c1bbdb0fae2a1f60de8c45df31710998ff48109234d3ca5b13bb30b4533367c1",
+    "eingabe": "2d3b72357ff5f4e4e483f204fc8a2f470b9cb94566e85dee17a81df95e3022e7",
     "screenshots": {
-      "01-uebersicht.png": "847966f7948eb068ae718834e065cc3b9dd283d343d60a00469ff09dc549f8cb",
+      "01-uebersicht.png": "d71d9f4279d731174fa46e66e0f6031b5463d73436c983f7d135ee94e2db35f7",
       "02-preis.png": "251854bed534f0980d4ed2b4501907de8e7561880ae937a039ad03a81c4034ee",
-      "03-monatsbeleg.png": "37d43b89600a369fbae246e9b01632c166de88708c052db049617099c47cf228"
+      "03-monatsbeleg.png": "ec7f7bf090754edf8f5ac27f3024f31d5d83859fce10c9cdb82a26a3356c4599"
     }
   },
   "kontakt-anlegen": {
