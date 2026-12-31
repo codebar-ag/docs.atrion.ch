@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne **Berechtigungen › Teams**. Die Liste zeigt jedes Team mit Verantwortung, Sachbearbeitung, Personen, Verwaltungen und der Zahl seiner Mandate. Klicke **Neu**.
+1. Öffne **Berechtigungen › Teams**. Die Liste zeigt jedes Team mit Verantwortung, Sachbearbeitung und Personen. Klicke **Neu**.
 
     ![Öffne Berechtigungen › Teams](../../../assets/screenshots/team-anlegen/01-liste.png)
 

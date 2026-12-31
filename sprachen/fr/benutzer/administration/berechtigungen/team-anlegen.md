@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez **Autorisations › Équipes**. La liste montre chaque équipe avec responsable, gestionnaire, personnes, gérances et le nombre de ses mandats. Cliquez sur **Nouveau**.
+1. Ouvrez **Autorisations › Équipes**. La liste montre chaque équipe avec responsable, gestionnaire et personnes. Cliquez sur **Nouveau**.
 
     ![Ouvrez Autorisations › Équipes](../../../assets/screenshots/team-anlegen/01-liste.png)
 

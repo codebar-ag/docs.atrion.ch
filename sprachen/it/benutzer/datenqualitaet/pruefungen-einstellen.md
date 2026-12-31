@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion Administrator**. Gli altri non vedono la voce d
 
 ## Passaggi
 
-1. Apri **Qualità dei dati › Configurazione**. La tabella mostra ogni controllo con categoria, fonte, intervallo, ultima esecuzione e numero di risultati attivi. L'interruttore **Attivo** attiva o disattiva un controllo direttamente nella tabella.
+1. Apri **Qualità dei dati › Configurazione**. La tabella mostra ogni controllo con categoria, fonte, ultima esecuzione e numero di risultati attivi. L'interruttore **Attivo** attiva o disattiva un controllo direttamente nella tabella.
 
     ![Apri Qualità dei dati › Configurazione](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 

@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion Administrator**. Andere sehen den Menüpunkt nic
 
 ## Schritte
 
-1. Öffne **Datenqualität › Konfiguration**. Die Tabelle zeigt jede Prüfung mit Kategorie, Quelle, Intervall, letztem Lauf und der Zahl der aktiven Befunde. Mit dem Schalter **Aktiv** schaltest du eine Prüfung direkt in der Tabelle ein oder aus.
+1. Öffne **Datenqualität › Konfiguration**. Die Tabelle zeigt jede Prüfung mit Kategorie, Quelle, letztem Lauf und der Zahl der aktiven Befunde. Mit dem Schalter **Aktiv** schaltest du eine Prüfung direkt in der Tabelle ein oder aus.
 
     ![Öffne Datenqualität › Konfiguration](../../assets/screenshots/pruefungen-einstellen/01-liste.png)
 

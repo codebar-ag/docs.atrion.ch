@@ -16,7 +16,7 @@ People with the **Bookkeeper** right in accounting, for the mandates they see.
 
 ## Steps
 
-1. Open **Accounting › Transactions › Opening balances**. For each mandate the list shows the entry with its date and, if it is reversed, by what. Click **Enter opening balances**.
+1. Open **Accounting › Transactions › Opening balances**. For each mandate the list shows the entry with its date. Click **Enter opening balances**.
 
     ![List of the opening balances](../../../assets/screenshots/eroeffnungssaldi/01-liste.png)
 
