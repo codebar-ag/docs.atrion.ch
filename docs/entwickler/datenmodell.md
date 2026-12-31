@@ -170,7 +170,7 @@ Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen od
 | `atrion_chosen_mandate` | boolean |  | In den gewählten Mandaten: Gehört zu einem oben rechts gewählten Mandat; ist keines gewählt, jeder Datensatz. *(berechnet)* |
 | `atrion_communication_ids` | ⇇ `atrion.communication` |  | Weitere Kommunikation: Telefonnummern, E-Mail-Adressen und Websites neben den Hauptwerten des Kontakts. |
 | `atrion_contact_person_ids` | ⇇ `res.partner` |  | Ansprechpersonen: Personen, die für diese Firma arbeiten (#248). |
-| `atrion_dispute_note` | text |  | Bestrittene Angaben: Was die Person bestreitet und niemand überprüfen kann oder was aufbewahrt werden muss; der Text begleitet die Daten überall, wo sie gezeigt werden (Bestreitungsvermerk, Art. 32 Abs. 3 DSG). |
+| `atrion_dispute_note` | text |  | Einwand der Person: Was die Person für falsch hält und niemand überprüfen kann oder was aufbewahrt werden muss; der Einwand begleitet die Daten überall, wo sie gezeigt werden (Bestreitungsvermerk, Art. 32 Abs. 3 DSG). |
 | `atrion_duplicate_hint` | char |  | Mögliche Dubletten: Kontakte mit demselben Namen, die atrion schon kennt; sie erscheinen, während ein neuer Kontakt erfasst wird. *(berechnet)* |
 | `atrion_has_mandate` | boolean |  | Gehört zu einem Mandat: Rechtsträger eines Mandats, Eigentümerschaft einer seiner Liegenschaften oder Objekte, Mietpartei oder Bürgschaft eines Mietvertrags oder Mitglied einer solchen Partei. *(berechnet)* |
 | `atrion_is_party_address` | boolean |  | Anschrift einer Gemeinschaft: Die Anschrift einer Gemeinschaft; sie ist nie selbst Mitglied. |

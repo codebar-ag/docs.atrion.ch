@@ -1,5 +1,5 @@
 ---
-description: "Einen Kontakt in atrion anonymisieren: Vorschau, was gelöscht wird und was bleibt, und Angaben als bestritten markieren."
+description: "Einen Kontakt in atrion anonymisieren: Vorschau, was gelöscht wird und was bleibt, und wie du einen Einwand gegen Daten erfasst."
 ---
 
 # Kontakt anonymisieren
@@ -31,5 +31,5 @@ Personen mit der Rolle **atrion Administrator**.
 - Ein Mietvertrag, der nicht zustande kam, zum Beispiel ein archivierter Entwurf, verhindert das Anonymisieren nicht. Das gilt für Mietparteien und für Bürgen.
 - Steht der Name in einer Notiz zu einem Objekt, Gebäude oder einer Liegenschaft, die die Person gemietet, verbürgt oder besessen hat, ersetzt atrion ihn auch dort. Ihre Bankkonten sind danach nicht mehr bestätigt.
 - Frühere Werte im Audit und abgelegte Dokumente bleiben unverändert. Die Vorschau nennt sie unter **Bleibt**.
-- Müssen Daten bleiben und bestreitet die Person eine Angabe, klickst du im Begehren auf **Angabe als bestritten markieren**. Ohne Begehren findest du das am Kontakt im Menü **⋮** neben dem Namen. Dein Text steht danach oben am Kontakt. Das Datenschutzgesetz nennt das Bestreitungsvermerk (Art. 32 Abs. 3 DSG).
+- Müssen Daten bleiben und hält die Person eine Angabe für falsch, klickst du im Begehren auf **Einwand gegen Daten erfassen**. Ohne Begehren findest du das am Kontakt im Menü **⋮** neben dem Namen. Der Einwand steht danach oben am Kontakt. Das Datenschutzgesetz nennt das Bestreitungsvermerk (Art. 32 Abs. 3 DSG).
 - Verlangt die Person eine Berichtigung, wählst du diese Art und änderst die Angaben mit **Kontakt berichtigen**.

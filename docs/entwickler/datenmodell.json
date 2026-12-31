@@ -45304,13 +45304,13 @@
     {
      "gespeichert": true,
      "hilfe": {
-      "de": "Was die Person bestreitet und niemand überprüfen kann oder was aufbewahrt werden muss; der Text begleitet die Daten überall, wo sie gezeigt werden (Bestreitungsvermerk, Art. 32 Abs. 3 DSG).",
+      "de": "Was die Person für falsch hält und niemand überprüfen kann oder was aufbewahrt werden muss; der Einwand begleitet die Daten überall, wo sie gezeigt werden (Bestreitungsvermerk, Art. 32 Abs. 3 DSG).",
       "en": "What the person disputes and nobody can verify, or what must be kept; it goes with the data wherever they are shown (dispute note, art. 32 par. 3 FADP).",
       "fr": "Ce que la personne conteste et que personne ne peut vérifier, ou ce qui doit être conservé ; le texte accompagne les données partout où elles sont affichées (mention du caractère litigieux, art. 32 al. 3 LPD).",
       "it": "Ciò che la persona contesta e nessuno può verificare, o che deve essere conservato; il testo accompagna i dati ovunque siano mostrati (menzione di contestazione, art. 32 cpv. 3 LPD)."
      },
      "label": {
-      "de": "Bestrittene Angaben",
+      "de": "Einwand der Person",
       "en": "Disputed data",
       "fr": "Données contestées",
       "it": "Dati contestati"
