@@ -12,7 +12,7 @@ Le persone con il ruolo **atrion User** o **atrion Administrator**.
 
 ## Passaggi
 
-1. Apri il contatto sotto **Amministrazione › Contatti › Contatti**. Modifichi nome, indirizzo, lingua, canale di notifica e i recapiti principali **E-mail**, **Telefono** e **Sito web** direttamente nel modulo.
+1. Apri il contatto sotto **Amministrazione › Contatti › Contatti**. Modifichi nome, indirizzo, lingua, canale di notifica e i recapiti principali **E-mail**, **Telefono** e **Sito web** direttamente nel modulo. Un **Sito web** vuoto si trova dietro **Altri dati**.
 
     ![Apri il contatto sotto Amministrazione › Contatti › Contatti](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 

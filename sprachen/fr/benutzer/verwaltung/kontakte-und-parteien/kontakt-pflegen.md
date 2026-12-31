@@ -12,7 +12,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
 ## Étapes
 
-1. Ouvrez le contact sous **Gérance › Contacts › Contacts**. Vous modifiez nom, adresse, langue, canal de notification et les coordonnées principales **E-mail**, **Téléphone** et **Site web** directement dans le formulaire.
+1. Ouvrez le contact sous **Gérance › Contacts › Contacts**. Vous modifiez nom, adresse, langue, canal de notification et les coordonnées principales **E-mail**, **Téléphone** et **Site web** directement dans le formulaire. Un **Site web** vide se trouve derrière **Autres données**.
 
     ![Ouvrez le contact sous Gérance › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 
