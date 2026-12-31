@@ -10544,6 +10544,285 @@
    ],
    "modul": "atrion_kai"
   },
+  "atrion.kai.source": {
+   "abstrakt": false,
+   "beschreibung": {
+    "de": "atrion: Quelle von Kai",
+    "en": "atrion: source of Kai",
+    "fr": "atrion : source de Kai",
+    "it": "atrion: fonte di Kai"
+   },
+   "erbt": [],
+   "felder": [
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Art",
+      "en": "Kind",
+      "fr": "Type",
+      "it": "Tipo"
+     },
+     "name": "art",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Datum",
+      "en": "Date",
+      "fr": "Date",
+      "it": "Data"
+     },
+     "name": "date",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gilt bis",
+      "en": "Holds until",
+      "fr": "S'applique jusqu'au",
+      "it": "Vale fino al"
+     },
+     "name": "date_end",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gilt ab",
+      "en": "Holds from",
+      "fr": "S'applique dès",
+      "it": "Vale dal"
+     },
+     "name": "date_start",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Erster Tag des Datums",
+      "en": "First day of the date",
+      "fr": "Premier jour de la date",
+      "it": "Primo giorno della data"
+     },
+     "name": "day",
+     "pflicht": false,
+     "typ": "date",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Gemeinde",
+      "en": "Municipality",
+      "fr": "Commune",
+      "it": "Comune"
+     },
+     "name": "municipality",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Titel",
+      "en": "Title",
+      "fr": "Titre",
+      "it": "Titolo"
+     },
+     "name": "name",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Nummer",
+      "en": "Number",
+      "fr": "Numéro",
+      "it": "Numero"
+     },
+     "name": "number",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Herkunft",
+      "en": "Origin",
+      "fr": "Origine",
+      "it": "Origine"
+     },
+     "name": "origin",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Festgehaltener Status",
+      "en": "Written status",
+      "fr": "Statut consigné",
+      "it": "Stato annotato"
+     },
+     "name": "standing",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Status",
+      "en": "Status",
+      "fr": "Statut",
+      "it": "Stato"
+     },
+     "name": "status",
+     "pflicht": false,
+     "typ": "selection",
+     "ziel": ""
+    },
+    {
+     "gespeichert": false,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Suchen",
+      "en": "Search",
+      "fr": "Rechercher",
+      "it": "Cerca"
+     },
+     "name": "text",
+     "pflicht": false,
+     "typ": "char",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Wörter",
+      "en": "Words",
+      "fr": "Mots",
+      "it": "Parole"
+     },
+     "name": "words",
+     "pflicht": false,
+     "typ": "text",
+     "ziel": ""
+    },
+    {
+     "gespeichert": true,
+     "hilfe": {
+      "de": "",
+      "en": "",
+      "fr": "",
+      "it": ""
+     },
+     "label": {
+      "de": "Jahr",
+      "en": "Year",
+      "fr": "Année",
+      "it": "Anno"
+     },
+     "name": "year",
+     "pflicht": false,
+     "typ": "integer",
+     "ziel": ""
+    }
+   ],
+   "modul": "atrion_kai"
+  },
   "atrion.key.fields.mixin": {
    "abstrakt": true,
    "beschreibung": {
@@ -47498,7 +47777,7 @@
   }
  },
  "quelle": {
-  "commit": "e399545199e61c4d2f928d5604ea9f1a9498f50b",
+  "commit": "c1e8edc56204b0d98b78ee85fa53e39481d0c070",
   "module": {
    "atrion": [
     "atrion_accounting",

@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.5.0
-quelle: f191fce9
+version: 20.0.1.6.0
+quelle: 6ed9148d
 description: "Che cosa fa Kai: domande sulla gestione immobiliare, fonti, file delle conoscenze, scelta del modello e uso tramite MCP."
 ---
 
@@ -46,7 +46,7 @@ L'app fa parte di ogni installazione di atrion, non la installi separatamente. I
 | Scegliere il paese e il cantone il cui diritto conta | sotto il campo della domanda |
 | Copiare la risposta | sotto la risposta |
 | Valutare una conversazione come **Utile** o **Non corretto**, se vuoi con un testo | quando la archivi |
-| Vedere le fonti in una tabella, ordinarle, filtrarle e cercarvi | **Kai › Fonti** |
+| Vedere le fonti in un elenco, ordinarle, filtrarle, raggrupparle e cercarvi | **Kai › Fonti** |
 | Scrivere, modificare, archiviare ed eliminare le regole interne | **Kai › Regole interne** |
 | Vedere cosa è stato chiesto e cosa è rimasto aperto | **Kai › Registro** |
 | Scegliere il modello e sostituire il file delle conoscenze | **Kai › Configurazione** |
@@ -112,11 +112,11 @@ Se Kai non conosce il comune, chiede: «La regola dipende dal comune. Di quale c
 
 ### Vedere le fonti
 
-**Kai › Fonti** mostra tutte le fonti del file delle conoscenze in una tabella: **Natura**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare.
+**Kai › Fonti** mostra le fonti del file delle conoscenze in un elenco: **Natura**, **Titolo**, **Numero**, **Origine**, **Data** e **Stato**. In cima c'è la più recente. Fai clic sul titolo di una colonna per ordinare. In alto a destra c'è il numero di fonti, con le frecce per cambiare pagina.
 
 ![Elenco delle fonti con tipo, origine, data e stato, qui con esempi](../../assets/screenshots/atrion_kai/03-quellen.png)
 
-Il campo di ricerca trova parole del titolo, del numero, dell'origine, della data, del tema e dell'autore, anche senza accenti. I filtri **Natura**, **Origine**, **Stato** e **Anno** restringono l'elenco; accanto a ogni scelta c'è il numero di fonti. Ciò che non vale più è nascosto finché non attivi **Mostra le fonti storiche**.
+Il campo di ricerca trova parole del titolo, del numero, della natura, dell'origine, della data, del tema e dell'autore, anche senza accenti. La freccia nel campo di ricerca apre i filtri, per esempio per stato, natura, origine o data, e permette di raggruppare l'elenco per **Natura**, **Origine**, **Stato** o **Anno**. All'inizio il filtro **Senza lo storico** nasconde ciò che non vale più. Sopra l'elenco si legge quante fonti sono. Con **Mostra le fonti storiche** vedi anche queste.
 
 | Stato | Significato |
 |---|---|
@@ -125,6 +125,8 @@ Il campo di ricerca trova parole del titolo, del numero, dell'origine, della dat
 | **Vale più avanti** | deciso, ma non ancora in vigore |
 | **Storica** | non vale più |
 | **Non verificato** | il file delle conoscenze non dice se la fonte vale ancora |
+
+Puoi fare clic sullo stato **In parte superato** o **Storica** in una risposta e sulla pagina della fonte. Vi si legge che cosa è cambiato e, se Kai la conosce, quale fonte vale oggi.
 
 Un clic su una riga apre la fonte con i suoi dati e brevi citazioni. Se il titolo è diverso da quello ufficiale, questo compare come **Titolo ufficiale**.
 

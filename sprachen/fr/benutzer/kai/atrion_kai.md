@@ -1,7 +1,7 @@
 ---
 modul: atrion_kai
-version: 20.0.1.5.0
-quelle: f191fce9
+version: 20.0.1.6.0
+quelle: 6ed9148d
 description: "Ce que fait Kai : poser des questions de gérance, voir les sources, charger le fichier de connaissances, choisir le modèle, utiliser MCP."
 ---
 
@@ -46,7 +46,7 @@ L'app fait partie de chaque installation d'atrion, vous ne l'installez pas sépa
 | Choisir le pays et le canton dont le droit compte | sous le champ de la question |
 | Copier la réponse | sous la réponse |
 | Évaluer une conversation comme **Utile** ou **Pas correct**, avec un texte si vous le souhaitez | en l'archivant |
-| Voir les sources dans un tableau, les trier, les filtrer et y chercher | **Kai › Sources** |
+| Voir les sources dans une liste, les trier, les filtrer, les grouper et y chercher | **Kai › Sources** |
 | Écrire, modifier, archiver et supprimer des règles internes | **Kai › Règles internes** |
 | Voir ce qui a été demandé et ce qui est resté sans réponse | **Kai › Journal** |
 | Choisir le modèle et remplacer le fichier de connaissances | **Kai › Configuration** |
@@ -112,11 +112,11 @@ Si Kai ne connaît pas la commune, il demande : « La règle dépend de la commu
 
 ### Voir les sources
 
-**Kai › Sources** montre toutes les sources du fichier de connaissances dans un tableau : **Type**, **Titre**, **Numéro**, **Origine**, **Date** et **Statut**. La plus récente est en haut. Cliquez sur un titre de colonne pour trier.
+**Kai › Sources** montre les sources du fichier de connaissances dans une liste : **Type**, **Titre**, **Numéro**, **Origine**, **Date** et **Statut**. La plus récente est en haut. Cliquez sur un titre de colonne pour trier. Le nombre de sources figure en haut à droite, avec des flèches pour changer de page.
 
 ![Liste des sources avec le type, l'origine, la date et le statut, ici avec des exemples](../../assets/screenshots/atrion_kai/03-quellen.png)
 
-Le champ de recherche trouve des mots du titre, du numéro, de l'origine, de la date, du thème et de l'auteur, aussi sans accents. Les filtres **Type**, **Origine**, **Statut** et **Année** affinent la liste ; à côté de chaque choix figure le nombre de sources. Ce qui ne vaut plus est masqué jusqu'à ce que vous activiez **Afficher l'historique**.
+Le champ de recherche trouve des mots du titre, du numéro, du type, de l'origine, de la date, du thème et de l'auteur, aussi sans accents. La flèche dans le champ de recherche ouvre les filtres, par exemple par statut, type, origine ou date, et permet de grouper la liste par **Type**, **Origine**, **Statut** ou **Année**. Au départ, le filtre **Sans l'historique** masque ce qui ne vaut plus. Au-dessus de la liste figure le nombre de ces sources. **Afficher l'historique** les montre aussi.
 
 | Statut | Signification |
 |---|---|
@@ -125,6 +125,8 @@ Le champ de recherche trouve des mots du titre, du numéro, de l'origine, de la 
 | **S'applique plus tard** | décidé, mais pas encore en vigueur |
 | **Historique** | ne vaut plus |
 | **Non vérifié** | le fichier de connaissances ne dit pas si la source vaut encore |
+
+Vous pouvez cliquer sur le statut **En partie dépassé** ou **Historique** dans une réponse et sur la page de la source. Il indique alors ce qui a changé et, si Kai la connaît, la source qui s'applique aujourd'hui.
 
 Un clic sur une ligne ouvre la source avec ses indications et de courtes citations. Si le titre diffère du titre officiel, celui-ci figure comme **Titre officiel**.
 

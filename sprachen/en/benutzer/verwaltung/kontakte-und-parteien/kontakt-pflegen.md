@@ -12,7 +12,7 @@ People with the **atrion User** or **atrion Administrator** role.
 
 ## Steps
 
-1. Open the contact under **Management › Contacts › Contacts**. You change name, address, language, notification channel and the main **Email**, **Phone** and **Website** directly in the form.
+1. Open the contact under **Management › Contacts › Contacts**. You change name, address, language, notification channel and the main **Email**, **Phone** and **Website** directly in the form. An empty **Website** is behind **More details**.
 
     ![Open the contact under Management › Contacts › Contacts](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 

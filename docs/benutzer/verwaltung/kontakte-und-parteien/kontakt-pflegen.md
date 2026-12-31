@@ -12,7 +12,7 @@ Personen mit der Rolle **atrion User** oder **atrion Administrator**.
 
 ## Schritte
 
-1. Öffne den Kontakt unter **Verwaltung › Kontakte › Kontakte**. Name, Adresse, Sprache, Zustellweg und die Hauptangaben **E-Mail**, **Telefon** und **Website** änderst du direkt im Formular.
+1. Öffne den Kontakt unter **Verwaltung › Kontakte › Kontakte**. Name, Adresse, Sprache, Zustellweg und die Hauptangaben **E-Mail**, **Telefon** und **Website** änderst du direkt im Formular. Eine leere **Website** steht hinter **Weitere Angaben**.
 
     ![Öffne den Kontakt unter Verwaltung › Kontakte › Kontakte](../../../assets/screenshots/kontakt-pflegen/01-formular.png)
 

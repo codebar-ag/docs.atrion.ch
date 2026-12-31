@@ -1691,6 +1691,9 @@ def mietvertrag_kuendigen(a):
 def mieterspiegel(a):
     p = a.neu()
     for nummer, wer, netto, akonto in (("301/1", "Ruth und Peter Beispiel", 1650, 210), ("301/2", "Lea Muster", 1480, 190), ("301/4", "Nina Mustermieterin", 1920, 240)):
+        # im Stockwerkeigentum kommt ein Objekt ohne Soll-Mietzins, zum Vermieten braucht es ihn
+        op(a, "target_rent.create", unit=objekt(a, nummer), date_start=f"{JAHR}-05-01",
+           components=[{"component": "net", "amount": netto}, {"component": "advance_heating_ancillary", "amount": akonto}])
         vermietet(a, nummer, wer, netto, akonto)
     for nummer, zimmer, m2 in (("301/1", 3.5, 78), ("301/2", 2.5, 62), ("301/3", 3.5, 80), ("301/4", 4.5, 98)):
         op(a, "unit.update", id=objekt(a, nummer), rooms=zimmer, area_m2=m2)
@@ -2404,10 +2407,10 @@ def atrion_kai(a):
     p.locator(".o_atrion_kai_tag_canton").click(); p.locator(".o_atrion_kai_place_menu").wait_for()
     p.mouse.move(5, 890); a.ruhe(700)
     a.bild("atrion_kai", 2, "kanton")
-    a.gehe("/odoo/kai-sources", ".o_atrion_kai_list tbody tr")
+    a.gehe("/odoo/kai-sources", ".o_list_view .o_data_row")
     p.mouse.move(720, 890); a.ruhe(500)
     a.bild("atrion_kai", 3, "quellen")
-    p.locator(".o_atrion_kai_title button").filter(has_text="Obligationenrecht").first.click()
+    p.locator(".o_data_row td[name=name]").filter(has_text="Obligationenrecht").first.click()
     p.locator(".o_atrion_kai_document blockquote, .o_atrion_kai_document dl").first.wait_for(); p.mouse.move(720, 890); a.ruhe(700)
     a.bild("atrion_kai", 4, "quelle")
     a.gehe("/odoo/kai-config", ".o_form_view .o_form_sheet")

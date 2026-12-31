@@ -2338,6 +2338,28 @@ atrion: Frage an Kai. Modul `atrion_kai`, erbt `atrion.public.id.mixin`.
 | `number` | integer | ja | Nummer |
 
 
+### atrion.kai.source
+
+atrion: Quelle von Kai. Modul `atrion_kai`.
+
+| Feld | Typ | Pflicht | Bedeutung |
+|---|---|---|---|
+| `art` | char |  | Art |
+| `date` | char |  | Datum |
+| `date_end` | char |  | Gilt bis |
+| `date_start` | char |  | Gilt ab |
+| `day` | date |  | Erster Tag des Datums |
+| `municipality` | char |  | Gemeinde |
+| `name` | char |  | Titel |
+| `number` | char |  | Nummer |
+| `origin` | selection |  | Herkunft |
+| `standing` | selection |  | Festgehaltener Status |
+| `status` | selection |  | Status *(berechnet)* |
+| `text` | char |  | Suchen *(berechnet)* |
+| `words` | text |  | Wörter |
+| `year` | integer |  | Jahr |
+
+
 ### res.partner.industry
 
 Modell von Odoo. Hier nur die Felder, die atrion und seine Module hinzufügen oder ändern.
