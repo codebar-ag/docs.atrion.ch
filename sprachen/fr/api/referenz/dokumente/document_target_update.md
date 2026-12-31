@@ -29,4 +29,6 @@ Modifie des champs du document requis. Les champs omis restent inchangés.
 
 | Champ | Type | Obligatoire | Description |
 |---|---|---|---|
+| `kind` | string: `mandate`, `property`, `unit` |  | Type d'enregistrement qui doit avoir le document : mandat, immeuble ou objet. |
 | `notice_days` | integer |  | Jours avant la fin de validité à partir desquels le document est considéré comme arrivant à échéance ; par défaut 60. |
+| `type` | Valeur : id ou code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Type de document : id ou code d'atrion.document.type, p. ex. insurance. |

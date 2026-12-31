@@ -45,27 +45,34 @@ Die beiden Prüfungen mit ZEFIX sind am Anfang ausgeschaltet, weil sie den Zugan
 
 Eine Rechnung eines Mandats lässt sich erst buchen, wenn sein Bankkonto bestätigt ist. atrion bestätigt keines von selbst: Eine Person vergleicht die IBAN mit einem Dokument der Bank, zum Beispiel einem Kontoauszug, und bestätigt das Konto.
 
-1. Öffne **Datenqualität › Bankkonten der Mandate**. Die Liste zeigt mit dem Filter **Nicht bestätigt** die offenen Konten der Mandate mit **Inhaber**, **IBAN** und **Bank**. Konten von Mietparteien und Lieferanten stehen nie darin.
+Du bestätigst ein Konto dort, wo du gerade arbeitest:
 
-    ![Nicht bestätigte Bankkonten der Mandate](../../assets/screenshots/mandatskonten/01-liste.png)
+| Wo | Knopf |
+|---|---|
+| Mandat, Reiter **Bank** | **Bestätigen** in der Zeile des Kontos |
+| Kontakt der Firma des Mandats, Reiter **Bank** | **Bestätigen** in der Zeile des Kontos |
+| **Datenqualität › Befunde**, Filter **Konto nicht bestätigt** | **Konten bestätigen**, im Befund oder oben in der Liste für mehrere zusammen |
 
-2. Vergleiche jede IBAN mit dem Dokument der Bank. Ein Klick auf die Zeile öffnet den Kontakt, dem das Konto gehört.
-3. Wähle die geprüften Konten mit den Kästchen links aus und klicke **Bestätigen**.
-4. Der Dialog zählt die Konten, die du bestätigst, und listet sie auf. Konten, die er weglässt, stehen einzeln mit dem Grund unter **Diese Konten können nicht bestätigt werden**. Klicke **Konten bestätigen**.
+1. Öffne das Mandat und den Reiter **Bank**. Er zeigt die Konten, die heute gelten, mit **Inhaber**, **IBAN**, **Bank** und **Bestätigt**. Mit **Konten bearbeiten** kommst du zum Kontakt, auf dem du Konten erfasst und korrigierst.
 
-    ![Zwei Bankkonten bestätigen](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+    ![Reiter Bank eines Mandats mit einem Konto, das noch nicht bestätigt ist](../../assets/screenshots/mandatskonten/01-mandat.png)
 
-Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt. Ob ein Konto bestätigt ist, siehst du auch im Kontakt, Reiter **Bank**, Spalte **Bestätigt**.
+2. Vergleiche die IBAN mit dem Dokument der Bank und klicke **Bestätigen**. Bei Konten von Mietparteien und Lieferanten gibt es den Knopf nicht.
+3. Der Dialog zählt die Konten, die du bestätigst, und listet sie auf. Konten, die er weglässt, stehen einzeln mit dem Grund unter **Diese Konten können nicht bestätigt werden**. Klicke **Konten bestätigen**.
+
+    ![Ein Bankkonto bestätigen](../../assets/screenshots/mandatskonten/02-bestaetigen.png)
+
+Danach dürfen die Konten auf den Rechnungen der Mandate stehen, und Zahlungen dürfen auf sie gehen. Das Audit hält fest, wer bestätigt hat, und der Befund ist erledigt.
 
 | Was du siehst | Was du tust |
 |---|---|
-| Statt **Bestätigen** steht **Wer kann bestätigen?** | Bestätigen darf **atrion Administrator** und wer das Recht **Bankkonto validieren** hat. Klicke darauf: atrion nennt, wer es darf. Das einzelne Recht vergibt die Systemadministration beim Benutzer, unter **Einstellungen › Benutzer**. |
+| Statt des Dialogs erscheint eine Meldung, wer bestätigen kann | Bestätigen darf **atrion Administrator** und wer das Recht **Bankkonto validieren** hat. Die Meldung nennt die Personen. Das einzelne Recht vergibt die Systemadministration beim Benutzer, unter **Einstellungen › Benutzer**. |
 | «Das Konto hat eine andere IBAN als die, die du verglichen hast: …» | Jemand hat die IBAN geändert, während der Dialog offen war. Vergleiche sie noch einmal mit dem Dokument der Bank und bestätige dann. |
-| «… lautet auf …, nicht auf …» | Korrigiere den Inhaber im Kontakt, oder beende das Konto dort. |
+| «… lautet auf …, nicht auf …» | Korrigiere den Inhaber im Kontakt, oder beende das Konto dort in der Spalte **Gültig bis**. Sie ist am Anfang [ausgeblendet](../im-alltag/finden-und-ordnen/spalten-anpassen.md). |
 | «… wird nicht mehr verwendet» | Das Konto ist beendet. Bestätige das Konto, das heute gilt. |
 | Befund **Mandat ohne eigenes Bankkonto** | Erfasse das Konto im Kontakt des Mandats, Reiter **Bank**. |
 | Befund **Bankjournal des Mandats ohne Bankkonto** | Wähle das Konto im Bankjournal. **Zum Journal** im Befund führt dorthin, wenn du die Buchhaltung verwalten darfst. |
 
-![Wer kann bestätigen? nennt die Personen mit dem Recht](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
+![Die Meldung nennt die Personen mit dem Recht](../../assets/screenshots/mandatskonten/03-wer-kann-bestaetigen.png)
 
-Mandate im Entwurf prüft atrion noch nicht. Über die Schnittstelle: `mandate_bank_account_search`, `mandate_bank_account_read` und `mandate_bank_account_confirm`. Beim Bestätigen gibst du die `iban` mit, die du mit dem Dokument der Bank verglichen hast.
+Mandate im Entwurf prüft atrion noch nicht, ihre Konten bestätigst du auf dem Mandat oder im Kontakt. Über die Schnittstelle: `mandate_bank_account_search`, `mandate_bank_account_read` und `mandate_bank_account_confirm`. Beim Bestätigen gibst du die `iban` mit, die du mit dem Dokument der Bank verglichen hast.

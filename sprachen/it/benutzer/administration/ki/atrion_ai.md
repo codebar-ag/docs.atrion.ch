@@ -57,13 +57,13 @@ Una nuova chiave OpenAI, per esempio quando la vecchia è scaduta, la imposti in
 
 ![Messaggio dopo Usare per tutti gli utilizzi adatti](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
-In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra i totali dei token di input e di output, il prezzo del provider, il ricarico e i costi in CHF. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
+In **Consumo di token** raggruppi per provider, modello, utilizzo, utente, origine, stato o mese; l'elenco mostra il totale dei costi in CHF. Puoi mostrare i token di input e di output e il prezzo del provider come colonne. Il filtro **Errori** trova le chiamate a cui il provider non ha risposto. Un clic su una chiamata ne apre i dettagli con le schede **Errore**, **Domanda** e **Risposta**. Su un provider e su un utilizzo, il pulsante **Consumo di token** porta direttamente alle loro chiamate.
 
 In **IA › Utilizzi** scegli il **Modello** dall'elenco del provider non appena il suo controllo ha letto i modelli; l'elenco mostra solo i modelli del tipo adatto. Un modello che l'elenco non mostra lo inserisci in **Altro modello**. Senza elenco il modello è un campo libero. Se lo lasci vuoto, atrion mostra come segnaposto il modello che vale al suo posto, per esempio «(dal provider)». La colonna **Modello usato** mostra quale modello viene davvero preso. Se il provider non offre il modello scelto, l'utilizzo non è pronto, con il motivo **Modello non offerto dal provider**.
 
 Per ogni utilizzo stabilisci quanto può consumare al massimo al giorno, per i programmi e per atrion stesso: **Chiamate al giorno** (1000 di default; 0 significa nessuna chiamata) e **Token al giorno** (20 milioni di default), per **Leggere scansioni e foto** invece **Pagine al giorno** (2000 di default). Per token e pagine 0 significa nessun limite. Vale il giorno in Svizzera; raggiunto un limite, atrion interroga di nuovo solo il giorno dopo. Quando è atrion a interrogare, il **Consumo di token** mostra la chiamata con token e durata, senza domanda e risposta.
 
-Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo. Per il provider, atrion distingue quattro casi:
+Se un utilizzo non è pronto, la colonna **Perché non pronto** in **IA › Utilizzi** ne indica il motivo; la mostri con l'icona a destra dell'intestazione dell'elenco. Per il provider, atrion distingue quattro casi:
 
 | Motivo | Cosa succede | Cosa fai |
 |---|---|---|

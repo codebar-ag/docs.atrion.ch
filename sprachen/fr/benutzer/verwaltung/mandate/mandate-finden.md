@@ -20,7 +20,7 @@ Les personnes ayant le rôle **atrion User** ou **atrion Administrator**.
 
     ![Cliquez sur la flèche du champ de recherche](../../../assets/screenshots/mandate-finden/02-filter.png)
 
-3. Choisissez par exemple **Résilié**. La liste ne montre plus que les mandats résiliés, avec la fin de la gestion.
+3. Choisissez par exemple **Résilié**. La liste ne montre plus que les mandats résiliés. Vous pouvez afficher la fin de la gestion comme colonne.
 
     ![Choisissez par exemple Résilié](../../../assets/screenshots/mandate-finden/03-gekuendigt.png)
 

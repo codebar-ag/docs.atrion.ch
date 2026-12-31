@@ -44,4 +44,5 @@ Classer, trouver et télécharger des documents, les générer à partir de mod�
 [**document_target_read** `GET /document_targets/{id}` Lit un document requis par son id, avec tous les champs que l'API affiche.](document_target_read.md)
 [**document_target_update** `PATCH /document_targets/{id}` Modifie des champs du document requis.](document_target_update.md)
 [**document_target_archive** `POST /document_targets/{id}/archive` Archive un document requis.](document_target_archive.md)
+[**document_target_delete** `POST /document_targets/{id}/delete` Supprime définitivement un document requis de la liste ; les documents existants restent.](document_target_delete.md)
 </div>

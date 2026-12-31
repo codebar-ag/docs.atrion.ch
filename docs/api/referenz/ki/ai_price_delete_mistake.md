@@ -8,7 +8,7 @@ description: "atrion API ai_price_delete_mistake (POST /ai_prices/{id}/delete_mi
 
 `POST /api/atrion/v1/ai_prices/{id}/delete_mistake`
 
-Löscht einen irrtümlich erfassten Preis endgültig: nur solange kein Aufruf mit ihm berechnet wurde. Ein verwendeter wird in seinem Formular archiviert. Nur atrion Administrator.
+Löscht einen irrtümlich erfassten Preis endgültig: nur solange kein Aufruf mit ihm berechnet wurde. Ein verwendeter Preis wird archiviert. Nur atrion Administrator.
 
 | Eigenschaft | Wert |
 |---|---|

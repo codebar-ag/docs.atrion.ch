@@ -70,6 +70,7 @@ Crea un contatto. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `po_box` | string |  | Numero della casella postale. |
 | `po_box_only` | boolean |  | True per una casella postale senza numero: nella lettera c'è solo «Casella postale». Con un numero in po_box conta quello. |
 | `residence_permit` | Valore: id o codice (`b`, `c`, `ci`, `f`, `g`, `l`, `n`, `s`, `notifiable`, `diplomat`, `international_official`, `unassigned`) |  | Permesso per stranieri |
+| `residence_permit_agreement` | string: `eu_efta`, `other` |  | Sottocategoria secondo eCH-0006; vuota se non è nota. |
 | `residence_permit_until` | date |  | Permesso per stranieri valido fino al |
 | `search_key` | string |  | Nome breve per trovare rapidamente il contatto. |
 | `street` | string |  | Nome via |

@@ -44,4 +44,5 @@ File, find and download documents, generate them from templates and maintain the
 [**document_target_read** `GET /document_targets/{id}` Reads one required document by its id with all fields the API shows.](document_target_read.md)
 [**document_target_update** `PATCH /document_targets/{id}` Changes fields of a required document.](document_target_update.md)
 [**document_target_archive** `POST /document_targets/{id}/archive` Archives a required document.](document_target_archive.md)
+[**document_target_delete** `POST /document_targets/{id}/delete` Deletes a required document from the list, for good; documents that are there stay.](document_target_delete.md)
 </div>

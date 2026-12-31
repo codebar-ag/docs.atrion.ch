@@ -35,3 +35,4 @@ description: "atrion API ai_use_update (PATCH /ai_uses/{id}): Ändert Felder der
 | `daily_tokens` | integer |  | Nach so vielen Token aus Fragen und Antworten fragt atrion an diesem Tag nicht mehr; 0: keine Grenze. |
 | `model` | string |  | Eigenes Modell der Verwendung; leer: das Modell des Providers. |
 | `provider` | Wert: Id oder Code |  | Provider |
+| `sequence` | integer |  | Platz in der Liste der Verwendungen. |

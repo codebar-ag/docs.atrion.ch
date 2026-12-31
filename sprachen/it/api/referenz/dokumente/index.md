@@ -44,4 +44,5 @@ Archiviare, trovare e scaricare documenti, generarli da modelli e gestire i mode
 [**document_target_read** `GET /document_targets/{id}` Legge un documento richiesto tramite il suo id, con tutti i campi che l'API mostra.](document_target_read.md)
 [**document_target_update** `PATCH /document_targets/{id}` Modifica campi del documento richiesto.](document_target_update.md)
 [**document_target_archive** `POST /document_targets/{id}/archive` Archivia un documento richiesto.](document_target_archive.md)
+[**document_target_delete** `POST /document_targets/{id}/delete` Elimina definitivamente un documento richiesto dall'elenco; i documenti presenti restano.](document_target_delete.md)
 </div>

@@ -19,9 +19,12 @@ Les fournisseurs d'IA, leurs utilisations et la consommation de jetons. Les cham
 | `ai_usage_search` | lecture | atrion Administrator | Recherche les entrées de la consommation de jetons par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_usage_search.md)) |
 | `ai_model_read` | lecture | atrion Administrator | Lit un modèle d'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_model_read.md)) |
 | `ai_model_search` | lecture | atrion Administrator | Recherche les modèles d'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_model_search.md)) |
+| `ai_price_archive` | écriture | atrion Administrator | Archive un prix d'IA. ([REST](../../api/referenz/ki/ai_price_archive.md)) |
+| `ai_price_create` | écriture | atrion Administrator | Crée un prix d'IA. ([REST](../../api/referenz/ki/ai_price_create.md)) |
 | `ai_price_delete_mistake` | écriture | atrion Administrator | Supprime définitivement un prix saisi par erreur : seulement tant qu'aucun appel n'a été calculé avec lui. ([REST](../../api/referenz/ki/ai_price_delete_mistake.md)) |
 | `ai_price_read` | lecture | atrion Administrator | Lit un prix d'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_price_read.md)) |
 | `ai_price_search` | lecture | atrion Administrator | Recherche les prix d'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_price_search.md)) |
+| `ai_price_update` | écriture | atrion Administrator | Modifie des champs du prix d'IA. ([REST](../../api/referenz/ki/ai_price_update.md)) |
 | `ai_closing_close` | écriture | atrion Administrator | Clôture un mois : fixe définitivement son utilisation de l'IA et ses coûts pour la facture. ([REST](../../api/referenz/ki/ai_closing_close.md)) |
 | `ai_closing_read` | lecture | atrion Administrator | Lit un justificatif mensuel de l'utilisation de l'IA par son id, avec tous les champs que l'API affiche. ([REST](../../api/referenz/ki/ai_closing_read.md)) |
 | `ai_closing_search` | lecture | atrion Administrator | Recherche les justificatifs mensuels de l'utilisation de l'IA par filtre, texte libre et tri. ([REST](../../api/referenz/ki/ai_closing_search.md)) |

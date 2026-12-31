@@ -57,13 +57,13 @@ Einen neuen OpenAI-Schlüssel, zum Beispiel wenn der alte abgelaufen ist, setzt 
 
 ![Meldung nach Für alle passenden Verwendungen verwenden](../../../assets/screenshots/atrion_ai/03-passende-verwendungen.png)
 
-Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summen der Eingabe- und Ausgabe-Tokens, den Preis des Providers, den Zuschlag und die Kosten in CHF. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
+Im **Token-Verbrauch** gruppierst du nach Provider, Modell, Verwendung, Benutzer:in, Quelle, Status oder Monat; die Liste zeigt die Summe der Kosten in CHF. Eingabe- und Ausgabe-Tokens und den Preis des Providers blendest du als Spalten ein. Mit dem Filter **Fehler** findest du die Aufrufe, bei denen der Provider nicht geantwortet hat. Ein Klick auf einen Aufruf öffnet seine Einzelheiten mit den Reitern **Fehler**, **Anfrage** und **Antwort**. Beim Provider und bei der Verwendung führt die Schaltfläche **Token-Verbrauch** direkt zu deren Aufrufen.
 
 Unter **KI › Verwendungen** wählst du das **Modell** aus der Liste des Providers, sobald seine Prüfung die Modelle gelesen hat; die Liste zeigt nur Modelle der passenden Art. Ein Modell, das die Liste nicht zeigt, trägst du unter **Anderes Modell** ein. Ohne Liste ist das Modell ein freies Feld. Lässt du es leer, zeigt atrion als Platzhalter das Modell, das stattdessen gilt, zum Beispiel «(vom Provider)». Die Spalte **Verwendetes Modell** zeigt, welches Modell tatsächlich genommen wird. Bietet der Provider das gewählte Modell nicht an, ist die Verwendung nicht bereit, mit dem Grund **Modell vom Provider nicht angeboten**.
 
 Bei jeder Verwendung legst du fest, wie viel sie pro Tag höchstens braucht, für Programme und für atrion selbst: **Aufrufe pro Tag** (Standard 1000; 0 heisst keine Aufrufe) und **Token pro Tag** (Standard 20 Millionen), bei **Scans und Fotos lesen** stattdessen **Seiten pro Tag** (Standard 2000). Bei Token und Seiten heisst 0 keine Grenze. Es gilt der Tag in der Schweiz; ist eine Grenze erreicht, fragt atrion erst am nächsten Tag wieder. Fragt atrion selbst, steht der Aufruf im **Token-Verbrauch** mit Token und Dauer, ohne Frage und Antwort.
 
-Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund. Beim Provider unterscheidet atrion vier Fälle:
+Ist eine Verwendung nicht bereit, nennt die Spalte **Warum nicht bereit** unter **KI › Verwendungen** den Grund; du blendest sie mit dem Symbol rechts im Kopf der Liste ein. Beim Provider unterscheidet atrion vier Fälle:
 
 | Grund | Was los ist | Was du tust |
 |---|---|---|

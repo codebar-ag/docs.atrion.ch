@@ -62,6 +62,7 @@ Crea un mandato. Con dry_run verifica soltanto e restituisce tutti gli errori.
 | `management_scope` | Valore: id o codice (`full`, `administrative`, `technical`) |  | Tipo di amministrazione: id o codice di atrion.master.management.scope; predefinito full. |
 | `management_unit` | Valore: id o codice |  | Amministrazione: id o codice di atrion.management.unit. Obbligatoria se ne è attiva più di una; predefinita: l'unica attiva. |
 | `number` | string |  | Numero del mandato, p. es. 1001; proposto dalla sequenza se omesso. Cambia solo in bozza. |
+| `retention_years` | integer |  | Anni per cui i suoi documenti si conservano almeno dopo la fine; 10 o più, predefinito 10. |
 | `teams` | Elenco di Valore: id o codice |  | Team che seguono il mandato, oltre a quelli della sua amministrazione; i loro membri lo vedono. L'elenco completo degli id; uno alla volta: team.attach e team.detach. |
 | `termination_reason` | Valore: id o codice (`owner`, `manager`, `sale`, `dissolution`, `other`, `unknown`) |  | Perché il mandato termina: id o codice di atrion.master.termination.reason; alla creazione solo insieme a date_end. |
 | `type` | Valore: id o codice (`rental`, `condominium`, `cooperative`) | sì | Tipo di mandato: id o codice di atrion.master.mandate.type; modificabile solo in bozza. |

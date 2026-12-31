@@ -16,6 +16,8 @@ Interroger Kai et chercher dans le savoir sur la gérance immobilière suisse, a
 | `data_summary` | lecture | atrion User | Compte des enregistrements et additionne des montants, au total et par groupe : objets vacants par immeuble, loyers par mandat, baux qui se terminent par mois. ([REST](../../api/referenz/kai/data_summary.md)) |
 | `kai_archive` | écriture | atrion_kai.group_kai | Archive une conversation avec Kai, avec ou sans avis de la personne. ([REST](../../api/referenz/kai/kai_archive.md)) |
 | `kai_ask` | écriture | atrion_kai.group_kai | Interroge Kai, l'expert de la gérance immobilière suisse. ([REST](../../api/referenz/kai/kai_ask.md)) |
+| `kai_configuration` | lecture | atrion Administrator | Affiche la configuration de Kai : son modèle, qui peut poser des questions, quel droit s'applique, ce que Kai peut lire et l'état de son fichier de connaissances. ([REST](../../api/referenz/kai/kai_configuration.md)) |
+| `kai_configure` | écriture | atrion Administrator | Modifie la configuration de Kai. ([REST](../../api/referenz/kai/kai_configure.md)) |
 | `kai_conversation` | lecture | atrion_kai.group_kai | Lit une des propres conversations de la personne avec Kai : chaque question avec sa réponse, ses sources, les affirmations sans source et le canton des règles. ([REST](../../api/referenz/kai/kai_conversation.md)) |
 | `kai_conversations` | lecture | atrion_kai.group_kai | Liste les conversations avec Kai de la personne qui demande, jamais celles d'autrui. ([REST](../../api/referenz/kai/kai_conversations.md)) |
 | `kai_restore` | écriture | atrion_kai.group_kai | Ressort une conversation avec Kai des archives. ([REST](../../api/referenz/kai/kai_restore.md)) |

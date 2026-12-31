@@ -18,6 +18,8 @@ Les listes de sélection. Les listes verrouillées ne sont disponibles qu'en lec
 [**house_knowledge_update** `PATCH /house_knowledge/{id}` Modifie des champs du texte des règles internes.](house_knowledge_update.md)
 [**house_knowledge_archive** `POST /house_knowledge/{id}/archive` Archive un texte des règles internes.](house_knowledge_archive.md)
 [**house_knowledge_delete_mistake** `POST /house_knowledge/{id}/delete_mistake` Supprime définitivement un texte des règles internes saisi par erreur : rien n'y renvoie ; les réponses déjà données gardent leur courte citation.](house_knowledge_delete_mistake.md)
+[**inbox_configure** `POST /op/inbox.configure` Modifie l'adresse e-mail de l'entrée et de qui elle accepte les e-mails.](inbox_configure.md)
+[**inbox_settings** `POST /op/inbox.settings` Affiche l'adresse e-mail de l'entrée et de qui elle accepte les e-mails.](inbox_settings.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Recherche les comptes bancaires des mandats par filtre, texte libre et tri.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Lit un compte bancaire d'un mandat par son id, avec tous les champs que l'API affiche.](mandate_bank_account_read.md)
 [**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Confirme comme authentique un compte d'un mandat, afin qu'Odoo comptabilise des factures avec ce compte : comparez d'abord l'IBAN avec un document de la banque et indiquez celui que vous avez comparé.](mandate_bank_account_confirm.md)

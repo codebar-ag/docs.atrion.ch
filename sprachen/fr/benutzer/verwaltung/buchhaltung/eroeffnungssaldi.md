@@ -16,7 +16,7 @@ Les personnes ayant le droit **Comptable** dans la comptabilité, pour les manda
 
 ## Étapes
 
-1. Ouvrez **Comptabilité › Transactions › Soldes d’ouverture**. La liste montre pour chaque mandat l'écriture avec sa date et, si elle est extournée, par quoi. Cliquez sur **Saisir les soldes d’ouverture**.
+1. Ouvrez **Comptabilité › Transactions › Soldes d’ouverture**. La liste montre pour chaque mandat l'écriture avec sa date. Cliquez sur **Saisir les soldes d’ouverture**.
 
     ![Liste des soldes d'ouverture](../../../assets/screenshots/eroeffnungssaldi/01-liste.png)
 

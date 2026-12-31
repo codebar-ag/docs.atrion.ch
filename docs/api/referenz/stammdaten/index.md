@@ -18,6 +18,8 @@ Die Auswahllisten. Gesperrte Listen gibt es nur über REST zum Lesen.
 [**house_knowledge_update** `PATCH /house_knowledge/{id}` Ändert Felder des Textes des Hauswissens.](house_knowledge_update.md)
 [**house_knowledge_archive** `POST /house_knowledge/{id}/archive` Archiviert einen Text des Hauswissens.](house_knowledge_archive.md)
 [**house_knowledge_delete_mistake** `POST /house_knowledge/{id}/delete_mistake` Löscht einen irrtümlich erfassten Text des Hauswissens endgültig: Nichts verweist auf ihn; frühere Antworten behalten ihr kurzes Zitat.](house_knowledge_delete_mistake.md)
+[**inbox_configure** `POST /op/inbox.configure` Ändert die E-Mail-Adresse des Eingangs und wessen E-Mails er annimmt.](inbox_configure.md)
+[**inbox_settings** `POST /op/inbox.settings` Zeigt die E-Mail-Adresse des Eingangs und wessen E-Mails er annimmt.](inbox_settings.md)
 [**mandate_bank_account_search** `GET /mandate_bank_accounts` Sucht Bankkonten der Mandate nach Filter, Freitext und Sortierung.](mandate_bank_account_search.md)
 [**mandate_bank_account_read** `GET /mandate_bank_accounts/{id}` Liest ein Bankkonto eines Mandats über die Id, mit allen Feldern, die die API zeigt.](mandate_bank_account_read.md)
 [**mandate_bank_account_confirm** `POST /mandate_bank_accounts/{id}/confirm` Bestätigt ein Konto eines Mandats als echt, damit Odoo Rechnungen damit bucht: Vergleiche die IBAN zuerst mit einem Dokument der Bank und gib die verglichene mit.](mandate_bank_account_confirm.md)

@@ -19,6 +19,8 @@ The selection lists. Locked lists are only available for reading through REST. T
 | `house_knowledge_read` | reading | atrion Administrator | Reads one text of the house knowledge by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/house_knowledge_read.md)) |
 | `house_knowledge_search` | reading | atrion Administrator | Searches house knowledge by filter, free text and sort. ([REST](../../api/referenz/stammdaten/house_knowledge_search.md)) |
 | `house_knowledge_update` | writing | atrion Administrator | Changes fields of a text of the house knowledge. ([REST](../../api/referenz/stammdaten/house_knowledge_update.md)) |
+| `inbox_configure` | writing | base.group_system | Changes the e-mail address of the inbox and whose e-mails it takes. ([REST](../../api/referenz/stammdaten/inbox_configure.md)) |
+| `inbox_settings` | reading | base.group_system | Shows the e-mail address of the inbox and whose e-mails it takes. ([REST](../../api/referenz/stammdaten/inbox_settings.md)) |
 | `mandate_bank_account_confirm` | writing | account.group_validate_bank_account | Confirms an account of a mandate as genuine, so that Odoo posts invoices with it: compare the IBAN with a document of the bank first and give the one compared. ([REST](../../api/referenz/stammdaten/mandate_bank_account_confirm.md)) |
 | `mandate_bank_account_read` | reading | atrion User | Reads one bank account of a mandate by its id with all fields the API shows. ([REST](../../api/referenz/stammdaten/mandate_bank_account_read.md)) |
 | `mandate_bank_account_search` | reading | atrion User | Searches mandate bank accounts by filter, free text and sort. ([REST](../../api/referenz/stammdaten/mandate_bank_account_search.md)) |

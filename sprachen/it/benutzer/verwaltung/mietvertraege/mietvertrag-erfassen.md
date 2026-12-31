@@ -70,6 +70,6 @@ atrion registra entrambe. Non calcola ancora un adeguamento all'indice, non pror
 - Da **Attivo** in poi oggetto, tipo di contratto e inizio della locazione sono bloccati. Li modifichi con **Modificare i dati di base** e indichi il motivo.
 - All'attivazione il contratto riprende denominazione, locali accessori e uso comune [dall'oggetto](../bestand/objekt-mietvertrag.md). Le modifiche successive all'oggetto non cambiano il contratto, a meno che tu non faccia clic su **Riprendere di nuovo dall'oggetto**.
 - Dopo la vendita dell'immobile il contratto continua con il nuovo proprietario (art. 261 CO). Il contratto conserva il locatore dell'inizio; sotto compare **Locatore attuale** non appena è un altro. I [documenti](../dokumente/dokument-erzeugen.md) indicano quello del giorno in cui li crei.
-- Il numero del conduttore del sistema precedente si trova sotto **Numero conduttore precedente**; la ricerca trova il contratto anche così.
+- Il numero del conduttore del sistema precedente si trova sotto **Numero conduttore precedente**; finché è vuoto, **Altri dati** mostra il campo; la ricerca trova il contratto anche così.
 - Una bozza che hai inserito tu la elimini nell'assistente. Ogni altra bozza la rimuove un atrion Administrator con **Eliminare l'inserimento errato**.
 - Tramite l'interfaccia: `lease_capture`, `lease_create`, `lease_update` e `lease_activate`.

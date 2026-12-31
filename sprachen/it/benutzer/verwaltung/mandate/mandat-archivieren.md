@@ -28,4 +28,4 @@ Le persone con il ruolo **atrion Administrator**.
 
 - Puoi archiviare solo quando la fine della gestione è nel passato e nessun immobile del mandato è ancora in bozza o attivo. Gli immobili che terminano con il mandato, atrion li termina la notte dopo l'ultimo giorno. Se manca qualcosa, atrion mostra tutti i motivi in una volta al clic su **Archiviare**.
 - Un mandato archiviato resta conservato con tutti i dati e tutta la cronologia. **Riattivare** lo riporta allo stato **Attivo**; disdetta e fine della gestione vengono rimosse. Gli immobili terminati con il mandato e non archiviati riprendono.
-- Il periodo di conservazione (10 anni per impostazione predefinita) si trova nella scheda **Apertura**.
+- Il periodo di conservazione (10 anni per impostazione predefinita) si trova nella scheda **Cronologia** sotto **Apertura**.

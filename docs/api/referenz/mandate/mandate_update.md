@@ -63,6 +63,7 @@ description: "atrion API mandate_update (PATCH /mandates/{id}): Ändert Felder d
 | `management_unit` | Wert: Id oder Code |  | Verwaltung: Id oder Code von atrion.management.unit. Pflicht, wenn mehr als eine aktiv ist; Standard: die einzige aktive. |
 | `number` | string |  | Mandatsnummer, z. B. 1001; aus der Nummernfolge vorgeschlagen, wenn weggelassen. Ändert nur im Entwurf. |
 | `reason` | string |  | Warum die Stammdaten ändern. Pflicht, sobald der Datensatz kein Entwurf mehr ist und eines davon ändert: date_start, fiscal_year_end_month, legal_owner, management_scope, management_unit, vat_liable, vat_liable_start, vat_option, vat_period. Gespeichert nur, wenn sich eines davon ändert. |
+| `retention_years` | integer |  | Wie viele Jahre seine Dokumente nach dem Ende mindestens aufbewahrt werden; 10 oder mehr, Standard 10. |
 | `teams` | Liste von Wert: Id oder Code |  | Teams, die das Mandat betreuen, neben denen seiner Verwaltung; ihre Mitglieder sehen es. Die ganze Liste der Ids; einzeln: team.attach und team.detach. |
 | `type` | Wert: Id oder Code (`rental`, `condominium`, `cooperative`) |  | Mandatsart: Id oder Code von atrion.master.mandate.type; änderbar nur im Entwurf. |
 | `vat_liable` | boolean |  | Die Buchhaltung des Mandats ist für die Mehrwertsteuer registriert (mit vat_number). |

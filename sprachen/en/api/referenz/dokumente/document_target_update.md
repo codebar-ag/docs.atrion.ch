@@ -29,4 +29,6 @@ Changes fields of a required document. Fields left out stay as they are.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
+| `kind` | string: `mandate`, `property`, `unit` |  | Kind of record that should have the document: mandate, property or unit. |
 | `notice_days` | integer |  | Days before the end of its validity from which the document counts as ending; default 60. |
+| `type` | Value: id or code (`rental_contract`, `initial_rent_form`, `rent_change`, `termination`, `handover_protocol`, `house_rules`, `management_contract`, `power_of_attorney`, `service_contract`, `insurance`, `work_report`, `quote`, `invoice`, `statement`, `bank_document`, `tax`, `meeting_minutes`, `regulations`, `land_register`, `plan`, `permit`, `certificate`, `photo`, `correspondence`, `other`, `data_report`) |  | Document type: id or code of atrion.document.type, e.g. insurance. |
